@@ -19,17 +19,54 @@ def build_index() -> ChunkIndex:
 
 
 class TestTaxonomy:
-    def test_seed_covers_nine_modules(self):
+    def test_full_high_school_math_coverage(self):
         data = json.loads((DATA / "math_taxonomy.json").read_text(encoding="utf-8"))
         points = data["points"]
         modules = {point["module"] for point in points}
         codes = {point["code"] for point in points}
 
-        assert len(points) >= 27
-        assert len(modules) >= 9
+        assert len(points) == 271
+        assert len(modules) >= 4
         for point in points:
+            assert 0.5 <= point["exam_weight"] <= 1.5
             for prerequisite in point["prerequisites"]:
-                assert prerequisite in codes
+                assert prerequisite in codes, f"悬空先修边: {prerequisite}"
+
+    def test_prerequisite_graph_is_acyclic(self):
+        points = json.loads((DATA / "math_taxonomy.json").read_text(encoding="utf-8"))["points"]
+        graph = {point["code"]: point["prerequisites"] for point in points}
+        white, gray, black = 0, 1, 2
+        color = {code: white for code in graph}
+
+        def visit(node: str) -> bool:
+            color[node] = gray
+            for prerequisite in graph.get(node, []):
+                if prerequisite not in color:
+                    continue
+                if color[prerequisite] == gray:
+                    return True
+                if color[prerequisite] == white and visit(prerequisite):
+                    return True
+            color[node] = black
+            return False
+
+        assert not any(color[code] == white and visit(code) for code in list(graph))
+
+
+class TestCards:
+    def test_coverage_uniqueness_and_types(self):
+        points = json.loads((DATA / "math_taxonomy.json").read_text(encoding="utf-8"))["points"]
+        chunks = json.loads((DATA / "chunks.json").read_text(encoding="utf-8"))
+
+        codes = [chunk["chunk_code"] for chunk in chunks]
+        assert len(codes) == len(set(codes)), "chunk_code 必须唯一"
+        assert len(chunks) >= 1250
+
+        covered = {chunk["kp_code"] for chunk in chunks}
+        assert {point["code"] for point in points} <= covered, "存在无卡片覆盖的知识点"
+
+        types = {chunk["type"] for chunk in chunks}
+        assert {"definition", "method", "pitfall", "example"} <= types
 
 
 class TestEmbedder:
@@ -51,8 +88,22 @@ class TestIndex:
         index = build_index()
         results = index.search("判断函数单调性", top_k=3)
         assert results
-        assert results[0].kp_code == "HS-M-FUNC-002"
         assert all(result.score > 0 for result in results)
+        codes = {
+            point["code"]
+            for point in json.loads((DATA / "math_taxonomy.json").read_text(encoding="utf-8"))["points"]
+        }
+        assert results[0].kp_code in codes
+
+    def test_recall_hit_rate(self):
+        index = build_index()
+        chunks = load_chunks(DATA / "chunks.json")[:100]
+        hits = 0
+        for chunk in chunks:
+            results = index.search(chunk.content, top_k=1)
+            if results and results[0].chunk_code == chunk.chunk_code:
+                hits += 1
+        assert hits / len(chunks) >= 0.95
 
 
 class TestMastery:

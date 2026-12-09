@@ -59,7 +59,9 @@ class ChunkIndex:
         try:
             import faiss
 
-            self._faiss_index = faiss.read_index(str(index_path))
+            # faiss 的 C++ 读取器在 Windows 下不识别含中文的路径，改为读字节后反序列化
+            raw = np.frombuffer(Path(index_path).read_bytes(), dtype=np.uint8)
+            self._faiss_index = faiss.deserialize_index(raw)
             return True
         except Exception:
             self._faiss_index = None

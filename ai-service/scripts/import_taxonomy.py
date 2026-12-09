@@ -21,23 +21,42 @@ def convert_cn_math(source_dir: Path) -> dict:
     for edge in dependencies:
         prerequisites.setdefault(str(edge["topicId"]), []).append(str(edge["prerequisiteId"]))
 
-    math_topics = [t for t in topics if "math" in str(t.get("subject", "")).lower()]
-    selected = math_topics or topics
-
-    points = [
-        {
-            "code": str(topic["id"]),
-            "name": str(topic.get("name", "")),
-            "module": str(topic.get("chapter") or topic.get("stage") or ""),
-            "stage": str(topic.get("stage", "")),
-            "exam_weight": float(topic.get("examWeight", 1.0)),
-            "prerequisites": prerequisites.get(str(topic["id"]), []),
-        }
-        for topic in selected
+    # cn-math-taxonomy 中数学 topic 不带 subject 字段，用年级 >=10 界定高中（含拓展模块）
+    selected = [
+        topic for topic in topics
+        if topic.get("subject") in (None, "math")
+        and isinstance(topic.get("grade"), int)
+        and topic["grade"] >= 10
     ]
+    if not selected:
+        raise SystemExit("未筛选到高中数学知识点")
+
+    selected_ids = {str(topic["id"]) for topic in selected}
+    points = []
+    for topic in selected:
+        standards = topic.get("standards") or []
+        points.append(
+            {
+                "code": str(topic["id"]),
+                "name": str(topic.get("name", "")),
+                "module": str(topic.get("domain") or topic.get("chapter") or ""),
+                "stage": "高中",
+                "grade": topic.get("grade"),
+                "chapter": str(topic.get("chapter", "")),
+                "curriculum_ref": ";".join(str(item.get("id", "")) for item in standards[:3]),
+                "exam_weight": round(min(1.5, 1.0 + 0.1 * len(standards)), 2),
+                # 只保留高中集合内部的先修边，避免图谱出现悬空节点
+                "prerequisites": [pre for pre in prerequisites.get(str(topic["id"]), []) if pre in selected_ids],
+                "description": str(topic.get("description", "")),
+                "mastery_criteria": topic.get("mastery_criteria") or [],
+                "diagnostic_question": topic.get("diagnostic_question") or {},
+                "root_reason": str(topic.get("root_reason", "")),
+            }
+        )
+
     return {
         "subject": "math_high",
-        "version": "cn-math-taxonomy",
+        "version": "cn-math-taxonomy-v2026.11.27",
         "source": str(source_dir),
         "points": points,
     }

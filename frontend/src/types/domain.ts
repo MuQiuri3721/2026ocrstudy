@@ -46,6 +46,9 @@ export interface DocPageItem {
   width: number
   height: number
   avgConfidence: number
+  /** 仅用于实时后端受控鉴权拉取真实上传卷图片，demo 种子路径留空以走内置高精矢量卷面 */
+  serverRawPath?: string
+  serverProcessedPath?: string
   piiMasks?: Array<{ x: number; y: number; w: number; h: number; label: string }>
 }
 

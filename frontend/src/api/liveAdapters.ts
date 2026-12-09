@@ -95,6 +95,15 @@ const KNOWN_KP_NAMES: Record<string, string> = {
   'HS-M-INE-003': '基本不等式'
 }
 
+function isFetchableServerImagePath(raw: unknown): string | undefined {
+  const s = typeof raw === 'string' ? raw.trim() : ''
+  if (!s) return undefined
+  if (s.startsWith('http://') || s.startsWith('https://') || s.startsWith('data:') || s.startsWith('demo/')) {
+    return undefined
+  }
+  return s
+}
+
 export function adaptLiveTask(raw: AnyRec, fallbackName?: string): ParseTaskItem {
   const pagesRaw = Array.isArray(raw.pages) ? (raw.pages as AnyRec[]) : []
   const pages = pagesRaw.length
@@ -103,6 +112,8 @@ export function adaptLiveTask(raw: AnyRec, fallbackName?: string): ParseTaskItem
         pageNo: Number(p.pageNo ?? idx + 1),
         rawImageUrl: resolvePageImageUrl(p.rawImageUrl || p.rawImagePath, DEMO_PAPER_RAW_SVG),
         processedImageUrl: resolvePageImageUrl(p.processedImageUrl || p.processedImagePath, DEMO_PAPER_PROCESSED_SVG),
+        serverRawPath: isFetchableServerImagePath(p.rawImagePath),
+        serverProcessedPath: isFetchableServerImagePath(p.processedImagePath),
         layoutType: (p.layoutType === 'single_column' ? 'single_column' : 'double_column') as 'single_column' | 'double_column',
         width: Number(p.width ?? p.processedWidth ?? 960),
         height: Number(p.height ?? p.processedHeight ?? 1280),

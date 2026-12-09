@@ -1,0 +1,91 @@
+import { describe, expect, it } from 'vitest'
+import {
+  DEMO_ANALYSIS,
+  DEMO_CHUNKS,
+  DEMO_MASTERY_OVERVIEW,
+  DEMO_PREREQ_GRAPHS,
+  DEMO_QUESTIONS,
+  DEMO_REVIEWS,
+  DEMO_TASKS,
+  DEMO_VARIANTS
+} from '@/data/demoData'
+
+describe('demoData referential integrity', () => {
+  it('ensures every cited chunkCode across analyses and reviews exists in DEMO_CHUNKS', () => {
+    for (const bundle of Object.values(DEMO_ANALYSIS)) {
+      for (const qa of bundle.questionAnalyses) {
+        for (const claim of qa.claims) {
+          expect(claim.chunkCodes.length).toBeGreaterThan(0)
+          for (const code of claim.chunkCodes) {
+            expect(DEMO_CHUNKS[code], `Missing chunk ${code}`).toBeDefined()
+          }
+        }
+      }
+    }
+    for (const review of DEMO_REVIEWS) {
+      for (const code of review.citations) {
+        expect(DEMO_CHUNKS[code], `Missing review chunk ${code}`).toBeDefined()
+      }
+    }
+  })
+
+  it('ensures every variant question links to a valid question in the same task', () => {
+    for (const [taskIdStr, variants] of Object.entries(DEMO_VARIANTS)) {
+      const qs = DEMO_QUESTIONS[Number(taskIdStr)] || []
+      const qIds = new Set(qs.map((q) => q.id))
+      for (const v of variants) {
+        expect(qIds.has(v.questionId)).toBe(true)
+      }
+    }
+  })
+
+  it('ensures all prerequisite graphs are acyclic DAGs with mastery in [0, 1]', () => {
+    for (const [kpCode, graph] of Object.entries(DEMO_PREREQ_GRAPHS)) {
+      expect(graph.targetCode).toBe(kpCode)
+      const adj = new Map<string, string[]>()
+      for (const node of graph.nodes) {
+        expect(node.mastery).toBeGreaterThanOrEqual(0)
+        expect(node.mastery).toBeLessThanOrEqual(1)
+        adj.set(node.code, [])
+      }
+      for (const edge of graph.edges) {
+        expect(adj.has(edge.from)).toBe(true)
+        expect(adj.has(edge.to)).toBe(true)
+        adj.get(edge.from)!.push(edge.to)
+      }
+      // Kahn 拓扑排序验证无环
+      const indeg = new Map<string, number>(graph.nodes.map((n) => [n.code, 0]))
+      for (const edge of graph.edges) {
+        indeg.set(edge.to, (indeg.get(edge.to) || 0) + 1)
+      }
+      const queue = Array.from(indeg.entries())
+        .filter(([, d]) => d === 0)
+        .map(([k]) => k)
+      let visited = 0
+      while (queue.length) {
+        const cur = queue.shift()!
+        visited += 1
+        for (const nxt of adj.get(cur) || []) {
+          const nd = (indeg.get(nxt) || 1) - 1
+          indeg.set(nxt, nd)
+          if (nd === 0) queue.push(nxt)
+        }
+      }
+      expect(visited).toBe(graph.nodes.length)
+    }
+  })
+
+  it('ensures task counts and mastery overview values stay within valid mathematical ranges', () => {
+    expect(DEMO_TASKS.length).toBeGreaterThan(0)
+    expect(DEMO_MASTERY_OVERVIEW.overallMastery).toBeGreaterThanOrEqual(0)
+    expect(DEMO_MASTERY_OVERVIEW.overallMastery).toBeLessThanOrEqual(1)
+    for (const qList of Object.values(DEMO_QUESTIONS)) {
+      for (const q of qList) {
+        if (q.score != null) {
+          expect(q.score).toBeGreaterThanOrEqual(0)
+          expect(q.score).toBeLessThanOrEqual(q.fullScore)
+        }
+      }
+    }
+  })
+})

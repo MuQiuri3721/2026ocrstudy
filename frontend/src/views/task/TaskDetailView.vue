@@ -43,6 +43,34 @@ const activeChunkCode = ref<string | null>(null)
 const activeSupportSim = ref<number | null>(null)
 const reviewOpen = ref(false)
 const enqueuedIds = ref<Record<number, boolean>>({})
+const activeBlobUrls: string[] = []
+
+function clearBlobUrls() {
+  while (activeBlobUrls.length) {
+    const u = activeBlobUrls.pop()
+    if (u) URL.revokeObjectURL(u)
+  }
+}
+
+async function hydrateServerPageImages(t: ParseTaskItem) {
+  if (!t.pages?.length) return
+  for (const p of t.pages) {
+    if (p.serverRawPath) {
+      const url = await api.fetchPageImageBlobUrl(t.id, p.pageNo, 'raw')
+      if (url) {
+        activeBlobUrls.push(url)
+        p.rawImageUrl = url
+      }
+    }
+    if (p.serverProcessedPath) {
+      const url = await api.fetchPageImageBlobUrl(t.id, p.pageNo, 'processed')
+      if (url) {
+        activeBlobUrls.push(url)
+        p.processedImageUrl = url
+      }
+    }
+  }
+}
 
 async function handleEnqueueReview() {
   if (!selectedQuestion.value || !task.value) return
@@ -156,10 +184,12 @@ async function loadAll() {
       api.getTaskAnalysis(resolvedId),
       api.getTaskVariants(resolvedId)
     ])
+    clearBlobUrls()
     task.value = t
     questions.value = qs
     analysis.value = an
     variants.value = vs
+    void hydrateServerPageImages(t)
     // 默认聚焦首道错题，直奔核心归因体验
     const firstWrong = qs.find((q) => q.markType === 'wrong')
     selectedQuestionId.value = firstWrong?.id ?? qs[0]?.id ?? null
@@ -221,6 +251,7 @@ onMounted(() => {
   window.addEventListener('keydown', handleKeyNav)
 })
 onBeforeUnmount(() => {
+  clearBlobUrls()
   window.removeEventListener('keydown', handleKeyNav)
 })
 </script>

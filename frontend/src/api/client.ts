@@ -263,6 +263,22 @@ export const api = {
     return adaptLiveTask(raw)
   },
 
+  async fetchPageImageBlobUrl(taskId: number, pageNo: number, type: 'raw' | 'processed'): Promise<string | null> {
+    if (isDemo()) return null
+    try {
+      const resp = await http.get<Blob>(`/tasks/${taskId}/pages/${pageNo}/image`, {
+        params: { type },
+        responseType: 'blob'
+      })
+      if (resp.data && resp.data.size > 0) {
+        return URL.createObjectURL(resp.data)
+      }
+      return null
+    } catch {
+      return null
+    }
+  },
+
   async retryTask(taskId: number): Promise<ParseTaskItem> {
     if (isDemo()) {
       const found = demoTasks.find((t) => t.id === taskId)

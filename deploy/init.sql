@@ -1,0 +1,281 @@
+-- 知阅启思 数据库初始化脚本
+-- 版本：v2.0  对应《05-开发计划书》第四章
+-- 字符集：utf8mb4  时区：Asia/Shanghai
+
+CREATE DATABASE IF NOT EXISTS zhiyue_qisi
+  DEFAULT CHARACTER SET utf8mb4
+  DEFAULT COLLATE utf8mb4_0900_ai_ci;
+
+USE zhiyue_qisi;
+
+SET NAMES utf8mb4;
+SET time_zone = '+08:00';
+
+-- 1. 用户表
+CREATE TABLE IF NOT EXISTS sys_user (
+  id          BIGINT PRIMARY KEY AUTO_INCREMENT,
+  username    VARCHAR(50)  NOT NULL UNIQUE,
+  password    VARCHAR(100) NOT NULL,
+  email       VARCHAR(100) NOT NULL UNIQUE,
+  nickname    VARCHAR(50),
+  status      TINYINT DEFAULT 1,
+  created_at  DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at  DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户';
+
+-- 2. 学科配置表
+CREATE TABLE IF NOT EXISTS subject_config (
+  id                BIGINT PRIMARY KEY AUTO_INCREMENT,
+  subject_code      VARCHAR(32) NOT NULL UNIQUE,
+  subject_name      VARCHAR(64) NOT NULL,
+  index_path        VARCHAR(255) NOT NULL,
+  prompt_version    VARCHAR(20) DEFAULT 'v1',
+  question_regex    VARCHAR(255),
+  enabled           TINYINT DEFAULT 1,
+  created_at        DATETIME DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='学科配置';
+
+-- 3. 文件表
+CREATE TABLE IF NOT EXISTS file_record (
+  id            BIGINT PRIMARY KEY AUTO_INCREMENT,
+  user_id       BIGINT NOT NULL,
+  original_name VARCHAR(255),
+  storage_path  VARCHAR(500) NOT NULL,
+  ext           VARCHAR(20),
+  mime          VARCHAR(100),
+  size          BIGINT,
+  page_count    INT DEFAULT 1,
+  sha256        CHAR(64) NOT NULL,
+  created_at    DATETIME DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_user (user_id),
+  INDEX idx_user_hash (user_id, sha256)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='文件';
+
+-- 4. 任务表
+CREATE TABLE IF NOT EXISTS parse_task (
+  id               BIGINT PRIMARY KEY AUTO_INCREMENT,
+  task_no          VARCHAR(32) NOT NULL UNIQUE,
+  trace_id         VARCHAR(64) NOT NULL,
+  user_id          BIGINT NOT NULL,
+  file_id          BIGINT NOT NULL,
+  subject          VARCHAR(32) DEFAULT 'math_high',
+  page_range       VARCHAR(32) DEFAULT '1-10',
+  status           VARCHAR(20) NOT NULL DEFAULT 'CREATED',
+  stage            VARCHAR(20),
+  progress         TINYINT DEFAULT 0,
+  retry_count      INT DEFAULT 0,
+  idempotent_key   CHAR(64) NOT NULL,
+  pipeline_version VARCHAR(20) DEFAULT 'v1',
+  error_msg        VARCHAR(500),
+  deleted          TINYINT DEFAULT 0,
+  created_at       DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at       DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  finished_at      DATETIME,
+  INDEX idx_user_idem (user_id, idempotent_key, deleted, status),
+  INDEX idx_user_status (user_id, status, deleted),
+  INDEX idx_trace (trace_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='解析任务';
+
+-- 5. 页面表
+CREATE TABLE IF NOT EXISTS doc_page (
+  id                   BIGINT PRIMARY KEY AUTO_INCREMENT,
+  user_id              BIGINT NOT NULL,
+  task_id              BIGINT NOT NULL,
+  page_no              INT NOT NULL,
+  raw_image_path       VARCHAR(500),
+  processed_image_path VARCHAR(500),
+  layout_type          VARCHAR(20) DEFAULT 'single_column',
+  raw_width            INT,
+  raw_height           INT,
+  processed_width      INT,
+  processed_height     INT,
+  avg_confidence       DECIMAL(4,3),
+  INDEX idx_user_task (user_id, task_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='页面';
+
+-- 6. 题目表
+CREATE TABLE IF NOT EXISTS question (
+  id              BIGINT PRIMARY KEY AUTO_INCREMENT,
+  user_id         BIGINT NOT NULL,
+  task_id         BIGINT NOT NULL,
+  page_id         BIGINT NOT NULL,
+  qid             VARCHAR(20),
+  bbox            JSON,
+  bbox_coord      VARCHAR(12) DEFAULT 'processed',
+  stem            TEXT,
+  original_stem   TEXT,
+  options         JSON,
+  answer_text     TEXT,
+  original_answer TEXT,
+  mark_type       VARCHAR(20) DEFAULT 'none',
+  score           DECIMAL(4,1),
+  full_score      DECIMAL(4,1),
+  difficulty      DECIMAL(3,2) DEFAULT 1.00,
+  ocr_confidence  DECIMAL(4,3),
+  needs_review    TINYINT DEFAULT 0,
+  is_reviewed     TINYINT DEFAULT 0,
+  reviewed_at     DATETIME,
+  source          VARCHAR(20),
+  INDEX idx_user_task (user_id, task_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='题目';
+
+-- 7. 知识点表
+CREATE TABLE IF NOT EXISTS knowledge_point (
+  id               BIGINT PRIMARY KEY AUTO_INCREMENT,
+  code             VARCHAR(32) NOT NULL UNIQUE,
+  subject          VARCHAR(32) NOT NULL DEFAULT 'math_high',
+  stage            VARCHAR(20),
+  name             VARCHAR(200) NOT NULL,
+  chapter          VARCHAR(200),
+  exam_weight      DECIMAL(3,2) DEFAULT 1.00,
+  mastery_standard TEXT,
+  curriculum_ref   VARCHAR(200),
+  parent_code      VARCHAR(32),
+  INDEX idx_subject (subject)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='知识点';
+
+-- 8. 知识点先修关系表
+CREATE TABLE IF NOT EXISTS kp_dependency (
+  id              BIGINT PRIMARY KEY AUTO_INCREMENT,
+  prerequisite_id VARCHAR(32) NOT NULL,
+  topic_id        VARCHAR(32) NOT NULL,
+  edge_type       VARCHAR(10) DEFAULT 'hard',
+  INDEX idx_topic (topic_id),
+  INDEX idx_pre (prerequisite_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='先修关系';
+
+-- 9. 题目-知识点映射表
+CREATE TABLE IF NOT EXISTS question_kp (
+  id          BIGINT PRIMARY KEY AUTO_INCREMENT,
+  user_id     BIGINT NOT NULL,
+  question_id BIGINT NOT NULL,
+  kp_code     VARCHAR(32) NOT NULL,
+  confidence  DECIMAL(4,3),
+  INDEX idx_user_q (user_id, question_id),
+  INDEX idx_kp (kp_code)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='题目知识点映射';
+
+-- 10. 知识卡片表
+CREATE TABLE IF NOT EXISTS kp_chunk (
+  id         BIGINT PRIMARY KEY AUTO_INCREMENT,
+  chunk_code VARCHAR(32) NOT NULL UNIQUE,
+  kp_code    VARCHAR(32) NOT NULL,
+  content    TEXT NOT NULL,
+  chunk_type VARCHAR(20),
+  source     VARCHAR(200),
+  INDEX idx_kp (kp_code)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='知识卡片';
+
+-- 11. 整卷分析汇总表
+CREATE TABLE IF NOT EXISTS analysis_result (
+  id                      BIGINT PRIMARY KEY AUTO_INCREMENT,
+  user_id                 BIGINT NOT NULL,
+  task_id                 BIGINT NOT NULL UNIQUE,
+  summary                 TEXT,
+  weak_points             JSON,
+  vlm_trigger_rate        DECIMAL(5,4) DEFAULT 0,
+  citation_violation_rate DECIMAL(5,4) DEFAULT 0,
+  refusal_rate            DECIMAL(5,4) DEFAULT 0,
+  model                   VARCHAR(50),
+  prompt_ver              VARCHAR(20),
+  token_in                INT DEFAULT 0,
+  token_out               INT DEFAULT 0,
+  created_at              DATETIME DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_user_task (user_id, task_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='整卷分析';
+
+-- 12. 单题归因与溯源表
+CREATE TABLE IF NOT EXISTS question_analysis (
+  id               BIGINT PRIMARY KEY AUTO_INCREMENT,
+  user_id          BIGINT NOT NULL,
+  task_id          BIGINT NOT NULL,
+  question_id      BIGINT NOT NULL UNIQUE,
+  error_type       VARCHAR(32),
+  claims_json      JSON,
+  citations_json   JSON,
+  root_cause_chain JSON,
+  min_support_sim  DECIMAL(4,3),
+  is_refused       TINYINT DEFAULT 0,
+  created_at       DATETIME DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_user_task (user_id, task_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='单题归因';
+
+-- 13. 变式题表
+CREATE TABLE IF NOT EXISTS variant_question (
+  id             BIGINT PRIMARY KEY AUTO_INCREMENT,
+  user_id        BIGINT NOT NULL,
+  task_id        BIGINT NOT NULL,
+  question_id    BIGINT NOT NULL,
+  kp_code        VARCHAR(32) NOT NULL,
+  difficulty     DECIMAL(3,2) DEFAULT 1.00,
+  stem           TEXT NOT NULL,
+  options        JSON,
+  answer         TEXT NOT NULL,
+  explanation    TEXT,
+  created_at     DATETIME DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_user_q (user_id, question_id),
+  INDEX idx_user_task (user_id, task_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='变式题';
+
+-- 14. 掌握度当前状态表
+CREATE TABLE IF NOT EXISTS mastery (
+  id              BIGINT PRIMARY KEY AUTO_INCREMENT,
+  user_id         BIGINT NOT NULL,
+  kp_code         VARCHAR(32) NOT NULL,
+  score           DECIMAL(4,3) NOT NULL,
+  evidence        DECIMAL(6,2) DEFAULT 0,
+  evidence_status VARCHAR(20) DEFAULT 'insufficient',
+  updated_at      DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uk_user_kp (user_id, kp_code),
+  INDEX idx_user (user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='掌握度';
+
+-- 15. 掌握度历史快照表
+CREATE TABLE IF NOT EXISTS mastery_snapshot (
+  id             BIGINT PRIMARY KEY AUTO_INCREMENT,
+  user_id        BIGINT NOT NULL,
+  task_id        BIGINT NOT NULL,
+  kp_code        VARCHAR(32) NOT NULL,
+  exam_score     DECIMAL(4,3) NOT NULL,
+  mastery_before DECIMAL(4,3),
+  mastery_after  DECIMAL(4,3) NOT NULL,
+  created_at     DATETIME DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_user_kp_time (user_id, kp_code, created_at),
+  INDEX idx_user_task (user_id, task_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='掌握度快照';
+
+-- 16. FSRS 复习条目表
+CREATE TABLE IF NOT EXISTS review_item (
+  id          BIGINT PRIMARY KEY AUTO_INCREMENT,
+  user_id     BIGINT NOT NULL,
+  question_id BIGINT NOT NULL,
+  state       VARCHAR(20) DEFAULT 'NEW',
+  stability   DECIMAL(8,3) DEFAULT 0,
+  difficulty  DECIMAL(6,3) DEFAULT 0,
+  due_at      DATETIME NOT NULL,
+  last_review DATETIME,
+  last_rating TINYINT,
+  reps        INT DEFAULT 0,
+  lapses      INT DEFAULT 0,
+  UNIQUE KEY uk_user_q (user_id, question_id),
+  INDEX idx_user_due (user_id, due_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='FSRS 复习条目';
+
+-- 17. 死信表
+CREATE TABLE IF NOT EXISTS task_dead_letter (
+  id          BIGINT PRIMARY KEY AUTO_INCREMENT,
+  task_id     BIGINT NOT NULL,
+  trace_id    VARCHAR(64),
+  stage       VARCHAR(20),
+  error_stack TEXT,
+  payload     JSON,
+  retry_count INT DEFAULT 0,
+  resolved    TINYINT DEFAULT 0,
+  created_at  DATETIME DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_task (task_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='死信';
+
+-- 初始学科配置
+INSERT INTO subject_config (subject_code, subject_name, index_path, prompt_version, question_regex)
+VALUES ('math_high', '高中数学', '/app/data/knowledge/math_high/faiss.index', 'v1', '^\\s*(\\d{1,2})\\s*[.、．]')
+ON DUPLICATE KEY UPDATE subject_name = VALUES(subject_name);

@@ -78,7 +78,12 @@ function handleKeyNav(e: KeyboardEvent) {
   }
 }
 
-const taskId = computed(() => Number(route.params.id || 101))
+const rawTaskParam = computed(() => String(route.params.id || 'latest'))
+const taskId = computed(() => {
+  const n = Number(rawTaskParam.value)
+  return Number.isFinite(n) && n > 0 ? n : null
+})
+const emptyNoTasks = ref(false)
 
 const filteredQuestions = computed(() => {
   if (filterMode.value === 'wrong') return questions.value.filter((q) => q.markType === 'wrong' || q.markType === 'half')
@@ -107,14 +112,49 @@ const scoreSummary = computed(() => {
   return { earned, full, wrongCnt }
 })
 
+async function resolveFallbackTaskId(): Promise<number | null> {
+  try {
+    const list = await api.listTasks()
+    const preferred = list.find((t) => t.status === 'SUCCEEDED') || list[0]
+    return preferred ? preferred.id : null
+  } catch {
+    return null
+  }
+}
+
 async function loadAll() {
   loading.value = true
+  emptyNoTasks.value = false
   try {
-    const [t, qs, an, vs] = await Promise.all([
-      api.getTask(taskId.value),
-      api.getTaskQuestions(taskId.value),
-      api.getTaskAnalysis(taskId.value),
-      api.getTaskVariants(taskId.value)
+    let resolvedId = taskId.value
+    if (!resolvedId) {
+      resolvedId = await resolveFallbackTaskId()
+      if (!resolvedId) {
+        emptyNoTasks.value = true
+        task.value = null
+        return
+      }
+      await router.replace(`/task/${resolvedId}`)
+      return
+    }
+
+    let t: ParseTaskItem
+    try {
+      t = await api.getTask(resolvedId)
+    } catch (firstErr) {
+      // 切换离线/实时模式或访问已删任务时自动跳转到当前用户最新可用任务
+      const fallbackId = await resolveFallbackTaskId()
+      if (fallbackId && fallbackId !== resolvedId) {
+        await router.replace(`/task/${fallbackId}`)
+        return
+      }
+      throw firstErr
+    }
+
+    const [qs, an, vs] = await Promise.all([
+      api.getTaskQuestions(resolvedId),
+      api.getTaskAnalysis(resolvedId),
+      api.getTaskVariants(resolvedId)
     ])
     task.value = t
     questions.value = qs
@@ -175,7 +215,7 @@ function markBadge(mark: QuestionItem['markType']): { label: string; cls: string
   return { label: '未批改', cls: 'pill-badge--muted' }
 }
 
-watch(taskId, loadAll)
+watch(rawTaskParam, loadAll)
 onMounted(() => {
   loadAll()
   window.addEventListener('keydown', handleKeyNav)
@@ -187,6 +227,16 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="page-container" v-loading="loading">
+    <div v-if="!loading && emptyNoTasks" class="paper-card" style="padding: 48px 24px; text-align: center">
+      <div style="font-family: var(--font-serif); font-size: 18px; font-weight: 600; color: var(--ink-primary)">
+        当前账号暂无已完成解析的试卷
+      </div>
+      <p style="margin: 8px 0 18px; font-size: 13px; color: var(--ink-secondary)">
+        请先上传一张高中数学试卷图片或 PDF，系统将自动完成透视矫正、页眉脱敏与双校验归因。
+      </p>
+      <el-button type="primary" @click="router.push('/upload')">前往上传试卷</el-button>
+    </div>
+
     <header v-if="task" class="page-header">
       <div>
         <div class="page-header__eyebrow num-tabular">

@@ -38,10 +38,10 @@ function normalizeBbox(raw: unknown): QuestionBbox {
     const scale = maxVal > 1.5 ? 1000 : 1
     const [x1, y1, x2, y2] = nums.map((n) => n / scale)
     return {
-      x: Math.max(0, Math.min(0.95, x1)),
-      y: Math.max(0, Math.min(0.95, y1)),
-      w: Math.max(0.05, Math.min(1 - x1, x2 > x1 ? x2 - x1 : x2)),
-      h: Math.max(0.04, Math.min(1 - y1, y2 > y1 ? y2 - y1 : y2))
+      x: Number(Math.max(0, Math.min(0.95, x1)).toFixed(4)),
+      y: Number(Math.max(0, Math.min(0.95, y1)).toFixed(4)),
+      w: Number(Math.max(0.05, Math.min(1 - x1, x2 > x1 ? x2 - x1 : x2)).toFixed(4)),
+      h: Number(Math.max(0.04, Math.min(1 - y1, y2 > y1 ? y2 - y1 : y2)).toFixed(4))
     }
   }
   if (parsed && typeof parsed === 'object') {
@@ -139,6 +139,7 @@ export function adaptLiveTask(raw: AnyRec, fallbackName?: string): ParseTaskItem
     finishedAt: raw.finishedAt ? String(raw.finishedAt).replace('T', ' ').slice(0, 19) : null,
     questionCount: raw.questionCount != null ? Number(raw.questionCount) : undefined,
     wrongCount: raw.wrongCount != null ? Number(raw.wrongCount) : undefined,
+    avgMastery: raw.avgMastery != null ? Number(raw.avgMastery) : undefined,
     pages
   }
 }
@@ -339,33 +340,61 @@ export function adaptLiveMasteryOverview(raw: AnyRec): MasteryOverview {
   const dist = Array.isArray(raw.distribution) ? (raw.distribution as AnyRec[]) : []
   const errs = Array.isArray(raw.errorTypes) ? (raw.errorTypes as AnyRec[]) : []
 
-  const avgMastery = weakTop.length
-    ? weakTop.reduce((s, w) => s + Number(w.mastery ?? 0.6), 0) / weakTop.length
-    : 0.65
+  const avgMastery =
+    raw.overallMastery != null
+      ? Number(raw.overallMastery)
+      : weakTop.length
+        ? weakTop.reduce((s, w) => s + Number(w.mastery ?? 0.6), 0) / weakTop.length
+        : 0.65
+
+  // 优先按真实 chapter 聚合展示（若无 chapter 字段则退化为知识点短名）
+  const chapterBucket = new Map<string, { sum: number; cnt: number }>()
+  for (const w of weakTop) {
+    const label = String(w.chapter || w.name || w.kpCode || '知识点').slice(0, 8)
+    const cur = chapterBucket.get(label) || { sum: 0, cnt: 0 }
+    cur.sum += Number(w.mastery ?? 0.5)
+    cur.cnt += 1
+    chapterBucket.set(label, cur)
+  }
 
   return {
     overallMastery: Number(avgMastery.toFixed(3)),
-    analyzedTasks: Math.max(1, dist.reduce((s, d) => s + Number(d.count ?? 0), 0)),
-    totalQuestions: Math.max(weakTop.length, errs.reduce((s, e) => s + Number(e.cnt ?? e.count ?? 0), 0)),
-    reviewedRate: 0.85,
-    dueReviewCount: weakTop.length,
-    chapterDistribution: weakTop.slice(0, 7).map((w) => ({
-      chapter: String(w.name || w.kpCode || '知识点').slice(0, 8),
-      mastery: Number(w.mastery ?? 0.5),
-      questionCount: 1
-    })),
+    analyzedTasks:
+      raw.analyzedTasks != null
+        ? Number(raw.analyzedTasks)
+        : Math.max(1, dist.reduce((s, d) => s + Number(d.count ?? 0), 0)),
+    totalQuestions:
+      raw.totalQuestions != null
+        ? Number(raw.totalQuestions)
+        : Math.max(weakTop.length, errs.reduce((s, e) => s + Number(e.cnt ?? e.count ?? 0), 0)),
+    reviewedRate: raw.reviewedRate != null ? Number(raw.reviewedRate) : 0.85,
+    dueReviewCount: raw.dueReviewCount != null ? Number(raw.dueReviewCount) : weakTop.length,
+    chapterDistribution: Array.from(chapterBucket.entries())
+      .slice(0, 7)
+      .map(([chapter, b]) => ({
+        chapter,
+        mastery: Number((b.sum / Math.max(1, b.cnt)).toFixed(3)),
+        questionCount: b.cnt
+      })),
     errorTypeDistribution: errs.map((e) => ({
       type: String(e.error_type ?? e.type ?? e.errorType ?? '待确认'),
       count: Number(e.cnt ?? e.count ?? 0)
     })),
-    weakTopList: weakTop.map((w) => ({
-      kpCode: String(w.kpCode || ''),
-      kpName: String(w.name || w.kpCode || ''),
-      chapter: '高中数学',
-      mastery: Number(w.mastery ?? 0.5),
-      examWeight: Number(w.priority ? Math.min(1.5, Math.max(0.8, Number(w.priority) / Math.max(0.1, 1 - Number(w.mastery ?? 0.5)))) : 1.0),
-      evidenceStatus: 'sufficient'
-    }))
+    weakTopList: weakTop.map((w) => {
+      const m = Number(w.mastery ?? 0.5)
+      const explicitWeight = w.examWeight != null ? Number(w.examWeight) : null
+      const inferredWeight = w.priority
+        ? Number(Math.min(1.5, Math.max(0.8, Number(w.priority) / Math.max(0.1, 1 - m))).toFixed(2))
+        : 1.0
+      return {
+        kpCode: String(w.kpCode || ''),
+        kpName: String(w.name || w.kpName || KNOWN_KP_NAMES[String(w.kpCode || '')] || w.kpCode || ''),
+        chapter: String(w.chapter || '高中数学'),
+        mastery: m,
+        examWeight: explicitWeight ?? inferredWeight,
+        evidenceStatus: (w.evidenceStatus === 'insufficient' ? 'insufficient' : 'sufficient') as 'sufficient' | 'insufficient'
+      }
+    })
   }
 }
 
@@ -390,24 +419,37 @@ export function adaptLiveTrend(raw: AnyRec[]): MasteryTrendPoint[] {
 }
 
 export function adaptLiveReviewItem(raw: AnyRec): ReviewItem {
+  const rawQid = String(raw.qid ?? raw.questionId ?? '').replace(/^[Qq]\s*/, '')
+  const kpCode = String(raw.kpCode || 'KP')
+  const rawCites = parseJsonSafe<unknown>(raw.citations ?? raw.chunkCodes, [])
+  const citations: string[] = Array.isArray(rawCites)
+    ? rawCites.map((c) => String(c)).filter(Boolean)
+    : []
   return {
     id: Number(raw.id ?? 0),
     questionId: Number(raw.questionId ?? 0),
-    taskId: 1,
-    taskTitle: '历史错题复盘',
-    qid: `Q${raw.questionId ?? ''}`,
-    kpCode: 'KP',
-    kpName: 'FSRS 间隔复习题',
+    taskId: Number(raw.taskId ?? 1),
+    taskTitle: String(raw.taskTitle || raw.fileName || '历史错题复盘'),
+    qid: rawQid ? `Q${rawQid}` : `Q${raw.questionId ?? ''}`,
+    kpCode,
+    kpName: String(raw.kpName || KNOWN_KP_NAMES[kpCode] || 'FSRS 间隔复习题'),
     stem: String(raw.stem || ''),
-    studentAnswer: '请先独立回忆解题关键步骤，再核对原题与归因笔记。',
-    correctSolution: '完成回忆后请如实评定 1–4 档提取难度，系统将自动推算下一次复习时间。',
-    errorType: '错题巩固',
+    studentAnswer: String(
+      raw.studentAnswer || raw.answerText || '请先独立回忆解题关键步骤，再核对原题与归因笔记。'
+    ),
+    correctSolution: String(
+      raw.solution ||
+        raw.correctSolution ||
+        raw.diagnosticAdvice ||
+        '完成回忆后请如实评定 1–4 档提取难度，系统将自动推算下一次复习时间。'
+    ),
+    errorType: String(raw.errorType || '错题巩固'),
     state: (String(raw.state || 'NEW') as ReviewItem['state']),
     stability: Number(raw.stability ?? 1.0),
     difficulty: Number(raw.difficulty ?? 5.0),
     dueAt: raw.dueAt ? String(raw.dueAt).replace('T', ' ').slice(0, 19) : '',
     reps: Number(raw.reps ?? 0),
     lapses: Number(raw.lapses ?? 0),
-    citations: []
+    citations
   }
 }

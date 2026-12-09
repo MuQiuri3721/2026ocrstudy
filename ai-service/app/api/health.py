@@ -1,0 +1,41 @@
+import json
+import time
+
+import redis
+from fastapi import APIRouter
+
+from app.core.config import settings
+
+router = APIRouter(tags=["health"])
+
+
+@router.get("/health")
+def health() -> dict:
+    redis_ok = True
+    redis_error = None
+    try:
+        client = redis.Redis(
+            host=settings.redis_host,
+            port=settings.redis_port,
+            password=settings.redis_password or None,
+            db=settings.redis_db,
+            socket_timeout=2,
+        )
+        client.ping()
+    except Exception as exc:  # pragma: no cover - 运行期环境差异
+        redis_ok = False
+        redis_error = str(exc)
+
+    return {
+        "service": settings.app_name,
+        "status": "UP" if redis_ok else "DEGRADED",
+        "env": settings.env,
+        "redis": "UP" if redis_ok else "DOWN",
+        "redisError": redis_error,
+        "timestamp": int(time.time()),
+    }
+
+
+@router.get("/health/ready")
+def ready() -> dict:
+    return {"ready": True, "dataDir": settings.data_dir, "ocrProvider": settings.ocr_provider}

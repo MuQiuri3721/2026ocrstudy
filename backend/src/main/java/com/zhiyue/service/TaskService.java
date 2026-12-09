@@ -36,6 +36,8 @@ public class TaskService {
     private final DocPageMapper docPageMapper;
     private final StorageService storageService;
     private final AiClient aiClient;
+    /** 分段锁：同一幂等键的并发创建串行化，避免双击产生重复任务 */
+    private final Object[] createLocks = new Object[64];
 
     public TaskService(ParseTaskMapper taskMapper,
                        DocPageMapper docPageMapper,
@@ -45,6 +47,9 @@ public class TaskService {
         this.docPageMapper = docPageMapper;
         this.storageService = storageService;
         this.aiClient = aiClient;
+        for (int i = 0; i < createLocks.length; i++) {
+            createLocks[i] = new Object();
+        }
     }
 
     public TaskResponse create(Long userId, Long fileId, String subject, String pageRange) {
@@ -53,39 +58,42 @@ public class TaskService {
         String idempotentKey = sha256Hex(String.join(":",
                 file.getSha256(), String.valueOf(userId), subject, range, PIPELINE_VERSION));
 
-        ParseTask existing = taskMapper.selectOne(new LambdaQueryWrapper<ParseTask>()
-                .eq(ParseTask::getIdempotentKey, idempotentKey)
-                .ne(ParseTask::getStatus, TaskStatusMachine.FAILED)
-                .orderByDesc(ParseTask::getId)
-                .last("limit 1"));
-        if (existing != null) {
-            return toResponse(existing);
+        Object lock = createLocks[(idempotentKey.hashCode() & 0x7fffffff) % createLocks.length];
+        synchronized (lock) {
+            ParseTask existing = taskMapper.selectOne(new LambdaQueryWrapper<ParseTask>()
+                    .eq(ParseTask::getIdempotentKey, idempotentKey)
+                    .ne(ParseTask::getStatus, TaskStatusMachine.FAILED)
+                    .orderByDesc(ParseTask::getId)
+                    .last("limit 1"));
+            if (existing != null) {
+                return toResponse(existing);
+            }
+
+            ParseTask task = new ParseTask();
+            task.setTaskNo(newTaskNo());
+            task.setTraceId(MDC.get("traceId"));
+            task.setUserId(userId);
+            task.setFileId(fileId);
+            task.setSubject(subject);
+            task.setPageRange(range);
+            task.setStatus(TaskStatusMachine.CREATED);
+            task.setStage(TaskStatusMachine.CREATED);
+            task.setProgress(0);
+            task.setRetryCount(0);
+            task.setIdempotentKey(idempotentKey);
+            task.setPipelineVersion(PIPELINE_VERSION);
+            taskMapper.insert(task);
+
+            try {
+                dispatch(task, file, "full");
+            } catch (BizException ex) {
+                markFailed(task, ex.getMessage());
+                throw ex;
+            }
+
+            transition(task, TaskStatusMachine.QUEUED, TaskStatusMachine.QUEUED, 0, false);
+            return toResponse(task);
         }
-
-        ParseTask task = new ParseTask();
-        task.setTaskNo(newTaskNo());
-        task.setTraceId(MDC.get("traceId"));
-        task.setUserId(userId);
-        task.setFileId(fileId);
-        task.setSubject(subject);
-        task.setPageRange(range);
-        task.setStatus(TaskStatusMachine.CREATED);
-        task.setStage(TaskStatusMachine.CREATED);
-        task.setProgress(0);
-        task.setRetryCount(0);
-        task.setIdempotentKey(idempotentKey);
-        task.setPipelineVersion(PIPELINE_VERSION);
-        taskMapper.insert(task);
-
-        try {
-            dispatch(task, file, "full");
-        } catch (BizException ex) {
-            markFailed(task, ex.getMessage());
-            throw ex;
-        }
-
-        transition(task, TaskStatusMachine.QUEUED, TaskStatusMachine.QUEUED, 0, false);
-        return toResponse(task);
     }
 
     public Page<TaskResponse> list(int page, int size, String status) {

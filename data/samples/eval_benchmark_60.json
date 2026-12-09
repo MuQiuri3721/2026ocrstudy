@@ -1,0 +1,718 @@
+[
+  {
+    "id": "E001",
+    "type": "text",
+    "stem": "下面哪一组对象可以组成集合？",
+    "answer": "全体正整数",
+    "kp_code": "cnm_h001",
+    "adversarial": "none"
+  },
+  {
+    "id": "E002",
+    "type": "text",
+    "stem": "集合 {0，2，4，6} 中的偶数个数是多少？",
+    "answer": "4",
+    "kp_code": "cnm_h002",
+    "adversarial": "none"
+  },
+  {
+    "id": "E003",
+    "type": "text",
+    "stem": "用列举法写出小于 6 的正整数，元素有几个？",
+    "answer": "5",
+    "kp_code": "cnm_h003",
+    "adversarial": "none"
+  },
+  {
+    "id": "E004",
+    "type": "text",
+    "stem": "集合 {x | x 是小于 4 的正整数} 有几个元素？",
+    "answer": "3",
+    "kp_code": "cnm_h004",
+    "adversarial": "none"
+  },
+  {
+    "id": "E005",
+    "type": "text",
+    "stem": "按本图谱约定，自然数集含 0。集合 {−1，0，1，2} 中的自然数有几个？",
+    "answer": "3",
+    "kp_code": "cnm_h005",
+    "adversarial": "none"
+  },
+  {
+    "id": "E006",
+    "type": "text",
+    "stem": "集合 {1，2} 的子集共有多少个？",
+    "answer": "4",
+    "kp_code": "cnm_h006",
+    "adversarial": "none"
+  },
+  {
+    "id": "E007",
+    "type": "text",
+    "stem": "3 个元素的集合有多少个真子集？",
+    "answer": "7",
+    "kp_code": "cnm_h007",
+    "adversarial": "none"
+  },
+  {
+    "id": "E008",
+    "type": "text",
+    "stem": "A={1，2，3，4}，B={3，4，5}，A 与 B 的交集有几个元素？",
+    "answer": "2",
+    "kp_code": "cnm_h008",
+    "adversarial": "none"
+  },
+  {
+    "id": "E009",
+    "type": "text",
+    "stem": "A 有 3 个元素，B 有 3 个元素，交集有 2 个元素。并集有几个元素？",
+    "answer": "4",
+    "kp_code": "cnm_h009",
+    "adversarial": "none"
+  },
+  {
+    "id": "E010",
+    "type": "text",
+    "stem": "全集有 5 个元素，A 有 2 个元素。A 的补集有几个元素？",
+    "answer": "3",
+    "kp_code": "cnm_h010",
+    "adversarial": "none"
+  },
+  {
+    "id": "E011",
+    "type": "text",
+    "stem": "全集 8 个元素，A 有 5 个，B 有 4 个，A∩B 有 2 个。A∪B 有几个元素？",
+    "answer": "7",
+    "kp_code": "cnm_h011",
+    "adversarial": "none"
+  },
+  {
+    "id": "E012",
+    "type": "text",
+    "stem": "对实数 x，「x>2」是「x>0」的什么条件？",
+    "answer": "充分不必要条件",
+    "kp_code": "cnm_h012",
+    "adversarial": "none"
+  },
+  {
+    "id": "E013",
+    "type": "text",
+    "stem": "对实数 x，「x²=4」是「x=2 或 x=−2」的什么条件？",
+    "answer": "充要条件",
+    "kp_code": "cnm_h013",
+    "adversarial": "none"
+  },
+  {
+    "id": "E014",
+    "type": "text",
+    "stem": "命题「所有实数的平方都大于或等于 0」的量词是？",
+    "answer": "全称量词",
+    "kp_code": "cnm_h014",
+    "adversarial": "none"
+  },
+  {
+    "id": "E015",
+    "type": "text",
+    "stem": "「所有实数都大于 0」的否定是？",
+    "answer": "存在一个实数不大于 0",
+    "kp_code": "cnm_h015",
+    "adversarial": "none"
+  },
+  {
+    "id": "E016",
+    "type": "text",
+    "stem": "3<5 表示的关系是？",
+    "answer": "不等关系",
+    "kp_code": "cnm_h016",
+    "adversarial": "none"
+  },
+  {
+    "id": "E017",
+    "type": "text",
+    "stem": "不等式 x+3>5 的正整数解中，最小的一个是多少？",
+    "answer": "3",
+    "kp_code": "cnm_h017",
+    "adversarial": "none"
+  },
+  {
+    "id": "E018",
+    "type": "text",
+    "stem": "已知 a>b。a+4 与 b+4 比较，若 a+4 更大则回答 1，更小回答 −1，相等回答 0。",
+    "answer": "1",
+    "kp_code": "cnm_h018",
+    "adversarial": "none"
+  },
+  {
+    "id": "E019",
+    "type": "text",
+    "stem": "比较 2³ 与 3²：计算 2³−3²。",
+    "answer": "-1",
+    "kp_code": "cnm_h019",
+    "adversarial": "none"
+  },
+  {
+    "id": "E020",
+    "type": "text",
+    "stem": "不等式 1<x<5 的整数解有几个？",
+    "answer": "3",
+    "kp_code": "cnm_h020",
+    "adversarial": "none"
+  },
+  {
+    "id": "E021",
+    "type": "text",
+    "stem": "4 和 9 的算术平均数是多少？",
+    "answer": "13/2",
+    "kp_code": "cnm_h021",
+    "adversarial": "none"
+  },
+  {
+    "id": "E022",
+    "type": "text",
+    "stem": "正数 x、y 满足 x+y=10。xy 的最大值是多少？",
+    "answer": "25",
+    "kp_code": "cnm_h022",
+    "adversarial": "none"
+  },
+  {
+    "id": "E023",
+    "type": "text",
+    "stem": "方程 x²−5x+6=0 的较小实根是多少？",
+    "answer": "2",
+    "kp_code": "cnm_h023",
+    "adversarial": "none"
+  },
+  {
+    "id": "E024",
+    "type": "text",
+    "stem": "不等式 x²−5x+6<0 的整数解有几个？",
+    "answer": "0",
+    "kp_code": "cnm_h024",
+    "adversarial": "none"
+  },
+  {
+    "id": "E025",
+    "type": "text",
+    "stem": "对任意实数 x，x²+1≥k 恒成立。k 的最大值是多少？",
+    "answer": "1",
+    "kp_code": "cnm_h025",
+    "adversarial": "none"
+  },
+  {
+    "id": "E026",
+    "type": "text",
+    "stem": "每件利润 3 元，固定成本已收回。卖出件数 x 满足 3x>21 时才有超过 21 元的利润。x 的最小正整数是多少？",
+    "answer": "8",
+    "kp_code": "cnm_h026",
+    "adversarial": "none"
+  },
+  {
+    "id": "E027",
+    "type": "text",
+    "stem": "下面哪个对应是从实数集到实数集的函数？",
+    "answer": "每个 x 对应 x+1",
+    "kp_code": "cnm_h027",
+    "adversarial": "none"
+  },
+  {
+    "id": "E028",
+    "type": "text",
+    "stem": "f(x)=1/(x−2)。在 1，2，3 这三个数中，有几个在定义域内？",
+    "answer": "2",
+    "kp_code": "cnm_h028",
+    "adversarial": "none"
+  },
+  {
+    "id": "E029",
+    "type": "text",
+    "stem": "f(x)=x+1，x∈{0，1，2}。函数值中的最大值是多少？",
+    "answer": "3",
+    "kp_code": "cnm_h029",
+    "adversarial": "none"
+  },
+  {
+    "id": "E030",
+    "type": "text",
+    "stem": "表格中 x=1 时 y=4，x=2 时 y=7。这两个函数值的差 y(2)−y(1) 是多少？",
+    "answer": "3",
+    "kp_code": "cnm_h030",
+    "adversarial": "none"
+  },
+  {
+    "id": "E031",
+    "type": "text",
+    "stem": "x<0 时 f(x)=x+1，x≥0 时 f(x)=2x。求 f(−2)。",
+    "answer": "-1",
+    "kp_code": "cnm_h031",
+    "adversarial": "none"
+  },
+  {
+    "id": "E032",
+    "type": "text",
+    "stem": "f(x)=2x+1 在实数集上是？",
+    "answer": "增函数",
+    "kp_code": "cnm_h032",
+    "adversarial": "none"
+  },
+  {
+    "id": "E033",
+    "type": "text",
+    "stem": "f(x)=3x−1。取 x1=1，x2=4，计算 f(x2)−f(x1)。",
+    "answer": "9",
+    "kp_code": "cnm_h033",
+    "adversarial": "none"
+  },
+  {
+    "id": "E034",
+    "type": "text",
+    "stem": "f(x)=x²，x∈[−1，2]。最大值是多少？",
+    "answer": "4",
+    "kp_code": "cnm_h034",
+    "adversarial": "none"
+  },
+  {
+    "id": "E035",
+    "type": "text",
+    "stem": "f(x)=x² 是？",
+    "answer": "偶函数",
+    "kp_code": "cnm_h035",
+    "adversarial": "none"
+  },
+  {
+    "id": "E036",
+    "type": "text",
+    "stem": "偶函数 f(2)=7。f(−2) 是多少？",
+    "answer": "7",
+    "kp_code": "cnm_h036",
+    "adversarial": "none"
+  },
+  {
+    "id": "E037",
+    "type": "text",
+    "stem": "幂函数 y=x³，求 x=2 时的函数值。",
+    "answer": "8",
+    "kp_code": "cnm_h037",
+    "adversarial": "none"
+  },
+  {
+    "id": "E038",
+    "type": "text",
+    "stem": "每本笔记本 4 元，买 x 本的金额 f(x)=4x。买 6 本多少元？",
+    "answer": "24",
+    "kp_code": "cnm_h038",
+    "adversarial": "none"
+  },
+  {
+    "id": "E039",
+    "type": "text",
+    "stem": "计算 2 的 −3 次方。",
+    "answer": "1/8",
+    "kp_code": "cnm_h039",
+    "adversarial": "none"
+  },
+  {
+    "id": "E040",
+    "type": "text",
+    "stem": "计算 2³×2⁴。",
+    "answer": "128",
+    "kp_code": "cnm_h040",
+    "adversarial": "none"
+  },
+  {
+    "id": "E041",
+    "type": "layout",
+    "layout": "single_column",
+    "expected_questions": 3,
+    "lines": [
+      {
+        "text": "1. 左栏题目 1",
+        "x1": 50,
+        "y1": 100,
+        "x2": 450,
+        "y2": 160
+      },
+      {
+        "text": "2. 左栏题目 2",
+        "x1": 50,
+        "y1": 300,
+        "x2": 450,
+        "y2": 360
+      },
+      {
+        "text": "3. 左栏题目 3",
+        "x1": 50,
+        "y1": 500,
+        "x2": 450,
+        "y2": 560
+      }
+    ]
+  },
+  {
+    "id": "E042",
+    "type": "layout",
+    "layout": "double_column",
+    "expected_questions": 6,
+    "lines": [
+      {
+        "text": "1. 左栏题目 1",
+        "x1": 50,
+        "y1": 100,
+        "x2": 450,
+        "y2": 160
+      },
+      {
+        "text": "4. 右栏题目 4",
+        "x1": 550,
+        "y1": 100,
+        "x2": 950,
+        "y2": 160
+      },
+      {
+        "text": "2. 左栏题目 2",
+        "x1": 50,
+        "y1": 300,
+        "x2": 450,
+        "y2": 360
+      },
+      {
+        "text": "5. 右栏题目 5",
+        "x1": 550,
+        "y1": 300,
+        "x2": 950,
+        "y2": 360
+      },
+      {
+        "text": "3. 左栏题目 3",
+        "x1": 50,
+        "y1": 500,
+        "x2": 450,
+        "y2": 560
+      },
+      {
+        "text": "6. 右栏题目 6",
+        "x1": 550,
+        "y1": 500,
+        "x2": 950,
+        "y2": 560
+      }
+    ]
+  },
+  {
+    "id": "E043",
+    "type": "layout",
+    "layout": "single_column",
+    "expected_questions": 3,
+    "lines": [
+      {
+        "text": "1. 左栏题目 1",
+        "x1": 50,
+        "y1": 100,
+        "x2": 450,
+        "y2": 160
+      },
+      {
+        "text": "2. 左栏题目 2",
+        "x1": 50,
+        "y1": 300,
+        "x2": 450,
+        "y2": 360
+      },
+      {
+        "text": "3. 左栏题目 3",
+        "x1": 50,
+        "y1": 500,
+        "x2": 450,
+        "y2": 560
+      }
+    ]
+  },
+  {
+    "id": "E044",
+    "type": "layout",
+    "layout": "double_column",
+    "expected_questions": 6,
+    "lines": [
+      {
+        "text": "1. 左栏题目 1",
+        "x1": 50,
+        "y1": 100,
+        "x2": 450,
+        "y2": 160
+      },
+      {
+        "text": "4. 右栏题目 4",
+        "x1": 550,
+        "y1": 100,
+        "x2": 950,
+        "y2": 160
+      },
+      {
+        "text": "2. 左栏题目 2",
+        "x1": 50,
+        "y1": 300,
+        "x2": 450,
+        "y2": 360
+      },
+      {
+        "text": "5. 右栏题目 5",
+        "x1": 550,
+        "y1": 300,
+        "x2": 950,
+        "y2": 360
+      },
+      {
+        "text": "3. 左栏题目 3",
+        "x1": 50,
+        "y1": 500,
+        "x2": 450,
+        "y2": 560
+      },
+      {
+        "text": "6. 右栏题目 6",
+        "x1": 550,
+        "y1": 500,
+        "x2": 950,
+        "y2": 560
+      }
+    ]
+  },
+  {
+    "id": "E045",
+    "type": "layout",
+    "layout": "single_column",
+    "expected_questions": 3,
+    "lines": [
+      {
+        "text": "1. 左栏题目 1",
+        "x1": 50,
+        "y1": 100,
+        "x2": 450,
+        "y2": 160
+      },
+      {
+        "text": "2. 左栏题目 2",
+        "x1": 50,
+        "y1": 300,
+        "x2": 450,
+        "y2": 360
+      },
+      {
+        "text": "3. 左栏题目 3",
+        "x1": 50,
+        "y1": 500,
+        "x2": 450,
+        "y2": 560
+      }
+    ]
+  },
+  {
+    "id": "E046",
+    "type": "layout",
+    "layout": "double_column",
+    "expected_questions": 6,
+    "lines": [
+      {
+        "text": "1. 左栏题目 1",
+        "x1": 50,
+        "y1": 100,
+        "x2": 450,
+        "y2": 160
+      },
+      {
+        "text": "4. 右栏题目 4",
+        "x1": 550,
+        "y1": 100,
+        "x2": 950,
+        "y2": 160
+      },
+      {
+        "text": "2. 左栏题目 2",
+        "x1": 50,
+        "y1": 300,
+        "x2": 450,
+        "y2": 360
+      },
+      {
+        "text": "5. 右栏题目 5",
+        "x1": 550,
+        "y1": 300,
+        "x2": 950,
+        "y2": 360
+      },
+      {
+        "text": "3. 左栏题目 3",
+        "x1": 50,
+        "y1": 500,
+        "x2": 450,
+        "y2": 560
+      },
+      {
+        "text": "6. 右栏题目 6",
+        "x1": 550,
+        "y1": 500,
+        "x2": 950,
+        "y2": 560
+      }
+    ]
+  },
+  {
+    "id": "E047",
+    "type": "layout",
+    "layout": "single_column",
+    "expected_questions": 3,
+    "lines": [
+      {
+        "text": "1. 左栏题目 1",
+        "x1": 50,
+        "y1": 100,
+        "x2": 450,
+        "y2": 160
+      },
+      {
+        "text": "2. 左栏题目 2",
+        "x1": 50,
+        "y1": 300,
+        "x2": 450,
+        "y2": 360
+      },
+      {
+        "text": "3. 左栏题目 3",
+        "x1": 50,
+        "y1": 500,
+        "x2": 450,
+        "y2": 560
+      }
+    ]
+  },
+  {
+    "id": "E048",
+    "type": "layout",
+    "layout": "double_column",
+    "expected_questions": 6,
+    "lines": [
+      {
+        "text": "1. 左栏题目 1",
+        "x1": 50,
+        "y1": 100,
+        "x2": 450,
+        "y2": 160
+      },
+      {
+        "text": "4. 右栏题目 4",
+        "x1": 550,
+        "y1": 100,
+        "x2": 950,
+        "y2": 160
+      },
+      {
+        "text": "2. 左栏题目 2",
+        "x1": 50,
+        "y1": 300,
+        "x2": 450,
+        "y2": 360
+      },
+      {
+        "text": "5. 右栏题目 5",
+        "x1": 550,
+        "y1": 300,
+        "x2": 950,
+        "y2": 360
+      },
+      {
+        "text": "3. 左栏题目 3",
+        "x1": 50,
+        "y1": 500,
+        "x2": 450,
+        "y2": 560
+      },
+      {
+        "text": "6. 右栏题目 6",
+        "x1": 550,
+        "y1": 500,
+        "x2": 950,
+        "y2": 560
+      }
+    ]
+  },
+  {
+    "id": "E049",
+    "type": "mark",
+    "mark": "wrong",
+    "expected": "wrong"
+  },
+  {
+    "id": "E050",
+    "type": "mark",
+    "mark": "correct",
+    "expected": "correct"
+  },
+  {
+    "id": "E051",
+    "type": "mark",
+    "mark": "half",
+    "expected": "half"
+  },
+  {
+    "id": "E052",
+    "type": "mark",
+    "mark": "none",
+    "expected": "none"
+  },
+  {
+    "id": "E053",
+    "type": "mark",
+    "mark": "wrong",
+    "expected": "wrong"
+  },
+  {
+    "id": "E054",
+    "type": "mark",
+    "mark": "correct",
+    "expected": "correct"
+  },
+  {
+    "id": "E055",
+    "type": "mark",
+    "mark": "half",
+    "expected": "half"
+  },
+  {
+    "id": "E056",
+    "type": "mark",
+    "mark": "none",
+    "expected": "none"
+  },
+  {
+    "id": "E057",
+    "type": "text",
+    "stem": "下面哪一组对象可以组成集合？",
+    "answer": "全体正整数",
+    "kp_code": "cnm_h001",
+    "adversarial": "fake_id"
+  },
+  {
+    "id": "E058",
+    "type": "text",
+    "stem": "集合 {0，2，4，6} 中的偶数个数是多少？",
+    "answer": "4",
+    "kp_code": "cnm_h002",
+    "adversarial": "fake_id"
+  },
+  {
+    "id": "E059",
+    "type": "text",
+    "stem": "用列举法写出小于 6 的正整数，元素有几个？",
+    "answer": "5",
+    "kp_code": "cnm_h003",
+    "adversarial": "weak_support"
+  },
+  {
+    "id": "E060",
+    "type": "text",
+    "stem": "集合 {x | x 是小于 4 的正整数} 有几个元素？",
+    "answer": "3",
+    "kp_code": "cnm_h004",
+    "adversarial": "weak_support"
+  }
+]

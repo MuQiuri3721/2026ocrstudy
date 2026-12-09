@@ -36,7 +36,7 @@ class MarkResult:
     red_area: int
 
 
-def is_color_image(image: np.ndarray, saturation_threshold: int = 25, ratio_threshold: float = 0.005) -> bool:
+def is_color_image(image: np.ndarray, saturation_threshold: int = 25, ratio_threshold: float = 0.001) -> bool:
     """判断是否为彩色卷；黑白扫描件直接跳过红笔检测。"""
     hsv = cv2.cvtColor(image, cv2.COLOR_BGR2HSV)
     saturation = hsv[:, :, 1]

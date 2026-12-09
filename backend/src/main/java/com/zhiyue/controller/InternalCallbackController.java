@@ -37,7 +37,8 @@ public class InternalCallbackController {
     public ResponseEntity<Map<String, Object>> callback(
             @RequestBody byte[] body,
             @RequestHeader(value = "X-Timestamp", required = false) String timestamp,
-            @RequestHeader(value = "X-Sign", required = false) String sign) {
+            @RequestHeader(value = "X-Sign", required = false) String sign,
+            @RequestHeader(value = "X-Trace-Id", required = false) String traceId) {
 
         if (!aiClient.verify(timestamp, body, sign)) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("ok", false, "reason", "bad signature"));
@@ -62,7 +63,7 @@ public class InternalCallbackController {
             Map<String, Object> current;
             try {
                 current = jdbcTemplate.queryForMap(
-                        "SELECT id, status, retry_count FROM parse_task WHERE task_no=? AND deleted=0", taskNo);
+                        "SELECT id, status, retry_count, trace_id FROM parse_task WHERE task_no=? AND deleted=0", taskNo);
             } catch (Exception notFound) {
                 return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("ok", false, "reason", "task not found"));
             }
@@ -89,10 +90,13 @@ public class InternalCallbackController {
             int rows = jdbcTemplate.update(sql, status, stage, progress, errorMsg, taskNo);
 
             if (TaskStatusMachine.FAILED.equals(status)) {
+                String effectiveTrace = traceId != null && !traceId.isBlank()
+                        ? traceId
+                        : String.valueOf(current.get("trace_id"));
                 jdbcTemplate.update("""
                         INSERT INTO task_dead_letter (task_id, trace_id, stage, error_stack, retry_count)
                         VALUES (?, ?, ?, ?, ?)
-                        """, current.get("id"), null, stage, errorMsg, payloadRetry);
+                        """, current.get("id"), effectiveTrace, stage, errorMsg, payloadRetry);
             }
 
             log.info("callback applied: task={} status={} retry={} rows={}", taskNo, status, payloadRetry, rows);

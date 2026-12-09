@@ -1,0 +1,25 @@
+# 依赖与构建产物
+node_modules/
+dist/
+target/
+.venv/
+__pycache__/
+*.pyc
+*.class
+
+# 环境变量与密钥
+.env
+.env.local
+*.pem
+
+# 运行期数据
+data/uploads/
+data/knowledge/**/faiss.index
+logs/
+*.log
+
+# 编辑器与系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

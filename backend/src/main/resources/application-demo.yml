@@ -1,0 +1,29 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:zhiyue_demo;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema-demo-h2.sql
+      data-locations: file:../deploy/seed_demo.sql
+
+app:
+  jwt:
+    secret: demo_secret_32_bytes_long_1234567890
+    expire-hours: 72
+  ai:
+    base-url: http://localhost:8000
+    sign-secret: demo_hmac_secret
+  storage:
+    root: ./data/demo/uploads
+  mail:
+    enabled: false
+  task-guard:
+    enabled: false
+
+logging:
+  level:
+    com.zhiyue: INFO

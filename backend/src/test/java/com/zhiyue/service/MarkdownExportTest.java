@@ -1,0 +1,81 @@
+package com.zhiyue.service;
+
+import com.zhiyue.common.UserContext;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.context.ActiveProfiles;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+@SpringBootTest
+@ActiveProfiles("test")
+class MarkdownExportTest {
+
+    @Autowired
+    private ResultService resultService;
+
+    @Autowired
+    private JdbcTemplate jdbcTemplate;
+
+    @BeforeEach
+    void setUp() {
+        UserContext.set(1L, "alice");
+        jdbcTemplate.update("DELETE FROM variant_question");
+        jdbcTemplate.update("DELETE FROM question_analysis");
+        jdbcTemplate.update("DELETE FROM question_kp");
+        jdbcTemplate.update("DELETE FROM question");
+        jdbcTemplate.update("DELETE FROM parse_task");
+        jdbcTemplate.update("DELETE FROM kp_chunk");
+
+        jdbcTemplate.update("""
+                INSERT INTO parse_task
+                (task_no, trace_id, user_id, file_id, subject, page_range, status, stage,
+                 progress, retry_count, idempotent_key, pipeline_version, deleted)
+                VALUES ('T-MD-1', 'tr-md', 1, 1, 'math_high', '1-2', 'SUCCEEDED', 'SUCCEEDED',
+                        100, 0, 'key-md', 'v1', 0)
+                """);
+        long taskId = jdbcTemplate.queryForObject("SELECT id FROM parse_task WHERE task_no='T-MD-1'", Long.class);
+        jdbcTemplate.update("""
+                INSERT INTO question(user_id, task_id, page_id, qid, stem, answer_text, mark_type, score, full_score)
+                VALUES (1, ?, 1, 'Q1', '已知函数 $f(x)=x^2$', 'x=0', 'wrong', 0, 6)
+                """, taskId);
+        long questionId = jdbcTemplate.queryForObject("SELECT id FROM question WHERE qid='Q1'", Long.class);
+        jdbcTemplate.update("INSERT INTO question_kp(user_id, question_id, kp_code, confidence) VALUES (1, ?, 'HS-M-FUNC-001', 0.9)", questionId);
+        jdbcTemplate.update("""
+                INSERT INTO question_analysis(user_id, task_id, question_id, error_type, claims_json,
+                                              citations_json, root_cause_chain, min_support_sim, is_refused)
+                VALUES (1, ?, ?, '概念混淆', '[]', '[{"claim_id":"c1","chunk_codes":["CHK-0001"]}]',
+                        '[{"code":"HS-M-FUNC-001"}]', 0.8, 0)
+                """, taskId, questionId);
+        jdbcTemplate.update("""
+                INSERT INTO variant_question(user_id, task_id, question_id, kp_code, difficulty, stem, answer, explanation)
+                VALUES (1, ?, ?, 'HS-M-FUNC-001', 1.0, '变式题一', '答案', '解析')
+                """, taskId, questionId);
+        jdbcTemplate.update("""
+                INSERT INTO kp_chunk(chunk_code, kp_code, content, chunk_type)
+                VALUES ('CHK-0001', 'HS-M-FUNC-001', '函数是定义域到值域的对应关系。', 'definition')
+                """);
+    }
+
+    @AfterEach
+    void tearDown() {
+        UserContext.clear();
+    }
+
+    @Test
+    void markdownContainsAllSections() {
+        long taskId = jdbcTemplate.queryForObject("SELECT id FROM parse_task WHERE task_no='T-MD-1'", Long.class);
+        String markdown = resultService.exportMarkdown(taskId);
+
+        assertTrue(markdown.contains("# 知阅启思 · 研学报告"));
+        assertTrue(markdown.contains("Q1"));
+        assertTrue(markdown.contains("概念混淆"));
+        assertTrue(markdown.contains("变式 1"));
+        assertTrue(markdown.contains("CHK-0001"));
+        assertTrue(markdown.contains("## 三、关联知识卡片"));
+    }
+}

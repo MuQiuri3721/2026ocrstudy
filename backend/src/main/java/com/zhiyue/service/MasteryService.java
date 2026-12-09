@@ -1,0 +1,116 @@
+package com.zhiyue.service;
+
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.zhiyue.common.BizException;
+import com.zhiyue.common.UserContext;
+import com.zhiyue.dto.MasteryOverview;
+import com.zhiyue.dto.TrendPoint;
+import com.zhiyue.entity.KnowledgePoint;
+import com.zhiyue.entity.Mastery;
+import com.zhiyue.entity.MasterySnapshot;
+import com.zhiyue.mapper.KnowledgePointMapper;
+import com.zhiyue.mapper.MasteryMapper;
+import com.zhiyue.mapper.MasterySnapshotMapper;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+@Service
+public class MasteryService {
+
+    private final MasteryMapper masteryMapper;
+    private final MasterySnapshotMapper snapshotMapper;
+    private final KnowledgePointMapper knowledgePointMapper;
+    private final JdbcTemplate jdbcTemplate;
+
+    public MasteryService(MasteryMapper masteryMapper,
+                          MasterySnapshotMapper snapshotMapper,
+                          KnowledgePointMapper knowledgePointMapper,
+                          JdbcTemplate jdbcTemplate) {
+        this.masteryMapper = masteryMapper;
+        this.snapshotMapper = snapshotMapper;
+        this.knowledgePointMapper = knowledgePointMapper;
+        this.jdbcTemplate = jdbcTemplate;
+    }
+
+    public MasteryOverview overview() {
+        List<Mastery> records = masteryMapper.selectList(null);
+        Map<String, KnowledgePoint> points = loadPoints(records.stream().map(Mastery::getKpCode).toList());
+
+        int[] buckets = new int[4];
+        for (Mastery record : records) {
+            double score = record.getScore() == null ? 0 : record.getScore().doubleValue();
+            if (score < 0.4) {
+                buckets[0]++;
+            } else if (score < 0.6) {
+                buckets[1]++;
+            } else if (score < 0.8) {
+                buckets[2]++;
+            } else {
+                buckets[3]++;
+            }
+        }
+        List<MasteryOverview.Bucket> distribution = List.of(
+                new MasteryOverview.Bucket("0-0.4", buckets[0]),
+                new MasteryOverview.Bucket("0.4-0.6", buckets[1]),
+                new MasteryOverview.Bucket("0.6-0.8", buckets[2]),
+                new MasteryOverview.Bucket("0.8-1.0", buckets[3])
+        );
+
+        List<MasteryOverview.WeakPoint> weak = records.stream()
+                .map(record -> {
+                    KnowledgePoint point = points.get(record.getKpCode());
+                    double mastery = record.getScore() == null ? 0 : record.getScore().doubleValue();
+                    double weight = point == null || point.getExamWeight() == null
+                            ? 1.0 : point.getExamWeight().doubleValue();
+                    return new MasteryOverview.WeakPoint(record.getKpCode(),
+                            point == null ? record.getKpCode() : point.getName(),
+                            mastery, (1 - mastery) * weight);
+                })
+                .sorted(Comparator.comparingDouble(MasteryOverview.WeakPoint::priority).reversed())
+                .limit(5)
+                .toList();
+
+        Long userId = UserContext.getUserId();
+        List<Map<String, Object>> errorTypes = jdbcTemplate.queryForList("""
+                SELECT error_type AS type, COUNT(*) AS count
+                FROM question_analysis
+                WHERE user_id = ?
+                GROUP BY error_type
+                """, userId);
+
+        return new MasteryOverview(distribution, weak, errorTypes);
+    }
+
+    public List<TrendPoint> trend() {
+        List<MasterySnapshot> snapshots = snapshotMapper.selectList(new LambdaQueryWrapper<MasterySnapshot>()
+                .orderByAsc(MasterySnapshot::getCreatedAt)
+                .last("limit 200"));
+        Map<String, KnowledgePoint> points = loadPoints(snapshots.stream().map(MasterySnapshot::getKpCode).toList());
+
+        List<TrendPoint> result = new ArrayList<>();
+        for (MasterySnapshot snapshot : snapshots) {
+            KnowledgePoint point = points.get(snapshot.getKpCode());
+            result.add(new TrendPoint(snapshot.getKpCode(),
+                    point == null ? snapshot.getKpCode() : point.getName(),
+                    snapshot.getExamScore(), snapshot.getMasteryAfter(), snapshot.getCreatedAt()));
+        }
+        return result;
+    }
+
+    private Map<String, KnowledgePoint> loadPoints(List<String> codes) {
+        Map<String, KnowledgePoint> points = new HashMap<>();
+        if (codes.isEmpty()) {
+            return points;
+        }
+        knowledgePointMapper.selectList(new LambdaQueryWrapper<KnowledgePoint>()
+                        .in(KnowledgePoint::getCode, codes))
+                .forEach(point -> points.put(point.getCode(), point));
+        return points;
+    }
+}

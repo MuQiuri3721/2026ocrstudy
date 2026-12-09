@@ -82,3 +82,130 @@ CREATE TABLE IF NOT EXISTS task_dead_letter (
   resolved    INT DEFAULT 0,
   created_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE TABLE IF NOT EXISTS question (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT NOT NULL,
+  task_id BIGINT NOT NULL,
+  page_id BIGINT,
+  qid VARCHAR(20),
+  bbox VARCHAR(2000),
+  bbox_coord VARCHAR(12),
+  stem VARCHAR(4000),
+  original_stem VARCHAR(4000),
+  options VARCHAR(2000),
+  answer_text VARCHAR(2000),
+  original_answer VARCHAR(2000),
+  mark_type VARCHAR(20),
+  score DECIMAL(4,1),
+  full_score DECIMAL(4,1),
+  difficulty DECIMAL(3,2),
+  ocr_confidence DECIMAL(4,3),
+  needs_review INT DEFAULT 0,
+  is_reviewed INT DEFAULT 0,
+  reviewed_at TIMESTAMP,
+  source VARCHAR(20)
+);
+
+CREATE TABLE IF NOT EXISTS question_kp (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT NOT NULL,
+  question_id BIGINT NOT NULL,
+  kp_code VARCHAR(32),
+  confidence DECIMAL(4,3)
+);
+
+CREATE TABLE IF NOT EXISTS analysis_result (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT NOT NULL,
+  task_id BIGINT NOT NULL,
+  summary VARCHAR(4000),
+  weak_points VARCHAR(4000),
+  vlm_trigger_rate DECIMAL(5,4),
+  citation_violation_rate DECIMAL(5,4),
+  refusal_rate DECIMAL(5,4),
+  model VARCHAR(50),
+  prompt_ver VARCHAR(20),
+  token_in INT,
+  token_out INT,
+  created_at TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS question_analysis (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT NOT NULL,
+  task_id BIGINT NOT NULL,
+  question_id BIGINT NOT NULL,
+  error_type VARCHAR(32),
+  claims_json VARCHAR(4000),
+  citations_json VARCHAR(4000),
+  root_cause_chain VARCHAR(4000),
+  min_support_sim DECIMAL(4,3),
+  is_refused INT DEFAULT 0,
+  created_at TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS variant_question (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT NOT NULL,
+  task_id BIGINT NOT NULL,
+  question_id BIGINT NOT NULL,
+  kp_code VARCHAR(32),
+  difficulty DECIMAL(3,2),
+  stem VARCHAR(4000),
+  options VARCHAR(2000),
+  answer VARCHAR(2000),
+  explanation VARCHAR(4000),
+  created_at TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS kp_chunk (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  chunk_code VARCHAR(32),
+  kp_code VARCHAR(32),
+  content VARCHAR(4000),
+  chunk_type VARCHAR(20),
+  source VARCHAR(200)
+);
+
+CREATE TABLE IF NOT EXISTS kp_dependency (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  prerequisite_id VARCHAR(32),
+  topic_id VARCHAR(32),
+  edge_type VARCHAR(10)
+);
+
+CREATE TABLE IF NOT EXISTS mastery (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT NOT NULL,
+  kp_code VARCHAR(32),
+  score DECIMAL(4,3),
+  evidence DECIMAL(6,2),
+  evidence_status VARCHAR(20),
+  updated_at TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS mastery_snapshot (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT NOT NULL,
+  task_id BIGINT,
+  kp_code VARCHAR(32),
+  exam_score DECIMAL(4,3),
+  mastery_before DECIMAL(4,3),
+  mastery_after DECIMAL(4,3),
+  created_at TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS review_item (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT NOT NULL,
+  question_id BIGINT NOT NULL,
+  state VARCHAR(20),
+  stability DECIMAL(8,3),
+  difficulty DECIMAL(6,3),
+  due_at TIMESTAMP,
+  last_review TIMESTAMP,
+  last_rating INT,
+  reps INT DEFAULT 0,
+  lapses INT DEFAULT 0
+);

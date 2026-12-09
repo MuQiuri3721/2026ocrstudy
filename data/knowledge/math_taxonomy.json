@@ -1,0 +1,42 @@
+{
+  "subject": "math_high",
+  "version": "seed-1.0",
+  "source": "builtin-seed（可被 import_taxonomy.py 用 cn-math-taxonomy 全量 271 点覆盖）",
+  "points": [
+    {"code": "HS-M-FUNC-001", "name": "函数的概念与表示", "module": "函数", "stage": "必修", "exam_weight": 1.2, "prerequisites": []},
+    {"code": "HS-M-FUNC-002", "name": "函数的单调性", "module": "函数", "stage": "必修", "exam_weight": 1.4, "prerequisites": ["HS-M-FUNC-001"]},
+    {"code": "HS-M-FUNC-003", "name": "二次函数的图象与性质", "module": "函数", "stage": "必修", "exam_weight": 1.3, "prerequisites": ["HS-M-FUNC-002"]},
+
+    {"code": "HS-M-DER-001", "name": "导数的概念", "module": "导数", "stage": "选择性必修", "exam_weight": 1.3, "prerequisites": ["HS-M-FUNC-002"]},
+    {"code": "HS-M-DER-002", "name": "导数的运算", "module": "导数", "stage": "选择性必修", "exam_weight": 1.3, "prerequisites": ["HS-M-DER-001"]},
+    {"code": "HS-M-DER-003", "name": "导数与函数单调性", "module": "导数", "stage": "选择性必修", "exam_weight": 1.5, "prerequisites": ["HS-M-DER-002"]},
+
+    {"code": "HS-M-TRI-001", "name": "三角函数的定义与图象", "module": "三角函数", "stage": "必修", "exam_weight": 1.3, "prerequisites": ["HS-M-FUNC-001"]},
+    {"code": "HS-M-TRI-002", "name": "三角恒等变换", "module": "三角函数", "stage": "必修", "exam_weight": 1.3, "prerequisites": ["HS-M-TRI-001"]},
+    {"code": "HS-M-TRI-003", "name": "解三角形", "module": "三角函数", "stage": "必修", "exam_weight": 1.2, "prerequisites": ["HS-M-TRI-002"]},
+
+    {"code": "HS-M-SEQ-001", "name": "数列的概念", "module": "数列", "stage": "选择性必修", "exam_weight": 1.1, "prerequisites": ["HS-M-FUNC-001"]},
+    {"code": "HS-M-SEQ-002", "name": "等差数列", "module": "数列", "stage": "选择性必修", "exam_weight": 1.3, "prerequisites": ["HS-M-SEQ-001"]},
+    {"code": "HS-M-SEQ-003", "name": "等比数列", "module": "数列", "stage": "选择性必修", "exam_weight": 1.3, "prerequisites": ["HS-M-SEQ-002"]},
+
+    {"code": "HS-M-SOL-001", "name": "空间几何体与三视图", "module": "立体几何", "stage": "必修", "exam_weight": 1.1, "prerequisites": []},
+    {"code": "HS-M-SOL-002", "name": "线面平行与垂直", "module": "立体几何", "stage": "必修", "exam_weight": 1.3, "prerequisites": ["HS-M-SOL-001"]},
+    {"code": "HS-M-SOL-003", "name": "空间向量与立体几何", "module": "立体几何", "stage": "选择性必修", "exam_weight": 1.4, "prerequisites": ["HS-M-SOL-002", "HS-M-VEC-003"]},
+
+    {"code": "HS-M-ANA-001", "name": "直线的方程", "module": "解析几何", "stage": "选择性必修", "exam_weight": 1.1, "prerequisites": []},
+    {"code": "HS-M-ANA-002", "name": "圆的方程", "module": "解析几何", "stage": "选择性必修", "exam_weight": 1.2, "prerequisites": ["HS-M-ANA-001"]},
+    {"code": "HS-M-ANA-003", "name": "圆锥曲线", "module": "解析几何", "stage": "选择性必修", "exam_weight": 1.5, "prerequisites": ["HS-M-ANA-002"]},
+
+    {"code": "HS-M-PRO-001", "name": "计数原理", "module": "概率统计", "stage": "选择性必修", "exam_weight": 1.1, "prerequisites": []},
+    {"code": "HS-M-PRO-002", "name": "概率的基本性质", "module": "概率统计", "stage": "必修", "exam_weight": 1.2, "prerequisites": ["HS-M-PRO-001"]},
+    {"code": "HS-M-PRO-003", "name": "统计与抽样", "module": "概率统计", "stage": "必修", "exam_weight": 1.0, "prerequisites": ["HS-M-PRO-002"]},
+
+    {"code": "HS-M-VEC-001", "name": "平面向量的概念", "module": "向量", "stage": "必修", "exam_weight": 1.0, "prerequisites": []},
+    {"code": "HS-M-VEC-002", "name": "向量的线性运算", "module": "向量", "stage": "必修", "exam_weight": 1.2, "prerequisites": ["HS-M-VEC-001"]},
+    {"code": "HS-M-VEC-003", "name": "向量的数量积与应用", "module": "向量", "stage": "必修", "exam_weight": 1.3, "prerequisites": ["HS-M-VEC-002"]},
+
+    {"code": "HS-M-INE-001", "name": "不等式的性质", "module": "不等式", "stage": "必修", "exam_weight": 1.0, "prerequisites": []},
+    {"code": "HS-M-INE-002", "name": "一元二次不等式", "module": "不等式", "stage": "必修", "exam_weight": 1.2, "prerequisites": ["HS-M-INE-001", "HS-M-FUNC-003"]},
+    {"code": "HS-M-INE-003", "name": "基本不等式", "module": "不等式", "stage": "必修", "exam_weight": 1.2, "prerequisites": ["HS-M-INE-002"]}
+  ]
+}

@@ -1,0 +1,89 @@
+from __future__ import annotations
+
+import hashlib
+from pathlib import Path
+from typing import Protocol
+
+import numpy as np
+
+DEFAULT_DIM = 2048
+ONNX_DIM = 384
+
+
+class Embedder(Protocol):
+    dim: int
+
+    def encode(self, texts: list[str]) -> np.ndarray:
+        ...
+
+
+class HashingEmbedder:
+    """确定性字符 n-gram 哈希向量：无模型文件时用于离线测试与演示。
+
+    使用较大的哈希维度（2048）降低短文本的碰撞概率，保证知识点召回稳定。
+    """
+
+    def __init__(self, dim: int = DEFAULT_DIM) -> None:
+        self.dim = dim
+
+    def _encode_one(self, text: str) -> np.ndarray:
+        vector = np.zeros(self.dim, dtype=np.float32)
+        normalized = "".join(text.lower().split())
+        if not normalized:
+            return vector
+        for n in (1, 2, 3):
+            for index in range(len(normalized) - n + 1):
+                gram = normalized[index:index + n]
+                digest = hashlib.md5(gram.encode("utf-8")).hexdigest()
+                vector[int(digest[:8], 16) % self.dim] += 1.0
+        norm = float(np.linalg.norm(vector))
+        return vector / norm if norm > 0 else vector
+
+    def encode(self, texts: list[str]) -> np.ndarray:
+        if not texts:
+            return np.zeros((0, self.dim), dtype=np.float32)
+        return np.vstack([self._encode_one(text) for text in texts]).astype(np.float32)
+
+
+class OnnxEmbedder:
+    """bge-small-zh-v1.5 ONNX 推理；缺少模型或 tokenizer 时由工厂降级。"""
+
+    def __init__(self, model_path: str | Path, tokenizer_path: str | Path, dim: int = ONNX_DIM) -> None:
+        import onnxruntime as ort
+        from tokenizers import Tokenizer
+
+        self.dim = dim
+        self._session = ort.InferenceSession(str(model_path), providers=["CPUExecutionProvider"])
+        self._tokenizer = Tokenizer.from_file(str(tokenizer_path))
+        self._input_names = {item.name for item in self._session.get_inputs()}
+
+    def encode(self, texts: list[str]) -> np.ndarray:
+        if not texts:
+            return np.zeros((0, self.dim), dtype=np.float32)
+        encodings = self._tokenizer.encode_batch(texts)
+        max_len = max(len(item.ids) for item in encodings)
+        input_ids = np.zeros((len(texts), max_len), dtype=np.int64)
+        attention = np.zeros((len(texts), max_len), dtype=np.int64)
+        for row, encoding in enumerate(encodings):
+            length = len(encoding.ids)
+            input_ids[row, :length] = encoding.ids
+            attention[row, :length] = encoding.attention_mask
+
+        feeds = {"input_ids": input_ids, "attention_mask": attention}
+        if "token_type_ids" in self._input_names:
+            feeds["token_type_ids"] = np.zeros_like(input_ids)
+        outputs = self._session.run(None, feeds)
+        hidden = outputs[0]
+        mask = attention[..., None].astype(np.float32)
+        pooled = (hidden * mask).sum(axis=1) / np.clip(mask.sum(axis=1), 1e-6, None)
+        norms = np.linalg.norm(pooled, axis=1, keepdims=True)
+        return (pooled / np.clip(norms, 1e-6, None)).astype(np.float32)
+
+
+def get_embedder(model_path: str | Path | None = None, tokenizer_path: str | Path | None = None) -> Embedder:
+    if model_path and tokenizer_path and Path(model_path).exists() and Path(tokenizer_path).exists():
+        try:
+            return OnnxEmbedder(model_path, tokenizer_path)
+        except Exception:
+            return HashingEmbedder()
+    return HashingEmbedder()

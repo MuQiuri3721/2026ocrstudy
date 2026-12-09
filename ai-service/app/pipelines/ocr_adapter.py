@@ -138,9 +138,9 @@ class MockDemoAdapter:
 
     def __init__(self, blocks: list[OcrBlock] | None = None) -> None:
         self._blocks = blocks or [
-            OcrBlock("1. 已知函数 f(x)=x^2-4x+3，求单调递减区间。", (80, 120, 900, 200), 0.95),
-            OcrBlock("2. 求函数 g(x)=sin x 在 [0, 2π] 上的最大值。", (80, 260, 900, 340), 0.81),
-            OcrBlock("3. 解方程 log2(x-1)=3。", (80, 400, 900, 470), 0.58),
+            OcrBlock("1. 已知函数 f(x)=x^2-4x+3，求单调递减区间。", (80, 120, 900, 180), 0.95),
+            OcrBlock("2. 求函数 g(x)=sin x 在 [0, 2π] 上的最大值。", (80, 320, 900, 380), 0.81),
+            OcrBlock("3. 解方程 log2(x-1)=3。", (80, 520, 900, 580), 0.58),
         ]
 
     def parse(self, image_path: str) -> OcrResult:

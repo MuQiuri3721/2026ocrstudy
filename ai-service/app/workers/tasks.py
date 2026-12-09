@@ -6,11 +6,10 @@ import redis
 
 from app.core.callback import post_callback
 from app.core.config import settings
+from app.pipelines.orchestrator import get_default_pipeline
 from app.workers.celery_app import celery_app
 
 logger = logging.getLogger(__name__)
-
-STAGES = ["PARSING", "RETRIEVING", "GENERATING", "SUCCEEDED"]
 
 
 def _redis() -> redis.Redis:
@@ -41,25 +40,37 @@ def _notify(payload: dict, status: str, stage: str, progress: int, error_msg: st
             "status": status,
             "stage": stage,
             "progress": progress,
+            "retryCount": payload.get("retryCount", 0),
             "errorMsg": error_msg,
         },
         trace_id=payload.get("traceId"),
     )
 
 
+def _emit(payload: dict):
+    task_no = payload["taskNo"]
+
+    def emit(stage: str, progress: int) -> None:
+        _write_status(task_no, status=stage, stage=stage, progress=progress)
+        _notify(payload, stage, stage, progress)
+
+    return emit
+
+
 @celery_app.task(name="tasks.run_vision", bind=True, max_retries=3)
 def run_vision(self, payload: dict) -> dict:
-    """视觉阶段占位实现：第 2 周替换为 OpenCV + OCR 管线。"""
+    """视觉 + 生成完整流水线（mode=full）。"""
     task_no = payload["taskNo"]
     try:
-        for idx, stage in enumerate(STAGES):
-            progress = (idx + 1) * 25
-            _write_status(task_no, status=stage, stage=stage, progress=progress)
-            _notify(payload, stage, stage, progress)
-            time.sleep(0.2)
-        logger.info("vision pipeline done: %s", task_no)
-        return {"taskNo": task_no, "status": "SUCCEEDED"}
-    except Exception as exc:  # pragma: no cover - 骨架阶段仅兜底
+        result = get_default_pipeline().run(payload, _emit(payload))
+        final = "SUCCEEDED" if result.get("refused", 0) == 0 else "PARTIAL"
+        progress = 100 if final == "SUCCEEDED" else 90
+        _write_status(task_no, status=final, stage=final, progress=progress,
+                      layout=result.get("layout"), questions=result.get("questions"))
+        _notify(payload, final, final, progress)
+        logger.info("vision pipeline done: %s status=%s", task_no, final)
+        return {"taskNo": task_no, "status": final, "refused": result.get("refused", 0)}
+    except Exception as exc:  # pragma: no cover - 运行期兜底
         _write_status(task_no, status="FAILED", stage="FAILED", errorMsg=str(exc))
         _notify(payload, "FAILED", "FAILED", 0, str(exc))
         raise self.retry(exc=exc, countdown=2 ** self.request.retries)
@@ -67,16 +78,16 @@ def run_vision(self, payload: dict) -> dict:
 
 @celery_app.task(name="tasks.run_agent", bind=True, max_retries=3)
 def run_agent(self, payload: dict) -> dict:
-    """生成阶段占位实现：第 3 周替换为检索 + 双校验。"""
+    """仅重跑检索与生成（mode=agent_only）。"""
     task_no = payload["taskNo"]
     try:
-        for idx, stage in enumerate(["RETRIEVING", "GENERATING", "SUCCEEDED"]):
-            progress = 60 + (idx + 1) * 13
-            _write_status(task_no, status=stage, stage=stage, progress=min(progress, 100))
-            _notify(payload, stage, stage, min(progress, 100))
-            time.sleep(0.2)
-        logger.info("agent pipeline done: %s", task_no)
-        return {"taskNo": task_no, "status": "SUCCEEDED"}
+        result = get_default_pipeline().run(payload, _emit(payload))
+        final = "SUCCEEDED" if result.get("refused", 0) == 0 else "PARTIAL"
+        _write_status(task_no, status=final, stage=final, progress=100,
+                      layout=result.get("layout"), questions=result.get("questions"))
+        _notify(payload, final, final, 100)
+        logger.info("agent pipeline done: %s status=%s", task_no, final)
+        return {"taskNo": task_no, "status": final, "refused": result.get("refused", 0)}
     except Exception as exc:  # pragma: no cover
         _write_status(task_no, status="FAILED", stage="FAILED", errorMsg=str(exc))
         _notify(payload, "FAILED", "FAILED", 0, str(exc))

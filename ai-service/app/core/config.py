@@ -20,11 +20,15 @@ class Settings(BaseSettings):
     internal_sign_secret: str = "dev_secret_change_me"
     java_callback_url: str = "http://localhost:8080/internal/callback"
 
-    ocr_provider: str = "mock"
+    ocr_provider: str = "mock_demo"
     ocr_timeout_sec: int = 10
     vlm_timeout_sec: int = 8
     llm_timeout_sec: int = 15
     vlm_max_crops_per_task: int = 5
+
+    llm_base_url: str = ""
+    llm_api_key: str = ""
+    llm_model: str = "deepseek-chat"
 
     @property
     def redis_url(self) -> str:

@@ -1,0 +1,88 @@
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+
+from app.rag.embedder import Embedder, get_embedder
+
+
+@dataclass(frozen=True)
+class Chunk:
+    chunk_code: str
+    kp_code: str
+    content: str
+
+
+@dataclass(frozen=True)
+class RetrievedChunk:
+    chunk_code: str
+    kp_code: str
+    content: str
+    score: float
+
+
+def load_chunks(path: str | Path) -> list[Chunk]:
+    raw = json.loads(Path(path).read_text(encoding="utf-8"))
+    return [Chunk(item["chunk_code"], item["kp_code"], item["content"]) for item in raw]
+
+
+class ChunkIndex:
+    """只读知识卡片索引：优先 FAISS IndexFlatIP，缺少 faiss 时退化为 NumPy 余弦检索。"""
+
+    def __init__(self, chunks: list[Chunk], vectors: np.ndarray, embedder: Embedder) -> None:
+        self._chunks = chunks
+        self._vectors = vectors.astype(np.float32)
+        self._embedder = embedder
+        self._faiss_index = None
+
+    @classmethod
+    def build(cls, chunks: list[Chunk], embedder: Embedder | None = None) -> "ChunkIndex":
+        embedder = embedder or get_embedder()
+        vectors = embedder.encode([chunk.content for chunk in chunks])
+        return cls(chunks, vectors, embedder)
+
+    @classmethod
+    def load(cls, chunks_path: str | Path, vectors_path: str | Path | None = None,
+             embedder: Embedder | None = None) -> "ChunkIndex":
+        embedder = embedder or get_embedder()
+        chunks = load_chunks(chunks_path)
+        if vectors_path and Path(vectors_path).exists():
+            vectors = np.load(vectors_path)
+        else:
+            vectors = embedder.encode([chunk.content for chunk in chunks])
+        return cls(chunks, vectors, embedder)
+
+    def attach_faiss(self, index_path: str | Path) -> bool:
+        try:
+            import faiss
+
+            self._faiss_index = faiss.read_index(str(index_path))
+            return True
+        except Exception:
+            self._faiss_index = None
+            return False
+
+    def search(self, query: str, top_k: int = 20) -> list[RetrievedChunk]:
+        if not self._chunks:
+            return []
+        query_vector = self._embedder.encode([query]).astype(np.float32)
+        k = min(top_k, len(self._chunks))
+
+        if self._faiss_index is not None:
+            scores, indices = self._faiss_index.search(query_vector, k)
+            pairs = list(zip(indices[0].tolist(), scores[0].tolist()))
+        else:
+            scores = self._vectors @ query_vector[0]
+            order = np.argsort(-scores)[:k]
+            pairs = [(int(index), float(scores[index])) for index in order]
+
+        results: list[RetrievedChunk] = []
+        for index, score in pairs:
+            if index < 0 or index >= len(self._chunks):
+                continue
+            chunk = self._chunks[index]
+            results.append(RetrievedChunk(chunk.chunk_code, chunk.kp_code, chunk.content, float(score)))
+        return results

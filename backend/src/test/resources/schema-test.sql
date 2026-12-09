@@ -1,3 +1,14 @@
+CREATE TABLE IF NOT EXISTS sys_user (
+  id         BIGINT AUTO_INCREMENT PRIMARY KEY,
+  username   VARCHAR(50) NOT NULL UNIQUE,
+  password   VARCHAR(100) NOT NULL,
+  email      VARCHAR(100) NOT NULL UNIQUE,
+  nickname   VARCHAR(50),
+  status     INT DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
 CREATE TABLE IF NOT EXISTS file_record (
   id            BIGINT AUTO_INCREMENT PRIMARY KEY,
   user_id       BIGINT NOT NULL,
@@ -43,4 +54,31 @@ CREATE TABLE IF NOT EXISTS parse_task (
   created_at       TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at       TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   finished_at      TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS doc_page (
+  id                   BIGINT AUTO_INCREMENT PRIMARY KEY,
+  user_id              BIGINT NOT NULL,
+  task_id              BIGINT NOT NULL,
+  page_no              INT,
+  raw_image_path       VARCHAR(500),
+  processed_image_path VARCHAR(500),
+  layout_type          VARCHAR(20),
+  raw_width            INT,
+  raw_height           INT,
+  processed_width      INT,
+  processed_height     INT,
+  avg_confidence       DECIMAL(4,3)
+);
+
+CREATE TABLE IF NOT EXISTS task_dead_letter (
+  id          BIGINT AUTO_INCREMENT PRIMARY KEY,
+  task_id     BIGINT NOT NULL,
+  trace_id    VARCHAR(64),
+  stage       VARCHAR(20),
+  error_stack VARCHAR(2000),
+  payload     VARCHAR(2000),
+  retry_count INT DEFAULT 0,
+  resolved    INT DEFAULT 0,
+  created_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );

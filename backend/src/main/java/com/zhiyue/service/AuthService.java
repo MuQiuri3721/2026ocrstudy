@@ -10,13 +10,6 @@ import com.zhiyue.dto.UserProfile;
 import com.zhiyue.entity.SysUser;
 import com.zhiyue.mapper.SysUserMapper;
 import com.zhiyue.security.JwtService;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.ObjectProvider;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.data.redis.core.StringRedisTemplate;
-import org.springframework.mail.SimpleMailMessage;
-import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -27,59 +20,40 @@ import java.util.UUID;
 @Service
 public class AuthService {
 
-    private static final Logger log = LoggerFactory.getLogger(AuthService.class);
     private static final Duration CAPTCHA_TTL = Duration.ofMinutes(5);
     private static final Duration EMAIL_CODE_TTL = Duration.ofMinutes(10);
 
     private final SysUserMapper userMapper;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
-    private final StringRedisTemplate redis;
-    private final ObjectProvider<JavaMailSender> mailSenderProvider;
-    private final boolean mailEnabled;
-    private final String mailFrom;
+    private final VerificationCodeStore codeStore;
+    private final VerificationSender verificationSender;
     private final SecureRandom random = new SecureRandom();
 
     public AuthService(SysUserMapper userMapper,
                        PasswordEncoder passwordEncoder,
                        JwtService jwtService,
-                       StringRedisTemplate redis,
-                       ObjectProvider<JavaMailSender> mailSenderProvider,
-                       @Value("${app.mail.enabled:false}") boolean mailEnabled,
-                       @Value("${app.mail.from:}") String mailFrom) {
+                       VerificationCodeStore codeStore,
+                       VerificationSender verificationSender) {
         this.userMapper = userMapper;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
-        this.redis = redis;
-        this.mailSenderProvider = mailSenderProvider;
-        this.mailEnabled = mailEnabled;
-        this.mailFrom = mailFrom;
+        this.codeStore = codeStore;
+        this.verificationSender = verificationSender;
     }
 
     public CaptchaResponse newCaptcha() {
         int a = random.nextInt(9) + 1;
         int b = random.nextInt(9) + 1;
         String id = UUID.randomUUID().toString().replace("-", "");
-        redis.opsForValue().set("captcha:" + id, String.valueOf(a + b), CAPTCHA_TTL);
+        codeStore.put("captcha:" + id, String.valueOf(a + b), CAPTCHA_TTL);
         return new CaptchaResponse(id, a + " + " + b + " = ?");
     }
 
     public void sendEmailCode(String email) {
         String code = String.format("%06d", random.nextInt(1_000_000));
-        redis.opsForValue().set("email:code:" + email, code, EMAIL_CODE_TTL);
-        JavaMailSender sender = mailSenderProvider.getIfAvailable();
-        if (mailEnabled && sender != null && mailFrom != null && !mailFrom.isBlank()) {
-            SimpleMailMessage message = new SimpleMailMessage();
-            message.setFrom(mailFrom);
-            message.setTo(email);
-            message.setSubject("知阅启思注册验证码");
-            message.setText("您的验证码是 " + code + "，10 分钟内有效。");
-            sender.send(message);
-            log.info("email code sent to {}", email);
-        } else {
-            // 开发环境不外发邮件，验证码只写日志，便于本地联调
-            log.info("dev mode: email code for {} is {}", email, code);
-        }
+        codeStore.put("email:code:" + email, code, EMAIL_CODE_TTL);
+        verificationSender.send(email, code);
     }
 
     public AuthResponse register(RegisterRequest request) {
@@ -132,25 +106,25 @@ public class AuthService {
 
     private void verifyCaptcha(String captchaId, String captchaCode) {
         String key = "captcha:" + captchaId;
-        String expected = redis.opsForValue().get(key);
+        String expected = codeStore.get(key);
         if (expected == null) {
             throw new BizException("验证码已过期");
         }
         if (!expected.equals(captchaCode.trim())) {
             throw new BizException("图形验证码错误");
         }
-        redis.delete(key);
+        codeStore.delete(key);
     }
 
     private void verifyEmailCode(String email, String code) {
         String key = "email:code:" + email;
-        String expected = redis.opsForValue().get(key);
+        String expected = codeStore.get(key);
         if (expected == null) {
             throw new BizException("邮箱验证码已过期");
         }
         if (!expected.equals(code.trim())) {
             throw new BizException("邮箱验证码错误");
         }
-        redis.delete(key);
+        codeStore.delete(key);
     }
 }

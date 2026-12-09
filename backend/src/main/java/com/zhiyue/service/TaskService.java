@@ -1,12 +1,16 @@
 package com.zhiyue.service;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.zhiyue.common.BizException;
-import com.zhiyue.common.UserContext;
+import com.zhiyue.dto.PageView;
+import com.zhiyue.dto.TaskDetailResponse;
 import com.zhiyue.dto.TaskResponse;
+import com.zhiyue.entity.DocPage;
 import com.zhiyue.entity.FileRecord;
 import com.zhiyue.entity.ParseTask;
+import com.zhiyue.mapper.DocPageMapper;
 import com.zhiyue.mapper.ParseTaskMapper;
 import org.slf4j.MDC;
 import org.springframework.stereotype.Service;
@@ -17,6 +21,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.HexFormat;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -28,11 +33,16 @@ public class TaskService {
     private static final String DEFAULT_PAGE_RANGE = "1-10";
 
     private final ParseTaskMapper taskMapper;
+    private final DocPageMapper docPageMapper;
     private final StorageService storageService;
     private final AiClient aiClient;
 
-    public TaskService(ParseTaskMapper taskMapper, StorageService storageService, AiClient aiClient) {
+    public TaskService(ParseTaskMapper taskMapper,
+                       DocPageMapper docPageMapper,
+                       StorageService storageService,
+                       AiClient aiClient) {
         this.taskMapper = taskMapper;
+        this.docPageMapper = docPageMapper;
         this.storageService = storageService;
         this.aiClient = aiClient;
     }
@@ -45,7 +55,7 @@ public class TaskService {
 
         ParseTask existing = taskMapper.selectOne(new LambdaQueryWrapper<ParseTask>()
                 .eq(ParseTask::getIdempotentKey, idempotentKey)
-                .ne(ParseTask::getStatus, "FAILED")
+                .ne(ParseTask::getStatus, TaskStatusMachine.FAILED)
                 .orderByDesc(ParseTask::getId)
                 .last("limit 1"));
         if (existing != null) {
@@ -59,38 +69,22 @@ public class TaskService {
         task.setFileId(fileId);
         task.setSubject(subject);
         task.setPageRange(range);
-        task.setStatus("CREATED");
-        task.setStage("CREATED");
+        task.setStatus(TaskStatusMachine.CREATED);
+        task.setStage(TaskStatusMachine.CREATED);
         task.setProgress(0);
         task.setRetryCount(0);
         task.setIdempotentKey(idempotentKey);
         task.setPipelineVersion(PIPELINE_VERSION);
         taskMapper.insert(task);
 
-        Map<String, Object> payload = new HashMap<>();
-        payload.put("taskNo", task.getTaskNo());
-        payload.put("traceId", task.getTraceId());
-        payload.put("userId", userId);
-        payload.put("fileId", fileId);
-        payload.put("filePath", "uploads/" + file.getStoragePath());
-        payload.put("subject", subject);
-        payload.put("pageRange", range);
-
         try {
-            aiClient.submit(payload);
+            dispatch(task, file, "full");
         } catch (BizException ex) {
-            markFailed(task.getId(), ex.getMessage());
+            markFailed(task, ex.getMessage());
             throw ex;
         }
 
-        ParseTask update = new ParseTask();
-        update.setId(task.getId());
-        update.setStatus("QUEUED");
-        update.setStage("QUEUED");
-        update.setProgress(0);
-        taskMapper.updateById(update);
-        task.setStatus("QUEUED");
-        task.setStage("QUEUED");
+        transition(task, TaskStatusMachine.QUEUED, TaskStatusMachine.QUEUED, 0, false);
         return toResponse(task);
     }
 
@@ -107,30 +101,150 @@ public class TaskService {
         return response;
     }
 
-    public TaskResponse detail(Long id) {
-        ParseTask task = taskMapper.selectById(id);
-        if (task == null) {
-            throw new BizException(404, "任务不存在");
+    public TaskDetailResponse detail(Long id) {
+        ParseTask task = requireTask(id);
+        List<PageView> pages = docPageMapper.selectList(new LambdaQueryWrapper<DocPage>()
+                        .eq(DocPage::getTaskId, id)
+                        .orderByAsc(DocPage::getPageNo))
+                .stream()
+                .map(p -> new PageView(p.getPageNo(), p.getRawImagePath(), p.getProcessedImagePath(),
+                        p.getLayoutType(), p.getRawWidth(), p.getRawHeight(),
+                        p.getProcessedWidth(), p.getProcessedHeight(),
+                        p.getAvgConfidence() == null ? null : p.getAvgConfidence().doubleValue()))
+                .toList();
+        return new TaskDetailResponse(task.getId(), task.getTaskNo(), task.getStatus(), task.getStage(),
+                task.getProgress(), task.getFileId(), task.getSubject(), task.getPageRange(),
+                task.getErrorMsg(), task.getRetryCount(), task.getCreatedAt(), task.getUpdatedAt(),
+                task.getFinishedAt(), pages);
+    }
+
+    public TaskResponse retry(Long id) {
+        ParseTask task = requireTask(id);
+        String status = task.getStatus();
+        String mode;
+        if (TaskStatusMachine.FAILED.equals(status)) {
+            mode = "full";
+        } else if (TaskStatusMachine.PARTIAL.equals(status)) {
+            mode = "agent_only";
+        } else {
+            throw new BizException("仅 FAILED 或 PARTIAL 任务可重试");
+        }
+        TaskStatusMachine.assertTransit(status, TaskStatusMachine.QUEUED);
+
+        int retryCount = task.getRetryCount() == null ? 0 : task.getRetryCount();
+        applyStatus(task, TaskStatusMachine.QUEUED, TaskStatusMachine.QUEUED, 0, retryCount + 1, true);
+
+        FileRecord file = storageService.requireOwned(task.getFileId());
+        try {
+            dispatch(task, file, mode);
+        } catch (BizException ex) {
+            markFailed(task, ex.getMessage());
+            throw ex;
+        }
+        return toResponse(task);
+    }
+
+    public TaskResponse reanalyze(Long id) {
+        ParseTask task = requireTask(id);
+        String status = task.getStatus();
+        if (!TaskStatusMachine.SUCCEEDED.equals(status) && !TaskStatusMachine.PARTIAL.equals(status)) {
+            throw new BizException("仅 SUCCEEDED 或 PARTIAL 任务可重新归因");
+        }
+        TaskStatusMachine.assertTransit(status, TaskStatusMachine.RETRIEVING);
+
+        int retryCount = task.getRetryCount() == null ? 0 : task.getRetryCount();
+        applyStatus(task, TaskStatusMachine.RETRIEVING, TaskStatusMachine.RETRIEVING, 50,
+                retryCount + 1, true);
+
+        FileRecord file = storageService.requireOwned(task.getFileId());
+        try {
+            dispatch(task, file, "agent_only");
+        } catch (BizException ex) {
+            markFailed(task, ex.getMessage());
+            throw ex;
         }
         return toResponse(task);
     }
 
     public void delete(Long id) {
+        ParseTask task = requireTask(id);
+        taskMapper.deleteById(task.getId());
+    }
+
+    private void dispatch(ParseTask task, FileRecord file, String mode) {
+        Map<String, Object> payload = new HashMap<>();
+        payload.put("taskNo", task.getTaskNo());
+        payload.put("traceId", task.getTraceId());
+        payload.put("userId", task.getUserId());
+        payload.put("fileId", task.getFileId());
+        payload.put("filePath", "uploads/" + file.getStoragePath());
+        payload.put("subject", task.getSubject());
+        payload.put("pageRange", task.getPageRange());
+        payload.put("retryCount", task.getRetryCount());
+        aiClient.submit(payload, mode);
+    }
+
+    private ParseTask requireTask(Long id) {
         ParseTask task = taskMapper.selectById(id);
         if (task == null) {
             throw new BizException(404, "任务不存在");
         }
-        taskMapper.deleteById(id);
+        return task;
     }
 
-    private void markFailed(Long id, String message) {
-        ParseTask update = new ParseTask();
-        update.setId(id);
-        update.setStatus("FAILED");
-        update.setStage("FAILED");
-        update.setErrorMsg(message != null && message.length() > 480 ? message.substring(0, 480) : message);
-        update.setFinishedAt(LocalDateTime.now());
-        taskMapper.updateById(update);
+    private void transition(ParseTask task, String to, String stage, int progress, boolean clearError) {
+        TaskStatusMachine.assertTransit(task.getStatus(), to);
+        LambdaUpdateWrapper<ParseTask> update = new LambdaUpdateWrapper<ParseTask>()
+                .eq(ParseTask::getId, task.getId())
+                .set(ParseTask::getStatus, to)
+                .set(ParseTask::getStage, stage)
+                .set(ParseTask::getProgress, progress);
+        if (clearError) {
+            update.set(ParseTask::getErrorMsg, null).set(ParseTask::getFinishedAt, null);
+        }
+        if (TaskStatusMachine.SUCCEEDED.equals(to) || TaskStatusMachine.FAILED.equals(to)) {
+            update.set(ParseTask::getFinishedAt, LocalDateTime.now());
+        }
+        taskMapper.update(null, update);
+        task.setStatus(to);
+        task.setStage(stage);
+        task.setProgress(progress);
+    }
+
+    private void applyStatus(ParseTask task, String to, String stage, int progress,
+                             int retryCount, boolean clearError) {
+        TaskStatusMachine.assertTransit(task.getStatus(), to);
+        LambdaUpdateWrapper<ParseTask> update = new LambdaUpdateWrapper<ParseTask>()
+                .eq(ParseTask::getId, task.getId())
+                .set(ParseTask::getStatus, to)
+                .set(ParseTask::getStage, stage)
+                .set(ParseTask::getProgress, progress)
+                .set(ParseTask::getRetryCount, retryCount);
+        if (clearError) {
+            update.set(ParseTask::getErrorMsg, null).set(ParseTask::getFinishedAt, null);
+        }
+        taskMapper.update(null, update);
+        task.setStatus(to);
+        task.setStage(stage);
+        task.setProgress(progress);
+        task.setRetryCount(retryCount);
+        task.setErrorMsg(null);
+    }
+
+    private void markFailed(ParseTask task, String message) {
+        if (TaskStatusMachine.FAILED.equals(task.getStatus())) {
+            return;
+        }
+        String msg = message != null && message.length() > 480 ? message.substring(0, 480) : message;
+        LambdaUpdateWrapper<ParseTask> update = new LambdaUpdateWrapper<ParseTask>()
+                .eq(ParseTask::getId, task.getId())
+                .set(ParseTask::getStatus, TaskStatusMachine.FAILED)
+                .set(ParseTask::getStage, TaskStatusMachine.FAILED)
+                .set(ParseTask::getErrorMsg, msg)
+                .set(ParseTask::getFinishedAt, LocalDateTime.now());
+        taskMapper.update(null, update);
+        task.setStatus(TaskStatusMachine.FAILED);
+        task.setErrorMsg(msg);
     }
 
     private TaskResponse toResponse(ParseTask task) {

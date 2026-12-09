@@ -5,6 +5,7 @@ import com.zhiyue.common.ApiResponse;
 import com.zhiyue.common.BizException;
 import com.zhiyue.common.UserContext;
 import com.zhiyue.dto.CreateTaskRequest;
+import com.zhiyue.dto.TaskDetailResponse;
 import com.zhiyue.dto.TaskResponse;
 import com.zhiyue.service.TaskService;
 import jakarta.validation.Valid;
@@ -42,9 +43,21 @@ public class TaskController {
     }
 
     @GetMapping("/{id}")
-    public ApiResponse<TaskResponse> detail(@PathVariable Long id) {
+    public ApiResponse<TaskDetailResponse> detail(@PathVariable Long id) {
         requireLogin();
         return ApiResponse.ok(taskService.detail(id));
+    }
+
+    @PostMapping("/{id}/retry")
+    public ApiResponse<TaskResponse> retry(@PathVariable Long id) {
+        requireLogin();
+        return ApiResponse.ok(taskService.retry(id));
+    }
+
+    @PostMapping("/{id}/reanalyze")
+    public ApiResponse<TaskResponse> reanalyze(@PathVariable Long id) {
+        requireLogin();
+        return ApiResponse.ok(taskService.reanalyze(id));
     }
 
     @DeleteMapping("/{id}")

@@ -30,8 +30,14 @@ public class AiClient {
     }
 
     public void submit(Map<String, Object> payload) {
+        submit(payload, "full");
+    }
+
+    public void submit(Map<String, Object> payload, String mode) {
         try {
-            byte[] body = objectMapper.writeValueAsBytes(payload);
+            Map<String, Object> bodyMap = new java.util.HashMap<>(payload);
+            bodyMap.put("mode", mode);
+            byte[] body = objectMapper.writeValueAsBytes(bodyMap);
             String timestamp = String.valueOf(Instant.now().getEpochSecond());
             String sign = hmacHex(timestamp + "\n", body);
 

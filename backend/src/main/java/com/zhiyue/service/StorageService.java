@@ -1,5 +1,8 @@
 package com.zhiyue.service;
 
+import com.drew.imaging.ImageMetadataReader;
+import com.drew.metadata.Metadata;
+import com.drew.metadata.exif.ExifIFD0Directory;
 import com.zhiyue.common.BizException;
 import com.zhiyue.entity.FileRecord;
 import com.zhiyue.mapper.FileRecordMapper;
@@ -9,15 +12,16 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
+import javax.imageio.ImageIO;
+import java.awt.geom.AffineTransform;
+import java.awt.image.AffineTransformOp;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.security.DigestInputStream;
 import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.time.YearMonth;
 import java.util.HexFormat;
 import java.util.UUID;
@@ -45,34 +49,37 @@ public class StorageService {
             throw new BizException("文件超过 20 MB");
         }
 
-        String ext = detectExt(file);
+        byte[] bytes;
+        try {
+            bytes = file.getBytes();
+        } catch (IOException ex) {
+            throw new BizException("文件读取失败");
+        }
+
+        String ext = detectExt(bytes);
         String mime = switch (ext) {
-            case "jpg", "jpeg" -> "image/jpeg";
+            case "jpg" -> "image/jpeg";
             case "png" -> "image/png";
             default -> "application/pdf";
         };
-        String normalizedExt = "jpeg".equals(ext) ? "jpg" : ext;
 
         String month = YearMonth.now().toString();
-        String fileName = UUID.randomUUID().toString().replace("-", "") + "." + normalizedExt;
+        String fileName = UUID.randomUUID().toString().replace("-", "") + "." + ext;
         Path dir = root.resolve(month);
         Path target = dir.resolve(fileName);
 
-        MessageDigest digest;
         try {
-            digest = MessageDigest.getInstance("SHA-256");
             Files.createDirectories(dir);
-            try (InputStream in = file.getInputStream();
-                 DigestInputStream dis = new DigestInputStream(in, digest);
-                 OutputStream out = Files.newOutputStream(target)) {
-                dis.transferTo(out);
+            if ("pdf".equals(ext)) {
+                Files.write(target, bytes);
+            } else {
+                writeReEncodedImage(bytes, target, ext);
             }
-        } catch (IOException | NoSuchAlgorithmException ex) {
+        } catch (IOException ex) {
             throw new BizException("文件写入失败: " + ex.getMessage());
         }
 
-        String sha256 = HexFormat.of().formatHex(digest.digest());
-        int pages = countPages(target, normalizedExt);
+        int pages = countPages(target, ext);
         if (pages > MAX_PAGES) {
             deleteQuietly(target);
             throw new BizException("PDF 页数超过 50 页");
@@ -82,11 +89,11 @@ public class StorageService {
         record.setUserId(userId);
         record.setOriginalName(file.getOriginalFilename());
         record.setStoragePath(month + "/" + fileName);
-        record.setExt(normalizedExt);
+        record.setExt(ext);
         record.setMime(mime);
-        record.setSize(file.getSize());
+        record.setSize((long) bytes.length);
         record.setPageCount(pages);
-        record.setSha256(sha256);
+        record.setSha256(sha256Hex(bytes));
         fileRecordMapper.insert(record);
         return record;
     }
@@ -97,6 +104,67 @@ public class StorageService {
             throw new BizException(404, "文件不存在");
         }
         return record;
+    }
+
+    /**
+     * 用 ImageIO 重新编码，剥离 EXIF 等隐私元数据；同时按 EXIF Orientation 摆正方向，
+     * 避免手机竖拍照片重编码后变横。
+     */
+    private void writeReEncodedImage(byte[] bytes, Path target, String ext) throws IOException {
+        BufferedImage image = ImageIO.read(new ByteArrayInputStream(bytes));
+        if (image == null) {
+            throw new BizException("图片解析失败，文件可能已损坏");
+        }
+        BufferedImage oriented = rotateByOrientation(image, readOrientation(bytes));
+        BufferedImage output = oriented;
+        String format = ext;
+        if ("jpg".equals(ext) && oriented.getType() != BufferedImage.TYPE_INT_RGB) {
+            output = new BufferedImage(oriented.getWidth(), oriented.getHeight(), BufferedImage.TYPE_INT_RGB);
+            output.getGraphics().drawImage(oriented, 0, 0, java.awt.Color.WHITE, null);
+        }
+        if (!ImageIO.write(output, format, target.toFile())) {
+            throw new BizException("图片编码失败");
+        }
+    }
+
+    private int readOrientation(byte[] bytes) {
+        try {
+            Metadata metadata = ImageMetadataReader.readMetadata(new ByteArrayInputStream(bytes));
+            ExifIFD0Directory directory = metadata.getFirstDirectoryOfType(ExifIFD0Directory.class);
+            if (directory != null && directory.containsTag(ExifIFD0Directory.TAG_ORIENTATION)) {
+                return directory.getInt(ExifIFD0Directory.TAG_ORIENTATION);
+            }
+        } catch (Exception ignored) {
+            // PNG 或无 EXIF 的图片按默认方向处理
+        }
+        return 1;
+    }
+
+    private BufferedImage rotateByOrientation(BufferedImage image, int orientation) {
+        int degrees = switch (orientation) {
+            case 3 -> 180;
+            case 6 -> 90;
+            case 8 -> 270;
+            default -> 0;
+        };
+        if (degrees == 0) {
+            return image;
+        }
+        double radians = Math.toRadians(degrees);
+        int width = image.getWidth();
+        int height = image.getHeight();
+        int newWidth = (degrees == 90 || degrees == 270) ? height : width;
+        int newHeight = (degrees == 90 || degrees == 270) ? width : height;
+
+        AffineTransform transform = new AffineTransform();
+        transform.translate(newWidth / 2.0, newHeight / 2.0);
+        transform.rotate(radians);
+        transform.translate(-width / 2.0, -height / 2.0);
+
+        BufferedImage rotated = new BufferedImage(newWidth, newHeight, image.getType() == 0
+                ? BufferedImage.TYPE_INT_RGB : image.getType());
+        AffineTransformOp op = new AffineTransformOp(transform, AffineTransformOp.TYPE_BILINEAR);
+        return op.filter(image, rotated);
     }
 
     private int countPages(Path file, String ext) {
@@ -111,15 +179,9 @@ public class StorageService {
         }
     }
 
-    private String detectExt(MultipartFile file) {
-        byte[] head = new byte[8];
-        try (InputStream in = file.getInputStream()) {
-            int read = in.read(head);
-            if (read < 4) {
-                throw new BizException("无法识别的文件类型");
-            }
-        } catch (IOException ex) {
-            throw new BizException("文件读取失败");
+    private String detectExt(byte[] head) {
+        if (head.length < 4) {
+            throw new BizException("无法识别的文件类型");
         }
         if ((head[0] & 0xFF) == 0xFF && (head[1] & 0xFF) == 0xD8 && (head[2] & 0xFF) == 0xFF) {
             return "jpg";
@@ -131,6 +193,15 @@ public class StorageService {
             return "pdf";
         }
         throw new BizException("仅支持 JPG / PNG / PDF");
+    }
+
+    private String sha256Hex(byte[] bytes) {
+        try {
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            return HexFormat.of().formatHex(digest.digest(bytes));
+        } catch (Exception ex) {
+            throw new IllegalStateException("SHA-256 计算失败", ex);
+        }
     }
 
     private void deleteQuietly(Path path) {

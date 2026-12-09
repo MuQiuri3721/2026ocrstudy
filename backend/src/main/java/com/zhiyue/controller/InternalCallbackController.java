@@ -3,6 +3,7 @@ package com.zhiyue.controller;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.zhiyue.service.AiClient;
+import com.zhiyue.service.TaskStatusMachine;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -48,21 +49,54 @@ public class InternalCallbackController {
             String status = node.path("status").asText("RUNNING");
             String stage = node.path("stage").asText(status);
             int progress = node.path("progress").asInt(0);
-            String errorMsg = node.path("errorMsg").asText(null);
+            int payloadRetry = node.path("retryCount").asInt(0);
+            String errorMsg = node.hasNonNull("errorMsg") ? node.get("errorMsg").asText() : null;
 
             if (taskNo.isBlank()) {
                 return ResponseEntity.badRequest().body(Map.of("ok", false, "reason", "taskNo required"));
             }
+            if (!TaskStatusMachine.ALL.contains(status)) {
+                return ResponseEntity.badRequest().body(Map.of("ok", false, "reason", "unknown status"));
+            }
 
-            boolean terminal = "SUCCEEDED".equals(status) || "FAILED".equals(status);
+            Map<String, Object> current;
+            try {
+                current = jdbcTemplate.queryForMap(
+                        "SELECT id, status, retry_count FROM parse_task WHERE task_no=? AND deleted=0", taskNo);
+            } catch (Exception notFound) {
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("ok", false, "reason", "task not found"));
+            }
+
+            String currentStatus = String.valueOf(current.get("status"));
+            int currentRetry = ((Number) current.get("retry_count")).intValue();
+
+            // 幂等去重：taskNo + stage + retry_count；同轮次内状态只能前进，不能回退或重放
+            if (payloadRetry < currentRetry) {
+                return ResponseEntity.ok(Map.of("ok", true, "applied", false, "reason", "stale retry"));
+            }
+            if (payloadRetry == currentRetry
+                    && TaskStatusMachine.rank(status) <= TaskStatusMachine.rank(currentStatus)) {
+                return ResponseEntity.ok(Map.of("ok", true, "applied", false, "reason", "duplicate"));
+            }
+
+            boolean terminal = TaskStatusMachine.SUCCEEDED.equals(status)
+                    || TaskStatusMachine.FAILED.equals(status);
             String sql = terminal
                     ? "UPDATE parse_task SET status=?, stage=?, progress=?, error_msg=?, updated_at=NOW(), finished_at=NOW() "
-                      + "WHERE task_no=? AND deleted=0 AND status<>'SUCCEEDED'"
+                      + "WHERE task_no=? AND deleted=0"
                     : "UPDATE parse_task SET status=?, stage=?, progress=?, error_msg=?, updated_at=NOW() "
-                      + "WHERE task_no=? AND deleted=0 AND status<>'SUCCEEDED'";
+                      + "WHERE task_no=? AND deleted=0";
             int rows = jdbcTemplate.update(sql, status, stage, progress, errorMsg, taskNo);
-            log.info("callback applied: task={} status={} rows={}", taskNo, status, rows);
-            return ResponseEntity.ok(Map.of("ok", true, "rows", rows));
+
+            if (TaskStatusMachine.FAILED.equals(status)) {
+                jdbcTemplate.update("""
+                        INSERT INTO task_dead_letter (task_id, trace_id, stage, error_stack, retry_count)
+                        VALUES (?, ?, ?, ?, ?)
+                        """, current.get("id"), null, stage, errorMsg, payloadRetry);
+            }
+
+            log.info("callback applied: task={} status={} retry={} rows={}", taskNo, status, payloadRetry, rows);
+            return ResponseEntity.ok(Map.of("ok", true, "applied", true, "rows", rows));
         } catch (Exception ex) {
             log.error("callback failed", ex);
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("ok", false, "reason", ex.getMessage()));

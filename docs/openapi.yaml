@@ -304,6 +304,40 @@ paths:
         '401':
           description: 签名不合法
 
+  /api/tasks/{id}/pages/{pageNo}/image:
+    get:
+      tags: [tasks]
+      summary: 页面图片安全预览（raw / processed）
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer, format: int64 }
+        - in: path
+          name: pageNo
+          required: true
+          schema: { type: integer }
+        - in: query
+          name: type
+          schema: { type: string, enum: [raw, processed], default: raw }
+      responses:
+        '200':
+          description: 图片字节流
+          content:
+            image/png:
+              schema:
+                type: string
+                format: binary
+            image/jpeg:
+              schema:
+                type: string
+                format: binary
+        '403':
+          description: 非法文件路径
+        '404':
+          description: 任务或页面不存在
+
   /api/tasks/{id}/retry:
     post:
       tags: [tasks]
@@ -636,6 +670,39 @@ components:
                 pageRange: { type: string }
                 errorMsg: { type: string, nullable: true }
                 createdAt: { type: string, format: date-time }
+                fileName: { type: string, nullable: true }
+                questionCount: { type: integer }
+                wrongCount: { type: integer }
+
+    ReviewItemView:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        questionId: { type: integer, format: int64 }
+        qid: { type: string }
+        stem: { type: string }
+        studentAnswer: { type: string, nullable: true }
+        state: { type: string, enum: [NEW, LEARNING, REVIEW, RELEARNING] }
+        stability: { type: number }
+        difficulty: { type: number }
+        dueAt: { type: string, format: date-time }
+        reps: { type: integer }
+        lapses: { type: integer }
+        errorType: { type: string, nullable: true }
+        explanation: { type: string, nullable: true }
+        citations:
+          type: array
+          items: { type: string }
+
+    WeakPoint:
+      type: object
+      properties:
+        kpCode: { type: string }
+        name: { type: string }
+        mastery: { type: number }
+        priority: { type: number }
+        examWeight: { type: number }
+        chapter: { type: string, nullable: true }
 
     PageTaskResponse:
       type: object

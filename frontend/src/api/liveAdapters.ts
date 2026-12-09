@@ -418,6 +418,24 @@ export function adaptLiveTrend(raw: AnyRec[]): MasteryTrendPoint[] {
   }))
 }
 
+function extractReadableExplanation(raw: AnyRec): string {
+  const candidate = raw.explanation ?? raw.solution ?? raw.correctSolution ?? raw.diagnosticAdvice
+  if (typeof candidate === 'string' && candidate.trim()) {
+    const trimmed = candidate.trim()
+    if (trimmed.startsWith('[')) {
+      const parsed = parseJsonSafe<AnyRec[]>(trimmed, [])
+      const texts = parsed
+        .map((c) => String(c.text ?? c.claim ?? '').trim())
+        .filter(Boolean)
+      if (texts.length) {
+        return texts.length === 1 ? texts[0] : texts.map((t, i) => `${i + 1}. ${t}`).join('\n')
+      }
+    }
+    return trimmed
+  }
+  return '完成回忆后请如实评定 1–4 档提取难度，系统将自动推算下一次复习时间。'
+}
+
 export function adaptLiveReviewItem(raw: AnyRec): ReviewItem {
   const rawQid = String(raw.qid ?? raw.questionId ?? '').replace(/^[Qq]\s*/, '')
   const kpCode = String(raw.kpCode || 'KP')
@@ -437,12 +455,7 @@ export function adaptLiveReviewItem(raw: AnyRec): ReviewItem {
     studentAnswer: String(
       raw.studentAnswer || raw.answerText || '请先独立回忆解题关键步骤，再核对原题与归因笔记。'
     ),
-    correctSolution: String(
-      raw.solution ||
-        raw.correctSolution ||
-        raw.diagnosticAdvice ||
-        '完成回忆后请如实评定 1–4 档提取难度，系统将自动推算下一次复习时间。'
-    ),
+    correctSolution: extractReadableExplanation(raw),
     errorType: String(raw.errorType || '错题巩固'),
     state: (String(raw.state || 'NEW') as ReviewItem['state']),
     stability: Number(raw.stability ?? 1.0),

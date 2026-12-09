@@ -12,6 +12,7 @@ public record MasteryOverview(
     public record Bucket(String range, long count) {
     }
 
-    public record WeakPoint(String kpCode, String name, double mastery, double priority) {
+    public record WeakPoint(String kpCode, String name, double mastery, double priority,
+                            double examWeight, String chapter) {
     }
 }

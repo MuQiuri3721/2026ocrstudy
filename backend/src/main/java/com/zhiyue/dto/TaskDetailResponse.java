@@ -17,6 +17,9 @@ public record TaskDetailResponse(
         LocalDateTime createdAt,
         LocalDateTime updatedAt,
         LocalDateTime finishedAt,
-        List<PageView> pages
+        List<PageView> pages,
+        String fileName,
+        Integer questionCount,
+        Integer wrongCount
 ) {
 }

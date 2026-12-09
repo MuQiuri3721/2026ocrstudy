@@ -1,5 +1,7 @@
 package com.zhiyue.service;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.zhiyue.common.BizException;
 import com.zhiyue.common.UserContext;
 import com.zhiyue.dto.ReviewItemView;
@@ -9,6 +11,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -20,19 +23,22 @@ public class FsrsService {
 
     private final ReviewItemMapper reviewItemMapper;
     private final JdbcTemplate jdbcTemplate;
+    private final ObjectMapper objectMapper;
 
-    public FsrsService(ReviewItemMapper reviewItemMapper, JdbcTemplate jdbcTemplate) {
+    public FsrsService(ReviewItemMapper reviewItemMapper, JdbcTemplate jdbcTemplate, ObjectMapper objectMapper) {
         this.reviewItemMapper = reviewItemMapper;
         this.jdbcTemplate = jdbcTemplate;
+        this.objectMapper = objectMapper;
     }
 
     public List<ReviewItemView> today() {
         Long userId = UserContext.getUserId();
         List<Map<String, Object>> rows = jdbcTemplate.queryForList("""
-                SELECT r.id, r.question_id, q.stem, r.state, r.stability, r.difficulty,
-                       r.due_at, r.reps, r.lapses
+                SELECT r.id, r.question_id, q.qid, q.stem, q.answer_text, r.state, r.stability, r.difficulty,
+                       r.due_at, r.reps, r.lapses, qa.error_type, qa.claims_json, qa.citations_json
                 FROM review_item r
                 LEFT JOIN question q ON q.id = r.question_id
+                LEFT JOIN question_analysis qa ON qa.question_id = r.question_id AND qa.user_id = r.user_id
                 WHERE r.user_id = ? AND r.due_at <= NOW()
                 ORDER BY r.due_at ASC
                 """, userId);
@@ -40,13 +46,18 @@ public class FsrsService {
         return rows.stream().map(row -> new ReviewItemView(
                 ((Number) row.get("id")).longValue(),
                 ((Number) row.get("question_id")).longValue(),
+                row.get("qid") == null ? null : String.valueOf(row.get("qid")),
                 row.get("stem") == null ? "" : String.valueOf(row.get("stem")),
+                row.get("answer_text") == null ? null : String.valueOf(row.get("answer_text")),
                 String.valueOf(row.get("state")),
                 row.get("stability") == null ? null : ((Number) row.get("stability")).doubleValue(),
                 row.get("difficulty") == null ? null : ((Number) row.get("difficulty")).doubleValue(),
                 row.get("due_at") == null ? null : ((java.sql.Timestamp) row.get("due_at")).toLocalDateTime(),
                 row.get("reps") == null ? 0 : ((Number) row.get("reps")).intValue(),
-                row.get("lapses") == null ? 0 : ((Number) row.get("lapses")).intValue()
+                row.get("lapses") == null ? 0 : ((Number) row.get("lapses")).intValue(),
+                row.get("error_type") == null ? null : String.valueOf(row.get("error_type")),
+                row.get("claims_json") == null ? null : String.valueOf(row.get("claims_json")),
+                parseCitations(row.get("citations_json") == null ? null : String.valueOf(row.get("citations_json")))
         )).toList();
     }
 
@@ -113,7 +124,47 @@ public class FsrsService {
         item.setLapses(lapses);
         reviewItemMapper.updateById(item);
 
-        return new ReviewItemView(item.getId(), item.getQuestionId(), "",
-                state, stability, difficulty, dueAt, reps, lapses);
+        Long userId = UserContext.getUserId();
+        List<Map<String, Object>> questions = jdbcTemplate.queryForList("""
+                SELECT qid, stem, answer_text FROM question WHERE id = ?
+                """, item.getQuestionId());
+        List<Map<String, Object>> analysis = jdbcTemplate.queryForList("""
+                SELECT error_type, claims_json, citations_json FROM question_analysis
+                WHERE question_id = ? AND user_id = ? LIMIT 1
+                """, item.getQuestionId(), userId);
+
+        String qid = questions.isEmpty() || questions.get(0).get("qid") == null
+                ? null : String.valueOf(questions.get(0).get("qid"));
+        String stem = questions.isEmpty() || questions.get(0).get("stem") == null
+                ? "" : String.valueOf(questions.get(0).get("stem"));
+        String studentAnswer = questions.isEmpty() || questions.get(0).get("answer_text") == null
+                ? null : String.valueOf(questions.get(0).get("answer_text"));
+        String errorType = analysis.isEmpty() || analysis.get(0).get("error_type") == null
+                ? null : String.valueOf(analysis.get(0).get("error_type"));
+        String explanation = analysis.isEmpty() || analysis.get(0).get("claims_json") == null
+                ? null : String.valueOf(analysis.get(0).get("claims_json"));
+        List<String> citations = analysis.isEmpty() || analysis.get(0).get("citations_json") == null
+                ? List.of() : parseCitations(String.valueOf(analysis.get(0).get("citations_json")));
+
+        return new ReviewItemView(item.getId(), item.getQuestionId(), qid, stem, studentAnswer,
+                state, stability, difficulty, dueAt, reps, lapses, errorType, explanation, citations);
+    }
+
+    private List<String> parseCitations(String json) {
+        if (json == null || json.isBlank()) {
+            return List.of();
+        }
+        try {
+            JsonNode root = objectMapper.readTree(json);
+            List<String> codes = new ArrayList<>();
+            for (JsonNode item : root) {
+                for (JsonNode code : item.path("chunk_codes")) {
+                    codes.add(code.asText());
+                }
+            }
+            return codes;
+        } catch (Exception ex) {
+            return List.of();
+        }
     }
 }

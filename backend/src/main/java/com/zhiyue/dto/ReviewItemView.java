@@ -1,16 +1,22 @@
 package com.zhiyue.dto;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 public record ReviewItemView(
         Long id,
         Long questionId,
+        String qid,
         String stem,
+        String studentAnswer,
         String state,
         Double stability,
         Double difficulty,
         LocalDateTime dueAt,
         Integer reps,
-        Integer lapses
+        Integer lapses,
+        String errorType,
+        String explanation,
+        List<String> citations
 ) {
 }

@@ -107,6 +107,27 @@ public class StorageService {
     }
 
     /**
+     * 安全解析预览图路径：只允许落在上传目录或数据目录内，拒绝路径穿越。
+     */
+    public Path resolvePreview(String relativePath) {
+        if (relativePath == null || relativePath.isBlank()) {
+            throw new BizException(404, "图片不存在");
+        }
+        Path dataRoot = root.getParent();
+        Path[] bases = dataRoot == null ? new Path[]{root} : new Path[]{root, dataRoot};
+        for (Path base : bases) {
+            Path candidate = base.resolve(relativePath).normalize();
+            if (!candidate.startsWith(base)) {
+                throw new BizException(403, "非法文件路径");
+            }
+            if (Files.isRegularFile(candidate)) {
+                return candidate;
+            }
+        }
+        throw new BizException(404, "图片不存在");
+    }
+
+    /**
      * 用 ImageIO 重新编码，剥离 EXIF 等隐私元数据；同时按 EXIF Orientation 摆正方向，
      * 避免手机竖拍照片重编码后变横。
      */

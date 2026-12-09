@@ -70,7 +70,9 @@ public class MasteryService {
                             ? 1.0 : point.getExamWeight().doubleValue();
                     return new MasteryOverview.WeakPoint(record.getKpCode(),
                             point == null ? record.getKpCode() : point.getName(),
-                            mastery, (1 - mastery) * weight);
+                            mastery, (1 - mastery) * weight,
+                            weight,
+                            point == null ? null : point.getChapter());
                 })
                 .sorted(Comparator.comparingDouble(MasteryOverview.WeakPoint::priority).reversed())
                 .limit(5)

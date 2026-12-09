@@ -11,8 +11,10 @@ import com.zhiyue.entity.DocPage;
 import com.zhiyue.entity.FileRecord;
 import com.zhiyue.entity.ParseTask;
 import com.zhiyue.mapper.DocPageMapper;
+import com.zhiyue.mapper.FileRecordMapper;
 import com.zhiyue.mapper.ParseTaskMapper;
 import org.slf4j.MDC;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
 import java.nio.charset.StandardCharsets;
@@ -34,19 +36,25 @@ public class TaskService {
 
     private final ParseTaskMapper taskMapper;
     private final DocPageMapper docPageMapper;
+    private final FileRecordMapper fileRecordMapper;
     private final StorageService storageService;
     private final AiClient aiClient;
+    private final JdbcTemplate jdbcTemplate;
     /** 分段锁：同一幂等键的并发创建串行化，避免双击产生重复任务 */
     private final Object[] createLocks = new Object[64];
 
     public TaskService(ParseTaskMapper taskMapper,
                        DocPageMapper docPageMapper,
+                       FileRecordMapper fileRecordMapper,
                        StorageService storageService,
-                       AiClient aiClient) {
+                       AiClient aiClient,
+                       JdbcTemplate jdbcTemplate) {
         this.taskMapper = taskMapper;
         this.docPageMapper = docPageMapper;
+        this.fileRecordMapper = fileRecordMapper;
         this.storageService = storageService;
         this.aiClient = aiClient;
+        this.jdbcTemplate = jdbcTemplate;
         for (int i = 0; i < createLocks.length; i++) {
             createLocks[i] = new Object();
         }
@@ -120,10 +128,11 @@ public class TaskService {
                         p.getProcessedWidth(), p.getProcessedHeight(),
                         p.getAvgConfidence() == null ? null : p.getAvgConfidence().doubleValue()))
                 .toList();
+        int[] counts = counts(task.getId());
         return new TaskDetailResponse(task.getId(), task.getTaskNo(), task.getStatus(), task.getStage(),
                 task.getProgress(), task.getFileId(), task.getSubject(), task.getPageRange(),
                 task.getErrorMsg(), task.getRetryCount(), task.getCreatedAt(), task.getUpdatedAt(),
-                task.getFinishedAt(), pages);
+                task.getFinishedAt(), pages, fileName(task), counts[0], counts[1]);
     }
 
     public TaskResponse retry(Long id) {
@@ -256,9 +265,30 @@ public class TaskService {
     }
 
     private TaskResponse toResponse(ParseTask task) {
+        int[] counts = counts(task.getId());
         return new TaskResponse(task.getId(), task.getTaskNo(), task.getStatus(), task.getStage(),
                 task.getProgress(), task.getFileId(), task.getSubject(), task.getPageRange(),
-                task.getErrorMsg(), task.getCreatedAt());
+                task.getErrorMsg(), task.getCreatedAt(), fileName(task), counts[0], counts[1]);
+    }
+
+    private String fileName(ParseTask task) {
+        if (task.getFileId() == null) {
+            return null;
+        }
+        FileRecord file = fileRecordMapper.selectById(task.getFileId());
+        return file == null ? null : file.getOriginalName();
+    }
+
+    private int[] counts(Long taskId) {
+        Map<String, Object> row = jdbcTemplate.queryForMap("""
+                SELECT COUNT(*) AS total,
+                       COALESCE(SUM(CASE WHEN mark_type IN ('wrong','half') THEN 1 ELSE 0 END), 0) AS wrong
+                FROM question WHERE task_id = ?
+                """, taskId);
+        return new int[]{
+                ((Number) row.get("total")).intValue(),
+                ((Number) row.get("wrong")).intValue()
+        };
     }
 
     private String newTaskNo() {

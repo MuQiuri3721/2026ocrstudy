@@ -136,7 +136,10 @@ describe('liveAdapters', () => {
       stem: '求 $f(x)=x\\ln x$ 的单调区间',
       studentAnswer: '未限定 $x>0$',
       errorType: '隐含条件遗漏',
-      solution: '定义域 $(0,+\\infty)$，令 $f\'(x)=\\ln x+1=0$ 得 $x=e^{-1}$',
+      explanation: JSON.stringify([
+        { claim_id: 'c1', text: '定义域 $(0,+\\infty)$ 不可忽略' },
+        { claim_id: 'c2', text: '令 $f\'(x)=\\ln x+1=0$ 得极小值点 $x=e^{-1}$' }
+      ]),
       citations: ['CHK-DER-01', 'CHK-FUNC-02'],
       state: 'REVIEW',
       stability: 3.5,
@@ -147,6 +150,8 @@ describe('liveAdapters', () => {
     expect(enriched.taskTitle).toBe('高三月考数学卷.pdf')
     expect(enriched.studentAnswer).toContain('$x>0$')
     expect(enriched.errorType).toBe('隐含条件遗漏')
+    expect(enriched.correctSolution).toContain('1. 定义域 $(0,+\\infty)$ 不可忽略')
+    expect(enriched.correctSolution).toContain('2. 令 $f\'(x)=\\ln x+1=0$')
     expect(enriched.citations).toEqual(['CHK-DER-01', 'CHK-FUNC-02'])
 
     const legacy = adaptLiveReviewItem({ id: 4, questionId: 9, stem: '旧版接口仅含题干' })

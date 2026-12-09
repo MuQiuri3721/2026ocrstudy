@@ -12,6 +12,9 @@ public record TaskResponse(
         String subject,
         String pageRange,
         String errorMsg,
-        LocalDateTime createdAt
+        LocalDateTime createdAt,
+        String fileName,
+        Integer questionCount,
+        Integer wrongCount
 ) {
 }

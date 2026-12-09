@@ -1,6 +1,6 @@
 {
   "metrics": {
-    "generated_at": "2026-12-10T01:49:54",
+    "generated_at": "2026-12-10T01:54:28",
     "samples": 60,
     "text_samples": 44,
     "layout_samples": 8,
@@ -13,9 +13,9 @@
     "citation_violation_guarded": 0.0,
     "weak_support_rate": 0.0455,
     "refusal_rate": 0.0909,
-    "latency_avg_ms": 2.127,
-    "latency_p50_ms": 1.793,
-    "latency_p95_ms": 3.071
+    "latency_avg_ms": 3.037,
+    "latency_p50_ms": 2.488,
+    "latency_p95_ms": 4.367
   },
   "ablation": {
     "baseline": {

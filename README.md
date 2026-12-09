@@ -1,0 +1,164 @@
+# 知阅启思 · 多模态课程文档智能研学助手
+
+面向高中数学纸质试卷的智能研学系统：拍照上传 → 透视矫正与页眉 PII 脱敏 → 分级 OCR / VLM 识别 → 双栏切分与红笔批改结构化 → 271 知识点映射与 3 层先修链回溯 → 三层防幻觉引用双校验归因 → 学情诊断看板 → FSRS 间隔复习排程 → 打印级 PDF 与 Obsidian Markdown 导出。
+
+当前版本：`v1.0.0`（软件创新大赛完整交付版）。后端（SpringBoot 3.2）、AI 服务（FastAPI + Celery）、前端（Vue 3 + TypeScript 学术墨韵纸面工作台）、271 知识点 / 1,626 知识卡片 FAISS 向量库与 60 题评测基准均已全链路打通并通过自动化回归验收。
+
+---
+
+## 一、工程结构
+
+```text
+zhiyue-qisi/
+├─ frontend/            Vue 3 + Vite + TypeScript + Element Plus + ECharts + KaTeX + Vitest
+├─ backend/             SpringBoot 3.2 + Spring Security + MyBatis-Plus（11 表 user_id 租户隔离）
+├─ ai-service/          FastAPI + Celery（vision / agent 双队列，OpenCV + FAISS + 三层引用校验）
+├─ data/                271 知识点体系、1,626 知识卡片与 FAISS 索引目录
+├─ deploy/              MySQL 17 表 DDL（init.sql）、seed_demo.sql、Docker Compose（完整版 / 8GB Lite）、Nginx
+└─ docs/                OpenAPI 3.0 契约、评测报告、3 分钟演示脚本、代码卫生审计与开源协议归档
+```
+
+---
+
+## 二、架构总览与环境要求
+
+```text
+Vue 3 + Element Plus + ECharts + KaTeX（学术出版物风格前端工作台）
+              │ HTTPS
+           Nginx（静态托管 / 反向代理 / 限流）
+              │
+   SpringBoot 3.2（认证 / 文件 / 8 态任务状态机 / 学情 / FSRS / 导出）
+      │                │                     │
+   MySQL 8 / H2     Redis 7          HTTP + 双向 HMAC-SHA256
+                                             │
+                               FastAPI（受理 / 状态查询）
+                                             │
+                               Celery（vision / agent 双队列）
+                                │                         │
+                      OpenCV / 双栏切分 / OCR     FAISS / 先修 BFS / 引用双校验
+```
+
+| 组件 | 推荐版本 | 说明 |
+|---|---|---|
+| JDK | 17 / 21 | 编译目标 `--release 17` |
+| Maven | 3.9+ | 后端构建与测试 |
+| Node.js | 20 / 24 LTS | 前端开发、Vitest 单测与 Vite 构建 |
+| Python | 3.11+ | AI 服务、FAISS 建库与评测脚本 |
+| MySQL / MariaDB | 8.0 | 生产持久化（驱动采用 LGPL-2.1 `mariadb-java-client`） |
+| Redis | 7.x | 验证码、限流与 Celery Broker |
+| Docker | 24+（可选） | 一键容器化部署（含 8 GB 内存 Lite 编排） |
+
+---
+
+## 三、快速启动
+
+### 1. 一键本地 Demo（零 MySQL / Redis / 外网，推荐答辩演示）
+
+```powershell
+# 后端（H2 内存库 + 自动注入演示种子数据）
+cd backend
+mvn -q spring-boot:run "-Dspring-boot.run.profiles=demo"
+
+# 新开终端启动前端（自动代理 /api 至 localhost:8080）
+cd frontend
+npm install
+npm run dev
+```
+
+访问 `http://localhost:5173`，支持**离线演示模式**与**实时后端 API（`/api`）**一键切换；实时演示账号：`demo` / `demo1234`。
+
+### 2. AI 服务本地启动
+
+```powershell
+cd ai-service
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+$env:REDIS_HOST='localhost'
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --port 8000
+```
+
+另开终端启动 Celery Worker（Windows 须使用 `--pool=solo`）：
+
+```powershell
+cd ai-service
+$env:REDIS_HOST='localhost'
+.\.venv\Scripts\celery.exe -A app.workers.celery_app.celery_app worker -Q vision,agent -c 1 -l info --pool=solo
+```
+
+健康检查：`GET http://localhost:8000/health`
+
+### 3. 生产数据库初始化与 Docker Compose 部署
+
+```powershell
+# 手动初始化 MySQL 17 张核心表（若非 Docker 首次挂载）
+mysql -uroot -p < deploy/init.sql
+
+# Docker Compose 一键部署（完整版）
+cd deploy
+Copy-Item .env.example .env
+docker compose up -d --build
+
+# 8 GB 内存单机 Lite 编排
+docker compose -f docker-compose.lite.yml up -d --build
+```
+
+---
+
+## 四、自动化测试与评测复现
+
+```powershell
+# 1. 前端：Vitest 单元测试 + TypeScript 类型检查与生产构建
+cd frontend
+npm test
+npm run build
+
+# 2. 后端：SpringBoot 单元测试、水平越权渗透测试与并发幂等压测
+cd backend
+mvn test
+
+# 3. AI 服务：视觉管线、FAISS 检索、先修 BFS 与三层引用校验全量测试
+cd ai-service
+.\.venv\Scripts\python.exe -m pytest tests -v
+
+# 4. 知识库构建、FAISS 延迟压测、60 题评测与代码卫生审计
+.\.venv\Scripts\python.exe scripts/build_index.py
+.\.venv\Scripts\python.exe scripts/bench_faiss.py --rounds 200
+.\.venv\Scripts\python.exe scripts/run_eval.py --output ../docs/EVAL_REPORT.md
+.\.venv\Scripts\python.exe scripts/audit_hygiene.py
+
+# 5. Docker Compose 语法校验
+cd deploy
+docker compose -f docker-compose.yml config --quiet
+docker compose -f docker-compose.lite.yml config --quiet
+```
+
+---
+
+## 五、核心实测指标摘要
+
+详见 [docs/EVAL_REPORT.md](docs/EVAL_REPORT.md)、[docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) 与 [docs/CODE_HYGIENE.md](docs/CODE_HYGIENE.md)：
+
+- **知识图谱与检索**：271 个高中数学知识点、1,626 张四类知识卡片（定义 / 方法 / 易错点 / 课标例题），FAISS `IndexFlatIP` 实测 `P50 < 0.5 ms`、`P95 < 1.3 ms`。
+- **60 题评测基准**：双栏切分准确率 `100.0%`，红笔批改召回 `100.0%`，知识点 Top-3 `97.73%` / Top-5 `100.0%`，端到端检索 `P95 < 5 ms`。
+- **防幻觉消融实验**：启用三层引用校验（检索阈值 + ID 闭合 + 语义支撑度校验，超限拒答）后，越界引用率由 Baseline `4.55%` 降至 `0.00%`。
+- **安全与性能压测**：MyBatis-Plus 11 表 `user_id` 白名单隔离跨用户越权全部返回 `404`；伪装 `.exe` 改后缀 `.jpg` 文件 100% 拦截；5 线程并发创建严格幂等；5 并发读接口 `P50 18 ms` / `P95 40 ms`。
+
+---
+
+## 六、关键接口与工程约定
+
+完整 24 个对外 REST API 与 3 个内部签名回调接口契约见 [docs/openapi.yaml](docs/openapi.yaml)：
+
+- **F1 认证鉴权**：`/api/auth/{captcha, code/email, register, login, me}`
+- **F2–F3 上传与 8 态任务**：`/api/files`、`/api/tasks`（含 `retry` / `reanalyze` / 逻辑删除）
+- **F5–F11 题目、人工校对与双校验归因**：`/api/tasks/{id}/{questions, analysis, variants, export/markdown}`、`/api/questions/{id}`（保留 `original_stem` / `original_answer`）、`/api/chunks/{chunkCode}`、`/api/kp/{kpCode}/prerequisites`
+- **F12–F14 学情看板与 FSRS 复习**：`/api/mastery/{overview, trend}`、`/api/review/{today, {id}/rate}`
+- **内部跨语言通信**：`POST /internal/tasks`、`GET /internal/tasks/{taskNo}`、`POST /internal/callback`，强制 `X-Sign = HMAC-SHA256(timestamp + "\n" + raw_body, secret)` 与 ±300 秒防重放，失败回调携带 `X-Trace-Id` 落库 `task_dead_letter`。
+
+---
+
+## 七、开源合规与交付文档
+
+- 第三方依赖许可证清单与原文归档：[docs/licenses/THIRD_PARTY_LICENSES.md](docs/licenses/THIRD_PARTY_LICENSES.md)（全栈商业友好协议，零 GPL-3.0 / AGPL-3.0，未引入 PyMuPDF 与 PyTorch）。
+- 3 分钟答辩演示与断网兜底脚本：[docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md)。
+- 已知外部依赖边界：离线演示与自动化测试默认采用 `mock_demo` OCR 与确定性本地分析器；在 `.env` 配置真实 `OCR_*` / `LLM_API_KEY` 后可无缝切换云端模型；`cn-math-taxonomy` 遵循 CC BY-NC 4.0，仅限比赛署名使用，商业交付前需替换为自建语料。

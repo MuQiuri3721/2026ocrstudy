@@ -95,7 +95,8 @@ public class ResultService {
                 new LambdaQueryWrapper<QuestionAnalysis>().eq(QuestionAnalysis::getTaskId, taskId));
         List<VariantQuestion> variants = variantMapper.selectList(new LambdaQueryWrapper<VariantQuestion>()
                 .eq(VariantQuestion::getTaskId, taskId).orderByAsc(VariantQuestion::getQuestionId));
-        List<QuestionKp> mappings = questionKpMapper.selectList(new LambdaQueryWrapper<QuestionKp>()
+        List<QuestionKp> mappings = questions.isEmpty() ? List.of()
+                : questionKpMapper.selectList(new LambdaQueryWrapper<QuestionKp>()
                 .in(QuestionKp::getQuestionId, questions.stream().map(Question::getId).toList()));
 
         Map<Long, String> kpByQuestion = new HashMap<>();

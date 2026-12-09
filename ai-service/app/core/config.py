@@ -19,6 +19,7 @@ class Settings(BaseSettings):
 
     internal_sign_secret: str = "dev_secret_change_me"
     java_callback_url: str = "http://localhost:8080/internal/callback"
+    inline_exec_mode: bool = False
 
     ocr_provider: str = "mock_demo"
     ocr_timeout_sec: int = 10

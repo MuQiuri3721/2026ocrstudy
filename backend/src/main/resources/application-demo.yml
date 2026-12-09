@@ -15,8 +15,8 @@ app:
     secret: demo_secret_32_bytes_long_1234567890
     expire-hours: 72
   ai:
-    base-url: http://localhost:8000
-    sign-secret: demo_hmac_secret
+    base-url: ${AI_SERVICE_BASE_URL:http://localhost:8000}
+    sign-secret: ${INTERNAL_SIGN_SECRET:demo_hmac_secret}
   storage:
     root: ./data/demo/uploads
   mail:

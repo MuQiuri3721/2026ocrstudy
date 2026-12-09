@@ -3,7 +3,9 @@ package com.zhiyue.service;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.zhiyue.common.BizException;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.ByteArrayResource;
 import org.springframework.http.MediaType;
+import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 
@@ -24,7 +26,11 @@ public class AiClient {
     public AiClient(@Value("${app.ai.base-url}") String baseUrl,
                     @Value("${app.ai.sign-secret}") String signSecret,
                     ObjectMapper objectMapper) {
-        this.client = RestClient.builder().baseUrl(baseUrl).build();
+        // 使用 HTTP/1.1 简单工厂，避免 JDK HttpClient 对明文地址发起 h2c 升级导致 FastAPI 丢弃请求体
+        SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
+        factory.setConnectTimeout(5000);
+        factory.setReadTimeout(20000);
+        this.client = RestClient.builder().baseUrl(baseUrl).requestFactory(factory).build();
         this.signSecret = signSecret;
         this.objectMapper = objectMapper;
     }
@@ -47,7 +53,7 @@ public class AiClient {
                     .header("X-Timestamp", timestamp)
                     .header("X-Sign", sign)
                     .header("X-Trace-Id", String.valueOf(payload.getOrDefault("traceId", "")))
-                    .body(body)
+                    .body(new ByteArrayResource(body))
                     .retrieve()
                     .toBodilessEntity();
         } catch (BizException ex) {

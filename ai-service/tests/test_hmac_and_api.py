@@ -116,3 +116,37 @@ def test_missing_trace_id_returns_400(client):
 
     response = test_client.post("/internal/tasks", content=body, headers=headers)
     assert response.status_code == 400
+
+
+def test_inline_mode_runs_pipeline_and_callbacks(monkeypatch):
+    from app.api import internal
+
+    callbacks: list[tuple[dict, str]] = []
+    monkeypatch.setattr(internal.settings, "inline_exec_mode", True)
+    monkeypatch.setattr(internal, "post_callback",
+                        lambda payload, trace_id=None: callbacks.append((payload, trace_id)))
+
+    class StubPipeline:
+        def run(self, payload, emit):
+            emit("PARSING", 20)
+            emit("GENERATING", 80)
+            return {"refused": 0, "questions": [], "analyses": []}
+
+    monkeypatch.setattr(internal, "get_default_pipeline", lambda: StubPipeline())
+    test_client = TestClient(app)
+    body = payload()
+
+    response = test_client.post("/internal/tasks", content=body, headers=signed_headers(body, trace="tr-inline"))
+    assert response.status_code == 202
+    assert response.json()["inline"] is True
+
+    for _ in range(100):
+        if any(item[0]["status"] == "SUCCEEDED" for item in callbacks):
+            break
+        time.sleep(0.02)
+
+    assert any(item[0]["status"] == "SUCCEEDED" for item in callbacks)
+    assert all(item[1] == "tr-inline" for item in callbacks)
+    status_response = test_client.get("/internal/tasks/T-API-001")
+    assert status_response.status_code == 200
+    assert status_response.json()["status"] == "SUCCEEDED"

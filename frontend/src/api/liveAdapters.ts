@@ -1,0 +1,372 @@
+import type {
+  AnalysisClaim,
+  KnowledgeChunkDetail,
+  MarkType,
+  MasteryOverview,
+  MasteryTrendPoint,
+  ParseTaskItem,
+  PrerequisiteEdge,
+  PrerequisiteGraph,
+  PrerequisiteNode,
+  QuestionAnalysisItem,
+  QuestionBbox,
+  QuestionItem,
+  ReviewItem,
+  TaskAnalysisBundle,
+  TaskStatus,
+  VariantQuestionItem
+} from '@/types/domain'
+import { DEMO_PAPER_PROCESSED_SVG, DEMO_PAPER_RAW_SVG } from '@/data/demoPaperSvg'
+
+type AnyRec = Record<string, unknown>
+
+function parseJsonSafe<T>(val: unknown, fallback: T): T {
+  if (val == null) return fallback
+  if (typeof val !== 'string') return val as T
+  try {
+    return JSON.parse(val) as T
+  } catch {
+    return fallback
+  }
+}
+
+function normalizeBbox(raw: unknown): QuestionBbox {
+  const parsed = parseJsonSafe<unknown>(raw, null)
+  if (Array.isArray(parsed) && parsed.length >= 4) {
+    const nums = parsed.map(Number)
+    const maxVal = Math.max(...nums)
+    const scale = maxVal > 1.5 ? 1000 : 1
+    const [x1, y1, x2, y2] = nums.map((n) => n / scale)
+    return {
+      x: Math.max(0, Math.min(0.95, x1)),
+      y: Math.max(0, Math.min(0.95, y1)),
+      w: Math.max(0.05, Math.min(1 - x1, x2 > x1 ? x2 - x1 : x2)),
+      h: Math.max(0.04, Math.min(1 - y1, y2 > y1 ? y2 - y1 : y2))
+    }
+  }
+  if (parsed && typeof parsed === 'object') {
+    const o = parsed as AnyRec
+    return {
+      x: Number(o.x ?? 0.12),
+      y: Number(o.y ?? 0.15),
+      w: Number(o.w ?? 0.38),
+      h: Number(o.h ?? 0.12)
+    }
+  }
+  return { x: 0.12, y: 0.16, w: 0.38, h: 0.12 }
+}
+
+export function adaptLiveTask(raw: AnyRec, fallbackName?: string): ParseTaskItem {
+  const pagesRaw = Array.isArray(raw.pages) ? (raw.pages as AnyRec[]) : []
+  const pages = pagesRaw.length
+    ? pagesRaw.map((p, idx) => ({
+        id: Number(p.id ?? idx + 1),
+        pageNo: Number(p.pageNo ?? idx + 1),
+        rawImageUrl: String(p.rawImageUrl || p.rawImagePath || DEMO_PAPER_RAW_SVG),
+        processedImageUrl: String(p.processedImageUrl || p.processedImagePath || DEMO_PAPER_PROCESSED_SVG),
+        layoutType: (p.layoutType === 'single_column' ? 'single_column' : 'double_column') as 'single_column' | 'double_column',
+        width: Number(p.width ?? p.processedWidth ?? 960),
+        height: Number(p.height ?? p.processedHeight ?? 1280),
+        avgConfidence: Number(p.avgConfidence ?? 0.92)
+      }))
+    : [
+        {
+          id: Number(raw.id ?? 1) * 10 + 1,
+          pageNo: 1,
+          rawImageUrl: DEMO_PAPER_RAW_SVG,
+          processedImageUrl: DEMO_PAPER_PROCESSED_SVG,
+          layoutType: 'double_column' as const,
+          width: 960,
+          height: 1280,
+          avgConfidence: 0.91
+        }
+      ]
+
+  return {
+    id: Number(raw.id ?? 0),
+    taskNo: String(raw.taskNo || `TSK-${raw.id ?? 'LIVE'}`),
+    traceId: String(raw.traceId || 'tr-live'),
+    fileId: Number(raw.fileId ?? 0),
+    fileName: String(raw.fileName || raw.originalName || fallbackName || raw.taskNo || '高中数学试卷'),
+    subject: String(raw.subject || 'math_high'),
+    subjectName: raw.subject === 'math_high' || !raw.subject ? '高中数学' : String(raw.subject),
+    pageRange: String(raw.pageRange || '1-10'),
+    status: (String(raw.status || 'CREATED') as TaskStatus),
+    stage: String(raw.stage || raw.status || 'CREATED'),
+    progress: Number(raw.progress ?? 0),
+    retryCount: Number(raw.retryCount ?? 0),
+    errorMsg: raw.errorMsg ? String(raw.errorMsg) : null,
+    createdAt: raw.createdAt ? String(raw.createdAt).replace('T', ' ').slice(0, 19) : '',
+    finishedAt: raw.finishedAt ? String(raw.finishedAt).replace('T', ' ').slice(0, 19) : null,
+    questionCount: raw.questionCount != null ? Number(raw.questionCount) : undefined,
+    wrongCount: raw.wrongCount != null ? Number(raw.wrongCount) : undefined,
+    pages
+  }
+}
+
+export function adaptLiveQuestion(raw: AnyRec, taskId: number, idx: number): QuestionItem {
+  const kpCodes = Array.isArray(raw.kpCodes) ? (raw.kpCodes as string[]) : []
+  const markRaw = String(raw.markType || 'none')
+  const markType: MarkType = ['correct', 'wrong', 'half', 'none'].includes(markRaw) ? (markRaw as MarkType) : 'none'
+  const stem = String(raw.stem || '')
+  const ans = String(raw.answerText || '')
+  return {
+    id: Number(raw.id ?? idx + 1),
+    taskId,
+    pageId: Number(raw.pageId ?? 1),
+    pageNo: Number(raw.pageNo ?? 1),
+    qid: String(raw.qid || idx + 1),
+    bbox: normalizeBbox(raw.bbox ?? raw.bboxCoord),
+    stem,
+    originalStem: String(raw.originalStem || stem),
+    options: parseJsonSafe<string[] | undefined>(raw.options, undefined),
+    answerText: ans,
+    originalAnswer: String(raw.originalAnswer || ans),
+    markType,
+    score: raw.score != null ? Number(raw.score) : null,
+    fullScore: Number(raw.fullScore ?? 5),
+    difficulty: Number(raw.difficulty ?? 1.0),
+    ocrConfidence: Number(raw.ocrConfidence ?? 0.9),
+    needsReview: Boolean(raw.needsReview),
+    isReviewed: Boolean(raw.isReviewed),
+    reviewedAt: raw.reviewedAt ? String(raw.reviewedAt) : null,
+    source: (String(raw.source || 'ocr_paper_api') as QuestionItem['source']),
+    knowledgePoints: kpCodes.map((code) => ({
+      kpCode: code,
+      kpName: code,
+      confidence: 0.92
+    }))
+  }
+}
+
+export function adaptLiveAnalysis(raw: AnyRec, taskId: number): TaskAnalysisBundle {
+  const weakRaw = parseJsonSafe<AnyRec[]>(raw.weakPoints, [])
+  const itemsRaw = Array.isArray(raw.items) ? (raw.items as AnyRec[]) : []
+
+  const questionAnalyses: QuestionAnalysisItem[] = itemsRaw.map((item, idx) => {
+    const claimsArr = parseJsonSafe<AnyRec[]>(item.claimsJson, [])
+    const citesArr = parseJsonSafe<AnyRec[]>(item.citationsJson, [])
+    const citeMap = new Map<string, string[]>()
+    for (const c of citesArr) {
+      const cid = String(c.claim_id ?? c.claimId ?? '')
+      const codes = Array.isArray(c.chunk_codes ?? c.chunkCodes)
+        ? ((c.chunk_codes ?? c.chunkCodes) as string[])
+        : []
+      if (cid) citeMap.set(cid, codes)
+    }
+
+    const minSim = Number(item.minSupportSim ?? 0.85)
+    const claims: AnalysisClaim[] = claimsArr.map((c, i) => {
+      const cid = String(c.claim_id ?? c.claimId ?? `c${i + 1}`)
+      return {
+        claimId: cid,
+        text: String(c.text || ''),
+        chunkCodes: citeMap.get(cid) || [],
+        supportSim: Number(c.supportSim ?? minSim)
+      }
+    })
+
+    const rootRaw = parseJsonSafe<AnyRec[]>(item.rootCauseChain, [])
+    const rootCauseChain: PrerequisiteNode[] = rootRaw.map((n, i) => ({
+      code: String(n.code || `KP-${i + 1}`),
+      name: String(n.name || n.code || '先修知识点'),
+      chapter: String(n.chapter || n.module || '高中数学'),
+      depth: Number(n.depth ?? i),
+      mastery: Number(n.mastery ?? 0.5),
+      examWeight: Number(n.examWeight ?? 1.0),
+      isTarget: i === 0,
+      isRootCause: i === rootRaw.length - 1 && rootRaw.length > 1
+    }))
+
+    const rootCauseEdges: PrerequisiteEdge[] = []
+    for (let i = 0; i < rootCauseChain.length - 1; i++) {
+      rootCauseEdges.push({
+        from: rootCauseChain[i + 1].code,
+        to: rootCauseChain[i].code,
+        edgeType: 'hard'
+      })
+    }
+
+    return {
+      questionId: Number(item.questionId ?? idx + 1),
+      qid: String(item.qid || item.questionId || idx + 1),
+      errorType: (String(item.errorType || '待确认') as QuestionAnalysisItem['errorType']),
+      claims,
+      rootCauseChain,
+      rootCauseEdges,
+      minSupportSim: minSim,
+      isRefused: Boolean(item.isRefused),
+      diagnosticAdvice: claims[0]?.text || '请结合双校验归因结论与知识卡片复盘本题关键步骤。'
+    }
+  })
+
+  return {
+    taskId,
+    summary: String(raw.summary || '已完成整卷结构化解析与双校验归因分析。'),
+    weakPoints: weakRaw.map((w) => ({
+      kpCode: String(w.kpCode ?? w.code ?? 'KP'),
+      kpName: String(w.kpName ?? w.name ?? w.kpCode ?? '核心知识点'),
+      chapter: String(w.chapter || '高中数学'),
+      mastery: Number(w.mastery ?? 0.5),
+      examWeight: Number(w.examWeight ?? 1.0),
+      priorityScore: Number(w.priorityScore ?? w.priority ?? 0.5),
+      wrongCount: Number(w.wrongCount ?? 1),
+      rootCauseName: w.rootCauseName ? String(w.rootCauseName) : undefined
+    })),
+    vlmTriggerRate: Number(raw.vlmTriggerRate ?? 0),
+    citationViolationRate: Number(raw.citationViolationRate ?? 0),
+    refusalRate: Number(raw.refusalRate ?? 0),
+    model: String(raw.model || 'DeepSeek Guard v1'),
+    promptVer: String(raw.promptVer || 'v1'),
+    questionAnalyses
+  }
+}
+
+export function adaptLiveVariant(raw: AnyRec, idx: number): VariantQuestionItem {
+  return {
+    id: Number(raw.id ?? idx + 1),
+    questionId: Number(raw.questionId ?? 0),
+    qid: String(raw.qid || raw.questionId || idx + 1),
+    kpCode: String(raw.kpCode || 'KP'),
+    kpName: String(raw.kpName || raw.kpCode || '同考点变式'),
+    difficulty: Number(raw.difficulty ?? 1.0),
+    stem: String(raw.stem || ''),
+    options: parseJsonSafe<string[] | undefined>(raw.options, undefined),
+    answer: String(raw.answer || ''),
+    explanation: String(raw.explanation || '')
+  }
+}
+
+export function adaptLiveChunk(raw: AnyRec): KnowledgeChunkDetail {
+  return {
+    chunkCode: String(raw.chunkCode || ''),
+    kpCode: String(raw.kpCode || ''),
+    kpName: String(raw.kpName || raw.kpCode || '知识卡片'),
+    chapter: String(raw.chapter || '高中数学'),
+    chunkType: (String(raw.chunkType || 'definition') as KnowledgeChunkDetail['chunkType']),
+    content: String(raw.content || ''),
+    source: String(raw.source || '普通高中数学课程标准'),
+    curriculumRef: String(raw.curriculumRef || '课标核心知识点要求')
+  }
+}
+
+export function adaptLiveGraph(raw: AnyRec, targetCode: string): PrerequisiteGraph {
+  const nodesRaw = Array.isArray(raw.nodes) ? (raw.nodes as AnyRec[]) : []
+  const edgesRaw = Array.isArray(raw.edges) ? (raw.edges as AnyRec[]) : []
+
+  const edges: PrerequisiteEdge[] = edgesRaw.map((e) => ({
+    from: String(e.from ?? e.source ?? ''),
+    to: String(e.to ?? e.target ?? ''),
+    edgeType: e.edgeType === 'soft' ? 'soft' : 'hard'
+  }))
+
+  // 反向 BFS 计算各节点距离 targetCode 的深度
+  const depthMap = new Map<string, number>([[targetCode, 0]])
+  const q = [targetCode]
+  while (q.length) {
+    const cur = q.shift()!
+    const d = depthMap.get(cur) || 0
+    for (const e of edges) {
+      if (e.to === cur && !depthMap.has(e.from)) {
+        depthMap.set(e.from, d + 1)
+        q.push(e.from)
+      }
+    }
+  }
+
+  const maxDepth = Math.max(...Array.from(depthMap.values()), 0)
+  const nodes: PrerequisiteNode[] = nodesRaw.map((n) => {
+    const code = String(n.code || '')
+    const depth = depthMap.get(code) ?? 1
+    return {
+      code,
+      name: String(n.name || code),
+      chapter: String(n.chapter || n.module || '高中数学'),
+      depth,
+      mastery: Number(n.mastery ?? (code === targetCode ? 0.42 : 0.65)),
+      examWeight: Number(n.examWeight ?? 1.0),
+      isTarget: code === targetCode,
+      isRootCause: depth === maxDepth && maxDepth > 0
+    }
+  })
+
+  return { targetCode, nodes, edges }
+}
+
+export function adaptLiveMasteryOverview(raw: AnyRec): MasteryOverview {
+  const weakTop = Array.isArray(raw.weakTop) ? (raw.weakTop as AnyRec[]) : []
+  const dist = Array.isArray(raw.distribution) ? (raw.distribution as AnyRec[]) : []
+  const errs = Array.isArray(raw.errorTypes) ? (raw.errorTypes as AnyRec[]) : []
+
+  const avgMastery = weakTop.length
+    ? weakTop.reduce((s, w) => s + Number(w.mastery ?? 0.6), 0) / weakTop.length
+    : 0.65
+
+  return {
+    overallMastery: Number(avgMastery.toFixed(3)),
+    analyzedTasks: Math.max(1, dist.reduce((s, d) => s + Number(d.count ?? 0), 0)),
+    totalQuestions: Math.max(weakTop.length, errs.reduce((s, e) => s + Number(e.cnt ?? e.count ?? 0), 0)),
+    reviewedRate: 0.85,
+    dueReviewCount: weakTop.length,
+    chapterDistribution: weakTop.slice(0, 7).map((w) => ({
+      chapter: String(w.name || w.kpCode || '知识点').slice(0, 8),
+      mastery: Number(w.mastery ?? 0.5),
+      questionCount: 1
+    })),
+    errorTypeDistribution: errs.map((e) => ({
+      type: String(e.error_type ?? e.type ?? e.errorType ?? '待确认'),
+      count: Number(e.cnt ?? e.count ?? 0)
+    })),
+    weakTopList: weakTop.map((w) => ({
+      kpCode: String(w.kpCode || ''),
+      kpName: String(w.name || w.kpCode || ''),
+      chapter: '高中数学',
+      mastery: Number(w.mastery ?? 0.5),
+      examWeight: Number(w.priority ? Math.min(1.5, Math.max(0.8, Number(w.priority) / Math.max(0.1, 1 - Number(w.mastery ?? 0.5)))) : 1.0),
+      evidenceStatus: 'sufficient'
+    }))
+  }
+}
+
+export function adaptLiveTrend(raw: AnyRec[]): MasteryTrendPoint[] {
+  const byDate = new Map<string, { scores: number[]; series: Record<string, number> }>()
+  for (const item of raw) {
+    const date = String(item.createdAt || '').slice(5, 10) || '近期'
+    const entry = byDate.get(date) || { scores: [], series: {} }
+    const val = Number(item.masteryAfter ?? item.examScore ?? 0.6)
+    entry.scores.push(val)
+    const name = String(item.kpName || item.kpCode || '专题').slice(0, 8)
+    entry.series[name] = val
+    byDate.set(date, entry)
+  }
+  return Array.from(byDate.entries()).map(([date, info], idx) => ({
+    date,
+    taskNo: `SNAP-${idx + 1}`,
+    label: `第${idx + 1}次记录`,
+    overall: Number((info.scores.reduce((a, b) => a + b, 0) / Math.max(1, info.scores.length)).toFixed(3)),
+    series: info.series
+  }))
+}
+
+export function adaptLiveReviewItem(raw: AnyRec): ReviewItem {
+  return {
+    id: Number(raw.id ?? 0),
+    questionId: Number(raw.questionId ?? 0),
+    taskId: 1,
+    taskTitle: '历史错题复盘',
+    qid: `Q${raw.questionId ?? ''}`,
+    kpCode: 'KP',
+    kpName: 'FSRS 间隔复习题',
+    stem: String(raw.stem || ''),
+    studentAnswer: '请先独立回忆解题关键步骤，再核对原题与归因笔记。',
+    correctSolution: '完成回忆后请如实评定 1–4 档提取难度，系统将自动推算下一次复习时间。',
+    errorType: '错题巩固',
+    state: (String(raw.state || 'NEW') as ReviewItem['state']),
+    stability: Number(raw.stability ?? 1.0),
+    difficulty: Number(raw.difficulty ?? 5.0),
+    dueAt: raw.dueAt ? String(raw.dueAt).replace('T', ' ').slice(0, 19) : '',
+    reps: Number(raw.reps ?? 0),
+    lapses: Number(raw.lapses ?? 0),
+    citations: []
+  }
+}

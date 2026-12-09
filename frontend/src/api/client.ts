@@ -30,6 +30,17 @@ import {
 import { DEMO_PAPER_PROCESSED_SVG, DEMO_PAPER_RAW_SVG } from '@/data/demoPaperSvg'
 import { buildTaskMarkdown } from '@/utils/markdownExport'
 import { useAuthStore } from '@/stores/auth'
+import {
+  adaptLiveAnalysis,
+  adaptLiveChunk,
+  adaptLiveGraph,
+  adaptLiveMasteryOverview,
+  adaptLiveQuestion,
+  adaptLiveReviewItem,
+  adaptLiveTask,
+  adaptLiveTrend,
+  adaptLiveVariant
+} from './liveAdapters'
 
 export const http = axios.create({
   baseURL: '/api',
@@ -76,30 +87,6 @@ function unwrap<T>(resp: { data: ApiResponse<T> }): T {
     return body.data
   }
   return body as unknown as T
-}
-
-function normalizeLiveTask(raw: Partial<ParseTaskItem>, fallbackName?: string): ParseTaskItem {
-  return {
-    id: Number(raw.id ?? 0),
-    taskNo: raw.taskNo || `TSK-${raw.id ?? 'LIVE'}`,
-    traceId: raw.traceId || 'tr-live',
-    fileId: Number(raw.fileId ?? 0),
-    fileName: raw.fileName || fallbackName || raw.taskNo || '高中数学试卷',
-    subject: raw.subject || 'math_high',
-    subjectName: raw.subjectName || '高中数学',
-    pageRange: raw.pageRange || '1-10',
-    status: (raw.status as TaskStatus) || 'CREATED',
-    stage: raw.stage || raw.status || 'CREATED',
-    progress: Number(raw.progress ?? 0),
-    retryCount: Number(raw.retryCount ?? 0),
-    errorMsg: raw.errorMsg ?? null,
-    createdAt: raw.createdAt ? String(raw.createdAt).replace('T', ' ').slice(0, 19) : '',
-    finishedAt: raw.finishedAt ? String(raw.finishedAt).replace('T', ' ').slice(0, 19) : null,
-    questionCount: raw.questionCount,
-    wrongCount: raw.wrongCount,
-    avgMastery: raw.avgMastery,
-    pages: raw.pages
-  }
 }
 
 export const api = {
@@ -244,13 +231,13 @@ export const api = {
       ? `${payload.pageRange.trim()}-${payload.pageRange.trim()}`
       : payload.pageRange.trim()
     const raw = unwrap(
-      await http.post<ApiResponse<Partial<ParseTaskItem>>>('/tasks', {
+      await http.post<ApiResponse<Record<string, unknown>>>('/tasks', {
         fileId: payload.fileId,
         subject: payload.subject || 'math_high',
         pageRange: normalizedRange || '1-10'
       })
     )
-    return normalizeLiveTask(raw, payload.fileName)
+    return adaptLiveTask(raw, payload.fileName)
   },
 
   async listTasks(status?: string): Promise<ParseTaskItem[]> {
@@ -258,17 +245,13 @@ export const api = {
       const list = status && status !== 'ALL' ? demoTasks.filter((t) => t.status === status) : demoTasks
       return structuredClone(list)
     }
-    try {
-      const data = unwrap(
-        await http.get<ApiResponse<Partial<ParseTaskItem>[] | { records: Partial<ParseTaskItem>[] }>>('/tasks', {
-          params: status && status !== 'ALL' ? { status } : undefined
-        })
-      )
-      const list = Array.isArray(data) ? data : data.records || []
-      return list.map((item) => normalizeLiveTask(item))
-    } catch {
-      return structuredClone(demoTasks)
-    }
+    const data = unwrap(
+      await http.get<ApiResponse<Record<string, unknown>[] | { records: Record<string, unknown>[] }>>('/tasks', {
+        params: status && status !== 'ALL' ? { status } : undefined
+      })
+    )
+    const list = Array.isArray(data) ? data : data.records || []
+    return list.map((item) => adaptLiveTask(item))
   },
 
   async getTask(taskId: number): Promise<ParseTaskItem> {
@@ -276,8 +259,8 @@ export const api = {
       const found = demoTasks.find((t) => t.id === taskId) || demoTasks[0]
       return structuredClone(found)
     }
-    const raw = unwrap(await http.get<ApiResponse<Partial<ParseTaskItem>>>(`/tasks/${taskId}`))
-    return normalizeLiveTask(raw)
+    const raw = unwrap(await http.get<ApiResponse<Record<string, unknown>>>(`/tasks/${taskId}`))
+    return adaptLiveTask(raw)
   },
 
   async retryTask(taskId: number): Promise<ParseTaskItem> {
@@ -331,7 +314,8 @@ export const api = {
     if (isDemo()) {
       return structuredClone(demoQuestions[taskId] || demoQuestions[101])
     }
-    return unwrap(await http.get<ApiResponse<QuestionItem[]>>(`/tasks/${taskId}/questions`))
+    const list = unwrap(await http.get<ApiResponse<Record<string, unknown>[]>>(`/tasks/${taskId}/questions`))
+    return (list || []).map((item, idx) => adaptLiveQuestion(item, taskId, idx))
   },
 
   async patchQuestion(
@@ -354,21 +338,24 @@ export const api = {
       }
       throw new Error('题目不存在')
     }
-    return unwrap(await http.patch<ApiResponse<QuestionItem>>(`/questions/${questionId}`, payload))
+    const raw = unwrap(await http.patch<ApiResponse<Record<string, unknown>>>(`/questions/${questionId}`, payload))
+    return adaptLiveQuestion(raw, 0, 0)
   },
 
   async getTaskAnalysis(taskId: number): Promise<TaskAnalysisBundle> {
     if (isDemo()) {
       return structuredClone(demoAnalysis[taskId] || demoAnalysis[101])
     }
-    return unwrap(await http.get<ApiResponse<TaskAnalysisBundle>>(`/tasks/${taskId}/analysis`))
+    const raw = unwrap(await http.get<ApiResponse<Record<string, unknown>>>(`/tasks/${taskId}/analysis`))
+    return adaptLiveAnalysis(raw || {}, taskId)
   },
 
   async getTaskVariants(taskId: number): Promise<VariantQuestionItem[]> {
     if (isDemo()) {
       return structuredClone(demoVariants[taskId] || demoVariants[101])
     }
-    return unwrap(await http.get<ApiResponse<VariantQuestionItem[]>>(`/tasks/${taskId}/variants`))
+    const list = unwrap(await http.get<ApiResponse<Record<string, unknown>[]>>(`/tasks/${taskId}/variants`))
+    return (list || []).map((v, idx) => adaptLiveVariant(v, idx))
   },
 
   async getChunkDetail(chunkCode: string): Promise<KnowledgeChunkDetail> {
@@ -386,7 +373,8 @@ export const api = {
         }
       )
     }
-    return unwrap(await http.get<ApiResponse<KnowledgeChunkDetail>>(`/chunks/${chunkCode}`))
+    const raw = unwrap(await http.get<ApiResponse<Record<string, unknown>>>(`/chunks/${chunkCode}`))
+    return adaptLiveChunk(raw || {})
   },
 
   async exportTaskMarkdown(taskId: number): Promise<string> {
@@ -405,7 +393,8 @@ export const api = {
     if (isDemo()) {
       return structuredClone(DEMO_PREREQ_GRAPHS[kpCode] || DEMO_PREREQ_GRAPHS['KP-DRV-07'])
     }
-    return unwrap(await http.get<ApiResponse<PrerequisiteGraph>>(`/kp/${kpCode}/prerequisites`))
+    const raw = unwrap(await http.get<ApiResponse<Record<string, unknown>>>(`/kp/${kpCode}/prerequisites`))
+    return adaptLiveGraph(raw || {}, kpCode)
   },
 
   async enqueueReviewFromQuestion(
@@ -449,21 +438,24 @@ export const api = {
       ov.dueReviewCount = demoReviews.length
       return ov
     }
-    return unwrap(await http.get<ApiResponse<MasteryOverview>>('/mastery/overview'))
+    const raw = unwrap(await http.get<ApiResponse<Record<string, unknown>>>('/mastery/overview'))
+    return adaptLiveMasteryOverview(raw || {})
   },
 
   async getMasteryTrend(): Promise<MasteryTrendPoint[]> {
     if (isDemo()) {
       return structuredClone(DEMO_MASTERY_TREND)
     }
-    return unwrap(await http.get<ApiResponse<MasteryTrendPoint[]>>('/mastery/trend'))
+    const raw = unwrap(await http.get<ApiResponse<Record<string, unknown>[]>>('/mastery/trend'))
+    return adaptLiveTrend(raw || [])
   },
 
   async getTodayReviews(): Promise<ReviewItem[]> {
     if (isDemo()) {
       return structuredClone(demoReviews)
     }
-    return unwrap(await http.get<ApiResponse<ReviewItem[]>>('/review/today'))
+    const raw = unwrap(await http.get<ApiResponse<Record<string, unknown>[]>>('/review/today'))
+    return (raw || []).map(adaptLiveReviewItem)
   },
 
   async rateReview(
@@ -498,6 +490,15 @@ export const api = {
       }
       return { nextIntervalDays, nextDueAt, newStability, newDifficulty }
     }
-    return unwrap(await http.post<ApiResponse<{ nextIntervalDays: number; nextDueAt: string; newStability: number; newDifficulty: number }>>(`/review/${reviewId}/rate`, { rating }))
+    const updated = unwrap(await http.post<ApiResponse<Record<string, unknown>>>(`/review/${reviewId}/rate`, { rating }))
+    const newStability = Number(updated?.stability ?? 1)
+    const newDifficulty = Number(updated?.difficulty ?? 5)
+    const nextDueAt = updated?.dueAt ? String(updated.dueAt).replace('T', ' ').slice(0, 16) : ''
+    return {
+      nextIntervalDays: Math.max(1, Math.round(newStability)),
+      nextDueAt,
+      newStability,
+      newDifficulty
+    }
   }
 }

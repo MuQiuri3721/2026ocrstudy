@@ -44,6 +44,8 @@ def detect_document_quad(image: np.ndarray, min_area_ratio: float = 0.3) -> np.n
     gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
     blurred = cv2.GaussianBlur(gray, (5, 5), 0)
     edges = cv2.Canny(blurred, 50, 150)
+    # 暗角照片的纸张边缘梯度较弱，Canny 结果可能断续；闭运算连接断点后再找轮廓
+    edges = cv2.morphologyEx(edges, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
     contours, _ = cv2.findContours(edges, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     if not contours:
         return None

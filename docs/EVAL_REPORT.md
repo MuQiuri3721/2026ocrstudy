@@ -30,3 +30,41 @@
 - 开启双校验后，引用 ID 违规率由 4.55% 降至 0.00%，伪造引用被规则闭合校验拦截。
 - 弱支撑与伪造引用样本按设计进入重试，二次失败后拒答，拒答率 9.09% 与对抗样本占比一致。
 - 端到端 P95 4.367 ms，满足演示实时性要求。
+
+## 四、多形态合成试卷批量视觉回归
+
+> 生成时间：2026-12-10T02:33:09
+> 样本包：`data/samples/papers/`（10 份合成试卷，含 manifest 真值标注）
+> 复现命令：`python ai-service/scripts/generate_sample_papers.py && python ai-service/scripts/run_vision_batch_eval.py`
+
+| 指标 | 实测值 | 样本量 |
+|---|---|---|
+| 透视矫正稳定率 | 100.00% | 2 页 |
+| 光照归一稳定率 | 100.00% | 1 页 |
+| 页眉/密封线脱敏像素覆盖率 | 100.00% | 72140 像素 |
+| 单双栏分类准确率 | 100.00% | 12 页 |
+| 红笔批改识别准确率 | 100.00% | 50 题 |
+| 黑白卷降级率 | 100.00% | 4 题 |
+| 单页平均耗时 | 165.71 ms | 12 页 |
+
+### 分样本明细
+
+| 样本 | 文件 | 页数 | 版式判定 | 红笔命中 | 单页耗时 |
+|---|---|---|---|---|---|
+| P01 | `P01_single_clear.png` | 1 | single_column | 4/4 | 277.27 ms |
+| P02 | `P02_double_standard.png` | 1 | double_column | 6/6 | 142.8 ms |
+| P03 | `P03_perspective_tilt.png` | 1 | single_column | 4/4 | 175.71 ms |
+| P04 | `P04_vignette_lighting.png` | 1 | single_column | 4/4 | 146.54 ms |
+| P05 | `P05_header_seal_line.png` | 1 | single_column | 4/4 | 121.89 ms |
+| P06 | `P06_red_stamp.png` | 1 | single_column | 4/4 | 140.33 ms |
+| P07 | `P07_bw_scan.png` | 1 | single_column | - | 146.78 ms |
+| P08 | `P08_red_marks_mix.png` | 1 | single_column | 4/4 | 158.21 ms |
+| P09 | `P09_multipage.pdf` | 3 | single_column | 14/14 | 159.47 ms |
+| P10 | `P10_stress_combo.png` | 1 | double_column | 6/6 | 200.63 ms |
+
+### 结论
+
+- 10 份样本共 12 页全部完成预处理、版式切分与红笔检测，单页平均耗时 165.71 ms。
+- 单双栏分类准确率 100.00%，黑白扫描卷红笔降级率 100.00%。
+- 透视样本矫正稳定率 100.00%；暗角样本光照块均值标准差由 29.92 降至 6.8。
+- 页眉与密封线区域 72140 个暗色像素全部被遮盖，覆盖率 100.00%。

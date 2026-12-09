@@ -45,7 +45,7 @@ function renderCharts() {
     barChart = echarts.init(barRef.value)
     const chapters = overview.value.chapterDistribution
     barChart.setOption({
-      grid: { top: 14, right: 32, bottom: 24, left: 84 },
+      grid: { top: 14, right: 38, bottom: 24, left: 16, containLabel: true },
       tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: (v: unknown) => `${Math.round(Number(v) * 100)}%` },
       xAxis: {
         type: 'value',
@@ -331,7 +331,7 @@ onBeforeUnmount(() => {
       </table>
     </section>
 
-    <el-dialog v-model="graphDialogOpen" :title="activeKpTitle" width="760px">
+    <el-dialog v-model="graphDialogOpen" :title="activeKpTitle" width="880px">
       <div v-loading="graphLoading">
         <PrerequisiteGraph
           v-if="activeGraph"

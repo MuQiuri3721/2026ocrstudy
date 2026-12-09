@@ -320,7 +320,7 @@ onBeforeUnmount(() => {
 
           <div class="kp-row">
             <span v-for="kp in selectedQuestion.knowledgePoints" :key="kp.kpCode" class="kp-tag">
-              {{ kp.kpName }} <code>{{ kp.kpCode }}</code>
+              {{ kp.kpName }}<code v-if="kp.kpName !== kp.kpCode">{{ kp.kpCode }}</code>
             </span>
           </div>
 

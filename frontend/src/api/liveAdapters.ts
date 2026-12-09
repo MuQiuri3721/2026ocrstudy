@@ -56,14 +56,53 @@ function normalizeBbox(raw: unknown): QuestionBbox {
   return { x: 0.12, y: 0.16, w: 0.38, h: 0.12 }
 }
 
+function resolvePageImageUrl(raw: unknown, fallback: string): string {
+  const s = typeof raw === 'string' ? raw.trim() : ''
+  if (!s) return fallback
+  if (s.startsWith('http://') || s.startsWith('https://') || s.startsWith('data:') || s.startsWith('/api/')) {
+    return s
+  }
+  return fallback
+}
+
+const KNOWN_KP_NAMES: Record<string, string> = {
+  'HS-M-FUNC-001': '函数的概念与表示',
+  'HS-M-FUNC-002': '函数的单调性',
+  'HS-M-FUNC-003': '二次函数的图象与性质',
+  'HS-M-DER-001': '导数的概念',
+  'HS-M-DER-002': '导数的运算',
+  'HS-M-DER-003': '导数与函数单调性',
+  'HS-M-TRI-001': '三角函数的定义与图象',
+  'HS-M-TRI-002': '三角恒等变换',
+  'HS-M-TRI-003': '解三角形',
+  'HS-M-SEQ-001': '数列的概念',
+  'HS-M-SEQ-002': '等差数列',
+  'HS-M-SEQ-003': '等比数列',
+  'HS-M-SOL-001': '空间几何体与三视图',
+  'HS-M-SOL-002': '线面平行与垂直',
+  'HS-M-SOL-003': '空间向量与立体几何',
+  'HS-M-ANA-001': '直线的方程',
+  'HS-M-ANA-002': '圆的方程',
+  'HS-M-ANA-003': '圆锥曲线',
+  'HS-M-PRO-001': '计数原理',
+  'HS-M-PRO-002': '概率的基本性质',
+  'HS-M-PRO-003': '统计与抽样',
+  'HS-M-VEC-001': '平面向量的概念',
+  'HS-M-VEC-002': '向量的线性运算',
+  'HS-M-VEC-003': '向量的数量积与应用',
+  'HS-M-INE-001': '不等式的性质',
+  'HS-M-INE-002': '一元二次不等式',
+  'HS-M-INE-003': '基本不等式'
+}
+
 export function adaptLiveTask(raw: AnyRec, fallbackName?: string): ParseTaskItem {
   const pagesRaw = Array.isArray(raw.pages) ? (raw.pages as AnyRec[]) : []
   const pages = pagesRaw.length
     ? pagesRaw.map((p, idx) => ({
         id: Number(p.id ?? idx + 1),
         pageNo: Number(p.pageNo ?? idx + 1),
-        rawImageUrl: String(p.rawImageUrl || p.rawImagePath || DEMO_PAPER_RAW_SVG),
-        processedImageUrl: String(p.processedImageUrl || p.processedImagePath || DEMO_PAPER_PROCESSED_SVG),
+        rawImageUrl: resolvePageImageUrl(p.rawImageUrl || p.rawImagePath, DEMO_PAPER_RAW_SVG),
+        processedImageUrl: resolvePageImageUrl(p.processedImageUrl || p.processedImagePath, DEMO_PAPER_PROCESSED_SVG),
         layoutType: (p.layoutType === 'single_column' ? 'single_column' : 'double_column') as 'single_column' | 'double_column',
         width: Number(p.width ?? p.processedWidth ?? 960),
         height: Number(p.height ?? p.processedHeight ?? 1280),
@@ -110,12 +149,13 @@ export function adaptLiveQuestion(raw: AnyRec, taskId: number, idx: number): Que
   const markType: MarkType = ['correct', 'wrong', 'half', 'none'].includes(markRaw) ? (markRaw as MarkType) : 'none'
   const stem = String(raw.stem || '')
   const ans = String(raw.answerText || '')
+  const rawQid = String(raw.qid || idx + 1).replace(/^[Qq]\s*/, '')
   return {
     id: Number(raw.id ?? idx + 1),
     taskId,
     pageId: Number(raw.pageId ?? 1),
     pageNo: Number(raw.pageNo ?? 1),
-    qid: String(raw.qid || idx + 1),
+    qid: rawQid || String(idx + 1),
     bbox: normalizeBbox(raw.bbox ?? raw.bboxCoord),
     stem,
     originalStem: String(raw.originalStem || stem),
@@ -133,7 +173,7 @@ export function adaptLiveQuestion(raw: AnyRec, taskId: number, idx: number): Que
     source: (String(raw.source || 'ocr_paper_api') as QuestionItem['source']),
     knowledgePoints: kpCodes.map((code) => ({
       kpCode: code,
-      kpName: code,
+      kpName: KNOWN_KP_NAMES[code] || code,
       confidence: 0.92
     }))
   }
@@ -238,10 +278,11 @@ export function adaptLiveVariant(raw: AnyRec, idx: number): VariantQuestionItem 
 }
 
 export function adaptLiveChunk(raw: AnyRec): KnowledgeChunkDetail {
+  const kpCode = String(raw.kpCode || '')
   return {
     chunkCode: String(raw.chunkCode || ''),
-    kpCode: String(raw.kpCode || ''),
-    kpName: String(raw.kpName || raw.kpCode || '知识卡片'),
+    kpCode,
+    kpName: String(raw.kpName || KNOWN_KP_NAMES[kpCode] || kpCode || '知识卡片'),
     chapter: String(raw.chapter || '高中数学'),
     chunkType: (String(raw.chunkType || 'definition') as KnowledgeChunkDetail['chunkType']),
     content: String(raw.content || ''),

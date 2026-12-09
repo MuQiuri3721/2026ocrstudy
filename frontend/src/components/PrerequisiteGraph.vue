@@ -91,7 +91,10 @@ function masteryColor(score: number): string {
       <span class="legend-item"><i class="line-dash" />关联先修 (soft)</span>
     </div>
     <div class="svg-scroll">
-      <svg :viewBox="`0 0 ${layout.width} ${layout.height}`" :style="{ width: `${layout.width}px`, height: `${layout.height}px` }">
+      <svg
+        :viewBox="`0 0 ${layout.width} ${layout.height}`"
+        :style="{ width: '100%', maxWidth: `${layout.width}px`, height: 'auto', display: 'block', margin: '0 auto' }"
+      >
         <defs>
           <marker id="arrow-hard" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1D3B63" />

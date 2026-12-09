@@ -3,6 +3,7 @@ import type {
   MasteryOverview,
   MasteryTrendPoint,
   ParseTaskItem,
+  PrerequisiteGraph,
   QuestionItem,
   ReviewItem,
   TaskAnalysisBundle,
@@ -685,3 +686,78 @@ export const DEMO_REVIEWS: ReviewItem[] = [
     citations: ['CHK-0315']
   }
 ]
+
+export const DEMO_PREREQ_GRAPHS: Record<string, PrerequisiteGraph> = {
+  'KP-DRV-07': {
+    targetCode: 'KP-DRV-07',
+    nodes: [
+      { code: 'KP-DRV-07', name: '含参导数极值点存在性', chapter: '导数', depth: 0, mastery: 0.34, examWeight: 1.45, isTarget: true },
+      { code: 'KP-ALG-09', name: '一元二次方程正根分布', chapter: '函数与方程', depth: 1, mastery: 0.38, examWeight: 1.25, isRootCause: true },
+      { code: 'KP-DRV-03', name: '乘积与复合函数求导', chapter: '导数', depth: 1, mastery: 0.42, examWeight: 1.2 },
+      { code: 'KP-FUN-02', name: '对数函数定义域边界', chapter: '函数', depth: 2, mastery: 0.62, examWeight: 1.0 },
+      { code: 'KP-ALG-04', name: '韦达定理与判别式', chapter: '代数基础', depth: 2, mastery: 0.79, examWeight: 0.9 }
+    ],
+    edges: [
+      { from: 'KP-FUN-02', to: 'KP-ALG-09', edgeType: 'soft' },
+      { from: 'KP-ALG-04', to: 'KP-ALG-09', edgeType: 'hard' },
+      { from: 'KP-ALG-09', to: 'KP-DRV-07', edgeType: 'hard' },
+      { from: 'KP-DRV-03', to: 'KP-DRV-07', edgeType: 'hard' }
+    ]
+  },
+  'KP-ALG-09': {
+    targetCode: 'KP-ALG-09',
+    nodes: [
+      { code: 'KP-ALG-09', name: '一元二次方程正根分布', chapter: '函数与方程', depth: 0, mastery: 0.38, examWeight: 1.25, isTarget: true },
+      { code: 'KP-FUN-02', name: '函数定义域与端点约束', chapter: '函数', depth: 1, mastery: 0.62, examWeight: 1.0, isRootCause: true },
+      { code: 'KP-ALG-04', name: '韦达定理与判别式', chapter: '代数基础', depth: 1, mastery: 0.79, examWeight: 0.9 }
+    ],
+    edges: [
+      { from: 'KP-FUN-02', to: 'KP-ALG-09', edgeType: 'hard' },
+      { from: 'KP-ALG-04', to: 'KP-ALG-09', edgeType: 'hard' }
+    ]
+  },
+  'KP-CON-05': {
+    targetCode: 'KP-CON-05',
+    nodes: [
+      { code: 'KP-CON-05', name: '椭圆焦点弦长与斜率分类', chapter: '解析几何', depth: 0, mastery: 0.41, examWeight: 1.35, isTarget: true },
+      { code: 'KP-CON-02', name: '直线反设法与斜率存在性', chapter: '解析几何', depth: 1, mastery: 0.45, examWeight: 1.15, isRootCause: true },
+      { code: 'KP-FUN-08', name: '分式函数单调性判断', chapter: '函数', depth: 2, mastery: 0.69, examWeight: 1.0 }
+    ],
+    edges: [
+      { from: 'KP-FUN-08', to: 'KP-CON-02', edgeType: 'soft' },
+      { from: 'KP-CON-02', to: 'KP-CON-05', edgeType: 'hard' }
+    ]
+  },
+  'KP-DRV-03': {
+    targetCode: 'KP-DRV-03',
+    nodes: [
+      { code: 'KP-DRV-03', name: '乘积与复合函数求导', chapter: '导数', depth: 0, mastery: 0.42, examWeight: 1.2, isTarget: true },
+      { code: 'KP-DRV-01', name: '基本初等函数导数公式', chapter: '导数', depth: 1, mastery: 0.66, examWeight: 1.0, isRootCause: true },
+      { code: 'KP-FUN-05', name: '指数与对数结构化简', chapter: '函数', depth: 2, mastery: 0.78, examWeight: 0.95 }
+    ],
+    edges: [
+      { from: 'KP-FUN-05', to: 'KP-DRV-01', edgeType: 'soft' },
+      { from: 'KP-DRV-01', to: 'KP-DRV-03', edgeType: 'hard' }
+    ]
+  },
+  'KP-TRG-06': {
+    targetCode: 'KP-TRG-06',
+    nodes: [
+      { code: 'KP-TRG-06', name: '三角函数配角与恒等变换', chapter: '三角函数', depth: 0, mastery: 0.56, examWeight: 1.15, isTarget: true },
+      { code: 'KP-TRG-03', name: '两角和差正余弦公式', chapter: '三角函数', depth: 1, mastery: 0.51, examWeight: 1.1, isRootCause: true },
+      { code: 'KP-TRG-01', name: '诱导公式与象限符号', chapter: '三角函数', depth: 2, mastery: 0.83, examWeight: 0.9 }
+    ],
+    edges: [
+      { from: 'KP-TRG-01', to: 'KP-TRG-03', edgeType: 'hard' },
+      { from: 'KP-TRG-03', to: 'KP-TRG-06', edgeType: 'hard' }
+    ]
+  },
+  'KP-SEQ-06': {
+    targetCode: 'KP-SEQ-06',
+    nodes: [
+      { code: 'KP-SEQ-06', name: '错位相减法求和边界', chapter: '数列', depth: 0, mastery: 0.59, examWeight: 1.1, isTarget: true },
+      { code: 'KP-SEQ-04', name: '等比数列求和与项数核验', chapter: '数列', depth: 1, mastery: 0.68, examWeight: 1.0, isRootCause: true }
+    ],
+    edges: [{ from: 'KP-SEQ-04', to: 'KP-SEQ-06', edgeType: 'hard' }]
+  }
+}

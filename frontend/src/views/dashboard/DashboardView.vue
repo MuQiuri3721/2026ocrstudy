@@ -2,15 +2,32 @@
 import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import * as echarts from 'echarts'
-import { ArrowRight, BookOpenCheck, Clock3, FileUp, Target, TrendingUp } from 'lucide-vue-next'
+import { ArrowRight, BookOpenCheck, Clock3, FileUp, GitBranch, Target, TrendingUp } from 'lucide-vue-next'
 import { api } from '@/api/client'
-import type { MasteryOverview, MasteryTrendPoint } from '@/types/domain'
+import type { MasteryOverview, MasteryTrendPoint, PrerequisiteGraph as PrereqGraphData } from '@/types/domain'
 import MathText from '@/components/MathText.vue'
+import PrerequisiteGraph from '@/components/PrerequisiteGraph.vue'
 
 const router = useRouter()
 const loading = ref(true)
 const overview = ref<MasteryOverview | null>(null)
 const trend = ref<MasteryTrendPoint[]>([])
+
+const graphDialogOpen = ref(false)
+const activeKpTitle = ref('')
+const activeGraph = ref<PrereqGraphData | null>(null)
+const graphLoading = ref(false)
+
+async function openKpGraph(kpCode: string, kpName: string) {
+  activeKpTitle.value = `${kpName}（${kpCode}）先修根因链`
+  graphDialogOpen.value = true
+  graphLoading.value = true
+  try {
+    activeGraph.value = await api.getKpPrerequisites(kpCode)
+  } finally {
+    graphLoading.value = false
+  }
+}
 
 const barRef = ref<HTMLElement | null>(null)
 const pieRef = ref<HTMLElement | null>(null)
@@ -303,13 +320,33 @@ onBeforeUnmount(() => {
                 {{ row.evidenceStatus === 'sufficient' ? '样本充足' : '冷启动平滑' }}
               </span>
             </td>
-            <td style="text-align: right">
+            <td style="text-align: right; white-space: nowrap">
+              <button type="button" class="row-link" style="margin-right: 12px" @click="openKpGraph(row.kpCode, row.kpName)">
+                <GitBranch :size="12" style="vertical-align: -1px; margin-right: 3px" />先修链
+              </button>
               <button type="button" class="row-link" @click="router.push('/task/101')">定位错题</button>
             </td>
           </tr>
         </tbody>
       </table>
     </section>
+
+    <el-dialog v-model="graphDialogOpen" :title="activeKpTitle" width="760px">
+      <div v-loading="graphLoading">
+        <PrerequisiteGraph
+          v-if="activeGraph"
+          :nodes="activeGraph.nodes"
+          :edges="activeGraph.edges"
+        />
+        <div class="dialog-tip">
+          沿 271 高中数学有向先修图向上 BFS（≤3 层）自动定位上游薄弱节点；建议先巩固标红「根因」节点，再回攻本题型。
+        </div>
+      </div>
+      <template #footer>
+        <el-button @click="graphDialogOpen = false">关闭</el-button>
+        <el-button type="primary" @click="graphDialogOpen = false; router.push('/task/101')">前往对应试卷归因台</el-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
@@ -477,6 +514,12 @@ onBeforeUnmount(() => {
 
 .row-link:hover {
   text-decoration: underline;
+}
+
+.dialog-tip {
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
 }
 
 @media (max-width: 1100px) {

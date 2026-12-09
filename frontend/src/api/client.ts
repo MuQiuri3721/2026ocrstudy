@@ -8,6 +8,7 @@ import type {
   MasteryTrendPoint,
   MarkType,
   ParseTaskItem,
+  PrerequisiteGraph,
   QuestionItem,
   ReviewItem,
   TaskAnalysisBundle,
@@ -20,6 +21,7 @@ import {
   DEMO_CHUNKS,
   DEMO_MASTERY_OVERVIEW,
   DEMO_MASTERY_TREND,
+  DEMO_PREREQ_GRAPHS,
   DEMO_QUESTIONS,
   DEMO_REVIEWS,
   DEMO_TASKS,
@@ -397,6 +399,47 @@ export const api = {
     }
     const resp = await http.get<string>(`/tasks/${taskId}/export/markdown`, { responseType: 'text' })
     return resp.data
+  },
+
+  async getKpPrerequisites(kpCode: string): Promise<PrerequisiteGraph> {
+    if (isDemo()) {
+      return structuredClone(DEMO_PREREQ_GRAPHS[kpCode] || DEMO_PREREQ_GRAPHS['KP-DRV-07'])
+    }
+    return unwrap(await http.get<ApiResponse<PrerequisiteGraph>>(`/kp/${kpCode}/prerequisites`))
+  },
+
+  async enqueueReviewFromQuestion(
+    q: QuestionItem,
+    taskTitle: string,
+    errorType: string,
+    diagnosticAdvice: string,
+    citations: string[]
+  ): Promise<{ added: boolean; totalDue: number }> {
+    const exists = demoReviews.some((r) => r.questionId === q.id)
+    if (!exists) {
+      const nextId = Math.max(...demoReviews.map((r) => r.id), 400) + 1
+      demoReviews.unshift({
+        id: nextId,
+        questionId: q.id,
+        taskId: q.taskId,
+        taskTitle,
+        qid: `第 ${q.qid} 题`,
+        kpCode: q.knowledgePoints[0]?.kpCode || 'KP-GENERAL',
+        kpName: q.knowledgePoints[0]?.kpName || '重点复习题目',
+        stem: q.stem,
+        studentAnswer: `原卷作答：${q.answerText}`,
+        correctSolution: diagnosticAdvice || '请结合双校验归因与课标知识卡片复盘本题关键步骤。',
+        errorType: errorType || '待确认',
+        state: 'NEW',
+        stability: 1.0,
+        difficulty: 6.0,
+        dueAt: new Date().toISOString().slice(0, 19).replace('T', ' '),
+        reps: 0,
+        lapses: 0,
+        citations
+      })
+    }
+    return { added: !exists, totalDue: demoReviews.length }
   },
 
   // ---------------- F12 学情看板 & F14 FSRS 复习 ----------------

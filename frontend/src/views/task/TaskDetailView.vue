@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import {
   AlertTriangle,
   BookOpen,
+  Clock3,
   Download,
   Edit3,
   GitBranch,
@@ -41,6 +42,41 @@ const citationOpen = ref(false)
 const activeChunkCode = ref<string | null>(null)
 const activeSupportSim = ref<number | null>(null)
 const reviewOpen = ref(false)
+const enqueuedIds = ref<Record<number, boolean>>({})
+
+async function handleEnqueueReview() {
+  if (!selectedQuestion.value || !task.value) return
+  const qa = selectedAnalysis.value
+  const citations = qa ? Array.from(new Set(qa.claims.flatMap((c) => c.chunkCodes))) : []
+  const res = await api.enqueueReviewFromQuestion(
+    selectedQuestion.value,
+    task.value.fileName,
+    qa?.errorType || '待确认',
+    qa?.diagnosticAdvice || '',
+    citations
+  )
+  enqueuedIds.value[selectedQuestion.value.id] = true
+  ElMessage.success(
+    res.added
+      ? `已将第 ${selectedQuestion.value.qid} 题加入 FSRS 今日复习队列（当前待复习 ${res.totalDue} 题）`
+      : `第 ${selectedQuestion.value.qid} 题已在今日 FSRS 复习队列中`
+  )
+}
+
+function handleKeyNav(e: KeyboardEvent) {
+  const tag = (e.target as HTMLElement | null)?.tagName
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || reviewOpen.value) return
+  const list = filteredQuestions.value
+  if (!list.length) return
+  const idx = list.findIndex((q) => q.id === selectedQuestionId.value)
+  if (e.key === 'ArrowRight') {
+    const next = list[(idx + 1 + list.length) % list.length]
+    if (next) selectedQuestionId.value = next.id
+  } else if (e.key === 'ArrowLeft') {
+    const prev = list[(idx - 1 + list.length) % list.length]
+    if (prev) selectedQuestionId.value = prev.id
+  }
+}
 
 const taskId = computed(() => Number(route.params.id || 101))
 
@@ -140,7 +176,13 @@ function markBadge(mark: QuestionItem['markType']): { label: string; cls: string
 }
 
 watch(taskId, loadAll)
-onMounted(loadAll)
+onMounted(() => {
+  loadAll()
+  window.addEventListener('keydown', handleKeyNav)
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', handleKeyNav)
+})
 </script>
 
 <template>
@@ -218,7 +260,7 @@ onMounted(loadAll)
                 低置信 / 已校对
               </button>
             </div>
-            <span class="strip-hint">点击题号或左侧题框切换</span>
+            <span class="strip-hint">点击题框或按 ← / → 切题</span>
           </div>
 
           <div class="q-num-grid">
@@ -252,9 +294,14 @@ onMounted(loadAll)
               </span>
               <span v-else-if="selectedQuestion.isReviewed" class="pill-badge pill-badge--jade">已人工校对</span>
             </div>
-            <el-button size="small" @click="reviewOpen = true">
-              <Edit3 :size="13" style="margin-right: 4px" />人工校对
-            </el-button>
+            <div class="detail-ops">
+              <el-button size="small" :disabled="Boolean(enqueuedIds[selectedQuestion.id])" @click="handleEnqueueReview">
+                <Clock3 :size="13" style="margin-right: 4px" />{{ enqueuedIds[selectedQuestion.id] ? '已入复习队列' : '加入 FSRS 复习' }}
+              </el-button>
+              <el-button size="small" @click="reviewOpen = true">
+                <Edit3 :size="13" style="margin-right: 4px" />人工校对
+              </el-button>
+            </div>
           </div>
 
           <div class="stem-box">
@@ -540,6 +587,13 @@ onMounted(loadAll)
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+}
+
+.detail-ops {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 .q-index-tag {

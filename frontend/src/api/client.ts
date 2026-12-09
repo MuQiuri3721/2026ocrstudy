@@ -420,6 +420,17 @@ export const api = {
     diagnosticAdvice: string,
     citations: string[]
   ): Promise<{ added: boolean; totalDue: number }> {
+    if (!isDemo()) {
+      const res = unwrap(
+        await http.post<ApiResponse<{ added?: boolean; totalDue?: number }>>('/review/enqueue', {
+          questionId: q.id
+        })
+      )
+      return {
+        added: Boolean(res?.added ?? true),
+        totalDue: Number(res?.totalDue ?? 1)
+      }
+    }
     const exists = demoReviews.some((r) => r.questionId === q.id)
     if (!exists) {
       const nextId = Math.max(...demoReviews.map((r) => r.id), 400) + 1

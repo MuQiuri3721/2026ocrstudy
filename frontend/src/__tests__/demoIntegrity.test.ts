@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { buildDemoMathPaperFile } from '@/utils/samplePaperFile'
 import {
   DEMO_ANALYSIS,
   DEMO_CHUNKS,
@@ -53,7 +54,6 @@ describe('demoData referential integrity', () => {
         expect(adj.has(edge.to)).toBe(true)
         adj.get(edge.from)!.push(edge.to)
       }
-      // Kahn 拓扑排序验证无环
       const indeg = new Map<string, number>(graph.nodes.map((n) => [n.code, 0]))
       for (const edge of graph.edges) {
         indeg.set(edge.to, (indeg.get(edge.to) || 0) + 1)
@@ -87,5 +87,14 @@ describe('demoData referential integrity', () => {
         }
       }
     }
+  })
+
+  it('generates a valid PNG demo paper file with genuine PNG magic bytes', async () => {
+    const file = await buildDemoMathPaperFile()
+    expect(file.type).toBe('image/png')
+    expect(file.name.endsWith('.png')).toBe(true)
+    const buf = new Uint8Array(await file.arrayBuffer())
+    expect(buf.length).toBeGreaterThan(20)
+    expect(Array.from(buf.slice(0, 4))).toEqual([0x89, 0x50, 0x4e, 0x47])
   })
 })

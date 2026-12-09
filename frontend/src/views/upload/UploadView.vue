@@ -15,6 +15,7 @@ import {
 } from 'lucide-vue-next'
 import { api } from '@/api/client'
 import type { ParseTaskItem, TaskStatus } from '@/types/domain'
+import { buildDemoMathPaperFile } from '@/utils/samplePaperFile'
 
 const router = useRouter()
 
@@ -60,11 +61,10 @@ function onFileChange(e: Event) {
   uploadedInfo.value = null
 }
 
-function loadDemoSample() {
-  const mockBlob = new Blob(['demo-math-paper'], { type: 'application/pdf' })
-  selectedFile.value = new File([mockBlob], '2026届高三数学阶段性诊断测试（一）.pdf', { type: 'application/pdf' })
-  pageRange.value = '1-2'
-  ElMessage.info('已载入高中数学双栏模拟卷样本，点击「开始脱敏解析」即可体验 8 态异步管线')
+async function loadDemoSample() {
+  selectedFile.value = await buildDemoMathPaperFile()
+  pageRange.value = '1-1'
+  ElMessage.info('已载入合法 PNG 双栏高三数学模拟卷（含页眉姓名区与红笔标记），支持离线与实时后端上传校验')
 }
 
 function stopPolling() {
@@ -91,7 +91,7 @@ async function startPipeline() {
       pageRange: pageRange.value.trim() || '1-10'
     })
     activeTask.value = task
-    ElMessage.success(`任务 ${task.taskNo} 已入队，每 2 秒轮询进度`)
+    ElMessage.success(`任务 ${task.taskNo} 已入队，实时轮询 8 态管线进度`)
 
     // 2 秒轮询任务 8 态状态机
     pollTimer = window.setInterval(async () => {

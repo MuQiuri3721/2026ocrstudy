@@ -1,0 +1,176 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 等宽数字：分数、百分比、掌握度、倒计时严丝合缝 */
+.num-tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* 学术衬线标题 */
+.editorial-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  color: var(--ink-primary);
+}
+
+/* 纸面卡片基类 */
+.paper-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.paper-card:hover {
+  border-color: var(--border-strong);
+}
+
+/* 页面主容器（宽松呼吸留白） */
+.page-container {
+  max-width: 1420px;
+  margin: 0 auto;
+  padding: 28px 32px 48px;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.page-header__eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-indigo);
+  margin-bottom: 4px;
+}
+
+.page-header__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink-primary);
+}
+
+.page-header__subtitle {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+/* 状态徽章 */
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.pill-badge--indigo {
+  color: var(--brand-indigo);
+  background: var(--brand-indigo-soft);
+  border-color: #CCD9EA;
+}
+
+.pill-badge--vermilion {
+  color: var(--vermilion);
+  background: var(--vermilion-soft);
+  border-color: var(--vermilion-border);
+}
+
+.pill-badge--jade {
+  color: var(--jade);
+  background: var(--jade-soft);
+  border-color: var(--jade-border);
+}
+
+.pill-badge--amber {
+  color: var(--amber);
+  background: var(--amber-soft);
+  border-color: var(--amber-border);
+}
+
+.pill-badge--muted {
+  color: var(--ink-secondary);
+  background: var(--bg-surface-inset);
+  border-color: var(--border-hairline);
+}
+
+/* KaTeX 公式精细排布 */
+.katex-inline {
+  font-size: 1.03em;
+}
+
+.katex-display {
+  margin: 0.7em 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 0;
+}
+
+/* 细滚动条 */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(24, 34, 48, 0.16);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(24, 34, 48, 0.3);
+}
+
+/* 打印级样式基础保障（报告页专属规则在 ReportView 中细化） */
+@media print {
+  html,
+  body,
+  #app {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    height: auto !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

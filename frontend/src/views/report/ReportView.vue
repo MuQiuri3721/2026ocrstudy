@@ -1,0 +1,390 @@
+<script setup lang="ts">
+import { computed, onMounted, ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { ArrowLeft, Printer } from 'lucide-vue-next'
+import { api } from '@/api/client'
+import type { KnowledgeChunkDetail, ParseTaskItem, QuestionItem, TaskAnalysisBundle, VariantQuestionItem } from '@/types/domain'
+import MathText from '@/components/MathText.vue'
+
+const route = useRoute()
+const router = useRouter()
+const taskId = computed(() => Number(route.params.taskId || 101))
+
+const loading = ref(true)
+const task = ref<ParseTaskItem | null>(null)
+const questions = ref<QuestionItem[]>([])
+const analysis = ref<TaskAnalysisBundle | null>(null)
+const variants = ref<VariantQuestionItem[]>([])
+const referencedChunks = ref<KnowledgeChunkDetail[]>([])
+
+const wrongQuestions = computed(() => questions.value.filter((q) => q.markType === 'wrong' || q.markType === 'half'))
+
+function getAnalysis(qId: number) {
+  return analysis.value?.questionAnalyses.find((a) => a.questionId === qId) || null
+}
+
+function getVariants(qId: number) {
+  return variants.value.filter((v) => v.questionId === qId)
+}
+
+function handlePrint() {
+  window.print()
+}
+
+onMounted(async () => {
+  loading.value = true
+  try {
+    const [t, qs, an, vs] = await Promise.all([
+      api.getTask(taskId.value),
+      api.getTaskQuestions(taskId.value),
+      api.getTaskAnalysis(taskId.value),
+      api.getTaskVariants(taskId.value)
+    ])
+    task.value = t
+    questions.value = qs
+    analysis.value = an
+    variants.value = vs
+
+    const codes = new Set<string>()
+    an.questionAnalyses.forEach((qa) => qa.claims.forEach((c) => c.chunkCodes.forEach((code) => codes.add(code))))
+    referencedChunks.value = await Promise.all(Array.from(codes).map((c) => api.getChunkDetail(c)))
+  } finally {
+    loading.value = false
+  }
+})
+</script>
+
+<template>
+  <div class="report-backdrop" v-loading="loading">
+    <!-- 仅屏幕可见的打印操作栏 -->
+    <div class="print-toolbar no-print">
+      <button type="button" class="tb-btn" @click="router.push(`/task/${taskId}`)">
+        <ArrowLeft :size="15" />返回试卷归因台
+      </button>
+      <div class="tb-hint">朴素黑白学术版式 · 原生 KaTeX 矢量公式 · 建议打印选项勾选「A4 / 无页眉页脚」</div>
+      <button type="button" class="tb-btn tb-btn--primary" @click="handlePrint">
+        <Printer :size="15" />打印 / 导出矢量 PDF
+      </button>
+    </div>
+
+    <!-- A4 纸面主体（严守朴素黑白、宽松留白规范） -->
+    <article v-if="task && analysis" class="a4-sheet">
+      <header class="sheet-header">
+        <div class="sheet-org">知阅启思 · 高中数学多模态试卷诊断报告</div>
+        <h1 class="sheet-title">{{ task.fileName }}</h1>
+        <div class="sheet-meta num-tabular">
+          <span>任务编号：{{ task.taskNo }}</span>
+          <span>链路追踪：{{ task.traceId }}</span>
+          <span>生成日期：{{ task.finishedAt || task.createdAt }}</span>
+          <span>模型引擎：{{ analysis.model }}</span>
+        </div>
+      </header>
+
+      <section class="sheet-section">
+        <h2>一、整卷诊断综述与可验证指标</h2>
+        <p class="prose">{{ analysis.summary }}</p>
+        <table class="bw-table num-tabular">
+          <thead>
+            <tr>
+              <th>薄弱知识点</th>
+              <th>所属章节</th>
+              <th>当前掌握度</th>
+              <th>考纲权重</th>
+              <th>先修回溯根因</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="w in analysis.weakPoints" :key="w.kpCode">
+              <td>{{ w.kpName }}（{{ w.kpCode }}）</td>
+              <td>{{ w.chapter }}</td>
+              <td>{{ Math.round(w.mastery * 100) }}%</td>
+              <td>{{ w.examWeight.toFixed(2) }}</td>
+              <td>{{ w.rootCauseName || '—' }}</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="metrics-footnote num-tabular">
+          校验审计：VLM 低置信复核触发率 {{ (analysis.vlmTriggerRate * 100).toFixed(1) }}%，
+          引用 ID 违规率 {{ (analysis.citationViolationRate * 100).toFixed(1) }}%，
+          二次校验降级拒答率 {{ (analysis.refusalRate * 100).toFixed(1) }}%。
+        </p>
+      </section>
+
+      <section class="sheet-section">
+        <h2>二、错题归因、先修根因链与变式巩固</h2>
+        <div v-for="q in wrongQuestions" :key="q.id" class="q-report-block">
+          <h3>
+            第 {{ q.qid }} 题（{{ getAnalysis(q.id)?.errorType || '待确认' }} · 得分 {{ q.score ?? 0 }} / {{ q.fullScore }}）
+          </h3>
+          <div class="q-line"><strong>原题：</strong><MathText :content="q.stem" /></div>
+          <div class="q-line"><strong>原卷作答：</strong><MathText :content="q.answerText" /></div>
+
+          <template v-if="getAnalysis(q.id)">
+            <div class="q-line"><strong>诊断建议：</strong><MathText :content="getAnalysis(q.id)!.diagnosticAdvice" /></div>
+            <ul class="claim-ul">
+              <li v-for="c in getAnalysis(q.id)!.claims" :key="c.claimId">
+                <MathText :content="c.text" />
+                <span class="cite-inline">[{{ c.chunkCodes.join(', ') }} · sim={{ c.supportSim.toFixed(2) }}]</span>
+              </li>
+            </ul>
+            <div v-if="getAnalysis(q.id)!.rootCauseChain.length" class="q-line">
+              <strong>先修根因路径：</strong>
+              {{
+                [...getAnalysis(q.id)!.rootCauseChain]
+                  .sort((a, b) => b.depth - a.depth)
+                  .map((n) => `${n.name}(${Math.round(n.mastery * 100)}%)`)
+                  .join(' → ')
+              }}
+            </div>
+          </template>
+
+          <div v-if="getVariants(q.id).length" class="variant-sub">
+            <div class="variant-sub-title">同考点巩固变式题：</div>
+            <ol class="variant-ol">
+              <li v-for="v in getVariants(q.id)" :key="v.id">
+                <MathText :content="v.stem" />
+                <div class="variant-ans">参考答案：<MathText :content="v.answer" /></div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section v-if="referencedChunks.length" class="sheet-section">
+        <h2>三、引用课标知识卡片附录</h2>
+        <div v-for="ch in referencedChunks" :key="ch.chunkCode" class="chunk-appendix">
+          <div class="chunk-title">[{{ ch.chunkCode }}] {{ ch.kpName }}（{{ ch.chapter }}）</div>
+          <div class="chunk-body"><MathText :content="ch.content" /></div>
+          <div class="chunk-src">出处：{{ ch.source }} ｜ {{ ch.curriculumRef }}</div>
+        </div>
+      </section>
+    </article>
+  </div>
+</template>
+
+<style scoped>
+.report-backdrop {
+  min-height: 100vh;
+  background: #ECEAE3;
+  padding: 24px 16px 64px;
+}
+
+.print-toolbar {
+  max-width: 210mm;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: #FFFFFF;
+  border: 1px solid #D5D0C5;
+  border-radius: 10px;
+}
+
+.tb-hint {
+  font-size: 12px;
+  color: #5B6470;
+}
+
+.tb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 7px;
+  border: 1px solid #CFD5DD;
+  background: #FFFFFF;
+  color: #182230;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.tb-btn--primary {
+  background: #182230;
+  border-color: #182230;
+  color: #FFFFFF;
+}
+
+.a4-sheet {
+  max-width: 210mm;
+  margin: 0 auto;
+  background: #FFFFFF;
+  color: #111111;
+  padding: 22mm 22mm 24mm;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  font-family: "SimSun", "Source Han Serif SC", serif;
+  line-height: 1.9;
+}
+
+.sheet-header {
+  border-bottom: 2px solid #111111;
+  padding-bottom: 14px;
+  margin-bottom: 22px;
+}
+
+.sheet-org {
+  font-family: "Microsoft YaHei", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: #444444;
+  margin-bottom: 6px;
+}
+
+.sheet-title {
+  font-family: "Microsoft YaHei", "SimHei", sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 10px;
+  line-height: 1.35;
+}
+
+.sheet-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  font-size: 11.5px;
+  color: #333333;
+  font-family: "Microsoft YaHei", sans-serif;
+}
+
+.sheet-section {
+  margin-bottom: 26px;
+}
+
+.sheet-section h2 {
+  font-family: "Microsoft YaHei", "SimHei", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 12px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #222222;
+}
+
+.prose {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  text-align: justify;
+}
+
+.bw-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  margin-bottom: 10px;
+}
+
+.bw-table th,
+.bw-table td {
+  border: 1px solid #222222;
+  padding: 6px 10px;
+  text-align: left;
+}
+
+.bw-table th {
+  font-family: "Microsoft YaHei", sans-serif;
+  font-weight: 700;
+  background: #F5F5F5;
+  white-space: nowrap;
+}
+
+.metrics-footnote {
+  font-size: 11.5px;
+  color: #444444;
+  margin: 6px 0 0;
+}
+
+.q-report-block {
+  padding: 12px 0 16px;
+  border-bottom: 1px solid #CCCCCC;
+  break-inside: avoid;
+}
+
+.q-report-block h3 {
+  font-family: "Microsoft YaHei", "SimHei", sans-serif;
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+
+.q-line {
+  font-size: 13px;
+  margin: 5px 0;
+}
+
+.claim-ul {
+  margin: 6px 0 8px;
+  padding-left: 20px;
+  font-size: 13px;
+}
+
+.cite-inline {
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  margin-left: 6px;
+  color: #333333;
+}
+
+.variant-sub {
+  margin-top: 8px;
+  padding-left: 12px;
+  border-left: 2px solid #222222;
+}
+
+.variant-sub-title {
+  font-family: "Microsoft YaHei", sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.variant-ol {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+}
+
+.variant-ans {
+  font-size: 12px;
+  color: #333333;
+}
+
+.chunk-appendix {
+  padding: 8px 0 10px;
+  border-bottom: 1px dashed #BBBBBB;
+  break-inside: avoid;
+}
+
+.chunk-title {
+  font-family: "Microsoft YaHei", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.chunk-body {
+  font-size: 12.5px;
+  margin: 3px 0;
+}
+
+.chunk-src {
+  font-size: 11px;
+  color: #444444;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 18mm 18mm 20mm;
+  }
+  .report-backdrop {
+    background: #FFFFFF;
+    padding: 0;
+  }
+  .a4-sheet {
+    max-width: none;
+    padding: 0;
+    box-shadow: none;
+  }
+}
+</style>

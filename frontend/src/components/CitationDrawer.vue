@@ -1,0 +1,242 @@
+<script setup lang="ts">
+import { ref, watch } from 'vue'
+import { BookOpen, CheckCircle2, FileText, ShieldCheck } from 'lucide-vue-next'
+import { api } from '@/api/client'
+import type { KnowledgeChunkDetail } from '@/types/domain'
+import MathText from './MathText.vue'
+
+const props = defineProps<{
+  modelValue: boolean
+  chunkCode: string | null
+  supportSim?: number | null
+}>()
+
+const emit = defineEmits<{
+  'update:modelValue': [val: boolean]
+}>()
+
+const loading = ref(false)
+const detail = ref<KnowledgeChunkDetail | null>(null)
+
+const typeMeta: Record<string, { label: string; cls: string }> = {
+  definition: { label: '核心定义 / 定理', cls: 'pill-badge--indigo' },
+  method: { label: '解题方法规范', cls: 'pill-badge--jade' },
+  pitfall: { label: '高频易错警戒', cls: 'pill-badge--vermilion' },
+  example: { label: '典型范例', cls: 'pill-badge--amber' }
+}
+
+watch(
+  () => [props.modelValue, props.chunkCode],
+  async ([visible, code]) => {
+    if (!visible || !code || typeof code !== 'string') return
+    loading.value = true
+    try {
+      detail.value = await api.getChunkDetail(code)
+    } finally {
+      loading.value = false
+    }
+  },
+  { immediate: true }
+)
+</script>
+
+<template>
+  <el-drawer
+    :model-value="modelValue"
+    size="460px"
+    :with-header="false"
+    class="citation-drawer"
+    @update:model-value="emit('update:modelValue', $event)"
+  >
+    <div class="drawer-shell" v-loading="loading">
+      <div class="drawer-head">
+        <div class="drawer-head__meta">
+          <span class="chunk-code-tag">{{ chunkCode }}</span>
+          <span v-if="detail" class="pill-badge" :class="typeMeta[detail.chunkType]?.cls || 'pill-badge--indigo'">
+            {{ typeMeta[detail.chunkType]?.label || detail.chunkType }}
+          </span>
+        </div>
+        <h3 class="editorial-title drawer-head__title">{{ detail?.kpName || '知识卡片溯源' }}</h3>
+        <p v-if="detail" class="drawer-head__chapter">{{ detail.chapter }} · 知识点编码 {{ detail.kpCode }}</p>
+      </div>
+
+      <div v-if="detail" class="drawer-body">
+        <div class="verify-strip">
+          <ShieldCheck :size="16" class="verify-strip__icon" />
+          <div>
+            <div class="verify-strip__title">引用双校验通过（ID 闭合 + 语义支撑校验）</div>
+            <div class="verify-strip__sub num-tabular">
+              本次召回集合精确命中
+              <template v-if="supportSim"> · bge-small-zh 语义余弦相似度 <strong>{{ supportSim.toFixed(3) }}</strong></template>
+            </div>
+          </div>
+        </div>
+
+        <section class="card-section">
+          <div class="section-label">
+            <BookOpen :size="14" />
+            <span>知识卡片原文</span>
+          </div>
+          <div class="card-prose">
+            <MathText :content="detail.content" block />
+          </div>
+        </section>
+
+        <section class="card-section">
+          <div class="section-label">
+            <FileText :size="14" />
+            <span>教材与课程标准出处</span>
+          </div>
+          <div class="source-box">
+            <div class="source-row">
+              <span class="source-key">教材出处</span>
+              <span class="source-val">{{ detail.source }}</span>
+            </div>
+            <div class="source-row">
+              <span class="source-key">课标对应</span>
+              <span class="source-val">{{ detail.curriculumRef }}</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="drawer-foot-note">
+          <CheckCircle2 :size="14" />
+          <span>所有归因结论均受 FAISS 离线知识库强约束，杜绝大模型编造教材定理。</span>
+        </div>
+      </div>
+    </div>
+  </el-drawer>
+</template>
+
+<style scoped>
+.drawer-shell {
+  padding: 26px 24px 32px;
+  min-height: 100%;
+  background: var(--bg-canvas);
+}
+
+.drawer-head {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.drawer-head__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.chunk-code-tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-inverse);
+  background: var(--ink-primary);
+  padding: 2px 9px;
+  border-radius: 5px;
+}
+
+.drawer-head__title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.drawer-head__chapter {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.drawer-body {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.verify-strip {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  background: var(--jade-soft);
+  border: 1px solid var(--jade-border);
+  border-radius: var(--radius-md);
+}
+
+.verify-strip__icon {
+  color: var(--jade);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.verify-strip__title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--jade);
+}
+
+.verify-strip__sub {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  margin-top: 2px;
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+
+.card-prose {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  font-size: 14.5px;
+  color: var(--ink-primary);
+  box-shadow: var(--shadow-card);
+}
+
+.source-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.source-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.source-key {
+  font-size: 11.5px;
+  color: var(--ink-subtle);
+}
+
+.source-val {
+  font-size: 13px;
+  color: var(--ink-primary);
+}
+
+.drawer-foot-note {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--ink-muted);
+  padding-top: 8px;
+}
+</style>

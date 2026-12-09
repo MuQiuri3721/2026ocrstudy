@@ -1,0 +1,465 @@
+<script setup lang="ts">
+import { computed, onBeforeUnmount, ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { ElMessage } from 'element-plus'
+import {
+  ArrowRight,
+  CheckCircle2,
+  Cpu,
+  FileCheck2,
+  FileUp,
+  Layers,
+  Loader2,
+  ShieldCheck,
+  Sparkles
+} from 'lucide-vue-next'
+import { api } from '@/api/client'
+import type { ParseTaskItem, TaskStatus } from '@/types/domain'
+
+const router = useRouter()
+
+const selectedFile = ref<File | null>(null)
+const uploadedInfo = ref<{ fileId: number; pageCount: number; fileName: string } | null>(null)
+const pageRange = ref('1-2')
+const subject = ref('math_high')
+const uploading = ref(false)
+const activeTask = ref<ParseTaskItem | null>(null)
+let pollTimer: number | null = null
+
+const pipelineStages: Array<{ status: TaskStatus; title: string; desc: string }> = [
+  { status: 'CREATED', title: 'CREATED · 文件校验', desc: 'Magic Number 校验、EXIF 剥离重编码与 SHA256 幂等建单' },
+  { status: 'QUEUED', title: 'QUEUED · 双队列投递', desc: 'HMAC-SHA256 签名投递至 Celery queue:vision' },
+  { status: 'PARSING', title: 'PARSING · 视觉脱敏与结构化', desc: 'OpenCV 矫正 + 页眉脱敏 + 双栏切分 + HSV 红笔判错 + VLM 复核' },
+  { status: 'RETRIEVING', title: 'RETRIEVING · 知识卡片召回', desc: 'bge-small-zh ONNX 编码 + FAISS IndexFlatIP 精确检索' },
+  { status: 'GENERATING', title: 'GENERATING · 双校验归因', desc: 'DeepSeek JSON 归因 + 3 变式题 + ID 闭合与语义支撑校验' },
+  { status: 'SUCCEEDED', title: 'SUCCEEDED · 档案就绪', desc: '掌握度快照与 FSRS 错题队列写入完成' }
+]
+
+const stageOrder: Record<TaskStatus, number> = {
+  CREATED: 0,
+  QUEUED: 1,
+  PARSING: 2,
+  RETRIEVING: 3,
+  GENERATING: 4,
+  SUCCEEDED: 5,
+  PARTIAL: 4,
+  FAILED: 2
+}
+
+const currentStageIndex = computed(() => (activeTask.value ? stageOrder[activeTask.value.status] ?? 0 : -1))
+
+function onFileChange(e: Event) {
+  const input = e.target as HTMLInputElement
+  const f = input.files?.[0]
+  if (!f) return
+  if (f.size > 20 * 1024 * 1024) {
+    ElMessage.error('文件体积超过 20 MB 限制')
+    return
+  }
+  selectedFile.value = f
+  uploadedInfo.value = null
+}
+
+function loadDemoSample() {
+  const mockBlob = new Blob(['demo-math-paper'], { type: 'application/pdf' })
+  selectedFile.value = new File([mockBlob], '2026届高三数学阶段性诊断测试（一）.pdf', { type: 'application/pdf' })
+  pageRange.value = '1-2'
+  ElMessage.info('已载入高中数学双栏模拟卷样本，点击「开始脱敏解析」即可体验 8 态异步管线')
+}
+
+function stopPolling() {
+  if (pollTimer !== null) {
+    window.clearInterval(pollTimer)
+    pollTimer = null
+  }
+}
+
+async function startPipeline() {
+  if (!selectedFile.value) {
+    ElMessage.warning('请先选择 JPG / PNG / PDF 试卷文件，或载入演示样本')
+    return
+  }
+  uploading.value = true
+  stopPolling()
+  try {
+    const up = await api.uploadFile(selectedFile.value)
+    uploadedInfo.value = up
+    const task = await api.createTask({
+      fileId: up.fileId,
+      fileName: up.fileName,
+      subject: subject.value,
+      pageRange: pageRange.value.trim() || '1-10'
+    })
+    activeTask.value = task
+    ElMessage.success(`任务 ${task.taskNo} 已入队，每 2 秒轮询进度`)
+
+    // 2 秒轮询任务 8 态状态机
+    pollTimer = window.setInterval(async () => {
+      if (!activeTask.value) return
+      try {
+        const latest = await api.getTask(activeTask.value.id)
+        activeTask.value = latest
+        if (latest.status === 'SUCCEEDED' || latest.status === 'FAILED' || latest.status === 'PARTIAL') {
+          stopPolling()
+        }
+      } catch {
+        stopPolling()
+      }
+    }, 1000)
+  } catch (err) {
+    ElMessage.error(err instanceof Error ? err.message : '任务提交失败')
+  } finally {
+    uploading.value = false
+  }
+}
+
+onBeforeUnmount(() => {
+  stopPolling()
+})
+</script>
+
+<template>
+  <div class="page-container">
+    <header class="page-header">
+      <div>
+        <div class="page-header__eyebrow">PAPER INGESTION · ASYNC PIPELINE</div>
+        <h1 class="page-header__title">上传试卷与 8 态智能解析</h1>
+        <p class="page-header__subtitle">
+          支持 JPG / PNG / PDF（≤ 20 MB，PDF ≤ 50 页），自动剥离 EXIF 并对页眉姓名与密封线执行 OpenCV 脱敏。
+        </p>
+      </div>
+      <el-button @click="loadDemoSample">
+        <Sparkles :size="15" style="margin-right: 6px" />一键载入高三数学演示卷
+      </el-button>
+    </header>
+
+    <div class="upload-grid">
+      <!-- 左侧上传配置卡 -->
+      <section class="paper-card config-card">
+        <label class="dropzone" :class="{ filled: Boolean(selectedFile) }">
+          <input type="file" accept=".jpg,.jpeg,.png,.pdf" class="file-input" @change="onFileChange" />
+          <div class="dropzone-icon">
+            <FileCheck2 v-if="selectedFile" :size="30" />
+            <FileUp v-else :size="30" />
+          </div>
+          <div v-if="selectedFile" class="dropzone-title">{{ selectedFile.name }}</div>
+          <div v-else class="dropzone-title">点击选择或拖拽高中数学试卷至此</div>
+          <div class="dropzone-sub">
+            <template v-if="selectedFile">
+              大小 {{ Math.max(1, Math.round(selectedFile.size / 1024)) }} KB · 点击可重新选择
+            </template>
+            <template v-else>
+              支持单栏 / 双栏印刷体与红笔手写批改卷，单页端到端 P95 ≤ 30 秒
+            </template>
+          </div>
+        </label>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>学科配置（subject_config）</label>
+            <el-select v-model="subject" style="width: 100%">
+              <el-option label="高中数学（271 知识点 · FAISS 索引已就绪）" value="math_high" />
+              <el-option label="高中物理（接口预留）" value="physics_high" disabled />
+            </el-select>
+          </div>
+          <div class="form-group" style="width: 190px">
+            <label>解析页码范围（PDF）</label>
+            <el-input v-model="pageRange" placeholder="如 1-4 或 1,3" />
+          </div>
+        </div>
+
+        <div class="privacy-notice">
+          <ShieldCheck :size="16" class="privacy-icon" />
+          <span>
+            <strong>隐私边界保障：</strong>上传后立即在服务端重编码剥离 GPS/设备 EXIF；外呼 OCR/VLM 前由 OpenCV 自动遮盖页眉姓名与左侧密封线学号。
+          </span>
+        </div>
+
+        <div class="action-bar">
+          <el-button type="primary" size="large" :loading="uploading" @click="startPipeline">
+            <Cpu :size="16" style="margin-right: 6px" />开始脱敏解析与归因
+          </el-button>
+          <el-button v-if="activeTask?.status === 'SUCCEEDED'" type="success" size="large" @click="router.push(`/task/${activeTask.id}`)">
+            进入试卷归因工作台
+            <ArrowRight :size="16" style="margin-left: 6px" />
+          </el-button>
+        </div>
+      </section>
+
+      <!-- 右侧 8 态流水线实时进度 -->
+      <section class="paper-card status-card">
+        <div class="status-head">
+          <div>
+            <div class="status-kicker">ASYNC STATE MACHINE</div>
+            <h2 class="editorial-title status-title">全链路可观测状态机</h2>
+          </div>
+          <span
+            v-if="activeTask"
+            class="pill-badge num-tabular"
+            :class="activeTask.status === 'SUCCEEDED' ? 'pill-badge--jade' : activeTask.status === 'FAILED' ? 'pill-badge--vermilion' : 'pill-badge--indigo'"
+          >
+            {{ activeTask.status }} · {{ activeTask.progress }}%
+          </span>
+          <span v-else class="pill-badge pill-badge--muted">等待提交</span>
+        </div>
+
+        <div v-if="activeTask" class="trace-strip num-tabular">
+          <span>任务号：{{ activeTask.taskNo }}</span>
+          <span>traceId：{{ activeTask.traceId }}</span>
+        </div>
+
+        <el-progress
+          v-if="activeTask"
+          :percentage="activeTask.progress"
+          :stroke-width="8"
+          :status="activeTask.status === 'SUCCEEDED' ? 'success' : activeTask.status === 'FAILED' ? 'exception' : undefined"
+          style="margin: 14px 0 18px"
+        />
+
+        <div class="timeline">
+          <div
+            v-for="(st, idx) in pipelineStages"
+            :key="st.status"
+            class="timeline-step"
+            :class="{
+              done: currentStageIndex > idx || (activeTask?.status === 'SUCCEEDED' && idx === 5),
+              active: currentStageIndex === idx && activeTask?.status !== 'SUCCEEDED'
+            }"
+          >
+            <div class="step-dot">
+              <CheckCircle2 v-if="currentStageIndex > idx || (activeTask?.status === 'SUCCEEDED' && idx === 5)" :size="16" />
+              <Loader2 v-else-if="currentStageIndex === idx" :size="15" class="spin" />
+              <Layers v-else :size="14" />
+            </div>
+            <div class="step-body">
+              <div class="step-title">{{ st.title }}</div>
+              <div class="step-desc">{{ st.desc }}</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.upload-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.config-card,
+.status-card {
+  padding: 24px;
+}
+
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 44px 24px;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-muted);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.dropzone:hover,
+.dropzone.filled {
+  border-color: var(--brand-indigo);
+  background: var(--brand-indigo-soft);
+}
+
+.file-input {
+  display: none;
+}
+
+.dropzone-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  background: var(--bg-surface);
+  color: var(--brand-indigo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 14px;
+}
+
+.dropzone-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.dropzone-sub {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin-top: 6px;
+}
+
+.form-row {
+  display: flex;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.privacy-notice {
+  margin-top: 18px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  background: var(--jade-soft);
+  border: 1px solid var(--jade-border);
+  border-radius: var(--radius-md);
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
+.privacy-icon {
+  color: var(--jade);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.action-bar {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.status-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.status-kicker {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: var(--ink-subtle);
+}
+
+.status-title {
+  margin: 2px 0 0;
+  font-size: 19px;
+}
+
+.trace-strip {
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-hairline);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.timeline-step {
+  display: flex;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: var(--bg-surface-muted);
+  opacity: 0.62;
+  transition: all 0.2s ease;
+}
+
+.timeline-step.done {
+  opacity: 1;
+  background: var(--jade-soft);
+  border-color: var(--jade-border);
+}
+
+.timeline-step.active {
+  opacity: 1;
+  background: var(--brand-indigo-soft);
+  border-color: #B7CAE0;
+}
+
+.step-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.timeline-step.done .step-dot {
+  color: var(--jade);
+}
+
+.timeline-step.active .step-dot {
+  color: var(--brand-indigo);
+}
+
+.step-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.step-desc {
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.spin {
+  animation: spin 1.1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 1024px) {
+  .upload-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>

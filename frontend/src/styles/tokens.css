@@ -1,0 +1,82 @@
+/* ==========================================================================
+   知阅启思 · Academic Editorial Ink & Paper Design Tokens
+   克制、温润、精密的学术出版物美学（严禁花哨渐变堆砌）
+   ========================================================================== */
+
+:root {
+  /* 宣纸与墨韵表面层级 */
+  --bg-canvas: #F6F4EE;
+  --bg-surface: #FFFFFF;
+  --bg-surface-muted: #FBF9F5;
+  --bg-surface-inset: #EFECE3;
+  --bg-sidebar: #161F2C;
+  --bg-sidebar-hover: rgba(255, 255, 255, 0.06);
+  --bg-sidebar-active: rgba(246, 244, 238, 0.12);
+
+  /* 墨色文字层级 */
+  --ink-primary: #182230;
+  --ink-secondary: #475467;
+  --ink-muted: #6E7A8A;
+  --ink-subtle: #94A0B0;
+  --ink-inverse: #F8F7F4;
+
+  /* 学科与批改语义色 */
+  --brand-indigo: #1D3B63;      /* 藏青学研主色 */
+  --brand-indigo-hover: #152D4D;
+  --brand-indigo-soft: #EAF0F7;
+
+  --vermilion: #C63B2B;         /* 朱砂批改红（错题/红笔标注） */
+  --vermilion-soft: #FDF0EE;
+  --vermilion-border: #F2C5BF;
+
+  --jade: #1B7A58;              /* 松石绿（掌握/正确/通过校验） */
+  --jade-soft: #ECF7F2;
+  --jade-border: #BBE2D2;
+
+  --amber: #B26A0E;             /* 琥珀金（待校对/低置信/半对） */
+  --amber-soft: #FDF6E9;
+  --amber-border: #EED5A9;
+
+  --slate-blue: #3C6382;        /* 辅助信息蓝 */
+
+  /* 细线与边框 */
+  --border-hairline: #E5E0D5;
+  --border-strong: #D3CCC0;
+  --border-focus: #1D3B63;
+
+  /* 阴影（极克制的纸面浮起感） */
+  --shadow-card: 0 1px 2px rgba(24, 34, 48, 0.04), 0 4px 14px rgba(24, 34, 48, 0.03);
+  --shadow-float: 0 10px 30px rgba(24, 34, 48, 0.09), 0 2px 6px rgba(24, 34, 48, 0.04);
+
+  /* 圆角与间距 */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+
+  /* 字体族 */
+  --font-sans: "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "Consolas", monospace;
+
+  /* Element Plus 主题变量深度覆写 */
+  --el-color-primary: var(--brand-indigo);
+  --el-color-primary-light-3: #41618B;
+  --el-color-primary-light-5: #6E89AB;
+  --el-color-primary-light-7: #A5B8D0;
+  --el-color-primary-light-8: #C3D0E1;
+  --el-color-primary-light-9: var(--brand-indigo-soft);
+  --el-color-primary-dark-2: var(--brand-indigo-hover);
+  --el-color-success: var(--jade);
+  --el-color-warning: var(--amber);
+  --el-color-danger: var(--vermilion);
+  --el-text-color-primary: var(--ink-primary);
+  --el-text-color-regular: var(--ink-secondary);
+  --el-text-color-secondary: var(--ink-muted);
+  --el-border-color: var(--border-hairline);
+  --el-border-color-light: #ECE8DF;
+  --el-bg-color: var(--bg-surface);
+  --el-bg-color-page: var(--bg-canvas);
+  --el-border-radius-base: 8px;
+  --el-font-family: var(--font-sans);
+}

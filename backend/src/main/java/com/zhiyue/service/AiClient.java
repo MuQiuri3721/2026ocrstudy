@@ -1,0 +1,90 @@
+package com.zhiyue.service;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.zhiyue.common.BizException;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.MediaType;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestClient;
+
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
+import java.nio.charset.StandardCharsets;
+import java.time.Instant;
+import java.util.HexFormat;
+import java.util.Map;
+
+@Service
+public class AiClient {
+
+    private final RestClient client;
+    private final String signSecret;
+    private final ObjectMapper objectMapper;
+
+    public AiClient(@Value("${app.ai.base-url}") String baseUrl,
+                    @Value("${app.ai.sign-secret}") String signSecret,
+                    ObjectMapper objectMapper) {
+        this.client = RestClient.builder().baseUrl(baseUrl).build();
+        this.signSecret = signSecret;
+        this.objectMapper = objectMapper;
+    }
+
+    public void submit(Map<String, Object> payload) {
+        try {
+            byte[] body = objectMapper.writeValueAsBytes(payload);
+            String timestamp = String.valueOf(Instant.now().getEpochSecond());
+            String sign = hmacHex(timestamp + "\n", body);
+
+            client.post()
+                    .uri("/internal/tasks")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .header("X-Timestamp", timestamp)
+                    .header("X-Sign", sign)
+                    .header("X-Trace-Id", String.valueOf(payload.getOrDefault("traceId", "")))
+                    .body(body)
+                    .retrieve()
+                    .toBodilessEntity();
+        } catch (BizException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            throw new BizException(503, "AI 服务不可用: " + ex.getMessage());
+        }
+    }
+
+    public boolean verify(String timestamp, byte[] body, String sign) {
+        if (timestamp == null || sign == null) {
+            return false;
+        }
+        try {
+            long ts = Long.parseLong(timestamp);
+            if (Math.abs(Instant.now().getEpochSecond() - ts) > 300) {
+                return false;
+            }
+        } catch (NumberFormatException ex) {
+            return false;
+        }
+        return constantTimeEquals(hmacHex(timestamp + "\n", body), sign);
+    }
+
+    private String hmacHex(String prefix, byte[] body) {
+        try {
+            Mac mac = Mac.getInstance("HmacSHA256");
+            mac.init(new SecretKeySpec(signSecret.getBytes(StandardCharsets.UTF_8), "HmacSHA256"));
+            mac.update(prefix.getBytes(StandardCharsets.UTF_8));
+            return HexFormat.of().formatHex(mac.doFinal(body));
+        } catch (Exception ex) {
+            throw new IllegalStateException("HMAC 计算失败", ex);
+        }
+    }
+
+    private boolean constantTimeEquals(String a, String b) {
+        if (a.length() != b.length()) {
+            return false;
+        }
+        int diff = 0;
+        for (int i = 0; i < a.length(); i++) {
+            diff |= a.charAt(i) ^ b.charAt(i);
+        }
+        return diff == 0;
+    }
+}

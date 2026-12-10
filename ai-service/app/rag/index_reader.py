@@ -38,6 +38,13 @@ class ChunkIndex:
         self._embedder = embedder
         self._faiss_index = None
 
+    def __len__(self) -> int:
+        return len(self._chunks)
+
+    @property
+    def chunks(self) -> list[Chunk]:
+        return self._chunks
+
     @classmethod
     def build(cls, chunks: list[Chunk], embedder: Embedder | None = None) -> "ChunkIndex":
         embedder = embedder or get_embedder()
@@ -66,6 +73,23 @@ class ChunkIndex:
         except Exception:
             self._faiss_index = None
             return False
+
+    def score_all(self, query: str) -> np.ndarray:
+        """返回与 chunks 下标对齐的全量余弦分，供混合检索做融合重排。"""
+        if not self._chunks:
+            return np.zeros(0, dtype=np.float32)
+        query_vector = self._embedder.encode([query]).astype(np.float32)
+        if self._faiss_index is not None:
+            total = min(len(self._chunks), int(getattr(self._faiss_index, "ntotal", len(self._chunks))))
+            if total <= 0:
+                return np.zeros(len(self._chunks), dtype=np.float32)
+            scores, indices = self._faiss_index.search(query_vector, total)
+            result = np.zeros(len(self._chunks), dtype=np.float32)
+            for index, score in zip(indices[0].tolist(), scores[0].tolist()):
+                if 0 <= index < len(self._chunks):
+                    result[index] = score
+            return result
+        return (self._vectors @ query_vector[0]).astype(np.float32)
 
     def search(self, query: str, top_k: int = 20) -> list[RetrievedChunk]:
         if not self._chunks:

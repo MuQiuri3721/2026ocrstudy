@@ -68,8 +68,8 @@ function renderCharts() {
           data: chapters.map((c) => ({
             value: c.mastery,
             itemStyle: {
-              borderRadius: [0, 5, 5, 0],
-              color: c.mastery < 0.5 ? '#C63B2B' : c.mastery < 0.7 ? '#B26A0E' : '#1D3B63'
+              borderRadius: [0, 6, 6, 0],
+              color: c.mastery < 0.5 ? '#E11D48' : c.mastery < 0.7 ? '#D97706' : '#4F46E5'
             }
           })),
           label: {
@@ -92,7 +92,7 @@ function renderCharts() {
     pieChart.setOption({
       tooltip: { trigger: 'item', formatter: '{b}：{c} 题 ({d}%)' },
       legend: { bottom: 0, textStyle: { color: '#475467', fontSize: 12 }, itemWidth: 10, itemHeight: 10 },
-      color: ['#C63B2B', '#1D3B63', '#B26A0E', '#1B7A58'],
+      color: ['#E11D48', '#4F46E5', '#D97706', '#059669'],
       series: [
         {
           type: 'pie',
@@ -110,11 +110,11 @@ function renderCharts() {
     lineChart?.dispose()
     lineChart = echarts.init(lineRef.value)
     const seriesNames = Object.keys(trend.value[0].series)
-    const palette = ['#C63B2B', '#B26A0E', '#3C6382', '#1B7A58']
+    const palette = ['#E11D48', '#D97706', '#4F46E5', '#059669']
     lineChart.setOption({
       tooltip: { trigger: 'axis', valueFormatter: (v: unknown) => `${Math.round(Number(v) * 100)}%` },
-      legend: { top: 0, right: 0, textStyle: { color: '#475467', fontSize: 12 } },
-      grid: { top: 38, right: 20, bottom: 28, left: 48 },
+      legend: { top: 0, right: 0, textStyle: { color: '#3F3F46', fontSize: 12 } },
+      grid: { top: 40, right: 20, bottom: 48, left: 48 },
       xAxis: {
         type: 'category',
         data: trend.value.map((p) => `${p.date}\n${p.label}`),
@@ -531,7 +531,7 @@ onBeforeUnmount(() => {
   color: var(--ink-muted);
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 900px) {
   .kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

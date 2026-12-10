@@ -1,20 +1,28 @@
 import axios from 'axios'
 import type {
+  AdaptiveQuizResponse,
   ApiResponse,
   AuthResponse,
   CaptchaResponse,
   KnowledgeChunkDetail,
+  LearnerProfileOverview,
   MasteryOverview,
   MasteryTrendPoint,
   MarkType,
+  ObsidianGraphResponse,
+  ObsidianLocalSyncResponse,
+  ObsidianVaultPreview,
   ParseTaskItem,
   PrerequisiteGraph,
   QuestionItem,
   ReviewItem,
+  SocraticHintResponse,
   SubjectPack,
   TaskAnalysisBundle,
   TaskStatus,
   UserProfile,
+  UserStudyNoteItem,
+  VariantPracticeResponse,
   VariantQuestionItem
 } from '@/types/domain'
 import { SUBJECT_DEMO_OVERVIEWS } from '@/data/multiSubjectDemo'
@@ -32,6 +40,14 @@ import {
 } from '@/data/demoData'
 import { getDemoPaperSvgs } from '@/data/demoPaperSvg'
 import { buildTaskMarkdown } from '@/utils/markdownExport'
+import {
+  buildDemoAdaptiveQuiz,
+  buildDemoLearnerProfile,
+  buildDemoObsidianGraph,
+  buildDemoObsidianPreview,
+  buildZipBlob,
+  extractObsidianUserNotes
+} from '@/utils/obsidianVault'
 import { useAuthStore } from '@/stores/auth'
 import {
   adaptLiveAnalysis,
@@ -491,6 +507,20 @@ export const api = {
     return { added: !exists, totalDue: demoReviews.length }
   },
 
+  async enqueueReviewByQuestionId(questionId: number): Promise<{ added: boolean; totalDue: number }> {
+    if (!isDemo()) {
+      const res = unwrap(
+        await http.post<ApiResponse<{ added?: boolean; totalDue?: number }>>('/review/enqueue', { questionId })
+      )
+      return {
+        added: Boolean(res?.added ?? true),
+        totalDue: Number(res?.totalDue ?? 1)
+      }
+    }
+    const exists = demoReviews.some((r) => r.questionId === questionId)
+    return { added: !exists, totalDue: demoReviews.length }
+  },
+
   // ---------------- F12 学情看板 & F14 FSRS 复习 ----------------
   async getMasteryOverview(subject?: string): Promise<MasteryOverview> {
     const cleanSubject = subject && subject !== 'all' ? subject : undefined
@@ -584,5 +614,449 @@ export const api = {
       newStability,
       newDifficulty
     }
+  },
+
+  async getLearnerProfile(subject?: string): Promise<LearnerProfileOverview> {
+    const cleanSubject = subject && subject !== 'all' ? subject : undefined
+    if (isDemo()) {
+      const base = buildDemoLearnerProfile(cleanSubject, demoTasks, demoQuestions, demoAnalysis, demoReviews)
+      const planKey = `zhiyue_demo_plan_${cleanSubject || 'all'}`
+      let checkins: Record<string, boolean> = {}
+      try {
+        checkins = JSON.parse(localStorage.getItem(planKey) || '{}')
+      } catch {
+        checkins = {}
+      }
+      const completed = Object.values(checkins).filter(Boolean).length
+      return { ...base, planCheckins: checkins, completedDays: completed, streakDays: completed }
+    }
+    return unwrap(
+      await http.get<ApiResponse<LearnerProfileOverview>>('/profile/overview', {
+        params: cleanSubject ? { subject: cleanSubject } : undefined
+      })
+    )
+  },
+
+  async checkinStudyPlan(
+    subject: string,
+    planDay: string,
+    checked: boolean,
+    note?: string
+  ): Promise<{ planCheckins: Record<string, boolean>; completedDays: number; streakDays: number }> {
+    const cleanSub = subject && subject !== 'all' ? subject : 'all'
+    if (isDemo()) {
+      const planKey = `zhiyue_demo_plan_${cleanSub}`
+      let cur: Record<string, boolean> = {}
+      try {
+        cur = JSON.parse(localStorage.getItem(planKey) || '{}')
+      } catch {
+        cur = {}
+      }
+      cur[planDay] = checked
+      try {
+        localStorage.setItem(planKey, JSON.stringify(cur))
+      } catch {
+        // ignore quota
+      }
+      const completed = Object.values(cur).filter(Boolean).length
+      return { planCheckins: cur, completedDays: completed, streakDays: completed }
+    }
+    const dayNum = Number(String(planDay).replace(/[^0-9]/g, '')) || 1
+    return unwrap(
+      await http.post<ApiResponse<{ planCheckins: Record<string, boolean>; completedDays: number; streakDays: number }>>(
+        '/profile/plan/checkin',
+        { subject: cleanSub, planDay: dayNum, checked, note: note || '' }
+      )
+    )
+  },
+
+  async getObsidianPreview(subject?: string, taskId?: number): Promise<ObsidianVaultPreview> {
+    const cleanSubject = subject && subject !== 'all' ? subject : undefined
+    if (isDemo()) {
+      const preview = buildDemoObsidianPreview(cleanSubject, taskId, demoTasks, demoQuestions, demoAnalysis, demoVariants)
+      // 演示模式下把已导入的用户手写批注回填到保留区
+      const savedNotes = readDemoUserNotes()
+      if (savedNotes.length) {
+        const byKey = new Map(savedNotes.map((n) => [n.noteKey, n.content]))
+        for (const f of preview.files) {
+          const hit = byKey.get(f.path) || byKey.get(f.title)
+          if (hit && f.content.includes('<!-- zhiyue:user-notes-start -->')) {
+            f.content = f.content.replace(
+              /<!-- zhiyue:user-notes-start -->[\s\S]*?<!-- zhiyue:user-notes-end -->/,
+              `<!-- zhiyue:user-notes-start -->\n${hit}\n<!-- zhiyue:user-notes-end -->`
+            )
+          }
+        }
+      }
+      return preview
+    }
+    const params: Record<string, unknown> = {}
+    if (cleanSubject) params.subject = cleanSubject
+    if (taskId) params.taskId = taskId
+    return unwrap(await http.get<ApiResponse<ObsidianVaultPreview>>('/export/obsidian/preview', { params }))
+  },
+
+  async getObsidianGraph(subject?: string): Promise<ObsidianGraphResponse> {
+    const cleanSubject = subject && subject !== 'all' ? subject : undefined
+    if (isDemo()) {
+      const preview = await api.getObsidianPreview(cleanSubject)
+      return buildDemoObsidianGraph(preview)
+    }
+    return unwrap(
+      await http.get<ApiResponse<ObsidianGraphResponse>>('/export/obsidian/graph', {
+        params: cleanSubject ? { subject: cleanSubject } : undefined
+      })
+    )
+  },
+
+  async syncObsidianLocal(
+    vaultDirName: string,
+    subject?: string,
+    taskId?: number
+  ): Promise<ObsidianLocalSyncResponse> {
+    const cleanSubject = subject && subject !== 'all' ? subject : undefined
+    if (isDemo()) {
+      const preview = await api.getObsidianPreview(cleanSubject, taskId)
+      const savedCount = readDemoUserNotes().length
+      return {
+        vaultPath: `data/obsidian-vaults/demo/${vaultDirName.replace(/[^a-zA-Z0-9_-]/g, '-') || 'ZhiYue-Vault'}`,
+        created: Math.max(1, preview.totalFiles - savedCount),
+        updated: savedCount,
+        preservedUserNotes: savedCount,
+        unchanged: 0,
+        totalFiles: preview.totalFiles
+      }
+    }
+    return unwrap(
+      await http.post<ApiResponse<ObsidianLocalSyncResponse>>('/export/obsidian/sync-local', {
+        vaultDirName,
+        subject: cleanSubject,
+        taskId
+      })
+    )
+  },
+
+  async importObsidianNotes(
+    files: Array<{ path: string; content: string }>
+  ): Promise<{ imported: number; skipped?: number; noteKeys?: string[]; notes?: UserStudyNoteItem[] }> {
+    if (isDemo()) {
+      const list = readDemoUserNotes()
+      let imported = 0
+      const now = new Date().toISOString().slice(0, 19).replace('T', ' ')
+      for (const f of files) {
+        const extracted = extractObsidianUserNotes(f.content) || f.content.trim()
+        if (!extracted) continue
+        imported += 1
+        const title = f.path.split('/').pop()?.replace(/\.md$/i, '') || f.path
+        const existingIdx = list.findIndex((n) => n.noteKey === f.path || n.title === title)
+        const item: UserStudyNoteItem = {
+          id: existingIdx >= 0 ? list[existingIdx].id : Date.now() + imported,
+          noteKey: f.path,
+          title,
+          content: extracted,
+          source: 'obsidian_import',
+          updatedAt: now
+        }
+        if (existingIdx >= 0) list[existingIdx] = item
+        else list.unshift(item)
+      }
+      writeDemoUserNotes(list)
+      return { imported, notes: list }
+    }
+    return unwrap(
+      await http.post<ApiResponse<{ imported: number; notes: UserStudyNoteItem[] }>>('/export/obsidian/import-notes', {
+        files
+      })
+    )
+  },
+
+  async listUserNotes(kpCode?: string, questionId?: number): Promise<UserStudyNoteItem[]> {
+    if (isDemo()) {
+      return readDemoUserNotes()
+    }
+    const params: Record<string, unknown> = {}
+    if (kpCode) params.kpCode = kpCode
+    if (questionId) params.questionId = questionId
+    return unwrap(await http.get<ApiResponse<UserStudyNoteItem[]>>('/notes', { params }))
+  },
+
+  async downloadObsidianVault(subject?: string, taskId?: number): Promise<Blob> {
+    const cleanSubject = subject && subject !== 'all' ? subject : undefined
+    if (isDemo()) {
+      const preview = await api.getObsidianPreview(cleanSubject, taskId)
+      return buildZipBlob(preview.files.map((f) => ({ path: f.path, content: f.content })))
+    }
+    const params: Record<string, unknown> = {}
+    if (cleanSubject) params.subject = cleanSubject
+    if (taskId) params.taskId = taskId
+    const res = await http.get<Blob>('/export/obsidian/vault', {
+      params,
+      responseType: 'blob'
+    })
+    return res.data
+  },
+
+  async getSocraticHistory(questionId: number): Promise<SocraticHintResponse[]> {
+    if (isDemo()) {
+      return readDemoSocraticHistory(questionId)
+    }
+    try {
+      const raw = unwrap(
+        await http.get<ApiResponse<Record<string, unknown> | Record<string, unknown>[]>>(
+          `/questions/${questionId}/socratic/history`
+        )
+      )
+      const rows = Array.isArray(raw)
+        ? raw
+        : Array.isArray((raw as Record<string, unknown>)?.messages)
+          ? ((raw as Record<string, unknown>).messages as Record<string, unknown>[])
+          : []
+      return rows.map((row) => {
+        let citations: string[] = []
+        if (Array.isArray(row.citations)) {
+          citations = row.citations.map((c) => String(c))
+        } else if (typeof row.citationsJson === 'string' && row.citationsJson.trim()) {
+          try {
+            const parsed = JSON.parse(row.citationsJson)
+            if (Array.isArray(parsed)) citations = parsed.map((c) => String(c))
+          } catch {
+            citations = []
+          }
+        }
+        return {
+          id: Number(row.id ?? 0),
+          role: (row.role === 'user' ? 'user' : 'assistant') as 'user' | 'assistant',
+          step: (Number(row.step ?? 1) as 1 | 2 | 3),
+          stepTitle: String(
+            row.stepTitle ||
+              (Number(row.step) === 2 ? '方法破冰脚手架' : Number(row.step) === 3 ? '核对溯源拆解' : '审题与前置定位')
+          ),
+          guide: String(row.guide || row.content || ''),
+          question: String(row.question || row.questionPrompt || ''),
+          focusPoint: String(row.focusPoint || ''),
+          citations,
+          spoilerFree: row.spoilerFree !== false && Number(row.step ?? 1) < 3,
+          model: String(row.model || 'socratic'),
+          createdAt: row.createdAt ? String(row.createdAt) : undefined
+        }
+      })
+    } catch {
+      return []
+    }
+  },
+
+  async clearSocraticHistory(questionId: number): Promise<void> {
+    if (isDemo()) {
+      writeDemoSocraticHistory(questionId, [])
+      return
+    }
+    await http.delete(`/questions/${questionId}/socratic/history`)
+  },
+
+  async requestSocraticHint(
+    questionId: number,
+    step: 1 | 2 | 3,
+    userThought?: string
+  ): Promise<SocraticHintResponse> {
+    if (isDemo()) {
+      let q: QuestionItem | undefined
+      let bundle: TaskAnalysisBundle | undefined
+      for (const [tid, list] of Object.entries(demoQuestions)) {
+        const hit = list.find((item) => item.id === questionId)
+        if (hit) {
+          q = hit
+          bundle = demoAnalysis[Number(tid)]
+          break
+        }
+      }
+      const qa = bundle?.questionAnalyses.find((a) => a.questionId === questionId)
+      const kpName = q?.knowledgePoints[0]?.kpName || '核心考点'
+      const cites = qa?.claims.flatMap((c) => c.chunkCodes).slice(0, 2) || []
+      const prereqs = (qa?.rootCauseChain || []).filter((n) => n.isRootCause).map((n) => n.name)
+      const hist = readDemoSocraticHistory(questionId)
+      const round = Math.floor(hist.filter((m) => m.role === 'assistant').length) + 1
+      const ack = userThought?.trim()
+        ? `（第 ${round} 轮）你提出的思路「${userThought.trim().slice(0, 48)}」切中了思考要点。`
+        : ''
+
+      const reply: SocraticHintResponse =
+        step === 1
+          ? {
+              role: 'assistant',
+              step: 1,
+              stepTitle: '审题与前置定位',
+              guide: `${ack}先不急着算最终答案。本题易触发「${qa?.errorType || '概念混淆'}」${prereqs.length ? `（关联先修：${prereqs.join(' → ')}）` : ''}，请先圈出题干里最容易漏掉的隐含定义域或前提边界。`,
+              question: `结合「${kpName}」的定义，你觉得原卷第一步作答忽略了哪一个前提条件？`,
+              focusPoint: kpName,
+              citations: cites,
+              spoilerFree: true,
+              model: 'socratic-guard-demo'
+            }
+          : step === 2
+            ? {
+                role: 'assistant',
+                step: 2,
+                stepTitle: '方法破冰脚手架',
+                guide: `${ack}切入方向正确！接下来请对照引用知识卡的核心关系骨架，先写出第一步判别条件或等量关系式，暂不急于化简最终结果。`,
+                question: '把题目已知条件代入核心关系式后，哪一个临界条件决定了下一步的分支方向？',
+                focusPoint: `${kpName} · 核心关系`,
+                citations: cites,
+                spoilerFree: true,
+                model: 'socratic-guard-demo'
+              }
+            : {
+                role: 'assistant',
+                step: 3,
+                stepTitle: '核对溯源拆解',
+                guide: `${ack}${qa?.diagnosticAdvice || `规范思路应先验证「${kpName}」前提边界，再代入核心关系完成推导并回代检验。`}`,
+                question: '合上解析后，你能用一句话复述下次遇到同类题的「第一检查项」吗？',
+                focusPoint: `${kpName} · 通法总结`,
+                citations: cites,
+                spoilerFree: false,
+                model: 'socratic-guard-demo'
+              }
+
+      const nextHist = [...hist]
+      if (userThought?.trim()) {
+        nextHist.push({
+          role: 'user',
+          step,
+          stepTitle: '我的思考',
+          guide: userThought.trim(),
+          question: '',
+          focusPoint: kpName,
+          citations: [],
+          spoilerFree: true,
+          model: 'user'
+        })
+      }
+      nextHist.push(reply)
+      writeDemoSocraticHistory(questionId, nextHist)
+      return reply
+    }
+    return unwrap(
+      await http.post<ApiResponse<SocraticHintResponse>>(`/questions/${questionId}/socratic`, {
+        step,
+        userThought: userThought || ''
+      })
+    )
+  },
+
+  async practiceVariant(
+    variantId: number,
+    payload: 'correct' | 'wrong' | { result?: 'correct' | 'wrong'; userAnswer?: string }
+  ): Promise<VariantPracticeResponse> {
+    const reqBody = typeof payload === 'string' ? { result: payload } : payload
+    if (isDemo()) {
+      let found: VariantQuestionItem | undefined
+      for (const list of Object.values(demoVariants)) {
+        const hit = list.find((v) => v.id === variantId)
+        if (hit) {
+          found = hit
+          break
+        }
+      }
+      const kpCode = found?.kpCode || 'GENERAL'
+      const before = 0.58
+      if (reqBody.userAnswer && reqBody.userAnswer.trim()) {
+        const ans = reqBody.userAnswer.trim().toLowerCase()
+        const ref = `${found?.answer || ''} ${found?.explanation || ''}`.toLowerCase()
+        const tokens = ref.match(/[a-z0-9\u4e00-\u9fa5]{2,}/g) || []
+        const unique = Array.from(new Set(tokens)).slice(0, 12)
+        const hits = unique.filter((tk) => ans.includes(tk)).length
+        const ratio = unique.length ? Math.min(1, hits / Math.max(2, Math.min(4, unique.length))) : 0.65
+        const score = Math.round(Math.max(25, Math.min(98, ans.length < 4 ? 32 : 42 + ratio * 56)))
+        const verdict: 'correct' | 'partial' | 'wrong' = score >= 80 ? 'correct' : score >= 55 ? 'partial' : 'wrong'
+        const after = Number((before * 0.75 + (score / 100) * 0.25).toFixed(3))
+        return {
+          variantId,
+          kpCode,
+          result: verdict,
+          score,
+          verdict,
+          isCorrect: verdict === 'correct',
+          errorStep:
+            verdict === 'correct'
+              ? '关键推导与结论均准确无误'
+              : verdict === 'partial'
+                ? '思路方向正确，但边界条件校验或关键结论表述不完整'
+                : '未命中核心关系式或前提条件判断有误',
+          feedback:
+            verdict === 'correct'
+              ? `作答切中「${found?.kpName || kpCode}」核心考点，推理链条完整，得分 ${score}/100。`
+              : `当前得分 ${score}/100，对照参考解析补齐关键步骤：${(found?.explanation || '').slice(0, 68)}`,
+          improvementTip: '建议落笔前先写下适用条件，完成后回代边界值复验。',
+          autoEnqueuedReview: verdict !== 'correct',
+          masteryBefore: before,
+          masteryAfter: after,
+          message:
+            verdict === 'correct'
+              ? `AI 批改 ${score} 分（掌握巩固），知识点掌握度已实时提升`
+              : `AI 批改 ${score} 分，已自动将该考点错题压入 FSRS 复习队列`
+        }
+      }
+      const res = reqBody.result === 'wrong' ? 'wrong' : 'correct'
+      const after = res === 'correct' ? Number((before * 0.75 + 0.25).toFixed(3)) : Number((before * 0.75 + 0.0625).toFixed(3))
+      return {
+        variantId,
+        kpCode,
+        result: res,
+        score: res === 'correct' ? 95 : 30,
+        verdict: res,
+        isCorrect: res === 'correct',
+        autoEnqueuedReview: res === 'wrong',
+        masteryBefore: before,
+        masteryAfter: after,
+        message: res === 'correct' ? '变式巩固成功，知识点掌握度已实时提升' : '已记录卡壳信号并自动加入 FSRS 队列'
+      }
+    }
+    return unwrap(
+      await http.post<ApiResponse<VariantPracticeResponse>>(`/variants/${variantId}/practice`, reqBody)
+    )
+  },
+
+  async generateAdaptiveQuiz(subject?: string, count = 5): Promise<AdaptiveQuizResponse> {
+    const cleanSubject = subject && subject !== 'all' ? subject : undefined
+    if (isDemo()) {
+      return buildDemoAdaptiveQuiz(cleanSubject, count, demoTasks, demoQuestions, demoVariants)
+    }
+    return unwrap(
+      await http.post<ApiResponse<AdaptiveQuizResponse>>('/quiz/adaptive/generate', {
+        subject: cleanSubject,
+        count
+      })
+    )
+  }
+}
+
+function readDemoUserNotes(): UserStudyNoteItem[] {
+  try {
+    return JSON.parse(localStorage.getItem('zhiyue_demo_user_notes') || '[]')
+  } catch {
+    return []
+  }
+}
+
+function writeDemoUserNotes(list: UserStudyNoteItem[]) {
+  try {
+    localStorage.setItem('zhiyue_demo_user_notes', JSON.stringify(list))
+  } catch {
+    // ignore quota
+  }
+}
+
+function readDemoSocraticHistory(questionId: number): SocraticHintResponse[] {
+  try {
+    return JSON.parse(localStorage.getItem(`zhiyue_demo_socratic_${questionId}`) || '[]')
+  } catch {
+    return []
+  }
+}
+
+function writeDemoSocraticHistory(questionId: number, list: SocraticHintResponse[]) {
+  try {
+    localStorage.setItem(`zhiyue_demo_socratic_${questionId}`, JSON.stringify(list))
+  } catch {
+    // ignore quota
   }
 }

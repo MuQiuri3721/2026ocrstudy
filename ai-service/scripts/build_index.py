@@ -57,6 +57,7 @@ def build_multi_subject() -> None:
     registry_path = SUBJECTS_ROOT / "registry.json"
     registry = json.loads(registry_path.read_text(encoding="utf-8"))
     embedder = get_embedder()
+    print(f"EMBEDDER {type(embedder).__name__} dim={embedder.dim}")
     for subject in registry["subjects"]:
         code = subject["code"]
         chunks_path = SUBJECTS_ROOT / code / "chunks.json"
@@ -124,6 +125,7 @@ def main() -> None:
 
     chunks = load_chunks(args.chunks)
     embedder = get_embedder()
+    print(f"EMBEDDER {type(embedder).__name__} dim={embedder.dim}")
     vectors = embedder.encode([chunk.content for chunk in chunks]).astype(np.float32)
 
     out_dir = Path(args.out)

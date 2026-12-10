@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { reactive, ref, watch } from 'vue'
-import { ElMessage } from 'element-plus'
+import { toast } from 'vue-sonner'
 import { Check, RotateCcw } from 'lucide-vue-next'
 import { api } from '@/api/client'
 import type { MarkType, QuestionItem } from '@/types/domain'
@@ -57,11 +57,11 @@ async function handleSave() {
       markType: form.markType,
       score: form.score
     })
-    ElMessage.success('校对已留档保存，原始 OCR 文本已自动保留；可点击「免 OCR 重新归因」更新诊断')
+    toast.success('校对已留档保存，原始 OCR 文本已自动保留；可点击「免 OCR 重新归因」更新诊断')
     emit('saved', updated)
     emit('update:modelValue', false)
   } catch (err) {
-    ElMessage.error(err instanceof Error ? err.message : '保存失败')
+    toast.error(err instanceof Error ? err.message : '保存失败')
   } finally {
     saving.value = false
   }

@@ -239,3 +239,42 @@ CREATE TABLE IF NOT EXISTS review_item (
   reps INT DEFAULT 0,
   lapses INT DEFAULT 0
 );
+
+CREATE TABLE IF NOT EXISTS user_study_note (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT NOT NULL,
+  note_key VARCHAR(255) NOT NULL,
+  kp_code VARCHAR(32),
+  question_id BIGINT,
+  title VARCHAR(255),
+  content CLOB,
+  source VARCHAR(32) DEFAULT 'obsidian',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT uk_user_note UNIQUE (user_id, note_key)
+);
+
+CREATE TABLE IF NOT EXISTS socratic_message (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT NOT NULL,
+  question_id BIGINT NOT NULL,
+  role VARCHAR(16) NOT NULL,
+  step INT DEFAULT 1,
+  content CLOB,
+  question_prompt CLOB,
+  citations_json CLOB,
+  spoiler_free INT DEFAULT 1,
+  model VARCHAR(64),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS study_plan_checkin (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT NOT NULL,
+  subject VARCHAR(32) NOT NULL,
+  plan_day INT NOT NULL,
+  checked INT DEFAULT 0,
+  note VARCHAR(500),
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT uk_user_subject_day UNIQUE (user_id, subject, plan_day)
+);

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { ElMessage } from 'element-plus'
+import { toast } from 'vue-sonner'
 import { BookOpen, CheckCircle2, Eye, RotateCcw, Sparkles } from 'lucide-vue-next'
 import { api } from '@/api/client'
 import type { ReviewItem } from '@/types/domain'
@@ -56,11 +56,11 @@ async function submitRating(score: 1 | 2 | 3 | 4) {
       score === 1
         ? `已将「${currentItem.value.qid}」移回本轮队尾再练（Stability → ${res.newStability}）`
         : `FSRS 已更新：稳定性 S = ${res.newStability}，下次复习安排在 ${res.nextIntervalDays} 天后（${res.nextDueAt}）`
-    ElMessage.success(lastResultMsg.value)
+    toast.success(lastResultMsg.value)
     queue.value = await api.getTodayReviews(subjectStore.activeSubject)
     showAnswer.value = false
   } catch (err) {
-    ElMessage.error(err instanceof Error ? err.message : '提交自评失败')
+    toast.error(err instanceof Error ? err.message : '提交自评失败')
   } finally {
     ratingBusy.value = false
   }

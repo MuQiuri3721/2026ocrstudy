@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, nextTick, watch } from 'vue'
+import { VueFlow, MarkerType, Position, useVueFlow, type Edge, type Node } from '@vue-flow/core'
+import { Background } from '@vue-flow/background'
+import { Controls } from '@vue-flow/controls'
 import type { PrerequisiteEdge, PrerequisiteNode } from '@/types/domain'
 
 const props = defineProps<{
@@ -7,167 +10,179 @@ const props = defineProps<{
   edges: PrerequisiteEdge[]
 }>()
 
-interface PositionedNode extends PrerequisiteNode {
-  cx: number
-  cy: number
-}
+const { fitView, onNodesInitialized } = useVueFlow()
 
-const NODE_W = 168
-const NODE_H = 66
+onNodesInitialized(() => {
+  fitView({ padding: 0.24, duration: 200 })
+})
 
-const layout = computed(() => {
-  if (!props.nodes.length) return { width: 580, height: 180, positioned: [] as PositionedNode[], edgePaths: [] as Array<{ d: string; hard: boolean }> }
-
+const flowNodes = computed<Node[]>(() => {
+  if (!props.nodes.length) return []
   const maxDepth = Math.max(...props.nodes.map((n) => n.depth), 1)
   const columns = new Map<number, PrerequisiteNode[]>()
   for (const n of props.nodes) {
-    // 深度越大越靠左（上游基础 -> 下游目标失分点）
     const col = maxDepth - n.depth
     const arr = columns.get(col) || []
     arr.push(n)
     columns.set(col, arr)
   }
 
+  const colGap = 224
+  const rowGap = 112
+  const result: Node[] = []
+
   const colCount = maxDepth + 1
-  const colGap = 212
-  const rowGap = 92
-  const padX = 24
-  const padY = 26
-  const maxRows = Math.max(...Array.from(columns.values()).map((a) => a.length), 1)
-  const width = padX * 2 + (colCount - 1) * colGap + NODE_W
-  const height = Math.max(150, padY * 2 + (maxRows - 1) * rowGap + NODE_H)
-
-  const positioned: PositionedNode[] = []
-  const byCode = new Map<string, PositionedNode>()
-
   for (let col = 0; col < colCount; col++) {
     const items = columns.get(col) || []
-    const totalH = (items.length - 1) * rowGap + NODE_H
-    const startY = (height - totalH) / 2
+    const totalH = (items.length - 1) * rowGap
+    const startY = -totalH / 2
     items.forEach((node, idx) => {
-      const pn: PositionedNode = {
-        ...node,
-        cx: padX + col * colGap + NODE_W / 2,
-        cy: startY + idx * rowGap + NODE_H / 2
-      }
-      positioned.push(pn)
-      byCode.set(node.code, pn)
+      result.push({
+        id: node.code,
+        type: 'kp',
+        position: { x: col * colGap, y: startY + idx * rowGap },
+        sourcePosition: Position.Right,
+        targetPosition: Position.Left,
+        data: node
+      })
     })
   }
-
-  const edgePaths = props.edges
-    .map((e) => {
-      const src = byCode.get(e.from)
-      const dst = byCode.get(e.to)
-      if (!src || !dst) return null
-      const x1 = src.cx + NODE_W / 2
-      const y1 = src.cy
-      const x2 = dst.cx - NODE_W / 2 - 4
-      const y2 = dst.cy
-      const mx = (x1 + x2) / 2
-      return {
-        d: `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`,
-        hard: e.edgeType === 'hard'
-      }
-    })
-    .filter((x): x is { d: string; hard: boolean } => x !== null)
-
-  return { width, height, positioned, edgePaths }
+  return result
 })
 
+const flowEdges = computed<Edge[]>(() =>
+  props.edges.map((e, idx) => {
+    const isHard = e.edgeType === 'hard'
+    return {
+      id: `e-${e.from}-${e.to}-${idx}`,
+      source: e.from,
+      target: e.to,
+      type: 'smoothstep',
+      animated: isHard,
+      style: {
+        stroke: isHard ? '#4F46E5' : '#A1A1AA',
+        strokeWidth: isHard ? 2 : 1.5,
+        strokeDasharray: isHard ? undefined : '5 4'
+      },
+      markerEnd: {
+        type: MarkerType.ArrowClosed,
+        color: isHard ? '#4F46E5' : '#A1A1AA',
+        width: 18,
+        height: 18
+      }
+    }
+  })
+)
+
+watch(
+  () => [props.nodes, props.edges],
+  async () => {
+    await nextTick()
+    window.setTimeout(() => {
+      fitView({ padding: 0.24, duration: 280 })
+    }, 60)
+  },
+  { deep: true, immediate: true }
+)
+
 function masteryColor(score: number): string {
-  if (score < 0.5) return '#C63B2B'
-  if (score < 0.72) return '#B26A0E'
-  return '#1B7A58'
+  if (score < 0.5) return '#E11D48'
+  if (score < 0.72) return '#D97706'
+  return '#059669'
 }
 </script>
 
 <template>
-  <div class="prereq-wrap">
-    <div class="prereq-legend">
-      <span class="legend-item"><i class="dot dot--root" />上游薄弱根因</span>
-      <span class="legend-item"><i class="dot dot--target" />本题失分点</span>
-      <span class="legend-item"><i class="line-solid" />强先修 (hard)</span>
-      <span class="legend-item"><i class="line-dash" />关联先修 (soft)</span>
+  <div class="prereq-shell">
+    <div class="prereq-bar">
+      <div class="prereq-legend">
+        <span class="legend-item"><i class="dot dot--root" />上游薄弱根因</span>
+        <span class="legend-item"><i class="dot dot--target" />本题失分点</span>
+        <span class="legend-item"><i class="line-solid" />强先修 (hard)</span>
+        <span class="legend-item"><i class="line-dash" />关联先修 (soft)</span>
+      </div>
+      <span class="drag-tip">支持拖拽节点与滚轮缩放</span>
     </div>
-    <div class="svg-scroll">
-      <svg
-        :viewBox="`0 0 ${layout.width} ${layout.height}`"
-        :style="{ width: '100%', maxWidth: `${layout.width}px`, height: 'auto', display: 'block', margin: '0 auto' }"
+
+    <div class="flow-canvas">
+      <VueFlow
+        :nodes="flowNodes"
+        :edges="flowEdges"
+        :min-zoom="0.5"
+        :max-zoom="1.8"
+        fit-view-on-init
+        class="zhiyue-flow"
       >
-        <defs>
-          <marker id="arrow-hard" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1D3B63" />
-          </marker>
-          <marker id="arrow-soft" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#94A0B0" />
-          </marker>
-        </defs>
+        <Background pattern-color="#D4D4D8" :gap="18" :size="1" />
+        <Controls position="bottom-right" :show-interactive="false" />
 
-        <path
-          v-for="(edge, idx) in layout.edgePaths"
-          :key="idx"
-          :d="edge.d"
-          fill="none"
-          :stroke="edge.hard ? '#1D3B63' : '#94A0B0'"
-          :stroke-width="edge.hard ? 1.8 : 1.3"
-          :stroke-dasharray="edge.hard ? undefined : '5 4'"
-          :marker-end="edge.hard ? 'url(#arrow-hard)' : 'url(#arrow-soft)'"
-        />
-
-        <g
-          v-for="node in layout.positioned"
-          :key="node.code"
-          :transform="`translate(${node.cx - NODE_W / 2}, ${node.cy - NODE_H / 2})`"
-        >
-          <rect
-            :width="NODE_W"
-            :height="NODE_H"
-            rx="9"
-            :fill="node.isRootCause ? '#FDF0EE' : node.isTarget ? '#EAF0F7' : '#FFFFFF'"
-            :stroke="node.isRootCause ? '#C63B2B' : node.isTarget ? '#1D3B63' : '#D3CCC0'"
-            :stroke-width="node.isRootCause || node.isTarget ? 1.8 : 1.1"
-          />
-          <text x="11" y="21" font-size="10.5" font-family="Consolas, monospace" fill="#6E7A8A">
-            {{ node.code }} · {{ node.isRootCause ? '根因' : node.isTarget ? '失分点' : '先修' }}
-          </text>
-          <text x="11" y="40" font-size="12.5" font-weight="600" fill="#182230">
-            {{ node.name.length > 11 ? node.name.slice(0, 11) + '…' : node.name }}
-          </text>
-          <!-- 掌握度迷你条 -->
-          <rect x="11" y="51" width="106" height="5" rx="2.5" fill="#ECE8DF" />
-          <rect
-            x="11"
-            y="51"
-            :width="Math.max(8, Math.round(node.mastery * 106))"
-            height="5"
-            rx="2.5"
-            :fill="masteryColor(node.mastery)"
-          />
-          <text x="157" y="57" text-anchor="end" font-size="10.5" font-weight="700" font-family="Consolas, monospace" :fill="masteryColor(node.mastery)">
-            {{ Math.round(node.mastery * 100) }}%
-          </text>
-        </g>
-      </svg>
+        <template #node-kp="{ data }">
+          <div
+            class="kp-node"
+            :class="{
+              'kp-node--root': data.isRootCause,
+              'kp-node--target': data.isTarget
+            }"
+          >
+            <div class="kp-node__top">
+              <span class="kp-node__code num-tabular">{{ data.code }}</span>
+              <span
+                class="kp-node__role"
+                :class="{
+                  'role--root': data.isRootCause,
+                  'role--target': data.isTarget
+                }"
+              >
+                {{ data.isRootCause ? '上游根因' : data.isTarget ? '失分点' : '先修前置' }}
+              </span>
+            </div>
+            <div class="kp-node__name" :title="data.name">{{ data.name }}</div>
+            <div class="kp-node__meter">
+              <div class="meter-track">
+                <div
+                  class="meter-fill"
+                  :style="{
+                    width: `${Math.max(8, Math.round(data.mastery * 100))}%`,
+                    backgroundColor: masteryColor(data.mastery)
+                  }"
+                />
+              </div>
+              <span class="meter-val num-tabular" :style="{ color: masteryColor(data.mastery) }">
+                {{ Math.round(data.mastery * 100) }}%
+              </span>
+            </div>
+          </div>
+        </template>
+      </VueFlow>
     </div>
   </div>
 </template>
 
 <style scoped>
-.prereq-wrap {
-  background: var(--bg-surface-muted);
+.prereq-shell {
+  background: #ffffff;
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
-  padding: 12px 14px;
+  overflow: hidden;
+}
+
+.prereq-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 9px 13px;
+  background: var(--bg-surface-muted);
+  border-bottom: 1px solid var(--border-hairline);
 }
 
 .prereq-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 12px;
   font-size: 11.5px;
-  color: var(--ink-muted);
-  margin-bottom: 8px;
+  color: var(--ink-secondary);
 }
 
 .legend-item {
@@ -176,9 +191,14 @@ function masteryColor(score: number): string {
   gap: 5px;
 }
 
+.drag-tip {
+  font-size: 11px;
+  color: var(--ink-subtle);
+}
+
 .dot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   display: inline-block;
 }
@@ -186,22 +206,116 @@ function masteryColor(score: number): string {
   background: var(--vermilion);
 }
 .dot--target {
-  background: var(--brand-indigo);
+  background: var(--accent-indigo);
 }
 
 .line-solid,
 .line-dash {
-  width: 16px;
+  width: 15px;
   height: 0;
   display: inline-block;
-  border-top: 2px solid var(--brand-indigo);
+  border-top: 2px solid var(--accent-indigo);
 }
 .line-dash {
   border-top-style: dashed;
   border-top-color: var(--ink-subtle);
 }
 
-.svg-scroll {
-  overflow-x: auto;
+.flow-canvas {
+  height: 290px;
+  width: 100%;
+  background: #fafafa;
+}
+
+.kp-node {
+  width: 186px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 2px 8px rgba(9, 9, 11, 0.05);
+  transition: box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.kp-node:hover {
+  box-shadow: 0 6px 18px rgba(9, 9, 11, 0.1);
+}
+
+.kp-node--root {
+  background: #fff1f2;
+  border: 1.5px solid #e11d48;
+}
+
+.kp-node--target {
+  background: #eef2ff;
+  border: 1.5px solid #4f46e5;
+}
+
+.kp-node__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.kp-node__code {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-muted);
+}
+
+.kp-node__role {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--bg-surface-muted);
+  color: var(--ink-secondary);
+}
+
+.kp-node__role.role--root {
+  background: #ffe4e6;
+  color: #be123c;
+}
+
+.kp-node__role.role--target {
+  background: #e0e7ff;
+  color: #4338ca;
+}
+
+.kp-node__name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 8px;
+}
+
+.kp-node__meter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.meter-track {
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(9, 9, 11, 0.08);
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.meter-val {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
 }
 </style>

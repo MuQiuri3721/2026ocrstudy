@@ -12,7 +12,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt requirements-ml.txt ./
-RUN pip install -r requirements.txt
+RUN pip install -r requirements.txt -r requirements-ml.txt
 
 COPY app ./app
 

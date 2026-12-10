@@ -59,9 +59,13 @@ def edit_distance_ratio(left: str, right: str) -> float:
     return previous[-1] / max(len(a), len(b))
 
 
-def build_candidates(image: np.ndarray, blocks: list[OcrBlock]) -> list[VlmCandidate]:
-    """按置信度筛选并裁剪区域，硬上限 5 块。"""
-    selected = select_vlm_candidates(blocks)
+def build_candidates(
+    image: np.ndarray,
+    blocks: list[OcrBlock],
+    formula_enhance: bool = False,
+) -> list[VlmCandidate]:
+    """按置信度（及可选公式增强）筛选并裁剪区域，硬上限 5 块。"""
+    selected = select_vlm_candidates(blocks, formula_enhance=formula_enhance)
     height, width = image.shape[:2]
     candidates: list[VlmCandidate] = []
     for block in selected:
@@ -123,16 +127,18 @@ class OpenAIVisionVlmClient:
         self,
         base_url: str = "https://dashscope.aliyuncs.com/compatible-mode/v1",
         api_key: str = "",
-        model: str = "qwen-vl-plus",
-        timeout: float = 12.0,
+        model: str = "qwen-vl-ocr",
+        timeout: float = 15.0,
         max_crops: int = VLM_MAX_PER_TASK,
+        formula_enhance: bool = False,
         transport: httpx.AsyncBaseTransport | None = None,
     ) -> None:
         self.base_url = (base_url or "https://dashscope.aliyuncs.com/compatible-mode/v1").rstrip("/")
         self.api_key = api_key.strip()
-        self.model = model or "qwen-vl-plus"
+        self.model = model or "qwen-vl-ocr"
         self.timeout = timeout
         self.max_crops = max(1, min(VLM_MAX_PER_TASK, max_crops))
+        self.formula_enhance = bool(formula_enhance)
         self._transport = transport
 
     @property
@@ -189,7 +195,7 @@ class OpenAIVisionVlmClient:
         if not self.enabled or not blocks:
             return list(blocks), {"enabled": self.enabled, "checked": 0, "adopted": 0, "review_flagged": 0}
 
-        candidates = build_candidates(image, blocks)[: self.max_crops]
+        candidates = build_candidates(image, blocks, formula_enhance=self.formula_enhance)[: self.max_crops]
         if not candidates:
             return list(blocks), {"enabled": True, "checked": 0, "adopted": 0, "review_flagged": 0}
 

@@ -88,6 +88,10 @@ def start_ai(mode: str) -> subprocess.Popen:
         "INTERNAL_SIGN_SECRET": SIGN_SECRET,
         "JAVA_CALLBACK_URL": f"http://127.0.0.1:{JAVA_PORT}/internal/callback",
         "DATA_DIR": str(BACKEND_DIR / "data" / "demo"),
+        # E2E 默认使用确定性 mock OCR/LLM；E2E_REAL_LLM=1 才透传真实 Key
+        "OCR_PROVIDER": os.environ.get("E2E_OCR_PROVIDER", "mock_demo"),
+        "LLM_API_KEY": os.environ.get("LLM_API_KEY", "") if os.environ.get("E2E_REAL_LLM") == "1" else "",
+        "VLM_API_KEY": os.environ.get("VLM_API_KEY", "") if os.environ.get("E2E_REAL_LLM") == "1" else "",
         "PYTHONIOENCODING": "utf-8",
     })
     log = LOG_AI.open("w", encoding="utf-8")
@@ -104,6 +108,9 @@ def start_worker() -> subprocess.Popen:
         "INTERNAL_SIGN_SECRET": SIGN_SECRET,
         "JAVA_CALLBACK_URL": f"http://127.0.0.1:{JAVA_PORT}/internal/callback",
         "DATA_DIR": str(BACKEND_DIR / "data" / "demo"),
+        "OCR_PROVIDER": os.environ.get("E2E_OCR_PROVIDER", "mock_demo"),
+        "LLM_API_KEY": os.environ.get("LLM_API_KEY", "") if os.environ.get("E2E_REAL_LLM") == "1" else "",
+        "VLM_API_KEY": os.environ.get("VLM_API_KEY", "") if os.environ.get("E2E_REAL_LLM") == "1" else "",
         "PYTHONIOENCODING": "utf-8",
     })
     log = LOG_WORKER.open("w", encoding="utf-8")

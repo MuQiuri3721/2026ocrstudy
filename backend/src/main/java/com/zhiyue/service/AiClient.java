@@ -63,6 +63,66 @@ public class AiClient {
         }
     }
 
+    @SuppressWarnings("unchecked")
+    public Map<String, Object> socratic(Map<String, Object> payload, String traceId) {
+        try {
+            byte[] body = objectMapper.writeValueAsBytes(payload);
+            String timestamp = String.valueOf(Instant.now().getEpochSecond());
+            String sign = hmacHex(timestamp + "\n", body);
+            return client.post()
+                    .uri("/internal/socratic")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .header("X-Timestamp", timestamp)
+                    .header("X-Sign", sign)
+                    .header("X-Trace-Id", traceId == null ? "socratic" : traceId)
+                    .body(new ByteArrayResource(body))
+                    .retrieve()
+                    .body(Map.class);
+        } catch (Exception ignored) {
+            return null;
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    public Map<String, Object> profileInsight(Map<String, Object> payload, String traceId) {
+        try {
+            byte[] body = objectMapper.writeValueAsBytes(payload);
+            String timestamp = String.valueOf(Instant.now().getEpochSecond());
+            String sign = hmacHex(timestamp + "\n", body);
+            return client.post()
+                    .uri("/internal/profile-insight")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .header("X-Timestamp", timestamp)
+                    .header("X-Sign", sign)
+                    .header("X-Trace-Id", traceId == null ? "profile-insight" : traceId)
+                    .body(new ByteArrayResource(body))
+                    .retrieve()
+                    .body(Map.class);
+        } catch (Exception ignored) {
+            return null;
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    public Map<String, Object> gradeVariant(Map<String, Object> payload, String traceId) {
+        try {
+            byte[] body = objectMapper.writeValueAsBytes(payload);
+            String timestamp = String.valueOf(Instant.now().getEpochSecond());
+            String sign = hmacHex(timestamp + "\n", body);
+            return client.post()
+                    .uri("/internal/grade-variant")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .header("X-Timestamp", timestamp)
+                    .header("X-Sign", sign)
+                    .header("X-Trace-Id", traceId == null ? "grade-variant" : traceId)
+                    .body(new ByteArrayResource(body))
+                    .retrieve()
+                    .body(Map.class);
+        } catch (Exception ignored) {
+            return null;
+        }
+    }
+
     public boolean verify(String timestamp, byte[] body, String sign) {
         if (timestamp == null || sign == null) {
             return false;

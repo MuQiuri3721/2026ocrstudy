@@ -17,7 +17,7 @@ import java.util.Set;
 @Configuration
 public class MybatisPlusConfig {
 
-    /** 11 张用户业务表：必须自动注入 user_id 条件 */
+    /** 14 张用户业务表：必须自动注入 user_id 条件 */
     static final Set<String> TENANT_TABLES = Set.of(
             "file_record",
             "parse_task",
@@ -29,7 +29,10 @@ public class MybatisPlusConfig {
             "variant_question",
             "mastery",
             "mastery_snapshot",
-            "review_item"
+            "review_item",
+            "user_study_note",
+            "socratic_message",
+            "study_plan_checkin"
     );
 
     @Bean

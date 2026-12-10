@@ -11,10 +11,10 @@
 ```text
 zhiyue-qisi/
 ├─ frontend/            Vue 3 + Vite + TypeScript + Element Plus + ECharts + KaTeX + Vitest
-├─ backend/             SpringBoot 3.2 + Spring Security + MyBatis-Plus（11 表 user_id 租户隔离）
+├─ backend/             SpringBoot 3.2 + Spring Security + MyBatis-Plus（14 表 user_id 租户隔离）
 ├─ ai-service/          FastAPI + Celery（vision / agent 双队列，OpenCV + FAISS + 三层引用校验）
 ├─ data/                7 学科分片（subjects/<code>/{taxonomy,chunks,index}）与 K-12 一键导入源
-├─ deploy/              MySQL 17 表 DDL（init.sql）、seed_demo.sql、Docker Compose（完整版 / 8GB Lite）、Nginx
+├─ deploy/              MySQL 20 表 DDL（init.sql）、seed_demo.sql、Docker Compose（完整版 / 8GB Lite）、Nginx
 └─ docs/                OpenAPI 3.0 契约、评测报告、3 分钟演示脚本、代码卫生审计与开源协议归档
 ```
 
@@ -79,6 +79,10 @@ python -m venv .venv
 # 并按需填入 VLM_API_KEY / LLM_API_KEY（推荐阿里云百炼 1 个 Key 同时跑 qwen-vl-plus + qwen-plus）
 $env:INLINE_EXEC_MODE='true'
 $env:OCR_PROVIDER='rapidocr'
+# 可选：启用 ONNX bge-small 中文向量（自备 model.onnx 与 tokenizer.json）
+# $env:EMBEDDING_MODEL_PATH='D:\models\bge-small-zh\model.onnx'
+# $env:EMBEDDING_TOKENIZER_PATH='D:\models\bge-small-zh\tokenizer.json'
+# 未配置或加载失败时自动降级为 2048 维确定性哈希向量
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --port 8000
 
 # 方式 2B：标准 Redis + Celery 双队列模式
@@ -125,7 +129,8 @@ npm run build
 cd backend
 mvn test
 
-# 3. AI 服务：视觉管线、FAISS 检索、先修 BFS 与三层引用校验全量测试
+# 3. AI 服务：视觉管线、FAISS + BM25 混合检索、先修 BFS 与三层引用校验全量测试
+#    pytest.ini 自动执行 pytest-cov 覆盖率门禁（≥ 85%）
 cd ai-service
 .\.venv\Scripts\python.exe -m pytest tests -v
 
@@ -146,6 +151,9 @@ cd ai-service
 .\.venv\Scripts\python.exe scripts/e2e_cross_service.py --mode inline --subject physics_high
 .\.venv\Scripts\python.exe scripts/e2e_cross_service.py --mode inline --subject cs_408
 
+# 5.1 最终全链路验收（画像 / Obsidian / 多轮苏格拉底 / 真批改 / 自适应组卷 / 完整试卷流水线）
+.\.venv\Scripts\python.exe scripts/final_acceptance.py
+
 # 6. Docker Compose 语法校验
 cd deploy
 docker compose -f docker-compose.yml config --quiet
@@ -158,24 +166,39 @@ docker compose -f docker-compose.lite.yml config --quiet
 
 详见 [docs/EVAL_REPORT.md](docs/EVAL_REPORT.md)、[docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) 与 [docs/CODE_HYGIENE.md](docs/CODE_HYGIENE.md)：
 
-- **多学科知识图谱与检索**：初中数学 315、高中数学 271、高中物理 177、高中化学 102、高中英语 259、高中语文 144、大学/考研计算机 408 共 96 个知识点，合计 **1,364 知识点 / 8,184 张知识卡片 / 2,115 条先修边**；7 包 FAISS `IndexFlatIP` 实测单科 `P95 ≤ 0.5851 ms`，按学科 LRU ≤ 3 懒加载，最坏常驻索引约 39.61 MB。
+- **多学科知识图谱与检索**：初中数学 315、高中数学 271、高中物理 177、高中化学 102、高中英语 259、高中语文 144、大学/考研计算机 408 共 96 个知识点，合计 **1,364 知识点 / 8,184 张知识卡片 / 2,115 条先修边**；7 包 FAISS `IndexFlatIP` 实测单科 `P95 ≤ 0.2813 ms`，按学科 LRU ≤ 3 懒加载，最坏常驻索引约 39.61 MB；检索层叠加向量化 BM25 混合重排，混合检索 `P95 ≤ 1.3759 ms`、自查询 `Recall@5 100%`，融合分不低于原余弦分，0.20 召回阈值语义不变。
 - **60 题评测基准**：双栏切分准确率 `100.0%`，红笔批改召回 `100.0%`，知识点 Top-3 `97.73%` / Top-5 `100.0%`，端到端检索 `P95 < 5 ms`。
 - **防幻觉消融实验**：启用三层引用校验（检索阈值 + ID 闭合 + 语义支撑度校验，超限拒答）后，越界引用率由 Baseline `4.55%` 降至 `0.00%`。
 - **多学科跨进程闭环**：`physics_high` 与 `cs_408` 真实拉起 Java + Python，16/16 步 PASS；题目知识点与引用 chunk_code 全部归属对应学科分片，Markdown 导出 5,060 / 4,673 字节。
-- **安全与性能压测**：MyBatis-Plus 11 表 `user_id` 白名单隔离跨用户越权全部返回 `404`；伪装 `.exe` 改后缀 `.jpg` 文件 100% 拦截；5 线程并发创建严格幂等；并发读接口实测 `P50 11 ms` / `P95 19–24 ms`。
+- **安全与性能压测**：MyBatis-Plus 14 表 `user_id` 白名单隔离跨用户越权全部返回 `404`；伪装 `.exe` 改后缀 `.jpg` 文件 100% 拦截；5 线程并发创建严格幂等；并发读接口实测 `P50 11 ms` / `P95 19–24 ms`。
+- **最终全链路验收**：`scripts/final_acceptance.py` 真实拉起 Java demo + FastAPI，21/21 项 PASS（画像、打卡、星图、Vault 同步、批注回流、多轮苏格拉底、真批改、自适应组卷、完整试卷流水线），报告见 [docs/FINAL_ACCEPTANCE_REPORT.md](docs/FINAL_ACCEPTANCE_REPORT.md)；现有前端浏览器只读验收通过工作台 `/dashboard`、画像 `/profile`、复习 `/review`。
+- **测试基线**：后端 26 个测试类 82 项、AI 服务 118 项，合计 200 项全绿；覆盖率门禁 Java JaCoCo LINE 84.42% / BRANCH 30.41%、AI pytest-cov 86.63% 全部达标；代码卫生审计 226 个文件，待办标记、修复标记、硬编码密钥均为 0。
+
+### Wave 6 深度创新闭环
+
+- **五维个人认知画像**：`GET /api/profile/overview` 返回五维雷达、认知原型、错因 DNA、高杠杆靶点、7 日攻坚处方、打卡进度与跨学科能力矩阵；`POST /api/profile/plan/checkin` 打卡 upsert 并计算连续完成天数。
+- **AI 个性化导师评语**：`POST /internal/profile-insight`（HMAC）有 Key 时调用 qwen-plus 生成 3 条带数据证据评语，无 Key 自动确定性降级。
+- **Obsidian 双向知识库**：`/api/export/obsidian/{preview,vault,merge,graph,sync-local,import-notes}` 与 `GET /api/notes` 支持双链星图、受控本地直写（拒绝路径穿越）、手写批注无损合并与反向回流落库。
+- **持久化多轮苏格拉底**：`/api/questions/{id}/socratic` 自动携带历史对话并落库，`GET/DELETE .../history` 支持回放与重置；1/2 阶不剧透、3 阶完整溯源。
+- **AI 变式真批改 + 自适应组卷**：`/api/variants/{id}/practice` 支持 `userAnswer` 真批改并按 score/100 连续更新掌握度，wrong/partial 自动幂等入 FSRS；`POST /api/quiz/adaptive/generate` 按高杠杆薄弱点组装个性化微测验。
 
 ---
 
 ## 六、关键接口与工程约定
 
-完整 28 条路径 / 30 个操作（27 个对外 REST API + 3 个内部签名回调接口）契约见 [docs/openapi.yaml](docs/openapi.yaml)：
+完整 43 条路径 / 46 个操作（38 条对外路径 + 5 个内部签名接口）契约见 [docs/openapi.yaml](docs/openapi.yaml)：
 
 - **F0 学科配置**：`GET /api/subjects?stage=` 公开返回启用学科（学段、类别、知识点 / 卡片 / 先修边规模与数学公式标记）
 - **F1 认证鉴权**：`/api/auth/{captcha, code/email, register, login, me}`
 - **F2–F3 上传与 8 态任务**：`/api/files`、`/api/tasks`（含 `retry` / `reanalyze` / 逻辑删除）
 - **F5–F11 题目、人工校对与双校验归因**：`/api/tasks/{id}/{questions, analysis, variants, export/markdown}`、`/api/questions/{id}`（保留 `original_stem` / `original_answer`）、`/api/chunks/{chunkCode}`、`/api/kp/{kpCode}/prerequisites`
 - **F12–F14 学情看板与 FSRS 复习**：`/api/mastery/{overview, trend}`、`/api/review/{today, {id}/rate}`
-- **内部跨语言通信**：`POST /internal/tasks`、`GET /internal/tasks/{taskNo}`、`POST /internal/callback`，强制 `X-Sign = HMAC-SHA256(timestamp + "\n" + raw_body, secret)` 与 ±300 秒防重放，失败回调携带 `X-Trace-Id` 落库 `task_dead_letter`。
+- **F15 画像与 7 日计划**：`GET /api/profile/overview`、`POST /api/profile/plan/checkin`
+- **F16 Obsidian 双向同步**：`/api/export/obsidian/{preview, vault, merge, graph, sync-local, import-notes}`、`GET /api/notes`
+- **F17 多轮苏格拉底**：`POST /api/questions/{id}/socratic`、`GET/DELETE /api/questions/{id}/socratic/history`
+- **F18 AI 变式真批改**：`POST /api/variants/{id}/practice`（`userAnswer` 真批改 / `result` 兼容模式）
+- **F19 自适应组卷**：`POST /api/quiz/adaptive/generate`
+- **内部跨语言通信**：`POST /internal/tasks`、`GET /internal/tasks/{taskNo}`、`POST /internal/callback`、`POST /internal/profile-insight`、`POST /internal/grade-variant`，强制 `X-Sign = HMAC-SHA256(timestamp + "\n" + raw_body, secret)` 与 ±300 秒防重放，失败回调携带 `X-Trace-Id` 落库 `task_dead_letter`。
 
 ---
 

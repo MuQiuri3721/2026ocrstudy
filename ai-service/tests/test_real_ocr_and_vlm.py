@@ -252,3 +252,70 @@ def test_build_configured_adapter_auto_routing():
 
     baidu_a = build_configured_adapter("auto", baidu_api_key="k", baidu_secret_key="s")
     assert baidu_a.name == "baidu_paper"
+
+
+def test_formula_enhance_selects_medium_conf_formula_within_budget():
+    from app.pipelines.ocr_adapter import has_formula_hint, select_vlm_candidates
+
+    assert has_formula_hint("已知函数 f(x) = x² - 4x + 3")
+    assert not has_formula_hint("请概括第三段的核心论点")
+
+    blocks = [
+        OcrBlock("1. 模糊低置信题干", (0, 0, 100, 30), 0.55),
+        OcrBlock("2. 求 ∫ sin(x) dx = ?", (0, 40, 100, 70), 0.82),
+        OcrBlock("3. 纯中文阅读理解段落", (0, 80, 100, 110), 0.80),
+        OcrBlock("4. 高置信公式 y = 2x", (0, 120, 100, 150), 0.95),
+    ]
+    default_sel = select_vlm_candidates(blocks, formula_enhance=False)
+    assert len(default_sel) == 1 and default_sel[0].confidence == 0.55
+
+    enhanced_sel = select_vlm_candidates(blocks, formula_enhance=True)
+    assert len(enhanced_sel) == 2
+    assert enhanced_sel[0].confidence == 0.55  # 真正低置信依然绝对优先
+    assert "sin(x)" in enhanced_sel[1].text
+
+
+def test_socratic_three_step_tutor_and_hmac_endpoint():
+    import time
+    from fastapi.testclient import TestClient
+    from app.core.security import sign
+    from app.llm.socratic import generate_socratic_hint
+    from app.main import app
+
+    chunks = [
+        RetrievedChunk("CS_408-0067", "CS408-OS-011", "虚拟内存页表项包含有效位与访问位。", 0.92)
+    ]
+    for step in (1, 2, 3):
+        out = generate_socratic_hint(
+            LlmClient(mock=True),
+            stem="简述虚拟内存页表项中的有效位与访问位作用。",
+            student_answer="只写了有效位",
+            error_type="概念混淆",
+            kp_name="虚拟内存",
+            subject="cs_408",
+            step=step,
+            user_thought="有效位好像判断在不在内存里",
+            retrievals=chunks,
+            prereqs=["页表", "存储层次"],
+        )
+        assert out["step"] == step
+        assert out["spoilerFree"] is (step < 3)
+        assert out["citations"] == ["CS_408-0067"]
+        assert len(out["guide"]) > 10 and len(out["question"]) > 5
+
+    client = TestClient(app)
+    body = json.dumps(
+        {"stem": "简述虚拟内存页表项有效位作用", "subject": "cs_408", "step": 1, "kpName": "虚拟内存"}
+    ).encode("utf-8")
+    ts = str(int(time.time()))
+    resp = client.post(
+        "/internal/socratic",
+        content=body,
+        headers={"X-Timestamp": ts, "X-Sign": sign(ts, body), "X-Trace-Id": "tr-soc-1"},
+    )
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data["step"] == 1
+    assert data["spoilerFree"] is True
+    assert all(c.startswith("CS_408-") for c in data["citations"])
+

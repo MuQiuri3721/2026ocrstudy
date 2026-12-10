@@ -32,7 +32,7 @@ from app.pipelines.structure import TextLine, analyze_page
 from app.pipelines.subject_templates import DEMO_BBOXES, demo_questions, subject_label
 from app.pipelines.vlm_fallback import OpenAIVisionVlmClient
 from app.rag.embedder import Embedder, get_embedder
-from app.rag.index_reader import ChunkIndex
+from app.rag.index_reader import ChunkIndex, RetrievedChunk
 from app.rag.prerequisite import trace_root_causes
 from app.rag.retriever import MultiSubjectRetriever, default_subjects_root
 
@@ -60,7 +60,7 @@ class OfflinePipeline:
                 emit(stage, progress)
 
         subject = _normalize_subject(payload.get("subject"))
-        chunk_index = self._resolve_index(subject)
+        self._resolve_index(subject)  # 尽早校验索引/分片可用性
 
         notify("PARSING", 20)
         raw_path_str = payload.get("filePath", "")
@@ -125,7 +125,7 @@ class OfflinePipeline:
         root_cause_flags: list[bool] = []
         refused = 0
         for question in all_questions:
-            retrievals = chunk_index.search(question["text"], top_k=5)
+            retrievals = self.search(subject, question["text"], top_k=5)
             kp_code = retrievals[0].kp_code if retrievals else None
             outcome = analyze_with_guard(
                 self.llm, self.embedder, question["text"], retrievals, subject=subject
@@ -314,6 +314,12 @@ class OfflinePipeline:
             return self.index
         raise ValueError("未配置知识索引：需要 index 或 retriever")
 
+    def search(self, subject: str, query: str, top_k: int = 5) -> list[RetrievedChunk]:
+        """多学科分片启用 BM25 混合检索；单索引模式保持纯向量检索。"""
+        if self.retriever is not None:
+            return self.retriever.search(subject, query, top_k=top_k, hybrid=True)
+        return self._resolve_index(subject).search(query, top_k=top_k)
+
     def _load_prerequisites(self, subject: str) -> dict[str, list[str]]:
         repo_data = Path(__file__).resolve().parents[3] / "data" / "knowledge"
         candidates = [
@@ -420,6 +426,7 @@ def _build_default() -> OfflinePipeline:
         model=settings.vlm_model,
         timeout=settings.vlm_timeout_sec,
         max_crops=settings.vlm_max_crops_per_task,
+        formula_enhance=settings.vlm_formula_enhance,
     )
     return OfflinePipeline(
         index=index, embedder=embedder, llm=llm, adapter=adapter,

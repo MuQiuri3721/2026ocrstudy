@@ -7,6 +7,8 @@ __pycache__/
 *.pyc
 *.class
 .pytest_cache/
+.coverage
+.hypothesis/
 
 # 环境变量与密钥
 .env

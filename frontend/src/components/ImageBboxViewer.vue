@@ -52,8 +52,8 @@ function adjustZoom(delta: number) {
           :class="{ active: viewMode === 'compare' }"
           @click="viewMode = 'compare'"
         >
-          <Columns2 :size="14" />
-          <span>前后对比</span>
+          <Columns2 :size="13" />
+          <span>对比</span>
         </button>
         <button
           type="button"
@@ -61,8 +61,8 @@ function adjustZoom(delta: number) {
           :class="{ active: viewMode === 'processed' }"
           @click="viewMode = 'processed'"
         >
-          <ShieldAlert :size="14" />
-          <span>矫正脱敏图</span>
+          <ShieldAlert :size="13" />
+          <span>矫正图</span>
         </button>
         <button
           type="button"
@@ -70,8 +70,8 @@ function adjustZoom(delta: number) {
           :class="{ active: viewMode === 'raw' }"
           @click="viewMode = 'raw'"
         >
-          <Eye :size="14" />
-          <span>原始扫描件</span>
+          <Eye :size="13" />
+          <span>原图</span>
         </button>
       </div>
 
@@ -93,9 +93,9 @@ function adjustZoom(delta: number) {
     </div>
 
     <div v-if="viewMode === 'compare'" class="curtain-control">
-      <span class="curtain-tag">← 原图（倾斜 / 未脱敏）</span>
+      <span class="curtain-tag">← 原图</span>
       <input v-model.number="splitPercent" type="range" min="5" max="95" class="curtain-slider" />
-      <span class="curtain-tag curtain-tag--right">矫正 + 页眉 PII 脱敏 →</span>
+      <span class="curtain-tag curtain-tag--right">矫正脱敏 →</span>
     </div>
 
     <div class="stage-viewport">
@@ -206,10 +206,11 @@ function adjustZoom(delta: number) {
 .mode-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 10px;
+  gap: 4px;
+  padding: 4px 9px;
   font-size: 12px;
   font-weight: 600;
+  white-space: nowrap;
   color: var(--ink-secondary);
   background: transparent;
   border: none;
@@ -274,25 +275,29 @@ function adjustZoom(delta: number) {
 .curtain-control {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 7px 14px;
-  background: #F4F1E9;
+  gap: 8px;
+  padding: 7px 12px;
+  background: var(--bg-surface-muted);
   border-bottom: 1px solid var(--border-hairline);
+  min-width: 0;
 }
 
 .curtain-tag {
   font-size: 11.5px;
   color: var(--ink-muted);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .curtain-tag--right {
-  color: var(--brand-indigo);
+  color: var(--accent-indigo);
   font-weight: 600;
 }
 
 .curtain-slider {
-  flex: 1;
+  flex: 1 1 80px;
+  min-width: 60px;
+  width: 100%;
   accent-color: var(--brand-indigo);
   cursor: ew-resize;
 }
@@ -300,10 +305,10 @@ function adjustZoom(delta: number) {
 .stage-viewport {
   flex: 1;
   overflow: auto;
-  background: #E8E3D7;
+  background: #ECEEF2;
   padding: 16px;
-  min-height: 560px;
-  max-height: 760px;
+  min-height: 480px;
+  max-height: 740px;
 }
 
 .stage-canvas {

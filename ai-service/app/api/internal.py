@@ -10,6 +10,10 @@ from app.core.callback import post_callback
 from app.core.config import settings
 from app.core.logging import set_trace_id
 from app.core.security import verify
+from app.llm.client import LlmClient
+from app.llm.profile_insight import generate_profile_insight
+from app.llm.socratic import generate_socratic_hint
+from app.llm.variant_grader import grade_variant
 from app.pipelines.orchestrator import get_default_pipeline
 from app.workers.tasks import run_agent, run_vision
 
@@ -135,3 +139,112 @@ def query_task(task_no: str) -> dict:
     if not raw:
         raise HTTPException(status_code=404, detail="task not found")
     return json.loads(raw)
+
+
+@router.post("/socratic")
+async def socratic_guide(
+    request: Request,
+    x_timestamp: str = Header(default="", alias="X-Timestamp"),
+    x_sign: str = Header(default="", alias="X-Sign"),
+    x_trace_id: str = Header(default="", alias="X-Trace-Id"),
+):
+    """苏格拉底式三阶启发引导（HMAC 验签，复用学科分片检索 + 真实 LLM / 离线确定性降级）。"""
+    raw = await request.body()
+    if not verify(x_timestamp, raw, x_sign):
+        raise HTTPException(status_code=401, detail="invalid signature")
+    set_trace_id(x_trace_id or "socratic")
+
+    payload = json.loads(raw)
+    stem = str(payload.get("stem") or "").strip()
+    if not stem:
+        raise HTTPException(status_code=400, detail="stem required")
+    subject = str(payload.get("subject") or "math_high").strip() or "math_high"
+
+    pipeline = get_default_pipeline()
+    try:
+        retrievals = pipeline.search(subject, stem, top_k=4)
+    except Exception:
+        retrievals = []
+
+    return generate_socratic_hint(
+        pipeline.llm,
+        stem=stem,
+        student_answer=str(payload.get("studentAnswer") or ""),
+        error_type=str(payload.get("errorType") or ""),
+        kp_name=str(payload.get("kpName") or ""),
+        subject=subject,
+        step=int(payload.get("step") or 1),
+        user_thought=str(payload.get("userThought") or ""),
+        retrievals=retrievals,
+        prereqs=list(payload.get("prereqs") or []),
+        history=list(payload.get("history") or []),
+    )
+
+
+def _profile_llm() -> LlmClient:
+    return LlmClient(
+        base_url=settings.llm_base_url,
+        api_key=settings.llm_api_key,
+        model=settings.llm_model,
+        timeout=settings.llm_timeout_sec,
+    )
+
+
+@router.post("/profile-insight")
+async def profile_insight(
+    request: Request,
+    x_timestamp: str = Header(default="", alias="X-Timestamp"),
+    x_sign: str = Header(default="", alias="X-Sign"),
+    x_trace_id: str = Header(default="", alias="X-Trace-Id"),
+):
+    """个性化画像导师评语（HMAC 验签，真实 LLM / 离线确定性降级）。"""
+    raw = await request.body()
+    if not verify(x_timestamp, raw, x_sign):
+        raise HTTPException(status_code=401, detail="invalid signature")
+    set_trace_id(x_trace_id or "profile-insight")
+
+    payload = json.loads(raw)
+    dimensions = payload.get("dimensions")
+    if not isinstance(dimensions, list) or not dimensions:
+        raise HTTPException(status_code=400, detail="dimensions required")
+
+    return generate_profile_insight(
+        _profile_llm(),
+        dimensions=dimensions,
+        archetype=payload.get("archetype"),
+        error_dna=payload.get("errorDna") or [],
+        leverage_targets=payload.get("leverageTargets") or [],
+        subject=payload.get("subject"),
+    )
+
+
+@router.post("/grade-variant")
+async def grade_variant_answer(
+    request: Request,
+    x_timestamp: str = Header(default="", alias="X-Timestamp"),
+    x_sign: str = Header(default="", alias="X-Sign"),
+    x_trace_id: str = Header(default="", alias="X-Trace-Id"),
+):
+    """变式题真批改（HMAC 验签，真实 LLM / 离线确定性评分）。"""
+    raw = await request.body()
+    if not verify(x_timestamp, raw, x_sign):
+        raise HTTPException(status_code=401, detail="invalid signature")
+    set_trace_id(x_trace_id or "grade-variant")
+
+    payload = json.loads(raw)
+    stem = str(payload.get("stem") or "").strip()
+    user_answer = str(payload.get("userAnswer") or "").strip()
+    if not stem:
+        raise HTTPException(status_code=400, detail="stem required")
+    if not user_answer:
+        raise HTTPException(status_code=400, detail="userAnswer required")
+
+    return grade_variant(
+        _profile_llm(),
+        stem=stem,
+        reference_answer=str(payload.get("referenceAnswer") or ""),
+        reference_explanation=str(payload.get("referenceExplanation") or ""),
+        user_answer=user_answer,
+        kp_name=str(payload.get("kpName") or ""),
+        subject=payload.get("subject"),
+    )

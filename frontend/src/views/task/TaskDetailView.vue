@@ -1,22 +1,36 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { ElMessage } from 'element-plus'
+import { toast } from 'vue-sonner'
+import { Splitpanes, Pane } from 'splitpanes'
 import {
   AlertTriangle,
   BookOpen,
+  CheckCircle2,
   Clock3,
   Download,
   Edit3,
+  FolderTree,
   GitBranch,
+  Lightbulb,
   Printer,
   RefreshCw,
+  Send,
   ShieldCheck,
-  Sparkles
+  Sparkles,
+  XCircle
 } from 'lucide-vue-next'
 import { api } from '@/api/client'
-import type { ParseTaskItem, QuestionItem, TaskAnalysisBundle, VariantQuestionItem } from '@/types/domain'
+import type {
+  ParseTaskItem,
+  QuestionItem,
+  SocraticHintResponse,
+  TaskAnalysisBundle,
+  VariantPracticeResponse,
+  VariantQuestionItem
+} from '@/types/domain'
 import { triggerMarkdownDownload } from '@/utils/markdownExport'
+import { triggerBlobDownload } from '@/utils/obsidianVault'
 import { useSubjectStore } from '@/stores/subject'
 import ImageBboxViewer from '@/components/ImageBboxViewer.vue'
 import MathText from '@/components/MathText.vue'
@@ -37,8 +51,17 @@ const variants = ref<VariantQuestionItem[]>([])
 
 const filterMode = ref<'all' | 'wrong' | 'review'>('all')
 const selectedQuestionId = ref<number | null>(null)
-const activeTab = ref<'diagnosis' | 'graph' | 'variants'>('diagnosis')
+const activeTab = ref<'diagnosis' | 'graph' | 'variants' | 'socratic'>('diagnosis')
 const revealedVariants = ref<Record<number, boolean>>({})
+const variantAnswers = ref<Record<number, string>>({})
+const variantPracticeState = ref<Record<number, VariantPracticeResponse>>({})
+const practicingVariantId = ref<number | null>(null)
+
+const socraticLoading = ref(false)
+const socraticStep = ref<1 | 2 | 3>(1)
+const socraticThought = ref('')
+const socraticHistory = ref<Record<number, SocraticHintResponse[]>>({})
+const exportingVault = ref(false)
 
 const citationOpen = ref(false)
 const activeChunkCode = ref<string | null>(null)
@@ -86,7 +109,7 @@ async function handleEnqueueReview() {
     citations
   )
   enqueuedIds.value[selectedQuestion.value.id] = true
-  ElMessage.success(
+  toast.success(
     res.added
       ? `已将第 ${selectedQuestion.value.qid} 题加入 FSRS 今日复习队列（当前待复习 ${res.totalDue} 题）`
       : `第 ${selectedQuestion.value.qid} 题已在今日 FSRS 复习队列中`
@@ -199,7 +222,7 @@ async function loadAll() {
     const firstWrong = qs.find((q) => q.markType === 'wrong')
     selectedQuestionId.value = firstWrong?.id ?? qs[0]?.id ?? null
   } catch (err) {
-    ElMessage.error(err instanceof Error ? err.message : '加载试卷解析结果失败')
+    toast.error(err instanceof Error ? err.message : '加载试卷解析结果失败')
   } finally {
     loading.value = false
   }
@@ -221,12 +244,12 @@ async function handleReanalyze() {
   reanalyzing.value = true
   try {
     await api.reanalyzeTask(task.value.id)
-    ElMessage.success('已按校对后文本直投 queue:agent 重新归因（跳过 OCR，零额外识别费）')
+    toast.success('已按校对后文本直投 queue:agent 重新归因（跳过 OCR，零额外识别费）')
     window.setTimeout(() => {
       loadAll()
     }, 1500)
   } catch (err) {
-    ElMessage.error(err instanceof Error ? err.message : '重跑失败')
+    toast.error(err instanceof Error ? err.message : '重跑失败')
   } finally {
     reanalyzing.value = false
   }
@@ -237,9 +260,113 @@ async function handleExportMarkdown() {
   try {
     const md = await api.exportTaskMarkdown(task.value.id)
     triggerMarkdownDownload(`${task.value.taskNo}-错题归因笔记.md`, md)
-    ElMessage.success('Markdown 错题与知识卡片包已导出（兼容 Obsidian / Notion）')
+    toast.success('Markdown 错题与知识卡片包已导出（兼容 Obsidian / Notion）')
   } catch (err) {
-    ElMessage.error(err instanceof Error ? err.message : '导出失败')
+    toast.error(err instanceof Error ? err.message : '导出失败')
+  }
+}
+
+async function handleExportObsidianVault() {
+  if (!task.value) return
+  exportingVault.value = true
+  try {
+    const blob = await api.downloadObsidianVault(task.value.subject, task.value.id)
+    triggerBlobDownload(`${task.value.taskNo}-Obsidian-Vault.zip`, blob)
+    toast.success('已导出本卷 Obsidian 双链知识库包（含 MOC / 错题原子卡 / 先修星图）')
+  } catch (err) {
+    toast.error(err instanceof Error ? err.message : 'Obsidian Vault 导出失败')
+  } finally {
+    exportingVault.value = false
+  }
+}
+
+async function loadSocraticHistory(questionId: number | null) {
+  if (!questionId) return
+  try {
+    const hist = await api.getSocraticHistory(questionId)
+    if (hist.length) {
+      socraticHistory.value = { ...socraticHistory.value, [questionId]: hist }
+    }
+  } catch {
+    // ignore
+  }
+}
+
+async function handleClearSocratic() {
+  if (!selectedQuestion.value) return
+  const qid = selectedQuestion.value.id
+  try {
+    await api.clearSocraticHistory(qid)
+    socraticHistory.value = { ...socraticHistory.value, [qid]: [] }
+    socraticStep.value = 1
+    toast.success('已清空本题苏格拉底多轮记录，可重新独立思考')
+  } catch (err) {
+    toast.error(err instanceof Error ? err.message : '清空失败')
+  }
+}
+
+async function handleSocraticRequest(step: 1 | 2 | 3) {
+  if (!selectedQuestion.value) return
+  socraticStep.value = step
+  socraticLoading.value = true
+  const qid = selectedQuestion.value.id
+  const thought = socraticThought.value.trim()
+  try {
+    const hint = await api.requestSocraticHint(qid, step, thought)
+    const prev = socraticHistory.value[qid] || []
+    const nextList: SocraticHintResponse[] = [...prev]
+    if (thought) {
+      nextList.push({
+        role: 'user',
+        step,
+        stepTitle: '我的思路',
+        guide: thought,
+        question: '',
+        focusPoint: '',
+        citations: [],
+        spoilerFree: true,
+        model: 'user'
+      })
+    }
+    nextList.push({ ...hint, role: 'assistant' })
+    socraticHistory.value = { ...socraticHistory.value, [qid]: nextList }
+    socraticThought.value = ''
+  } catch (err) {
+    toast.error(err instanceof Error ? err.message : '获取苏格拉底启发引导失败')
+  } finally {
+    socraticLoading.value = false
+  }
+}
+
+async function handleVariantPractice(variantId: number, result: 'correct' | 'wrong') {
+  practicingVariantId.value = variantId
+  try {
+    const res = await api.practiceVariant(variantId, result)
+    variantPracticeState.value = { ...variantPracticeState.value, [variantId]: res }
+    toast.success(res.message)
+  } catch (err) {
+    toast.error(err instanceof Error ? err.message : '提交变式微测验失败')
+  } finally {
+    practicingVariantId.value = null
+  }
+}
+
+async function handleVariantAiGrade(variantId: number) {
+  const ans = (variantAnswers.value[variantId] || '').trim()
+  if (!ans) {
+    toast.warning('请先写下你的解题过程或答案，再提交 AI 批改')
+    return
+  }
+  practicingVariantId.value = variantId
+  try {
+    const res = await api.practiceVariant(variantId, { userAnswer: ans })
+    variantPracticeState.value = { ...variantPracticeState.value, [variantId]: res }
+    revealedVariants.value[variantId] = true
+    toast.success(res.message)
+  } catch (err) {
+    toast.error(err instanceof Error ? err.message : 'AI 变式批改失败')
+  } finally {
+    practicingVariantId.value = null
   }
 }
 
@@ -251,6 +378,9 @@ function markBadge(mark: QuestionItem['markType']): { label: string; cls: string
 }
 
 watch(rawTaskParam, loadAll)
+watch(selectedQuestionId, (qid) => {
+  if (qid) loadSocraticHistory(qid)
+})
 onMounted(() => {
   loadAll()
   window.addEventListener('keydown', handleKeyNav)
@@ -268,13 +398,13 @@ onBeforeUnmount(() => {
         当前账号暂无已完成解析的试卷
       </div>
       <p style="margin: 8px 0 18px; font-size: 13px; color: var(--ink-secondary)">
-        请先上传一张高中数学试卷图片或 PDF，系统将自动完成透视矫正、页眉脱敏与双校验归因。
+        请先上传一张课程试卷图片或 PDF，系统将自动完成透视矫正、页眉脱敏与双校验归因。
       </p>
       <el-button type="primary" @click="router.push('/upload')">前往上传试卷</el-button>
     </div>
 
-    <header v-if="task" class="page-header">
-      <div>
+    <header v-if="task" class="page-header task-header">
+      <div class="task-header__main">
         <div class="page-header__eyebrow num-tabular">
           {{ task.subjectName || subjectStore.getSubjectName(task.subject) }} · {{ task.taskNo }} · TRACE {{ task.traceId }} · {{ analysis?.model || 'DeepSeek Guard' }}
         </div>
@@ -282,46 +412,48 @@ onBeforeUnmount(() => {
         <p class="page-header__subtitle">{{ analysis?.summary }}</p>
       </div>
       <div class="header-actions">
-        <el-button :loading="reanalyzing" @click="handleReanalyze">
-          <RefreshCw :size="14" style="margin-right: 5px" />免 OCR 重新归因
+        <el-button size="small" :loading="reanalyzing" @click="handleReanalyze">
+          <RefreshCw :size="13" style="margin-right: 5px" />免 OCR 重新归因
         </el-button>
-        <el-button @click="handleExportMarkdown">
-          <Download :size="14" style="margin-right: 5px" />导出 Markdown
+        <el-button size="small" @click="handleExportMarkdown">
+          <Download :size="13" style="margin-right: 5px" />导出 MD
         </el-button>
-        <el-button type="primary" @click="router.push(`/report/${task.id}`)">
-          <Printer :size="14" style="margin-right: 5px" />打印级 PDF 报告
+        <el-button size="small" :loading="exportingVault" @click="handleExportObsidianVault">
+          <FolderTree :size="13" style="margin-right: 5px" />Obsidian Vault
+        </el-button>
+        <el-button size="small" type="primary" @click="router.push(`/report/${task.id}`)">
+          <Printer :size="13" style="margin-right: 5px" />打印级 PDF 报告
         </el-button>
       </div>
     </header>
 
-    <!-- 可验证工程指标条 -->
-    <section v-if="analysis" class="metrics-strip num-tabular">
-      <div class="metric-pill">
+    <!-- 紧凑单行工程指标条（首屏即见核心工作台） -->
+    <section v-if="analysis" class="metrics-bar paper-card num-tabular">
+      <div class="metric-cell">
         <span class="metric-label">卷面得分</span>
         <strong class="metric-val">{{ scoreSummary.earned }} / {{ scoreSummary.full }}</strong>
       </div>
-      <div class="metric-pill">
+      <div class="metric-cell">
         <span class="metric-label">错题 / 半对</span>
         <strong class="metric-val metric-val--red">{{ scoreSummary.wrongCnt }} / {{ questions.length }} 题</strong>
       </div>
-      <div class="metric-pill">
-        <span class="metric-label">低置信 VLM 复核率</span>
+      <div class="metric-cell">
+        <span class="metric-label">低置信 VLM 复核</span>
         <strong class="metric-val">{{ (analysis.vlmTriggerRate * 100).toFixed(1) }}%</strong>
       </div>
-      <div class="metric-pill">
+      <div class="metric-cell">
         <span class="metric-label">引用 ID 违规率</span>
-        <strong class="metric-val metric-val--jade">{{ (analysis.citationViolationRate * 100).toFixed(1) }}%（闭合）</strong>
+        <strong class="metric-val metric-val--jade">{{ (analysis.citationViolationRate * 100).toFixed(1) }}% 闭合</strong>
       </div>
-      <div class="metric-pill">
+      <div class="metric-cell">
         <span class="metric-label">二次校验拒答率</span>
         <strong class="metric-val">{{ (analysis.refusalRate * 100).toFixed(1) }}%</strong>
       </div>
     </section>
 
-    <!-- 核心双栏工作台 -->
-    <div v-if="task" class="workbench-grid">
-      <!-- 左栏：原图 vs 脱敏图 + 题目 bbox 交互 -->
-      <div class="left-col">
+    <!-- 核心可拖拽双栏工作台（Splitpanes） -->
+    <Splitpanes v-if="task" class="workbench-split">
+      <Pane :size="47" :min-size="32" class="split-col">
         <ImageBboxViewer
           v-if="task.pages && task.pages.length"
           :page="task.pages[0]"
@@ -329,10 +461,9 @@ onBeforeUnmount(() => {
           :selected-question-id="selectedQuestionId"
           @select-question="(id) => (selectedQuestionId = id)"
         />
-      </div>
+      </Pane>
 
-      <!-- 右栏：题号导航条 + 题目卡片 + 深度归因/先修图/变式题 -->
-      <div class="right-col">
+      <Pane :size="53" :min-size="38" class="split-col right-col">
         <div class="paper-card q-strip-card">
           <div class="q-strip-head">
             <div class="filter-pills">
@@ -349,7 +480,7 @@ onBeforeUnmount(() => {
             <span class="strip-hint">点击题框或按 ← / → 切题</span>
           </div>
 
-          <div class="q-num-grid">
+          <div v-auto-animate class="q-num-grid">
             <button
               v-for="q in filteredQuestions"
               :key="q.id"
@@ -419,7 +550,10 @@ onBeforeUnmount(() => {
               <GitBranch :size="14" />先修链根因图谱
             </button>
             <button type="button" :class="{ active: activeTab === 'variants' }" @click="activeTab = 'variants'">
-              <Sparkles :size="14" />同考点变式题 ({{ selectedVariants.length }})
+              <Sparkles :size="14" />变式微测 ({{ selectedVariants.length }})
+            </button>
+            <button type="button" :class="{ active: activeTab === 'socratic' }" @click="activeTab = 'socratic'">
+              <Lightbulb :size="14" />苏格拉底启发
             </button>
           </div>
 
@@ -470,35 +604,202 @@ onBeforeUnmount(() => {
             <div v-else class="correct-placeholder">本题无上游薄弱根因告警。</div>
           </div>
 
-          <!-- Tab 3: 同考点 3 道变式题 -->
-          <div v-else class="tab-panel">
-            <div v-if="selectedVariants.length" class="variants-list">
+          <!-- Tab 3: 同考点变式题 + 交互式微测验掌握度回流 -->
+          <div v-else-if="activeTab === 'variants'" class="tab-panel">
+            <div v-if="selectedVariants.length" v-auto-animate class="variants-list">
               <div v-for="v in selectedVariants" :key="v.id" class="variant-card">
                 <div class="variant-head">
                   <span class="pill-badge pill-badge--indigo">{{ v.kpName }}</span>
                   <span class="num-tabular diff-tag">难度系数 {{ v.difficulty.toFixed(2) }}</span>
                 </div>
                 <MathText :content="v.stem" block />
-                <div class="variant-toggle">
-                  <button
-                    type="button"
-                    class="reveal-btn"
-                    @click="revealedVariants[v.id] = !revealedVariants[v.id]"
-                  >
-                    {{ revealedVariants[v.id] ? '收起参考答案与解析' : '展开参考答案与解析' }}
-                  </button>
+                <div class="variant-answer-box">
+                  <textarea
+                    v-model="variantAnswers[v.id]"
+                    rows="2"
+                    class="variant-textarea"
+                    placeholder="输入你的解题步骤或核心答案，点击「提交 AI 批改」自动给分并更新掌握度..."
+                  ></textarea>
+                  <div class="variant-toggle">
+                    <button
+                      type="button"
+                      class="reveal-btn"
+                      @click="revealedVariants[v.id] = !revealedVariants[v.id]"
+                    >
+                      {{ revealedVariants[v.id] ? '收起参考答案' : '展开参考解析' }}
+                    </button>
+                    <el-button
+                      size="small"
+                      type="primary"
+                      :loading="practicingVariantId === v.id"
+                      @click="handleVariantAiGrade(v.id)"
+                    >
+                      <Send :size="12" style="margin-right: 4px" />提交 AI 批改
+                    </el-button>
+                  </div>
+                </div>
+                <div v-if="variantPracticeState[v.id]" class="quiz-feedback num-tabular">
+                  <div>
+                    <strong>{{ variantPracticeState[v.id].score != null ? `AI 批改 ${variantPracticeState[v.id].score} 分 · ` : '' }}</strong>
+                    {{ variantPracticeState[v.id].message }}
+                    <span v-if="variantPracticeState[v.id].masteryBefore != null">
+                      （掌握度 {{ Math.round((variantPracticeState[v.id].masteryBefore || 0) * 100) }}% →
+                      <strong>{{ Math.round(variantPracticeState[v.id].masteryAfter * 100) }}%</strong>）
+                    </span>
+                  </div>
+                  <div v-if="variantPracticeState[v.id].errorStep" style="margin-top: 4px; color: var(--ink-secondary)">
+                    步骤定位：{{ variantPracticeState[v.id].errorStep }}
+                  </div>
+                  <div v-if="variantPracticeState[v.id].feedback" style="margin-top: 2px; color: var(--ink-muted)">
+                    {{ variantPracticeState[v.id].feedback }}
+                  </div>
                 </div>
                 <div v-if="revealedVariants[v.id]" class="variant-solution">
                   <div><strong>参考答案：</strong><MathText :content="v.answer" /></div>
                   <div style="margin-top: 6px"><strong>解析：</strong><MathText :content="v.explanation" /></div>
+                  <div class="micro-quiz-bar">
+                    <span class="micro-quiz-label">快捷口算自评：</span>
+                    <button
+                      type="button"
+                      class="quiz-btn quiz-btn--ok"
+                      :disabled="practicingVariantId === v.id"
+                      @click="handleVariantPractice(v.id, 'correct')"
+                    >
+                      <CheckCircle2 :size="13" />我做对了 · 巩固掌握度
+                    </button>
+                    <button
+                      type="button"
+                      class="quiz-btn quiz-btn--warn"
+                      :disabled="practicingVariantId === v.id"
+                      @click="handleVariantPractice(v.id, 'wrong')"
+                    >
+                      <XCircle :size="13" />仍卡壳 · 标记加强
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
-            <div v-else class="correct-placeholder">该题暂无关联变式题（选中第 2、5、6 题可查看完整同考点变式巩固）。</div>
+            <div v-else class="correct-placeholder">该题暂无关联变式题（选中错题可进行同考点变式微测验巩固）。</div>
+          </div>
+
+          <!-- Tab 4: 苏格拉底式三阶 AI 启发导师（严禁提前剧透答案） -->
+          <div v-else class="tab-panel socratic-panel">
+            <div class="socratic-intro">
+              <div>
+                <div class="socratic-title">苏格拉底多轮启发导师 · 持久化上下文防剧透</div>
+                <p class="socratic-sub">记住你的每一轮思考，按「审题定位 → 方法破冰 → 核对溯源」循序引导，刷新不丢失。</p>
+              </div>
+              <div style="display: flex; align-items: center; gap: 6px">
+                <span class="pill-badge pill-badge--jade">多轮记忆</span>
+                <button
+                  v-if="selectedQuestion && (socraticHistory[selectedQuestion.id] || []).length"
+                  type="button"
+                  class="reveal-btn"
+                  @click="handleClearSocratic"
+                >
+                  清空重练
+                </button>
+              </div>
+            </div>
+
+            <div class="socratic-steps">
+              <button
+                type="button"
+                class="step-btn"
+                :class="{ active: socraticStep === 1 }"
+                :disabled="socraticLoading"
+                @click="handleSocraticRequest(1)"
+              >
+                <span class="step-idx num-tabular">01</span>审题与前置定位
+              </button>
+              <button
+                type="button"
+                class="step-btn"
+                :class="{ active: socraticStep === 2 }"
+                :disabled="socraticLoading"
+                @click="handleSocraticRequest(2)"
+              >
+                <span class="step-idx num-tabular">02</span>方法破冰脚手架
+              </button>
+              <button
+                type="button"
+                class="step-btn"
+                :class="{ active: socraticStep === 3 }"
+                :disabled="socraticLoading"
+                @click="handleSocraticRequest(3)"
+              >
+                <span class="step-idx num-tabular">03</span>核对溯源拆解
+              </button>
+            </div>
+
+            <div class="socratic-input-row">
+              <input
+                v-model="socraticThought"
+                type="text"
+                class="socratic-input"
+                placeholder="写下你的第一步想法或卡壳点（可选），回车获取针对性启发..."
+                @keydown.enter.prevent="handleSocraticRequest(socraticStep)"
+              />
+              <el-button
+                size="small"
+                type="primary"
+                :loading="socraticLoading"
+                @click="handleSocraticRequest(socraticStep)"
+              >
+                <Send :size="13" style="margin-right: 4px" />获取启发
+              </el-button>
+            </div>
+
+            <div
+              v-if="selectedQuestion && (socraticHistory[selectedQuestion.id] || []).length"
+              class="socratic-feed"
+            >
+              <div
+                v-for="(item, idx) in socraticHistory[selectedQuestion.id]"
+                :key="`${item.role || 'assistant'}-${item.step}-${idx}`"
+                class="socratic-card"
+                :class="{ 'socratic-card--user': item.role === 'user' }"
+              >
+                <template v-if="item.role === 'user'">
+                  <div class="socratic-card__head">
+                    <span class="socratic-step-tag">我的思考（第 {{ item.step }} 阶追问）</span>
+                  </div>
+                  <div class="socratic-guide">{{ item.guide }}</div>
+                </template>
+                <template v-else>
+                  <div class="socratic-card__head">
+                    <span class="socratic-step-tag num-tabular">第 {{ item.step }} 阶 · {{ item.stepTitle }}</span>
+                    <span class="socratic-badge" :class="item.spoilerFree ? 'safe' : 'full'">
+                      {{ item.spoilerFree ? '防剧透引导' : '完整溯源拆解' }}
+                    </span>
+                  </div>
+                  <div class="socratic-guide">
+                    <MathText :content="item.guide" block />
+                  </div>
+                  <div v-if="item.question" class="socratic-q">
+                    <strong>追问思考：</strong><MathText :content="item.question" />
+                  </div>
+                  <div v-if="item.citations.length" class="claim-refs" style="margin-top: 8px">
+                    <button
+                      v-for="code in item.citations"
+                      :key="code"
+                      type="button"
+                      class="cite-btn"
+                      @click="openCitation(code, 0.9)"
+                    >
+                      <BookOpen :size="12" />[{{ code }}] 查看权威卡片
+                    </button>
+                  </div>
+                </template>
+              </div>
+            </div>
+            <div v-else class="correct-placeholder">
+              点击上方「01 审题与前置定位」或在输入框写下你的思路，开启苏格拉底无剧透启发引导。
+            </div>
           </div>
         </div>
-      </div>
-    </div>
+      </Pane>
+    </Splitpanes>
 
     <CitationDrawer v-model="citationOpen" :chunk-code="activeChunkCode" :support-sim="activeSupportSim" />
     <QuestionReviewDrawer v-model="reviewOpen" :question="selectedQuestion" @saved="onQuestionSaved" />
@@ -506,38 +807,56 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.task-header {
+  align-items: flex-start;
+}
+
+.task-header__main {
+  flex: 1;
+  min-width: 280px;
+}
+
 .header-actions {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
   flex-shrink: 0;
+  padding-top: 4px;
 }
 
-.metrics-strip {
+.metrics-bar {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 20px;
+  align-items: center;
+  padding: 8px 4px;
+  margin-bottom: 16px;
 }
 
-.metric-pill {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-md);
-  padding: 12px 16px;
+.metric-cell {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 4px 12px;
+  border-right: 1px solid var(--border-hairline);
+  min-width: 0;
+}
+
+.metric-cell:last-child {
+  border-right: none;
 }
 
 .metric-label {
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--ink-muted);
+  white-space: nowrap;
 }
 
 .metric-val {
-  font-size: 16px;
+  font-size: 14.5px;
+  font-weight: 700;
   color: var(--ink-primary);
+  white-space: nowrap;
 }
 
 .metric-val--red {
@@ -548,17 +867,18 @@ onBeforeUnmount(() => {
   color: var(--jade);
 }
 
-.workbench-grid {
-  display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  gap: 22px;
-  align-items: start;
+.workbench-split {
+  min-height: 620px;
+}
+
+.split-col {
+  overflow: visible !important;
 }
 
 .right-col {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 .q-strip-card {
@@ -569,12 +889,14 @@ onBeforeUnmount(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px 10px;
   margin-bottom: 10px;
 }
 
 .filter-pills {
   display: inline-flex;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
@@ -664,6 +986,7 @@ onBeforeUnmount(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 14px;
 }
@@ -673,11 +996,13 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+  min-width: 0;
 }
 
 .detail-ops {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
   flex-shrink: 0;
 }
@@ -748,6 +1073,7 @@ onBeforeUnmount(() => {
 .sub-tabs {
   margin-top: 18px;
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   border-bottom: 1px solid var(--border-hairline);
   padding-bottom: 10px;
@@ -756,6 +1082,7 @@ onBeforeUnmount(() => {
 .sub-tabs button {
   display: inline-flex;
   align-items: center;
+  white-space: nowrap;
   gap: 5px;
   border: none;
   background: transparent;
@@ -911,6 +1238,237 @@ onBeforeUnmount(() => {
   font-size: 13px;
 }
 
+.micro-quiz-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--jade-border);
+}
+
+.micro-quiz-label {
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.quiz-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+}
+
+.quiz-btn--ok {
+  color: var(--jade);
+  border-color: var(--jade-border);
+}
+
+.quiz-btn--ok:hover {
+  background: #d1fae5;
+}
+
+.quiz-btn--warn {
+  color: var(--amber);
+  border-color: var(--amber-border);
+}
+
+.quiz-btn--warn:hover {
+  background: var(--amber-soft);
+}
+
+.quiz-feedback {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--ink-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+
+.socratic-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.socratic-intro {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+}
+
+.socratic-title {
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--ink-primary);
+}
+
+.socratic-sub {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.socratic-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.step-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.step-btn.active {
+  border-color: var(--accent-indigo);
+  background: var(--brand-indigo-soft);
+  color: var(--accent-indigo);
+}
+
+.step-idx {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  opacity: 0.75;
+}
+
+.socratic-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.socratic-input {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-size: 12.5px;
+  outline: none;
+}
+
+.socratic-input:focus {
+  border-color: var(--accent-indigo);
+}
+
+.socratic-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.socratic-card {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-canvas);
+}
+
+.socratic-card--user {
+  background: var(--brand-indigo-soft);
+  border-color: var(--accent-indigo-border);
+  margin-left: 24px;
+}
+
+.variant-answer-box {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.variant-textarea {
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  padding: 8px 10px;
+  font-family: var(--font-sans);
+  font-size: 12.8px;
+  color: var(--ink-primary);
+  background: var(--bg-surface);
+  resize: vertical;
+  outline: none;
+}
+
+.variant-textarea:focus {
+  border-color: var(--accent-indigo);
+}
+
+.socratic-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.socratic-step-tag {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.socratic-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+
+.socratic-badge.safe {
+  background: var(--jade-soft);
+  color: var(--jade);
+  border: 1px solid var(--jade-border);
+}
+
+.socratic-badge.full {
+  background: var(--brand-indigo-soft);
+  color: var(--accent-indigo);
+  border: 1px solid var(--accent-indigo-border);
+}
+
+.socratic-guide {
+  font-size: 13px;
+  color: var(--ink-primary);
+  line-height: 1.65;
+}
+
+.socratic-q {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--bg-surface);
+  border-left: 3px solid var(--accent-indigo);
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
 .correct-placeholder {
   padding: 28px 18px;
   text-align: center;
@@ -921,11 +1479,24 @@ onBeforeUnmount(() => {
 }
 
 @media (max-width: 1180px) {
-  .metrics-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .metrics-bar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 8px;
   }
-  .workbench-grid {
-    grid-template-columns: 1fr;
+  .metric-cell {
+    border-right: none;
+  }
+  .workbench-split {
+    flex-direction: column !important;
+    gap: 16px;
+    min-height: auto;
+  }
+  .workbench-split :deep(> .splitpanes__pane) {
+    width: 100% !important;
+    height: auto !important;
+  }
+  .workbench-split :deep(> .splitpanes__splitter) {
+    display: none !important;
   }
 }
 </style>

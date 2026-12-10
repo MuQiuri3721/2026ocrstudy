@@ -16,8 +16,21 @@ logger = logging.getLogger(__name__)
 
 ACCEPT_THRESHOLD = 0.92
 REVIEW_THRESHOLD = 0.70
+FORMULA_ENHANCE_THRESHOLD = 0.90
 VLM_MAX_PER_PAGE = 3
 VLM_MAX_PER_TASK = 5
+
+_FORMULA_HINT_CHARS = set("=^/∫√∑≤≥≠≈πθαβλμΔΩ²³×÷±∞∈⊂∪∩→")
+
+
+def has_formula_hint(text: str) -> bool:
+    """启发式判断文本块是否包含数理公式特征符号（触发低成本 qwen-vl-ocr 精修 LaTeX）。"""
+    if not text:
+        return False
+    if any(ch in _FORMULA_HINT_CHARS for ch in text):
+        return True
+    lowered = text.lower()
+    return any(tok in lowered for tok in ("sin", "cos", "tan", "log", "ln", "lim", "f(x)", "o(", "vec"))
 
 
 @dataclass(frozen=True)
@@ -48,17 +61,27 @@ def select_vlm_candidates(
     blocks: list[OcrBlock],
     per_page_limit: int = VLM_MAX_PER_PAGE,
     per_task_limit: int = VLM_MAX_PER_TASK,
+    formula_enhance: bool = False,
 ) -> list[OcrBlock]:
-    """挑选需要 VLM 复核的低置信块：每页最多 3 块、整卷硬上限 5 块。"""
-    low = [b for b in blocks if route_confidence(b.confidence) == "vlm"]
+    """挑选需要 VLM 复核的候选块：默认仅选低置信 (<0.70)；开启 formula_enhance 时增选含公式特征的中置信块 (<0.90)，严格守住每页 3 块/整卷 5 块上限。"""
+    candidates = [
+        b
+        for b in blocks
+        if route_confidence(b.confidence) == "vlm"
+        or (formula_enhance and b.confidence < FORMULA_ENHANCE_THRESHOLD and has_formula_hint(b.text))
+    ]
     per_page: dict[int, list[OcrBlock]] = {}
-    for block in low:
+    for block in candidates:
         per_page.setdefault(block.page_no, []).append(block)
+
+    def _priority(b: OcrBlock) -> tuple[int, float]:
+        # 严格优先保障真正低置信 (<0.70) 块，其次再精修含公式中置信块
+        return (0 if route_confidence(b.confidence) == "vlm" else 1, b.confidence)
 
     selected: list[OcrBlock] = []
     for page_blocks in per_page.values():
-        selected.extend(sorted(page_blocks, key=lambda b: b.confidence)[:per_page_limit])
-    selected.sort(key=lambda b: b.confidence)
+        selected.extend(sorted(page_blocks, key=_priority)[:per_page_limit])
+    selected.sort(key=_priority)
     return selected[:per_task_limit]
 
 

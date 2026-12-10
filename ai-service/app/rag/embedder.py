@@ -1,10 +1,13 @@
 from __future__ import annotations
 
 import hashlib
+import logging
 from pathlib import Path
 from typing import Protocol
 
 import numpy as np
+
+logger = logging.getLogger(__name__)
 
 DEFAULT_DIM = 2048
 ONNX_DIM = 384
@@ -82,10 +85,25 @@ class OnnxEmbedder:
         return (pooled / np.clip(norms, 1e-6, None)).astype(np.float32)
 
 
+def _resolve_embedding_paths(
+    model_path: str | Path | None, tokenizer_path: str | Path | None
+) -> tuple[Path, Path]:
+    if model_path and tokenizer_path:
+        return Path(model_path), Path(tokenizer_path)
+    from app.core.config import settings
+
+    return (
+        Path(model_path or settings.embedding_model_path),
+        Path(tokenizer_path or settings.embedding_tokenizer_path),
+    )
+
+
 def get_embedder(model_path: str | Path | None = None, tokenizer_path: str | Path | None = None) -> Embedder:
-    if model_path and tokenizer_path and Path(model_path).exists() and Path(tokenizer_path).exists():
+    """优先加载 ONNX bge-small-zh；未配置、文件缺失或加载失败时降级为 HashingEmbedder。"""
+    resolved_model, resolved_tokenizer = _resolve_embedding_paths(model_path, tokenizer_path)
+    if resolved_model.is_file() and resolved_tokenizer.is_file():
         try:
-            return OnnxEmbedder(model_path, tokenizer_path)
-        except Exception:
-            return HashingEmbedder()
+            return OnnxEmbedder(resolved_model, resolved_tokenizer)
+        except Exception as exc:  # onnxruntime/tokenizers 缺失或模型损坏
+            logger.warning("ONNX 嵌入模型加载失败，降级 HashingEmbedder: %s", exc)
     return HashingEmbedder()

@@ -13,6 +13,10 @@ tags:
   - name: auth
   - name: files
   - name: tasks
+  - name: profile
+  - name: export
+  - name: interactive
+  - name: quiz
   - name: internal
 
 paths:
@@ -621,6 +625,450 @@ paths:
               schema:
                 type: string
 
+  /api/profile/overview:
+    get:
+      tags: [profile]
+      summary: 个人认知画像、五维能力雷达与 7 日提分攻坚处方
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: query
+          name: subject
+          schema: { type: string, example: cs_408 }
+          description: 省略或 all 表示全学科聚合
+      responses:
+        '200':
+          description: 画像聚合结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProfileOverviewResponse'
+
+  /api/export/obsidian/preview:
+    get:
+      tags: [export]
+      summary: Obsidian 双链 Vault 预览（MOC / 试卷归档 / 错题原子卡 / 知识点星图 / 个人画像）
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: query
+          name: subject
+          schema: { type: string, example: cs_408 }
+        - in: query
+          name: taskId
+          schema: { type: integer, format: int64 }
+      responses:
+        '200':
+          description: Vault 文件树与 Wikilink 统计
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ObsidianPreviewResponse'
+
+  /api/export/obsidian/vault:
+    get:
+      tags: [export]
+      summary: 下载 Obsidian Vault ZIP（含 #flashcard 与用户笔记保留区）
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: query
+          name: subject
+          schema: { type: string, example: cs_408 }
+        - in: query
+          name: taskId
+          schema: { type: integer, format: int64 }
+      responses:
+        '200':
+          description: application/zip 压缩包
+          content:
+            application/zip:
+              schema:
+                type: string
+                format: binary
+
+  /api/questions/{id}/socratic:
+    post:
+      tags: [interactive]
+      summary: 苏格拉底三阶启发引导（1/2 阶不剧透，3 阶展示完整溯源）
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer, format: int64 }
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                step:
+                  type: integer
+                  minimum: 1
+                  maximum: 3
+                  default: 1
+                userThought:
+                  type: string
+                  description: 学生当前思路，用于启发式回应
+      responses:
+        '200':
+          description: 当前阶段引导
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SocraticResponse'
+        '404':
+          description: 题目不存在或不属于当前用户
+
+  /api/variants/{id}/practice:
+    post:
+      tags: [interactive]
+      summary: 变式题微测验自评并实时回流掌握度
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer, format: int64 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                result:
+                  type: string
+                  enum: [correct, wrong]
+                  description: 兼容旧自评模式；与 userAnswer 二选一
+                userAnswer:
+                  type: string
+                  description: 学生作答文本；非空时走 AI 真批改（失败自动本地确定性评分）
+      responses:
+        '200':
+          description: 掌握度更新结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VariantPracticeResponse'
+        '400':
+          description: 既无 userAnswer，result 也非 correct/wrong
+        '404':
+          description: 变式题不存在或不属于当前用户
+
+  /api/export/obsidian/merge:
+    post:
+      tags: [export]
+      summary: 增量同步合并（无损保留用户手写批注）
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [freshContent]
+              properties:
+                existingContent: { type: string }
+                freshContent: { type: string }
+      responses:
+        '200':
+          description: 合并结果
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code: { type: integer }
+                  message: { type: string }
+                  data:
+                    type: object
+                    properties:
+                      mergedContent: { type: string }
+                      preservedUserNotes: { type: boolean }
+                      bytes: { type: integer }
+        '400':
+          description: freshContent 为空
+
+  /api/export/obsidian/graph:
+    get:
+      tags: [export]
+      summary: Obsidian 双链星图拓扑（节点 + Wikilink/先修边）
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: query
+          name: subject
+          schema: { type: string, example: cs_408 }
+      responses:
+        '200':
+          description: 星图拓扑
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ObsidianGraphResponse'
+
+  /api/export/obsidian/sync-local:
+    post:
+      tags: [export]
+      summary: 受控本地增量同步（保留用户批注，拒绝路径穿越）
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [vaultDirName]
+              properties:
+                vaultDirName: { type: string, example: my-vault }
+                subject: { type: string, example: cs_408 }
+                taskId: { type: integer, format: int64 }
+      responses:
+        '200':
+          description: 同步统计
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ObsidianSyncResponse'
+        '400':
+          description: vaultDirName 非法或包含路径穿越字符
+
+  /api/export/obsidian/import-notes:
+    post:
+      tags: [export]
+      summary: 从 Obsidian Markdown 反向导入用户批注
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                files:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      path: { type: string }
+                      content: { type: string }
+                      kpCode: { type: string }
+                      questionId: { type: integer, format: int64 }
+                noteKey: { type: string }
+                kpCode: { type: string }
+                questionId: { type: integer, format: int64 }
+                title: { type: string }
+                content: { type: string }
+      responses:
+        '200':
+          description: 导入统计
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ObsidianImportNotesResponse'
+
+  /api/notes:
+    get:
+      tags: [export]
+      summary: 查询用户 Obsidian 复盘笔记
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: query
+          name: kpCode
+          schema: { type: string }
+        - in: query
+          name: questionId
+          schema: { type: integer, format: int64 }
+      responses:
+        '200':
+          description: 笔记列表
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code: { type: integer }
+                  message: { type: string }
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/StudyNoteView'
+
+  /api/questions/{id}/socratic/history:
+    get:
+      tags: [interactive]
+      summary: 查询题目多轮苏格拉底对话历史
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer, format: int64 }
+      responses:
+        '200':
+          description: 对话历史
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SocraticHistoryResponse'
+        '404':
+          description: 题目不存在或不属于当前用户
+    delete:
+      tags: [interactive]
+      summary: 清空题目苏格拉底对话历史
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer, format: int64 }
+      responses:
+        '200':
+          description: 已清空
+        '404':
+          description: 题目不存在或不属于当前用户
+
+  /api/profile/plan/checkin:
+    post:
+      tags: [profile]
+      summary: 7 日学习计划打卡（upsert）
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                subject: { type: string, example: cs_408 }
+                planDay: { type: integer, minimum: 1, maximum: 7 }
+                checked: { type: boolean }
+                note: { type: string }
+      responses:
+        '200':
+          description: 最新打卡状态与连续完成天数
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlanCheckinResponse'
+
+  /api/quiz/adaptive/generate:
+    post:
+      tags: [quiz]
+      summary: 基于高杠杆薄弱靶点的自适应微测验组卷
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                subject: { type: string, example: math_high }
+                count:
+                  type: integer
+                  minimum: 1
+                  maximum: 10
+                  default: 5
+      responses:
+        '200':
+          description: 个性化微测验
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdaptiveQuizResponse'
+
+  /internal/profile-insight:
+    post:
+      tags: [internal]
+      summary: Python → Java 画像导师评语（HMAC）
+      parameters:
+        - in: header
+          name: X-Timestamp
+          required: true
+          schema: { type: string }
+        - in: header
+          name: X-Sign
+          required: true
+          schema: { type: string }
+        - in: header
+          name: X-Trace-Id
+          required: false
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [dimensions]
+              properties:
+                subject: { type: string }
+                dimensions:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      name: { type: string }
+                      score: { type: integer }
+                      basis: { type: string }
+                archetype: { type: object }
+                errorDna:
+                  type: array
+                  items: { type: object }
+                leverageTargets:
+                  type: array
+                  items: { type: object }
+      responses:
+        '200':
+          description: 3 条评语 + 口号 + 复习节奏
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProfileInsightResponse'
+        '401':
+          description: 签名不合法
+
+  /internal/grade-variant:
+    post:
+      tags: [internal]
+      summary: Python → Java 变式真批改（HMAC）
+      parameters:
+        - in: header
+          name: X-Timestamp
+          required: true
+          schema: { type: string }
+        - in: header
+          name: X-Sign
+          required: true
+          schema: { type: string }
+        - in: header
+          name: X-Trace-Id
+          required: false
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [stem, userAnswer]
+              properties:
+                stem: { type: string }
+                referenceAnswer: { type: string }
+                referenceExplanation: { type: string }
+                userAnswer: { type: string }
+                kpName: { type: string }
+                subject: { type: string }
+      responses:
+        '200':
+          description: 批改结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GradeVariantResponse'
+        '401':
+          description: 签名不合法
+
 components:
   securitySchemes:
     bearerAuth:
@@ -797,3 +1245,338 @@ components:
         total: { type: integer, format: int64 }
         current: { type: integer, format: int64 }
         size: { type: integer, format: int64 }
+
+    ProfileOverviewResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+              properties:
+                archetype:
+                  type: object
+                  properties:
+                    code: { type: string }
+                    title: { type: string }
+                    tagline: { type: string }
+                    advice: { type: string }
+                    readinessIndex: { type: integer }
+                dimensions:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      name: { type: string }
+                      score: { type: integer }
+                      basis: { type: string }
+                errorDna:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      type: { type: string }
+                      count: { type: integer }
+                      ratio: { type: number }
+                leverageTargets:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      kpCode: { type: string }
+                      kpName: { type: string }
+                      chapter: { type: string }
+                      subject: { type: string }
+                      mastery: { type: number }
+                      downstreamCount: { type: integer }
+                      leverageScore: { type: number }
+                      prereqCodes:
+                        type: array
+                        items: { type: string }
+                studyPlan:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      day: { type: string }
+                      focus: { type: string }
+                      targetKp: { type: string }
+                      action: { type: string }
+                      estMinutes: { type: integer }
+                stats:
+                  type: object
+                  properties:
+                    userId: { type: integer, format: int64 }
+                    subject: { type: string }
+                    totalTasks: { type: integer }
+                    totalQuestions: { type: integer }
+                    wrongOrHalfCount: { type: integer }
+                    reviewedCount: { type: integer }
+                    avgMastery: { type: number }
+                    dueReviewCount: { type: integer }
+                    avgFsrsStability: { type: number }
+                planCheckins:
+                  type: object
+                  additionalProperties: { type: boolean }
+                  description: '{"Day 1": true, ...}'
+                completedDays: { type: integer }
+                streakDays: { type: integer }
+                subjectMatrix:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      subject: { type: string }
+                      subjectName: { type: string }
+                      taskCount: { type: integer }
+                      questionCount: { type: integer }
+                      wrongCount: { type: integer }
+                      avgMastery: { type: number }
+                      dueReviewCount: { type: integer }
+                      topWeakKp: { type: string, nullable: true }
+
+    ObsidianPreviewResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+              properties:
+                vaultName: { type: string }
+                generatedAt: { type: string, format: date }
+                totalFiles: { type: integer }
+                totalWikilinks: { type: integer }
+                files:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      path: { type: string }
+                      folder: { type: string }
+                      title: { type: string }
+                      tags:
+                        type: array
+                        items: { type: string }
+                      wikilinks:
+                        type: array
+                        items: { type: string }
+                      content: { type: string }
+
+    SocraticResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+              properties:
+                step: { type: integer }
+                stepTitle: { type: string }
+                guide: { type: string }
+                question: { type: string }
+                focusPoint: { type: string }
+                citations:
+                  type: array
+                  items: { type: string }
+                spoilerFree: { type: boolean }
+                model: { type: string }
+                roundCount: { type: integer }
+
+    VariantPracticeResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+              properties:
+                variantId: { type: integer, format: int64 }
+                kpCode: { type: string }
+                result: { type: string, enum: [correct, partial, wrong] }
+                verdict: { type: string, enum: [correct, partial, wrong] }
+                score: { type: integer }
+                isCorrect: { type: boolean }
+                errorStep: { type: string }
+                feedback: { type: string }
+                improvementTip: { type: string }
+                autoEnqueuedReview: { type: boolean }
+                masteryBefore: { type: number, nullable: true }
+                masteryAfter: { type: number }
+                message: { type: string }
+
+    ObsidianGraphResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+              properties:
+                nodes:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      id: { type: string }
+                      label: { type: string }
+                      type: { type: string, enum: [moc, exam, mistake, knowledge, profile, file] }
+                      folder: { type: string }
+                      path: { type: string }
+                      mastery: { type: number, nullable: true }
+                edges:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      source: { type: string }
+                      target: { type: string }
+                      relation: { type: string, enum: [wikilink, prerequisite] }
+                stats:
+                  type: object
+                  properties:
+                    nodeCount: { type: integer }
+                    edgeCount: { type: integer }
+
+    ObsidianSyncResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+              properties:
+                vaultPath: { type: string }
+                created: { type: integer }
+                updated: { type: integer }
+                preservedUserNotes: { type: integer }
+                unchanged: { type: integer }
+                totalFiles: { type: integer }
+
+    ObsidianImportNotesResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+              properties:
+                imported: { type: integer }
+                skipped: { type: integer }
+                noteKeys:
+                  type: array
+                  items: { type: string }
+
+    StudyNoteView:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        noteKey: { type: string }
+        kpCode: { type: string, nullable: true }
+        questionId: { type: integer, format: int64, nullable: true }
+        title: { type: string }
+        content: { type: string }
+        source: { type: string }
+        updatedAt: { type: string, format: date-time }
+
+    SocraticHistoryResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+              properties:
+                questionId: { type: integer, format: int64 }
+                roundCount: { type: integer }
+                messages:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      id: { type: integer, format: int64 }
+                      role: { type: string, enum: [user, assistant] }
+                      step: { type: integer }
+                      content: { type: string }
+                      questionPrompt: { type: string, nullable: true }
+                      citationsJson: { type: string, nullable: true }
+                      spoilerFree: { type: boolean }
+                      model: { type: string, nullable: true }
+                      createdAt: { type: string, format: date-time }
+
+    PlanCheckinResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+              properties:
+                planCheckins:
+                  type: object
+                  additionalProperties: { type: boolean }
+                completedDays: { type: integer }
+                streakDays: { type: integer }
+                subject: { type: string }
+                planDay: { type: integer }
+                checked: { type: boolean }
+                note: { type: string, nullable: true }
+
+    AdaptiveQuizResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+              properties:
+                quizId: { type: string }
+                subject: { type: string }
+                focusKps:
+                  type: array
+                  items: { type: string }
+                estimatedMinutes: { type: integer }
+                totalCount: { type: integer }
+                items:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      itemType: { type: string, enum: [variant, question] }
+                      variantId: { type: integer, format: int64, nullable: true }
+                      questionId: { type: integer, format: int64 }
+                      kpCode: { type: string }
+                      kpName: { type: string }
+                      difficulty: { type: number }
+                      stem: { type: string }
+                      referenceAnswer: { type: string, nullable: true }
+                      explanation: { type: string, nullable: true }
+                      leverageScore: { type: number }
+                      leverageReason: { type: string }
+
+    GradeVariantResponse:
+      type: object
+      properties:
+        score: { type: integer }
+        verdict: { type: string, enum: [correct, partial, wrong] }
+        isCorrect: { type: boolean }
+        errorStep: { type: string }
+        feedback: { type: string }
+        improvementTip: { type: string }
+        model: { type: string }
+
+    ProfileInsightResponse:
+      type: object
+      properties:
+        insights:
+          type: array
+          items:
+            type: object
+            properties:
+              title: { type: string }
+              detail: { type: string }
+              evidence: { type: string }
+        motto: { type: string }
+        reviewRhythm: { type: string }
+        model: { type: string }
+        subject: { type: string }

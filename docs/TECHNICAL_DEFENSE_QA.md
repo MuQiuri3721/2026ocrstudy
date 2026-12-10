@@ -1,8 +1,8 @@
 # 知阅启思 · 答辩技术问答白皮书
 
-> 面向软件创新大赛专家评委的 17 个深度问答。
-> 数据截止：2026-12-10 10:50（所有数字均来自本仓库脚本实跑，可复现）。
-> 当前自动化基线：后端 62 项、AI 服务 82 项，合计 144 项测试全绿。
+> 面向软件创新大赛专家评委的 21 个深度问答。
+> 数据截止：2026-12-10 13:45（所有数字均来自本仓库脚本实跑，可复现）。
+> 当前自动化基线：后端 82 项、AI 服务 118 项，合计 200 项测试全绿；覆盖率门禁 Java LINE 84.42% / BRANCH 30.41%、AI 86.63%。
 > 平台定位：全学段·多学科通用课程文档智能研学平台（内置初中 / 高中 / 大学 7 大示范包，支持一键导入 K-12 全 11 科 4,234 知识点）。
 
 ## Q1. 为什么采用 Java SpringBoot + Python FastAPI 跨进程 HTTP + HMAC，而不是同进程或 JNI？
@@ -31,7 +31,7 @@
 
 - MySQL：`--innodb-buffer-pool-size=128M`、`--performance-schema=OFF`；Redis：`--maxmemory 256mb --maxmemory-policy allkeys-lru`；Celery worker：`-c 1 --pool=solo`，单任务串行，避免多进程复制模型内存。配置见 `zhiyue-qisi/deploy/docker-compose.lite.yml`。
 - 检索侧使用 7 个学科分片包，共 8,184 张卡片 × 2048 维 float32；运行期 `MultiSubjectRetriever` 按 `subject` 懒加载并设 LRU 上限 3，最坏常驻 FAISS 索引约 39.61 MB（7 包索引合计 63.94 MB），见 `ai-service/app/rag/retriever.py` 与 `docs/EVAL_REPORT.md` 第六章。
-- OCR 与 LLM 通过外部 API 或离线 mock 接入（`ai-service/app/pipelines/ocr_adapter.py`、`ai-service/app/llm/client.py`），不在 8 GB 机器上加载 7B 级本地模型；ONNX bge-small 仅在显式提供模型文件时启用，并已将 tokenizer 截断到 512 token。
+- OCR 与 LLM 通过外部 API 或离线 mock 接入（`ai-service/app/pipelines/ocr_adapter.py`、`ai-service/app/llm/client.py`），不在 8 GB 机器上加载 7B 级本地模型；ONNX bge-small 仅在 `EMBEDDING_MODEL_PATH` / `EMBEDDING_TOKENIZER_PATH` 指向真实模型与 tokenizer 时启用，tokenizer 截断 512 token，加载失败自动降级为确定性哈希向量；分片加载时会校验向量维度与当前嵌入器维度一致，杜绝混用不同模型构建的索引。
 - 演示模式进一步退化为 H2 内存库 + 单进程 FastAPI（`INLINE_EXEC_MODE=true`），无需 Redis 与 MySQL，见 `zhiyue-qisi/docs/DEMO_SCRIPT.md` 方式 A。
 
 ## Q4. 三层防幻觉引用校验如何把引用越界率从 4.55% 降到 0%？
@@ -67,7 +67,7 @@
 
 **结论：** SQL 层强制注入 `user_id`，不依赖每个开发者手写 where 条件。
 
-- 11 张用户业务表在 `backend/src/main/java/com/zhiyue/config/MybatisPlusConfig.java` 的 `TENANT_TABLES` 中显式登记：file_record、parse_task、doc_page、question、question_kp、analysis_result、question_analysis、variant_question、mastery、mastery_snapshot、review_item。
+- 14 张用户业务表在 `backend/src/main/java/com/zhiyue/config/MybatisPlusConfig.java` 的 `TENANT_TABLES` 中显式登记：file_record、parse_task、doc_page、question、question_kp、analysis_result、question_analysis、variant_question、mastery、mastery_snapshot、review_item、user_study_note、socratic_message、study_plan_checkin。
 - `TenantLineInnerInterceptor` 从 `UserContext` 取当前 userId，自动追加 `user_id = ?`；`sys_user`、`knowledge_point` 等公共表通过 `ignoreTable` 排除。
 - 内部回调、定时任务等无用户上下文场景通过 `UserContext.ignoreTenant(...)` 显式逃生，调用点必须自行保证条件正确；本次回调落库使用 JdbcTemplate 并显式传入任务归属 userId。
 - 测试证据：`TenantIsolationTest`、`SecurityAndResilienceTest`；跨用户读取/修改题目、任务、复习条目均返回 404，不泄露“存在但无权”的信息。
@@ -120,9 +120,10 @@
 
 **结论：** 小规模知识库用精确内积索引，稳定且无需调参。
 
-- `ai-service/scripts/build_index.py --multi-subject` 将 7 包共 8,184 张卡片编码为 2048 维归一化向量，逐科写入 `data/knowledge/subjects/<code>/index/{faiss.index,vectors.npy}`；检索用 `IndexFlatIP`，余弦相似度即内积，无近似误差。
+- `ai-service/scripts/build_index.py --multi-subject` 将 7 包共 8,184 张卡片编码为归一化向量（Hashing 降级 2048 维，ONNX bge-small 384 维），逐科写入 `data/knowledge/subjects/<code>/index/{faiss.index,vectors.npy}`；检索用 `IndexFlatIP`，余弦相似度即内积，无近似误差。
 - 实测 `python ai-service/scripts/bench_faiss.py --multi-subject --report docs/EVAL_REPORT.md`：7 科各跑 200 轮，单科 FAISS P50 0.0580–0.3083 ms、P95 0.0934–0.5851 ms，最大 P95 仍低于 1 ms；端到端（含向量编码）P95 0.5622–1.1250 ms。
-- 降级策略：无 ONNX 模型时使用确定性字符 n-gram 哈希向量（2048 维），保证离线测试与演示可复现；ONNX bge-small 提供时自动切换，tokenizer 截断 512。
+- 混合检索：在向量全量余弦分上叠加 NumPy 向量化倒排 BM25（中文二元组 + ASCII 单词/数字），融合分取 `max(cos, 0.7·cos + 0.3·BM25_norm)`；稀有术语可借关键词分逆袭，同时融合分不低于原余弦分，0.20 召回阈值语义不变。离线流水线与苏格拉底接口默认启用，单测覆盖稀有词逆袭、学科隔离、LRU 与确定性。实测 7 科各 200 轮，混合检索 P95 0.6955–1.3759 ms，自查询 Recall@5 与纯向量同为 100%。
+- 降级策略：无 ONNX 模型时使用确定性字符 n-gram 哈希向量（2048 维），保证离线测试与演示可复现；ONNX bge-small 通过环境变量启用，tokenizer 截断 512，加载失败自动回退。
 - 扩展边界：`IndexFlatIP` 适合万级以内知识点；7 包分片与 LRU ≤ 3 已把常驻索引压到 39.61 MB。若扩展到百万级题库需换 IVF/HNSW，但当前 1,364 个示范知识点、8,184 张卡片不构成瓶颈。
 
 ## Q14. 任务幂等键为什么必须包含 page_range 与 pipeline_version？
@@ -139,8 +140,8 @@
 **结论：** 脚本化审计 + 测试门禁 + 文档登记，三项都在仓库里可复跑。
 
 - 许可证：`python ai-service/scripts/collect_licenses.py` 归档 17 个组件到 `docs/licenses/`；`INDEX.md` 逐项登记版本与协议；明确未引入 GPL-3.0 / AGPL-3.0。
-- 卫生：`python ai-service/scripts/audit_hygiene.py` 当前扫描 196 个文件，待办标记 0、修复标记 0、硬编码密钥 0；敏感配置全部走环境变量，`.env.example` 只有占位符。
-- 回归：`mvn -f zhiyue-qisi/backend/pom.xml test` 21 个测试类 62 项全绿；`cd ai-service; python -m pytest tests/ -v` 82 项全绿；合计 144 项，无失败。
+- 卫生：`python ai-service/scripts/audit_hygiene.py` 当前扫描 226 个文件，待办标记 0、修复标记 0、硬编码密钥 0；敏感配置全部走环境变量，`.env.example` 只有占位符。
+- 回归：`mvn -f zhiyue-qisi/backend/pom.xml test` 26 个测试类 82 项全绿，JaCoCo LINE 84.42% / BRANCH 30.41% 通过 80% / 28% 门禁；`cd ai-service; python -m pytest tests/ -v` 118 项全绿，pytest-cov 86.63% 通过 85% 门禁；合计 200 项，无失败。
 - 跨进程：物理与 408 的 Inline HMAC 闭环各 16/16 PASS，报告见 `docs/E2E_CROSS_SERVICE_REPORT.md`。
 - 部署：`docker compose -f deploy/docker-compose.yml config --quiet` 与 lite 版均通过。已知边界：本机 Docker 守护进程未启动，镜像构建与容器运行未实测；前端由总指挥独立验收，不在本白皮书范围。
 
@@ -163,3 +164,45 @@
 - 编排时对 wrong / half / 拒答题调用 `trace_root_causes`：阈值 0.65、最大深度 3，未观测知识点使用中性先验 0.5，结果写入 `rootCauseChain` 随回调落库并在 Markdown 导出中展示。
 - 不跨学科混检的原因：引用校验要求 chunk_code 必须闭合于本次召回集合，若把初中数学卡片混入高中物理召回池，会破坏「引用可追溯」的边界；正确做法是通过先修图的边表达跨学段关系，而不是放宽检索范围。
 - 测试证据：`test_multi_subject_kb.py` 断言 `math_high` 跨学段先修 60 点、`cs_408` 96 点 / 114 边 / 7 条跨科边；`test_multi_subject_pipeline.py` 断言四学科逐题 `kpCode` 与引用 chunk_code 均属于本学科，违规率 0%。
+
+## Q18. Obsidian 双向知识库同步如何做到“星图可见、本地可写、批注不丢”？
+
+**结论：** 导出、星图、受控本地直写、反向回流四段闭环；用户手写区是唯一事实源，任何自动重建都只替换标记之外的内容。
+
+- 星图拓扑：`GET /api/export/obsidian/graph` 把 MOC / 试卷归档 / 错题原子卡 / 知识点星图 / 个人画像组装为节点，边包含 Markdown `[[Wikilink]]` 引用边与 `kp_dependency` 先修依赖边，返回 `{nodes, edges, stats}`，Obsidian Graph View 可直接呈现“试卷 → 错题 → 考点 → 先修”的双链星图。
+- 受控本地同步：`POST /api/export/obsidian/sync-local` 只接受 `[A-Za-z0-9_-中文]{1,64}` 的 `vaultDirName`，`../evil` 等路径穿越直接 400；文件写入 `${app.storage.root}/../obsidian-vaults/user-{userId}/{vaultDirName}`，并再次校验规范化路径必须落在用户 Vault 根内。
+- 批注无损：每张笔记都带 `<!-- zhiyue:user-notes-start -->` / `<!-- zhiyue:user-notes-end -->` 保留区；再次同步时 `mergePreservingUserNotes` 只把新生成内容替换标记之外部分，标记内用户手写内容原样迁移，重复同步幂等（二次同步 `preservedUserNotes > 0` 且内容零丢失）。
+- 反向回流：`POST /api/export/obsidian/import-notes` 从提交的 Markdown 提取保留区内容，upsert 到 `user_study_note`（12 张用户表扩至 14 张租户表之一）；`GET /api/notes?kpCode=&questionId=` 可查且严格 `user_id` 隔离；下次 preview / vault / sync-local 自动把数据库批注回填到对应笔记保留区。
+- 测试证据：`ObsidianBidirectionalSyncTest` 3/3 通过——星图节点、Wikilink 边与先修边非空；首次同步 `created > 0`、手写批注二次同步保留、`../evil` 返回 400；反向导入后查询可见、跨用户不可见、重新 preview 自动回填、重复导入不重复落库。
+
+## Q19. 五维个人认知画像、错因基因与跨学科能力矩阵是怎么算出来的？
+
+**结论：** 全部由确定性公式与真实学习记录计算，LLM 只负责写导师评语，不参与打分。
+
+- 五维雷达：概念精准度、运算稳定性、知识迁移力、前置基础牢固度、记忆保持力，分别由掌握度、错因占比、跨次快照增益、先修节点掌握均分、FSRS 稳定性与按期复习率计算，统一裁剪到 25–98 分。
+- 错因基因：按 `question_analysis.error_type` 聚合出现次数与占比，形成可解释的错因 DNA。
+- 高杠杆靶点：`leverage = (1 - mastery) × (1 + 0.35 × downstreamCount)`，其中 `downstreamCount` 是该知识点作为先修前提解锁的下游考点数；排序后取前 6 个，并生成 7 日提分攻坚处方。
+- 跨学科矩阵：`subjectMatrix` 遍历用户全部有记录学科，返回 `subject/subjectName/taskCount/questionCount/wrongCount/avgMastery/dueReviewCount/topWeakKp`，支持数学、物理、408 等横向对比；`planCheckins`/`completedDays`/`streakDays` 由 `study_plan_checkin` 打卡表计算。
+- AI 评语：`POST /internal/profile-insight`（HMAC）在真实 Key 下用 qwen-plus 生成 3 条带数据证据的评语 + 口号 + 复习节奏；无 Key 或异常时 `LearnerProfileService` 回退 `local_deterministic`，不影响原有字段。
+- 测试证据：`SocraticHistoryAndProfileMatrixTest` 验证打卡 upsert、连续天数、矩阵字段与租户隔离；`ObsidianMergeAndProfileInsightTest` 验证 AI 不可用时回退 3 条确定性评语；AI 侧 `test_profile_insight.py` 5/5 通过。
+
+## Q20. 持久化多轮苏格拉底导师如何做到“记得上下文、又不剧透”？
+
+**结论：** 对话落库、历史回放、轮次感知、阶段化防剧透四件事分开做，AI 服务只负责生成当前阶段引导。
+
+- 持久化：`socratic_message` 保存 user/assistant 消息、step、question_prompt、citations_json、spoiler_free、model；`POST /api/questions/{id}/socratic` 自动读取该题历史随 HMAC 请求发给 Python，并把本轮学生思考与 AI 回复写入数据库。
+- 历史与重置：`GET /api/questions/{id}/socratic/history` 返回消息列表与 `roundCount`；`DELETE` 清空重置；两接口均先按 `user_id` 校验题目归属，跨用户返回 404。
+- 轮次感知：AI 服务把 history 规范化为 OpenAI messages（最多最近 12 条）注入真实模型；离线确定性降级读取 assistant 条数计算 `roundCount`，在引导语中体现“连续对话 N 轮”。
+- 防剧透：1 阶只定位前提与隐含条件，2 阶只给方法骨架与关键空位，3 阶才给完整溯源拆解；`spoilerFree` 在 1/2 阶为 true、3 阶为 false。
+- 测试证据：`test_socratic_history.py` 3/3（离线轮次、MockTransport 消息序列、内部接口 history）；`SocraticHistoryAndProfileMatrixTest` 验证两轮持久化后历史 4 条、重置为 0、跨用户 404。
+
+## Q21. AI 变式真批改与自适应微测验如何形成“练—评—补”飞轮？
+
+**结论：** 真批改给出可执行反馈，错题自动进入 FSRS，组卷再优先命中高杠杆薄弱点，形成闭环。
+
+- 真批改：`POST /api/variants/{id}/practice` 携带 `userAnswer` 时调用 `POST /internal/grade-variant`；真实 Key 下 qwen-plus 逐行核对关键概念、关系式、数值与结论，输出 `score/verdict/errorStep/feedback/improvementTip`；无 Key 或异常时 Python 关键概念项覆盖 + 数值重合度评分，后端还有 Java 本地确定性降级，三层都不可用也不会阻断练习。
+- 连续掌握度：以 `score/100` 作为本次得分率，按 `0.25 × ratio + 0.75 × before` 更新 mastery 并写 `mastery_snapshot`；仍兼容旧 `result=correct|wrong` 自评模式。
+- 自动复习：判定 `wrong` 或 `partial` 时，通过 `FsrsService.enqueue` 幂等把原题压入 `review_item`，响应返回 `autoEnqueuedReview`；重复提交不会重复入队。
+- 自适应组卷：`POST /api/quiz/adaptive/generate` 按画像高杠杆靶点优先，从用户变式题与错题中交替组装 `count`（默认 5、上限 10）道题，返回 `quizId/focusKps/estimatedMinutes/items`，每题带 `leverageScore/leverageReason`。
+- 契约：T026/T028/T029/T030 新增端点已全部补入 `docs/openapi.yaml`，当前 43 条路径 / 46 个操作 / 25 个 Schema，YAML 解析通过。
+- 测试证据：`test_variant_grader.py` 4/4（全对、部分、错误、空答、MockTransport、HMAC）；`VariantGradingAndAdaptiveQuizTest` 5/5（AI 85 分连续更新、wrong 自动入队且幂等、AI 不可用本地降级、旧模式兼容、自适应组卷与租户隔离）。

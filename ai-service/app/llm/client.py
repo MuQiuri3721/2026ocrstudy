@@ -95,7 +95,9 @@ def _parse_llm_json(content: str) -> dict:
     """容错解析模型返回的 JSON，兼容 ```json ... ``` 包裹与未转义 LaTeX 反斜杠。"""
     text = (content or "").strip()
     if text.startswith("```"):
-        lines = text.splitlines()
+        # 只按 \n 切分：str.splitlines() 会把 JSON 字符串内的 U+0085/U+2028 等
+        # Unicode 行分隔符也当换行，导致合法 JSON 被拆坏
+        lines = text.split("\n")
         if lines and lines[0].startswith("```"):
             lines = lines[1:]
         if lines and lines[-1].strip().startswith("```"):

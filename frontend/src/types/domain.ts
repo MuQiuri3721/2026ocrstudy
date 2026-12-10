@@ -270,3 +270,211 @@ export interface ReviewItem {
   lapses: number
   citations: string[]
 }
+
+/** 个人认知画像与 7 日提分攻坚处方（Wave 6） */
+export interface ProfileDimension {
+  name: string
+  score: number
+  basis: string
+}
+
+export interface ProfileArchetype {
+  code: string
+  title: string
+  tagline: string
+  advice: string
+  readinessIndex: number
+}
+
+export interface ErrorDnaItem {
+  type: string
+  count: number
+  ratio: number
+}
+
+export interface LeverageTarget {
+  kpCode: string
+  kpName: string
+  chapter: string
+  subject: string
+  mastery: number
+  downstreamCount: number
+  leverageScore: number
+  prereqCodes: string[]
+}
+
+export interface StudyPlanDay {
+  day: string
+  focus: string
+  targetKp: string
+  action: string
+  estMinutes: number
+}
+
+export interface ProfileInsightItem {
+  title: string
+  detail: string
+  evidence: string
+}
+
+export interface ProfileInsightBundle {
+  insights: ProfileInsightItem[]
+  motto: string
+  reviewRhythm: string
+  model?: string
+}
+
+export interface SubjectAbilityRow {
+  subject: string
+  subjectName: string
+  taskCount: number
+  questionCount: number
+  wrongCount: number
+  avgMastery: number
+  dueReviewCount: number
+  topWeakKp: string | null
+}
+
+export interface LearnerProfileOverview {
+  archetype: ProfileArchetype
+  dimensions: ProfileDimension[]
+  errorDna: ErrorDnaItem[]
+  leverageTargets: LeverageTarget[]
+  studyPlan: StudyPlanDay[]
+  stats: {
+    subject: string
+    totalTasks: number
+    totalQuestions: number
+    wrongOrHalfCount: number
+    reviewedCount: number
+    avgMastery: number
+    dueReviewCount: number
+    avgFsrsStability: number
+  }
+  insight?: ProfileInsightBundle
+  planCheckins?: Record<string, boolean>
+  completedDays?: number
+  streakDays?: number
+  subjectMatrix?: SubjectAbilityRow[]
+  aiInsights?: string[]
+  aiMotto?: string
+}
+
+/** Obsidian 双链知识库 Vault 预览、星图与双向同步结构 */
+export interface ObsidianVaultFile {
+  path: string
+  folder: string
+  title: string
+  tags: string[]
+  wikilinks: string[]
+  content: string
+}
+
+export interface ObsidianVaultPreview {
+  vaultName: string
+  generatedAt: string
+  totalFiles: number
+  totalWikilinks: number
+  files: ObsidianVaultFile[]
+}
+
+export interface ObsidianGraphNode {
+  id: string
+  label: string
+  type: 'moc' | 'exam' | 'mistake' | 'kp' | 'knowledge' | 'profile' | 'file'
+  folder: string
+  path: string
+  mastery?: number | null
+}
+
+export interface ObsidianGraphEdge {
+  source: string
+  target: string
+  relation: 'contains' | 'prerequisite' | 'tests' | 'links' | 'wikilink'
+}
+
+export interface ObsidianGraphResponse {
+  nodes: ObsidianGraphNode[]
+  edges: ObsidianGraphEdge[]
+  stats: {
+    nodeCount: number
+    edgeCount: number
+  }
+}
+
+export interface ObsidianLocalSyncResponse {
+  vaultPath: string
+  created: number
+  updated: number
+  preservedUserNotes: number
+  unchanged: number
+  totalFiles: number
+}
+
+export interface UserStudyNoteItem {
+  id: number
+  noteKey: string
+  kpCode?: string | null
+  questionId?: number | null
+  title: string
+  content: string
+  source: string
+  updatedAt: string
+}
+
+/** 苏格拉底式多轮持久化启发消息 */
+export interface SocraticHintResponse {
+  id?: number
+  role?: 'user' | 'assistant'
+  step: 1 | 2 | 3
+  stepTitle: string
+  guide: string
+  question: string
+  focusPoint: string
+  citations: string[]
+  spoilerFree: boolean
+  model: string
+  createdAt?: string
+  userThought?: string
+}
+
+/** 变式题 AI 真批改 + 掌握度回流响应 */
+export interface VariantPracticeResponse {
+  variantId: number
+  kpCode: string
+  result: 'correct' | 'wrong' | 'partial'
+  score?: number
+  verdict?: 'correct' | 'partial' | 'wrong'
+  isCorrect?: boolean
+  errorStep?: string
+  feedback?: string
+  improvementTip?: string
+  autoEnqueuedReview?: boolean
+  masteryBefore: number | null
+  masteryAfter: number
+  message: string
+}
+
+/** 个性化自适应微测验特训卷 */
+export interface AdaptiveQuizItem {
+  itemType: 'variant' | 'question'
+  variantId?: number | null
+  questionId: number
+  kpCode: string
+  kpName: string
+  difficulty: number
+  stem: string
+  referenceAnswer: string
+  explanation: string
+  leverageScore: number
+  leverageReason: string
+}
+
+export interface AdaptiveQuizResponse {
+  quizId: string
+  subject: string
+  focusKps: string[]
+  estimatedMinutes: number
+  totalCount: number
+  items: AdaptiveQuizItem[]
+}

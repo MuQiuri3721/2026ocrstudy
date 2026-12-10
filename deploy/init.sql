@@ -283,6 +283,51 @@ CREATE TABLE IF NOT EXISTS task_dead_letter (
   INDEX idx_task (task_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='死信';
 
+-- 18. 用户 Obsidian 复盘笔记表（反向回流与增量同步）
+CREATE TABLE IF NOT EXISTS user_study_note (
+  id          BIGINT PRIMARY KEY AUTO_INCREMENT,
+  user_id     BIGINT NOT NULL,
+  note_key    VARCHAR(255) NOT NULL,
+  kp_code     VARCHAR(32),
+  question_id BIGINT,
+  title       VARCHAR(255),
+  content     TEXT,
+  source      VARCHAR(32) DEFAULT 'obsidian',
+  created_at  DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at  DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uk_user_note (user_id, note_key),
+  INDEX idx_user_kp (user_id, kp_code),
+  INDEX idx_user_question (user_id, question_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户复盘笔记';
+
+-- 19. 苏格拉底多轮对话消息表
+CREATE TABLE IF NOT EXISTS socratic_message (
+  id              BIGINT PRIMARY KEY AUTO_INCREMENT,
+  user_id         BIGINT NOT NULL,
+  question_id     BIGINT NOT NULL,
+  role            VARCHAR(16) NOT NULL,
+  step            INT DEFAULT 1,
+  content         TEXT,
+  question_prompt TEXT,
+  citations_json  TEXT,
+  spoiler_free    TINYINT DEFAULT 1,
+  model           VARCHAR(64),
+  created_at      DATETIME DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_user_question (user_id, question_id, id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='苏格拉底对话消息';
+
+-- 20. 7 日学习计划打卡表
+CREATE TABLE IF NOT EXISTS study_plan_checkin (
+  id          BIGINT PRIMARY KEY AUTO_INCREMENT,
+  user_id     BIGINT NOT NULL,
+  subject     VARCHAR(32) NOT NULL,
+  plan_day    INT NOT NULL,
+  checked     TINYINT DEFAULT 0,
+  note        VARCHAR(500),
+  updated_at  DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uk_user_subject_day (user_id, subject, plan_day)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='7 日计划打卡';
+
 -- 初始学科配置
 INSERT INTO subject_config (subject_code, subject_name, index_path, prompt_version, question_regex)
 VALUES ('math_high', '高中数学', '/app/data/knowledge/math_high/faiss.index', 'v1', '^\\s*(\\d{1,2})\\s*[.、．]')

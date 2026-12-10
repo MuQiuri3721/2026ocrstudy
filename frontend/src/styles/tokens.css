@@ -1,72 +1,75 @@
 /* ==========================================================================
-   知阅启思 · Academic Editorial Ink & Paper Design Tokens
-   克制、温润、精密的学术出版物美学（严禁花哨渐变堆砌）
+   知阅启思 · Modern Minimalist AI Studio Design Tokens (Linear / Vercel Inspired)
+   通透、克制、精密的现代研学工作台设计系统
    ========================================================================== */
 
 :root {
-  /* 宣纸与墨韵表面层级 */
-  --bg-canvas: #F6F4EE;
+  /* 表面层级：冷白画布 + 纯白卡片 + 统一浅灰侧栏 */
+  --bg-canvas: #F8F9FA;
   --bg-surface: #FFFFFF;
-  --bg-surface-muted: #FBF9F5;
-  --bg-surface-inset: #EFECE3;
-  --bg-sidebar: #161F2C;
-  --bg-sidebar-hover: rgba(255, 255, 255, 0.06);
-  --bg-sidebar-active: rgba(246, 244, 238, 0.12);
+  --bg-surface-muted: #F4F4F5;
+  --bg-surface-inset: #EFEFF2;
+  --bg-sidebar: #F4F5F7;
+  --bg-sidebar-hover: rgba(9, 9, 11, 0.045);
+  --bg-sidebar-active: #FFFFFF;
 
-  /* 墨色文字层级 */
-  --ink-primary: #182230;
-  --ink-secondary: #475467;
-  --ink-muted: #6E7A8A;
-  --ink-subtle: #94A0B0;
-  --ink-inverse: #F8F7F4;
+  /* 墨色文字层级 (Zinc Scale) */
+  --ink-primary: #09090B;
+  --ink-secondary: #3F3F46;
+  --ink-muted: #71717A;
+  --ink-subtle: #A1A1AA;
+  --ink-inverse: #FAFAFA;
 
-  /* 学科与批改语义色 */
-  --brand-indigo: #1D3B63;      /* 藏青学研主色 */
-  --brand-indigo-hover: #152D4D;
-  --brand-indigo-soft: #EAF0F7;
+  /* 主动作与语义强调色 */
+  --brand-indigo: #18181B;        /* 主按钮深墨黑 (Vercel / Linear 质感) */
+  --brand-indigo-hover: #27272A;
+  --brand-indigo-soft: #EEF2FF;   /* 靛蓝轻标签底 */
+  --accent-indigo: #4F46E5;       /* 精准高亮靛蓝 */
+  --accent-indigo-border: #C7D2FE;
 
-  --vermilion: #C63B2B;         /* 朱砂批改红（错题/红笔标注） */
-  --vermilion-soft: #FDF0EE;
-  --vermilion-border: #F2C5BF;
+  --vermilion: #E11D48;           /* 错题 / 红笔标注 / 高危 */
+  --vermilion-soft: #FFF1F2;
+  --vermilion-border: #FECDD3;
 
-  --jade: #1B7A58;              /* 松石绿（掌握/正确/通过校验） */
-  --jade-soft: #ECF7F2;
-  --jade-border: #BBE2D2;
+  --jade: #059669;                /* 掌握 / 正确 / 通过双校验 */
+  --jade-soft: #ECFDF5;
+  --jade-border: #A7F3D0;
 
-  --amber: #B26A0E;             /* 琥珀金（待校对/低置信/半对） */
-  --amber-soft: #FDF6E9;
-  --amber-border: #EED5A9;
+  --amber: #D97706;               /* 待校对 / 低置信 / 半对 */
+  --amber-soft: #FFFBEB;
+  --amber-border: #FDE68A;
 
-  --slate-blue: #3C6382;        /* 辅助信息蓝 */
+  --slate-blue: #4F46E5;
 
-  /* 细线与边框 */
-  --border-hairline: #E5E0D5;
-  --border-strong: #D3CCC0;
-  --border-focus: #1D3B63;
+  /* 极细边框 (1px Hairline) */
+  --border-hairline: #E4E4E7;
+  --border-strong: #D4D4D8;
+  --border-focus: #18181B;
 
-  /* 阴影（极克制的纸面浮起感） */
-  --shadow-card: 0 1px 2px rgba(24, 34, 48, 0.04), 0 4px 14px rgba(24, 34, 48, 0.03);
-  --shadow-float: 0 10px 30px rgba(24, 34, 48, 0.09), 0 2px 6px rgba(24, 34, 48, 0.04);
+  /* 轻盈现代阴影 */
+  --shadow-xs: 0 1px 2px rgba(9, 9, 11, 0.04);
+  --shadow-card: 0 1px 2px rgba(9, 9, 11, 0.03), 0 2px 8px rgba(9, 9, 11, 0.025);
+  --shadow-float: 0 12px 32px rgba(9, 9, 11, 0.08), 0 2px 6px rgba(9, 9, 11, 0.04);
 
-  /* 圆角与间距 */
+  /* 圆角 */
   --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 18px;
+  --radius-md: 9px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
 
-  /* 字体族 */
-  --font-sans: "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif;
-  --font-serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif;
-  --font-mono: "JetBrains Mono", "Cascadia Code", "Consolas", monospace;
+  /* 现代无衬线字体族（去老旧宋体） */
+  --font-sans: "Inter", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei UI", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-serif: "Inter", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "Consolas", ui-monospace, monospace;
 
-  /* Element Plus 主题变量深度覆写 */
-  --el-color-primary: var(--brand-indigo);
-  --el-color-primary-light-3: #41618B;
-  --el-color-primary-light-5: #6E89AB;
-  --el-color-primary-light-7: #A5B8D0;
-  --el-color-primary-light-8: #C3D0E1;
-  --el-color-primary-light-9: var(--brand-indigo-soft);
-  --el-color-primary-dark-2: var(--brand-indigo-hover);
+  /* Element Plus 变量深度覆写为 shadcn/Linear 质感 */
+  --el-color-primary: #18181B;
+  --el-color-primary-light-3: #3F3F46;
+  --el-color-primary-light-5: #71717A;
+  --el-color-primary-light-7: #D4D4D8;
+  --el-color-primary-light-8: #E4E4E7;
+  --el-color-primary-light-9: #F4F4F5;
+  --el-color-primary-dark-2: #09090B;
   --el-color-success: var(--jade);
   --el-color-warning: var(--amber);
   --el-color-danger: var(--vermilion);
@@ -74,9 +77,10 @@
   --el-text-color-regular: var(--ink-secondary);
   --el-text-color-secondary: var(--ink-muted);
   --el-border-color: var(--border-hairline);
-  --el-border-color-light: #ECE8DF;
+  --el-border-color-light: #F0F0F3;
   --el-bg-color: var(--bg-surface);
   --el-bg-color-page: var(--bg-canvas);
   --el-border-radius-base: 8px;
   --el-font-family: var(--font-sans);
+  --el-box-shadow-light: var(--shadow-float);
 }

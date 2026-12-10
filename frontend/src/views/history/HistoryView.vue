@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { ElMessage, ElMessageBox } from 'element-plus'
+import { ElMessageBox } from 'element-plus'
+import { toast } from 'vue-sonner'
 import { Download, ExternalLink, Printer, RefreshCw, Trash2 } from 'lucide-vue-next'
 import { api } from '@/api/client'
 import type { ParseTaskItem, TaskStatus } from '@/types/domain'
@@ -43,11 +44,11 @@ async function loadTasks() {
 async function handleRetry(t: ParseTaskItem) {
   try {
     await api.retryTask(t.id)
-    ElMessage.success(`任务 ${t.taskNo} 已触发重试（PARTIAL 跳过 OCR 仅重跑生成）`)
+    toast.success(`任务 ${t.taskNo} 已触发重试（PARTIAL 跳过 OCR 仅重跑生成）`)
     window.setTimeout(loadTasks, 1900)
     await loadTasks()
   } catch (err) {
-    ElMessage.error(err instanceof Error ? err.message : '重试失败')
+    toast.error(err instanceof Error ? err.message : '重试失败')
   }
 }
 
@@ -55,9 +56,9 @@ async function handleExport(t: ParseTaskItem) {
   try {
     const md = await api.exportTaskMarkdown(t.id)
     triggerMarkdownDownload(`${t.taskNo}-${t.fileName.replace(/\.[^.]+$/, '')}.md`, md)
-    ElMessage.success('Markdown 笔记已导出')
+    toast.success('Markdown 笔记已导出')
   } catch (err) {
-    ElMessage.error(err instanceof Error ? err.message : '导出失败')
+    toast.error(err instanceof Error ? err.message : '导出失败')
   }
 }
 
@@ -69,7 +70,7 @@ async function handleDelete(t: ParseTaskItem) {
       cancelButtonText: '取消'
     })
     await api.deleteTask(t.id)
-    ElMessage.success('任务已逻辑删除')
+    toast.success('任务已逻辑删除')
     await loadTasks()
   } catch {
     // cancelled
@@ -100,64 +101,56 @@ onMounted(loadTasks)
       </div>
     </header>
 
-    <div class="paper-card table-wrap">
-      <table class="ledger-table num-tabular">
-        <thead>
-          <tr>
-            <th>试卷与任务编号</th>
-            <th>页码 / 题数</th>
-            <th>状态</th>
-            <th>创建时间</th>
-            <th style="text-align: right">操作</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="t in filtered" :key="t.id">
-            <td>
-              <div class="file-title">
-                <span>{{ t.fileName }}</span>
-                <span class="pill-badge pill-badge--indigo" style="margin-left: 8px; font-size: 10.5px">
-                  {{ t.subjectName || subjectStore.getSubjectName(t.subject) }}
-                </span>
-              </div>
-              <div class="file-sub">{{ t.taskNo }} · trace: {{ t.traceId }}</div>
-              <div v-if="t.errorMsg" class="err-hint">{{ t.errorMsg }}</div>
-            </td>
-            <td class="nowrap-cell">
-              <div>第 {{ t.pageRange }} 页</div>
-              <div class="file-sub">共 {{ t.questionCount ?? '-' }} 题 · 错 {{ t.wrongCount ?? '-' }} 题</div>
-            </td>
-            <td class="nowrap-cell">
-              <span class="pill-badge" :class="statusMeta(t.status).cls">
-                {{ statusMeta(t.status).label }} ({{ t.progress }}%)
+    <div class="paper-card ledger-list num-tabular">
+      <div class="ledger-head">
+        <span class="col-info">试卷与任务信息</span>
+        <span class="col-meta">页码 / 题数</span>
+        <span class="col-status">状态</span>
+        <span class="col-ops">操作</span>
+      </div>
+      <div v-auto-animate class="ledger-body">
+        <div v-for="t in filtered" :key="t.id" class="ledger-row">
+          <div class="col-info">
+            <div class="file-title">
+              <span class="file-title__name" :title="t.fileName">{{ t.fileName }}</span>
+              <span class="pill-badge pill-badge--indigo" style="font-size: 10.5px">
+                {{ t.subjectName || subjectStore.getSubjectName(t.subject) }}
               </span>
-            </td>
-            <td class="nowrap-cell">{{ t.createdAt }}</td>
-            <td class="ops-cell">
-              <div class="ops-wrap">
-                <button type="button" class="op-btn op-btn--primary" @click="router.push(`/task/${t.id}`)">
-                  <ExternalLink :size="13" />工作台
-                </button>
-                <button v-if="t.status === 'PARTIAL' || t.status === 'FAILED'" type="button" class="op-btn" @click="handleRetry(t)">
-                  <RefreshCw :size="13" />重试
-                </button>
-                <button type="button" class="op-btn" @click="handleExport(t)">
-                  <Download :size="13" />MD
-                </button>
-                <button type="button" class="op-btn" @click="router.push(`/report/${t.id}`)">
-                  <Printer :size="13" />PDF
-                </button>
-                <button type="button" class="op-btn op-btn--danger" title="逻辑删除" @click="handleDelete(t)">
-                  <Trash2 :size="13" />
-                </button>
-              </div>
-            </td>
-          </tr>
-          <tr v-if="!filtered.length">
-            <td colspan="5" class="empty-cell">暂无匹配的试卷解析任务</td>
-          </tr>
-        </tbody>
-      </table>
+            </div>
+            <div class="file-sub">{{ t.taskNo }} · {{ t.createdAt }}</div>
+            <div v-if="t.errorMsg" class="err-hint">{{ t.errorMsg }}</div>
+          </div>
+          <div class="col-meta">
+            <div class="meta-main">第 {{ t.pageRange }} 页</div>
+            <div class="file-sub">共 {{ t.questionCount ?? '-' }} 题 · 错 {{ t.wrongCount ?? '-' }} 题</div>
+          </div>
+          <div class="col-status">
+            <span class="pill-badge" :class="statusMeta(t.status).cls">
+              {{ statusMeta(t.status).label }} {{ t.progress }}%
+            </span>
+          </div>
+          <div class="col-ops">
+            <div class="ops-wrap">
+              <button type="button" class="op-btn op-btn--primary" @click="router.push(`/task/${t.id}`)">
+                <ExternalLink :size="12" />工作台
+              </button>
+              <button v-if="t.status === 'PARTIAL' || t.status === 'FAILED'" type="button" class="op-btn" @click="handleRetry(t)">
+                <RefreshCw :size="12" />重试
+              </button>
+              <button type="button" class="op-btn" title="导出 Markdown" @click="handleExport(t)">
+                <Download :size="12" />MD
+              </button>
+              <button type="button" class="op-btn" title="打印级 PDF 报告" @click="router.push(`/report/${t.id}`)">
+                <Printer :size="12" />PDF
+              </button>
+              <button type="button" class="op-btn op-btn--danger" title="逻辑删除" @click="handleDelete(t)">
+                <Trash2 :size="12" />
+              </button>
+            </div>
+          </div>
+        </div>
+        <div v-if="!filtered.length" class="empty-cell">暂无匹配的试卷解析任务</div>
+      </div>
     </div>
   </div>
 </template>
@@ -168,36 +161,103 @@ onMounted(loadTasks)
   gap: 10px;
 }
 
-.table-wrap {
-  overflow-x: auto;
-  padding: 6px 8px;
+.ledger-list {
+  overflow: hidden;
 }
 
-.ledger-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-}
-
-.ledger-table th {
-  text-align: left;
-  padding: 13px 14px;
+.ledger-head {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.8fr) 128px 118px auto;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 16px;
   font-size: 11.5px;
   font-weight: 600;
   color: var(--ink-muted);
-  border-bottom: 1.5px solid var(--border-strong);
+  background: var(--bg-surface-muted);
+  border-bottom: 1px solid var(--border-hairline);
 }
 
-.ledger-table td {
-  padding: 15px 14px;
+.ledger-head .col-ops {
+  text-align: right;
+}
+
+.ledger-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.8fr) 128px 118px auto;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
   border-bottom: 1px solid var(--border-hairline);
-  vertical-align: middle;
+  transition: background-color 0.14s ease;
+}
+
+.ledger-row:last-child {
+  border-bottom: none;
+}
+
+.ledger-row:hover {
+  background: #fafafa;
+}
+
+.col-info,
+.col-meta,
+.col-status,
+.col-ops {
+  min-width: 0;
+}
+
+.meta-main {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.ops-wrap {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 1120px) {
+  .ledger-head {
+    display: none;
+  }
+  .ledger-row {
+    grid-template-columns: 1fr auto;
+    gap: 8px 14px;
+  }
+  .col-info {
+    grid-column: 1 / -1;
+  }
+  .col-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .col-ops {
+    grid-column: 1 / -1;
+  }
+  .ops-wrap {
+    justify-content: flex-start;
+  }
 }
 
 .file-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
   font-weight: 600;
   color: var(--ink-primary);
-  font-size: 14px;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+.file-title__name {
+  word-break: break-word;
 }
 
 .file-sub {
@@ -226,20 +286,20 @@ onMounted(loadTasks)
   display: inline-flex;
   justify-content: flex-end;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   flex-wrap: nowrap;
 }
 
 .op-btn {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 5px 10px;
-  border-radius: 7px;
+  gap: 3px;
+  padding: 4px 7px;
+  border-radius: 6px;
   border: 1px solid var(--border-hairline);
   background: var(--bg-surface);
   color: var(--ink-secondary);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
 }

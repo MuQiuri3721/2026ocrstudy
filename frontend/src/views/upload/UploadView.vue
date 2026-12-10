@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { ElMessage } from 'element-plus'
+import { toast } from 'vue-sonner'
 import {
   ArrowRight,
   CheckCircle2,
@@ -56,7 +56,7 @@ function onFileChange(e: Event) {
   const f = input.files?.[0]
   if (!f) return
   if (f.size > 20 * 1024 * 1024) {
-    ElMessage.error('文件体积超过 20 MB 限制')
+    toast.error('文件体积超过 20 MB 限制')
     return
   }
   selectedFile.value = f
@@ -67,7 +67,7 @@ async function loadDemoSample() {
   selectedFile.value = await buildDemoMathPaperFile(subject.value)
   pageRange.value = '1-1'
   const label = subjectStore.getSubjectName(subject.value)
-  ElMessage.info(`已载入「${label}」合法 PNG 双栏模拟卷（含页眉姓名区与红笔标记），支持离线与实时后端校验`)
+  toast.info(`已载入「${label}」合法 PNG 双栏模拟卷（含页眉姓名区与红笔标记），支持离线与实时后端校验`)
 }
 
 function stopPolling() {
@@ -79,7 +79,7 @@ function stopPolling() {
 
 async function startPipeline() {
   if (!selectedFile.value) {
-    ElMessage.warning('请先选择 JPG / PNG / PDF 试卷文件，或载入演示样本')
+    toast.warning('请先选择 JPG / PNG / PDF 试卷文件，或载入演示样本')
     return
   }
   uploading.value = true
@@ -94,7 +94,7 @@ async function startPipeline() {
       pageRange: pageRange.value.trim() || '1-10'
     })
     activeTask.value = task
-    ElMessage.success(`任务 ${task.taskNo} 已入队，实时轮询 8 态管线进度`)
+    toast.success(`任务 ${task.taskNo} 已入队，实时轮询 8 态管线进度`)
 
     // 2 秒轮询任务 8 态状态机
     pollTimer = window.setInterval(async () => {
@@ -110,7 +110,7 @@ async function startPipeline() {
       }
     }, 1000)
   } catch (err) {
-    ElMessage.error(err instanceof Error ? err.message : '任务提交失败')
+    toast.error(err instanceof Error ? err.message : '任务提交失败')
   } finally {
     uploading.value = false
   }

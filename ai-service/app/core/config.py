@@ -21,6 +21,9 @@ class Settings(BaseSettings):
     java_callback_url: str = "http://localhost:8080/internal/callback"
     inline_exec_mode: bool = False
 
+    embedding_model_path: str = ""
+    embedding_tokenizer_path: str = ""
+
     ocr_provider: str = "mock_demo"
     baidu_ocr_api_key: str = ""
     baidu_ocr_secret_key: str = ""
@@ -32,6 +35,7 @@ class Settings(BaseSettings):
     vlm_model: str = "qwen-vl-ocr"
     vlm_timeout_sec: int = 15
     vlm_max_crops_per_task: int = 5
+    vlm_formula_enhance: bool = True
 
     llm_base_url: str = "https://dashscope.aliyuncs.com/compatible-mode/v1"
     llm_api_key: str = ""

@@ -40,7 +40,8 @@ def _run_inline(payload: dict, trace_id: str) -> None:
     try:
         result = get_default_pipeline().run(payload, emit)
         final = "SUCCEEDED" if result.get("refused", 0) == 0 else "PARTIAL"
-        _INLINE_STATUS[task_no] = {"taskNo": task_no, "status": final, "stage": final, "progress": 100}
+        _INLINE_STATUS[task_no] = {"taskNo": task_no, "status": final, "stage": final,
+                                   "progress": 100, "result": result.get("result")}
         post_callback(
             {"taskNo": task_no, "status": final, "stage": final, "progress": 100,
              "retryCount": payload.get("retryCount", 0), "errorMsg": None,
@@ -130,7 +131,16 @@ async def submit_task(
 
 
 @router.get("/tasks/{task_no}")
-def query_task(task_no: str) -> dict:
+def query_task(
+    task_no: str,
+    x_timestamp: str = Header(default="", alias="X-Timestamp"),
+    x_sign: str = Header(default="", alias="X-Sign"),
+    x_trace_id: str = Header(default="", alias="X-Trace-Id"),
+) -> dict:
+    if not verify(x_timestamp, b"", x_sign):
+        raise HTTPException(status_code=401, detail="invalid signature")
+    if not x_trace_id:
+        raise HTTPException(status_code=400, detail="X-Trace-Id required")
     if settings.inline_exec_mode:
         status = _INLINE_STATUS.get(task_no)
         if not status:

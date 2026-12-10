@@ -147,6 +147,10 @@ def test_inline_mode_runs_pipeline_and_callbacks(monkeypatch):
 
     assert any(item[0]["status"] == "SUCCEEDED" for item in callbacks)
     assert all(item[1] == "tr-inline" for item in callbacks)
-    status_response = test_client.get("/internal/tasks/T-API-001")
+    status_response = test_client.get("/internal/tasks/T-API-001",
+                                      headers=signed_headers(b"", trace="tr-inline"))
     assert status_response.status_code == 200
     assert status_response.json()["status"] == "SUCCEEDED"
+    assert "result" in status_response.json()
+    unsigned = test_client.get("/internal/tasks/T-API-001")
+    assert unsigned.status_code == 401

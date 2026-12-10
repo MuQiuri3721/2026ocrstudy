@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import logging
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -72,47 +73,60 @@ class OfflinePipeline:
         vlm_summary = {"enabled": bool(self.vlm and self.vlm.enabled), "checked": 0, "adopted": 0, "review_flagged": 0}
         first_layout = "single_column"
 
-        for idx, (page_no, raw_image) in enumerate(raw_pages):
+        def process_page(item: tuple[int, tuple[int, np.ndarray]]) -> tuple:
+            idx, (page_no, raw_image) = item
             pre = preprocess(raw_image, do_warp=False)
             # 脱敏副本与送入 OCR/VLM 的页面统一使用 pre.masked，确保页眉姓名/学号不进入识别与外呼 API
             processed_path = self._save_processed_copy(raw_path_str, page_no, pre.masked)
             page_questions_raw, page_layout, page_vlm = self._ocr_and_structure_page(
                 pre.masked, raw_path_str, page_no, subject
             )
+            normalized = []
+            for q in page_questions_raw:
+                global_qid = q["qid"] if len(raw_pages) == 1 else f"P{page_no}-{q['qid']}"
+                question = dict(q)
+                question["qid"] = global_qid
+                question["pageNo"] = page_no
+                normalized.append(question)
+            boxes = [
+                QuestionBox(item_q["qid"], *[int(v) for v in item_q["bbox"]])
+                for item_q in normalized
+            ]
+            detections_page = {
+                det.qid: det.mark for det in detect_red_marks(pre.processed, boxes)
+            }
+            page_width, page_height = pre.raw_size
+            processed_width, processed_height = pre.processed_size
+            confs = [q["confidence"] for q in page_questions_raw]
+            page_out = {
+                "pageNo": page_no,
+                "rawImagePath": raw_path_str,
+                "processedImagePath": processed_path,
+                "layout": page_layout,
+                "rawWidth": page_width,
+                "rawHeight": page_height,
+                "processedWidth": processed_width,
+                "processedHeight": processed_height,
+                "avgConfidence": round(sum(confs) / len(confs), 3) if confs else None,
+            }
+            return idx, page_out, normalized, page_layout, page_vlm, detections_page
+
+        # 云端 OCR 适配器按页 2 路并发；本地 RapidOCR/mock 保持串行，避免单进程模型竞争
+        adapter_name = getattr(self.adapter, "name", "")
+        page_workers = 2 if adapter_name in {"baidu_paper", "baidu_general", "umi_ocr"} else 1
+        page_workers = max(1, min(page_workers, len(raw_pages)))
+        with ThreadPoolExecutor(max_workers=page_workers) as pool:
+            page_results = list(pool.map(process_page, enumerate(raw_pages)))
+
+        for idx, page_out, normalized, page_layout, page_vlm, detections_page in page_results:
             if idx == 0:
                 first_layout = page_layout
             vlm_summary["checked"] += int(page_vlm.get("checked", 0))
             vlm_summary["adopted"] += int(page_vlm.get("adopted", 0))
             vlm_summary["review_flagged"] += int(page_vlm.get("review_flagged", 0))
-
-            page_boxes = []
-            for q in page_questions_raw:
-                global_qid = q["qid"] if len(raw_pages) == 1 else f"P{page_no}-{q['qid']}"
-                item = dict(q)
-                item["qid"] = global_qid
-                item["pageNo"] = page_no
-                all_questions.append(item)
-                page_boxes.append(QuestionBox(global_qid, *[int(v) for v in item["bbox"]]))
-
-            for det in detect_red_marks(pre.processed, page_boxes):
-                detections[det.qid] = det.mark
-
-            page_width, page_height = pre.raw_size
-            processed_width, processed_height = pre.processed_size
-            confs = [q["confidence"] for q in page_questions_raw]
-            pages_out.append(
-                {
-                    "pageNo": page_no,
-                    "rawImagePath": raw_path_str,
-                    "processedImagePath": processed_path,
-                    "layout": page_layout,
-                    "rawWidth": page_width,
-                    "rawHeight": page_height,
-                    "processedWidth": processed_width,
-                    "processedHeight": processed_height,
-                    "avgConfidence": round(sum(confs) / len(confs), 3) if confs else None,
-                }
-            )
+            all_questions.extend(normalized)
+            detections.update(detections_page)
+            pages_out.append(page_out)
 
         notify("RETRIEVING", 55)
         analyses = []
@@ -124,53 +138,81 @@ class OfflinePipeline:
         mastery_observed: dict[str, float] = {}
         root_cause_flags: list[bool] = []
         refused = 0
-        for question in all_questions:
+        def analyze_one(question: dict) -> dict:
             retrievals = self.search(subject, question["text"], top_k=5)
             kp_code = retrievals[0].kp_code if retrievals else None
             outcome = analyze_with_guard(
                 self.llm, self.embedder, question["text"], retrievals, subject=subject
             )
-            if outcome.is_refused:
-                refused += 1
-            analyses.append(
-                {
-                    "qid": question["qid"],
-                    "kp_code": kp_code,
-                    "is_refused": outcome.is_refused,
-                    "attempts": outcome.attempts,
-                    "min_support_sim": round(outcome.min_support_sim, 4),
-                    "reason": outcome.reason,
-                    "payload": outcome.payload,
-                }
-            )
-            questions_out.append(
-                {
-                    "qid": question["qid"],
-                    "pageNo": question.get("pageNo", 1),
-                    "bbox": question["bbox"],
-                    "bboxCoord": "processed",
-                    "stem": question["text"],
-                    "answerText": None,
-                    "markType": _mark_type(detections.get(question["qid"])),
-                    "score": _mark_score(detections.get(question["qid"])),
-                    "fullScore": 6,
-                    "ocrConfidence": question["confidence"],
-                    "kpCodes": [kp_code] if kp_code else [],
-                }
-            )
             result_payload = outcome.payload or {}
-            analyses_out.append(
+            analysis = {
+                "qid": question["qid"],
+                "kp_code": kp_code,
+                "is_refused": outcome.is_refused,
+                "attempts": outcome.attempts,
+                "min_support_sim": round(outcome.min_support_sim, 4),
+                "reason": outcome.reason,
+                "payload": outcome.payload,
+            }
+            question_out = {
+                "qid": question["qid"],
+                "pageNo": question.get("pageNo", 1),
+                "bbox": question["bbox"],
+                "bboxCoord": "processed",
+                "stem": question["text"],
+                "answerText": None,
+                "markType": _mark_type(detections.get(question["qid"])),
+                "score": _mark_score(detections.get(question["qid"])),
+                "fullScore": 6,
+                "ocrConfidence": question["confidence"],
+                "kpCodes": [kp_code] if kp_code else [],
+            }
+            analysis_out = {
+                "qid": question["qid"],
+                "kpCode": kp_code,
+                "errorType": result_payload.get("error_type"),
+                "claims": result_payload.get("analysis") or [],
+                "citations": result_payload.get("citations") or [],
+                "rootCauseChain": [],
+                "minSupportSim": round(outcome.min_support_sim, 4),
+                "isRefused": outcome.is_refused,
+            }
+            variants = [
                 {
                     "qid": question["qid"],
                     "kpCode": kp_code,
-                    "errorType": result_payload.get("error_type"),
-                    "claims": result_payload.get("analysis") or [],
-                    "citations": result_payload.get("citations") or [],
-                    "rootCauseChain": [],
-                    "minSupportSim": round(outcome.min_support_sim, 4),
-                    "isRefused": outcome.is_refused,
+                    "difficulty": variant.get("difficulty", 1.0),
+                    "stem": variant.get("stem", ""),
+                    "answer": variant.get("answer", ""),
+                    "explanation": variant.get("explanation", ""),
                 }
-            )
+                for variant in result_payload.get("variants") or []
+            ]
+            return {
+                "question": question,
+                "outcome": outcome,
+                "kp_code": kp_code,
+                "analysis": analysis,
+                "question_out": question_out,
+                "analysis_out": analysis_out,
+                "variants": variants,
+            }
+
+        # 按 07 风险清单的并发预算：单题归因最多 4 路并发，结果按题目顺序回填
+        workers = max(1, min(4, len(all_questions)))
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            analyzed_items = list(pool.map(analyze_one, all_questions))
+
+        for item in analyzed_items:
+            question = item["question"]
+            outcome = item["outcome"]
+            kp_code = item["kp_code"]
+            analyses.append(item["analysis"])
+            questions_out.append(item["question_out"])
+            analyses_out.append(item["analysis_out"])
+            variants_out.extend(item["variants"])
+            if outcome.is_refused:
+                refused += 1
             if kp_code:
                 covered_kps.add(kp_code)
                 mastery_observed[kp_code] = _mastery_estimate(detections.get(question["qid"]))
@@ -179,17 +221,6 @@ class OfflinePipeline:
             root_cause_flags.append(
                 detections.get(question["qid"]) in (MARK_WRONG, MARK_HALF) or outcome.is_refused
             )
-            for variant in result_payload.get("variants") or []:
-                variants_out.append(
-                    {
-                        "qid": question["qid"],
-                        "kpCode": kp_code,
-                        "difficulty": variant.get("difficulty", 1.0),
-                        "stem": variant.get("stem", ""),
-                        "answer": variant.get("answer", ""),
-                        "explanation": variant.get("explanation", ""),
-                    }
-                )
 
         _fill_root_causes(analyses_out, root_cause_flags, mastery_observed,
                           self._load_prerequisites(subject))

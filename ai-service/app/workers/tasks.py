@@ -67,7 +67,8 @@ def run_vision(self, payload: dict) -> dict:
         final = "SUCCEEDED" if result.get("refused", 0) == 0 else "PARTIAL"
         progress = 100 if final == "SUCCEEDED" else 90
         _write_status(task_no, status=final, stage=final, progress=progress,
-                      layout=result.get("layout"), questions=result.get("questions"))
+                      layout=result.get("layout"), questions=result.get("questions"),
+                      result=result.get("result"))
         _notify(payload, final, final, progress, result=result.get("result"))
         logger.info("vision pipeline done: %s status=%s", task_no, final)
         return {"taskNo": task_no, "status": final, "refused": result.get("refused", 0)}
@@ -85,7 +86,8 @@ def run_agent(self, payload: dict) -> dict:
         result = get_default_pipeline().run(payload, _emit(payload))
         final = "SUCCEEDED" if result.get("refused", 0) == 0 else "PARTIAL"
         _write_status(task_no, status=final, stage=final, progress=100,
-                      layout=result.get("layout"), questions=result.get("questions"))
+                      layout=result.get("layout"), questions=result.get("questions"),
+                      result=result.get("result"))
         _notify(payload, final, final, 100, result=result.get("result"))
         logger.info("agent pipeline done: %s status=%s", task_no, final)
         return {"taskNo": task_no, "status": final, "refused": result.get("refused", 0)}

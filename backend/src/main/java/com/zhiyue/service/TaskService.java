@@ -3,6 +3,8 @@ package com.zhiyue.service;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.zhiyue.common.BizException;
 import com.zhiyue.dto.PageView;
 import com.zhiyue.dto.TaskDetailResponse;
@@ -13,6 +15,8 @@ import com.zhiyue.entity.ParseTask;
 import com.zhiyue.mapper.DocPageMapper;
 import com.zhiyue.mapper.FileRecordMapper;
 import com.zhiyue.mapper.ParseTaskMapper;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
@@ -25,6 +29,7 @@ import java.util.HashMap;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 
 @Service
@@ -33,6 +38,12 @@ public class TaskService {
     private static final DateTimeFormatter TASK_NO_FORMAT = DateTimeFormatter.ofPattern("yyyyMMddHHmmss");
     private static final String PIPELINE_VERSION = "v1";
     private static final String DEFAULT_PAGE_RANGE = "1-10";
+    private static final Logger log = LoggerFactory.getLogger(TaskService.class);
+    private static final Set<String> INTERMEDIATE = Set.of(
+            TaskStatusMachine.QUEUED, TaskStatusMachine.PARSING,
+            TaskStatusMachine.RETRIEVING, TaskStatusMachine.GENERATING);
+    private static final Set<String> TERMINAL = Set.of(
+            TaskStatusMachine.SUCCEEDED, TaskStatusMachine.PARTIAL, TaskStatusMachine.FAILED);
 
     private final ParseTaskMapper taskMapper;
     private final DocPageMapper docPageMapper;
@@ -41,6 +52,8 @@ public class TaskService {
     private final AiClient aiClient;
     private final JdbcTemplate jdbcTemplate;
     private final SubjectService subjectService;
+    private final CallbackPersistenceService callbackPersistenceService;
+    private final ObjectMapper objectMapper;
     /** 分段锁：同一幂等键的并发创建串行化，避免双击产生重复任务 */
     private final Object[] createLocks = new Object[64];
 
@@ -50,7 +63,9 @@ public class TaskService {
                        StorageService storageService,
                        AiClient aiClient,
                        JdbcTemplate jdbcTemplate,
-                       SubjectService subjectService) {
+                       SubjectService subjectService,
+                       CallbackPersistenceService callbackPersistenceService,
+                       ObjectMapper objectMapper) {
         this.taskMapper = taskMapper;
         this.docPageMapper = docPageMapper;
         this.fileRecordMapper = fileRecordMapper;
@@ -58,6 +73,8 @@ public class TaskService {
         this.aiClient = aiClient;
         this.jdbcTemplate = jdbcTemplate;
         this.subjectService = subjectService;
+        this.callbackPersistenceService = callbackPersistenceService;
+        this.objectMapper = objectMapper;
         for (int i = 0; i < createLocks.length; i++) {
             createLocks[i] = new Object();
         }
@@ -126,6 +143,7 @@ public class TaskService {
 
     public TaskDetailResponse detail(Long id) {
         ParseTask task = requireTask(id);
+        reconcileIfStale(task);
         List<PageView> pages = docPageMapper.selectList(new LambdaQueryWrapper<DocPage>()
                         .eq(DocPage::getTaskId, id)
                         .orderByAsc(DocPage::getPageNo))
@@ -140,6 +158,71 @@ public class TaskService {
                 task.getProgress(), task.getFileId(), task.getSubject(), task.getPageRange(),
                 task.getErrorMsg(), task.getRetryCount(), task.getCreatedAt(), task.getUpdatedAt(),
                 task.getFinishedAt(), pages, fileName(task), counts[0], counts[1]);
+    }
+
+    /**
+     * 回调丢失兜底：中间态超过 10 秒未更新时，主动向 AI 查询一次状态。
+     * AI 侧终态携带 result 时先幂等落库，再同步状态，避免“显示成功但没有数据”。
+     */
+    private void reconcileIfStale(ParseTask task) {
+        if (!INTERMEDIATE.contains(task.getStatus())) {
+            return;
+        }
+        LocalDateTime updatedAt = task.getUpdatedAt();
+        if (updatedAt != null && updatedAt.isAfter(LocalDateTime.now().minusSeconds(10))) {
+            return;
+        }
+        Map<String, Object> remote = aiClient.queryTask(task.getTaskNo(), task.getTraceId());
+        if (remote == null || remote.get("status") == null) {
+            return;
+        }
+        String remoteStatus = String.valueOf(remote.get("status"));
+        if (!TaskStatusMachine.ALL.contains(remoteStatus)) {
+            return;
+        }
+        int progress = remote.get("progress") instanceof Number number
+                ? number.intValue() : task.getProgress();
+        String stage = remote.get("stage") == null
+                ? task.getStage() : String.valueOf(remote.get("stage"));
+        String error = remote.get("errorMsg") == null
+                ? null : String.valueOf(remote.get("errorMsg"));
+        if (remoteStatus.equals(task.getStatus()) && progress == task.getProgress()) {
+            return;
+        }
+        boolean terminal = TERMINAL.contains(remoteStatus);
+        if (terminal) {
+            Object result = remote.get("result");
+            if (result != null) {
+                try {
+                    JsonNode node = objectMapper.valueToTree(result);
+                    callbackPersistenceService.persist(task.getId(), task.getUserId(), node);
+                } catch (Exception ex) {
+                    log.warn("reconcile persist failed task={} status={}", task.getTaskNo(), remoteStatus, ex);
+                    return;
+                }
+            } else if (!TaskStatusMachine.FAILED.equals(remoteStatus)) {
+                // 没有结果载荷时不能宣称 SUCCEEDED/PARTIAL，交给超时守护兜底
+                return;
+            }
+        }
+        LocalDateTime now = LocalDateTime.now();
+        LambdaUpdateWrapper<ParseTask> update = new LambdaUpdateWrapper<ParseTask>()
+                .eq(ParseTask::getId, task.getId())
+                .set(ParseTask::getStatus, remoteStatus)
+                .set(ParseTask::getStage, stage)
+                .set(ParseTask::getProgress, progress)
+                .set(ParseTask::getErrorMsg, error)
+                .set(ParseTask::getUpdatedAt, now);
+        if (terminal) {
+            update.set(ParseTask::getFinishedAt, now);
+            task.setFinishedAt(now);
+        }
+        taskMapper.update(null, update);
+        task.setStatus(remoteStatus);
+        task.setStage(stage);
+        task.setProgress(progress);
+        task.setErrorMsg(error);
+        log.info("reconciled task {} -> {}", task.getTaskNo(), remoteStatus);
     }
 
     public TaskResponse retry(Long id) {

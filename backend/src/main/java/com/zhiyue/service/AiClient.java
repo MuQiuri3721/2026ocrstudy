@@ -143,6 +143,23 @@ public class AiClient {
         }
     }
 
+    @SuppressWarnings("unchecked")
+    public Map<String, Object> queryTask(String taskNo, String traceId) {
+        try {
+            String timestamp = String.valueOf(Instant.now().getEpochSecond());
+            String sign = hmacHex(timestamp + "\n", new byte[0]);
+            return client.get()
+                    .uri("/internal/tasks/{taskNo}", taskNo)
+                    .header("X-Timestamp", timestamp)
+                    .header("X-Sign", sign)
+                    .header("X-Trace-Id", traceId == null ? "task-query" : traceId)
+                    .retrieve()
+                    .body(Map.class);
+        } catch (Exception ignored) {
+            return null;
+        }
+    }
+
     public boolean verify(String timestamp, byte[] body, String sign) {
         if (timestamp == null || sign == null) {
             return false;

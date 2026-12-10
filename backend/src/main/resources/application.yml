@@ -60,6 +60,8 @@ app:
     sign-secret: ${INTERNAL_SIGN_SECRET:dev_secret_change_me}
   storage:
     root: ${DATA_DIR:./data}/uploads
+    ttl-days: ${STORAGE_TTL_DAYS:30}
+    cleanup-enabled: ${STORAGE_CLEANUP_ENABLED:true}
   mail:
     enabled: ${MAIL_ENABLED:false}
     from: ${MAIL_USER:}

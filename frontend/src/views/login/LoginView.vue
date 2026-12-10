@@ -2,7 +2,7 @@
 import { onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
-import { ArrowRight, BookOpenCheck, RefreshCw, ShieldCheck, Sparkles } from 'lucide-vue-next'
+import { ArrowRight, RefreshCw } from 'lucide-vue-next'
 import { api } from '@/api/client'
 import { useAuthStore } from '@/stores/auth'
 
@@ -122,7 +122,7 @@ onMounted(() => {
         <div class="brand-lockup">
           <span class="brand-mark">知</span>
           <span class="brand-name">知阅启思</span>
-          <span class="brand-tag">AI STUDY STUDIO</span>
+          <span class="brand-tag">纸本 · 双链 · 可溯源</span>
         </div>
 
         <h1 class="hero-headline">
@@ -135,22 +135,22 @@ onMounted(() => {
         </p>
 
         <div class="feature-list">
-          <div class="feat-card">
-            <div class="feat-icon-box"><ShieldCheck :size="16" /></div>
+          <div class="feat-item">
+            <span class="feat-no">01</span>
             <div>
               <div class="feat-title">页眉隐私脱敏 · 11 表 SQL 强隔离</div>
               <div class="feat-desc">上传自动剥离 EXIF 并遮盖密封线与姓名学号，轻量零 PyTorch 容器基线。</div>
             </div>
           </div>
-          <div class="feat-card">
-            <div class="feat-icon-box"><BookOpenCheck :size="16" /></div>
+          <div class="feat-item">
+            <span class="feat-no">02</span>
             <div>
               <div class="feat-title">引用 ID 闭合 + 语义支撑双校验</div>
               <div class="feat-desc">每条归因角标均可回跳课标原文知识卡片，低支撑自动重试或降级拒答。</div>
             </div>
           </div>
-          <div class="feat-card">
-            <div class="feat-icon-box"><Sparkles :size="16" /></div>
+          <div class="feat-item">
+            <span class="feat-no">03</span>
             <div>
               <div class="feat-title">确定性掌握度 · 先修图谱 BFS 溯源</div>
               <div class="feat-desc">贝叶斯平滑与指数滑动精确追踪学情，沿交互式先修链直击薄弱根因。</div>
@@ -163,7 +163,7 @@ onMounted(() => {
           <span>·</span>
           <span>引用违规率 0.00%</span>
           <span>·</span>
-          <span>7 大学科分片知识包</span>
+          <span>多学科分片知识包</span>
         </div>
       </div>
     </section>
@@ -247,34 +247,22 @@ onMounted(() => {
 .login-page {
   min-height: 100vh;
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  background: #ffffff;
+  grid-template-columns: 1.05fr 1fr;
+  background: var(--bg-surface);
 }
 
+/* 左栏是纸本扉页：暖灰纸面 + 一条竖分隔，不放点阵与渐变装饰 */
 .showcase-panel {
-  background: #f8f9fa;
+  background: var(--bg-surface-muted);
   border-right: 1px solid var(--border-hairline);
-  padding: 52px 60px;
+  padding: 56px 60px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  position: relative;
-  overflow: hidden;
-}
-
-.showcase-panel::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(#d4d4d8 1px, transparent 1px);
-  background-size: 24px 24px;
-  opacity: 0.55;
-  pointer-events: none;
 }
 
 .showcase-inner {
-  position: relative;
-  max-width: 540px;
+  max-width: 520px;
 }
 
 .brand-lockup {
@@ -285,81 +273,76 @@ onMounted(() => {
 }
 
 .brand-mark {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background: #18181b;
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 15px;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: var(--ink-primary);
+  color: var(--ink-inverse);
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 16px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
 .brand-name {
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   color: var(--ink-primary);
 }
 
 .brand-tag {
   font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  padding: 2px 8px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  padding: 2px 9px;
   border-radius: 999px;
-  background: var(--brand-indigo-soft);
-  color: var(--accent-indigo);
-  border: 1px solid var(--accent-indigo-border);
+  background: transparent;
+  color: var(--ink-muted);
+  border: 1px solid var(--border-strong);
 }
 
 .hero-headline {
-  margin: 0 0 14px;
-  font-size: 32px;
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1.24;
+  margin: 0 0 16px;
+  font-family: var(--font-serif);
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.36;
   color: var(--ink-primary);
 }
 
 .hero-lead {
-  margin: 0 0 28px;
-  font-size: 14px;
-  line-height: 1.7;
+  margin: 0 0 30px;
+  max-width: 472px;
+  font-size: 13.5px;
+  line-height: 1.8;
   color: var(--ink-muted);
 }
 
 .feature-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  border-top: 1px solid var(--border-strong);
 }
 
-.feat-card {
+.feat-item {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  padding: 13px 15px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--border-hairline);
-  box-shadow: var(--shadow-xs);
+  gap: 14px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border-hairline);
 }
 
-.feat-icon-box {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  background: var(--brand-indigo-soft);
-  color: var(--accent-indigo);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.feat-no {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.95;
+  color: var(--ink-subtle);
   flex-shrink: 0;
-  margin-top: 1px;
 }
 
 .feat-title {
@@ -370,17 +353,18 @@ onMounted(() => {
 
 .feat-desc {
   font-size: 12.5px;
+  line-height: 1.65;
   color: var(--ink-muted);
-  margin-top: 2px;
+  margin-top: 3px;
 }
 
 .metric-strip {
-  margin-top: 28px;
+  margin-top: 30px;
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 11px;
   color: var(--ink-subtle);
 }
 
@@ -389,57 +373,63 @@ onMounted(() => {
   align-items: center;
   justify-content: center;
   padding: 40px 32px;
-  background: #ffffff;
+  background: var(--bg-surface);
 }
 
+/* 登录表单不再套卡片：直接落在白纸上 */
 .auth-card {
   width: 100%;
-  max-width: 416px;
-  padding: 28px 28px 24px;
-  box-shadow: var(--shadow-float);
+  max-width: 384px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .auth-head h2 {
   margin: 0;
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-family: var(--font-serif);
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--ink-primary);
 }
 
 .auth-head p {
-  margin: 4px 0 18px;
-  font-size: 13px;
+  margin: 5px 0 22px;
+  font-size: 12.5px;
   color: var(--ink-muted);
 }
 
 .auth-tabs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px;
-  padding: 4px;
-  border-radius: 9px;
-  background: var(--bg-surface-muted);
-  margin-bottom: 18px;
+  display: flex;
+  gap: 20px;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  border-bottom: 1px solid var(--border-hairline);
+  margin-bottom: 20px;
 }
 
 .auth-tabs button {
-  padding: 7px 12px;
+  padding: 0 0 9px;
   border: none;
-  border-radius: 7px;
+  border-radius: 0;
   background: transparent;
   color: var(--ink-muted);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   font-family: var(--font-sans);
   cursor: pointer;
-  transition: all 0.14s ease;
+  box-shadow: none;
+  transition: color 0.14s ease, box-shadow 0.14s ease;
 }
 
 .auth-tabs button.active {
-  background: #ffffff;
   color: var(--ink-primary);
-  box-shadow: var(--shadow-xs);
+  background: transparent;
+  box-shadow: inset 0 -2px 0 var(--ink-primary);
 }
 
 .auth-form {
@@ -495,20 +485,20 @@ onMounted(() => {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 12px 14px;
-  border-radius: 10px;
-  border: 1px solid var(--accent-indigo-border);
-  background: var(--brand-indigo-soft);
+  padding: 13px 15px;
+  border-radius: 14px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface-muted);
   color: var(--ink-primary);
   text-align: left;
   cursor: pointer;
   font-family: var(--font-sans);
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .demo-entry-btn:hover {
-  border-color: var(--accent-indigo);
-  transform: translateY(-1px);
+  background: var(--bg-surface-inset);
+  border-color: var(--border-strong);
 }
 
 .demo-entry-title {

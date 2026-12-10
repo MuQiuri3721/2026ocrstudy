@@ -1,21 +1,65 @@
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import * as echarts from 'echarts'
-import { ArrowRight, BookOpenCheck, Clock3, FileText, FileUp, GitBranch, Target, TrendingUp } from 'lucide-vue-next'
+import echarts, { type EChartsType } from '@/utils/echarts'
+import { ArrowRight, Clock3, FileText, FileUp, GitBranch } from 'lucide-vue-next'
 import { api } from '@/api/client'
-import type { MasteryOverview, MasteryTrendPoint, PrerequisiteGraph as PrereqGraphData } from '@/types/domain'
+import type { LearnerProfileOverview, MasteryOverview, MasteryTrendPoint, PrerequisiteGraph as PrereqGraphData } from '@/types/domain'
 import { useSubjectStore } from '@/stores/subject'
 import MathText from '@/components/MathText.vue'
 import PrerequisiteGraph from '@/components/PrerequisiteGraph.vue'
 import GrowthAnalyticsSection from '@/components/GrowthAnalyticsSection.vue'
-import PracticeSheetDrawer from '@/components/PracticeSheetDrawer.vue'
+const PracticeSheetDrawer = defineAsyncComponent(() => import('@/components/PracticeSheetDrawer.vue'))
 
 const router = useRouter()
 const subjectStore = useSubjectStore()
 const loading = ref(true)
 const overview = ref<MasteryOverview | null>(null)
 const trend = ref<MasteryTrendPoint[]>([])
+const profile = ref<LearnerProfileOverview | null>(null)
+
+const todayLabel = computed(() => {
+  const now = new Date()
+  const weekday = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][now.getDay()]
+  return `${now.getMonth() + 1} 月 ${now.getDate()} 日 · ${weekday}`
+})
+
+const topTarget = computed(() => overview.value?.weakTopList?.[0] ?? null)
+
+const todayPlan = computed(() => profile.value?.studyPlan?.[0] ?? null)
+const todayPlanChecked = computed(() => {
+  const day = todayPlan.value?.day
+  return day ? Boolean(profile.value?.planCheckins?.[day]) : false
+})
+
+const todayEvents = ref(0)
+
+const masteryDelta = computed(() => {
+  const points = trend.value
+  if (points.length < 2) return null
+  const last = points[points.length - 1].overall
+  const prev = points[points.length - 2].overall
+  return Math.round((last - prev) * 1000) / 10
+})
+
+function localDateKey(date = new Date()): string {
+  const m = String(date.getMonth() + 1).padStart(2, '0')
+  const d = String(date.getDate()).padStart(2, '0')
+  return `${date.getFullYear()}-${m}-${d}`
+}
+
+/**
+ * 热力图的“今天”在不同实现里可能用本地日期或 UTC 日期（演示数据用 UTC），
+ * 这里三种方式依次兜底，避免凌晨时段取不到当天格子。
+ */
+function pickTodayCell(cells: Array<{ date: string; count: number }> | undefined): number {
+  if (!cells?.length) return 0
+  const local = localDateKey()
+  const utc = new Date().toISOString().slice(0, 10)
+  const hit = cells.find((c) => c.date === local) || cells.find((c) => c.date === utc)
+  if (hit) return hit.count
+  return cells[cells.length - 1].count
+}
 
 const graphDialogOpen = ref(false)
 const sheetOpen = ref(false)
@@ -38,16 +82,16 @@ const barRef = ref<HTMLElement | null>(null)
 const pieRef = ref<HTMLElement | null>(null)
 const lineRef = ref<HTMLElement | null>(null)
 
-let barChart: echarts.ECharts | null = null
-let pieChart: echarts.ECharts | null = null
-let lineChart: echarts.ECharts | null = null
+let barChart: EChartsType | null = null
+let pieChart: EChartsType | null = null
+let lineChart: EChartsType | null = null
 
 function renderCharts() {
   if (!overview.value) return
 
   if (barRef.value) {
-    barChart?.dispose()
-    barChart = echarts.init(barRef.value)
+    if (!barChart) barChart = echarts.init(barRef.value)
+    barChart.clear()
     const chapters = overview.value.chapterDistribution
     barChart.setOption({
       grid: { top: 14, right: 38, bottom: 24, left: 16, containLabel: true },
@@ -55,14 +99,14 @@ function renderCharts() {
       xAxis: {
         type: 'value',
         max: 1,
-        axisLabel: { formatter: (v: number) => `${Math.round(v * 100)}%`, color: '#6E7A8A', fontSize: 11 },
-        splitLine: { lineStyle: { color: '#ECE8DF', type: 'dashed' } }
+        axisLabel: { formatter: (v: number) => `${Math.round(v * 100)}%`, color: '#6E6D68', fontSize: 11 },
+        splitLine: { lineStyle: { color: '#E7E6E1', type: 'dashed' } }
       },
       yAxis: {
         type: 'category',
         data: chapters.map((c) => c.chapter),
-        axisLine: { lineStyle: { color: '#D3CCC0' } },
-        axisLabel: { color: '#182230', fontSize: 12 }
+        axisLine: { lineStyle: { color: '#D6D5CF' } },
+        axisLabel: { color: '#17181A', fontSize: 12 }
       },
       series: [
         {
@@ -72,14 +116,14 @@ function renderCharts() {
             value: c.mastery,
             itemStyle: {
               borderRadius: [0, 6, 6, 0],
-              color: c.mastery < 0.5 ? '#E11D48' : c.mastery < 0.7 ? '#D97706' : '#4F46E5'
+              color: c.mastery < 0.5 ? '#B42318' : c.mastery < 0.7 ? '#B54708' : '#2C2C2F'
             }
           })),
           label: {
             show: true,
             position: 'right',
             formatter: (p: { value: number }) => `${Math.round(p.value * 100)}%`,
-            color: '#475467',
+            color: '#4A4A4C',
             fontSize: 11,
             fontFamily: 'Consolas, monospace'
           }
@@ -89,13 +133,13 @@ function renderCharts() {
   }
 
   if (pieRef.value) {
-    pieChart?.dispose()
-    pieChart = echarts.init(pieRef.value)
+    if (!pieChart) pieChart = echarts.init(pieRef.value)
+    pieChart.clear()
     const errs = overview.value.errorTypeDistribution
     pieChart.setOption({
       tooltip: { trigger: 'item', formatter: '{b}：{c} 题 ({d}%)' },
-      legend: { bottom: 0, textStyle: { color: '#475467', fontSize: 12 }, itemWidth: 10, itemHeight: 10 },
-      color: ['#E11D48', '#4F46E5', '#D97706', '#059669'],
+      legend: { bottom: 0, textStyle: { color: '#4A4A4C', fontSize: 12 }, itemWidth: 10, itemHeight: 10 },
+      color: ['#B42318', '#2C2C2F', '#B54708', '#067647'],
       series: [
         {
           type: 'pie',
@@ -110,26 +154,26 @@ function renderCharts() {
   }
 
   if (lineRef.value && trend.value.length) {
-    lineChart?.dispose()
-    lineChart = echarts.init(lineRef.value)
+    if (!lineChart) lineChart = echarts.init(lineRef.value)
+    lineChart.clear()
     const seriesNames = Object.keys(trend.value[0].series)
-    const palette = ['#E11D48', '#D97706', '#4F46E5', '#059669']
+    const palette = ['#B42318', '#B54708', '#2C2C2F', '#067647']
     lineChart.setOption({
       tooltip: { trigger: 'axis', valueFormatter: (v: unknown) => `${Math.round(Number(v) * 100)}%` },
-      legend: { top: 0, right: 0, textStyle: { color: '#3F3F46', fontSize: 12 } },
+      legend: { top: 0, right: 0, textStyle: { color: '#4A4A4C', fontSize: 12 } },
       grid: { top: 40, right: 20, bottom: 48, left: 48 },
       xAxis: {
         type: 'category',
         data: trend.value.map((p) => `${p.date}\n${p.label}`),
-        axisLine: { lineStyle: { color: '#D3CCC0' } },
-        axisLabel: { color: '#6E7A8A', fontSize: 11, lineHeight: 15 }
+        axisLine: { lineStyle: { color: '#D6D5CF' } },
+        axisLabel: { color: '#6E6D68', fontSize: 11, lineHeight: 15 }
       },
       yAxis: {
         type: 'value',
         min: 0.2,
         max: 1,
-        axisLabel: { formatter: (v: number) => `${Math.round(v * 100)}%`, color: '#6E7A8A', fontSize: 11 },
-        splitLine: { lineStyle: { color: '#ECE8DF', type: 'dashed' } }
+        axisLabel: { formatter: (v: number) => `${Math.round(v * 100)}%`, color: '#6E6D68', fontSize: 11 },
+        splitLine: { lineStyle: { color: '#E7E6E1', type: 'dashed' } }
       },
       series: [
         {
@@ -137,9 +181,9 @@ function renderCharts() {
           type: 'line',
           smooth: 0.25,
           symbolSize: 8,
-          lineStyle: { width: 3, color: '#182230' },
-          itemStyle: { color: '#182230' },
-          areaStyle: { color: 'rgba(29, 59, 99, 0.06)' },
+          lineStyle: { width: 3, color: '#17181A' },
+          itemStyle: { color: '#17181A' },
+          areaStyle: { color: 'rgba(23, 24, 26, 0.05)' },
           data: trend.value.map((p) => p.overall)
         },
         ...seriesNames.map((name, idx) => ({
@@ -166,9 +210,16 @@ async function loadDashboard() {
   loading.value = true
   try {
     const sub = subjectStore.activeSubject
-    const [ov, tr] = await Promise.all([api.getMasteryOverview(sub), api.getMasteryTrend(sub)])
+    const [ov, tr, prof, hm] = await Promise.all([
+      api.getMasteryOverview(sub),
+      api.getMasteryTrend(sub),
+      api.getLearnerProfile(sub).catch(() => null),
+      api.getStudyHeatmap(7).catch(() => null)
+    ])
     overview.value = ov
     trend.value = tr
+    profile.value = prof
+    todayEvents.value = pickTodayCell(hm?.cells)
   } finally {
     loading.value = false
     await nextTick()
@@ -195,7 +246,7 @@ onBeforeUnmount(() => {
   <div class="page-container" v-loading="loading">
     <header class="page-header">
       <div>
-        <div class="page-header__eyebrow">DETERMINISTIC MASTERY ANALYTICS · {{ subjectStore.activeLabel }}</div>
+        <div class="page-header__eyebrow">学情诊断 · {{ subjectStore.activeLabel }}</div>
         <h1 class="page-header__title">{{ subjectStore.activePack ? `${subjectStore.activePack.name}学情诊断看板` : '全学段多学科学情诊断看板' }}</h1>
         <p class="page-header__subtitle">
           基于连续得分率 + 贝叶斯冷启动平滑 + 指数滑动融合计算；可在左侧边栏一键切换初/高中与大学考研学科视角。
@@ -214,13 +265,66 @@ onBeforeUnmount(() => {
       </div>
     </header>
 
-    <section v-if="overview" class="kpi-grid num-tabular">
-      <div class="paper-card kpi-card">
-        <div class="kpi-top">
-          <span>综合知识点掌握度</span>
-          <TrendingUp :size="16" class="kpi-ico kpi-ico--indigo" />
+    <section v-if="overview" class="today-band">
+      <div class="today-head">
+        <span class="today-date">{{ todayLabel }}</span>
+        <span class="today-stats num-tabular">
+          <span class="today-events">
+            {{ todayEvents > 0 ? `今天已记录 ${todayEvents} 次学习事件` : '今天还没有学习记录' }}
+          </span>
+          <span
+            v-if="masteryDelta !== null"
+            class="today-delta"
+            :class="{ 'today-delta--down': masteryDelta < 0 }"
+          >
+            综合掌握度 {{ masteryDelta >= 0 ? '+' : '' }}{{ masteryDelta.toFixed(1) }}%
+          </span>
+        </span>
+      </div>
+      <div class="today-grid">
+        <button type="button" class="today-item" @click="router.push('/review')">
+          <span class="today-no">01</span>
+          <span class="today-body">
+            <strong class="today-title">
+              {{ overview.dueReviewCount > 0 ? `清空 ${overview.dueReviewCount} 道 FSRS 待复习` : '今日复习已清空' }}
+            </strong>
+            <span class="today-sub">
+              {{ overview.dueReviewCount > 0 ? '按遗忘曲线排序，约 10 分钟一轮' : '可以去做 2 道同考点变式巩固' }}
+            </span>
+          </span>
+          <ArrowRight :size="14" class="today-arrow" />
+        </button>
+
+        <button v-if="topTarget" type="button" class="today-item" @click="openKpGraph(topTarget.kpCode, topTarget.kpName)">
+          <span class="today-no">02</span>
+          <span class="today-body">
+            <strong class="today-title">攻克「{{ topTarget.kpName }}」</strong>
+            <span class="today-sub">
+              掌握 {{ Math.round(topTarget.mastery * 100) }}% · 沿先修链补上游，回报最高
+            </span>
+          </span>
+          <ArrowRight :size="14" class="today-arrow" />
+        </button>
+
+        <button v-if="todayPlan" type="button" class="today-item" @click="router.push('/profile')">
+          <span class="today-no">03</span>
+          <span class="today-body">
+            <strong class="today-title">{{ todayPlan.day }} · {{ todayPlan.focus }}</strong>
+            <span class="today-sub">
+              {{ todayPlanChecked ? '已打卡，保持节奏' : `${todayPlan.estMinutes} 分钟 · ${todayPlan.targetKp}` }}
+            </span>
+          </span>
+          <ArrowRight :size="14" class="today-arrow" />
+        </button>
+      </div>
+    </section>
+
+    <section v-if="overview" class="kpi-strip num-tabular">
+      <div class="kpi-cell">
+        <div class="kpi-label"><span class="kpi-no">01</span>综合知识点掌握度</div>
+        <div class="kpi-val">
+          {{ (overview.overallMastery * 100).toFixed(1) }}<span class="kpi-unit">%</span>
         </div>
-        <div class="kpi-val">{{ (overview.overallMastery * 100).toFixed(1) }}%</div>
         <div class="kpi-foot">
           {{
             subjectStore.activePack
@@ -230,46 +334,45 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <div class="paper-card kpi-card">
-        <div class="kpi-top">
-          <span>已归档试卷 / 题目数</span>
-          <BookOpenCheck :size="16" class="kpi-ico kpi-ico--jade" />
+      <div class="kpi-cell">
+        <div class="kpi-label"><span class="kpi-no">02</span>已归档试卷与题目</div>
+        <div class="kpi-val">
+          {{ overview.analyzedTasks }}<span class="kpi-unit">卷</span>
+          <span class="kpi-sep">/</span>
+          {{ overview.totalQuestions }}<span class="kpi-unit">题</span>
         </div>
-        <div class="kpi-val">{{ overview.analyzedTasks }} 卷 / {{ overview.totalQuestions }} 题</div>
         <div class="kpi-foot">全部经 user_id SQL 层强隔离存储</div>
       </div>
 
-      <div class="paper-card kpi-card">
-        <div class="kpi-top">
-          <span>低置信人工校对闭环率</span>
-          <Target :size="16" class="kpi-ico kpi-ico--amber" />
+      <div class="kpi-cell">
+        <div class="kpi-label"><span class="kpi-no">03</span>低置信人工校对闭环率</div>
+        <div class="kpi-val">
+          {{ Math.round(overview.reviewedRate * 100) }}<span class="kpi-unit">%</span>
         </div>
-        <div class="kpi-val">{{ Math.round(overview.reviewedRate * 100) }}%</div>
         <div class="kpi-foot">校对留档支持免 OCR 重新归因</div>
       </div>
 
-      <div class="paper-card kpi-card kpi-card--clickable" @click="router.push('/review')">
-        <div class="kpi-top">
-          <span>FSRS 今日待复习错题</span>
-          <Clock3 :size="16" class="kpi-ico kpi-ico--red" />
+      <div class="kpi-cell kpi-cell--link" @click="router.push('/review')">
+        <div class="kpi-label"><span class="kpi-no">04</span>FSRS 今日待复习错题</div>
+        <div class="kpi-val kpi-val--alert">
+          {{ overview.dueReviewCount }}<span class="kpi-unit">题</span>
         </div>
-        <div class="kpi-val kpi-val--red">{{ overview.dueReviewCount }} 题</div>
-        <div class="kpi-foot">点击立即进入艾宾浩斯间隔复习 →</div>
+        <div class="kpi-foot">点击进入艾宾浩斯间隔复习<span class="kpi-arrow">→</span></div>
       </div>
     </section>
 
     <section class="charts-row">
-      <div class="paper-card chart-box">
+      <div class="chart-box">
         <div class="box-head">
           <div>
             <h2 class="editorial-title box-title">各章节掌握度分布</h2>
-            <p class="box-sub">红（&lt;50% 高危）· 琥珀（50–70% 巩固）· 藏青（≥70% 稳健）</p>
+            <p class="box-sub">朱红（&lt;50% 高危）· 琥珀（50–70% 巩固）· 墨黑（≥70% 稳健）</p>
           </div>
         </div>
         <div ref="barRef" class="chart-canvas" />
       </div>
 
-      <div class="paper-card chart-box">
+      <div class="chart-box">
         <div class="box-head">
           <div>
             <h2 class="editorial-title box-title">错题成因结构</h2>
@@ -280,7 +383,7 @@ onBeforeUnmount(() => {
       </div>
     </section>
 
-    <section class="paper-card chart-box trend-box">
+    <section class="chart-box trend-box">
       <div class="box-head">
         <div>
           <h2 class="editorial-title box-title">跨次考试掌握度演进曲线（mastery_snapshot）</h2>
@@ -290,7 +393,7 @@ onBeforeUnmount(() => {
       <div ref="lineRef" class="chart-canvas chart-canvas--tall" />
     </section>
 
-    <section v-if="overview" class="paper-card table-card">
+    <section v-if="overview" class="table-card">
       <div class="box-head">
         <div>
           <h2 class="editorial-title box-title">薄弱知识点攻克优先级 Top-6</h2>
@@ -327,7 +430,7 @@ onBeforeUnmount(() => {
                     class="mini-fill"
                     :style="{
                       width: `${Math.round(row.mastery * 100)}%`,
-                      background: row.mastery < 0.5 ? '#C63B2B' : '#B26A0E'
+                      background: row.mastery < 0.5 ? '#B42318' : '#B54708'
                     }"
                   />
                 </div>
@@ -381,89 +484,228 @@ onBeforeUnmount(() => {
   gap: 8px;
 }
 
-.kpi-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  margin-bottom: 20px;
+/* 今日三件事：把“看数据”接到“下一步动作” */
+.today-band {
+  margin-bottom: 26px;
 }
 
-.kpi-card {
-  padding: 18px 20px;
-}
-
-.kpi-card--clickable {
-  cursor: pointer;
-}
-
-.kpi-card--clickable:hover {
-  border-color: var(--vermilion-border);
-  background: #FFFCFB;
-}
-
-.kpi-top {
+.today-head {
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+}
+
+.today-date {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.today-hint {
+  font-size: 11.5px;
+  color: var(--ink-subtle);
+}
+
+.today-stats {
+  display: inline-flex;
   align-items: center;
-  font-size: 12.5px;
+  gap: 10px;
+  font-size: 11.5px;
+  color: var(--ink-subtle);
+}
+
+.today-events {
   color: var(--ink-muted);
 }
 
-.kpi-ico--indigo { color: var(--brand-indigo); }
-.kpi-ico--jade { color: var(--jade); }
-.kpi-ico--amber { color: var(--amber); }
-.kpi-ico--red { color: var(--vermilion); }
-
-.kpi-val {
-  font-family: var(--font-serif);
-  font-size: 27px;
-  font-weight: 700;
-  color: var(--ink-primary);
-  margin: 8px 0 4px;
-  line-height: 1.2;
+.today-delta {
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--jade-border);
+  background: var(--jade-soft);
+  color: var(--jade);
 }
 
-.kpi-val--red {
+.today-delta--down {
+  border-color: var(--vermilion-border);
+  background: var(--vermilion-soft);
+  color: var(--vermilion);
+}
+
+.today-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1.5px solid var(--ink-primary);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.today-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  border: none;
+  border-left: 1px solid var(--border-hairline);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: background-color 0.15s ease;
+}
+
+.today-item:first-child {
+  border-left: none;
+  padding-left: 0;
+}
+
+.today-item:hover {
+  background: var(--bg-surface-muted);
+}
+
+.today-no {
+  padding-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-subtle);
+}
+
+.today-body {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.today-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink-primary);
+}
+
+.today-sub {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.today-arrow {
+  margin-top: 3px;
+  flex-shrink: 0;
+  color: var(--ink-subtle);
+}
+
+.today-item:hover .today-arrow {
+  color: var(--ink-primary);
+}
+
+/* 账本式指标条：不用卡片，以墨线与竖细分隔 */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr 0.9fr;
+  border-top: 1.5px solid var(--ink-primary);
+  border-bottom: 1px solid var(--border-hairline);
+  margin-bottom: 34px;
+}
+
+.kpi-cell {
+  padding: 18px 22px 16px;
+  border-left: 1px solid var(--border-hairline);
+}
+
+.kpi-cell:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+
+.kpi-cell--link {
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+
+.kpi-cell--link:hover {
+  background: var(--bg-surface-muted);
+}
+
+.kpi-label {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.kpi-no {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-subtle);
+}
+
+.kpi-val {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  font-family: var(--font-serif);
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink-primary);
+  margin: 7px 0 3px;
+  line-height: 1.14;
+}
+
+.kpi-unit {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-left: 2px;
+}
+
+.kpi-sep {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--ink-subtle);
+  margin: 0 7px;
+}
+
+.kpi-val--alert {
+  color: var(--vermilion);
+}
+
+.kpi-arrow {
+  margin-left: 4px;
   color: var(--vermilion);
 }
 
 .kpi-foot {
   font-size: 11.5px;
+  line-height: 1.55;
   color: var(--ink-subtle);
 }
 
+/* 图表区带：一条墨线起头，不再堆叠圆角卡片 */
 .charts-row {
   display: grid;
   grid-template-columns: 1.45fr 1fr;
-  gap: 20px;
-  margin-bottom: 20px;
+  gap: 42px;
+  margin-bottom: 34px;
 }
 
 .chart-box,
 .table-card {
-  padding: 20px 22px;
+  padding: 16px 0 0;
+  border-top: 1.5px solid var(--ink-primary);
 }
 
 .trend-box {
-  margin-bottom: 20px;
-}
-
-.box-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 12px;
-}
-
-.box-title {
-  margin: 0;
-  font-size: 17px;
-}
-
-.box-sub {
-  margin: 3px 0 0;
-  font-size: 12px;
-  color: var(--ink-muted);
+  margin-bottom: 34px;
 }
 
 .chart-canvas {
@@ -483,16 +725,16 @@ onBeforeUnmount(() => {
 
 .editorial-table th {
   text-align: left;
-  padding: 10px 12px;
+  padding: 9px 12px 9px 0;
   font-size: 11.5px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--ink-muted);
-  border-bottom: 1.5px solid var(--border-strong);
-  background: var(--bg-surface-muted);
+  border-bottom: 1px solid var(--border-strong);
+  background: transparent;
 }
 
 .editorial-table td {
-  padding: 12px;
+  padding: 11px 12px 11px 0;
   border-bottom: 1px solid var(--border-hairline);
   color: var(--ink-secondary);
   vertical-align: middle;
@@ -548,11 +790,29 @@ onBeforeUnmount(() => {
 }
 
 @media (max-width: 900px) {
-  .kpi-grid {
+  .today-grid {
+    grid-template-columns: 1fr;
+    border-bottom: none;
+  }
+  .today-item {
+    border-left: none;
+    border-bottom: 1px solid var(--border-hairline);
+    padding-left: 0;
+  }
+  .kpi-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-bottom: none;
+  }
+  .kpi-cell {
+    border-bottom: 1px solid var(--border-hairline);
+  }
+  .kpi-cell:nth-child(odd) {
+    padding-left: 0;
+    border-left: none;
   }
   .charts-row {
     grid-template-columns: 1fr;
+    gap: 30px;
   }
 }
 </style>

@@ -6,12 +6,15 @@ import {
   BookMarked,
   Brain,
   Clock3,
+  FileText,
   FileUp,
   Layers,
+  Network,
   Search,
   ShieldCheck,
   Sparkles
 } from 'lucide-vue-next'
+import { api } from '@/api/client'
 import { useSubjectStore } from '@/stores/subject'
 
 const props = defineProps<{ modelValue: boolean }>()
@@ -35,6 +38,43 @@ interface PaletteAction {
   icon: unknown
 }
 
+// 笔记与试卷是懒加载的搜索结果，第一次打开面板时才建索引
+const dynamicItems = ref<PaletteAction[]>([])
+let indexedSubject = ''
+let indexing = false
+
+async function ensureSearchIndex() {
+  if (indexing) return
+  if (indexedSubject === subjectStore.activeSubject) return
+  indexing = true
+  try {
+    const [vault, tasks] = await Promise.all([
+      api.getObsidianPreview(subjectStore.activeSubject).catch(() => null),
+      api.listTasks().catch(() => [])
+    ])
+    const notes = (vault?.files || []).map<PaletteAction>((f) => ({
+      id: `note-${f.path}`,
+      group: '知识库笔记',
+      label: f.title,
+      hint: `${f.folder} · ${f.wikilinks.length} 条双链`,
+      icon: FileText,
+      run: () => router.push({ path: '/knowledge', query: { file: f.path } })
+    }))
+    const taskItems = tasks.map<PaletteAction>((t) => ({
+      id: `task-${t.id}`,
+      group: '试卷',
+      label: t.fileName,
+      hint: `${t.taskNo} · ${t.status}`,
+      icon: FileText,
+      run: () => router.push(`/task/${t.id}`)
+    }))
+    dynamicItems.value = [...notes, ...taskItems]
+    indexedSubject = subjectStore.activeSubject
+  } finally {
+    indexing = false
+  }
+}
+
 const actions = computed<PaletteAction[]>(() => {
   const nav: PaletteAction[] = [
     { id: 'nav-dashboard', group: '页面跳转', label: '学情诊断看板', hint: '/dashboard', icon: BarChart3, run: () => router.push('/dashboard') },
@@ -42,7 +82,8 @@ const actions = computed<PaletteAction[]>(() => {
     { id: 'nav-task', group: '页面跳转', label: '试卷归因工作台', hint: '/task/latest', icon: Sparkles, run: () => router.push('/task/latest') },
     { id: 'nav-review', group: '页面跳转', label: 'FSRS 今日错题复习', hint: '/review', icon: Clock3, run: () => router.push('/review') },
     { id: 'nav-history', group: '页面跳转', label: '历史试卷台账与导出', hint: '/history', icon: BookMarked, run: () => router.push('/history') },
-    { id: 'nav-profile', group: '页面跳转', label: '个人认知画像与 Obsidian 知识库', hint: '/profile · 双链 Vault', icon: Brain, run: () => router.push('/profile') },
+    { id: 'nav-profile', group: '页面跳转', label: '个人认知画像与诊断', hint: '/profile · 五维雷达', icon: Brain, run: () => router.push('/profile') },
+    { id: 'nav-knowledge', group: '页面跳转', label: '双链知识库与知识星图', hint: '/knowledge · Obsidian Vault', icon: Network, run: () => router.push('/knowledge') },
     { id: 'tool-catalog', group: '系统工具', label: '查看多学科知识包注册表', hint: `${subjectStore.packs.length} 个学科包`, icon: Layers, run: () => emit('open-catalog') },
     { id: 'tool-audit', group: '系统工具', label: '打开工程评测与防幻觉审计', hint: '60 题基准 · 双校验消融', icon: ShieldCheck, run: () => emit('open-audit') }
   ]
@@ -64,15 +105,19 @@ const actions = computed<PaletteAction[]>(() => {
       run: () => subjectStore.setActiveSubject(p.code)
     }))
   ]
-  return [...nav, ...subjects]
+  return [...nav, ...dynamicItems.value, ...subjects]
 })
+
+// 空搜索时不罗列几十条笔记，输入关键词后才把笔记与试卷混进来
+const DYNAMIC_GROUPS = new Set(['知识库笔记', '试卷'])
 
 const filtered = computed(() => {
   const q = query.value.trim().toLowerCase()
-  if (!q) return actions.value
-  return actions.value.filter(
-    (a) => a.label.toLowerCase().includes(q) || a.hint.toLowerCase().includes(q) || a.group.includes(q)
-  )
+  const pool = q ? actions.value : actions.value.filter((a) => !DYNAMIC_GROUPS.has(a.group))
+  if (!q) return pool
+  return pool
+    .filter((a) => a.label.toLowerCase().includes(q) || a.hint.toLowerCase().includes(q) || a.group.includes(q))
+    .slice(0, 40)
 })
 
 const grouped = computed(() => {
@@ -110,6 +155,7 @@ watch(
       query.value = ''
       await nextTick()
       inputRef.value?.focus()
+      void ensureSearchIndex()
     }
   }
 )
@@ -130,7 +176,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleGlobalKey))
               v-model="query"
               type="text"
               class="cmd-input"
-              placeholder="搜索页面、切换学科包或打开审计抽屉..."
+              placeholder="搜索页面、笔记、试卷或学科包..."
             />
             <kbd class="cmd-kbd">ESC</kbd>
           </div>

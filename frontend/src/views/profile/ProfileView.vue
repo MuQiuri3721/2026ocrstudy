@@ -1,119 +1,44 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import * as echarts from 'echarts'
 import { toast } from 'vue-sonner'
 import {
   ArrowRight,
   Brain,
   CheckCircle2,
   Compass,
-  Copy,
-  Download,
   FileText,
-  FolderSync,
-  FolderTree,
   GitBranch,
-  Link2,
-  Network,
   PlayCircle,
   Sparkles,
-  Target,
-  Upload
+  Target
 } from 'lucide-vue-next'
+import echarts, { type EChartsType } from '@/utils/echarts'
 import { api } from '@/api/client'
 import { useSubjectStore } from '@/stores/subject'
-import { triggerBlobDownload } from '@/utils/obsidianVault'
-import AdaptiveQuizDrawer from '@/components/AdaptiveQuizDrawer.vue'
-import PracticeSheetDrawer from '@/components/PracticeSheetDrawer.vue'
-import type {
-  LearnerProfileOverview,
-  ObsidianGraphResponse,
-  ObsidianLocalSyncResponse,
-  ObsidianVaultFile,
-  ObsidianVaultPreview,
-  UserStudyNoteItem
-} from '@/types/domain'
+// 抽屉体积较大，首屏不参与解析，点击时再按需加载
+const AdaptiveQuizDrawer = defineAsyncComponent(() => import('@/components/AdaptiveQuizDrawer.vue'))
+const PracticeSheetDrawer = defineAsyncComponent(() => import('@/components/PracticeSheetDrawer.vue'))
+import type { LearnerProfileOverview } from '@/types/domain'
 
 const router = useRouter()
 const subjectStore = useSubjectStore()
 
 const loading = ref(true)
-const downloading = ref(false)
-const syncingLocal = ref(false)
-const importingNotes = ref(false)
 const quizOpen = ref(false)
 const sheetOpen = ref(false)
 
 const profile = ref<LearnerProfileOverview | null>(null)
-const vault = ref<ObsidianVaultPreview | null>(null)
-const vaultGraph = ref<ObsidianGraphResponse | null>(null)
-const userNotes = ref<UserStudyNoteItem[]>([])
-const syncResult = ref<ObsidianLocalSyncResponse | null>(null)
-
-const studioTab = ref<'tree' | 'graph' | 'sync'>('tree')
-const selectedPath = ref<string>('')
-const vaultDirName = ref('ZhiYue-Vault')
-const noteDraftKey = ref('')
-const noteDraftText = ref('')
 
 const checkedDays = ref<Record<string, boolean>>({})
 const streakDays = ref(0)
 
 const radarEl = ref<HTMLDivElement | null>(null)
-const graphEl = ref<HTMLDivElement | null>(null)
-let radarChart: echarts.ECharts | null = null
-let graphChart: echarts.ECharts | null = null
-
-const activeFile = computed<ObsidianVaultFile | null>(() => {
-  if (!vault.value?.files.length) return null
-  return vault.value.files.find((f) => f.path === selectedPath.value) || vault.value.files[0]
-})
-
-const groupedFiles = computed(() => {
-  const map = new Map<string, ObsidianVaultFile[]>()
-  for (const f of vault.value?.files || []) {
-    const list = map.get(f.folder) || []
-    list.push(f)
-    map.set(f.folder, list)
-  }
-  return Array.from(map.entries())
-})
+let radarChart: EChartsType | null = null
 
 const completedCount = computed(() => Object.values(checkedDays.value).filter(Boolean).length)
 
-interface MdSegment {
-  type: 'text' | 'wikilink'
-  value: string
-}
-
-const renderedLines = computed<MdSegment[][]>(() => {
-  const raw = activeFile.value?.content || ''
-  return raw.split('\n').map((line) => {
-    const segs: MdSegment[] = []
-    const re = /\[\[([^\]]+)\]\]/g
-    let lastIdx = 0
-    let m: RegExpExecArray | null
-    while ((m = re.exec(line)) !== null) {
-      if (m.index > lastIdx) segs.push({ type: 'text', value: line.slice(lastIdx, m.index) })
-      segs.push({ type: 'wikilink', value: m[1] })
-      lastIdx = m.index + m[0].length
-    }
-    if (lastIdx < line.length) segs.push({ type: 'text', value: line.slice(lastIdx) })
-    return segs.length ? segs : [{ type: 'text', value: ' ' }]
-  })
-})
-
-function jumpToWikilink(targetTitle: string) {
-  const hit = vault.value?.files.find((f) => f.title === targetTitle || f.path.endsWith(`/${targetTitle}.md`))
-  if (hit) {
-    selectedPath.value = hit.path
-    studioTab.value = 'tree'
-    toast.success(`已沿双链跳转至 [[${targetTitle}]]`)
-  } else {
-    toast.info(`[[${targetTitle}]] 将在导出到 Obsidian Vault 后自动建立关联节点`)
-  }
-}
+const leverageCount = computed(() => profile.value?.leverageTargets?.length ?? 0)
 
 async function toggleDay(dayKey: string) {
   const nextVal = !checkedDays.value[dayKey]
@@ -142,7 +67,7 @@ function renderRadar() {
     radar: {
       radius: '66%',
       splitNumber: 4,
-      axisName: { color: '#3F3F46', fontSize: 12, fontWeight: 600 },
+      axisName: { color: '#4A4A4C', fontSize: 12, fontWeight: 600 },
       splitLine: { lineStyle: { color: '#E4E4E7' } },
       splitArea: { areaStyle: { color: ['#FFFFFF', '#F8F9FA'] } },
       axisLine: { lineStyle: { color: '#E4E4E7' } },
@@ -154,85 +79,10 @@ function renderRadar() {
         type: 'radar',
         symbol: 'circle',
         symbolSize: 6,
-        lineStyle: { color: '#4F46E5', width: 2 },
-        itemStyle: { color: '#4F46E5' },
-        areaStyle: { color: 'rgba(79, 70, 229, 0.14)' },
+        lineStyle: { color: '#2C2C2F', width: 2 },
+        itemStyle: { color: '#2C2C2F' },
+        areaStyle: { color: 'rgba(23, 24, 26, 0.10)' },
         data: [{ value: dims.map((d) => d.score), name: profile.value.archetype.title }]
-      }
-    ]
-  })
-}
-
-function renderObsidianGraph() {
-  if (!graphEl.value || !vaultGraph.value) return
-  if (!graphChart) {
-    graphChart = echarts.init(graphEl.value)
-    graphChart.on('click', (params) => {
-      const nodeData = (params?.data ?? null) as { path?: string; id?: string; name?: string } | null
-      if (nodeData?.path) {
-        selectedPath.value = nodeData.path
-        studioTab.value = 'tree'
-        toast.info(`已打开星图节点：${nodeData.name || nodeData.id || ''}`)
-      }
-    })
-  }
-  const catOrder: Array<{ key: string; name: string; color: string; size: number }> = [
-    { key: 'moc', name: '00-MOC 总图', color: '#18181B', size: 34 },
-    { key: 'exam', name: '01-试卷归档', color: '#4F46E5', size: 26 },
-    { key: 'mistake', name: '02-错题原子卡', color: '#E11D48', size: 22 },
-    { key: 'kp', name: '03-知识点星图', color: '#059669', size: 24 },
-    { key: 'profile', name: '04-个人画像', color: '#D97706', size: 26 }
-  ]
-  const catIndex = new Map(catOrder.map((c, i) => [c.key, i]))
-  const nodes = vaultGraph.value.nodes.map((n) => {
-    const normType = n.type === 'knowledge' ? 'kp' : n.type
-    const idx = catIndex.get(normType) ?? 3
-    const cfg = catOrder[idx]
-    return {
-      id: n.id,
-      name: n.label,
-      path: n.path,
-      category: idx,
-      symbolSize: cfg.size,
-      itemStyle: { color: cfg.color, borderColor: '#FFFFFF', borderWidth: 1.5 }
-    }
-  })
-  const links = vaultGraph.value.edges.map((e) => ({
-    source: e.source,
-    target: e.target,
-    lineStyle: {
-      color: e.relation === 'prerequisite' ? '#4F46E5' : '#A1A1AA',
-      width: e.relation === 'prerequisite' ? 2 : 1.1,
-      curveness: 0.12
-    }
-  }))
-
-  graphChart.setOption({
-    tooltip: {
-      backgroundColor: '#18181B',
-      borderWidth: 0,
-      textStyle: { color: '#FAFAFA', fontSize: 12 },
-      formatter: (p: { dataType: string; name?: string; data?: { path?: string } }) =>
-        p.dataType === 'node' ? `<strong>${p.name}</strong><br/>${p.data?.path || ''}（点击打开）` : ''
-    },
-    legend: {
-      bottom: 6,
-      textStyle: { fontSize: 11.5, color: '#52525B' },
-      data: catOrder.map((c) => c.name)
-    },
-    series: [
-      {
-        type: 'graph',
-        layout: 'force',
-        roam: true,
-        draggable: true,
-        categories: catOrder.map((c) => ({ name: c.name, itemStyle: { color: c.color } })),
-        label: { show: true, position: 'bottom', fontSize: 11, color: '#27272A' },
-        edgeSymbol: ['none', 'arrow'],
-        edgeSymbolSize: [0, 6],
-        force: { repulsion: 260, edgeLength: [75, 130], gravity: 0.08 },
-        data: nodes,
-        links
       }
     ]
   })
@@ -241,30 +91,12 @@ function renderObsidianGraph() {
 async function loadAll() {
   loading.value = true
   try {
-    const sub = subjectStore.activeSubject
-    const [p, v] = await Promise.all([api.getLearnerProfile(sub), api.getObsidianPreview(sub)])
+    const p = await api.getLearnerProfile(subjectStore.activeSubject)
     profile.value = p
-    vault.value = v
     checkedDays.value = p.planCheckins || {}
     streakDays.value = p.streakDays ?? Object.values(checkedDays.value).filter(Boolean).length
-    if (v.files.length) {
-      if (!selectedPath.value || !v.files.some((f) => f.path === selectedPath.value)) {
-        selectedPath.value = v.files[0].path
-      }
-      if (!noteDraftKey.value) {
-        const firstCard = v.files.find((f) => f.folder === '02-错题原子卡') || v.files[0]
-        noteDraftKey.value = firstCard.path
-      }
-    }
-    const [g, notes] = await Promise.all([
-      api.getObsidianGraph(sub).catch(() => null),
-      api.listUserNotes().catch(() => [])
-    ])
-    vaultGraph.value = g
-    userNotes.value = notes
     await nextTick()
     renderRadar()
-    if (studioTab.value === 'graph') renderObsidianGraph()
   } catch (err) {
     toast.error(err instanceof Error ? err.message : '加载个人认知画像失败')
   } finally {
@@ -272,104 +104,12 @@ async function loadAll() {
   }
 }
 
-async function handleDownloadVault() {
-  downloading.value = true
-  try {
-    const sub = subjectStore.activeSubject
-    const blob = await api.downloadObsidianVault(sub)
-    const name = `${vault.value?.vaultName || 'ZhiYue-Obsidian-Vault'}.zip`
-    triggerBlobDownload(name, blob)
-    toast.success(`已导出 Obsidian 双链知识库包（${vault.value?.totalFiles ?? 0} 个文件 · ${vault.value?.totalWikilinks ?? 0} 条双链）`)
-  } catch (err) {
-    toast.error(err instanceof Error ? err.message : 'Obsidian Vault 打包下载失败')
-  } finally {
-    downloading.value = false
-  }
-}
-
-async function handleLocalSync() {
-  const dir = vaultDirName.value.trim()
-  if (!dir) {
-    toast.warning('请输入本地 Vault 目录名')
-    return
-  }
-  syncingLocal.value = true
-  try {
-    const res = await api.syncObsidianLocal(dir, subjectStore.activeSubject)
-    syncResult.value = res
-    toast.success(`本地 Vault 增量同步完成：新建 ${res.created} · 更新 ${res.updated} · 保留批注 ${res.preservedUserNotes}`)
-  } catch (err) {
-    toast.error(err instanceof Error ? err.message : '本地增量同步失败')
-  } finally {
-    syncingLocal.value = false
-  }
-}
-
-async function handleSaveBackNote() {
-  if (!noteDraftKey.value || !noteDraftText.value.trim()) {
-    toast.warning('请选择关联笔记并填写你的复盘批注')
-    return
-  }
-  importingNotes.value = true
-  try {
-    const wrapped = `<!-- zhiyue:user-notes-start -->\n## 我的复盘批注\n${noteDraftText.value.trim()}\n<!-- zhiyue:user-notes-end -->`
-    const res = await api.importObsidianNotes([{ path: noteDraftKey.value, content: wrapped }])
-    userNotes.value = res.notes || (await api.listUserNotes())
-    noteDraftText.value = ''
-    toast.success(`已反向回流 ${res.imported} 条个人批注至知阅数据库，下次导出 Vault 将自动保留！`)
-    vault.value = await api.getObsidianPreview(subjectStore.activeSubject)
-  } catch (err) {
-    toast.error(err instanceof Error ? err.message : '反向回流批注失败')
-  } finally {
-    importingNotes.value = false
-  }
-}
-
-async function handleUploadMdFile(ev: Event) {
-  const input = ev.target as HTMLInputElement
-  const file = input.files?.[0]
-  if (!file) return
-  try {
-    const text = await file.text()
-    const res = await api.importObsidianNotes([{ path: `02-错题原子卡/${file.name}`, content: text }])
-    userNotes.value = res.notes || (await api.listUserNotes())
-    toast.success(`已从 ${file.name} 提取并回流 ${res.imported} 条 Obsidian 批注`)
-    vault.value = await api.getObsidianPreview(subjectStore.activeSubject)
-  } catch (err) {
-    toast.error(err instanceof Error ? err.message : '读取 Markdown 文件失败')
-  } finally {
-    input.value = ''
-  }
-}
-
-async function copyDataviewSnippet() {
-  const snippet = [
-    '```dataview',
-    'TABLE subject AS "学科", error_type AS "错因", mark AS "批改"',
-    'FROM #zhiyue/mistake',
-    'SORT file.mtime DESC',
-    '```'
-  ].join('\n')
-  try {
-    await navigator.clipboard.writeText(snippet)
-    toast.success('Obsidian Dataview 动态错题查询块已复制')
-  } catch {
-    toast.info('请在 00-MOC/知阅学习地图.md 预览区直接复制')
-  }
-}
-
 function handleResize() {
   radarChart?.resize()
-  graphChart?.resize()
 }
 
 watch(() => subjectStore.activeSubject, loadAll)
-watch(studioTab, async (tab) => {
-  if (tab === 'graph') {
-    await nextTick()
-    renderObsidianGraph()
-  }
-})
+
 onMounted(() => {
   loadAll()
   window.addEventListener('resize', handleResize)
@@ -377,9 +117,7 @@ onMounted(() => {
 onBeforeUnmount(() => {
   window.removeEventListener('resize', handleResize)
   radarChart?.dispose()
-  graphChart?.dispose()
   radarChart = null
-  graphChart = null
 })
 </script>
 
@@ -388,25 +126,22 @@ onBeforeUnmount(() => {
     <header class="page-header">
       <div>
         <div class="page-header__eyebrow">
-          METACOGNITIVE PROFILE &amp; OBSIDIAN SECOND BRAIN · {{ subjectStore.activeLabel }}
+          认知画像 · {{ subjectStore.activeLabel }}
         </div>
-        <h1 class="page-header__title">个人认知画像与 Obsidian 第二大脑</h1>
+        <h1 class="page-header__title">个人认知画像</h1>
         <p class="page-header__subtitle">
-          沉淀五维认知原型、AI 导师证据评语、跨学科能力对比与自适应靶向特训，并实现「知阅 ↔ Obsidian」双链知识星图双向同步。
+          沉淀五维认知原型、AI 导师证据评语、高杠杆靶点排行、错因基因与跨学科能力矩阵，并把诊断结论落成可打卡的 7 日攻坚处方。
         </p>
       </div>
       <div class="header-actions">
-        <el-button size="small" @click="sheetOpen = true">
+        <el-button @click="sheetOpen = true">
           <FileText :size="13" style="margin-right: 5px" />纸质复习卷 / Anki
         </el-button>
-        <el-button size="small" @click="quizOpen = true">
-          <PlayCircle :size="13" style="margin-right: 5px" />AI 靶向微测验特训
+        <el-button @click="quizOpen = true">
+          <PlayCircle :size="13" style="margin-right: 5px" />AI 靶向微测验
         </el-button>
-        <el-button size="small" @click="copyDataviewSnippet">
-          <Copy :size="13" style="margin-right: 5px" />Dataview 查询
-        </el-button>
-        <el-button size="small" type="primary" :loading="downloading" @click="handleDownloadVault">
-          <Download :size="13" style="margin-right: 5px" />导出 Obsidian Vault (.zip)
+        <el-button type="primary" @click="router.push('/knowledge')">
+          双链知识库<ArrowRight :size="13" style="margin-left: 5px" />
         </el-button>
       </div>
     </header>
@@ -422,7 +157,22 @@ onBeforeUnmount(() => {
           </div>
           <div class="hero-title-row">
             <h2 class="archetype-title">{{ profile.archetype.title }}</h2>
-            <span class="readiness-pill num-tabular">学科就绪度 {{ profile.archetype.readinessIndex }} / 100</span>
+            <div class="readiness">
+              <svg class="readiness-ring" viewBox="0 0 44 44" aria-hidden="true">
+                <circle cx="22" cy="22" r="18" class="ring-track" />
+                <circle
+                  cx="22"
+                  cy="22"
+                  r="18"
+                  class="ring-fill"
+                  :stroke-dasharray="`${(profile.archetype.readinessIndex / 100) * 113} 113`"
+                />
+              </svg>
+              <div class="readiness-meta">
+                <span class="readiness-num num-tabular">{{ profile.archetype.readinessIndex }}</span>
+                <span class="readiness-label">学科就绪度 / 100</span>
+              </div>
+            </div>
           </div>
           <p class="archetype-tagline">{{ profile.archetype.tagline }}</p>
           <div class="advice-strip">
@@ -466,9 +216,9 @@ onBeforeUnmount(() => {
               <span class="stat-sub">今日待复习 {{ profile.stats.dueReviewCount }} 题</span>
             </div>
             <div class="stat-box">
-              <span class="stat-label">Obsidian 双链星图</span>
-              <strong class="stat-value">{{ vault?.totalFiles ?? 0 }} 篇</strong>
-              <span class="stat-sub">{{ vault?.totalWikilinks ?? 0 }} 条双链 · {{ userNotes.length }} 条批注</span>
+              <span class="stat-label">高杠杆提分靶点</span>
+              <strong class="stat-value">{{ leverageCount }} 个</strong>
+              <span class="stat-sub">周度攻坚已打卡 {{ completedCount }} / 7 天</span>
             </div>
           </div>
           <div v-if="profile.insight?.reviewRhythm" class="rhythm-card">
@@ -654,161 +404,6 @@ onBeforeUnmount(() => {
         </div>
       </section>
 
-      <!-- 五、Obsidian 第二大脑双向知识库工作室（目录树 / 星图预演 / 双向同步与批注回流） -->
-      <section v-if="vault" class="paper-card studio-section">
-        <div class="studio-head">
-          <div>
-            <div class="studio-eyebrow">
-              <FolderTree :size="13" />OBSIDIAN SECOND BRAIN VAULT STUDIO · 知阅 ↔ OBSIDIAN 真双向闭环
-            </div>
-            <h3 class="panel-title">Obsidian 双链知识库与星图工作室</h3>
-            <p class="panel-desc">
-              支持导出标准双链 ZIP、本地受控目录无损增量同步、Graph View 双链星图预演，以及把用户在 Obsidian 写的个人批注反向回流落库。
-            </p>
-          </div>
-          <div class="studio-actions">
-            <div class="studio-mode-tabs">
-              <button type="button" :class="{ active: studioTab === 'tree' }" @click="studioTab = 'tree'">
-                <FileText :size="13" />双链笔记预览
-              </button>
-              <button type="button" :class="{ active: studioTab === 'graph' }" @click="studioTab = 'graph'">
-                <Network :size="13" />双链星图预演
-              </button>
-              <button type="button" :class="{ active: studioTab === 'sync' }" @click="studioTab = 'sync'">
-                <FolderSync :size="13" />双向同步与回流 ({{ userNotes.length }})
-              </button>
-            </div>
-            <el-button size="small" type="primary" :loading="downloading" @click="handleDownloadVault">
-              <Download :size="13" style="margin-right: 5px" />下载 .zip
-            </el-button>
-          </div>
-        </div>
-
-        <!-- Studio Tab 1: 双链目录树 & 可跳转预览 -->
-        <div v-if="studioTab === 'tree'" class="studio-split">
-          <aside class="vault-tree">
-            <div v-for="[folder, list] in groupedFiles" :key="folder" class="tree-group">
-              <div class="tree-folder">{{ folder }} ({{ list.length }})</div>
-              <button
-                v-for="f in list"
-                :key="f.path"
-                type="button"
-                class="tree-file"
-                :class="{ active: activeFile?.path === f.path }"
-                @click="selectedPath = f.path"
-              >
-                <FileText :size="13" />
-                <span class="tree-file__name">{{ f.title }}.md</span>
-              </button>
-            </div>
-          </aside>
-
-          <div v-if="activeFile" class="vault-preview">
-            <div class="preview-bar">
-              <span class="preview-path">{{ activeFile.path }}</span>
-              <div class="preview-tags">
-                <span v-for="t in activeFile.tags" :key="t" class="tag-chip">#{{ t }}</span>
-              </div>
-            </div>
-            <div class="preview-body">
-              <div v-for="(segs, lIdx) in renderedLines" :key="lIdx" class="md-line">
-                <template v-for="(seg, sIdx) in segs" :key="sIdx">
-                  <button
-                    v-if="seg.type === 'wikilink'"
-                    type="button"
-                    class="wikilink-pill"
-                    @click="jumpToWikilink(seg.value)"
-                  >
-                    [[{{ seg.value }}]]
-                  </button>
-                  <span v-else>{{ seg.value }}</span>
-                </template>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Studio Tab 2: Obsidian 双链星图 Graph View 实景预演 -->
-        <div v-else-if="studioTab === 'graph'" class="graph-pane">
-          <div class="graph-banner num-tabular">
-            <span>
-              <Link2 :size="13" />当前星图包含 <strong>{{ vaultGraph?.stats.nodeCount ?? 0 }}</strong> 个原子节点、
-              <strong>{{ vaultGraph?.stats.edgeCount ?? 0 }}</strong> 条双链与先修关系边（支持拖拽缩放，点击任意节点打开原文）
-            </span>
-          </div>
-          <div ref="graphEl" class="obsidian-graph-canvas"></div>
-        </div>
-
-        <!-- Studio Tab 3: 本地受控 Vault 增量同步 + 用户批注反向回流 -->
-        <div v-else class="sync-grid">
-          <div class="sync-card">
-            <h4 class="sync-title">1. 本地受控 Vault 无损增量同步</h4>
-            <p class="sync-desc">
-              写入服务端隔离目录，已存在笔记自动提取并 100% 无损保留
-              <code>&lt;!-- zhiyue:user-notes-start --&gt;</code> 区间内的个人手写思考。
-            </p>
-            <div class="sync-input-row">
-              <input v-model="vaultDirName" type="text" class="sync-input" placeholder="Vault 目录名（如 ZhiYue-Vault）" />
-              <el-button type="primary" size="small" :loading="syncingLocal" @click="handleLocalSync">
-                <FolderSync :size="13" style="margin-right: 4px" />增量同步
-              </el-button>
-            </div>
-            <div v-if="syncResult" class="sync-stats num-tabular">
-              <div><strong>同步路径：</strong><code>{{ syncResult.vaultPath }}</code></div>
-              <div class="sync-badges">
-                <span class="s-badge">新建 {{ syncResult.created }}</span>
-                <span class="s-badge">更新 {{ syncResult.updated }}</span>
-                <span class="s-badge s-badge--jade">无损保留批注 {{ syncResult.preservedUserNotes }}</span>
-                <span class="s-badge">共 {{ syncResult.totalFiles }} 篇</span>
-              </div>
-            </div>
-
-            <div class="sync-divider"></div>
-            <h4 class="sync-title">2. 从 Obsidian 反向回流个人复盘批注</h4>
-            <p class="sync-desc">
-              上传你在 Obsidian 里编辑过的 <code>.md</code> 笔记，或直接补写复盘感悟；系统自动提取批注落库，下次导出自动回填！
-            </p>
-            <div class="backflow-form">
-              <div class="backflow-row">
-                <select v-model="noteDraftKey" class="sync-select">
-                  <option v-for="f in vault.files" :key="f.path" :value="f.path">{{ f.path }}</option>
-                </select>
-                <label class="upload-md-btn">
-                  <Upload :size="12" />导入 .md 文件
-                  <input type="file" accept=".md,.markdown,text/markdown" style="display: none" @change="handleUploadMdFile" />
-                </label>
-              </div>
-              <textarea
-                v-model="noteDraftText"
-                rows="3"
-                class="sync-textarea"
-                placeholder="写下你的避坑口诀或复盘总结（将写入 zhiyue:user-notes-start 保留区并反向同步至数据库）..."
-              ></textarea>
-              <el-button size="small" type="primary" :loading="importingNotes" @click="handleSaveBackNote">
-                保存批注并双向同步
-              </el-button>
-            </div>
-          </div>
-
-          <div class="sync-card">
-            <h4 class="sync-title">已反向回流归档的个人复盘笔记（{{ userNotes.length }}）</h4>
-            <p class="sync-desc">所有笔记受租户隔离保护，导出 ZIP 或增量同步时自动合入对应 Obsidian 卡片。</p>
-            <div v-if="userNotes.length" class="notes-feed">
-              <div v-for="n in userNotes" :key="n.id" class="note-item">
-                <div class="note-item__head">
-                  <strong>{{ n.title }}</strong>
-                  <span class="note-src">{{ n.source }}</span>
-                </div>
-                <div class="note-item__path">{{ n.noteKey }}</div>
-                <pre class="note-item__body">{{ n.content }}</pre>
-              </div>
-            </div>
-            <div v-else class="empty-note">
-              暂未导入个人 Obsidian 批注。在左侧写一句复盘总结或上传一个编辑过的 .md 即可体验真双向知识回流。
-            </div>
-          </div>
-        </div>
-      </section>
     </template>
 
     <AdaptiveQuizDrawer
@@ -854,7 +449,7 @@ onBeforeUnmount(() => {
   font-size: 10.5px;
   padding: 0 6px;
   border-radius: 4px;
-  background: rgba(79, 70, 229, 0.12);
+  background: rgba(23, 24, 26, 0.09);
 }
 
 .hero-title-row {
@@ -866,20 +461,56 @@ onBeforeUnmount(() => {
 
 .archetype-title {
   margin: 0;
-  font-size: 22px;
-  font-weight: 700;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 600;
   color: var(--ink-primary);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
 
-.readiness-pill {
-  padding: 3px 10px;
-  border-radius: 6px;
-  background: var(--bg-surface-muted);
-  border: 1px solid var(--border-hairline);
-  font-size: 12px;
+.readiness {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.readiness-ring {
+  width: 42px;
+  height: 42px;
+  transform: rotate(-90deg);
+}
+
+.ring-track {
+  fill: none;
+  stroke: var(--bg-surface-inset);
+  stroke-width: 3;
+}
+
+.ring-fill {
+  fill: none;
+  stroke: var(--ink-primary);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.45s ease;
+}
+
+.readiness-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.readiness-num {
+  font-family: var(--font-serif);
+  font-size: 19px;
   font-weight: 600;
-  color: var(--ink-secondary);
+  line-height: 1.1;
+  color: var(--ink-primary);
+}
+
+.readiness-label {
+  font-size: 10.5px;
+  color: var(--ink-subtle);
 }
 
 .archetype-tagline {
@@ -893,13 +524,11 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  padding: 10px 12px;
-  border-radius: var(--radius-md);
-  background: var(--bg-canvas);
-  border: 1px solid var(--border-hairline);
+  padding: 2px 0 2px 12px;
+  border-left: 2.5px solid var(--ink-primary);
   font-size: 13px;
   color: var(--ink-primary);
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
 .advice-strip__icon {
@@ -909,17 +538,23 @@ onBeforeUnmount(() => {
 }
 
 .structured-insights {
-  margin-top: 12px;
+  margin-top: 14px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: 0;
+  border-top: 1px solid var(--border-strong);
 }
 
 .s-insight {
-  padding: 9px 10px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-hairline);
-  background: var(--bg-surface);
+  padding: 12px 16px 4px 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.s-insight + .s-insight {
+  padding-left: 16px;
+  border-left: 1px solid var(--border-hairline);
 }
 
 .s-insight__head {
@@ -976,14 +611,18 @@ onBeforeUnmount(() => {
 .hero-stats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 0;
+  border-top: 1px solid var(--border-strong);
+  border-left: 1px solid var(--border-hairline);
 }
 
 .stat-box {
-  padding: 11px 13px;
-  border-radius: var(--radius-md);
-  background: var(--bg-canvas);
-  border: 1px solid var(--border-hairline);
+  padding: 12px 14px;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
   display: flex;
   flex-direction: column;
   gap: 3px;
@@ -1006,10 +645,10 @@ onBeforeUnmount(() => {
 }
 
 .rhythm-card {
-  padding: 10px 12px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--jade-border);
-  background: var(--jade-soft);
+  padding: 2px 0 2px 12px;
+  border-top: none;
+  border-left: 2.5px solid var(--jade);
+  background: transparent;
 }
 
 .rhythm-label {
@@ -1373,381 +1012,6 @@ onBeforeUnmount(() => {
   color: var(--jade);
 }
 
-.studio-section {
-  padding: 20px 22px;
-}
-
-.studio-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-bottom: 16px;
-}
-
-.studio-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--accent-indigo);
-  margin-bottom: 4px;
-}
-
-.studio-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.studio-mode-tabs {
-  display: inline-flex;
-  padding: 3px;
-  border-radius: 8px;
-  background: var(--bg-surface-muted);
-  border: 1px solid var(--border-hairline);
-}
-
-.studio-mode-tabs button {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  border: none;
-  background: transparent;
-  padding: 5px 10px;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--ink-muted);
-  cursor: pointer;
-}
-
-.studio-mode-tabs button.active {
-  background: var(--bg-surface);
-  color: var(--ink-primary);
-  box-shadow: var(--shadow-xs);
-}
-
-.studio-split {
-  display: grid;
-  grid-template-columns: 270px minmax(0, 1fr);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  min-height: 390px;
-}
-
-.vault-tree {
-  background: var(--bg-canvas);
-  border-right: 1px solid var(--border-hairline);
-  padding: 12px 10px;
-  overflow-y: auto;
-  max-height: 460px;
-}
-
-.tree-group {
-  margin-bottom: 12px;
-}
-
-.tree-folder {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--ink-muted);
-  padding: 2px 8px 6px;
-}
-
-.tree-file {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 8px;
-  border: none;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--ink-secondary);
-  font-size: 12px;
-  text-align: left;
-  cursor: pointer;
-}
-
-.tree-file:hover {
-  background: var(--bg-sidebar-hover);
-}
-
-.tree-file.active {
-  background: var(--bg-surface);
-  color: var(--ink-primary);
-  font-weight: 600;
-  box-shadow: var(--shadow-xs);
-}
-
-.tree-file__name {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.vault-preview {
-  display: flex;
-  flex-direction: column;
-  background: var(--bg-surface);
-  min-width: 0;
-}
-
-.preview-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--border-hairline);
-  background: var(--bg-canvas);
-  flex-wrap: wrap;
-}
-
-.preview-path {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--ink-primary);
-}
-
-.preview-tags {
-  display: flex;
-  gap: 5px;
-  flex-wrap: wrap;
-}
-
-.tag-chip {
-  font-size: 11px;
-  font-family: var(--font-mono);
-  padding: 1px 7px;
-  border-radius: 999px;
-  background: var(--bg-surface-muted);
-  color: var(--ink-secondary);
-}
-
-.preview-body {
-  padding: 14px 16px;
-  font-family: var(--font-mono);
-  font-size: 12.2px;
-  line-height: 1.65;
-  color: var(--ink-secondary);
-  overflow: auto;
-  max-height: 410px;
-}
-
-.md-line {
-  white-space: pre-wrap;
-  word-break: break-word;
-  min-height: 1.4em;
-}
-
-.wikilink-pill {
-  display: inline;
-  padding: 0 5px;
-  margin: 0 1px;
-  border: 1px solid var(--accent-indigo-border);
-  border-radius: 4px;
-  background: var(--brand-indigo-soft);
-  color: var(--accent-indigo);
-  font-family: var(--font-mono);
-  font-size: 11.8px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.graph-pane {
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  background: var(--bg-surface);
-}
-
-.graph-banner {
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--border-hairline);
-  background: var(--bg-canvas);
-  font-size: 12.2px;
-  color: var(--ink-secondary);
-}
-
-.graph-banner span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.obsidian-graph-canvas {
-  width: 100%;
-  height: 420px;
-}
-
-.sync-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.sync-card {
-  padding: 16px 18px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-hairline);
-  background: var(--bg-canvas);
-}
-
-.sync-title {
-  margin: 0 0 6px;
-  font-size: 13.5px;
-  font-weight: 650;
-  color: var(--ink-primary);
-}
-
-.sync-desc {
-  margin: 0 0 10px;
-  font-size: 12px;
-  color: var(--ink-muted);
-  line-height: 1.55;
-}
-
-.sync-input-row,
-.backflow-row {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
-
-.sync-input,
-.sync-select {
-  flex: 1;
-  min-width: 0;
-  height: 32px;
-  padding: 0 10px;
-  border-radius: 6px;
-  border: 1px solid var(--border-strong);
-  background: var(--bg-surface);
-  font-size: 12.5px;
-  color: var(--ink-primary);
-}
-
-.sync-stats {
-  margin-top: 10px;
-  padding: 10px 12px;
-  border-radius: 6px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
-  font-size: 12px;
-}
-
-.sync-badges {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin-top: 6px;
-}
-
-.s-badge {
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--bg-surface-muted);
-  font-size: 11.5px;
-  font-weight: 600;
-}
-
-.s-badge--jade {
-  background: var(--jade-soft);
-  color: var(--jade);
-}
-
-.sync-divider {
-  height: 1px;
-  background: var(--border-hairline);
-  margin: 14px 0;
-}
-
-.backflow-form {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.upload-md-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 0 10px;
-  height: 32px;
-  border-radius: 6px;
-  border: 1px solid var(--border-strong);
-  background: var(--bg-surface);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--ink-secondary);
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.sync-textarea {
-  width: 100%;
-  border-radius: 6px;
-  border: 1px solid var(--border-strong);
-  padding: 8px 10px;
-  font-family: var(--font-sans);
-  font-size: 12.5px;
-  background: var(--bg-surface);
-  color: var(--ink-primary);
-  resize: vertical;
-}
-
-.notes-feed {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  max-height: 360px;
-  overflow-y: auto;
-}
-
-.note-item {
-  padding: 10px 12px;
-  border-radius: 6px;
-  border: 1px solid var(--border-hairline);
-  background: var(--bg-surface);
-}
-
-.note-item__head {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12.5px;
-  color: var(--ink-primary);
-}
-
-.note-src {
-  font-size: 11px;
-  font-family: var(--font-mono);
-  color: var(--accent-indigo);
-}
-
-.note-item__path {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--ink-muted);
-  margin: 2px 0 6px;
-}
-
-.note-item__body {
-  margin: 0;
-  white-space: pre-wrap;
-  font-family: var(--font-sans);
-  font-size: 12.2px;
-  color: var(--ink-secondary);
-  line-height: 1.55;
-}
-
 .empty-note {
   font-size: 13px;
   color: var(--ink-muted);
@@ -1757,15 +1021,8 @@ onBeforeUnmount(() => {
 @media (max-width: 1080px) {
   .hero-card,
   .analytics-grid,
-  .studio-split,
-  .sync-grid,
   .structured-insights {
     grid-template-columns: 1fr;
-  }
-  .vault-tree {
-    border-right: none;
-    border-bottom: 1px solid var(--border-hairline);
-    max-height: 220px;
   }
 }
 </style>

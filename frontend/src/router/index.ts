@@ -26,7 +26,8 @@ const router = createRouter({
         { path: 'task/:id', name: 'task-detail', component: () => import('@/views/task/TaskDetailView.vue') },
         { path: 'review', name: 'review', component: () => import('@/views/review/ReviewView.vue') },
         { path: 'history', name: 'history', component: () => import('@/views/history/HistoryView.vue') },
-        { path: 'profile', name: 'profile', component: () => import('@/views/profile/ProfileView.vue') }
+        { path: 'profile', name: 'profile', component: () => import('@/views/profile/ProfileView.vue') },
+        { path: 'knowledge', name: 'knowledge', component: () => import('@/views/knowledge/KnowledgeView.vue') }
       ]
     }
   ]

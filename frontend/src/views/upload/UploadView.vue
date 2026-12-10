@@ -125,7 +125,7 @@ onBeforeUnmount(() => {
   <div class="page-container">
     <header class="page-header">
       <div>
-        <div class="page-header__eyebrow">PAPER INGESTION · ASYNC PIPELINE</div>
+        <div class="page-header__eyebrow">试卷入库 · 异步解析</div>
         <h1 class="page-header__title">上传试卷与 8 态智能解析</h1>
         <p class="page-header__subtitle">
           支持 JPG / PNG / PDF（≤ 20 MB，PDF ≤ 50 页），自动剥离 EXIF 并对页眉姓名与密封线执行 OpenCV 脱敏。
@@ -199,7 +199,7 @@ onBeforeUnmount(() => {
       <section class="paper-card status-card">
         <div class="status-head">
           <div>
-            <div class="status-kicker">ASYNC STATE MACHINE</div>
+            <div class="status-kicker">异步解析状态</div>
             <h2 class="editorial-title status-title">全链路可观测状态机</h2>
           </div>
           <span
@@ -368,7 +368,7 @@ onBeforeUnmount(() => {
 .status-kicker {
   font-family: var(--font-mono);
   font-size: 10.5px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.04em;
   color: var(--ink-subtle);
 }
 

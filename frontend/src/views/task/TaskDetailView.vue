@@ -406,7 +406,7 @@ onBeforeUnmount(() => {
     <header v-if="task" class="page-header task-header">
       <div class="task-header__main">
         <div class="page-header__eyebrow num-tabular">
-          {{ task.subjectName || subjectStore.getSubjectName(task.subject) }} · {{ task.taskNo }} · TRACE {{ task.traceId }} · {{ analysis?.model || 'DeepSeek Guard' }}
+          {{ task.subjectName || subjectStore.getSubjectName(task.subject) }} · {{ task.taskNo }} · 追踪号 {{ task.traceId }} · {{ analysis?.model || 'DeepSeek Guard' }}
         </div>
         <h1 class="page-header__title">{{ task.fileName }}</h1>
         <p class="page-header__subtitle">{{ analysis?.summary }}</p>

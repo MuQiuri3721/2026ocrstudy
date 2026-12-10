@@ -1,0 +1,1963 @@
+﻿<script setup lang="ts">
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { toast } from 'vue-sonner'
+import {
+  ChevronRight,
+  Clock3,
+  Copy,
+  Crosshair,
+  Download,
+  FileText,
+  FolderSync,
+  FolderTree,
+  GitBranch,
+  Network,
+  PlayCircle,
+  Search,
+  Upload
+} from 'lucide-vue-next'
+import echarts, { type EChartsType } from '@/utils/echarts'
+import { api } from '@/api/client'
+import { useSubjectStore } from '@/stores/subject'
+import { triggerBlobDownload } from '@/utils/obsidianVault'
+import { inlineToText, parseMarkdown, pickFrontmatter, type InlineSeg } from '@/utils/markdownBlocks'
+import { renderLatex } from '@/utils/mathRender'
+import MarkdownInline from '@/components/MarkdownInline.vue'
+import PrerequisiteGraph from '@/components/PrerequisiteGraph.vue'
+import { defineAsyncComponent } from 'vue'
+import type { PrerequisiteGraph as PrereqGraphData } from '@/types/domain'
+
+const AdaptiveQuizDrawer = defineAsyncComponent(() => import('@/components/AdaptiveQuizDrawer.vue'))
+
+const route = useRoute()
+const router = useRouter()
+import type {
+  ObsidianGraphResponse,
+  ObsidianLocalSyncResponse,
+  ObsidianVaultFile,
+  ObsidianVaultPreview,
+  UserStudyNoteItem
+} from '@/types/domain'
+
+const subjectStore = useSubjectStore()
+
+const loading = ref(true)
+const downloading = ref(false)
+const syncingLocal = ref(false)
+const importingNotes = ref(false)
+
+const vault = ref<ObsidianVaultPreview | null>(null)
+const vaultGraph = ref<ObsidianGraphResponse | null>(null)
+const userNotes = ref<UserStudyNoteItem[]>([])
+const syncResult = ref<ObsidianLocalSyncResponse | null>(null)
+
+const studioTab = ref<'tree' | 'graph' | 'sync'>('tree')
+const selectedPath = ref('')
+const fileQuery = ref('')
+const vaultDirName = ref('ZhiYue-Vault')
+const noteDraftKey = ref('')
+const noteDraftText = ref('')
+
+const graphEl = ref<HTMLDivElement | null>(null)
+let graphChart: EChartsType | null = null
+let resizeObserver: ResizeObserver | null = null
+
+const GRAPH_CATEGORIES = [
+  { key: 'moc', name: '00-MOC 总图', color: '#18181B' },
+  { key: 'exam', name: '01-试卷归档', color: '#2C2C2F' },
+  { key: 'mistake', name: '02-错题原子卡', color: '#B42318' },
+  { key: 'kp', name: '03-知识点星图', color: '#067647' },
+  { key: 'profile', name: '04-个人画像', color: '#B54708' }
+]
+
+const activeFile = computed<ObsidianVaultFile | null>(() => {
+  if (!vault.value?.files.length) return null
+  return vault.value.files.find((f) => f.path === selectedPath.value) || vault.value.files[0]
+})
+
+const groupedFiles = computed(() => {
+  const q = fileQuery.value.trim().toLowerCase()
+  const map = new Map<string, ObsidianVaultFile[]>()
+  for (const f of vault.value?.files || []) {
+    if (q && !`${f.title}${f.path}${f.tags.join(' ')}`.toLowerCase().includes(q)) continue
+    const list = map.get(f.folder) || []
+    list.push(f)
+    map.set(f.folder, list)
+  }
+  return Array.from(map.entries())
+})
+
+const filteredCount = computed(() => groupedFiles.value.reduce((s, [, list]) => s + list.length, 0))
+
+/** 目录默认只展开当前阅读文件所在分组，搜索时全部展开，避免一屏 35 条把人看晕 */
+const folderState = ref<Record<string, boolean>>({})
+
+function isFolderOpen(folder: string): boolean {
+  if (fileQuery.value.trim()) return true
+  const explicit = folderState.value[folder]
+  if (explicit !== undefined) return explicit
+  return folder === activeFile.value?.folder
+}
+
+function toggleFolder(folder: string) {
+  folderState.value = { ...folderState.value, [folder]: !isFolderOpen(folder) }
+}
+
+/** 去掉 TSK-20261210-0104- 这类任务前缀，只留学生看得懂的考点名 */
+function displayTitle(title: string): string {
+  const clean = title.replace(/^TSK-\d{8}-\d{4}-/, '')
+  const sep = clean.lastIndexOf(' · ')
+  return sep >= 0 ? clean.slice(sep + 3) : clean
+}
+
+const linkDensity = computed(() => {
+  const files = vault.value?.totalFiles || 0
+  if (!files) return '0.0'
+  return ((vault.value?.totalWikilinks || 0) / files).toFixed(1)
+})
+
+const parsed = computed(() => parseMarkdown(activeFile.value?.content || ''))
+const blocks = computed(() => parsed.value.blocks)
+const outline = computed(() => parsed.value.outline)
+
+/**
+ * 原文里的「我的复盘批注（增量同步保留区）」由下方的就地批注编辑器接管，
+ * 这里把这段占位标题与空内容从正文里剔掉，避免出现两个同名小节。
+ */
+const displayBlocks = computed(() => {
+  const list = blocks.value
+  const idx = list.findIndex((b) => b.type === 'heading' && inlineToText(b.inlines).includes('复盘批注'))
+  if (idx < 0) return list
+  const head = list[idx]
+  if (head.type !== 'heading') return list
+  let end = list.length
+  for (let i = idx + 1; i < list.length; i += 1) {
+    const b = list[i]
+    if (b.type === 'heading' && b.level <= head.level) {
+      end = i
+      break
+    }
+  }
+  return [...list.slice(0, idx), ...list.slice(end)]
+})
+
+const displayOutline = computed(() => outline.value.filter((o) => !o.text.includes('复盘批注')))
+const rawFrontmatter = computed(() => pickFrontmatter(blocks.value))
+const frontmatter = computed(() => ({
+  tags: rawFrontmatter.value.tags,
+  meta: rawFrontmatter.value.meta.map((m) =>
+    m.key === 'subject'
+      ? { ...m, value: m.value === 'all' ? '全学科' : subjectStore.getSubjectName(m.value) }
+      : m
+  )
+}))
+
+function rawMeta(key: string): string {
+  return rawFrontmatter.value.entries.find((e) => e.key === key)?.value || ''
+}
+
+const docKind = computed(() => rawMeta('type'))
+const isMistakeCard = computed(() => docKind.value === 'mistake-card')
+
+/** 从双链里抽出形如 PHY-MAG-04 的考点编码 */
+const kpCode = computed(() => {
+  for (const b of blocks.value) {
+    const groups: InlineSeg[][] = []
+    if ('inlines' in b) groups.push(b.inlines)
+    if (b.type === 'list') groups.push(...b.items)
+    if (b.type === 'callout') {
+      groups.push(b.title, ...b.lines)
+    }
+    for (const g of groups) {
+      for (const s of g) {
+        if (s.type !== 'wikilink') continue
+        const hit = /^([A-Z]{2,4}-[A-Z0-9]{2,6}-\d{2})-/.exec(s.value)
+        if (hit) return hit[1]
+      }
+    }
+  }
+  return ''
+})
+
+const previewBodyRef = ref<HTMLElement | null>(null)
+
+function scrollToAnchor(anchor: string) {
+  const host = previewBodyRef.value
+  if (!host) return
+  const el = host.querySelector<HTMLElement>(`#${anchor}`)
+  el?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
+// —— 笔记动作条：把“读完”接到“练起来” ——
+const reviewBusy = ref(false)
+const quizOpen = ref(false)
+const kpGraphOpen = ref(false)
+const kpGraphLoading = ref(false)
+const kpGraph = ref<PrereqGraphData | null>(null)
+const kpGraphTitle = ref('')
+
+function extractAdvice(): string {
+  const text = activeFile.value?.content || ''
+  const hit = /诊断建议[：:]\s*(.+)/.exec(text)
+  return hit ? hit[1].trim() : '结合双校验归因与课标知识卡片复盘本题关键步骤。'
+}
+
+async function handleEnqueueReview() {
+  reviewBusy.value = true
+  try {
+    const taskNo = rawMeta('task_no')
+    const qid = rawMeta('qid')
+    if (!taskNo || !qid) {
+      toast.warning('这张卡片没有关联到具体题目，暂时无法加入复习')
+      return
+    }
+    const tasks = await api.listTasks()
+    const task = tasks.find((t) => t.taskNo === taskNo)
+    if (!task) {
+      toast.warning('没有找到这张卡片对应的试卷')
+      return
+    }
+    const questions = await api.getTaskQuestions(task.id)
+    const question = questions.find((q) => String(q.qid) === String(qid))
+    if (!question) {
+      toast.warning('这张卡片对应的题目已被重新解析')
+      return
+    }
+    const res = await api.enqueueReviewFromQuestion(
+      question,
+      task.fileName,
+      rawMeta('error_type'),
+      extractAdvice(),
+      []
+    )
+    toast.success(
+      res.added ? `已加入今日复习队列（当前待复习 ${res.totalDue} 题）` : '这道题已经在今日复习队列里了'
+    )
+  } catch (err) {
+    toast.error(err instanceof Error ? err.message : '加入复习失败')
+  } finally {
+    reviewBusy.value = false
+  }
+}
+
+async function handleLocateTask() {
+  const taskNo = rawMeta('task_no')
+  if (!taskNo) {
+    router.push('/task/latest')
+    return
+  }
+  try {
+    const tasks = await api.listTasks()
+    const task = tasks.find((t) => t.taskNo === taskNo)
+    router.push(task ? `/task/${task.id}` : '/task/latest')
+  } catch {
+    router.push('/task/latest')
+  }
+}
+
+async function handleOpenKpGraph() {
+  const code = kpCode.value
+  if (!code) {
+    toast.info('这张卡片里没有可识别的考点编码')
+    return
+  }
+  kpGraphTitle.value = `${code} 先修根因链`
+  kpGraphOpen.value = true
+  kpGraphLoading.value = true
+  try {
+    kpGraph.value = await api.getKpPrerequisites(code)
+  } catch (err) {
+    toast.error(err instanceof Error ? err.message : '先修链加载失败')
+  } finally {
+    kpGraphLoading.value = false
+  }
+}
+
+function applyRouteFile() {
+  const target = typeof route.query.file === 'string' ? route.query.file : ''
+  if (!target) return
+  if (vault.value?.files.some((f) => f.path === target)) {
+    selectedPath.value = target
+    studioTab.value = 'tree'
+  }
+}
+
+// —— 就地写复盘批注并回流，不用再切到同步页 ——
+/** 历史批注里可能带着模板标题，展示前先剥掉 */
+function stripNoteHeading(raw: string): string {
+  return raw.replace(/^\s*##\s*我的复盘批注[^\n]*\n?/, '').trim()
+}
+
+const currentNotes = computed(() =>
+  userNotes.value
+    .filter((n) => n.noteKey === activeFile.value?.path)
+    .map((n) => ({ ...n, content: stripNoteHeading(n.content) }))
+)
+const noteDraft = ref('')
+const editingNote = ref(false)
+const noteSaving = ref(false)
+
+function startEditNote() {
+  noteDraft.value = currentNotes.value[0]?.content || ''
+  editingNote.value = true
+}
+
+async function handleSaveInlineNote() {
+  if (!activeFile.value) return
+  const text = noteDraft.value.trim()
+  if (!text) {
+    toast.warning('先写一句复盘再保存')
+    return
+  }
+  noteSaving.value = true
+  try {
+    const wrapped = `<!-- zhiyue:user-notes-start -->\n${text}\n<!-- zhiyue:user-notes-end -->`
+    const res = await api.importObsidianNotes([{ path: activeFile.value.path, content: wrapped }])
+    userNotes.value = res.notes || (await api.listUserNotes())
+    editingNote.value = false
+    noteDraft.value = ''
+    toast.success('批注已回流落库，下次导出 Vault 会自动带上')
+  } catch (err) {
+    toast.error(err instanceof Error ? err.message : '保存批注失败')
+  } finally {
+    noteSaving.value = false
+  }
+}
+
+watch(
+  () => activeFile.value?.path,
+  () => {
+    editingNote.value = false
+    noteDraft.value = ''
+  }
+)
+
+function jumpToWikilink(targetTitle: string) {
+  const hit = vault.value?.files.find((f) => f.title === targetTitle || f.path.endsWith(`/${targetTitle}.md`))
+  if (hit) {
+    selectedPath.value = hit.path
+    studioTab.value = 'tree'
+    toast.success(`已沿双链跳转至 [[${targetTitle}]]`)
+  } else {
+    toast.info(`[[${targetTitle}]] 将在导出到 Obsidian Vault 后自动建立关联节点`)
+  }
+}
+
+function renderGraph() {
+  if (!graphEl.value || !vaultGraph.value) return
+  if (!graphChart) {
+    graphChart = echarts.init(graphEl.value, undefined, { renderer: 'canvas' })
+    graphChart.on('click', (params: { dataType?: string; data?: unknown }) => {
+      const node = (params?.data ?? null) as { path?: string; name?: string } | null
+      if (node?.path) {
+        selectedPath.value = node.path
+        studioTab.value = 'tree'
+        toast.info(`已打开星图节点：${node.name || ''}`)
+      }
+    })
+  }
+  const catOrder = GRAPH_CATEGORIES
+  const catIndex = new Map(catOrder.map((c, i) => [c.key, i]))
+  const degree = new Map<string, number>()
+  for (const e of vaultGraph.value.edges) {
+    degree.set(e.source, (degree.get(e.source) || 0) + 1)
+    degree.set(e.target, (degree.get(e.target) || 0) + 1)
+  }
+  const nodes = vaultGraph.value.nodes.map((n) => {
+    const normType = n.type === 'knowledge' ? 'kp' : n.type
+    const idx = catIndex.get(normType) ?? 3
+    const cfg = catOrder[idx]
+    const deg = degree.get(n.id) || 0
+    return {
+      id: n.id,
+      name: n.label,
+      path: n.path,
+      category: idx,
+      value: deg,
+      symbolSize: Math.min(30, 9 + deg * 2.2),
+      // 只在枢纽节点常显标签，其余靠悬停，避免标签糊成一团
+      label: { show: deg >= 3 },
+      itemStyle: { color: cfg.color, borderColor: '#FFFFFF', borderWidth: 1.5 }
+    }
+  })
+  const links = vaultGraph.value.edges.map((e) => ({
+    source: e.source,
+    target: e.target,
+    lineStyle: {
+      color: e.relation === 'prerequisite' ? '#2C2C2F' : '#A3A29C',
+      width: e.relation === 'prerequisite' ? 1.8 : 1,
+      curveness: 0.12
+    }
+  }))
+
+  graphChart.setOption(
+    {
+      animationDuration: 420,
+      tooltip: {
+        backgroundColor: '#18181B',
+        borderWidth: 0,
+        textStyle: { color: '#FAFAFA', fontSize: 12 },
+        formatter: (p: { dataType: string; name?: string; data?: { path?: string } }) =>
+          p.dataType === 'node' ? `<strong>${p.name}</strong><br/>${p.data?.path || ''}（点击打开）` : ''
+      },
+      // 图例移到页头（见 graph-hint），画布内不再占位，避免节点压住图例
+      series: [
+        {
+          type: 'graph',
+          layout: 'force',
+          roam: true,
+          draggable: true,
+          zoom: 1.02,
+          center: ['50%', '50%'],
+          categories: catOrder.map((c) => ({ name: c.name, itemStyle: { color: c.color } })),
+          label: { position: 'bottom', fontSize: 10, color: '#4A4A4C', distance: 3 },
+          labelLayout: { hideOverlap: true },
+          emphasis: {
+            focus: 'adjacency',
+            label: { show: true, fontWeight: 600 },
+            lineStyle: { width: 2.4, opacity: 1 }
+          },
+          blur: { itemStyle: { opacity: 0.2 }, label: { opacity: 0.25 } },
+          edgeSymbol: ['none', 'arrow'],
+          edgeSymbolSize: [0, 4],
+          force: { repulsion: 620, edgeLength: [70, 160], gravity: 0.05 },
+          data: nodes,
+          links
+        }
+      ]
+    },
+    true
+  )
+}
+
+function switchTab(tab: 'tree' | 'graph' | 'sync') {
+  studioTab.value = tab
+  if (tab === 'graph') nextTick(() => renderGraph())
+}
+
+async function loadAll() {
+  loading.value = true
+  try {
+    const sub = subjectStore.activeSubject
+    const [v, g, notes] = await Promise.all([
+      api.getObsidianPreview(sub),
+      api.getObsidianGraph(sub).catch(() => null),
+      api.listUserNotes().catch(() => [])
+    ])
+    vault.value = v
+    vaultGraph.value = g
+    userNotes.value = notes
+    if (v.files.length && !selectedPath.value) selectedPath.value = v.files[0].path
+    if (v.files.length) noteDraftKey.value = v.files[0].path
+    applyRouteFile()
+    await nextTick()
+    if (studioTab.value === 'graph') renderGraph()
+  } catch (err) {
+    toast.error(err instanceof Error ? err.message : '加载双链知识库失败')
+  } finally {
+    loading.value = false
+  }
+}
+
+async function handleDownloadVault() {
+  downloading.value = true
+  try {
+    const blob = await api.downloadObsidianVault(subjectStore.activeSubject)
+    const name = `${vault.value?.vaultName || 'ZhiYue-Obsidian-Vault'}.zip`
+    triggerBlobDownload(name, blob)
+    toast.success(`已导出双链知识库包（${vault.value?.totalFiles ?? 0} 篇 · ${vault.value?.totalWikilinks ?? 0} 条双链）`)
+  } catch (err) {
+    toast.error(err instanceof Error ? err.message : 'Vault 打包下载失败')
+  } finally {
+    downloading.value = false
+  }
+}
+
+async function handleLocalSync() {
+  const dir = vaultDirName.value.trim()
+  if (!dir) {
+    toast.warning('请输入本地 Vault 目录名')
+    return
+  }
+  syncingLocal.value = true
+  try {
+    const res = await api.syncObsidianLocal(dir, subjectStore.activeSubject)
+    syncResult.value = res
+    toast.success(`增量同步完成：新建 ${res.created} · 更新 ${res.updated} · 保留批注 ${res.preservedUserNotes}`)
+  } catch (err) {
+    toast.error(err instanceof Error ? err.message : '本地增量同步失败')
+  } finally {
+    syncingLocal.value = false
+  }
+}
+
+async function handleSaveBackNote() {
+  if (!noteDraftKey.value || !noteDraftText.value.trim()) {
+    toast.warning('请选择关联笔记并填写你的复盘批注')
+    return
+  }
+  importingNotes.value = true
+  try {
+    const wrapped = `<!-- zhiyue:user-notes-start -->\n## 我的复盘批注\n${noteDraftText.value.trim()}\n<!-- zhiyue:user-notes-end -->`
+    const res = await api.importObsidianNotes([{ path: noteDraftKey.value, content: wrapped }])
+    userNotes.value = res.notes || (await api.listUserNotes())
+    noteDraftText.value = ''
+    toast.success(`已回流 ${res.imported} 条批注，下次导出自动保留`)
+    vault.value = await api.getObsidianPreview(subjectStore.activeSubject)
+  } catch (err) {
+    toast.error(err instanceof Error ? err.message : '反向回流批注失败')
+  } finally {
+    importingNotes.value = false
+  }
+}
+
+async function handleUploadMdFile(ev: Event) {
+  const input = ev.target as HTMLInputElement
+  const file = input.files?.[0]
+  if (!file) return
+  try {
+    const text = await file.text()
+    const res = await api.importObsidianNotes([{ path: `02-错题原子卡/${file.name}`, content: text }])
+    userNotes.value = res.notes || (await api.listUserNotes())
+    toast.success(`已从 ${file.name} 提取并回流 ${res.imported} 条批注`)
+    vault.value = await api.getObsidianPreview(subjectStore.activeSubject)
+  } catch (err) {
+    toast.error(err instanceof Error ? err.message : '读取 Markdown 文件失败')
+  } finally {
+    input.value = ''
+  }
+}
+
+async function copyDataviewSnippet() {
+  const snippet = [
+    '```dataview',
+    'TABLE subject AS "学科", error_type AS "错因", mark AS "批改"',
+    'FROM #zhiyue/mistake',
+    'SORT file.mtime DESC',
+    '```'
+  ].join('\n')
+  try {
+    await navigator.clipboard.writeText(snippet)
+    toast.success('Obsidian Dataview 动态错题查询块已复制')
+  } catch {
+    toast.info('请在 00-MOC/知阅学习地图.md 预览区直接复制')
+  }
+}
+
+watch(
+  () => subjectStore.activeSubject,
+  () => {
+    selectedPath.value = ''
+    loadAll()
+  }
+)
+
+watch(() => route.query.file, applyRouteFile)
+
+onMounted(async () => {
+  await loadAll()
+  if (graphEl.value) {
+    resizeObserver = new ResizeObserver(() => graphChart?.resize())
+    resizeObserver.observe(graphEl.value)
+  }
+})
+
+onBeforeUnmount(() => {
+  resizeObserver?.disconnect()
+  resizeObserver = null
+  graphChart?.dispose()
+  graphChart = null
+})
+</script>
+
+<template>
+  <div class="page-container" v-loading="loading">
+    <header class="page-header">
+      <div>
+        <div class="page-header__eyebrow">知识库 · {{ subjectStore.activeLabel }}</div>
+        <h1 class="page-header__title">双链知识库与学科知识包</h1>
+        <p class="page-header__subtitle">
+          错题原子卡、考点星图与先修关系统一沉淀为 Obsidian 双链笔记，可整包导出、本地增量同步，并把个人批注反向回流落库。
+        </p>
+      </div>
+      <div class="header-actions">
+        <el-button @click="copyDataviewSnippet">
+          <Copy :size="13" style="margin-right: 5px" />Dataview 查询
+        </el-button>
+        <el-button type="primary" :loading="downloading" @click="handleDownloadVault">
+          <Download :size="13" style="margin-right: 5px" />导出 Vault (.zip)
+        </el-button>
+      </div>
+    </header>
+
+    <section v-if="vault" class="vault-strip num-tabular">
+      <div class="vault-cell">
+        <div class="vault-label"><span class="vault-no">01</span>笔记文件</div>
+        <div class="vault-val">{{ vault.totalFiles }}<span class="vault-unit">篇</span></div>
+        <div class="vault-foot">{{ groupedFiles.length }} 个目录分组</div>
+      </div>
+      <div class="vault-cell">
+        <div class="vault-label"><span class="vault-no">02</span>双向链接</div>
+        <div class="vault-val">{{ vault.totalWikilinks }}<span class="vault-unit">条</span></div>
+        <div class="vault-foot">平均每篇 {{ linkDensity }} 条出链</div>
+      </div>
+      <div class="vault-cell">
+        <div class="vault-label"><span class="vault-no">03</span>批注回流</div>
+        <div class="vault-val">{{ userNotes.length }}<span class="vault-unit">条</span></div>
+        <div class="vault-foot">个人复盘批注已入库</div>
+      </div>
+      <div class="vault-cell">
+        <div class="vault-label"><span class="vault-no">04</span>知识包</div>
+        <div class="vault-val">{{ subjectStore.packs.length }}<span class="vault-unit">个</span></div>
+        <div class="vault-foot">当前视角 {{ subjectStore.activeLabel }}</div>
+      </div>
+    </section>
+
+    <section class="studio">
+      <div class="studio-head">
+        <div class="studio-tabs">
+          <button type="button" :class="{ active: studioTab === 'tree' }" @click="switchTab('tree')">
+            <FileText :size="13" />笔记与双链
+          </button>
+          <button type="button" :class="{ active: studioTab === 'graph' }" @click="switchTab('graph')">
+            <Network :size="13" />知识星图
+          </button>
+          <button type="button" :class="{ active: studioTab === 'sync' }" @click="switchTab('sync')">
+            <FolderSync :size="13" />同步与回流 ({{ userNotes.length }})
+          </button>
+        </div>
+        <div v-if="studioTab === 'tree'" class="file-search">
+          <Search :size="13" />
+          <input v-model="fileQuery" type="text" placeholder="搜索笔记标题、路径或标签" />
+          <span class="file-search__count num-tabular">{{ filteredCount }}</span>
+        </div>
+        <div v-else-if="studioTab === 'graph'" class="graph-hint">
+          <span class="num-tabular">{{ vaultGraph?.stats.nodeCount ?? 0 }} 节点 · {{ vaultGraph?.stats.edgeCount ?? 0 }} 条边</span>
+          <span class="hint-sep">·</span>
+          <span v-for="c in GRAPH_CATEGORIES" :key="c.key" class="cat-chip">
+            <i class="cat-dot" :style="{ background: c.color }" />{{ c.name }}
+          </span>
+        </div>
+      </div>
+
+      <!-- 笔记与双链预览 -->
+      <div v-if="studioTab === 'tree'" class="studio-split">
+        <aside class="vault-tree">
+          <div v-for="[folder, list] in groupedFiles" :key="folder" class="tree-group">
+            <button type="button" class="tree-folder" @click="toggleFolder(folder)">
+              <ChevronRight :size="12" class="tree-caret" :class="{ open: isFolderOpen(folder) }" />
+              <span class="tree-folder__name">{{ folder }}</span>
+              <span class="tree-folder__count num-tabular">{{ list.length }}</span>
+            </button>
+            <div v-show="isFolderOpen(folder)" class="tree-files">
+              <button
+                v-for="f in list"
+                :key="f.path"
+                type="button"
+                class="tree-file"
+                :class="{ active: activeFile?.path === f.path }"
+                :title="f.title"
+                @click="selectedPath = f.path"
+              >
+                <FileText :size="12" />
+                <span class="tree-file__name">{{ displayTitle(f.title) }}</span>
+              </button>
+            </div>
+          </div>
+          <div v-if="!filteredCount" class="tree-empty">没有匹配的笔记</div>
+        </aside>
+
+        <div v-if="activeFile" class="vault-preview">
+          <div class="preview-bar">
+            <div class="preview-crumb">
+              <span class="crumb-folder">{{ activeFile.folder }}</span>
+              <span class="crumb-sep">/</span>
+              <span class="crumb-title">{{ displayTitle(activeFile.title) }}</span>
+            </div>
+            <div class="preview-meta num-tabular">
+              <span v-for="m in frontmatter.meta" :key="m.key" class="meta-item">
+                <span class="meta-label">{{ m.label }}</span>{{ m.value }}
+              </span>
+            </div>
+          </div>
+
+          <div v-if="frontmatter.tags.length" class="preview-tags">
+            <span v-for="t in frontmatter.tags" :key="t" class="tag-chip">#{{ t }}</span>
+          </div>
+
+          <div class="note-actions">
+            <button
+              v-if="isMistakeCard"
+              type="button"
+              class="note-action note-action--primary"
+              :disabled="reviewBusy"
+              @click="handleEnqueueReview"
+            >
+              <Clock3 :size="13" />{{ reviewBusy ? '加入中…' : '加入今日复习' }}
+            </button>
+            <button v-if="kpCode" type="button" class="note-action" @click="handleOpenKpGraph">
+              <GitBranch :size="13" />先修根因链
+            </button>
+            <button v-if="rawMeta('task_no')" type="button" class="note-action" @click="handleLocateTask">
+              <Crosshair :size="13" />去归因台定位原题
+            </button>
+            <button v-if="isMistakeCard" type="button" class="note-action" @click="quizOpen = true">
+              <PlayCircle :size="13" />同考点变式特训
+            </button>
+            <span v-if="kpCode" class="note-action__code num-tabular">{{ kpCode }}</span>
+          </div>
+
+          <div class="preview-split">
+            <article ref="previewBodyRef" class="preview-body">
+              <template v-for="(b, bi) in displayBlocks" :key="bi">
+                <h1 v-if="b.type === 'heading' && b.level === 1" :id="b.anchor" class="md-h1">
+                  <MarkdownInline :segs="b.inlines" @wikilink="jumpToWikilink" />
+                </h1>
+                <h2 v-else-if="b.type === 'heading' && b.level === 2" :id="b.anchor" class="md-h2">
+                  <MarkdownInline :segs="b.inlines" @wikilink="jumpToWikilink" />
+                </h2>
+                <h3 v-else-if="b.type === 'heading'" :id="b.anchor" class="md-h3">
+                  <MarkdownInline :segs="b.inlines" @wikilink="jumpToWikilink" />
+                </h3>
+
+                <p v-else-if="b.type === 'para'" class="md-p">
+                  <MarkdownInline :segs="b.inlines" @wikilink="jumpToWikilink" />
+                </p>
+
+                <ul v-else-if="b.type === 'list'" class="md-list">
+                  <li v-for="(item, idx) in b.items" :key="idx">
+                    <MarkdownInline :segs="item" @wikilink="jumpToWikilink" />
+                  </li>
+                </ul>
+
+                <div v-else-if="b.type === 'callout'" class="md-callout" :class="`md-callout--${b.kind}`">
+                  <div class="md-callout__title">
+                    <MarkdownInline :segs="b.title" @wikilink="jumpToWikilink" />
+                    <span v-if="b.collapsed" class="md-callout__hint">原文折叠块</span>
+                  </div>
+                  <p v-for="(l, li) in b.lines" :key="li" class="md-callout__line">
+                    <MarkdownInline :segs="l" @wikilink="jumpToWikilink" />
+                  </p>
+                </div>
+
+                <blockquote v-else-if="b.type === 'quote'" class="md-quote">
+                  <MarkdownInline :segs="b.inlines" @wikilink="jumpToWikilink" />
+                </blockquote>
+
+                <pre v-else-if="b.type === 'code'" class="md-pre"><code>{{ b.text }}</code></pre>
+
+                <div v-else-if="b.type === 'math'" class="md-math-block" v-html="renderLatex(b.text, true)" />
+
+                <hr v-else-if="b.type === 'hr'" class="md-hr" />
+              </template>
+            </article>
+
+            <aside v-if="displayOutline.length" class="preview-toc">
+              <div class="toc-label">本页目录</div>
+              <button
+                v-for="o in displayOutline"
+                :key="o.anchor"
+                type="button"
+                class="toc-item"
+                :class="`toc-item--h${o.level}`"
+                @click="scrollToAnchor(o.anchor)"
+              >
+                {{ o.text }}
+              </button>
+            </aside>
+          </div>
+
+          <div class="note-journal">
+            <div class="note-journal__head">
+              <span class="note-journal__title">我的复盘批注</span>
+              <span class="note-journal__count num-tabular">{{ currentNotes.length }} 条</span>
+            </div>
+
+            <div v-if="currentNotes.length" class="note-journal__list">
+              <p v-for="n in currentNotes" :key="n.id" class="note-journal__item">{{ n.content }}</p>
+            </div>
+            <p v-else class="note-journal__empty">写下这道题的避坑口诀，导出 Obsidian 时会自动带进保留区。</p>
+
+            <div v-if="editingNote" class="note-journal__editor">
+              <textarea
+                v-model="noteDraft"
+                rows="3"
+                placeholder="例如：看到「匀强磁场」先写洛伦兹力方向，再判圆心，别急着代公式…"
+              ></textarea>
+              <div class="note-journal__actions">
+                <el-button size="small" @click="editingNote = false">取消</el-button>
+                <el-button size="small" type="primary" :loading="noteSaving" @click="handleSaveInlineNote">
+                  保存批注并回流
+                </el-button>
+              </div>
+            </div>
+            <el-button v-else size="small" @click="startEditNote">
+              {{ currentNotes.length ? '追加 / 修改批注' : '写一条复盘批注' }}
+            </el-button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 知识星图 -->
+      <div v-else-if="studioTab === 'graph'" class="graph-pane">
+        <div ref="graphEl" class="graph-canvas"></div>
+      </div>
+
+      <!-- 同步与回流 -->
+      <div v-else class="sync-grid">
+        <div class="sync-col">
+          <h3 class="sync-title">本地 Vault 增量同步</h3>
+          <p class="sync-desc">
+            写入服务端隔离目录，已存在笔记自动提取并 100% 保留
+            <code>&lt;!-- zhiyue:user-notes-start --&gt;</code> 区间内的个人手写思考。
+          </p>
+          <div class="sync-input-row">
+            <input v-model="vaultDirName" type="text" class="sync-input" placeholder="Vault 目录名（如 ZhiYue-Vault）" />
+            <el-button type="primary" :loading="syncingLocal" @click="handleLocalSync">
+              <FolderSync :size="13" style="margin-right: 4px" />增量同步
+            </el-button>
+          </div>
+          <div v-if="syncResult" class="sync-result num-tabular">
+            <div class="sync-path">{{ syncResult.vaultPath }}</div>
+            <div class="sync-badges">
+              <span class="s-badge">新建 {{ syncResult.created }}</span>
+              <span class="s-badge">更新 {{ syncResult.updated }}</span>
+              <span class="s-badge s-badge--jade">保留批注 {{ syncResult.preservedUserNotes }}</span>
+              <span class="s-badge">共 {{ syncResult.totalFiles }} 篇</span>
+            </div>
+          </div>
+
+          <h3 class="sync-title sync-title--gap">反向回流个人批注</h3>
+          <p class="sync-desc">上传你在 Obsidian 编辑过的 .md，或直接补写复盘感悟，系统自动提取批注落库。</p>
+          <div class="backflow-form">
+            <div class="backflow-row">
+              <select v-model="noteDraftKey" class="sync-select">
+                <option v-for="f in vault?.files || []" :key="f.path" :value="f.path">{{ f.path }}</option>
+              </select>
+              <label class="upload-md-btn">
+                <Upload :size="12" />导入 .md
+                <input type="file" accept=".md,.markdown,text/markdown" style="display: none" @change="handleUploadMdFile" />
+              </label>
+            </div>
+            <textarea
+              v-model="noteDraftText"
+              rows="3"
+              class="sync-textarea"
+              placeholder="写下避坑口诀或复盘总结（写入 zhiyue:user-notes-start 保留区并反向同步至数据库）..."
+            ></textarea>
+            <el-button type="primary" :loading="importingNotes" @click="handleSaveBackNote">保存批注并同步</el-button>
+          </div>
+        </div>
+
+        <div class="sync-col">
+          <h3 class="sync-title">已回流归档的复盘笔记（{{ userNotes.length }}）</h3>
+          <p class="sync-desc">所有笔记受租户隔离保护，导出 ZIP 或增量同步时自动合入对应卡片。</p>
+          <div v-if="userNotes.length" class="notes-feed">
+            <div v-for="n in userNotes" :key="n.id" class="note-item">
+              <div class="note-item__head">
+                <strong>{{ n.title }}</strong>
+                <span class="note-src">{{ n.source }}</span>
+              </div>
+              <div class="note-item__path">{{ n.noteKey }}</div>
+              <pre class="note-item__body">{{ n.content }}</pre>
+            </div>
+          </div>
+          <div v-else class="empty-note">暂未导入批注。写一句复盘总结或上传一个编辑过的 .md 即可体验双向回流。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="packs">
+      <div class="packs-head">
+        <div>
+          <h2 class="section-title">学科分片知识包</h2>
+          <p class="section-sub">点击任意知识包即可切换全局研学视角，索引与先修图随之重算。</p>
+        </div>
+        <span class="packs-total num-tabular">{{ subjectStore.packs.length }} 个知识包 · 已启用</span>
+      </div>
+      <div class="pack-grid">
+        <button
+          v-for="pack in subjectStore.packs"
+          :key="pack.code"
+          type="button"
+          class="pack-card"
+          :class="{ active: subjectStore.activeSubject === pack.code }"
+          @click="subjectStore.setActiveSubject(pack.code)"
+        >
+          <div class="pack-top">
+            <span class="pack-stage">{{ pack.stage }}</span>
+            <span class="pack-cat">{{ pack.category }}</span>
+          </div>
+          <div class="pack-name">{{ pack.name }}</div>
+          <div class="pack-metrics num-tabular">
+            <span>{{ pack.kpCount }} 考点</span>
+            <span class="pack-dot">·</span>
+            <span>{{ pack.chunkCount }} 卡片</span>
+            <span class="pack-dot">·</span>
+            <span>{{ pack.edgeCount }} 先修边</span>
+          </div>
+          <p class="pack-desc">{{ pack.description }}</p>
+        </button>
+      </div>
+    </section>
+
+    <el-dialog v-model="kpGraphOpen" :title="kpGraphTitle" width="880px">
+      <div v-loading="kpGraphLoading">
+        <PrerequisiteGraph v-if="kpGraph" :nodes="kpGraph.nodes" :edges="kpGraph.edges" />
+        <p class="graph-tip">
+          沿先修图向上溯源（≤3 层）：先补标红的根因节点，再回攻当前考点，提分效率最高。
+        </p>
+      </div>
+      <template #footer>
+        <el-button @click="kpGraphOpen = false">关闭</el-button>
+        <el-button type="primary" @click="handleLocateTask">去归因台看原题</el-button>
+      </template>
+    </el-dialog>
+
+    <AdaptiveQuizDrawer v-model="quizOpen" :subject="rawMeta('subject') || subjectStore.activeSubject" />
+  </div>
+</template>
+
+<style scoped>
+.header-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* 账本式统计条，与学情看板保持同一视觉语法 */
+.vault-strip {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr 1fr 0.9fr;
+  border-top: 1.5px solid var(--ink-primary);
+  border-bottom: 1px solid var(--border-hairline);
+  margin-bottom: 30px;
+}
+
+.vault-cell {
+  padding: 18px 22px 16px;
+  border-left: 1px solid var(--border-hairline);
+}
+
+.vault-cell:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+
+.vault-label {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.vault-no {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-subtle);
+}
+
+.vault-val {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 7px 0 3px;
+}
+
+.vault-unit {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-left: 2px;
+}
+
+.vault-foot {
+  font-size: 11.5px;
+  color: var(--ink-subtle);
+}
+
+/* 工作室：一条墨线起头，内部用细线分区 */
+.studio {
+  border-top: 1.5px solid var(--ink-primary);
+  margin-bottom: 36px;
+}
+
+.studio-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.studio-tabs {
+  display: flex;
+  gap: 18px;
+}
+
+.studio-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 0 6px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: inset 0 -2px 0 transparent;
+  transition: color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.studio-tabs button:hover {
+  color: var(--ink-primary);
+}
+
+.studio-tabs button.active {
+  color: var(--ink-primary);
+  box-shadow: inset 0 -2px 0 var(--ink-primary);
+}
+
+.file-search {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 260px;
+  padding: 0 12px;
+  min-height: 32px;
+  border-radius: 999px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  color: var(--ink-muted);
+}
+
+.file-search input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  color: var(--ink-primary);
+  min-width: 0;
+}
+
+.file-search__count {
+  font-size: 11px;
+  color: var(--ink-subtle);
+}
+
+.graph-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.hint-sep {
+  color: var(--ink-subtle);
+}
+
+.cat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  color: var(--ink-secondary);
+  padding: 1px 8px 1px 6px;
+  border: 1px solid var(--border-hairline);
+  border-radius: 999px;
+}
+
+.cat-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.studio-split {
+  display: grid;
+  grid-template-columns: 216px minmax(0, 1fr);
+  gap: 0;
+  align-items: start;
+}
+
+.vault-tree {
+  position: sticky;
+  top: 12px;
+  border-right: 1px solid var(--border-hairline);
+  padding: 12px 14px 12px 0;
+  max-height: calc(100vh - 150px);
+  overflow-y: auto;
+}
+
+.tree-group + .tree-group {
+  margin-top: 6px;
+}
+
+/* 目录分组可折叠：默认只展开当前阅读的那一组 */
+.tree-folder {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  padding: 5px 2px;
+  border: none;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  cursor: pointer;
+  text-align: left;
+}
+
+.tree-folder:hover {
+  color: var(--ink-primary);
+}
+
+.tree-caret {
+  flex-shrink: 0;
+  color: var(--ink-subtle);
+  transition: transform 0.15s ease;
+}
+
+.tree-caret.open {
+  transform: rotate(90deg);
+}
+
+.tree-folder__name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tree-folder__count {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--ink-subtle);
+}
+
+.tree-files {
+  padding-bottom: 2px;
+}
+
+.tree-file {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 6px 9px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tree-file:hover {
+  background: var(--bg-surface-muted);
+  color: var(--ink-primary);
+}
+
+.tree-file.active {
+  background: var(--ink-primary);
+  color: var(--ink-inverse);
+}
+
+.tree-file__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tree-empty {
+  font-size: 12.5px;
+  color: var(--ink-subtle);
+  padding: 16px 0;
+}
+
+.vault-preview {
+  padding: 14px 0 14px 22px;
+  min-width: 0;
+}
+
+.preview-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.preview-crumb {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.crumb-folder {
+  font-size: 10.5px;
+  color: var(--ink-subtle);
+}
+
+.crumb-sep {
+  font-size: 11px;
+  color: var(--ink-subtle);
+}
+
+.crumb-title {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.preview-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+.meta-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 1px 8px;
+  border: 1px solid var(--border-hairline);
+  border-radius: 999px;
+  background: var(--bg-surface);
+}
+
+.meta-label {
+  font-size: 10px;
+  color: var(--ink-subtle);
+}
+
+.preview-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding-top: 9px;
+}
+
+.tag-chip {
+  font-size: 10.5px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface-muted);
+  color: var(--ink-muted);
+}
+
+/* 笔记动作条：读完立刻能练 */
+.note-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 12px 0 2px;
+}
+
+.note-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.note-action:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-surface-muted);
+  color: var(--ink-primary);
+}
+
+.note-action--primary {
+  border-color: var(--ink-primary);
+  background: var(--ink-primary);
+  color: var(--ink-inverse);
+}
+
+.note-action--primary:hover {
+  border-color: #2c2c2f;
+  background: #2c2c2f;
+  color: var(--ink-inverse);
+}
+
+.note-action:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.note-action__code {
+  margin-left: auto;
+  font-size: 10.5px;
+  color: var(--ink-subtle);
+}
+
+.graph-tip {
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+/* 就地写复盘批注 */
+.note-journal {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.note-journal__head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.note-journal__title {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.note-journal__count {
+  font-size: 10.5px;
+  color: var(--ink-subtle);
+}
+
+.note-journal__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.note-journal__item {
+  margin: 0;
+  padding: 8px 12px;
+  border-left: 2px solid var(--border-strong);
+  background: var(--bg-surface-muted);
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--ink-secondary);
+  white-space: pre-wrap;
+}
+
+.note-journal__empty {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  color: var(--ink-subtle);
+}
+
+.note-journal__editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.note-journal__editor textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--ink-primary);
+  outline: none;
+  resize: vertical;
+}
+
+.note-journal__editor textarea:focus {
+  border-color: var(--ink-primary);
+}
+
+.note-journal__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.preview-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 172px;
+  gap: 26px;
+  align-items: start;
+  margin-top: 10px;
+}
+
+/* 正文跟随页面滚动，不做嵌套滚动，读长文更顺 */
+.preview-body {
+  min-width: 0;
+  padding-right: 4px;
+  scroll-behavior: smooth;
+}
+
+/* —— 正文阅读排版 —— */
+.md-h1,
+.md-h2,
+.md-h3 {
+  scroll-margin-top: 6px;
+}
+
+.md-h1 {
+  margin: 4px 0 10px;
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.42;
+  color: var(--ink-primary);
+}
+
+.md-h2 {
+  margin: 20px 0 9px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-hairline);
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.md-h3 {
+  margin: 15px 0 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.md-p {
+  margin: 0 0 11px;
+  font-size: 14px;
+  line-height: 2;
+  color: var(--ink-secondary);
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+.md-list {
+  margin: 0 0 11px;
+  padding-left: 20px;
+}
+
+.md-list li {
+  font-size: 14px;
+  line-height: 1.95;
+  color: var(--ink-secondary);
+  margin-bottom: 4px;
+}
+
+.md-list li::marker {
+  color: var(--ink-subtle);
+}
+
+.md-quote {
+  margin: 0 0 12px;
+  padding: 2px 0 2px 12px;
+  border-left: 2.5px solid var(--border-strong);
+  font-size: 12.5px;
+  line-height: 1.9;
+  color: var(--ink-muted);
+  white-space: pre-line;
+}
+
+.md-callout {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-left: 2.5px solid var(--ink-primary);
+  background: var(--bg-surface-muted);
+}
+
+.md-callout--tip {
+  border-left-color: var(--jade);
+}
+
+.md-callout--warning {
+  border-left-color: var(--amber);
+}
+
+.md-callout__title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.md-callout__hint {
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--ink-subtle);
+}
+
+.md-callout__line {
+  margin: 0 0 4px;
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: var(--ink-secondary);
+}
+
+.md-pre {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  background: var(--bg-surface-muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+}
+
+.md-math-block {
+  margin: 0 0 12px;
+  padding: 2px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.md-hr {
+  margin: 16px 0;
+  border: none;
+  border-top: 1px solid var(--border-hairline);
+}
+
+/* —— 右侧目录 —— */
+.preview-toc {
+  position: sticky;
+  top: 14px;
+  align-self: start;
+  max-height: calc(100vh - 160px);
+  overflow-y: auto;
+  padding: 4px 0 4px 14px;
+  border-left: 1px solid var(--border-hairline);
+}
+
+.toc-label {
+  margin-bottom: 8px;
+  font-size: 10.5px;
+  color: var(--ink-subtle);
+}
+
+.toc-item {
+  display: block;
+  width: 100%;
+  padding: 4px 0;
+  border: none;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.55;
+  text-align: left;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.toc-item:hover {
+  color: var(--ink-primary);
+}
+
+.toc-item--h2 {
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.toc-item--h3 {
+  padding-left: 10px;
+  font-size: 11.5px;
+  color: var(--ink-subtle);
+}
+
+.graph-pane {
+  padding: 14px 0 0;
+}
+
+.graph-canvas {
+  width: 100%;
+  height: 480px;
+}
+
+.sync-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 36px;
+  padding: 20px 0 6px;
+}
+
+.sync-title {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.sync-title--gap {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.sync-desc {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink-muted);
+}
+
+.sync-desc code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--bg-surface-muted);
+}
+
+.sync-input-row,
+.backflow-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.sync-input,
+.sync-select {
+  flex: 1;
+  min-width: 160px;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  color: var(--ink-primary);
+  outline: none;
+}
+
+.sync-input:focus,
+.sync-select:focus {
+  border-color: var(--ink-primary);
+}
+
+.sync-result {
+  margin-top: 12px;
+  padding: 10px 0 0;
+  border-top: 1px dashed var(--border-hairline);
+}
+
+.sync-path {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+  word-break: break-all;
+}
+
+.sync-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.s-badge {
+  font-size: 11px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface-muted);
+  color: var(--ink-secondary);
+}
+
+.s-badge--jade {
+  border-color: var(--jade-border);
+  background: var(--jade-soft);
+  color: var(--jade);
+}
+
+.backflow-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.upload-md-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  font-size: 12px;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.upload-md-btn:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-surface-muted);
+}
+
+.sync-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink-primary);
+  outline: none;
+  resize: vertical;
+}
+
+.sync-textarea:focus {
+  border-color: var(--ink-primary);
+}
+
+.notes-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.note-item {
+  padding: 12px 0;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.note-item__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.note-src {
+  font-size: 10.5px;
+  color: var(--ink-subtle);
+}
+
+.note-item__path {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-subtle);
+  margin: 2px 0 6px;
+}
+
+.note-item__body {
+  margin: 0;
+  white-space: pre-wrap;
+  font-family: var(--font-sans);
+  font-size: 12.2px;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+.empty-note {
+  font-size: 13px;
+  color: var(--ink-muted);
+  padding: 12px 0;
+}
+
+/* 学科知识包 */
+.packs {
+  border-top: 1.5px solid var(--ink-primary);
+  padding-top: 16px;
+}
+
+.packs-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.section-sub {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.packs-total {
+  font-size: 11.5px;
+  color: var(--ink-subtle);
+}
+
+.pack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+  gap: 1px;
+  background: var(--border-hairline);
+  border: 1px solid var(--border-hairline);
+}
+
+.pack-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border: none;
+  background: var(--bg-surface);
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: background-color 0.15s ease;
+}
+
+.pack-card:hover {
+  background: var(--bg-surface-muted);
+}
+
+.pack-card.active {
+  background: var(--bg-surface-muted);
+  box-shadow: inset 3px 0 0 var(--ink-primary);
+}
+
+.pack-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pack-stage {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  border: 1px solid var(--border-hairline);
+  border-radius: 999px;
+  padding: 0 7px;
+}
+
+.pack-cat {
+  font-size: 10.5px;
+  color: var(--ink-subtle);
+}
+
+.pack-name {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.pack-metrics {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.pack-dot {
+  color: var(--ink-subtle);
+}
+
+.pack-desc {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--ink-subtle);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (max-width: 1180px) {
+  /* 三栏在中等宽度会把正文挤成窄条，这里优先保证正文可读 */
+  .preview-split {
+    grid-template-columns: 1fr;
+  }
+  .preview-toc {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .vault-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-bottom: none;
+  }
+  .vault-cell {
+    border-bottom: 1px solid var(--border-hairline);
+  }
+  .vault-cell:nth-child(odd) {
+    padding-left: 0;
+    border-left: none;
+  }
+  .studio-split,
+  .sync-grid {
+    grid-template-columns: 1fr;
+  }
+  .preview-split {
+    grid-template-columns: 1fr;
+  }
+  .preview-toc {
+    display: none;
+  }
+  .vault-tree {
+    border-right: none;
+    border-bottom: 1px solid var(--border-hairline);
+    max-height: 220px;
+    padding-right: 0;
+  }
+  .vault-preview {
+    padding-left: 0;
+  }
+}
+</style>

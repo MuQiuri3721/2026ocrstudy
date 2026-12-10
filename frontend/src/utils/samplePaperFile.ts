@@ -144,11 +144,11 @@ export async function buildDemoMathPaperFile(subjectCode = 'math_high'): Promise
       ctx.fillRect(0, 0, 900, 1200)
 
       // 顶部页眉姓名区（供后端 OpenCV PII 脱敏展示）
-      ctx.fillStyle = '#182230'
+      ctx.fillStyle = '#17181A'
       ctx.font = 'bold 23px sans-serif'
       ctx.fillText(tpl.headerTitle, 175, 56)
       ctx.font = '15px sans-serif'
-      ctx.fillStyle = '#475467'
+      ctx.fillStyle = '#4A4A4C'
       ctx.fillText(tpl.studentLine, 210, 90)
       ctx.strokeStyle = '#94A0B0'
       ctx.beginPath()
@@ -157,7 +157,7 @@ export async function buildDemoMathPaperFile(subjectCode = 'math_high'): Promise
       ctx.stroke()
 
       // 中缝双栏分隔线
-      ctx.strokeStyle = '#D3CCC0'
+      ctx.strokeStyle = '#D6D5CF'
       ctx.setLineDash([6, 6])
       ctx.beginPath()
       ctx.moveTo(450, 130)
@@ -166,7 +166,7 @@ export async function buildDemoMathPaperFile(subjectCode = 'math_high'): Promise
       ctx.setLineDash([])
 
       // 左右栏题目
-      ctx.fillStyle = '#182230'
+      ctx.fillStyle = '#17181A'
       ctx.font = '16px sans-serif'
       const yOffsets = [180, 225, 420, 465]
       tpl.leftLines.forEach((line, i) => ctx.fillText(line, 66, yOffsets[i] ?? 180 + i * 50))

@@ -15,8 +15,8 @@ body,
   background-color: var(--bg-canvas);
   color: var(--ink-primary);
   font-family: var(--font-sans);
-  font-size: 14px;
-  line-height: 1.6;
+  font-size: 14.5px;
+  line-height: 1.62;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -27,32 +27,32 @@ body,
   font-feature-settings: "tnum" 1;
 }
 
-/* 现代展示标题 */
+/* 学术宋体标题 */
 .editorial-title {
-  font-family: var(--font-sans);
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--ink-primary);
 }
 
-/* 现代极简卡片 */
+/* 白纸卡片：6% 墨色内描边，无浮夸投影 */
 .paper-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
-  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
 }
 
 .paper-card:hover {
   border-color: var(--border-strong);
 }
 
-/* 页面主容器（宽松呼吸留白 + 兼容 1024px–1600px） */
+/* 页面主容器：收窄到纸本阅读尺度 */
 .page-container {
-  max-width: 1440px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 24px 28px 44px;
+  padding: 30px 34px 56px;
 }
 
 .page-header {
@@ -60,36 +60,36 @@ body,
   align-items: flex-end;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 14px 20px;
-  margin-bottom: 20px;
-  padding-bottom: 16px;
+  gap: 16px 24px;
+  margin-bottom: 26px;
+  padding-bottom: 18px;
   border-bottom: 1px solid var(--border-hairline);
 }
 
 .page-header__eyebrow {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent-indigo);
-  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
 }
 
 .page-header__title {
   margin: 0;
-  font-family: var(--font-sans);
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.28;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
   color: var(--ink-primary);
 }
 
 .page-header__subtitle {
-  margin: 4px 0 0;
-  font-size: 13px;
+  margin: 6px 0 0;
+  font-size: 13.5px;
   color: var(--ink-muted);
-  max-width: 720px;
+  max-width: 760px;
 }
 
 /* 状态徽章 */
@@ -136,23 +136,29 @@ body,
   border-color: var(--border-hairline);
 }
 
-/* Element Plus 深度现代极简皮肤覆写 */
+/* Element Plus：药丸按钮 + 墨黑主色 + 无投影 */
 .el-button {
   font-weight: 500 !important;
-  border-radius: 8px !important;
-  transition: all 0.16s ease !important;
+  border-radius: 999px !important;
+  padding: 0 18px !important;
+  min-height: 34px;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.08s ease !important;
+}
+
+.el-button:active {
+  transform: translateY(1px);
 }
 
 .el-button--primary {
-  background-color: #18181B !important;
-  border-color: #18181B !important;
+  background-color: #17181A !important;
+  border-color: #17181A !important;
   color: #FFFFFF !important;
-  box-shadow: 0 1px 2px rgba(9, 9, 11, 0.12) !important;
+  box-shadow: none !important;
 }
 
 .el-button--primary:hover {
-  background-color: #27272A !important;
-  border-color: #27272A !important;
+  background-color: #2C2C2F !important;
+  border-color: #2C2C2F !important;
 }
 
 .el-button--default {
@@ -163,31 +169,32 @@ body,
 }
 
 .el-button--default:hover {
-  background-color: #F4F4F5 !important;
+  background-color: var(--bg-surface-muted) !important;
   border-color: var(--border-strong) !important;
 }
 
 .el-input__wrapper,
 .el-select__wrapper,
 .el-textarea__inner {
-  border-radius: 8px !important;
+  border-radius: 14px !important;
   box-shadow: 0 0 0 1px var(--border-hairline) inset !important;
   transition: box-shadow 0.15s ease !important;
+  background: var(--bg-surface) !important;
 }
 
 .el-input__wrapper.is-focus,
 .el-select__wrapper.is-focused,
 .el-textarea__inner:focus {
-  box-shadow: 0 0 0 1.5px #18181B inset, 0 0 0 3px rgba(24, 24, 27, 0.08) !important;
+  box-shadow: 0 0 0 1.5px #17181A inset !important;
 }
 
 .el-drawer {
   border-left: 1px solid var(--border-hairline) !important;
-  box-shadow: -8px 0 30px rgba(9, 9, 11, 0.08) !important;
+  box-shadow: -10px 0 36px rgba(23, 24, 26, 0.10) !important;
 }
 
 .el-dialog {
-  border-radius: 14px !important;
+  border-radius: 24px !important;
   border: 1px solid var(--border-hairline) !important;
   box-shadow: var(--shadow-float) !important;
 }
@@ -242,7 +249,7 @@ body,
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #A1A1AA;
+  background: #A3A29C;
 }
 ::-webkit-scrollbar-track {
   background: transparent;

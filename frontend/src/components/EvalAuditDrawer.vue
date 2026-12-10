@@ -50,7 +50,7 @@ const securityRows = [
     <div class="audit-drawer">
       <header class="audit-header">
         <div>
-          <div class="audit-eyebrow">ENGINEERING &amp; EVALUATION AUDIT · VERIFIED BENCHMARKS</div>
+          <div class="audit-eyebrow">工程与评测审计 · 实测基准</div>
           <h2 class="audit-title">工程实测指标与防幻觉消融审计</h2>
           <p class="audit-sub">
             以下数值全部源自项目仓内实跑评测脚本与三端自动化回归测试，无估算或人工捏造数据。

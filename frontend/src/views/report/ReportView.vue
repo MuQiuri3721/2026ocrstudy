@@ -195,7 +195,7 @@ onMounted(async () => {
   border-radius: 7px;
   border: 1px solid #CFD5DD;
   background: #FFFFFF;
-  color: #182230;
+  color: #17181A;
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
@@ -204,8 +204,8 @@ onMounted(async () => {
 }
 
 .tb-btn--primary {
-  background: #182230;
-  border-color: #182230;
+  background: #17181A;
+  border-color: #17181A;
   color: #FFFFFF;
 }
 

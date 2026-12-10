@@ -26,13 +26,13 @@ function boxColor(q: QuestionItem): { stroke: string; fill: string } {
     return { stroke: '#1D3B63', fill: 'rgba(29, 59, 99, 0.14)' }
   }
   if (q.needsReview) {
-    return { stroke: '#B26A0E', fill: 'rgba(178, 106, 14, 0.12)' }
+    return { stroke: '#B54708', fill: 'rgba(178, 106, 14, 0.12)' }
   }
   if (q.markType === 'wrong') {
-    return { stroke: '#C63B2B', fill: 'rgba(198, 59, 43, 0.08)' }
+    return { stroke: '#B42318', fill: 'rgba(198, 59, 43, 0.08)' }
   }
   if (q.markType === 'half') {
-    return { stroke: '#B26A0E', fill: 'rgba(178, 106, 14, 0.08)' }
+    return { stroke: '#B54708', fill: 'rgba(178, 106, 14, 0.08)' }
   }
   return { stroke: '#1B7A58', fill: 'rgba(27, 122, 88, 0.06)' }
 }

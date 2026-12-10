@@ -33,7 +33,7 @@ function selectPack(code: string) {
     <div class="catalog-drawer">
       <header class="catalog-head">
         <div>
-          <div class="catalog-eyebrow">MODULAR SUBJECT PACKS · SHARDED FAISS (LRU ≤ 3)</div>
+          <div class="catalog-eyebrow">学科知识包 · 分片检索</div>
           <h2 class="catalog-title">全学段 · 多学科知识包注册表</h2>
           <p class="catalog-sub">
             底层视觉脱敏、引用双校验、先修回溯与 FSRS 引擎完全学科无关；按学科分片懒加载 FAISS 索引，单机 8 GB 内存下亦可无缝切换初中、高中与大学考研课程。

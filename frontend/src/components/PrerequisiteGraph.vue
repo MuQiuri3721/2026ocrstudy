@@ -60,13 +60,13 @@ const flowEdges = computed<Edge[]>(() =>
       type: 'smoothstep',
       animated: isHard,
       style: {
-        stroke: isHard ? '#4F46E5' : '#A1A1AA',
+        stroke: isHard ? '#2C2C2F' : '#A3A29C',
         strokeWidth: isHard ? 2 : 1.5,
         strokeDasharray: isHard ? undefined : '5 4'
       },
       markerEnd: {
         type: MarkerType.ArrowClosed,
-        color: isHard ? '#4F46E5' : '#A1A1AA',
+        color: isHard ? '#2C2C2F' : '#A3A29C',
         width: 18,
         height: 18
       }
@@ -86,9 +86,9 @@ watch(
 )
 
 function masteryColor(score: number): string {
-  if (score < 0.5) return '#E11D48'
-  if (score < 0.72) return '#D97706'
-  return '#059669'
+  if (score < 0.5) return '#B42318'
+  if (score < 0.72) return '#B54708'
+  return '#067647'
 }
 </script>
 

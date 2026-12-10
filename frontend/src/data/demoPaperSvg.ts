@@ -117,12 +117,12 @@ export const DEMO_PAPER_PROCESSED_SVG = toSvgDataUrl(`
   <rect x="16" y="16" width="928" height="1248" fill="#FCFBF8" stroke="#E2DDD2" stroke-width="1.5"/>
 
   <!-- 左侧密封线 PII 自动遮盖脱敏 -->
-  <rect x="28" y="34" width="66" height="1206" rx="4" fill="#182230"/>
+  <rect x="28" y="34" width="66" height="1206" rx="4" fill="#17181A"/>
   <text x="61" y="620" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#E8EEF6" transform="rotate(-90, 61, 620)">[PII REDACTED · 密封线姓名与准考证号已自动遮盖]</text>
 
   <!-- 页眉标题与姓名学号 PII 精准脱敏遮盖 -->
   <text x="515" y="74" text-anchor="middle" font-family="SimSun, serif" font-size="24" font-weight="bold" fill="#14181F">2026 届高三数学阶段性诊断测试（一）</text>
-  <rect x="116" y="92" width="480" height="28" rx="4" fill="#182230"/>
+  <rect x="116" y="92" width="480" height="28" rx="4" fill="#17181A"/>
   <text x="356" y="110" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" fill="#F2F5FA">[PII REDACTED · 页眉姓名 / 学号 / 考场已脱敏]</text>
   <text x="614" y="111" font-family="Microsoft YaHei, sans-serif" font-size="14" fill="#3B4250">满分：150分　OpenCV 光照归一已校准</text>
   <line x1="116" y1="130" x2="914" y2="130" stroke="#1F2937" stroke-width="1.8"/>
@@ -151,8 +151,8 @@ export const DEMO_PAPER_PROCESSED_SVG = toSvgDataUrl(`
   <text x="126" y="346" font-family="SimSun, serif" font-size="15" fill="#14181F">2. 函数 f(x) = (x² - 2x)eˣ 的极小值点为 (　　)</text>
   <text x="144" y="382" font-family="SimSun, serif" font-size="14" fill="#232934">A. x = -√2　　B. x = 0　　C. x = √2　　D. x = 2</text>
   <text x="144" y="424" font-family="Comic Sans MS, cursive" font-size="14" fill="#1B4D8C">解：f'(x) = (2x-2)eˣ = 0 =&gt; x = 1 ? 选 B</text>
-  <path d="M 436 356 L 478 398 M 478 356 L 436 398" fill="none" stroke="#C63B2B" stroke-width="4" stroke-linecap="round"/>
-  <text x="444" y="424" font-family="Consolas, monospace" font-size="15" fill="#C63B2B">0/5</text>
+  <path d="M 436 356 L 478 398 M 478 356 L 436 398" fill="none" stroke="#B42318" stroke-width="4" stroke-linecap="round"/>
+  <text x="444" y="424" font-family="Consolas, monospace" font-size="15" fill="#B42318">0/5</text>
 
   <!-- 左栏 Q3 -->
   <text x="126" y="534" font-family="Microsoft YaHei, sans-serif" font-size="15" font-weight="bold" fill="#14181F">二、填空题（每题 5 分）</text>
@@ -160,15 +160,15 @@ export const DEMO_PAPER_PROCESSED_SVG = toSvgDataUrl(`
   <text x="144" y="596" font-family="SimSun, serif" font-size="15" fill="#14181F">若 S₃ = 7，S₆ = 63，则公比 q = ________。</text>
   <text x="352" y="594" font-family="Comic Sans MS, cursive" font-size="17" fill="#1B4D8C">3</text>
   <text x="144" y="638" font-family="Comic Sans MS, cursive" font-size="13.5" fill="#1B4D8C">草稿：S₆/S₃ = 1 + q³ = 9 =&gt; q³ = 8 =&gt; q = 3</text>
-  <path d="M 438 566 L 476 604 M 476 566 L 438 604" fill="none" stroke="#C63B2B" stroke-width="3.8" stroke-linecap="round"/>
+  <path d="M 438 566 L 476 604 M 476 566 L 438 604" fill="none" stroke="#B42318" stroke-width="3.8" stroke-linecap="round"/>
 
   <!-- 左栏 Q4 -->
   <text x="126" y="756" font-family="SimSun, serif" font-size="15" fill="#14181F">4. 已知 sin(α + π/6) = 3/5，α ∈ (0, π/2)，</text>
   <text x="144" y="782" font-family="SimSun, serif" font-size="15" fill="#14181F">求 cos(α - π/3) 与 sin 2α 的值。</text>
   <text x="144" y="828" font-family="Comic Sans MS, cursive" font-size="13.5" fill="#1B4D8C">解：cos(α-π/3) = sin(α+π/6) = 3/5</text>
   <text x="144" y="858" font-family="Comic Sans MS, cursive" font-size="13.5" fill="#1B4D8C">cos(α+π/6) = 4/5，直接算 sin 2α = 24/25</text>
-  <path d="M 434 794 L 448 812 L 478 774 M 450 784 L 468 806" fill="none" stroke="#B26A0E" stroke-width="3.5" stroke-linecap="round"/>
-  <text x="438" y="838" font-family="Consolas, monospace" font-size="15" fill="#B26A0E">6/10</text>
+  <path d="M 434 794 L 448 812 L 478 774 M 450 784 L 468 806" fill="none" stroke="#B54708" stroke-width="3.5" stroke-linecap="round"/>
+  <text x="438" y="838" font-family="Consolas, monospace" font-size="15" fill="#B54708">6/10</text>
 
   <!-- 右栏 Q5 -->
   <text x="536" y="176" font-family="Microsoft YaHei, sans-serif" font-size="15" font-weight="bold" fill="#14181F">三、解答题（共 32 分）</text>
@@ -178,8 +178,8 @@ export const DEMO_PAPER_PROCESSED_SVG = toSvgDataUrl(`
   <text x="576" y="294" font-family="SimSun, serif" font-size="14.5" fill="#14181F">求实数 a 的取值范围。</text>
   <text x="554" y="346" font-family="Comic Sans MS, cursive" font-size="13.5" fill="#1B4D8C">解：(1) f'(x) = 2/x - 2x + 1，f'(1) = 1，f(1) = 0，y = x - 1</text>
   <text x="554" y="410" font-family="Comic Sans MS, cursive" font-size="13.5" fill="#1B4D8C">(2) f'(x) = (a - 2x² + x)/x = 0 =&gt; Δ = 1 + 8a &gt; 0 =&gt; a &gt; -1/8</text>
-  <path d="M 848 396 L 886 434 M 886 396 L 848 434" fill="none" stroke="#C63B2B" stroke-width="4" stroke-linecap="round"/>
-  <text x="844" y="464" font-family="Consolas, monospace" font-size="15" fill="#C63B2B">5/15</text>
+  <path d="M 848 396 L 886 434 M 886 396 L 848 434" fill="none" stroke="#B42318" stroke-width="4" stroke-linecap="round"/>
+  <text x="844" y="464" font-family="Consolas, monospace" font-size="15" fill="#B42318">5/15</text>
 
   <!-- 右栏 Q6 -->
   <text x="536" y="616" font-family="SimSun, serif" font-size="15" fill="#14181F">6.（17分）已知椭圆 C: x²/4 + y²/3 = 1，右焦点 F，</text>
@@ -187,8 +187,8 @@ export const DEMO_PAPER_PROCESSED_SVG = toSvgDataUrl(`
   <text x="554" y="694" font-family="Comic Sans MS, cursive" font-size="13.5" fill="#1B4D8C">解：c = 1，F(1,0)，设 l: y = k(x-1)</text>
   <text x="554" y="724" font-family="Comic Sans MS, cursive" font-size="13.5" fill="#1B4D8C">联立得 (3+4k²)x² - 8k²x + 4k² - 12 = 0</text>
   <text x="554" y="754" font-family="Comic Sans MS, cursive" font-size="13.5" fill="#1B4D8C">|AB| = 12(1+k²)/(3+4k²)，当 k=0 时最小为 4</text>
-  <path d="M 848 686 L 886 724 M 886 686 L 848 724" fill="none" stroke="#C63B2B" stroke-width="3.8" stroke-linecap="round"/>
-  <text x="844" y="754" font-family="Consolas, monospace" font-size="15" fill="#C63B2B">7/17</text>
+  <path d="M 848 686 L 886 724 M 886 686 L 848 724" fill="none" stroke="#B42318" stroke-width="3.8" stroke-linecap="round"/>
+  <text x="844" y="754" font-family="Consolas, monospace" font-size="15" fill="#B42318">7/17</text>
 </svg>
 `)
 
@@ -369,8 +369,8 @@ function buildSubjectSvgs(spec: SubjectPaperSpec): { raw: string; processed: str
   <text x="128" y="230" font-family="SimSun, serif" font-size="16" font-weight="bold" fill="${processed ? '#14181F' : '#22201C'}">${escapeXml(spec.q1.stem)}</text>
   <text x="148" y="262" font-family="Microsoft YaHei, sans-serif" font-size="13.5" fill="#525B6B">${escapeXml(spec.q1.sub)}</text>
   <text x="148" y="308" font-family="Comic Sans MS, Microsoft YaHei, sans-serif" font-size="14.5" fill="${processed ? '#1B4D8C' : '#254C8A'}">${escapeXml(spec.q1.ans)}</text>
-  <path d="M 832 254 L 872 294 M 872 254 L 832 294" fill="none" stroke="${processed ? '#C63B2B' : '#CC2B22'}" stroke-width="4" stroke-linecap="round"/>
-  <text x="836" y="324" font-family="Consolas, monospace" font-size="16" fill="${processed ? '#C63B2B' : '#CC2B22'}">${escapeXml(spec.q1.score)}</text>
+  <path d="M 832 254 L 872 294 M 872 254 L 832 294" fill="none" stroke="${processed ? '#B42318' : '#CC2B22'}" stroke-width="4" stroke-linecap="round"/>
+  <text x="836" y="324" font-family="Consolas, monospace" font-size="16" fill="${processed ? '#B42318' : '#CC2B22'}">${escapeXml(spec.q1.score)}</text>
   <line x1="128" y1="368" x2="896" y2="368" stroke="#D8D2C5" stroke-width="1" stroke-dasharray="4 4"/>
 
   <!-- Q2 (aligned around y=0.35..0.54 -> 445..690) -->
@@ -385,8 +385,8 @@ function buildSubjectSvgs(spec: SubjectPaperSpec): { raw: string; processed: str
   <text x="128" y="756" font-family="SimSun, serif" font-size="16" font-weight="bold" fill="${processed ? '#14181F' : '#22201C'}">${escapeXml(spec.q3.stem)}</text>
   <text x="148" y="788" font-family="Microsoft YaHei, sans-serif" font-size="13.5" fill="#525B6B">${escapeXml(spec.q3.sub)}</text>
   <text x="148" y="836" font-family="Comic Sans MS, Microsoft YaHei, sans-serif" font-size="14.5" fill="${processed ? '#1B4D8C' : '#254C8A'}">${escapeXml(spec.q3.ans)}</text>
-  <path d="M 826 798 L 842 818 L 878 776 M 844 788 L 866 812" fill="none" stroke="${processed ? '#B26A0E' : '#CC2B22'}" stroke-width="3.8" stroke-linecap="round"/>
-  <text x="838" y="848" font-family="Consolas, monospace" font-size="16" fill="${processed ? '#B26A0E' : '#CC2B22'}">${escapeXml(spec.q3.score)}</text>
+  <path d="M 826 798 L 842 818 L 878 776 M 844 788 L 866 812" fill="none" stroke="${processed ? '#B54708' : '#CC2B22'}" stroke-width="3.8" stroke-linecap="round"/>
+  <text x="838" y="848" font-family="Consolas, monospace" font-size="16" fill="${processed ? '#B54708' : '#CC2B22'}">${escapeXml(spec.q3.score)}</text>
   `
 
   const raw = toSvgDataUrl(`
@@ -427,10 +427,10 @@ function buildSubjectSvgs(spec: SubjectPaperSpec): { raw: string; processed: str
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1280" width="960" height="1280">
   <rect width="960" height="1280" fill="#FFFFFF"/>
   <rect x="16" y="16" width="928" height="1248" fill="#FCFBF8" stroke="#E2DDD2" stroke-width="1.5"/>
-  <rect x="28" y="34" width="66" height="1206" rx="4" fill="#182230"/>
+  <rect x="28" y="34" width="66" height="1206" rx="4" fill="#17181A"/>
   <text x="61" y="620" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#E8EEF6" transform="rotate(-90, 61, 620)">[PII REDACTED · 密封线姓名与准考证号已自动遮盖]</text>
   <text x="515" y="74" text-anchor="middle" font-family="SimSun, serif" font-size="22" font-weight="bold" fill="#14181F">${title}</text>
-  <rect x="116" y="92" width="440" height="28" rx="4" fill="#182230"/>
+  <rect x="116" y="92" width="440" height="28" rx="4" fill="#17181A"/>
   <text x="336" y="110" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#F2F5FA">[PII REDACTED · 页眉姓名 / 学号 / 考场已脱敏]</text>
   <text x="572" y="111" font-family="Microsoft YaHei, sans-serif" font-size="13" fill="#3B4250">OpenCV 透视矫正 + 光照归一已完成</text>
   <line x1="116" y1="130" x2="914" y2="130" stroke="#1F2937" stroke-width="1.8"/>

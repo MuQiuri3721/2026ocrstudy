@@ -84,7 +84,7 @@ onMounted(loadTasks)
   <div class="page-container" v-loading="loading">
     <header class="page-header">
       <div>
-        <div class="page-header__eyebrow">TASK ARCHIVE &amp; MARKDOWN EXPORT</div>
+        <div class="page-header__eyebrow">试卷档案 · 笔记导出</div>
         <h1 class="page-header__title">历史试卷台账</h1>
         <p class="page-header__subtitle">
           全链路 traceId 追踪每次解析记录；支持 PARTIAL 免 OCR 续跑、打印级 PDF 报告与 Obsidian / Notion Markdown 一键导出。

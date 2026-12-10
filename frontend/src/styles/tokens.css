@@ -1,75 +1,74 @@
 /* ==========================================================================
-   知阅启思 · Modern Minimalist AI Studio Design Tokens (Linear / Vercel Inspired)
-   通透、克制、精密的现代研学工作台设计系统
+   知阅启思 · Paper & Ink Design Tokens
+   参考 Bencho 的白纸/墨黑/药丸几何，BoardUI 的结构化密度，LeiBox 的克制反馈
    ========================================================================== */
 
 :root {
-  /* 表面层级：冷白画布 + 纯白卡片 + 统一浅灰侧栏 */
-  --bg-canvas: #F8F9FA;
+  /* 纸面层级：暖白纸 → 纯白卡片 → 浅灰凹槽 */
+  --bg-canvas: #F7F7F4;
   --bg-surface: #FFFFFF;
-  --bg-surface-muted: #F4F4F5;
-  --bg-surface-inset: #EFEFF2;
-  --bg-sidebar: #F4F5F7;
-  --bg-sidebar-hover: rgba(9, 9, 11, 0.045);
-  --bg-sidebar-active: #FFFFFF;
+  --bg-surface-muted: #F2F2EE;
+  --bg-surface-inset: #ECEBE6;
+  --bg-sidebar: #FFFFFF;
+  --bg-sidebar-hover: rgba(23, 24, 26, 0.045);
+  --bg-sidebar-active: #F2F2EE;
 
-  /* 墨色文字层级 (Zinc Scale) */
-  --ink-primary: #09090B;
-  --ink-secondary: #3F3F46;
-  --ink-muted: #71717A;
-  --ink-subtle: #A1A1AA;
-  --ink-inverse: #FAFAFA;
+  /* 墨色文字层级（暖灰，不用冷 Zinc） */
+  --ink-primary: #17181A;
+  --ink-secondary: #4A4A4C;
+  --ink-muted: #6E6D68;
+  --ink-subtle: #A3A29C;
+  --ink-inverse: #FAFAF7;
 
-  /* 主动作与语义强调色 */
-  --brand-indigo: #18181B;        /* 主按钮深墨黑 (Vercel / Linear 质感) */
-  --brand-indigo-hover: #27272A;
-  --brand-indigo-soft: #EEF2FF;   /* 靛蓝轻标签底 */
-  --accent-indigo: #4F46E5;       /* 精准高亮靛蓝 */
-  --accent-indigo-border: #C7D2FE;
+  /* 强调色：主色回到墨黑，仅错误/正确/待校对保留低饱和语义色 */
+  --brand-indigo: #17181A;
+  --brand-indigo-hover: #2C2C2F;
+  --brand-indigo-soft: #F1F1EE;
+  --accent-indigo: #17181A;
+  --accent-indigo-border: #D8D7D2;
 
-  --vermilion: #E11D48;           /* 错题 / 红笔标注 / 高危 */
-  --vermilion-soft: #FFF1F2;
-  --vermilion-border: #FECDD3;
+  --vermilion: #B42318;
+  --vermilion-soft: #FEF3F2;
+  --vermilion-border: #FECDCA;
 
-  --jade: #059669;                /* 掌握 / 正确 / 通过双校验 */
-  --jade-soft: #ECFDF5;
-  --jade-border: #A7F3D0;
+  --jade: #067647;
+  --jade-soft: #ECFDF3;
+  --jade-border: #ABEFC6;
 
-  --amber: #D97706;               /* 待校对 / 低置信 / 半对 */
-  --amber-soft: #FFFBEB;
-  --amber-border: #FDE68A;
+  --amber: #B54708;
+  --amber-soft: #FFFAEB;
+  --amber-border: #FEDF89;
 
-  --slate-blue: #4F46E5;
+  --slate-blue: #17181A;
 
-  /* 极细边框 (1px Hairline) */
-  --border-hairline: #E4E4E7;
-  --border-strong: #D4D4D8;
-  --border-focus: #18181B;
+  /* 用 6% 墨色内描边替代投影，只有浮层保留一层柔影 */
+  --border-hairline: #E7E6E1;
+  --border-strong: #D6D5CF;
+  --border-focus: #17181A;
 
-  /* 轻盈现代阴影 */
-  --shadow-xs: 0 1px 2px rgba(9, 9, 11, 0.04);
-  --shadow-card: 0 1px 2px rgba(9, 9, 11, 0.03), 0 2px 8px rgba(9, 9, 11, 0.025);
-  --shadow-float: 0 12px 32px rgba(9, 9, 11, 0.08), 0 2px 6px rgba(9, 9, 11, 0.04);
+  --shadow-xs: 0 0 0 1px rgba(23, 24, 26, 0.06);
+  --shadow-card: 0 0 0 1px rgba(23, 24, 26, 0.06);
+  --shadow-float: 0 10px 30px rgba(23, 24, 26, 0.12);
 
-  /* 圆角 */
-  --radius-sm: 6px;
-  --radius-md: 9px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
+  /* 药丸几何：控件全圆角，卡片 28–32px */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --radius-xl: 32px;
 
-  /* 现代无衬线字体族（去老旧宋体） */
+  /* 字体：正文无衬线，标题走宋体，数字用等宽 */
   --font-sans: "Inter", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei UI", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-serif: "Inter", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
+  --font-serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "SimSun", serif;
   --font-mono: "JetBrains Mono", "Cascadia Code", "Consolas", ui-monospace, monospace;
 
-  /* Element Plus 变量深度覆写为 shadcn/Linear 质感 */
-  --el-color-primary: #18181B;
-  --el-color-primary-light-3: #3F3F46;
-  --el-color-primary-light-5: #71717A;
-  --el-color-primary-light-7: #D4D4D8;
-  --el-color-primary-light-8: #E4E4E7;
-  --el-color-primary-light-9: #F4F4F5;
-  --el-color-primary-dark-2: #09090B;
+  /* Element Plus 变量覆写 */
+  --el-color-primary: #17181A;
+  --el-color-primary-light-3: #2C2C2F;
+  --el-color-primary-light-5: #6E6D68;
+  --el-color-primary-light-7: #D6D5CF;
+  --el-color-primary-light-8: #E7E6E1;
+  --el-color-primary-light-9: #F2F2EE;
+  --el-color-primary-dark-2: #0B0B0C;
   --el-color-success: var(--jade);
   --el-color-warning: var(--amber);
   --el-color-danger: var(--vermilion);
@@ -77,10 +76,10 @@
   --el-text-color-regular: var(--ink-secondary);
   --el-text-color-secondary: var(--ink-muted);
   --el-border-color: var(--border-hairline);
-  --el-border-color-light: #F0F0F3;
+  --el-border-color-light: #F0EFEA;
   --el-bg-color: var(--bg-surface);
   --el-bg-color-page: var(--bg-canvas);
-  --el-border-radius-base: 8px;
+  --el-border-radius-base: 14px;
   --el-font-family: var(--font-sans);
   --el-box-shadow-light: var(--shadow-float);
 }

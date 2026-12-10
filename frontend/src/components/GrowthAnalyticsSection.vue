@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import * as echarts from 'echarts'
+import echarts, { type EChartsType } from '@/utils/echarts'
 import { AlertTriangle, CheckCircle2, Flame, Sparkles, TrendingUp } from 'lucide-vue-next'
 import { api } from '@/api/client'
 import type { ExamComparisonResponse, StudyHeatmapCell, StudyHeatmapResponse } from '@/types/domain'
@@ -15,7 +15,7 @@ const heatmap = ref<StudyHeatmapResponse | null>(null)
 const hoveredCell = ref<StudyHeatmapCell | null>(null)
 
 const chartRef = ref<HTMLElement | null>(null)
-let chart: echarts.ECharts | null = null
+let chart: EChartsType | null = null
 
 const growthVelocityLabel = computed(() => {
   const v = comparison.value?.summary.growthVelocity
@@ -41,8 +41,7 @@ const heatmapWeeks = computed<StudyHeatmapCell[][]>(() => {
 
 function renderCompareChart() {
   if (!chartRef.value || !comparison.value?.exams.length) return
-  chart?.dispose()
-  chart = echarts.init(chartRef.value)
+  if (!chart) chart = echarts.init(chartRef.value)
   const exams = comparison.value.exams
   chart.setOption({
     tooltip: { trigger: 'axis' },
@@ -77,7 +76,7 @@ function renderCompareChart() {
         name: '试卷正确率',
         type: 'bar',
         barMaxWidth: 28,
-        itemStyle: { color: 'rgba(79, 70, 229, 0.22)', borderColor: '#4F46E5', borderWidth: 1, borderRadius: [4, 4, 0, 0] },
+        itemStyle: { color: 'rgba(44, 44, 47, 0.16)', borderColor: '#2C2C2F', borderWidth: 1, borderRadius: [4, 4, 0, 0] },
         data: exams.map((e) => e.accuracyRate)
       },
       {
@@ -266,13 +265,18 @@ onBeforeUnmount(() => {
 .growth-wrap {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  margin-top: 18px;
+  gap: 30px;
+  margin-top: 34px;
 }
 
+/* 与看板其他区带同构：一条墨线起头，不再单独套卡片 */
 .heatmap-card,
 .compare-card {
-  padding: 20px 22px;
+  padding: 16px 0 0;
+  border-top: 1.5px solid var(--ink-primary);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .card-head {

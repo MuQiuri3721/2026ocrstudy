@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
 import { BookOpen, CheckCircle2, Eye, RotateCcw, Sparkles } from 'lucide-vue-next'
@@ -17,6 +17,8 @@ const completedCount = ref(0)
 const showAnswer = ref(false)
 const ratingBusy = ref(false)
 const lastResultMsg = ref('')
+const streak = ref(0)
+const ratedCount = ref(0)
 
 const citationOpen = ref(false)
 const activeChunk = ref<string | null>(null)
@@ -51,6 +53,11 @@ async function submitRating(score: 1 | 2 | 3 | 4) {
     const res = await api.rateReview(currentItem.value.id, score)
     if (score !== 1) {
       completedCount.value += 1
+      streak.value += 1
+      ratedCount.value += 1
+    } else {
+      streak.value = 0
+      ratedCount.value += 1
     }
     lastResultMsg.value =
       score === 1
@@ -71,22 +78,58 @@ function openChunk(code: string) {
   citationOpen.value = true
 }
 
-onMounted(loadQueue)
+/** 键盘优先：空格翻面，1–4 直接评分，清 20 题不用来回找鼠标 */
+function handleKeyNav(e: KeyboardEvent) {
+  const el = e.target as HTMLElement | null
+  const tag = el?.tagName
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || el?.isContentEditable) return
+  if (e.metaKey || e.ctrlKey || e.altKey) return
+  if (!currentItem.value) return
+
+  if (e.code === 'Space' || e.key === 'Enter') {
+    if (!showAnswer.value) {
+      e.preventDefault()
+      showAnswer.value = true
+    }
+    return
+  }
+
+  if (showAnswer.value && ['1', '2', '3', '4'].includes(e.key)) {
+    e.preventDefault()
+    if (ratingBusy.value) return
+    void submitRating(Number(e.key) as 1 | 2 | 3 | 4)
+  }
+}
+
+onMounted(() => {
+  loadQueue()
+  window.addEventListener('keydown', handleKeyNav)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', handleKeyNav)
+})
 </script>
 
 <template>
   <div class="page-container" v-loading="loading">
     <header class="page-header">
       <div>
-        <div class="page-header__eyebrow">FSRS SPACED REPETITION · MEMORY LOOP</div>
+        <div class="page-header__eyebrow">FSRS 间隔复习 · 记忆循环</div>
         <h1 class="page-header__title">FSRS 今日错题复习</h1>
         <p class="page-header__subtitle">
           试卷错题自动入队，按 4 档记忆提取难度实时更新稳定性（Stability）与难度（Difficulty），形成长期抗遗忘闭环。
         </p>
       </div>
-      <div class="progress-badge num-tabular">
-        <span>今日进度 {{ completedCount }} / {{ totalToday }}</span>
-        <el-progress :percentage="progressPct" :show-text="false" style="width: 140px" />
+      <div class="head-right">
+        <div class="progress-badge num-tabular">
+          <span>今日进度 {{ completedCount }} / {{ totalToday }}</span>
+          <el-progress :percentage="progressPct" :show-text="false" style="width: 140px" />
+        </div>
+        <div class="kbd-hint">
+          <kbd>空格</kbd>翻面 · <kbd>1</kbd>–<kbd>4</kbd>评分
+          <span v-if="streak >= 2" class="streak-pill num-tabular">连击 {{ streak }}</span>
+        </div>
       </div>
     </header>
 
@@ -183,6 +226,13 @@ onMounted(loadQueue)
 </template>
 
 <style scoped>
+.head-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
 .progress-badge {
   display: flex;
   align-items: center;
@@ -194,6 +244,33 @@ onMounted(loadQueue)
   border: 1px solid var(--border-hairline);
   padding: 8px 14px;
   border-radius: 10px;
+}
+
+.kbd-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--ink-subtle);
+}
+
+.kbd-hint kbd {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface-muted);
+  color: var(--ink-muted);
+}
+
+.streak-pill {
+  margin-left: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--ink-primary);
+  color: var(--ink-inverse);
+  font-size: 10.5px;
 }
 
 .schedule-toast {

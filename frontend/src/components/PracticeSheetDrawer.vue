@@ -97,7 +97,7 @@ watch(
     <div class="sheet-drawer" v-loading="loading">
       <header class="drawer-head">
         <div>
-          <div class="eyebrow"><FileText :size="13" />PRINTABLE A4 WORKSHEET &amp; ANKI .APKG STUDIO</div>
+          <div class="eyebrow"><FileText :size="13" />纸质 A4 专卷 · Anki 记忆卡包</div>
           <h2 class="title">纸质错题复习卷与 Anki 记忆卡包导出</h2>
           <p class="sub">
             朴素黑白 A4 排版，含扫码回链锚点；同时支持一键导出标准 Anki 2.1 SQLite <code>.apkg</code> 卡组。
@@ -128,7 +128,7 @@ watch(
       <article v-if="sheet && sheet.sections.length" class="a4-paper">
         <div class="a4-header">
           <div class="a4-header-left">
-            <div class="a4-kicker">ZHIYUE QISI · 个性化错题巩固专卷 · {{ sheet.sheetId }}</div>
+            <div class="a4-kicker">知阅启思 · 个性化错题巩固专卷 · {{ sheet.sheetId }}</div>
             <h3 class="a4-title">{{ sheet.title }}</h3>
             <div class="a4-meta num-tabular">
               <span>学科：{{ sheet.subjectName }}</span>

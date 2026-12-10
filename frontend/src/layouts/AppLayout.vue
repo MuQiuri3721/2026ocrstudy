@@ -10,6 +10,7 @@ import {
   FileUp,
   Layers,
   LogOut,
+  Network,
   Search,
   ShieldCheck,
   Sparkles,
@@ -31,18 +32,29 @@ const auditOpen = ref(false)
 const catalogOpen = ref(false)
 const cmdOpen = ref(false)
 
-const navItems = computed(() => [
-  { path: '/dashboard', label: '学情诊断看板', icon: BarChart3 },
-  { path: '/upload', label: '上传与解析', icon: FileUp },
-  { path: '/task/latest', matchPrefix: '/task/', label: '试卷归因台', icon: Sparkles },
-  { path: '/review', label: 'FSRS 今日复习', icon: Clock3 },
-  { path: '/history', label: '历史试卷台账', icon: BookMarked },
-  { path: '/profile', label: '画像与 Obsidian', icon: Brain }
+const navGroups = computed(() => [
+  {
+    label: '研学',
+    items: [
+      { path: '/dashboard', label: '学情诊断看板', icon: BarChart3 },
+      { path: '/upload', label: '上传与解析', icon: FileUp },
+      { path: '/task/latest', matchPrefix: '/task/', label: '试卷归因台', icon: Sparkles },
+      { path: '/review', label: 'FSRS 今日复习', icon: Clock3 }
+    ]
+  },
+  {
+    label: '档案',
+    items: [
+      { path: '/history', label: '历史试卷台账', icon: BookMarked },
+      { path: '/profile', label: '个人认知画像', icon: Brain },
+      { path: '/knowledge', label: '双链知识库', icon: Network }
+    ]
+  }
 ])
 
 const currentPath = computed(() => route.path)
 
-function isActive(item: (typeof navItems.value)[number]): boolean {
+function isActive(item: { path: string; matchPrefix?: string }): boolean {
   if (item.matchPrefix) return currentPath.value.startsWith(item.matchPrefix)
   return currentPath.value === item.path
 }
@@ -74,7 +86,7 @@ watch(() => auth.demoMode, syncSubjects)
         <div class="brand-seal">知</div>
         <div class="brand-text">
           <div class="brand-name">知阅启思</div>
-          <div class="brand-en">STUDY STUDIO</div>
+          <div class="brand-en">研学工作台</div>
         </div>
       </div>
 
@@ -113,17 +125,19 @@ watch(() => auth.demoMode, syncSubjects)
       </div>
 
       <nav class="nav-list">
-        <div class="nav-group-label">工作台</div>
-        <router-link
-          v-for="item in navItems"
-          :key="item.path"
-          :to="item.path"
-          class="nav-item"
-          :class="{ active: isActive(item) }"
-        >
-          <component :is="item.icon" :size="16" class="nav-item__icon" />
-          <span class="nav-item__title">{{ item.label }}</span>
-        </router-link>
+        <template v-for="(group, gi) in navGroups" :key="group.label">
+          <div class="nav-group-label" :class="{ 'nav-group-label--sep': gi > 0 }">{{ group.label }}</div>
+          <router-link
+            v-for="item in group.items"
+            :key="item.path"
+            :to="item.path"
+            class="nav-item"
+            :class="{ active: isActive(item) }"
+          >
+            <component :is="item.icon" :size="16" class="nav-item__icon" />
+            <span class="nav-item__title">{{ item.label }}</span>
+          </router-link>
+        </template>
       </nav>
 
       <div class="sidebar-bottom">
@@ -176,51 +190,52 @@ watch(() => auth.demoMode, syncSubjects)
 }
 
 .sidebar {
-  width: 232px;
+  width: 240px;
   flex-shrink: 0;
   background: var(--bg-sidebar);
   border-right: 1px solid var(--border-hairline);
   display: flex;
   flex-direction: column;
-  padding: 16px 12px 14px;
-  gap: 12px;
+  padding: 20px 14px 16px;
+  gap: 14px;
 }
 
 .brand {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 4px 6px;
+  padding: 0 4px;
   cursor: pointer;
 }
 
 .brand-seal {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  background: #18181b;
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 14px;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--ink-primary);
+  color: var(--ink-inverse);
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 15px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 1px 3px rgba(9, 9, 11, 0.2);
 }
 
 .brand-name {
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   color: var(--ink-primary);
   line-height: 1.2;
 }
 
 .brand-en {
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
   color: var(--ink-subtle);
   margin-top: 1px;
 }
@@ -230,20 +245,21 @@ watch(() => auth.demoMode, syncSubjects)
   align-items: center;
   gap: 7px;
   width: 100%;
-  padding: 7px 9px;
-  border-radius: 8px;
+  padding: 0 11px;
+  min-height: 32px;
+  border-radius: 999px;
   border: 1px solid var(--border-hairline);
-  background: #ffffff;
+  background: var(--bg-surface);
   color: var(--ink-muted);
   font-size: 12px;
   font-family: var(--font-sans);
   cursor: pointer;
-  box-shadow: var(--shadow-xs);
-  transition: border-color 0.15s ease, color 0.15s ease;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
 }
 
 .cmd-trigger:hover {
   border-color: var(--border-strong);
+  background: var(--bg-surface-muted);
   color: var(--ink-primary);
 }
 
@@ -262,12 +278,10 @@ watch(() => auth.demoMode, syncSubjects)
   color: var(--ink-muted);
 }
 
+/* 学科切换：去掉卡片外壳，只留一条细分隔线 */
 .subject-switcher {
-  padding: 10px;
-  border-radius: 10px;
-  background: #ffffff;
-  border: 1px solid var(--border-hairline);
-  box-shadow: var(--shadow-xs);
+  padding: 0 4px 13px;
+  border-bottom: 1px solid var(--border-hairline);
 }
 
 .switcher-head {
@@ -279,8 +293,8 @@ watch(() => auth.demoMode, syncSubjects)
 
 .switcher-label {
   font-size: 11px;
-  font-weight: 600;
-  color: var(--ink-muted);
+  font-weight: 500;
+  color: var(--ink-subtle);
 }
 
 .catalog-link {
@@ -289,14 +303,15 @@ watch(() => auth.demoMode, syncSubjects)
   gap: 3px;
   border: none;
   background: transparent;
-  color: var(--accent-indigo);
+  color: var(--ink-muted);
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
   padding: 0;
 }
 
 .catalog-link:hover {
+  color: var(--ink-primary);
   text-decoration: underline;
 }
 
@@ -308,29 +323,39 @@ watch(() => auth.demoMode, syncSubjects)
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 1px;
   overflow-y: auto;
 }
 
 .nav-group-label {
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--ink-subtle);
-  padding: 4px 8px 6px;
+  padding: 0 12px 6px;
+  margin-top: 12px;
+}
+
+.nav-group-label:first-child {
+  margin-top: 0;
+}
+
+.nav-group-label--sep {
+  padding-top: 12px;
+  border-top: 1px solid var(--border-hairline);
+  margin-top: 14px;
 }
 
 .nav-item {
   display: flex;
   align-items: center;
   gap: 9px;
-  padding: 8px 10px;
-  border-radius: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
   text-decoration: none;
   color: var(--ink-secondary);
   font-size: 13.5px;
   font-weight: 500;
-  border: 1px solid transparent;
-  transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+  transition: background-color 0.14s ease, color 0.14s ease;
 }
 
 .nav-item:hover {
@@ -339,11 +364,14 @@ watch(() => auth.demoMode, syncSubjects)
 }
 
 .nav-item.active {
-  background: var(--bg-sidebar-active);
-  color: var(--ink-primary);
-  font-weight: 600;
-  border-color: var(--border-hairline);
-  box-shadow: var(--shadow-xs);
+  background: var(--ink-primary);
+  color: var(--ink-inverse);
+  font-weight: 500;
+}
+
+.nav-item.active:hover {
+  background: var(--ink-primary);
+  color: var(--ink-inverse);
 }
 
 .nav-item__icon {
@@ -352,14 +380,14 @@ watch(() => auth.demoMode, syncSubjects)
 }
 
 .nav-item.active .nav-item__icon {
-  color: var(--accent-indigo);
+  color: var(--ink-inverse);
 }
 
 .sidebar-bottom {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding-top: 10px;
+  gap: 2px;
+  padding-top: 12px;
   border-top: 1px solid var(--border-hairline);
 }
 
@@ -368,9 +396,9 @@ watch(() => auth.demoMode, syncSubjects)
   align-items: center;
   gap: 8px;
   width: 100%;
-  padding: 7px 10px;
-  border-radius: 8px;
-  border: 1px solid transparent;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: none;
   background: transparent;
   color: var(--ink-secondary);
   font-size: 12.5px;
@@ -401,36 +429,34 @@ watch(() => auth.demoMode, syncSubjects)
 
 .status-dot {
   margin-left: auto;
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: var(--amber);
 }
 
 .status-dot.live {
   background: var(--jade);
-  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
 }
 
 .user-card {
   display: flex;
   align-items: center;
   gap: 9px;
-  padding: 8px 9px;
-  margin-top: 2px;
-  border-radius: 10px;
-  background: #ffffff;
-  border: 1px solid var(--border-hairline);
+  padding: 10px 4px 0;
+  margin-top: 4px;
+  border-top: 1px solid var(--border-hairline);
 }
 
 .user-avatar {
   width: 28px;
   height: 28px;
-  border-radius: 7px;
-  background: var(--brand-indigo-soft);
-  color: var(--accent-indigo);
-  font-size: 12.5px;
-  font-weight: 700;
+  border-radius: 50%;
+  background: var(--bg-surface-muted);
+  color: var(--ink-primary);
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 600;
   display: flex;
   align-items: center;
   justify-content: center;

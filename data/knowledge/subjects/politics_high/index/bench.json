@@ -1,10 +1,10 @@
 {
   "subject": "politics_high",
-  "chunks": 918,
+  "chunks": 1377,
   "dim": 512,
   "rounds": 200,
-  "p50Ms": 13.4985,
-  "p95Ms": 20.1998,
-  "indexBytes": 1880109,
+  "p50Ms": 8.6831,
+  "p95Ms": 11.4891,
+  "indexBytes": 2820141,
   "faiss": true
 }

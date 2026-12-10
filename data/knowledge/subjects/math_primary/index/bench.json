@@ -1,10 +1,10 @@
 {
   "subject": "math_primary",
-  "chunks": 1764,
+  "chunks": 2708,
   "dim": 512,
   "rounds": 200,
-  "p50Ms": 7.892,
-  "p95Ms": 11.0969,
-  "indexBytes": 3612717,
+  "p50Ms": 5.3418,
+  "p95Ms": 7.2566,
+  "indexBytes": 5546029,
   "faiss": true
 }

@@ -1,10 +1,10 @@
 {
   "subject": "physics_high",
-  "chunks": 1062,
+  "chunks": 1651,
   "dim": 512,
   "rounds": 200,
-  "p50Ms": 11.4487,
-  "p95Ms": 15.4655,
-  "indexBytes": 2175021,
+  "p50Ms": 6.9798,
+  "p95Ms": 8.4942,
+  "indexBytes": 3381293,
   "faiss": true
 }

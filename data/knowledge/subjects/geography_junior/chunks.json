@@ -31,2096 +31,3394 @@
   },
   {
     "chunk_code": "GEOGRAPHY_JUNIOR-0006",
-    "kp_code": "cng_j001",
-    "type": "example",
-    "content": "地球的宇宙环境例题：地球在太阳系中属于哪一类天体？ 参考答案：行星"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0007",
     "kp_code": "cng_j002",
     "type": "definition",
     "content": "地球与地球仪：知道地球的形状和大小，会用经纬网确定位置。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0008",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0007",
     "kp_code": "cng_j002",
     "type": "criteria",
     "content": "地球与地球仪的掌握标准：能说出本课的基本概念、数据和空间位置；能在地图或示意图上作出与教材相符的判断"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0009",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0008",
     "kp_code": "cng_j002",
     "type": "context",
     "content": "地球与地球仪属于地球与地图模块，位于「七年级上册 第1单元 地球」。学习前建议先掌握：地球的宇宙环境；再进入地球与地球仪的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0010",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0009",
     "kp_code": "cng_j002",
     "type": "method",
     "content": "地球与地球仪的掌握路径：1. 能说出本课的基本概念、数据和空间位置；2. 能在地图或示意图上作出与教材相符的判断"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0011",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0010",
     "kp_code": "cng_j002",
     "type": "pitfall",
     "content": "地球与地球仪的易错点自检：对照掌握标准逐条核对——能说出本课的基本概念、数据和空间位置；能在地图或示意图上作出与教材相符的判断。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0012",
-    "kp_code": "cng_j002",
-    "type": "example",
-    "content": "地球与地球仪例题：地球的平均半径大约是？ 参考答案：6371千米"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0013",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0011",
     "kp_code": "cng_j003",
     "type": "definition",
     "content": "地球的运动：知道地球自转和公转的方向、周期及地理意义。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0014",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0012",
     "kp_code": "cng_j003",
     "type": "criteria",
     "content": "地球的运动的掌握标准：能说出本课的基本概念、数据和空间位置；能在地图或示意图上作出与教材相符的判断"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0015",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0013",
     "kp_code": "cng_j003",
     "type": "context",
     "content": "地球的运动属于地球与地图模块，位于「七年级上册 第1单元 地球」。学习前建议先掌握：地球与地球仪；再进入地球的运动的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0016",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0014",
     "kp_code": "cng_j003",
     "type": "method",
     "content": "地球的运动的掌握路径：1. 能说出本课的基本概念、数据和空间位置；2. 能在地图或示意图上作出与教材相符的判断"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0017",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0015",
     "kp_code": "cng_j003",
     "type": "pitfall",
     "content": "地球的运动的易错点自检：对照掌握标准逐条核对——能说出本课的基本概念、数据和空间位置；能在地图或示意图上作出与教材相符的判断。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0018",
-    "kp_code": "cng_j003",
-    "type": "example",
-    "content": "地球的运动例题：地球自转的方向是？ 参考答案：自西向东"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0019",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0016",
     "kp_code": "cng_j004",
     "type": "definition",
     "content": "地图的阅读：知道地图三要素，会用比例尺、方向和图例读图。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0020",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0017",
     "kp_code": "cng_j004",
     "type": "criteria",
     "content": "地图的阅读的掌握标准：能说出本课的基本概念、数据和空间位置；能在地图或示意图上作出与教材相符的判断"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0021",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0018",
     "kp_code": "cng_j004",
     "type": "context",
     "content": "地图的阅读属于地球与地图模块，位于「七年级上册 第2单元 地图」。学习前建议先掌握：地球的运动；再进入地图的阅读的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0022",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0019",
     "kp_code": "cng_j004",
     "type": "method",
     "content": "地图的阅读的掌握路径：1. 能说出本课的基本概念、数据和空间位置；2. 能在地图或示意图上作出与教材相符的判断"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0023",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0020",
     "kp_code": "cng_j004",
     "type": "pitfall",
     "content": "地图的阅读的易错点自检：对照掌握标准逐条核对——能说出本课的基本概念、数据和空间位置；能在地图或示意图上作出与教材相符的判断。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0024",
-    "kp_code": "cng_j004",
-    "type": "example",
-    "content": "地图的阅读例题：地图的三要素是？ 参考答案：比例尺、方向、图例"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0025",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0021",
     "kp_code": "cng_j005",
     "type": "definition",
     "content": "地形图的判读：会根据等高线判读海拔、坡度和五种基本地形。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0026",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0022",
     "kp_code": "cng_j005",
     "type": "criteria",
     "content": "地形图的判读的掌握标准：能说出本课的基本概念、数据和空间位置；能在地图或示意图上作出与教材相符的判断"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0027",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0023",
     "kp_code": "cng_j005",
     "type": "context",
     "content": "地形图的判读属于地球与地图模块，位于「七年级上册 第2单元 地图」。学习前建议先掌握：地图的阅读；再进入地形图的判读的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0028",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0024",
     "kp_code": "cng_j005",
     "type": "method",
     "content": "地形图的判读的掌握路径：1. 能说出本课的基本概念、数据和空间位置；2. 能在地图或示意图上作出与教材相符的判断"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0029",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0025",
     "kp_code": "cng_j005",
     "type": "pitfall",
     "content": "地形图的判读的易错点自检：对照掌握标准逐条核对——能说出本课的基本概念、数据和空间位置；能在地图或示意图上作出与教材相符的判断。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0030",
-    "kp_code": "cng_j005",
-    "type": "example",
-    "content": "地形图的判读例题：等高线地形图上，等高线越密集，表示？ 参考答案：坡度越陡"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0031",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0026",
     "kp_code": "cng_j006",
     "type": "definition",
     "content": "地图的选择和应用：能根据出行、查找范围等需要选择合适的地图。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0032",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0027",
     "kp_code": "cng_j006",
     "type": "criteria",
     "content": "地图的选择和应用的掌握标准：能说出本课的基本概念、数据和空间位置；能在地图或示意图上作出与教材相符的判断"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0033",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0028",
     "kp_code": "cng_j006",
     "type": "context",
     "content": "地图的选择和应用属于地球与地图模块，位于「七年级上册 第2单元 地图」。学习前建议先掌握：地形图的判读、地图的阅读；再进入地图的选择和应用的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0034",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0029",
     "kp_code": "cng_j006",
     "type": "method",
     "content": "地图的选择和应用的掌握路径：1. 能说出本课的基本概念、数据和空间位置；2. 能在地图或示意图上作出与教材相符的判断"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0035",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0030",
     "kp_code": "cng_j006",
     "type": "pitfall",
     "content": "地图的选择和应用的易错点自检：对照掌握标准逐条核对——能说出本课的基本概念、数据和空间位置；能在地图或示意图上作出与教材相符的判断。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0036",
-    "kp_code": "cng_j006",
-    "type": "example",
-    "content": "地图的选择和应用例题：查找北京到上海的铁路路线，最合适的是？ 参考答案：中国交通图"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0037",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0031",
     "kp_code": "cng_j007",
     "type": "definition",
     "content": "大洲和大洋：知道海陆分布和七大洲、四大洋的名称与位置。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0038",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0032",
     "kp_code": "cng_j007",
     "type": "criteria",
     "content": "大洲和大洋的掌握标准：能说出本课的基本概念、数据和空间位置；能在地图或示意图上作出与教材相符的判断"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0039",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0033",
     "kp_code": "cng_j007",
     "type": "context",
     "content": "大洲和大洋属于地球与地图模块，位于「七年级上册 第3单元 陆地和海洋」。学习前建议先掌握：地图的选择和应用；再进入大洲和大洋的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0040",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0034",
     "kp_code": "cng_j007",
     "type": "method",
     "content": "大洲和大洋的掌握路径：1. 能说出本课的基本概念、数据和空间位置；2. 能在地图或示意图上作出与教材相符的判断"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0041",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0035",
     "kp_code": "cng_j007",
     "type": "pitfall",
     "content": "大洲和大洋的易错点自检：对照掌握标准逐条核对——能说出本课的基本概念、数据和空间位置；能在地图或示意图上作出与教材相符的判断。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0042",
-    "kp_code": "cng_j007",
-    "type": "example",
-    "content": "大洲和大洋例题：地球表面海洋与陆地面积大约是？ 参考答案：海洋约 71%，陆地约 29%"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0043",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0036",
     "kp_code": "cng_j008",
     "type": "definition",
     "content": "世界的地形：知道陆地五种基本地形和世界主要山脉、平原的分布。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0044",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0037",
     "kp_code": "cng_j008",
     "type": "criteria",
     "content": "世界的地形的掌握标准：能说出本课的基本概念、数据和空间位置；能在地图或示意图上作出与教材相符的判断"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0045",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0038",
     "kp_code": "cng_j008",
     "type": "context",
     "content": "世界的地形属于地球与地图模块，位于「七年级上册 第3单元 陆地和海洋」。学习前建议先掌握：大洲和大洋；再进入世界的地形的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0046",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0039",
     "kp_code": "cng_j008",
     "type": "method",
     "content": "世界的地形的掌握路径：1. 能说出本课的基本概念、数据和空间位置；2. 能在地图或示意图上作出与教材相符的判断"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0047",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0040",
     "kp_code": "cng_j008",
     "type": "pitfall",
     "content": "世界的地形的易错点自检：对照掌握标准逐条核对——能说出本课的基本概念、数据和空间位置；能在地图或示意图上作出与教材相符的判断。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0048",
-    "kp_code": "cng_j008",
-    "type": "example",
-    "content": "世界的地形例题：陆地五种基本地形是？ 参考答案：平原、高原、山地、丘陵、盆地"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0049",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0041",
     "kp_code": "cng_j009",
     "type": "definition",
     "content": "海陆的变迁：知道沧海桑田的证据，以及板块运动与火山地震的关系。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0050",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0042",
     "kp_code": "cng_j009",
     "type": "criteria",
     "content": "海陆的变迁的掌握标准：能说出本课的基本概念、数据和空间位置；能在地图或示意图上作出与教材相符的判断"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0051",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0043",
     "kp_code": "cng_j009",
     "type": "context",
     "content": "海陆的变迁属于地球与地图模块，位于「七年级上册 第3单元 陆地和海洋」。学习前建议先掌握：世界的地形、大洲和大洋；再进入海陆的变迁的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0052",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0044",
     "kp_code": "cng_j009",
     "type": "method",
     "content": "海陆的变迁的掌握路径：1. 能说出本课的基本概念、数据和空间位置；2. 能在地图或示意图上作出与教材相符的判断"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0053",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0045",
     "kp_code": "cng_j009",
     "type": "pitfall",
     "content": "海陆的变迁的易错点自检：对照掌握标准逐条核对——能说出本课的基本概念、数据和空间位置；能在地图或示意图上作出与教材相符的判断。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0054",
-    "kp_code": "cng_j009",
-    "type": "example",
-    "content": "海陆的变迁例题：海陆变迁的重要证据之一是？ 参考答案：有的高山上发现海洋生物化石"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0055",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0046",
     "kp_code": "cng_j010",
     "type": "definition",
     "content": "多变的天气：区分天气和气候，会读天气预报中的常用符号。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0056",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0047",
     "kp_code": "cng_j010",
     "type": "criteria",
     "content": "多变的天气的掌握标准：能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0057",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0048",
     "kp_code": "cng_j010",
     "type": "context",
     "content": "多变的天气属于世界地理模块，位于「七年级上册 第4单元 天气与气候」。学习前建议先掌握：海陆的变迁；再进入多变的天气的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0058",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0049",
     "kp_code": "cng_j010",
     "type": "method",
     "content": "多变的天气的掌握路径：1. 能说出本课的位置、自然或人文特征；2. 能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0059",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0050",
     "kp_code": "cng_j010",
     "type": "pitfall",
     "content": "多变的天气的易错点自检：对照掌握标准逐条核对——能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0060",
-    "kp_code": "cng_j010",
-    "type": "example",
-    "content": "多变的天气例题：“今天多云，明天有中雨”描述的是？ 参考答案：天气"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0061",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0051",
     "kp_code": "cng_j011",
     "type": "definition",
     "content": "气温的变化与分布：知道气温的日变化、年变化和世界气温分布规律。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0062",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0052",
     "kp_code": "cng_j011",
     "type": "criteria",
     "content": "气温的变化与分布的掌握标准：能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0063",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0053",
     "kp_code": "cng_j011",
     "type": "context",
     "content": "气温的变化与分布属于世界地理模块，位于「七年级上册 第4单元 天气与气候」。学习前建议先掌握：多变的天气；再进入气温的变化与分布的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0064",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0054",
     "kp_code": "cng_j011",
     "type": "method",
     "content": "气温的变化与分布的掌握路径：1. 能说出本课的位置、自然或人文特征；2. 能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0065",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0055",
     "kp_code": "cng_j011",
     "type": "pitfall",
     "content": "气温的变化与分布的易错点自检：对照掌握标准逐条核对——能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0066",
-    "kp_code": "cng_j011",
-    "type": "example",
-    "content": "气温的变化与分布例题：一天中，陆地最高气温通常出现在？ 参考答案：午后 2 时左右"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0067",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0056",
     "kp_code": "cng_j012",
     "type": "definition",
     "content": "降水的变化与分布：知道降水的季节变化和世界降水的分布规律。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0068",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0057",
     "kp_code": "cng_j012",
     "type": "criteria",
     "content": "降水的变化与分布的掌握标准：能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0069",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0058",
     "kp_code": "cng_j012",
     "type": "context",
     "content": "降水的变化与分布属于世界地理模块，位于「七年级上册 第4单元 天气与气候」。学习前建议先掌握：气温的变化与分布；再进入降水的变化与分布的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0070",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0059",
     "kp_code": "cng_j012",
     "type": "method",
     "content": "降水的变化与分布的掌握路径：1. 能说出本课的位置、自然或人文特征；2. 能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0071",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0060",
     "kp_code": "cng_j012",
     "type": "pitfall",
     "content": "降水的变化与分布的易错点自检：对照掌握标准逐条核对——能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0072",
-    "kp_code": "cng_j012",
-    "type": "example",
-    "content": "降水的变化与分布例题：赤道附近地区年降水量通常？ 参考答案：很丰富"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0073",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0061",
     "kp_code": "cng_j013",
     "type": "definition",
     "content": "世界的气候：知道世界主要气候类型的分布和特征。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0074",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0062",
     "kp_code": "cng_j013",
     "type": "criteria",
     "content": "世界的气候的掌握标准：能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0075",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0063",
     "kp_code": "cng_j013",
     "type": "context",
     "content": "世界的气候属于世界地理模块，位于「七年级上册 第4单元 天气与气候」。学习前建议先掌握：气温的变化与分布、降水的变化与分布；再进入世界的气候的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0076",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0064",
     "kp_code": "cng_j013",
     "type": "method",
     "content": "世界的气候的掌握路径：1. 能说出本课的位置、自然或人文特征；2. 能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0077",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0065",
     "kp_code": "cng_j013",
     "type": "pitfall",
     "content": "世界的气候的易错点自检：对照掌握标准逐条核对——能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0078",
-    "kp_code": "cng_j013",
-    "type": "example",
-    "content": "世界的气候例题：热带雨林气候主要分布在？ 参考答案：赤道附近"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0079",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0066",
     "kp_code": "cng_j014",
     "type": "definition",
     "content": "人口与人种：知道世界人口的增长、分布和三大人种。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0080",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0067",
     "kp_code": "cng_j014",
     "type": "criteria",
     "content": "人口与人种的掌握标准：能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0081",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0068",
     "kp_code": "cng_j014",
     "type": "context",
     "content": "人口与人种属于世界地理模块，位于「七年级上册 第5单元 居民与文化」。学习前建议先掌握：世界的气候；再进入人口与人种的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0082",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0069",
     "kp_code": "cng_j014",
     "type": "method",
     "content": "人口与人种的掌握路径：1. 能说出本课的位置、自然或人文特征；2. 能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0083",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0070",
     "kp_code": "cng_j014",
     "type": "pitfall",
     "content": "人口与人种的易错点自检：对照掌握标准逐条核对——能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0084",
-    "kp_code": "cng_j014",
-    "type": "example",
-    "content": "人口与人种例题：目前世界人口最多的大洲是？ 参考答案：亚洲"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0085",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0071",
     "kp_code": "cng_j015",
     "type": "definition",
     "content": "城镇与乡村：知道聚落的形态、城乡差异及形成条件。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0086",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0072",
     "kp_code": "cng_j015",
     "type": "criteria",
     "content": "城镇与乡村的掌握标准：能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0087",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0073",
     "kp_code": "cng_j015",
     "type": "context",
     "content": "城镇与乡村属于世界地理模块，位于「七年级上册 第5单元 居民与文化」。学习前建议先掌握：人口与人种；再进入城镇与乡村的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0088",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0074",
     "kp_code": "cng_j015",
     "type": "method",
     "content": "城镇与乡村的掌握路径：1. 能说出本课的位置、自然或人文特征；2. 能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0089",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0075",
     "kp_code": "cng_j015",
     "type": "pitfall",
     "content": "城镇与乡村的易错点自检：对照掌握标准逐条核对——能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0090",
-    "kp_code": "cng_j015",
-    "type": "example",
-    "content": "城镇与乡村例题：聚落通常分为？ 参考答案：乡村和城镇"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0091",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0076",
     "kp_code": "cng_j016",
     "type": "definition",
     "content": "多样的文化：知道世界语言、宗教和文化景观的多样性。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0092",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0077",
     "kp_code": "cng_j016",
     "type": "criteria",
     "content": "多样的文化的掌握标准：能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0093",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0078",
     "kp_code": "cng_j016",
     "type": "context",
     "content": "多样的文化属于世界地理模块，位于「七年级上册 第5单元 居民与文化」。学习前建议先掌握：城镇与乡村；再进入多样的文化的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0094",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0079",
     "kp_code": "cng_j016",
     "type": "method",
     "content": "多样的文化的掌握路径：1. 能说出本课的位置、自然或人文特征；2. 能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0095",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0080",
     "kp_code": "cng_j016",
     "type": "pitfall",
     "content": "多样的文化的易错点自检：对照掌握标准逐条核对——能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0096",
-    "kp_code": "cng_j016",
-    "type": "example",
-    "content": "多样的文化例题：使用人数最多的语言是？ 参考答案：汉语"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0097",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0081",
     "kp_code": "cng_j017",
     "type": "definition",
     "content": "发展与合作：知道发达国家与发展中国家的差异，以及国际合作的意义。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0098",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0082",
     "kp_code": "cng_j017",
     "type": "criteria",
     "content": "发展与合作的掌握标准：能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0099",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0083",
     "kp_code": "cng_j017",
     "type": "context",
     "content": "发展与合作属于世界地理模块，位于「七年级上册 第6单元 发展与合作」。学习前建议先掌握：多样的文化；再进入发展与合作的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0100",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0084",
     "kp_code": "cng_j017",
     "type": "method",
     "content": "发展与合作的掌握路径：1. 能说出本课的位置、自然或人文特征；2. 能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0101",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0085",
     "kp_code": "cng_j017",
     "type": "pitfall",
     "content": "发展与合作的易错点自检：对照掌握标准逐条核对——能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0102",
-    "kp_code": "cng_j017",
-    "type": "example",
-    "content": "发展与合作例题：目前世界上大多数国家属于？ 参考答案：发展中国家"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0103",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0086",
     "kp_code": "cng_j018",
     "type": "definition",
     "content": "亚洲的自然环境：知道亚洲的位置、地形地势、河流和气候特点。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0104",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0087",
     "kp_code": "cng_j018",
     "type": "criteria",
     "content": "亚洲的自然环境的掌握标准：能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0105",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0088",
     "kp_code": "cng_j018",
     "type": "context",
     "content": "亚洲的自然环境属于世界地理模块，位于「七年级下册 第7单元 我们生活的大洲——亚洲」。学习前建议先掌握：发展与合作、大洲和大洋、世界的气候；再进入亚洲的自然环境的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0106",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0089",
     "kp_code": "cng_j018",
     "type": "method",
     "content": "亚洲的自然环境的掌握路径：1. 能说出本课的位置、自然或人文特征；2. 能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0107",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0090",
     "kp_code": "cng_j018",
     "type": "pitfall",
     "content": "亚洲的自然环境的易错点自检：对照掌握标准逐条核对——能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0108",
-    "kp_code": "cng_j018",
-    "type": "example",
-    "content": "亚洲的自然环境例题：亚洲大部分位于哪个半球？ 参考答案：北半球和东半球"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0109",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0091",
     "kp_code": "cng_j019",
     "type": "definition",
     "content": "亚洲的人文环境：知道亚洲的人口、文化和经济发展差异。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0110",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0092",
     "kp_code": "cng_j019",
     "type": "criteria",
     "content": "亚洲的人文环境的掌握标准：能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0111",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0093",
     "kp_code": "cng_j019",
     "type": "context",
     "content": "亚洲的人文环境属于世界地理模块，位于「七年级下册 第7单元 我们生活的大洲——亚洲」。学习前建议先掌握：亚洲的自然环境；再进入亚洲的人文环境的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0112",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0094",
     "kp_code": "cng_j019",
     "type": "method",
     "content": "亚洲的人文环境的掌握路径：1. 能说出本课的位置、自然或人文特征；2. 能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0113",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0095",
     "kp_code": "cng_j019",
     "type": "pitfall",
     "content": "亚洲的人文环境的易错点自检：对照掌握标准逐条核对——能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0114",
-    "kp_code": "cng_j019",
-    "type": "example",
-    "content": "亚洲的人文环境例题：亚洲是世界上人口最多的大洲，人口主要集中在？ 参考答案：东亚、东南亚和南亚"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0115",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0096",
     "kp_code": "cng_j020",
     "type": "definition",
     "content": "日本：知道日本的位置、自然环境和经济发展特点。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0116",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0097",
     "kp_code": "cng_j020",
     "type": "criteria",
     "content": "日本的掌握标准：能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0117",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0098",
     "kp_code": "cng_j020",
     "type": "context",
     "content": "日本属于世界地理模块，位于「七年级下册 第8单元 我们邻近的地区和国家」。学习前建议先掌握：亚洲的人文环境、亚洲的自然环境；再进入日本的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0118",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0099",
     "kp_code": "cng_j020",
     "type": "method",
     "content": "日本的掌握路径：1. 能说出本课的位置、自然或人文特征；2. 能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0119",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0100",
     "kp_code": "cng_j020",
     "type": "pitfall",
     "content": "日本的易错点自检：对照掌握标准逐条核对——能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0120",
-    "kp_code": "cng_j020",
-    "type": "example",
-    "content": "日本例题：日本是位于亚洲东部的？ 参考答案：岛国"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0121",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0101",
     "kp_code": "cng_j021",
     "type": "definition",
     "content": "东南亚：知道东南亚的位置、气候、农业和马六甲海峡的重要性。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0122",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0102",
     "kp_code": "cng_j021",
     "type": "criteria",
     "content": "东南亚的掌握标准：能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0123",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0103",
     "kp_code": "cng_j021",
     "type": "context",
     "content": "东南亚属于世界地理模块，位于「七年级下册 第8单元 我们邻近的地区和国家」。学习前建议先掌握：日本；再进入东南亚的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0124",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0104",
     "kp_code": "cng_j021",
     "type": "method",
     "content": "东南亚的掌握路径：1. 能说出本课的位置、自然或人文特征；2. 能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0125",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0105",
     "kp_code": "cng_j021",
     "type": "pitfall",
     "content": "东南亚的易错点自检：对照掌握标准逐条核对——能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0126",
-    "kp_code": "cng_j021",
-    "type": "example",
-    "content": "东南亚例题：东南亚处在亚洲与大洋洲、印度洋与太平洋之间的？ 参考答案：“十字路口”"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0127",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0106",
     "kp_code": "cng_j022",
     "type": "definition",
     "content": "印度：知道印度的位置、热带季风气候、农业和信息技术产业。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0128",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0107",
     "kp_code": "cng_j022",
     "type": "criteria",
     "content": "印度的掌握标准：能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0129",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0108",
     "kp_code": "cng_j022",
     "type": "context",
     "content": "印度属于世界地理模块，位于「七年级下册 第8单元 我们邻近的地区和国家」。学习前建议先掌握：东南亚；再进入印度的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0130",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0109",
     "kp_code": "cng_j022",
     "type": "method",
     "content": "印度的掌握路径：1. 能说出本课的位置、自然或人文特征；2. 能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0131",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0110",
     "kp_code": "cng_j022",
     "type": "pitfall",
     "content": "印度的易错点自检：对照掌握标准逐条核对——能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0132",
-    "kp_code": "cng_j022",
-    "type": "example",
-    "content": "印度例题：印度大部分地区的气候类型是？ 参考答案：热带季风气候"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0133",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0111",
     "kp_code": "cng_j023",
     "type": "definition",
     "content": "俄罗斯：知道俄罗斯的位置、自然资源和工业、交通特点。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0134",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0112",
     "kp_code": "cng_j023",
     "type": "criteria",
     "content": "俄罗斯的掌握标准：能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0135",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0113",
     "kp_code": "cng_j023",
     "type": "context",
     "content": "俄罗斯属于世界地理模块，位于「七年级下册 第8单元 我们邻近的地区和国家」。学习前建议先掌握：印度；再进入俄罗斯的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0136",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0114",
     "kp_code": "cng_j023",
     "type": "method",
     "content": "俄罗斯的掌握路径：1. 能说出本课的位置、自然或人文特征；2. 能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0137",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0115",
     "kp_code": "cng_j023",
     "type": "pitfall",
     "content": "俄罗斯的易错点自检：对照掌握标准逐条核对——能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0138",
-    "kp_code": "cng_j023",
-    "type": "example",
-    "content": "俄罗斯例题：俄罗斯是世界上？ 参考答案：面积最大的国家"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0139",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0116",
     "kp_code": "cng_j024",
     "type": "definition",
     "content": "西亚：知道西亚的位置、干旱环境和石油资源。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0140",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0117",
     "kp_code": "cng_j024",
     "type": "criteria",
     "content": "西亚的掌握标准：能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0141",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0118",
     "kp_code": "cng_j024",
     "type": "context",
     "content": "西亚属于世界地理模块，位于「七年级下册 第9单元 东半球其他的地区和国家」。学习前建议先掌握：俄罗斯；再进入西亚的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0142",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0119",
     "kp_code": "cng_j024",
     "type": "method",
     "content": "西亚的掌握路径：1. 能说出本课的位置、自然或人文特征；2. 能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0143",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0120",
     "kp_code": "cng_j024",
     "type": "pitfall",
     "content": "西亚的易错点自检：对照掌握标准逐条核对——能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0144",
-    "kp_code": "cng_j024",
-    "type": "example",
-    "content": "西亚例题：西亚地处亚、欧、非三洲交界，被称为？ 参考答案：“三洲五海之地”"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0145",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0121",
     "kp_code": "cng_j025",
     "type": "definition",
     "content": "欧洲西部：知道欧洲西部的位置、温带海洋性气候和发达的经济。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0146",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0122",
     "kp_code": "cng_j025",
     "type": "criteria",
     "content": "欧洲西部的掌握标准：能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0147",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0123",
     "kp_code": "cng_j025",
     "type": "context",
     "content": "欧洲西部属于世界地理模块，位于「七年级下册 第9单元 东半球其他的地区和国家」。学习前建议先掌握：西亚；再进入欧洲西部的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0148",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0124",
     "kp_code": "cng_j025",
     "type": "method",
     "content": "欧洲西部的掌握路径：1. 能说出本课的位置、自然或人文特征；2. 能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0149",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0125",
     "kp_code": "cng_j025",
     "type": "pitfall",
     "content": "欧洲西部的易错点自检：对照掌握标准逐条核对——能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0150",
-    "kp_code": "cng_j025",
-    "type": "example",
-    "content": "欧洲西部例题：欧洲西部大多数国家属于？ 参考答案：发达国家"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0151",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0126",
     "kp_code": "cng_j026",
     "type": "definition",
     "content": "撒哈拉以南非洲：知道撒哈拉以南非洲的位置、热带气候、资源和经济发展。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0152",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0127",
     "kp_code": "cng_j026",
     "type": "criteria",
     "content": "撒哈拉以南非洲的掌握标准：能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0153",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0128",
     "kp_code": "cng_j026",
     "type": "context",
     "content": "撒哈拉以南非洲属于世界地理模块，位于「七年级下册 第9单元 东半球其他的地区和国家」。学习前建议先掌握：欧洲西部；再进入撒哈拉以南非洲的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0154",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0129",
     "kp_code": "cng_j026",
     "type": "method",
     "content": "撒哈拉以南非洲的掌握路径：1. 能说出本课的位置、自然或人文特征；2. 能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0155",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0130",
     "kp_code": "cng_j026",
     "type": "pitfall",
     "content": "撒哈拉以南非洲的易错点自检：对照掌握标准逐条核对——能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0156",
-    "kp_code": "cng_j026",
-    "type": "example",
-    "content": "撒哈拉以南非洲例题：撒哈拉以南非洲大部分位于？ 参考答案：热带"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0157",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0131",
     "kp_code": "cng_j027",
     "type": "definition",
     "content": "澳大利亚：知道澳大利亚是独占一块大陆的国家，以及气候、动物和农矿产业。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0158",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0132",
     "kp_code": "cng_j027",
     "type": "criteria",
     "content": "澳大利亚的掌握标准：能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0159",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0133",
     "kp_code": "cng_j027",
     "type": "context",
     "content": "澳大利亚属于世界地理模块，位于「七年级下册 第9单元 东半球其他的地区和国家」。学习前建议先掌握：撒哈拉以南非洲；再进入澳大利亚的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0160",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0134",
     "kp_code": "cng_j027",
     "type": "method",
     "content": "澳大利亚的掌握路径：1. 能说出本课的位置、自然或人文特征；2. 能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0161",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0135",
     "kp_code": "cng_j027",
     "type": "pitfall",
     "content": "澳大利亚的易错点自检：对照掌握标准逐条核对——能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0162",
-    "kp_code": "cng_j027",
-    "type": "example",
-    "content": "澳大利亚例题：澳大利亚是世界上唯一独占一块大陆的国家，这块大陆是？ 参考答案：澳大利亚大陆"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0163",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0136",
     "kp_code": "cng_j028",
     "type": "definition",
     "content": "美国：知道美国的位置、农业专业化、工业和高新技术产业。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0164",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0137",
     "kp_code": "cng_j028",
     "type": "criteria",
     "content": "美国的掌握标准：能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0165",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0138",
     "kp_code": "cng_j028",
     "type": "context",
     "content": "美国属于世界地理模块，位于「七年级下册 第10单元 西半球的国家」。学习前建议先掌握：澳大利亚；再进入美国的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0166",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0139",
     "kp_code": "cng_j028",
     "type": "method",
     "content": "美国的掌握路径：1. 能说出本课的位置、自然或人文特征；2. 能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0167",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0140",
     "kp_code": "cng_j028",
     "type": "pitfall",
     "content": "美国的易错点自检：对照掌握标准逐条核对——能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0168",
-    "kp_code": "cng_j028",
-    "type": "example",
-    "content": "美国例题：美国本土位于哪个大洲？ 参考答案：北美洲"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0169",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0141",
     "kp_code": "cng_j029",
     "type": "definition",
     "content": "巴西：知道巴西的位置、热带雨林、人口城市分布和经济发展。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0170",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0142",
     "kp_code": "cng_j029",
     "type": "criteria",
     "content": "巴西的掌握标准：能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0171",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0143",
     "kp_code": "cng_j029",
     "type": "context",
     "content": "巴西属于世界地理模块，位于「七年级下册 第10单元 西半球的国家」。学习前建议先掌握：美国；再进入巴西的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0172",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0144",
     "kp_code": "cng_j029",
     "type": "method",
     "content": "巴西的掌握路径：1. 能说出本课的位置、自然或人文特征；2. 能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0173",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0145",
     "kp_code": "cng_j029",
     "type": "pitfall",
     "content": "巴西的易错点自检：对照掌握标准逐条核对——能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0174",
-    "kp_code": "cng_j029",
-    "type": "example",
-    "content": "巴西例题：巴西大部分位于？ 参考答案：南美洲东部，赤道和南回归线之间"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0175",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0146",
     "kp_code": "cng_j030",
     "type": "definition",
     "content": "极地地区：知道北极地区和南极地区的自然环境及科考、环保意义。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0176",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0147",
     "kp_code": "cng_j030",
     "type": "criteria",
     "content": "极地地区的掌握标准：能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0177",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0148",
     "kp_code": "cng_j030",
     "type": "context",
     "content": "极地地区属于世界地理模块，位于「七年级下册 第11单元 极地地区」。学习前建议先掌握：巴西；再进入极地地区的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0178",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0149",
     "kp_code": "cng_j030",
     "type": "method",
     "content": "极地地区的掌握路径：1. 能说出本课的位置、自然或人文特征；2. 能把区域特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0179",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0150",
     "kp_code": "cng_j030",
     "type": "pitfall",
     "content": "极地地区的易错点自检：对照掌握标准逐条核对——能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0180",
-    "kp_code": "cng_j030",
-    "type": "example",
-    "content": "极地地区例题：南极地区是地球上最冷的地区之一，被称为？ 参考答案：“冰雪高原”"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0181",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0151",
     "kp_code": "cng_j031",
     "type": "definition",
     "content": "疆域：知道中国的半球位置、海陆位置、领土面积、邻国和行政区划。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0182",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0152",
     "kp_code": "cng_j031",
     "type": "criteria",
     "content": "疆域的掌握标准：能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0183",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0153",
     "kp_code": "cng_j031",
     "type": "context",
     "content": "疆域属于中国地理模块，位于「八年级上册 第1单元 从世界看中国」。学习前建议先掌握：极地地区、地图的阅读；再进入疆域的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0184",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0154",
     "kp_code": "cng_j031",
     "type": "method",
     "content": "疆域的掌握路径：1. 能说出本课的位置、分布或基本国情；2. 能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0185",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0155",
     "kp_code": "cng_j031",
     "type": "pitfall",
     "content": "疆域的易错点自检：对照掌握标准逐条核对——能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0186",
-    "kp_code": "cng_j031",
-    "type": "example",
-    "content": "疆域例题：我国领土面积大约是？ 参考答案：960 万平方千米"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0187",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0156",
     "kp_code": "cng_j032",
     "type": "definition",
     "content": "人口：知道中国人口数量、分布特点和人口政策。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0188",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0157",
     "kp_code": "cng_j032",
     "type": "criteria",
     "content": "人口的掌握标准：能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0189",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0158",
     "kp_code": "cng_j032",
     "type": "context",
     "content": "人口属于中国地理模块，位于「八年级上册 第1单元 从世界看中国」。学习前建议先掌握：疆域；再进入人口的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0190",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0159",
     "kp_code": "cng_j032",
     "type": "method",
     "content": "人口的掌握路径：1. 能说出本课的位置、分布或基本国情；2. 能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0191",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0160",
     "kp_code": "cng_j032",
     "type": "pitfall",
     "content": "人口的易错点自检：对照掌握标准逐条核对——能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0192",
-    "kp_code": "cng_j032",
-    "type": "example",
-    "content": "人口例题：我国是世界上人口最多的国家之一，人口分布的基本特点是？ 参考答案：东南多、西北少"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0193",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0161",
     "kp_code": "cng_j033",
     "type": "definition",
     "content": "民族：知道中国是统一的多民族国家，以及民族分布特点。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0194",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0162",
     "kp_code": "cng_j033",
     "type": "criteria",
     "content": "民族的掌握标准：能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0195",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0163",
     "kp_code": "cng_j033",
     "type": "context",
     "content": "民族属于中国地理模块，位于「八年级上册 第1单元 从世界看中国」。学习前建议先掌握：人口；再进入民族的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0196",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0164",
     "kp_code": "cng_j033",
     "type": "method",
     "content": "民族的掌握路径：1. 能说出本课的位置、分布或基本国情；2. 能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0197",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0165",
     "kp_code": "cng_j033",
     "type": "pitfall",
     "content": "民族的易错点自检：对照掌握标准逐条核对——能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0198",
-    "kp_code": "cng_j033",
-    "type": "example",
-    "content": "民族例题：我国共有多少个民族？ 参考答案：56 个"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0199",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0166",
     "kp_code": "cng_j034",
     "type": "definition",
     "content": "地形：知道中国地势西高东低、三级阶梯和主要地形区。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0200",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0167",
     "kp_code": "cng_j034",
     "type": "criteria",
     "content": "地形的掌握标准：能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0201",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0168",
     "kp_code": "cng_j034",
     "type": "context",
     "content": "地形属于中国地理模块，位于「八年级上册 第2单元 中国的自然环境」。学习前建议先掌握：民族、疆域、世界的地形；再进入地形的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0202",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0169",
     "kp_code": "cng_j034",
     "type": "method",
     "content": "地形的掌握路径：1. 能说出本课的位置、分布或基本国情；2. 能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0203",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0170",
     "kp_code": "cng_j034",
     "type": "pitfall",
     "content": "地形的易错点自检：对照掌握标准逐条核对——能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0204",
-    "kp_code": "cng_j034",
-    "type": "example",
-    "content": "地形例题：我国地势的基本特征是？ 参考答案：西高东低，呈三级阶梯"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0205",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0171",
     "kp_code": "cng_j035",
     "type": "definition",
     "content": "气候：知道中国气候的主要特征及其成因。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0206",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0172",
     "kp_code": "cng_j035",
     "type": "criteria",
     "content": "气候的掌握标准：能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0207",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0173",
     "kp_code": "cng_j035",
     "type": "context",
     "content": "气候属于中国地理模块，位于「八年级上册 第2单元 中国的自然环境」。学习前建议先掌握：地形、世界的气候；再进入气候的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0208",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0174",
     "kp_code": "cng_j035",
     "type": "method",
     "content": "气候的掌握路径：1. 能说出本课的位置、分布或基本国情；2. 能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0209",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0175",
     "kp_code": "cng_j035",
     "type": "pitfall",
     "content": "气候的易错点自检：对照掌握标准逐条核对——能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0210",
-    "kp_code": "cng_j035",
-    "type": "example",
-    "content": "气候例题：我国气候的显著特征之一是？ 参考答案：季风气候显著"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0211",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0176",
     "kp_code": "cng_j036",
     "type": "definition",
     "content": "河流与湖泊：知道长江、黄河等外流河和主要湖泊的特征。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0212",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0177",
     "kp_code": "cng_j036",
     "type": "criteria",
     "content": "河流与湖泊的掌握标准：能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0213",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0178",
     "kp_code": "cng_j036",
     "type": "context",
     "content": "河流与湖泊属于中国地理模块，位于「八年级上册 第2单元 中国的自然环境」。学习前建议先掌握：气候、地形；再进入河流与湖泊的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0214",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0179",
     "kp_code": "cng_j036",
     "type": "method",
     "content": "河流与湖泊的掌握路径：1. 能说出本课的位置、分布或基本国情；2. 能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0215",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0180",
     "kp_code": "cng_j036",
     "type": "pitfall",
     "content": "河流与湖泊的易错点自检：对照掌握标准逐条核对——能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0216",
-    "kp_code": "cng_j036",
-    "type": "example",
-    "content": "河流与湖泊例题：我国最长的河流是？ 参考答案：长江"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0217",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0181",
     "kp_code": "cng_j037",
     "type": "definition",
     "content": "土地资源：知道中国土地资源的构成和“十分珍惜、合理利用土地”的国策。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0218",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0182",
     "kp_code": "cng_j037",
     "type": "criteria",
     "content": "土地资源的掌握标准：能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0219",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0183",
     "kp_code": "cng_j037",
     "type": "context",
     "content": "土地资源属于中国地理模块，位于「八年级上册 第3单元 中国的自然资源」。学习前建议先掌握：河流与湖泊；再进入土地资源的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0220",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0184",
     "kp_code": "cng_j037",
     "type": "method",
     "content": "土地资源的掌握路径：1. 能说出本课的位置、分布或基本国情；2. 能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0221",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0185",
     "kp_code": "cng_j037",
     "type": "pitfall",
     "content": "土地资源的易错点自检：对照掌握标准逐条核对——能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0222",
-    "kp_code": "cng_j037",
-    "type": "example",
-    "content": "土地资源例题：我国土地资源的特点是？ 参考答案：总量丰富，人均不足，山地多、耕地少"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0223",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0186",
     "kp_code": "cng_j038",
     "type": "definition",
     "content": "水资源：知道中国水资源的时空分布特点和解决措施。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0224",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0187",
     "kp_code": "cng_j038",
     "type": "criteria",
     "content": "水资源的掌握标准：能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0225",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0188",
     "kp_code": "cng_j038",
     "type": "context",
     "content": "水资源属于中国地理模块，位于「八年级上册 第3单元 中国的自然资源」。学习前建议先掌握：土地资源、气候；再进入水资源的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0226",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0189",
     "kp_code": "cng_j038",
     "type": "method",
     "content": "水资源的掌握路径：1. 能说出本课的位置、分布或基本国情；2. 能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0227",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0190",
     "kp_code": "cng_j038",
     "type": "pitfall",
     "content": "水资源的易错点自检：对照掌握标准逐条核对——能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0228",
-    "kp_code": "cng_j038",
-    "type": "example",
-    "content": "水资源例题：我国水资源的空间分布特点是？ 参考答案：东多西少、南多北少"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0229",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0191",
     "kp_code": "cng_j039",
     "type": "definition",
     "content": "矿产资源：知道中国矿产资源的特点及能源矿产的分布。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0230",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0192",
     "kp_code": "cng_j039",
     "type": "criteria",
     "content": "矿产资源的掌握标准：能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0231",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0193",
     "kp_code": "cng_j039",
     "type": "context",
     "content": "矿产资源属于中国地理模块，位于「八年级上册 第3单元 中国的自然资源」。学习前建议先掌握：水资源；再进入矿产资源的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0232",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0194",
     "kp_code": "cng_j039",
     "type": "method",
     "content": "矿产资源的掌握路径：1. 能说出本课的位置、分布或基本国情；2. 能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0233",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0195",
     "kp_code": "cng_j039",
     "type": "pitfall",
     "content": "矿产资源的易错点自检：对照掌握标准逐条核对——能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0234",
-    "kp_code": "cng_j039",
-    "type": "example",
-    "content": "矿产资源例题：我国矿产资源的基本特点是？ 参考答案：种类多、储量较丰富，但人均较少"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0235",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0196",
     "kp_code": "cng_j040",
     "type": "definition",
     "content": "海洋资源：知道中国的海洋国土、海洋资源和海洋权益。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0236",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0197",
     "kp_code": "cng_j040",
     "type": "criteria",
     "content": "海洋资源的掌握标准：能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0237",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0198",
     "kp_code": "cng_j040",
     "type": "context",
     "content": "海洋资源属于中国地理模块，位于「八年级上册 第3单元 中国的自然资源」。学习前建议先掌握：矿产资源；再进入海洋资源的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0238",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0199",
     "kp_code": "cng_j040",
     "type": "method",
     "content": "海洋资源的掌握路径：1. 能说出本课的位置、分布或基本国情；2. 能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0239",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0200",
     "kp_code": "cng_j040",
     "type": "pitfall",
     "content": "海洋资源的易错点自检：对照掌握标准逐条核对——能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0240",
-    "kp_code": "cng_j040",
-    "type": "example",
-    "content": "海洋资源例题：我国既是陆地大国，也是海洋大国，管辖的海域面积约？ 参考答案：300 万平方千米"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0241",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0201",
     "kp_code": "cng_j041",
     "type": "definition",
     "content": "农业：知道中国农业的地区差异和主要农作物分布。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0242",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0202",
     "kp_code": "cng_j041",
     "type": "criteria",
     "content": "农业的掌握标准：能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0243",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0203",
     "kp_code": "cng_j041",
     "type": "context",
     "content": "农业属于中国地理模块，位于「八年级上册 第4单元 中国的经济发展」。学习前建议先掌握：海洋资源、气候；再进入农业的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0244",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0204",
     "kp_code": "cng_j041",
     "type": "method",
     "content": "农业的掌握路径：1. 能说出本课的位置、分布或基本国情；2. 能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0245",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0205",
     "kp_code": "cng_j041",
     "type": "pitfall",
     "content": "农业的易错点自检：对照掌握标准逐条核对——能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0246",
-    "kp_code": "cng_j041",
-    "type": "example",
-    "content": "农业例题：我国农业的地区分布，大体是？ 参考答案：东部以种植业为主，西部以畜牧业为主"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0247",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0206",
     "kp_code": "cng_j042",
     "type": "definition",
     "content": "工业：知道中国工业的分布和高新技术产业。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0248",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0207",
     "kp_code": "cng_j042",
     "type": "criteria",
     "content": "工业的掌握标准：能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0249",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0208",
     "kp_code": "cng_j042",
     "type": "context",
     "content": "工业属于中国地理模块，位于「八年级上册 第4单元 中国的经济发展」。学习前建议先掌握：农业；再进入工业的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0250",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0209",
     "kp_code": "cng_j042",
     "type": "method",
     "content": "工业的掌握路径：1. 能说出本课的位置、分布或基本国情；2. 能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0251",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0210",
     "kp_code": "cng_j042",
     "type": "pitfall",
     "content": "工业的易错点自检：对照掌握标准逐条核对——能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0252",
-    "kp_code": "cng_j042",
-    "type": "example",
-    "content": "工业例题：我国四大工业基地都位于？ 参考答案：东部沿海地区"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0253",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0211",
     "kp_code": "cng_j043",
     "type": "definition",
     "content": "交通运输：知道中国交通运输方式的特点和铁路干线分布。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0254",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0212",
     "kp_code": "cng_j043",
     "type": "criteria",
     "content": "交通运输的掌握标准：能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0255",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0213",
     "kp_code": "cng_j043",
     "type": "context",
     "content": "交通运输属于中国地理模块，位于「八年级上册 第4单元 中国的经济发展」。学习前建议先掌握：工业；再进入交通运输的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0256",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0214",
     "kp_code": "cng_j043",
     "type": "method",
     "content": "交通运输的掌握路径：1. 能说出本课的位置、分布或基本国情；2. 能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0257",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0215",
     "kp_code": "cng_j043",
     "type": "pitfall",
     "content": "交通运输的易错点自检：对照掌握标准逐条核对——能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0258",
-    "kp_code": "cng_j043",
-    "type": "example",
-    "content": "交通运输例题：现代交通运输方式中，运量大、运费较低、速度较慢的是？ 参考答案：水路运输"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0259",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0216",
     "kp_code": "cng_j044",
     "type": "definition",
     "content": "自然灾害与防灾减灾：知道中国主要自然灾害的分布和防灾减灾措施。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0260",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0217",
     "kp_code": "cng_j044",
     "type": "criteria",
     "content": "自然灾害与防灾减灾的掌握标准：能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0261",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0218",
     "kp_code": "cng_j044",
     "type": "context",
     "content": "自然灾害与防灾减灾属于中国地理模块，位于「八年级上册 第5单元 建设美丽中国」。学习前建议先掌握：交通运输；再进入自然灾害与防灾减灾的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0262",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0219",
     "kp_code": "cng_j044",
     "type": "method",
     "content": "自然灾害与防灾减灾的掌握路径：1. 能说出本课的位置、分布或基本国情；2. 能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0263",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0220",
     "kp_code": "cng_j044",
     "type": "pitfall",
     "content": "自然灾害与防灾减灾的易错点自检：对照掌握标准逐条核对——能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0264",
-    "kp_code": "cng_j044",
-    "type": "example",
-    "content": "自然灾害与防灾减灾例题：我国是自然灾害多发的国家，常见的气象灾害有？ 参考答案：干旱、洪涝、台风、寒潮等"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0265",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0221",
     "kp_code": "cng_j045",
     "type": "definition",
     "content": "环境保护与发展：知道生态文明建设和可持续发展的基本要求。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0266",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0222",
     "kp_code": "cng_j045",
     "type": "criteria",
     "content": "环境保护与发展的掌握标准：能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0267",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0223",
     "kp_code": "cng_j045",
     "type": "context",
     "content": "环境保护与发展属于中国地理模块，位于「八年级上册 第5单元 建设美丽中国」。学习前建议先掌握：自然灾害与防灾减灾；再进入环境保护与发展的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0268",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0224",
     "kp_code": "cng_j045",
     "type": "method",
     "content": "环境保护与发展的掌握路径：1. 能说出本课的位置、分布或基本国情；2. 能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0269",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0225",
     "kp_code": "cng_j045",
     "type": "pitfall",
     "content": "环境保护与发展的易错点自检：对照掌握标准逐条核对——能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0270",
-    "kp_code": "cng_j045",
-    "type": "example",
-    "content": "环境保护与发展例题：我国面临的环境问题包括？ 参考答案：大气污染、水污染、水土流失、土地荒漠化等"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0271",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0226",
     "kp_code": "cng_j046",
     "type": "definition",
     "content": "中国的地理差异：知道秦岭—淮河线和四大地理区域的划分。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0272",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0227",
     "kp_code": "cng_j046",
     "type": "criteria",
     "content": "中国的地理差异的掌握标准：能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0273",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0228",
     "kp_code": "cng_j046",
     "type": "context",
     "content": "中国的地理差异属于中国地理模块，位于「八年级下册 第6单元 中国的地理差异」。学习前建议先掌握：环境保护与发展、气候；再进入中国的地理差异的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0274",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0229",
     "kp_code": "cng_j046",
     "type": "method",
     "content": "中国的地理差异的掌握路径：1. 能说出本课的位置、分布或基本国情；2. 能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0275",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0230",
     "kp_code": "cng_j046",
     "type": "pitfall",
     "content": "中国的地理差异的易错点自检：对照掌握标准逐条核对——能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0276",
-    "kp_code": "cng_j046",
-    "type": "example",
-    "content": "中国的地理差异例题：我国四大地理区域是？ 参考答案：北方地区、南方地区、西北地区、青藏地区"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0277",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0231",
     "kp_code": "cng_j047",
     "type": "definition",
     "content": "北方地区的自然特征与农业：知道北方地区的位置、气候、地形和旱作农业。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0278",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0232",
     "kp_code": "cng_j047",
     "type": "criteria",
     "content": "北方地区的自然特征与农业的掌握标准：能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0279",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0233",
     "kp_code": "cng_j047",
     "type": "context",
     "content": "北方地区的自然特征与农业属于中国地理模块，位于「八年级下册 第7单元 北方地区」。学习前建议先掌握：中国的地理差异；再进入北方地区的自然特征与农业的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0280",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0234",
     "kp_code": "cng_j047",
     "type": "method",
     "content": "北方地区的自然特征与农业的掌握路径：1. 能说出本课的位置、分布或基本国情；2. 能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0281",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0235",
     "kp_code": "cng_j047",
     "type": "pitfall",
     "content": "北方地区的自然特征与农业的易错点自检：对照掌握标准逐条核对——能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0282",
-    "kp_code": "cng_j047",
-    "type": "example",
-    "content": "北方地区的自然特征与农业例题：北方地区主要位于？ 参考答案：秦岭—淮河以北的东部季风区"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0283",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0236",
     "kp_code": "cng_j048",
     "type": "definition",
     "content": "东北三省：知道东北三省的位置、“山环水绕、沃野千里”和工业、农业。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0284",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0237",
     "kp_code": "cng_j048",
     "type": "criteria",
     "content": "东北三省的掌握标准：能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0285",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0238",
     "kp_code": "cng_j048",
     "type": "context",
     "content": "东北三省属于中国地理模块，位于「八年级下册 第7单元 北方地区」。学习前建议先掌握：北方地区的自然特征与农业；再进入东北三省的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0286",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0239",
     "kp_code": "cng_j048",
     "type": "method",
     "content": "东北三省的掌握路径：1. 能说出本课的位置、分布或基本国情；2. 能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0287",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0240",
     "kp_code": "cng_j048",
     "type": "pitfall",
     "content": "东北三省的易错点自检：对照掌握标准逐条核对——能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0288",
-    "kp_code": "cng_j048",
-    "type": "example",
-    "content": "东北三省例题：东北三省是指？ 参考答案：黑龙江、吉林、辽宁"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0289",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0241",
     "kp_code": "cng_j049",
     "type": "definition",
     "content": "黄土高原：知道黄土高原的位置、黄土成因和水土流失的治理。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0290",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0242",
     "kp_code": "cng_j049",
     "type": "criteria",
     "content": "黄土高原的掌握标准：能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0291",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0243",
     "kp_code": "cng_j049",
     "type": "context",
     "content": "黄土高原属于中国地理模块，位于「八年级下册 第7单元 北方地区」。学习前建议先掌握：东北三省；再进入黄土高原的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0292",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0244",
     "kp_code": "cng_j049",
     "type": "method",
     "content": "黄土高原的掌握路径：1. 能说出本课的位置、分布或基本国情；2. 能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0293",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0245",
     "kp_code": "cng_j049",
     "type": "pitfall",
     "content": "黄土高原的易错点自检：对照掌握标准逐条核对——能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0294",
-    "kp_code": "cng_j049",
-    "type": "example",
-    "content": "黄土高原例题：黄土高原是世界上最大的黄土堆积区，主要位于？ 参考答案：黄河中游"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0295",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0246",
     "kp_code": "cng_j050",
     "type": "definition",
     "content": "北京：知道北京的位置、城市职能和城市建设。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0296",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0247",
     "kp_code": "cng_j050",
     "type": "criteria",
     "content": "北京的掌握标准：能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0297",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0248",
     "kp_code": "cng_j050",
     "type": "context",
     "content": "北京属于中国地理模块，位于「八年级下册 第7单元 北方地区」。学习前建议先掌握：黄土高原；再进入北京的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0298",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0249",
     "kp_code": "cng_j050",
     "type": "method",
     "content": "北京的掌握路径：1. 能说出本课的位置、分布或基本国情；2. 能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0299",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0250",
     "kp_code": "cng_j050",
     "type": "pitfall",
     "content": "北京的易错点自检：对照掌握标准逐条核对——能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0300",
-    "kp_code": "cng_j050",
-    "type": "example",
-    "content": "北京例题：北京是我国的？ 参考答案：首都，也是政治、文化中心和国际交往中心"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0301",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0251",
     "kp_code": "cng_j051",
     "type": "definition",
     "content": "南方地区的自然特征与农业：知道南方地区的位置、亚热带和热带季风气候及水田农业。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0302",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0252",
     "kp_code": "cng_j051",
     "type": "criteria",
     "content": "南方地区的自然特征与农业的掌握标准：能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0303",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0253",
     "kp_code": "cng_j051",
     "type": "context",
     "content": "南方地区的自然特征与农业属于中国地理模块，位于「八年级下册 第8单元 南方地区」。学习前建议先掌握：北京、中国的地理差异；再进入南方地区的自然特征与农业的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0304",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0254",
     "kp_code": "cng_j051",
     "type": "method",
     "content": "南方地区的自然特征与农业的掌握路径：1. 能说出本课的位置、分布或基本国情；2. 能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0305",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0255",
     "kp_code": "cng_j051",
     "type": "pitfall",
     "content": "南方地区的自然特征与农业的易错点自检：对照掌握标准逐条核对——能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0306",
-    "kp_code": "cng_j051",
-    "type": "example",
-    "content": "南方地区的自然特征与农业例题：南方地区位于秦岭—淮河以南、青藏高原以东，气候以什么为主？ 参考答案：亚热带、热带季风气候"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0307",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0256",
     "kp_code": "cng_j052",
     "type": "definition",
     "content": "长江三角洲地区：知道长江三角洲的位置、河海交汇优势和城市群。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0308",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0257",
     "kp_code": "cng_j052",
     "type": "criteria",
     "content": "长江三角洲地区的掌握标准：能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0309",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0258",
     "kp_code": "cng_j052",
     "type": "context",
     "content": "长江三角洲地区属于中国地理模块，位于「八年级下册 第8单元 南方地区」。学习前建议先掌握：南方地区的自然特征与农业；再进入长江三角洲地区的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0310",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0259",
     "kp_code": "cng_j052",
     "type": "method",
     "content": "长江三角洲地区的掌握路径：1. 能说出本课的位置、分布或基本国情；2. 能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0311",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0260",
     "kp_code": "cng_j052",
     "type": "pitfall",
     "content": "长江三角洲地区的易错点自检：对照掌握标准逐条核对——能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0312",
-    "kp_code": "cng_j052",
-    "type": "example",
-    "content": "长江三角洲地区例题：长江三角洲位于？ 参考答案：长江入海口附近"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0313",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0261",
     "kp_code": "cng_j053",
     "type": "definition",
     "content": "香港和澳门：知道香港、澳门的位置、特别行政区地位和与祖国内地的联系。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0314",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0262",
     "kp_code": "cng_j053",
     "type": "criteria",
     "content": "香港和澳门的掌握标准：能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0315",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0263",
     "kp_code": "cng_j053",
     "type": "context",
     "content": "香港和澳门属于中国地理模块，位于「八年级下册 第8单元 南方地区」。学习前建议先掌握：长江三角洲地区；再进入香港和澳门的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0316",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0264",
     "kp_code": "cng_j053",
     "type": "method",
     "content": "香港和澳门的掌握路径：1. 能说出本课的位置、分布或基本国情；2. 能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0317",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0265",
     "kp_code": "cng_j053",
     "type": "pitfall",
     "content": "香港和澳门的易错点自检：对照掌握标准逐条核对——能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0318",
-    "kp_code": "cng_j053",
-    "type": "example",
-    "content": "香港和澳门例题：香港和澳门是我国的？ 参考答案：特别行政区"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0319",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0266",
     "kp_code": "cng_j054",
     "type": "definition",
     "content": "台湾省：知道台湾是中国神圣领土，以及自然环境和经济发展。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0320",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0267",
     "kp_code": "cng_j054",
     "type": "criteria",
     "content": "台湾省的掌握标准：能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0321",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0268",
     "kp_code": "cng_j054",
     "type": "context",
     "content": "台湾省属于中国地理模块，位于「八年级下册 第8单元 南方地区」。学习前建议先掌握：香港和澳门；再进入台湾省的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0322",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0269",
     "kp_code": "cng_j054",
     "type": "method",
     "content": "台湾省的掌握路径：1. 能说出本课的位置、分布或基本国情；2. 能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0323",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0270",
     "kp_code": "cng_j054",
     "type": "pitfall",
     "content": "台湾省的易错点自检：对照掌握标准逐条核对——能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0324",
-    "kp_code": "cng_j054",
-    "type": "example",
-    "content": "台湾省例题：台湾岛是我国面积最大的岛屿，西隔什么与福建省相望？ 参考答案：台湾海峡"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0325",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0271",
     "kp_code": "cng_j055",
     "type": "definition",
     "content": "西北地区的自然特征与农业：知道西北地区干旱的自然环境、草原荒漠和灌溉农业。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0326",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0272",
     "kp_code": "cng_j055",
     "type": "criteria",
     "content": "西北地区的自然特征与农业的掌握标准：能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0327",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0273",
     "kp_code": "cng_j055",
     "type": "context",
     "content": "西北地区的自然特征与农业属于中国地理模块，位于「八年级下册 第9单元 西北地区」。学习前建议先掌握：台湾省、中国的地理差异；再进入西北地区的自然特征与农业的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0328",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0274",
     "kp_code": "cng_j055",
     "type": "method",
     "content": "西北地区的自然特征与农业的掌握路径：1. 能说出本课的位置、分布或基本国情；2. 能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0329",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0275",
     "kp_code": "cng_j055",
     "type": "pitfall",
     "content": "西北地区的自然特征与农业的易错点自检：对照掌握标准逐条核对——能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0330",
-    "kp_code": "cng_j055",
-    "type": "example",
-    "content": "西北地区的自然特征与农业例题：西北地区最显著的自然特征是？ 参考答案：干旱"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0331",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0276",
     "kp_code": "cng_j056",
     "type": "definition",
     "content": "塔里木盆地：知道塔里木盆地的位置、油气资源和绿洲农业。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0332",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0277",
     "kp_code": "cng_j056",
     "type": "criteria",
     "content": "塔里木盆地的掌握标准：能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0333",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0278",
     "kp_code": "cng_j056",
     "type": "context",
     "content": "塔里木盆地属于中国地理模块，位于「八年级下册 第9单元 西北地区」。学习前建议先掌握：西北地区的自然特征与农业；再进入塔里木盆地的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0334",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0279",
     "kp_code": "cng_j056",
     "type": "method",
     "content": "塔里木盆地的掌握路径：1. 能说出本课的位置、分布或基本国情；2. 能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0335",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0280",
     "kp_code": "cng_j056",
     "type": "pitfall",
     "content": "塔里木盆地的易错点自检：对照掌握标准逐条核对——能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0336",
-    "kp_code": "cng_j056",
-    "type": "example",
-    "content": "塔里木盆地例题：塔里木盆地是我国面积最大的盆地，位于？ 参考答案：新疆南部"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0337",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0281",
     "kp_code": "cng_j057",
     "type": "definition",
     "content": "青藏地区的自然特征与农业：知道青藏地区高寒的自然环境和河谷农业、高寒畜牧业。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0338",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0282",
     "kp_code": "cng_j057",
     "type": "criteria",
     "content": "青藏地区的自然特征与农业的掌握标准：能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0339",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0283",
     "kp_code": "cng_j057",
     "type": "context",
     "content": "青藏地区的自然特征与农业属于中国地理模块，位于「八年级下册 第10单元 青藏地区」。学习前建议先掌握：塔里木盆地、中国的地理差异；再进入青藏地区的自然特征与农业的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0340",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0284",
     "kp_code": "cng_j057",
     "type": "method",
     "content": "青藏地区的自然特征与农业的掌握路径：1. 能说出本课的位置、分布或基本国情；2. 能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0341",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0285",
     "kp_code": "cng_j057",
     "type": "pitfall",
     "content": "青藏地区的自然特征与农业的易错点自检：对照掌握标准逐条核对——能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0342",
-    "kp_code": "cng_j057",
-    "type": "example",
-    "content": "青藏地区的自然特征与农业例题：青藏地区的突出自然特征是？ 参考答案：高寒"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0343",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0286",
     "kp_code": "cng_j058",
     "type": "definition",
     "content": "三江源地区：知道三江源是长江、黄河、澜沧江的源区及其生态意义。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0344",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0287",
     "kp_code": "cng_j058",
     "type": "criteria",
     "content": "三江源地区的掌握标准：能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0345",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0288",
     "kp_code": "cng_j058",
     "type": "context",
     "content": "三江源地区属于中国地理模块，位于「八年级下册 第10单元 青藏地区」。学习前建议先掌握：青藏地区的自然特征与农业；再进入三江源地区的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0346",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0289",
     "kp_code": "cng_j058",
     "type": "method",
     "content": "三江源地区的掌握路径：1. 能说出本课的位置、分布或基本国情；2. 能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0347",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0290",
     "kp_code": "cng_j058",
     "type": "pitfall",
     "content": "三江源地区的易错点自检：对照掌握标准逐条核对——能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0348",
-    "kp_code": "cng_j058",
-    "type": "example",
-    "content": "三江源地区例题：三江源地区位于青海省南部，是哪些大河的源头？ 参考答案：长江、黄河、澜沧江"
-  },
-  {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0349",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0291",
     "kp_code": "cng_j059",
     "type": "definition",
     "content": "奋进中的中国：知道中国的发展成就、面临的挑战和负责任大国的作用。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0350",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0292",
     "kp_code": "cng_j059",
     "type": "criteria",
     "content": "奋进中的中国的掌握标准：能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0351",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0293",
     "kp_code": "cng_j059",
     "type": "context",
     "content": "奋进中的中国属于中国地理模块，位于「八年级下册 第11单元 奋进中的中国」。学习前建议先掌握：三江源地区、环境保护与发展；再进入奋进中的中国的典型题型。"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0352",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0294",
     "kp_code": "cng_j059",
     "type": "method",
     "content": "奋进中的中国的掌握路径：1. 能说出本课的位置、分布或基本国情；2. 能把自然或人文特征对应到教材中的典型事实"
   },
   {
-    "chunk_code": "GEOGRAPHY_JUNIOR-0353",
+    "chunk_code": "GEOGRAPHY_JUNIOR-0295",
     "kp_code": "cng_j059",
     "type": "pitfall",
     "content": "奋进中的中国的易错点自检：对照掌握标准逐条核对——能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0296",
+    "kp_code": "cng_j001",
+    "type": "example",
+    "content": "「地球的宇宙环境」典型题（basic）：地球在太阳系中属于哪一类天体？ 参考答案：C。解析：地球围绕太阳公转，是太阳系中的一颗行星。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0297",
+    "kp_code": "cng_j001",
+    "type": "example",
+    "content": "「地球的宇宙环境」典型题（standard）：太阳系八大行星按距太阳由近及远，地球排在第几位？ 参考答案：A。解析：顺序是水星、金星、地球、火星、木星、土星、天王星、海王星。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0298",
+    "kp_code": "cng_j001",
+    "type": "example",
+    "content": "「地球的宇宙环境」典型题（challenge）：可观测宇宙中，地球所在的天体系统由小到大依次是？ 参考答案：B。解析：地球和月球组成地月系，地月系属于太阳系，太阳系属于银河系。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0299",
+    "kp_code": "cng_j001",
+    "type": "curriculum",
+    "content": "「地球的宇宙环境」课标要求（地球与地图）：结合科学故事、史实材料等，说出人类对地球形状的认识过程，使用数据、类比等方式描述地球的大小。运用图片、影视资料以及数字技术等手段，描述地球的宇宙环境、地球在太阳系中的位置，认识地球是人类唯一的家园。运用地球仪或软件，演示地球的自转运动，说出地球的自转方向、周期。结合实例，说出地球自转产生的主要自然现象及其对人们生产生活的影响。运用模型或软件，演示地球的公转运动，说出地球的公转方向、周期。结合实例，说出地球公转产生的主要自然现象及其对人们生产生活的影响。在地球仪上识别经线和纬线，说出经度和纬度的分布规律；用经纬度描述某一地理事物或现象所在地的位置。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0300",
+    "kp_code": "cng_j002",
+    "type": "example",
+    "content": "「地球与地球仪」典型题（basic）：地球的平均半径大约是？ 参考答案：D。解析：教材给出地球平均半径约6371千米。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0301",
+    "kp_code": "cng_j002",
+    "type": "example",
+    "content": "「地球与地球仪」典型题（standard）：纬线指示的方向是？ 参考答案：B。解析：纬线与经线垂直，指示东西方向；经线指示南北方向。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0302",
+    "kp_code": "cng_j002",
+    "type": "example",
+    "content": "「地球与地球仪」典型题（challenge）：北纬40°、东经116°大致对应的城市是？ 参考答案：C。解析：北京大约位于40°N、116°E附近。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0303",
+    "kp_code": "cng_j002",
+    "type": "curriculum",
+    "content": "「地球与地球仪」课标要求（地球与地图）：结合科学故事、史实材料等，说出人类对地球形状的认识过程，使用数据、类比等方式描述地球的大小。运用图片、影视资料以及数字技术等手段，描述地球的宇宙环境、地球在太阳系中的位置，认识地球是人类唯一的家园。运用地球仪或软件，演示地球的自转运动，说出地球的自转方向、周期。结合实例，说出地球自转产生的主要自然现象及其对人们生产生活的影响。运用模型或软件，演示地球的公转运动，说出地球的公转方向、周期。结合实例，说出地球公转产生的主要自然现象及其对人们生产生活的影响。在地球仪上识别经线和纬线，说出经度和纬度的分布规律；用经纬度描述某一地理事物或现象所在地的位置。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0304",
+    "kp_code": "cng_j003",
+    "type": "example",
+    "content": "「地球的运动」典型题（basic）：地球自转的方向是？ 参考答案：A。解析：从北极上空看，地球自转呈逆时针，即自西向东。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0305",
+    "kp_code": "cng_j003",
+    "type": "example",
+    "content": "「地球的运动」典型题（standard）：北半球夏至日，太阳直射的纬线是？ 参考答案：C。解析：夏至日太阳直射北回归线（约23.5°N），北半球昼最长。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0306",
+    "kp_code": "cng_j003",
+    "type": "example",
+    "content": "「地球的运动」典型题（challenge）：地球公转产生的地理现象是？ 参考答案：D。解析：公转使太阳直射点在南北回归线之间移动，从而形成四季和五带。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0307",
+    "kp_code": "cng_j003",
+    "type": "curriculum",
+    "content": "「地球的运动」课标要求（地球与地图）：结合科学故事、史实材料等，说出人类对地球形状的认识过程，使用数据、类比等方式描述地球的大小。运用图片、影视资料以及数字技术等手段，描述地球的宇宙环境、地球在太阳系中的位置，认识地球是人类唯一的家园。运用地球仪或软件，演示地球的自转运动，说出地球的自转方向、周期。结合实例，说出地球自转产生的主要自然现象及其对人们生产生活的影响。运用模型或软件，演示地球的公转运动，说出地球的公转方向、周期。结合实例，说出地球公转产生的主要自然现象及其对人们生产生活的影响。在地球仪上识别经线和纬线，说出经度和纬度的分布规律；用经纬度描述某一地理事物或现象所在地的位置。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0308",
+    "kp_code": "cng_j004",
+    "type": "example",
+    "content": "「地图的阅读」典型题（basic）：地图的三要素是？ 参考答案：B。解析：比例尺、方向和图例是阅读地图必须掌握的三项基本要素。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0309",
+    "kp_code": "cng_j004",
+    "type": "example",
+    "content": "「地图的阅读」典型题（standard）：相同图幅下，比例尺越大，表示的实地范围？ 参考答案：D。解析：比例尺大则同一图幅覆盖的实地范围小，地理事物可以画得更详细。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0310",
+    "kp_code": "cng_j004",
+    "type": "example",
+    "content": "「地图的阅读」典型题（challenge）：数字式比例尺 1:100000 表示图上 1 厘米代表实地？ 参考答案：A。解析：1:100000 即图上 1 厘米代表实地 100000 厘米，也就是 1 千米。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0311",
+    "kp_code": "cng_j004",
+    "type": "curriculum",
+    "content": "「地图的阅读」课标要求（地球与地图）：会读普通地图和地形图，选用合适的地图获取地理信息。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0312",
+    "kp_code": "cng_j005",
+    "type": "example",
+    "content": "「地形图的判读」典型题（basic）：等高线地形图上，等高线越密集，表示？ 参考答案：C。解析：相邻等高线水平距离越小，坡度越陡。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0313",
+    "kp_code": "cng_j005",
+    "type": "example",
+    "content": "「地形图的判读」典型题（standard）：等高线向海拔高处凸出的部位通常是？ 参考答案：A。解析：“凸高为谷，凸低为脊”，等高线向高处凸是山谷。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0314",
+    "kp_code": "cng_j005",
+    "type": "example",
+    "content": "「地形图的判读」典型题（challenge）：分层设色地形图上，绿色通常表示？ 参考答案：B。解析：陆地上绿色多表示海拔较低的平原，黄色、褐色表示更高的高原山地。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0315",
+    "kp_code": "cng_j005",
+    "type": "curriculum",
+    "content": "「地形图的判读」课标要求（地球与地图）：会读普通地图和地形图，选用合适的地图获取地理信息。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0316",
+    "kp_code": "cng_j006",
+    "type": "example",
+    "content": "「地图的选择和应用」典型题（basic）：查找北京到上海的铁路路线，最合适的是？ 参考答案：D。解析：交通图专门表示铁路、公路等线路。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0317",
+    "kp_code": "cng_j006",
+    "type": "example",
+    "content": "「地图的选择和应用」典型题（standard）：比例尺很小的世界地图，适合用来？ 参考答案：B。解析：小比例尺地图表示范围大、内容简略，适合看大区域位置。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0318",
+    "kp_code": "cng_j006",
+    "type": "example",
+    "content": "「地图的选择和应用」典型题（challenge）：既要看清某省各市位置，又要大致了解地形起伏，较合适的组合是？ 参考答案：C。解析：政区图给出行政区位置，地形图给出地势起伏，二者配合使用。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0319",
+    "kp_code": "cng_j006",
+    "type": "curriculum",
+    "content": "「地图的选择和应用」课标要求（地球与地图）：会读普通地图和地形图，选用合适的地图获取地理信息。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0320",
+    "kp_code": "cng_j007",
+    "type": "example",
+    "content": "「大洲和大洋」典型题（basic）：地球表面海洋与陆地面积大约是？ 参考答案：A。解析：全球约十分之七是海洋，十分之三是陆地。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0321",
+    "kp_code": "cng_j007",
+    "type": "example",
+    "content": "「大洲和大洋」典型题（standard）：亚洲与非洲的分界线是？ 参考答案：C。解析：苏伊士运河沟通地中海和红海，是亚非分界。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0322",
+    "kp_code": "cng_j007",
+    "type": "example",
+    "content": "「大洲和大洋」典型题（challenge）：七大洲按面积从大到小，正确的一组口诀是？ 参考答案：D。解析：口诀“亚非北南美，南极欧大洋”对应亚洲、非洲、北美洲、南美洲、南极洲、欧洲、大洋洲。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0323",
+    "kp_code": "cng_j007",
+    "type": "curriculum",
+    "content": "「大洲和大洋」课标要求（地球与地图）：阅读世界地图，描述世界海陆分布状况，说出七大洲、四大洋的分布。在世界地形图上指出陆地主要地形和海底主要地形的分布，观察地形分布大势。结合实例，说明海洋和陆地处于不断的运动变化之中；说出板块构造学说的基本观点，并解释世界火山、地震带的分布与板块运动的关系。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0324",
+    "kp_code": "cng_j008",
+    "type": "example",
+    "content": "「世界的地形」典型题（basic）：陆地五种基本地形是？ 参考答案：B。解析：教材把陆地地形分为平原、高原、山地、丘陵和盆地。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0325",
+    "kp_code": "cng_j008",
+    "type": "example",
+    "content": "「世界的地形」典型题（standard）：安第斯山脉主要位于哪个大洲？ 参考答案：D。解析：安第斯山脉纵贯南美洲西部，是世界上最长的山脉。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0326",
+    "kp_code": "cng_j008",
+    "type": "example",
+    "content": "「世界的地形」典型题（challenge）：亚马孙平原成为世界最大平原，主要因为它位于？ 参考答案：A。解析：亚马孙河流域地势低平，形成广阔的冲积平原。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0327",
+    "kp_code": "cng_j008",
+    "type": "curriculum",
+    "content": "「世界的地形」课标要求（地球与地图）：阅读世界地图，描述世界海陆分布状况，说出七大洲、四大洋的分布。在世界地形图上指出陆地主要地形和海底主要地形的分布，观察地形分布大势。结合实例，说明海洋和陆地处于不断的运动变化之中；说出板块构造学说的基本观点，并解释世界火山、地震带的分布与板块运动的关系。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0328",
+    "kp_code": "cng_j009",
+    "type": "example",
+    "content": "「海陆的变迁」典型题（basic）：海陆变迁的重要证据之一是？ 参考答案：C。解析：高山上的海相化石说明那里曾经是海洋。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0329",
+    "kp_code": "cng_j009",
+    "type": "example",
+    "content": "「海陆的变迁」典型题（standard）：世界火山、地震主要集中在？ 参考答案：A。解析：板块交界地壳活跃，多火山地震。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0330",
+    "kp_code": "cng_j009",
+    "type": "example",
+    "content": "「海陆的变迁」典型题（challenge）：红海面积在不断扩大，主要是因为两侧板块在？ 参考答案：B。解析：红海位于非洲板块与印度洋板块张裂地带，海域逐渐扩大。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0331",
+    "kp_code": "cng_j009",
+    "type": "curriculum",
+    "content": "「海陆的变迁」课标要求（地球与地图）：阅读世界地图，描述世界海陆分布状况，说出七大洲、四大洋的分布。在世界地形图上指出陆地主要地形和海底主要地形的分布，观察地形分布大势。结合实例，说明海洋和陆地处于不断的运动变化之中；说出板块构造学说的基本观点，并解释世界火山、地震带的分布与板块运动的关系。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0332",
+    "kp_code": "cng_j010",
+    "type": "example",
+    "content": "「多变的天气」典型题（basic）：“今天多云，明天有中雨”描述的是？ 参考答案：D。解析：天气是短时间的大气状况，气候是长时间的平均状况。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0333",
+    "kp_code": "cng_j010",
+    "type": "example",
+    "content": "「多变的天气」典型题（standard）：空气质量指数（AQI）数值越大，通常表示？ 参考答案：B。解析：AQI 用来表示空气质量，数值越大污染越重。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0334",
+    "kp_code": "cng_j010",
+    "type": "example",
+    "content": "「多变的天气」典型题（challenge）：下列叙述属于气候的是？ 参考答案：C。解析：“四季如春”是长期大气状况，属于气候；其余都是短时天气。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0335",
+    "kp_code": "cng_j010",
+    "type": "curriculum",
+    "content": "「多变的天气」课标要求（世界地理）：阅读世界年平均气温和1月、7月平均气温分布图，描述和简要归纳世界气温分布特点。阅读世界年降水量分布图，描述和简要归纳世界降水分布特点。阅读某地区气温、降水数据资料，并据此绘制气温曲线图和降水量柱状图，说出气温与降水量随时间变化的特点。阅读世界气候类型分布图，描述世界主要气候类型的分布特征；结合实例，说明纬度位置、海陆分布、地形等对气候的影响。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0336",
+    "kp_code": "cng_j011",
+    "type": "example",
+    "content": "「气温的变化与分布」典型题（basic）：一天中，陆地最高气温通常出现在？ 参考答案：A。解析：地面热量积累到午后达到最高，陆地最高气温多在 14 时左右。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0337",
+    "kp_code": "cng_j011",
+    "type": "example",
+    "content": "「气温的变化与分布」典型题（standard）：同纬度地区，海拔每升高 1000 米，气温大约？ 参考答案：C。解析：对流层气温随海拔升高而降低，大约每千米下降 6℃。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0338",
+    "kp_code": "cng_j011",
+    "type": "example",
+    "content": "「气温的变化与分布」典型题（challenge）：等温线在北半球陆地 1 月向南凸出，主要说明？ 参考答案：D。解析：1 月是北半球冬季，陆地降温快，同纬度陆地气温低于海洋，等温线向低纬（南）凸出。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0339",
+    "kp_code": "cng_j011",
+    "type": "curriculum",
+    "content": "「气温的变化与分布」课标要求（世界地理）：阅读世界年平均气温和1月、7月平均气温分布图，描述和简要归纳世界气温分布特点。阅读世界年降水量分布图，描述和简要归纳世界降水分布特点。阅读某地区气温、降水数据资料，并据此绘制气温曲线图和降水量柱状图，说出气温与降水量随时间变化的特点。阅读世界气候类型分布图，描述世界主要气候类型的分布特征；结合实例，说明纬度位置、海陆分布、地形等对气候的影响。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0340",
+    "kp_code": "cng_j012",
+    "type": "example",
+    "content": "「降水的变化与分布」典型题（basic）：赤道附近地区年降水量通常？ 参考答案：B。解析：赤道地区空气对流旺盛，多对流雨，是世界多雨带。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0341",
+    "kp_code": "cng_j012",
+    "type": "example",
+    "content": "「降水的变化与分布」典型题（standard）：温带海洋性气候的降水特点是？ 参考答案：D。解析：西风常年影响，降水季节分配较均匀。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0342",
+    "kp_code": "cng_j012",
+    "type": "example",
+    "content": "「降水的变化与分布」典型题（challenge）：迎风坡降水往往多于背风坡，主要是因为？ 参考答案：A。解析：地形雨：湿润气流沿山坡上升冷却凝结，背风坡气流下沉增温，降水减少。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0343",
+    "kp_code": "cng_j012",
+    "type": "curriculum",
+    "content": "「降水的变化与分布」课标要求（世界地理）：阅读世界年平均气温和1月、7月平均气温分布图，描述和简要归纳世界气温分布特点。阅读世界年降水量分布图，描述和简要归纳世界降水分布特点。阅读某地区气温、降水数据资料，并据此绘制气温曲线图和降水量柱状图，说出气温与降水量随时间变化的特点。阅读世界气候类型分布图，描述世界主要气候类型的分布特征；结合实例，说明纬度位置、海陆分布、地形等对气候的影响。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0344",
+    "kp_code": "cng_j013",
+    "type": "example",
+    "content": "「世界的气候」典型题（basic）：热带雨林气候主要分布在？ 参考答案：C。解析：赤道附近终年高温多雨，形成热带雨林气候。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0345",
+    "kp_code": "cng_j013",
+    "type": "example",
+    "content": "「世界的气候」典型题（standard）：亚洲东部季风气候显著，其降水主要集中在？ 参考答案：A。解析：夏季风从海洋带来大量水汽，雨热同期。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0346",
+    "kp_code": "cng_j013",
+    "type": "example",
+    "content": "「世界的气候」典型题（challenge）：温带海洋性气候主要分布在？ 参考答案：B。解析：这里常年受西风和暖流影响，冬暖夏凉、降水均匀。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0347",
+    "kp_code": "cng_j013",
+    "type": "curriculum",
+    "content": "「世界的气候」课标要求（世界地理）：阅读世界年平均气温和1月、7月平均气温分布图，描述和简要归纳世界气温分布特点。阅读世界年降水量分布图，描述和简要归纳世界降水分布特点。阅读某地区气温、降水数据资料，并据此绘制气温曲线图和降水量柱状图，说出气温与降水量随时间变化的特点。阅读世界气候类型分布图，描述世界主要气候类型的分布特征；结合实例，说明纬度位置、海陆分布、地形等对气候的影响。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0348",
+    "kp_code": "cng_j014",
+    "type": "example",
+    "content": "「人口与人种」典型题（basic）：目前世界人口最多的大洲是？ 参考答案：D。解析：亚洲人口占世界一半以上。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0349",
+    "kp_code": "cng_j014",
+    "type": "example",
+    "content": "「人口与人种」典型题（standard）：黄色人种主要分布在？ 参考答案：B。解析：东亚、东南亚以黄色人种为主。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0350",
+    "kp_code": "cng_j014",
+    "type": "example",
+    "content": "「人口与人种」典型题（challenge）：人口自然增长率最高的大洲通常是？ 参考答案：C。解析：非洲许多国家出生率高，人口增长快。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0351",
+    "kp_code": "cng_j014",
+    "type": "curriculum",
+    "content": "「人口与人种」课标要求（世界地理）：运用地图和相关资料，描述并简要归纳世界人口数量变化和人口空间分布特点。通过阅读图像、观看视频或实地考察等，描述城镇与乡村的景观特征及其变化。运用反映人种、语言、宗教、习俗等内容的图文资料，描述世界文化的丰富多彩，树立尊重世界文化多样性的意识。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0352",
+    "kp_code": "cng_j015",
+    "type": "example",
+    "content": "「城镇与乡村」典型题（basic）：聚落通常分为？ 参考答案：A。解析：人类集中居住的地方称为聚落，主要分为乡村和城镇。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0353",
+    "kp_code": "cng_j015",
+    "type": "example",
+    "content": "「城镇与乡村」典型题（standard）：沿河或沿交通线呈条带状分布的聚落，形态上属于？ 参考答案：C。解析：受河流、山谷或交通线限制，聚落常沿线延伸。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
     "chunk_code": "GEOGRAPHY_JUNIOR-0354",
+    "kp_code": "cng_j015",
+    "type": "example",
+    "content": "「城镇与乡村」典型题（challenge）：早期城市多出现在河流中下游平原，主要是因为？ 参考答案：D。解析：平原土壤肥沃、用水方便、便于运输，有利于城市形成。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0355",
+    "kp_code": "cng_j015",
+    "type": "curriculum",
+    "content": "「城镇与乡村」课标要求（世界地理）：运用地图和相关资料，描述并简要归纳世界人口数量变化和人口空间分布特点。通过阅读图像、观看视频或实地考察等，描述城镇与乡村的景观特征及其变化。运用反映人种、语言、宗教、习俗等内容的图文资料，描述世界文化的丰富多彩，树立尊重世界文化多样性的意识。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0356",
+    "kp_code": "cng_j016",
+    "type": "example",
+    "content": "「多样的文化」典型题（basic）：使用人数最多的语言是？ 参考答案：B。解析：汉语是世界上使用人数最多的语言；英语是使用最广泛的语言之一。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0357",
+    "kp_code": "cng_j016",
+    "type": "example",
+    "content": "「多样的文化」典型题（standard）：佛教发源于？ 参考答案：D。解析：佛教起源于南亚的古代印度，后传到东亚、东南亚等地。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0358",
+    "kp_code": "cng_j016",
+    "type": "example",
+    "content": "「多样的文化」典型题（challenge）：语言和宗教的分布差异，说明世界文化具有？ 参考答案：A。解析：不同地区的语言、宗教、建筑和习俗不同，体现文化多样性。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0359",
+    "kp_code": "cng_j016",
+    "type": "curriculum",
+    "content": "「多样的文化」课标要求（世界地理）：运用地图和相关资料，描述并简要归纳世界人口数量变化和人口空间分布特点。通过阅读图像、观看视频或实地考察等，描述城镇与乡村的景观特征及其变化。运用反映人种、语言、宗教、习俗等内容的图文资料，描述世界文化的丰富多彩，树立尊重世界文化多样性的意识。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0360",
+    "kp_code": "cng_j017",
+    "type": "example",
+    "content": "「发展与合作」典型题（basic）：目前世界上大多数国家属于？ 参考答案：C。解析：发达国家数量较少，发展中国家占大多数。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0361",
+    "kp_code": "cng_j017",
+    "type": "example",
+    "content": "「发展与合作」典型题（standard）：南南合作指的是？ 参考答案：A。解析：发展中国家多在南半球及北半球南部，它们之间的合作称南南合作。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0362",
+    "kp_code": "cng_j017",
+    "type": "example",
+    "content": "「发展与合作」典型题（challenge）：国际合作日益重要，主要是因为？ 参考答案：B。解析：经济全球化使国家之间在贸易、资源和环境问题上需要合作。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0363",
+    "kp_code": "cng_j017",
+    "type": "curriculum",
+    "content": "「发展与合作」课标要求（世界地理）：以某发达国家和某发展中国家为例，描述不同国家发展水平的差异。结合实例，说明加强国际合作的重要意义。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0364",
+    "kp_code": "cng_j018",
+    "type": "example",
+    "content": "「亚洲的自然环境」典型题（basic）：亚洲大部分位于哪个半球？ 参考答案：D。解析：亚洲主体在赤道以北、20°W 以东，主要位于北半球、东半球。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0365",
+    "kp_code": "cng_j018",
+    "type": "example",
+    "content": "「亚洲的自然环境」典型题（standard）：亚洲大河多呈放射状流向周边海洋，主要原因是？ 参考答案：B。解析：河流由高处流向低处，中部高四周低使大河向四周分流。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0366",
+    "kp_code": "cng_j018",
+    "type": "example",
+    "content": "「亚洲的自然环境」典型题（challenge）：亚洲分布最广的气候类型是？ 参考答案：C。解析：亚洲内陆面积广大，温带大陆性气候分布最广；东部季风气候也十分显著。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0367",
+    "kp_code": "cng_j018",
+    "type": "curriculum",
+    "content": "「亚洲的自然环境」课标要求（世界地理）：运用地图和资料，说出亚洲的位置、自然环境特点和人文地理概况。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0368",
+    "kp_code": "cng_j019",
+    "type": "example",
+    "content": "「亚洲的人文环境」典型题（basic）：亚洲是世界上人口最多的大洲，人口主要集中在？ 参考答案：A。解析：东亚、东南亚、南亚自然条件较好，是人口稠密区。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0369",
+    "kp_code": "cng_j019",
+    "type": "example",
+    "content": "「亚洲的人文环境」典型题（standard）：亚洲文化具有明显的？ 参考答案：C。解析：亚洲地域辽阔，语言、宗教、建筑和习俗差异很大。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0370",
+    "kp_code": "cng_j019",
+    "type": "example",
+    "content": "「亚洲的人文环境」典型题（challenge）：西亚部分国家因大量出口石油而较富裕，说明？ 参考答案：D。解析：石油资源给西亚产油国带来较高收入，但发展仍受多种因素影响。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0371",
+    "kp_code": "cng_j019",
+    "type": "curriculum",
+    "content": "「亚洲的人文环境」课标要求（世界地理）：运用地图和资料，说出亚洲的位置、自然环境特点和人文地理概况。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0372",
+    "kp_code": "cng_j020",
+    "type": "example",
+    "content": "「日本」典型题（basic）：日本是位于亚洲东部的？ 参考答案：B。解析：日本由北海道、本州、四国、九州等岛屿组成。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0373",
+    "kp_code": "cng_j020",
+    "type": "example",
+    "content": "「日本」典型题（standard）：日本工业集中分布在？ 参考答案：D。解析：沿海多优良港湾，便于进口原料、出口产品。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0374",
+    "kp_code": "cng_j020",
+    "type": "example",
+    "content": "「日本」典型题（challenge）：日本气候的海洋性特征比较明显，表现为？ 参考答案：A。解析：四周临海，受海洋调节，气温年较差较小，降水较丰富。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0375",
+    "kp_code": "cng_j020",
+    "type": "curriculum",
+    "content": "「日本」课标要求（世界地理）：认识日本、东南亚、印度和俄罗斯的位置、自然环境和经济发展特点。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0376",
+    "kp_code": "cng_j021",
+    "type": "example",
+    "content": "「东南亚」典型题（basic）：东南亚处在亚洲与大洋洲、印度洋与太平洋之间的？ 参考答案：C。解析：中南半岛和马来群岛扼守两洲两洋的交通要道。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0377",
+    "kp_code": "cng_j021",
+    "type": "example",
+    "content": "「东南亚」典型题（standard）：东南亚气候湿热，主要粮食作物是？ 参考答案：A。解析：高温多雨适合水稻生长，许多国家以稻米为主食。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0378",
+    "kp_code": "cng_j021",
+    "type": "example",
+    "content": "「东南亚」典型题（challenge）：中南半岛的城市多分布在河流沿岸及河口三角洲，主要因为？ 参考答案：B。解析：河流提供灌溉、用水和航运，河口三角洲土壤肥沃。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0379",
+    "kp_code": "cng_j021",
+    "type": "curriculum",
+    "content": "「东南亚」课标要求（世界地理）：认识日本、东南亚、印度和俄罗斯的位置、自然环境和经济发展特点。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0380",
+    "kp_code": "cng_j022",
+    "type": "example",
+    "content": "「印度」典型题（basic）：印度大部分地区的气候类型是？ 参考答案：D。解析：印度大部分位于热带，受西南季风影响，分旱雨两季。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0381",
+    "kp_code": "cng_j022",
+    "type": "example",
+    "content": "「印度」典型题（standard）：印度的信息技术产业中心常被称为“印度硅谷”的是？ 参考答案：B。解析：班加罗尔集中了软件和服务外包产业。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0382",
+    "kp_code": "cng_j022",
+    "type": "example",
+    "content": "「印度」典型题（challenge）：西南季风来得晚或退得早，印度容易出现？ 参考答案：C。解析：农业依赖夏季风带来的降水，季风不稳定会导致旱涝。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0383",
+    "kp_code": "cng_j022",
+    "type": "curriculum",
+    "content": "「印度」课标要求（世界地理）：认识日本、东南亚、印度和俄罗斯的位置、自然环境和经济发展特点。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0384",
+    "kp_code": "cng_j023",
+    "type": "example",
+    "content": "「俄罗斯」典型题（basic）：俄罗斯是世界上？ 参考答案：A。解析：俄罗斯地跨亚欧大陆，面积约 1700 多万平方千米。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0385",
+    "kp_code": "cng_j023",
+    "type": "example",
+    "content": "「俄罗斯」典型题（standard）：西伯利亚大铁路的走向大致是？ 参考答案：C。解析：铁路横贯亚欧大陆，连接莫斯科与远东港口。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0386",
+    "kp_code": "cng_j023",
+    "type": "example",
+    "content": "「俄罗斯」典型题（challenge）：俄罗斯自然资源丰富，重工业发达，但农业相对薄弱，主要因为？ 参考答案：D。解析：热量条件限制农作物种类和产量，工业则依托矿产和能源。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0387",
+    "kp_code": "cng_j023",
+    "type": "curriculum",
+    "content": "「俄罗斯」课标要求（世界地理）：认识日本、东南亚、印度和俄罗斯的位置、自然环境和经济发展特点。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0388",
+    "kp_code": "cng_j024",
+    "type": "example",
+    "content": "「西亚」典型题（basic）：西亚地处亚、欧、非三洲交界，被称为？ 参考答案：B。解析：西亚濒临地中海、红海、黑海、阿拉伯海和里海，位置重要。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0389",
+    "kp_code": "cng_j024",
+    "type": "example",
+    "content": "「西亚」典型题（standard）：西亚被称为“世界石油宝库”，石油主要分布在？ 参考答案：D。解析：波斯湾沿岸是世界石油储量、产量和出口量最大的地区之一。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0390",
+    "kp_code": "cng_j024",
+    "type": "example",
+    "content": "「西亚」典型题（challenge）：西亚许多国家淡水资源短缺，传统农业多分布在？ 参考答案：A。解析：两河流域、尼罗河下游附近以及绿洲有灌溉条件。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0391",
+    "kp_code": "cng_j024",
+    "type": "curriculum",
+    "content": "「西亚」课标要求（世界地理）：认识西亚、欧洲西部、撒哈拉以南非洲和澳大利亚的地理位置与区域特征。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0392",
+    "kp_code": "cng_j025",
+    "type": "example",
+    "content": "「欧洲西部」典型题（basic）：欧洲西部大多数国家属于？ 参考答案：C。解析：欧洲西部是发达国家最集中的地区之一。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0393",
+    "kp_code": "cng_j025",
+    "type": "example",
+    "content": "「欧洲西部」典型题（standard）：欧洲西部旅游业发达，主要因为？ 参考答案：A。解析：海岸、山地、古城和博物馆等资源多样，接待能力强。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0394",
+    "kp_code": "cng_j025",
+    "type": "example",
+    "content": "「欧洲西部」典型题（challenge）：欧洲西部畜牧业发达，与气候的关系是？ 参考答案：B。解析：温带海洋性气候光热不足但降水均匀，有利于牧草，不利于谷物成熟。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0395",
+    "kp_code": "cng_j025",
+    "type": "curriculum",
+    "content": "「欧洲西部」课标要求（世界地理）：认识西亚、欧洲西部、撒哈拉以南非洲和澳大利亚的地理位置与区域特征。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0396",
+    "kp_code": "cng_j026",
+    "type": "example",
+    "content": "「撒哈拉以南非洲」典型题（basic）：撒哈拉以南非洲大部分位于？ 参考答案：D。解析：赤道穿过中部，大部分在南北回归线之间。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0397",
+    "kp_code": "cng_j026",
+    "type": "example",
+    "content": "「撒哈拉以南非洲」典型题（standard）：本区许多国家出口初级农矿产品，在国际贸易中往往？ 参考答案：B。解析：出口价格较低的原料、进口价格较高的工业制成品，贸易条件较差。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0398",
+    "kp_code": "cng_j026",
+    "type": "example",
+    "content": "「撒哈拉以南非洲」典型题（challenge）：非洲气候类型大致关于赤道南北对称，主要因为？ 参考答案：C。解析：纬度因素使气候带以赤道为轴南北对称。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0399",
+    "kp_code": "cng_j026",
+    "type": "curriculum",
+    "content": "「撒哈拉以南非洲」课标要求（世界地理）：认识西亚、欧洲西部、撒哈拉以南非洲和澳大利亚的地理位置与区域特征。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0400",
+    "kp_code": "cng_j027",
+    "type": "example",
+    "content": "「澳大利亚」典型题（basic）：澳大利亚是世界上唯一独占一块大陆的国家，这块大陆是？ 参考答案：A。解析：澳大利亚领土主体就是澳大利亚大陆，还有塔斯马尼亚岛等。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0401",
+    "kp_code": "cng_j027",
+    "type": "example",
+    "content": "「澳大利亚」典型题（standard）：澳大利亚气候和植被带的分布特点是？ 参考答案：C。解析：受海陆位置和降水从沿海向内陆递减影响，呈半环状。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0402",
+    "kp_code": "cng_j027",
+    "type": "example",
+    "content": "「澳大利亚」典型题（challenge）：澳大利亚因养羊多、出口羊毛多，被称为？ 参考答案：D。解析：畜牧业尤其是牧羊业在国民经济和出口中地位突出；因矿产丰富也称“坐在矿车上的国家”。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0403",
+    "kp_code": "cng_j027",
+    "type": "curriculum",
+    "content": "「澳大利亚」课标要求（世界地理）：认识西亚、欧洲西部、撒哈拉以南非洲和澳大利亚的地理位置与区域特征。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0404",
+    "kp_code": "cng_j028",
+    "type": "example",
+    "content": "「美国」典型题（basic）：美国本土位于哪个大洲？ 参考答案：B。解析：美国主体在北美洲中部，还有阿拉斯加和夏威夷。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0405",
+    "kp_code": "cng_j028",
+    "type": "example",
+    "content": "「美国」典型题（standard）：美国高新技术产业的代表地区是？ 参考答案：D。解析：旧金山东南的硅谷是全球著名高科技产业区。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0406",
+    "kp_code": "cng_j028",
+    "type": "example",
+    "content": "「美国」典型题（challenge）：美国本土降水大致从东南向西北递减，农业带东西差异明显，主要受？ 参考答案：A。解析：中部平原适合商品谷物，西部山地高原降水较少，农业类型不同。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0407",
+    "kp_code": "cng_j028",
+    "type": "curriculum",
+    "content": "「美国」课标要求（世界地理）：认识美国和巴西的位置、自然环境和经济发展特点。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0408",
+    "kp_code": "cng_j029",
+    "type": "example",
+    "content": "「巴西」典型题（basic）：巴西大部分位于？ 参考答案：C。解析：巴西是南美洲面积最大的国家，领土主要在热带。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0409",
+    "kp_code": "cng_j029",
+    "type": "example",
+    "content": "「巴西」典型题（standard）：巴西人口和城市主要集中在？ 参考答案：A。解析：东南沿海气候较温和、开发早、交通便利。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0410",
+    "kp_code": "cng_j029",
+    "type": "example",
+    "content": "「巴西」典型题（challenge）：保护亚马孙热带雨林的重要意义是？ 参考答案：B。解析：雨林通过光合作用吸收二氧化碳、释放氧气，并保存大量物种。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0411",
+    "kp_code": "cng_j029",
+    "type": "curriculum",
+    "content": "「巴西」课标要求（世界地理）：认识美国和巴西的位置、自然环境和经济发展特点。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0412",
+    "kp_code": "cng_j030",
+    "type": "example",
+    "content": "「极地地区」典型题（basic）：南极地区是地球上最冷的地区之一，被称为？ 参考答案：D。解析：南极大陆平均海拔高、冰层厚，酷寒、烈风、干燥。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0413",
+    "kp_code": "cng_j030",
+    "type": "example",
+    "content": "「极地地区」典型题（standard）：到南极考察应选择的季节是北半球的？ 参考答案：B。解析：南北半球季节相反，北半球冬季正值南极暖季，有极昼。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0414",
+    "kp_code": "cng_j030",
+    "type": "example",
+    "content": "「极地地区」典型题（challenge）：极地地区对全球的意义突出表现在？ 参考答案：C。解析：冰盖反射阳光、影响洋流和大气环流；还保存气候和环境演变信息。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0415",
+    "kp_code": "cng_j030",
+    "type": "curriculum",
+    "content": "「极地地区」课标要求（世界地理）：根据南极、北极地区自然地理环境的特殊性，说明开展极地科学考察和保护极地环境的重要性。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0416",
+    "kp_code": "cng_j031",
+    "type": "example",
+    "content": "「疆域」典型题（basic）：我国领土面积大约是？ 参考答案：A。解析：我国陆地领土面积约 960 万平方千米，居世界第三位。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0417",
+    "kp_code": "cng_j031",
+    "type": "example",
+    "content": "「疆域」典型题（standard）：我国大陆海岸线漫长，濒临的海洋自北向南依次是？ 参考答案：C。解析：东部自北向南濒临渤海、黄海、东海、南海。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0418",
+    "kp_code": "cng_j031",
+    "type": "example",
+    "content": "「疆域」典型题（challenge）：我国陆上邻国有 14 个，与韩国、日本等是？ 参考答案：D。解析：朝鲜、韩国、日本、菲律宾、马来西亚、文莱、印度尼西亚等隔海相望（教材常列 6 个隔海相望国家）。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0419",
+    "kp_code": "cng_j031",
+    "type": "curriculum",
+    "content": "「疆域」课标要求（中国地理）：运用地图，描述中国的地理位置与疆域特征，说明南海诸岛是中国领土的组成部分，钓鱼岛及其附属岛屿是中国固有领土，增强国家版图意识与海洋权益意识。运用中国行政区划图，识别34个省级行政区，记住它们的简称和行政中心。运用地图和相关资料，描述中国人口的基本状况和变化。运用地图和相关资料，简要归纳中国的民族分布特点，树立中华民族共同体意识。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0420",
+    "kp_code": "cng_j032",
+    "type": "example",
+    "content": "「人口」典型题（basic）：我国是世界上人口最多的国家之一，人口分布的基本特点是？ 参考答案：B。解析：黑河—腾冲一线以东人口稠密，以西稀疏。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0421",
+    "kp_code": "cng_j032",
+    "type": "example",
+    "content": "「人口」典型题（standard）：人口过多会带来的突出问题是？ 参考答案：D。解析：人口基数大，资源、环境和公共服务压力大。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0422",
+    "kp_code": "cng_j032",
+    "type": "example",
+    "content": "「人口」典型题（challenge）：我国把计划生育作为基本国策后，近年来又调整生育政策，主要是为了？ 参考答案：A。解析：政策随人口形势调整，既要控制过快增长，也要应对老龄化等问题。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0423",
+    "kp_code": "cng_j032",
+    "type": "curriculum",
+    "content": "「人口」课标要求（中国地理）：运用地图，描述中国的地理位置与疆域特征，说明南海诸岛是中国领土的组成部分，钓鱼岛及其附属岛屿是中国固有领土，增强国家版图意识与海洋权益意识。运用中国行政区划图，识别34个省级行政区，记住它们的简称和行政中心。运用地图和相关资料，描述中国人口的基本状况和变化。运用地图和相关资料，简要归纳中国的民族分布特点，树立中华民族共同体意识。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0424",
+    "kp_code": "cng_j033",
+    "type": "example",
+    "content": "「民族」典型题（basic）：我国共有多少个民族？ 参考答案：C。解析：汉族和 55 个少数民族，共 56 个民族。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0425",
+    "kp_code": "cng_j033",
+    "type": "example",
+    "content": "「民族」典型题（standard）：我国民族分布的特点常概括为？ 参考答案：A。解析：各民族既有相对集中的聚居区，又广泛交错居住。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0426",
+    "kp_code": "cng_j033",
+    "type": "example",
+    "content": "「民族」典型题（challenge）：各少数民族都有使用和发展自己语言文字的自由，体现了？ 参考答案：B。解析：宪法保障各民族的平等权利和文化传承。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0427",
+    "kp_code": "cng_j033",
+    "type": "curriculum",
+    "content": "「民族」课标要求（中国地理）：运用地图，描述中国的地理位置与疆域特征，说明南海诸岛是中国领土的组成部分，钓鱼岛及其附属岛屿是中国固有领土，增强国家版图意识与海洋权益意识。运用中国行政区划图，识别34个省级行政区，记住它们的简称和行政中心。运用地图和相关资料，描述中国人口的基本状况和变化。运用地图和相关资料，简要归纳中国的民族分布特点，树立中华民族共同体意识。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0428",
+    "kp_code": "cng_j034",
+    "type": "example",
+    "content": "「地形」典型题（basic）：我国地势的基本特征是？ 参考答案：D。解析：青藏高原为第一级阶梯，向东逐级降低。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0429",
+    "kp_code": "cng_j034",
+    "type": "example",
+    "content": "「地形」典型题（standard）：我国面积最大的高原是？ 参考答案：B。解析：青藏高原有“世界屋脊”之称，面积最大、海拔最高。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0430",
+    "kp_code": "cng_j034",
+    "type": "example",
+    "content": "「地形」典型题（challenge）：西高东低的地势对河流的影响是？ 参考答案：C。解析：地势使长江、黄河等东流入海，在阶梯交界处落差大、水能丰富。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0431",
+    "kp_code": "cng_j034",
+    "type": "curriculum",
+    "content": "「地形」课标要求（中国地理）：运用地图和相关资料，简要归纳中国地形、气候、河湖等的特征；简要分析影响中国气候的主要因素。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0432",
+    "kp_code": "cng_j035",
+    "type": "example",
+    "content": "「气候」典型题（basic）：我国气候的显著特征之一是？ 参考答案：A。解析：冬夏季风交替，大多数地方雨热同期。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0433",
+    "kp_code": "cng_j035",
+    "type": "example",
+    "content": "「气候」典型题（standard）：夏季风从海洋吹向陆地，使我国东部？ 参考答案：C。解析：夏季风带来水汽，形成雨季；冬季风来自内陆，降水少。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0434",
+    "kp_code": "cng_j035",
+    "type": "example",
+    "content": "「气候」典型题（challenge）：西北内陆气候干旱，主要因为？ 参考答案：D。解析：海陆位置使水汽递减，加上山脉阻挡，降水稀少。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0435",
+    "kp_code": "cng_j035",
+    "type": "curriculum",
+    "content": "「气候」课标要求（中国地理）：运用地图和相关资料，简要归纳中国地形、气候、河湖等的特征；简要分析影响中国气候的主要因素。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0436",
+    "kp_code": "cng_j036",
+    "type": "example",
+    "content": "「河流与湖泊」典型题（basic）：我国最长的河流是？ 参考答案：B。解析：长江全长约 6300 千米，是我国第一大河。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0437",
+    "kp_code": "cng_j036",
+    "type": "example",
+    "content": "「河流与湖泊」典型题（standard）：长江水能资源主要集中在？ 参考答案：D。解析：上游流经地势阶梯交界处，落差大、水流急。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0438",
+    "kp_code": "cng_j036",
+    "type": "example",
+    "content": "「河流与湖泊」典型题（challenge）：鄱阳湖、洞庭湖等属于？ 参考答案：A。解析：它们位于东部外流区，湖水最终注入海洋，是淡水湖。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0439",
+    "kp_code": "cng_j036",
+    "type": "curriculum",
+    "content": "「河流与湖泊」课标要求（中国地理）：运用地图和相关资料，简要归纳中国地形、气候、河湖等的特征；简要分析影响中国气候的主要因素。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0440",
+    "kp_code": "cng_j037",
+    "type": "example",
+    "content": "「土地资源」典型题（basic）：我国土地资源的特点是？ 参考答案：C。解析：国土辽阔但人口多，山地、高原比重大，耕地比重小。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0441",
+    "kp_code": "cng_j037",
+    "type": "example",
+    "content": "「土地资源」典型题（standard）：北方耕地多、南方耕地相对较少且破碎，与此对应的主食差异是？ 参考答案：A。解析：旱地和水田的分布与气候、耕作习惯有关。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0442",
+    "kp_code": "cng_j037",
+    "type": "example",
+    "content": "「土地资源」典型题（challenge）：保护耕地的正确做法是？ 参考答案：B。解析：十分珍惜、合理利用土地和切实保护耕地是基本国策。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0443",
+    "kp_code": "cng_j037",
+    "type": "curriculum",
+    "content": "「土地资源」课标要求（中国地理）：运用地图和相关资料，描述中国水资源、土地资源、矿产资源和海洋资源等自然资源的主要特征，举例说明自然资源与人们生产生活的关系，认识开发、利用、保护自然资源的重要意义。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0444",
+    "kp_code": "cng_j038",
+    "type": "example",
+    "content": "「水资源」典型题（basic）：我国水资源的空间分布特点是？ 参考答案：D。解析：降水东多西少、南多北少，径流分布与此一致。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0445",
+    "kp_code": "cng_j038",
+    "type": "example",
+    "content": "「水资源」典型题（standard）：缓解北方缺水的跨流域调水工程是？ 参考答案：B。解析：南水北调把长江流域的水调到华北、西北。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0446",
+    "kp_code": "cng_j038",
+    "type": "example",
+    "content": "「水资源」典型题（challenge）：解决水资源问题，除了调水和兴修水利，还必须？ 参考答案：C。解析：开源与节流并重，保护水质同样重要。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0447",
+    "kp_code": "cng_j038",
+    "type": "curriculum",
+    "content": "「水资源」课标要求（中国地理）：运用地图和相关资料，描述中国水资源、土地资源、矿产资源和海洋资源等自然资源的主要特征，举例说明自然资源与人们生产生活的关系，认识开发、利用、保护自然资源的重要意义。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0448",
+    "kp_code": "cng_j039",
+    "type": "example",
+    "content": "「矿产资源」典型题（basic）：我国矿产资源的基本特点是？ 参考答案：A。解析：总量不小，但人口多，人均不足，且贫矿、伴生矿较多。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0449",
+    "kp_code": "cng_j039",
+    "type": "example",
+    "content": "「矿产资源」典型题（standard）：石油资源比较集中的地区包括？ 参考答案：C。解析：大庆、新疆以及渤海、南海等海域是重要石油产区。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0450",
+    "kp_code": "cng_j039",
+    "type": "example",
+    "content": "「矿产资源」典型题（challenge）：合理开发利用矿产资源，应当？ 参考答案：D。解析：矿产不可再生，需要节约、综合利用并发展清洁能源。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0451",
+    "kp_code": "cng_j039",
+    "type": "curriculum",
+    "content": "「矿产资源」课标要求（中国地理）：运用地图和相关资料，描述中国水资源、土地资源、矿产资源和海洋资源等自然资源的主要特征，举例说明自然资源与人们生产生活的关系，认识开发、利用、保护自然资源的重要意义。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0452",
+    "kp_code": "cng_j040",
+    "type": "example",
+    "content": "「海洋资源」典型题（basic）：我国既是陆地大国，也是海洋大国，管辖的海域面积约？ 参考答案：B。解析：大陆海岸线长，主张管辖海域面积约 300 万平方千米。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0453",
+    "kp_code": "cng_j040",
+    "type": "example",
+    "content": "「海洋资源」典型题（standard）：在南海等海域开发油气资源，首先应当？ 参考答案：D。解析：海洋资源开发以国家主权和海洋权益为前提。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0454",
+    "kp_code": "cng_j040",
+    "type": "example",
+    "content": "「海洋资源」典型题（challenge）：保护海洋资源的正确做法是？ 参考答案：A。解析：海洋生态一旦破坏很难恢复，需要可持续利用。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0455",
+    "kp_code": "cng_j040",
+    "type": "curriculum",
+    "content": "「海洋资源」课标要求（中国地理）：运用地图和相关资料，描述中国水资源、土地资源、矿产资源和海洋资源等自然资源的主要特征，举例说明自然资源与人们生产生活的关系，认识开发、利用、保护自然资源的重要意义。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0456",
+    "kp_code": "cng_j041",
+    "type": "example",
+    "content": "「农业」典型题（basic）：我国农业的地区分布，大体是？ 参考答案：C。解析：受降水和地形影响，农耕区主要在东部季风区。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0457",
+    "kp_code": "cng_j041",
+    "type": "example",
+    "content": "「农业」典型题（standard）：东北平原能够成为重要商品粮基地，有利条件包括？ 参考答案：A。解析：黑土肥沃，平原广阔，粮食商品率高。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0458",
+    "kp_code": "cng_j041",
+    "type": "example",
+    "content": "「农业」典型题（challenge）：因地制宜发展农业，意味着？ 参考答案：B。解析：宜林则林、宜牧则牧、宜粮则粮，才能持续发展。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0459",
+    "kp_code": "cng_j041",
+    "type": "curriculum",
+    "content": "「农业」课标要求（中国地理）：借助地图和相关资料，举例描述中国农业、工业等生产活动的分布，并用实例说明科学技术在产业发展中的重要作用。运用地图和相关资料，说明中国交通运输线的分布特征，以及高速公路、高速铁路的快速发展对人们生产生活的影响。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0460",
+    "kp_code": "cng_j042",
+    "type": "example",
+    "content": "「工业」典型题（basic）：我国四大工业基地都位于？ 参考答案：D。解析：辽中南、京津唐、沪宁杭、珠江三角洲都在东部沿海。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0461",
+    "kp_code": "cng_j042",
+    "type": "example",
+    "content": "「工业」典型题（standard）：高新技术产业往往靠近？ 参考答案：B。解析：技术和人才是高新技术产业的关键区位。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0462",
+    "kp_code": "cng_j042",
+    "type": "example",
+    "content": "「工业」典型题（challenge）：辽中南工业基地传统上以重工业为主，近年来面临的问题是？ 参考答案：C。解析：老工业基地需要技术改造和发展新兴产业。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0463",
+    "kp_code": "cng_j042",
+    "type": "curriculum",
+    "content": "「工业」课标要求（中国地理）：借助地图和相关资料，举例描述中国农业、工业等生产活动的分布，并用实例说明科学技术在产业发展中的重要作用。运用地图和相关资料，说明中国交通运输线的分布特征，以及高速公路、高速铁路的快速发展对人们生产生活的影响。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0464",
+    "kp_code": "cng_j043",
+    "type": "example",
+    "content": "「交通运输」典型题（basic）：现代交通运输方式中，运量大、运费较低、速度较慢的是？ 参考答案：A。解析：水运适合大宗货物长距离运输，但速度慢。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0465",
+    "kp_code": "cng_j043",
+    "type": "example",
+    "content": "「交通运输」典型题（standard）：西藏结束没有铁路历史的标志性工程是？ 参考答案：C。解析：青藏铁路从西宁到拉萨，是世界海拔最高的铁路之一。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0466",
+    "kp_code": "cng_j043",
+    "type": "example",
+    "content": "「交通运输」典型题（challenge）：选择运输方式时，贵重急需的少量货物通常优先？ 参考答案：D。解析：航空速度快，适合急需、贵重、量小的货物。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0467",
+    "kp_code": "cng_j043",
+    "type": "curriculum",
+    "content": "「交通运输」课标要求（中国地理）：借助地图和相关资料，举例描述中国农业、工业等生产活动的分布，并用实例说明科学技术在产业发展中的重要作用。运用地图和相关资料，说明中国交通运输线的分布特征，以及高速公路、高速铁路的快速发展对人们生产生活的影响。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0468",
+    "kp_code": "cng_j044",
+    "type": "example",
+    "content": "「自然灾害与防灾减灾」典型题（basic）：我国是自然灾害多发的国家，常见的气象灾害有？ 参考答案：B。解析：季风气候不稳定，旱涝、台风和寒潮都较频繁。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0469",
+    "kp_code": "cng_j044",
+    "type": "example",
+    "content": "「自然灾害与防灾减灾」典型题（standard）：地震多发生在？ 参考答案：D。解析：我国地处环太平洋和地中海—喜马拉雅地震带。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0470",
+    "kp_code": "cng_j044",
+    "type": "example",
+    "content": "「自然灾害与防灾减灾」典型题（challenge）：面对自然灾害，正确的做法是？ 参考答案：A。解析：防灾减灾需要工程措施和非工程措施结合。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0471",
+    "kp_code": "cng_j044",
+    "type": "curriculum",
+    "content": "「自然灾害与防灾减灾」课标要求（中国地理）：运用地图和相关资料，描述中国主要的自然灾害和环境问题；针对某一自然灾害或环境问题提出合理的防治建议；掌握一定的气象灾害和地质灾害的安全防护技能。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0472",
+    "kp_code": "cng_j045",
+    "type": "example",
+    "content": "「环境保护与发展」典型题（basic）：我国面临的环境问题包括？ 参考答案：C。解析：工业化和城市化过程中，污染和生态破坏都较突出。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0473",
+    "kp_code": "cng_j045",
+    "type": "example",
+    "content": "「环境保护与发展」典型题（standard）：建设美丽中国，要求走的道路是？ 参考答案：A。解析：经济发展与环境保护要统一，建设生态文明。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0474",
+    "kp_code": "cng_j045",
+    "type": "example",
+    "content": "「环境保护与发展」典型题（challenge）：个人参与环境保护，可行的做法是？ 参考答案：B。解析：生活方式的改变是生态文明的重要组成部分。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0475",
+    "kp_code": "cng_j045",
+    "type": "curriculum",
+    "content": "「环境保护与发展」课标要求（中国地理）：运用地图和相关资料，描述中国主要的自然灾害和环境问题；针对某一自然灾害或环境问题提出合理的防治建议；掌握一定的气象灾害和地质灾害的安全防护技能。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0476",
+    "kp_code": "cng_j046",
+    "type": "example",
+    "content": "「中国的地理差异」典型题（basic）：我国四大地理区域是？ 参考答案：D。解析：综合自然和人文地理特征，划分为这四大区域。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0477",
+    "kp_code": "cng_j046",
+    "type": "example",
+    "content": "「中国的地理差异」典型题（standard）：西北地区与北方地区的分界，大致相当于？ 参考答案：B。解析：400 毫米等降水量线大致是季风区与非季风区、农耕区与畜牧区的界线。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0478",
+    "kp_code": "cng_j046",
+    "type": "example",
+    "content": "「中国的地理差异」典型题（challenge）：青藏地区与其他地区的分界主要依据是？ 参考答案：C。解析：昆仑山—祁连山—横断山脉一线既是阶梯分界，也是青藏地区的边界。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0479",
+    "kp_code": "cng_j046",
+    "type": "curriculum",
+    "content": "「中国的地理差异」课标要求（中国地理）：运用地图、图像等资料，说明秦岭—淮河等重要自然地理界线在地理分区中的意义。结合实例，描述不同区域的差异，说明区域联系和协同发展对经济社会发展的意义。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0480",
+    "kp_code": "cng_j047",
+    "type": "example",
+    "content": "「北方地区的自然特征与农业」典型题（basic）：北方地区主要位于？ 参考答案：A。解析：包括东北、华北和黄土高原等。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0481",
+    "kp_code": "cng_j047",
+    "type": "example",
+    "content": "「北方地区的自然特征与农业」典型题（standard）：华北平原春旱较严重，主要因为？ 参考答案：C。解析：春旱是华北农业的重要限制因素。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0482",
+    "kp_code": "cng_j047",
+    "type": "example",
+    "content": "「北方地区的自然特征与农业」典型题（challenge）：东北平原可以大规模机械化耕作，有利条件是？ 参考答案：D。解析：平原开阔，适合大型农机作业。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0483",
+    "kp_code": "cng_j047",
+    "type": "curriculum",
+    "content": "「北方地区的自然特征与农业」课标要求（中国地理）：认识北方地区的自然特征与农业，以及东北三省、黄土高原和北京的区域特点。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0484",
+    "kp_code": "cng_j048",
+    "type": "example",
+    "content": "「东北三省」典型题（basic）：东北三省是指？ 参考答案：B。解析：三省合称东北三省，白山黑水是其代称。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0485",
+    "kp_code": "cng_j048",
+    "type": "example",
+    "content": "「东北三省」典型题（standard）：传统上，辽中南工业基地依赖的资源主要是？ 参考答案：D。解析：鞍山、抚顺等地煤铁资源促进了重工业发展。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0486",
+    "kp_code": "cng_j048",
+    "type": "example",
+    "content": "「东北三省」典型题（challenge）：过度开垦和黑土流失会使东北商品粮基地？ 参考答案：A。解析：黑土退化是东北农业可持续发展的突出问题。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0487",
+    "kp_code": "cng_j048",
+    "type": "curriculum",
+    "content": "「东北三省」课标要求（中国地理）：认识北方地区的自然特征与农业，以及东北三省、黄土高原和北京的区域特点。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0488",
+    "kp_code": "cng_j049",
+    "type": "example",
+    "content": "「黄土高原」典型题（basic）：黄土高原是世界上最大的黄土堆积区，主要位于？ 参考答案：C。解析：山西、陕西、宁夏、甘肃等省区的大部分属于黄土高原。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0489",
+    "kp_code": "cng_j049",
+    "type": "example",
+    "content": "「黄土高原」典型题（standard）：治理黄土高原水土流失的生物措施是？ 参考答案：A。解析：恢复植被可以保持水土；工程措施还有修梯田、打坝淤地等。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0490",
+    "kp_code": "cng_j049",
+    "type": "example",
+    "content": "「黄土高原」典型题（challenge）：黄土土质疏松、直立性强，传统民居是？ 参考答案：B。解析：黄土便于开挖窑洞，冬暖夏凉。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0491",
+    "kp_code": "cng_j049",
+    "type": "curriculum",
+    "content": "「黄土高原」课标要求（中国地理）：认识北方地区的自然特征与农业，以及东北三省、黄土高原和北京的区域特点。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0492",
+    "kp_code": "cng_j050",
+    "type": "example",
+    "content": "「北京」典型题（basic）：北京是我国的？ 参考答案：D。解析：北京是中华人民共和国的首都。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0493",
+    "kp_code": "cng_j050",
+    "type": "example",
+    "content": "「北京」典型题（standard）：为减轻交通和环境压力，北京在城市建设中注重？ 参考答案：B。解析：北京既要保障首都功能，也要治理“大城市病”。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0494",
+    "kp_code": "cng_j050",
+    "type": "example",
+    "content": "「北京」典型题（challenge）：北京的水资源紧张，可行的措施包括？ 参考答案：C。解析：开源节流并重，是缺水城市的共同选择。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0495",
+    "kp_code": "cng_j050",
+    "type": "curriculum",
+    "content": "「北京」课标要求（中国地理）：认识北方地区的自然特征与农业，以及东北三省、黄土高原和北京的区域特点。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0496",
+    "kp_code": "cng_j051",
+    "type": "example",
+    "content": "「南方地区的自然特征与农业」典型题（basic）：南方地区位于秦岭—淮河以南、青藏高原以东，气候以什么为主？ 参考答案：A。解析：夏季高温多雨，冬季温和少雨。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0497",
+    "kp_code": "cng_j051",
+    "type": "example",
+    "content": "「南方地区的自然特征与农业」典型题（standard）：南方地区红壤较广，土壤特点是？ 参考答案：C。解析：高温多雨使养分淋溶，红壤需要改良。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0498",
+    "kp_code": "cng_j051",
+    "type": "example",
+    "content": "「南方地区的自然特征与农业」典型题（challenge）：长江中下游有“鱼米之乡”之称，因为？ 参考答案：D。解析：河网密、热量足，农业和渔业都发达。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0499",
+    "kp_code": "cng_j051",
+    "type": "curriculum",
+    "content": "「南方地区的自然特征与农业」课标要求（中国地理）：认识南方地区的自然特征与农业，以及长江三角洲、香港澳门和台湾的区域特点。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0500",
+    "kp_code": "cng_j052",
+    "type": "example",
+    "content": "「长江三角洲地区」典型题（basic）：长江三角洲位于？ 参考答案：B。解析：长江与沿海交汇，包括上海、江苏南部和浙江北部等。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0501",
+    "kp_code": "cng_j052",
+    "type": "example",
+    "content": "「长江三角洲地区」典型题（standard）：本区能够成为我国经济最发达地区之一，有利条件包括？ 参考答案：D。解析：江海联运和发达的交通网络是重要优势。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0502",
+    "kp_code": "cng_j052",
+    "type": "example",
+    "content": "「长江三角洲地区」典型题（challenge）：杭州、苏州等城市以园林和历史遗迹著称，说明本区？ 参考答案：A。解析：水乡、古镇和园林是长江三角洲的文化特色。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0503",
+    "kp_code": "cng_j052",
+    "type": "curriculum",
+    "content": "「长江三角洲地区」课标要求（中国地理）：认识南方地区的自然特征与农业，以及长江三角洲、香港澳门和台湾的区域特点。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0504",
+    "kp_code": "cng_j053",
+    "type": "example",
+    "content": "「香港和澳门」典型题（basic）：香港和澳门是我国的？ 参考答案：C。解析：1997 年香港回归，1999 年澳门回归，设立特别行政区。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0505",
+    "kp_code": "cng_j053",
+    "type": "example",
+    "content": "「香港和澳门」典型题（standard）：香港经济的重要支柱包括？ 参考答案：A。解析：香港是国际金融、贸易和航运中心之一。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0506",
+    "kp_code": "cng_j053",
+    "type": "example",
+    "content": "「香港和澳门」典型题（challenge）：祖国内地与香港、澳门的关系可以概括为？ 参考答案：B。解析：内地提供土地、资源和市场，港澳提供资金、技术和管理经验。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0507",
+    "kp_code": "cng_j053",
+    "type": "curriculum",
+    "content": "「香港和澳门」课标要求（中国地理）：认识南方地区的自然特征与农业，以及长江三角洲、香港澳门和台湾的区域特点。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0508",
+    "kp_code": "cng_j054",
+    "type": "example",
+    "content": "「台湾省」典型题（basic）：台湾岛是我国面积最大的岛屿，西隔什么与福建省相望？ 参考答案：D。解析：台湾海峡连接东海和南海。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0509",
+    "kp_code": "cng_j054",
+    "type": "example",
+    "content": "「台湾省」典型题（standard）：台湾因物产丰富被称为“祖国东南海上的明珠”，盛产？ 参考答案：B。解析：气候湿热，农业和森林资源丰富。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0510",
+    "kp_code": "cng_j054",
+    "type": "example",
+    "content": "「台湾省」典型题（challenge）：台湾是中国不可分割的一部分，其居民祖籍多在？ 参考答案：C。解析：历史上大量移民来自闽粤，语言文化与祖国大陆一脉相承。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0511",
+    "kp_code": "cng_j054",
+    "type": "curriculum",
+    "content": "「台湾省」课标要求（中国地理）：认识南方地区的自然特征与农业，以及长江三角洲、香港澳门和台湾的区域特点。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0512",
+    "kp_code": "cng_j055",
+    "type": "example",
+    "content": "「西北地区的自然特征与农业」典型题（basic）：西北地区最显著的自然特征是？ 参考答案：A。解析：深居内陆、距海遥远，降水稀少。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0513",
+    "kp_code": "cng_j055",
+    "type": "example",
+    "content": "「西北地区的自然特征与农业」典型题（standard）：本区农业以畜牧业和灌溉农业为主，灌溉水源主要来自？ 参考答案：C。解析：天山、祁连山等高山冰雪融水补给绿洲。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0514",
+    "kp_code": "cng_j055",
+    "type": "example",
+    "content": "「西北地区的自然特征与农业」典型题（challenge）：过度放牧和开垦会导致？ 参考答案：D。解析：干旱区生态脆弱，必须合理放牧、保护植被。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0515",
+    "kp_code": "cng_j055",
+    "type": "curriculum",
+    "content": "「西北地区的自然特征与农业」课标要求（中国地理）：认识西北地区的自然特征与农业，以及塔里木盆地的区域特点。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0516",
+    "kp_code": "cng_j056",
+    "type": "example",
+    "content": "「塔里木盆地」典型题（basic）：塔里木盆地是我国面积最大的盆地，位于？ 参考答案：B。解析：盆地周围是天山、昆仑山等山脉，内部是塔克拉玛干沙漠。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0517",
+    "kp_code": "cng_j056",
+    "type": "example",
+    "content": "「塔里木盆地」典型题（standard）：西气东输工程的气源地之一是？ 参考答案：D。解析：轮南等地的天然气通过管道输往上海等东部城市。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0518",
+    "kp_code": "cng_j056",
+    "type": "example",
+    "content": "「塔里木盆地」典型题（challenge）：在塔里木盆地发展农业，必须特别注意？ 参考答案：A。解析：水资源是绿洲的生命线，过度用水会使河流下游和植被衰退。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0519",
+    "kp_code": "cng_j056",
+    "type": "curriculum",
+    "content": "「塔里木盆地」课标要求（中国地理）：认识西北地区的自然特征与农业，以及塔里木盆地的区域特点。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0520",
+    "kp_code": "cng_j057",
+    "type": "example",
+    "content": "「青藏地区的自然特征与农业」典型题（basic）：青藏地区的突出自然特征是？ 参考答案：C。解析：平均海拔 4000 米以上，空气稀薄、气温低。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0521",
+    "kp_code": "cng_j057",
+    "type": "example",
+    "content": "「青藏地区的自然特征与农业」典型题（standard）：青藏地区的农业主要分布在？ 参考答案：A。解析：河谷海拔较低、气温较高，可发展河谷农业，种植青稞、小麦等。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0522",
+    "kp_code": "cng_j057",
+    "type": "example",
+    "content": "「青藏地区的自然特征与农业」典型题（challenge）：太阳能、地热能丰富，主要因为？ 参考答案：B。解析：日照强、地热显示区多，是重要的清洁能源。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0523",
+    "kp_code": "cng_j057",
+    "type": "curriculum",
+    "content": "「青藏地区的自然特征与农业」课标要求（中国地理）：认识青藏地区的自然特征与农业，以及三江源地区的生态意义。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0524",
+    "kp_code": "cng_j058",
+    "type": "example",
+    "content": "「三江源地区」典型题（basic）：三江源地区位于青海省南部，是哪些大河的源头？ 参考答案：D。解析：“中华水塔”指的就是这三条江河的源区。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0525",
+    "kp_code": "cng_j058",
+    "type": "example",
+    "content": "「三江源地区」典型题（standard）：保护三江源的重要措施是？ 参考答案：B。解析：设立三江源国家公园，限制过度放牧和不合理开发。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0526",
+    "kp_code": "cng_j058",
+    "type": "example",
+    "content": "「三江源地区」典型题（challenge）：近年来三江源局部生态好转，说明？ 参考答案：C。解析：退牧还草、人工增雨和巡护等措施已见到成效，但仍需长期坚持。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0527",
+    "kp_code": "cng_j058",
+    "type": "curriculum",
+    "content": "「三江源地区」课标要求（中国地理）：认识青藏地区的自然特征与农业，以及三江源地区的生态意义。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0528",
     "kp_code": "cng_j059",
     "type": "example",
-    "content": "奋进中的中国例题：我国目前仍是世界上最大的？ 参考答案：发展中国家"
+    "content": "「奋进中的中国」典型题（basic）：我国目前仍是世界上最大的？ 参考答案：A。解析：经济总量居世界前列，但人均水平和发展不平衡问题仍然存在。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0529",
+    "kp_code": "cng_j059",
+    "type": "example",
+    "content": "「奋进中的中国」典型题（standard）：我国发展中面临的挑战包括？ 参考答案：C。解析：国情决定了必须走可持续发展道路。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0530",
+    "kp_code": "cng_j059",
+    "type": "example",
+    "content": "「奋进中的中国」典型题（challenge）：我国用占世界很少的耕地养活了占世界约五分之一的人口，同时积极参与国际事务，说明？ 参考答案：D。解析：粮食安全和对外援助、国际合作都体现大国责任。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "GEOGRAPHY_JUNIOR-0531",
+    "kp_code": "cng_j059",
+    "type": "curriculum",
+    "content": "「奋进中的中国」课标要求（中国地理）：知道中国发展成就、面临的挑战，以及在世界上的责任与作用。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
   }
 ]

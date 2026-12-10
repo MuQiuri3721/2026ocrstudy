@@ -1,10 +1,10 @@
 {
   "subject": "history_junior",
-  "chunks": 804,
+  "chunks": 1206,
   "dim": 512,
   "rounds": 200,
-  "p50Ms": 10.2332,
-  "p95Ms": 14.1747,
-  "indexBytes": 1646637,
+  "p50Ms": 5.7325,
+  "p95Ms": 7.6845,
+  "indexBytes": 2469933,
   "faiss": true
 }

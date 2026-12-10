@@ -1,10 +1,10 @@
 {
   "subject": "chinese_junior",
-  "chunks": 1134,
+  "chunks": 1701,
   "dim": 512,
   "rounds": 200,
-  "p50Ms": 7.7891,
-  "p95Ms": 10.5617,
-  "indexBytes": 2322477,
+  "p50Ms": 5.793,
+  "p95Ms": 7.581,
+  "indexBytes": 3483693,
   "faiss": true
 }

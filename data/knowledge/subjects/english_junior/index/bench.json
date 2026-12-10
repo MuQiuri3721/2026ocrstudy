@@ -1,10 +1,10 @@
 {
   "subject": "english_junior",
-  "chunks": 1542,
+  "chunks": 2313,
   "dim": 512,
   "rounds": 200,
-  "p50Ms": 14.3356,
-  "p95Ms": 24.3664,
-  "indexBytes": 3158061,
+  "p50Ms": 5.8693,
+  "p95Ms": 9.2872,
+  "indexBytes": 4737069,
   "faiss": true
 }

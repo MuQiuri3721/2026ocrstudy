@@ -31,1592 +31,2603 @@
   },
   {
     "chunk_code": "CHEMISTRY_JUNIOR-0006",
-    "kp_code": "cnk_j001",
-    "type": "example",
-    "content": "化学使世界变得更加绚丽多彩例题：化学主要在哪个层次上研究物质？ 参考答案：分子、原子"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0007",
     "kp_code": "cnk_j002",
     "type": "definition",
     "content": "物质的变化和性质：能区分物理变化和化学变化，也能区分物理性质和化学性质。化学变化有新物质生成。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0008",
+    "chunk_code": "CHEMISTRY_JUNIOR-0007",
     "kp_code": "cnk_j002",
     "type": "criteria",
     "content": "物质的变化和性质的掌握标准：能判断变化类型或写出相关的化学方程式；能用质量守恒或反应规律解释一个典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0009",
+    "chunk_code": "CHEMISTRY_JUNIOR-0008",
     "kp_code": "cnk_j002",
     "type": "context",
     "content": "物质的变化和性质属于物质的化学变化模块，位于「九年级上册 第1单元 走进化学世界」。学习前建议先掌握：化学使世界变得更加绚丽多彩；再进入物质的变化和性质的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0010",
+    "chunk_code": "CHEMISTRY_JUNIOR-0009",
     "kp_code": "cnk_j002",
     "type": "method",
     "content": "物质的变化和性质的掌握路径：1. 能判断变化类型或写出相关的化学方程式；2. 能用质量守恒或反应规律解释一个典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0011",
+    "chunk_code": "CHEMISTRY_JUNIOR-0010",
     "kp_code": "cnk_j002",
     "type": "pitfall",
     "content": "物质的变化和性质的易错点自检：对照掌握标准逐条核对——能判断变化类型或写出相关的化学方程式；能用质量守恒或反应规律解释一个典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0012",
-    "kp_code": "cnk_j002",
-    "type": "example",
-    "content": "物质的变化和性质例题：有新物质生成的变化是？ 参考答案：化学变化"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0013",
+    "chunk_code": "CHEMISTRY_JUNIOR-0011",
     "kp_code": "cnk_j003",
     "type": "definition",
     "content": "科学探究：能按提出问题、猜想、设计实验、记录现象、得出结论和反思的顺序完成简单探究。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0014",
+    "chunk_code": "CHEMISTRY_JUNIOR-0012",
     "kp_code": "cnk_j003",
     "type": "criteria",
     "content": "科学探究的掌握标准：能说出本课的探究步骤或实验操作要点；能把现象和证据对应到教材中的结论"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0015",
+    "chunk_code": "CHEMISTRY_JUNIOR-0013",
     "kp_code": "cnk_j003",
     "type": "context",
     "content": "科学探究属于科学探究与化学实验模块，位于「九年级上册 第1单元 走进化学世界」。学习前建议先掌握：物质的变化和性质；再进入科学探究的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0016",
+    "chunk_code": "CHEMISTRY_JUNIOR-0014",
     "kp_code": "cnk_j003",
     "type": "method",
     "content": "科学探究的掌握路径：1. 能说出本课的探究步骤或实验操作要点；2. 能把现象和证据对应到教材中的结论"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0017",
+    "chunk_code": "CHEMISTRY_JUNIOR-0015",
     "kp_code": "cnk_j003",
     "type": "pitfall",
     "content": "科学探究的易错点自检：对照掌握标准逐条核对——能说出本课的探究步骤或实验操作要点；能把现象和证据对应到教材中的结论。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0018",
-    "kp_code": "cnk_j003",
-    "type": "example",
-    "content": "科学探究例题：科学探究中，实验之前通常要先做的是？ 参考答案：提出问题并作出猜想"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0019",
+    "chunk_code": "CHEMISTRY_JUNIOR-0016",
     "kp_code": "cnk_j004",
     "type": "definition",
     "content": "化学实验基本操作：初步学会药品取用、加热、检查气密性，以及溶解、过滤、蒸发，并遵守实验室安全规则。这一部分属于「化学实验与科学探究」，不是单独印出的课题名。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0020",
+    "chunk_code": "CHEMISTRY_JUNIOR-0017",
     "kp_code": "cnk_j004",
     "type": "criteria",
     "content": "化学实验基本操作的掌握标准：能说出本课的探究步骤或实验操作要点；能把现象和证据对应到教材中的结论"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0021",
+    "chunk_code": "CHEMISTRY_JUNIOR-0018",
     "kp_code": "cnk_j004",
     "type": "context",
     "content": "化学实验基本操作属于科学探究与化学实验模块，位于「九年级上册 第1单元 走进化学世界」。学习前建议先掌握：科学探究；再进入化学实验基本操作的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0022",
+    "chunk_code": "CHEMISTRY_JUNIOR-0019",
     "kp_code": "cnk_j004",
     "type": "method",
     "content": "化学实验基本操作的掌握路径：1. 能说出本课的探究步骤或实验操作要点；2. 能把现象和证据对应到教材中的结论"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0023",
+    "chunk_code": "CHEMISTRY_JUNIOR-0020",
     "kp_code": "cnk_j004",
     "type": "pitfall",
     "content": "化学实验基本操作的易错点自检：对照掌握标准逐条核对——能说出本课的探究步骤或实验操作要点；能把现象和证据对应到教材中的结论。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0024",
-    "kp_code": "cnk_j004",
-    "type": "example",
-    "content": "化学实验基本操作例题：闻气体气味时，正确的方法是？ 参考答案：用手在瓶口轻轻扇动，使少量气体飘进鼻孔"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0025",
+    "chunk_code": "CHEMISTRY_JUNIOR-0021",
     "kp_code": "cnk_j005",
     "type": "definition",
     "content": "我们周围的空气：知道空气的主要成分及大致体积分数，能说明氮气、氧气的常见用途，并知道空气是混合物。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0026",
+    "chunk_code": "CHEMISTRY_JUNIOR-0022",
     "kp_code": "cnk_j005",
     "type": "criteria",
     "content": "我们周围的空气的掌握标准：能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0027",
+    "chunk_code": "CHEMISTRY_JUNIOR-0023",
     "kp_code": "cnk_j005",
     "type": "context",
     "content": "我们周围的空气属于物质的性质与应用模块，位于「九年级上册 第2单元 空气和氧气」。学习前建议先掌握：化学实验基本操作；再进入我们周围的空气的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0028",
+    "chunk_code": "CHEMISTRY_JUNIOR-0024",
     "kp_code": "cnk_j005",
     "type": "method",
     "content": "我们周围的空气的掌握路径：1. 能说出本课物质的主要性质或用途；2. 能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0029",
+    "chunk_code": "CHEMISTRY_JUNIOR-0025",
     "kp_code": "cnk_j005",
     "type": "pitfall",
     "content": "我们周围的空气的易错点自检：对照掌握标准逐条核对——能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0030",
-    "kp_code": "cnk_j005",
-    "type": "example",
-    "content": "我们周围的空气例题：空气中体积分数最大的气体是？ 参考答案：氮气"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0031",
+    "chunk_code": "CHEMISTRY_JUNIOR-0026",
     "kp_code": "cnk_j006",
     "type": "definition",
     "content": "氧气：认识氧气的物理性质和氧化性：能支持燃烧，本身一般不燃烧。会用带火星的木条检验氧气。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0032",
+    "chunk_code": "CHEMISTRY_JUNIOR-0027",
     "kp_code": "cnk_j006",
     "type": "criteria",
     "content": "氧气的掌握标准：能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0033",
+    "chunk_code": "CHEMISTRY_JUNIOR-0028",
     "kp_code": "cnk_j006",
     "type": "context",
     "content": "氧气属于物质的性质与应用模块，位于「九年级上册 第2单元 空气和氧气」。学习前建议先掌握：我们周围的空气；再进入氧气的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0034",
+    "chunk_code": "CHEMISTRY_JUNIOR-0029",
     "kp_code": "cnk_j006",
     "type": "method",
     "content": "氧气的掌握路径：1. 能说出本课物质的主要性质或用途；2. 能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0035",
+    "chunk_code": "CHEMISTRY_JUNIOR-0030",
     "kp_code": "cnk_j006",
     "type": "pitfall",
     "content": "氧气的易错点自检：对照掌握标准逐条核对——能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0036",
-    "kp_code": "cnk_j006",
-    "type": "example",
-    "content": "氧气例题：检验一瓶气体是不是氧气，常用的方法是？ 参考答案：把带火星的木条伸入瓶中，木条复燃"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0037",
+    "chunk_code": "CHEMISTRY_JUNIOR-0031",
     "kp_code": "cnk_j007",
     "type": "definition",
     "content": "制取氧气：知道用过氧化氢在二氧化锰催化下制氧气，以及加热高锰酸钾制氧气。能选择发生装置和收集方法，并知道分解反应和催化剂。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0038",
+    "chunk_code": "CHEMISTRY_JUNIOR-0032",
     "kp_code": "cnk_j007",
     "type": "criteria",
     "content": "制取氧气的掌握标准：能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0039",
+    "chunk_code": "CHEMISTRY_JUNIOR-0033",
     "kp_code": "cnk_j007",
     "type": "context",
     "content": "制取氧气属于物质的性质与应用模块，位于「九年级上册 第2单元 空气和氧气」。学习前建议先掌握：氧气、化学实验基本操作；再进入制取氧气的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0040",
+    "chunk_code": "CHEMISTRY_JUNIOR-0034",
     "kp_code": "cnk_j007",
     "type": "method",
     "content": "制取氧气的掌握路径：1. 能说出本课物质的主要性质或用途；2. 能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0041",
+    "chunk_code": "CHEMISTRY_JUNIOR-0035",
     "kp_code": "cnk_j007",
     "type": "pitfall",
     "content": "制取氧气的易错点自检：对照掌握标准逐条核对——能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0042",
-    "kp_code": "cnk_j007",
-    "type": "example",
-    "content": "制取氧气例题：实验室用过氧化氢溶液和二氧化锰制氧气，二氧化锰的作用是？ 参考答案：催化剂，能加快反应，反应前后质量和化学性质不变"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0043",
+    "chunk_code": "CHEMISTRY_JUNIOR-0036",
     "kp_code": "cnk_j008",
     "type": "definition",
     "content": "氧气的实验室制取与性质：完成实验活动：检查气密性，用过氧化氢和二氧化锰制取氧气，并用带火星的木条检验。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0044",
+    "chunk_code": "CHEMISTRY_JUNIOR-0037",
     "kp_code": "cnk_j008",
     "type": "criteria",
     "content": "氧气的实验室制取与性质的掌握标准：能说出本课的探究步骤或实验操作要点；能把现象和证据对应到教材中的结论"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0045",
+    "chunk_code": "CHEMISTRY_JUNIOR-0038",
     "kp_code": "cnk_j008",
     "type": "context",
     "content": "氧气的实验室制取与性质属于科学探究与化学实验模块，位于「九年级上册 第2单元 空气和氧气」。学习前建议先掌握：制取氧气；再进入氧气的实验室制取与性质的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0046",
+    "chunk_code": "CHEMISTRY_JUNIOR-0039",
     "kp_code": "cnk_j008",
     "type": "method",
     "content": "氧气的实验室制取与性质的掌握路径：1. 能说出本课的探究步骤或实验操作要点；2. 能把现象和证据对应到教材中的结论"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0047",
+    "chunk_code": "CHEMISTRY_JUNIOR-0040",
     "kp_code": "cnk_j008",
     "type": "pitfall",
     "content": "氧气的实验室制取与性质的易错点自检：对照掌握标准逐条核对——能说出本课的探究步骤或实验操作要点；能把现象和证据对应到教材中的结论。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0048",
-    "kp_code": "cnk_j008",
-    "type": "example",
-    "content": "氧气的实验室制取与性质例题：制取氧气前，必须先做的一步是？ 参考答案：检查装置气密性"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0049",
+    "chunk_code": "CHEMISTRY_JUNIOR-0041",
     "kp_code": "cnk_j009",
     "type": "definition",
     "content": "分子和原子：知道物质可以由分子、原子构成。分子、原子在不断运动，彼此有间隔。化学变化中分子可以分成原子，原子再重新组合。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0050",
+    "chunk_code": "CHEMISTRY_JUNIOR-0042",
     "kp_code": "cnk_j009",
     "type": "criteria",
     "content": "分子和原子的掌握标准：能用微粒、元素或化学式表示物质的组成；能完成教材要求的简单判断或计算"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0051",
+    "chunk_code": "CHEMISTRY_JUNIOR-0043",
     "kp_code": "cnk_j009",
     "type": "context",
     "content": "分子和原子属于物质的组成与结构模块，位于「九年级上册 第3单元 物质构成的奥秘」。学习前建议先掌握：氧气的实验室制取与性质、物质的变化和性质；再进入分子和原子的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0052",
+    "chunk_code": "CHEMISTRY_JUNIOR-0044",
     "kp_code": "cnk_j009",
     "type": "method",
     "content": "分子和原子的掌握路径：1. 能用微粒、元素或化学式表示物质的组成；2. 能完成教材要求的简单判断或计算"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0053",
+    "chunk_code": "CHEMISTRY_JUNIOR-0045",
     "kp_code": "cnk_j009",
     "type": "pitfall",
     "content": "分子和原子的易错点自检：对照掌握标准逐条核对——能用微粒、元素或化学式表示物质的组成；能完成教材要求的简单判断或计算。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0054",
-    "kp_code": "cnk_j009",
-    "type": "example",
-    "content": "分子和原子例题：墙内开花墙外香，主要说明？ 参考答案：分子在不断运动"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0055",
+    "chunk_code": "CHEMISTRY_JUNIOR-0046",
     "kp_code": "cnk_j010",
     "type": "definition",
     "content": "原子结构：知道原子由原子核和核外电子构成，原子核由质子和中子构成。原子中质子数等于核外电子数。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0056",
+    "chunk_code": "CHEMISTRY_JUNIOR-0047",
     "kp_code": "cnk_j010",
     "type": "criteria",
     "content": "原子结构的掌握标准：能用微粒、元素或化学式表示物质的组成；能完成教材要求的简单判断或计算"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0057",
+    "chunk_code": "CHEMISTRY_JUNIOR-0048",
     "kp_code": "cnk_j010",
     "type": "context",
     "content": "原子结构属于物质的组成与结构模块，位于「九年级上册 第3单元 物质构成的奥秘」。学习前建议先掌握：分子和原子；再进入原子结构的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0058",
+    "chunk_code": "CHEMISTRY_JUNIOR-0049",
     "kp_code": "cnk_j010",
     "type": "method",
     "content": "原子结构的掌握路径：1. 能用微粒、元素或化学式表示物质的组成；2. 能完成教材要求的简单判断或计算"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0059",
+    "chunk_code": "CHEMISTRY_JUNIOR-0050",
     "kp_code": "cnk_j010",
     "type": "pitfall",
     "content": "原子结构的易错点自检：对照掌握标准逐条核对——能用微粒、元素或化学式表示物质的组成；能完成教材要求的简单判断或计算。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0060",
-    "kp_code": "cnk_j010",
-    "type": "example",
-    "content": "原子结构例题：原子的中心部分是？ 参考答案：原子核"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0061",
+    "chunk_code": "CHEMISTRY_JUNIOR-0051",
     "kp_code": "cnk_j011",
     "type": "definition",
     "content": "元素：元素是质子数相同的一类原子的总称。能书写常见元素符号，并知道元素周期表给出原子序数、符号和相对原子质量。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0062",
+    "chunk_code": "CHEMISTRY_JUNIOR-0052",
     "kp_code": "cnk_j011",
     "type": "criteria",
     "content": "元素的掌握标准：能用微粒、元素或化学式表示物质的组成；能完成教材要求的简单判断或计算"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0063",
+    "chunk_code": "CHEMISTRY_JUNIOR-0053",
     "kp_code": "cnk_j011",
     "type": "context",
     "content": "元素属于物质的组成与结构模块，位于「九年级上册 第3单元 物质构成的奥秘」。学习前建议先掌握：原子结构；再进入元素的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0064",
+    "chunk_code": "CHEMISTRY_JUNIOR-0054",
     "kp_code": "cnk_j011",
     "type": "method",
     "content": "元素的掌握路径：1. 能用微粒、元素或化学式表示物质的组成；2. 能完成教材要求的简单判断或计算"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0065",
+    "chunk_code": "CHEMISTRY_JUNIOR-0055",
     "kp_code": "cnk_j011",
     "type": "pitfall",
     "content": "元素的易错点自检：对照掌握标准逐条核对——能用微粒、元素或化学式表示物质的组成；能完成教材要求的简单判断或计算。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0066",
-    "kp_code": "cnk_j011",
-    "type": "example",
-    "content": "元素例题：决定元素种类的是？ 参考答案：质子数（核电荷数）"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0067",
+    "chunk_code": "CHEMISTRY_JUNIOR-0056",
     "kp_code": "cnk_j012",
     "type": "definition",
     "content": "水资源及其利用：知道淡水并不充裕，能说出沉淀、过滤、吸附和蒸馏等净化水的方法，以及节约用水、防止水污染。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0068",
+    "chunk_code": "CHEMISTRY_JUNIOR-0057",
     "kp_code": "cnk_j012",
     "type": "criteria",
     "content": "水资源及其利用的掌握标准：能说出化学与资源、健康或材料的一个基本事实；能判断一种常见做法是否符合节约资源和保护环境"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0069",
+    "chunk_code": "CHEMISTRY_JUNIOR-0058",
     "kp_code": "cnk_j012",
     "type": "context",
     "content": "水资源及其利用属于化学与社会·跨学科实践模块，位于「九年级上册 第4单元 自然界的水」。学习前建议先掌握：元素；再进入水资源及其利用的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0070",
+    "chunk_code": "CHEMISTRY_JUNIOR-0059",
     "kp_code": "cnk_j012",
     "type": "method",
     "content": "水资源及其利用的掌握路径：1. 能说出化学与资源、健康或材料的一个基本事实；2. 能判断一种常见做法是否符合节约资源和保护环境"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0071",
+    "chunk_code": "CHEMISTRY_JUNIOR-0060",
     "kp_code": "cnk_j012",
     "type": "pitfall",
     "content": "水资源及其利用的易错点自检：对照掌握标准逐条核对——能说出化学与资源、健康或材料的一个基本事实；能判断一种常见做法是否符合节约资源和保护环境。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0072",
-    "kp_code": "cnk_j012",
-    "type": "example",
-    "content": "水资源及其利用例题：净化水时，能把不溶性杂质与液体分离的操作是？ 参考答案：过滤"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0073",
+    "chunk_code": "CHEMISTRY_JUNIOR-0061",
     "kp_code": "cnk_j013",
     "type": "definition",
     "content": "水的组成：通过电解水知道水由氢、氧两种元素组成。氢气与氧气体积比约为 2:1，并会检验这两种气体。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0074",
+    "chunk_code": "CHEMISTRY_JUNIOR-0062",
     "kp_code": "cnk_j013",
     "type": "criteria",
     "content": "水的组成的掌握标准：能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0075",
+    "chunk_code": "CHEMISTRY_JUNIOR-0063",
     "kp_code": "cnk_j013",
     "type": "context",
     "content": "水的组成属于物质的性质与应用模块，位于「九年级上册 第4单元 自然界的水」。学习前建议先掌握：水资源及其利用、分子和原子、氧气；再进入水的组成的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0076",
+    "chunk_code": "CHEMISTRY_JUNIOR-0064",
     "kp_code": "cnk_j013",
     "type": "method",
     "content": "水的组成的掌握路径：1. 能说出本课物质的主要性质或用途；2. 能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0077",
+    "chunk_code": "CHEMISTRY_JUNIOR-0065",
     "kp_code": "cnk_j013",
     "type": "pitfall",
     "content": "水的组成的易错点自检：对照掌握标准逐条核对——能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0078",
-    "kp_code": "cnk_j013",
-    "type": "example",
-    "content": "水的组成例题：电解水的实验说明水是？ 参考答案：由氢元素和氧元素组成的化合物"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0079",
+    "chunk_code": "CHEMISTRY_JUNIOR-0066",
     "kp_code": "cnk_j014",
     "type": "definition",
     "content": "化学式与化合价：能用化学式表示常见物质，知道常见元素的化合价，并据此书写简单化学式。这一部分属于「物质组成的表示」。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0080",
+    "chunk_code": "CHEMISTRY_JUNIOR-0067",
     "kp_code": "cnk_j014",
     "type": "criteria",
     "content": "化学式与化合价的掌握标准：能用微粒、元素或化学式表示物质的组成；能完成教材要求的简单判断或计算"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0081",
+    "chunk_code": "CHEMISTRY_JUNIOR-0068",
     "kp_code": "cnk_j014",
     "type": "context",
     "content": "化学式与化合价属于物质的组成与结构模块，位于「九年级上册 第4单元 自然界的水」。学习前建议先掌握：水的组成、元素；再进入化学式与化合价的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0082",
+    "chunk_code": "CHEMISTRY_JUNIOR-0069",
     "kp_code": "cnk_j014",
     "type": "method",
     "content": "化学式与化合价的掌握路径：1. 能用微粒、元素或化学式表示物质的组成；2. 能完成教材要求的简单判断或计算"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0083",
+    "chunk_code": "CHEMISTRY_JUNIOR-0070",
     "kp_code": "cnk_j014",
     "type": "pitfall",
     "content": "化学式与化合价的易错点自检：对照掌握标准逐条核对——能用微粒、元素或化学式表示物质的组成；能完成教材要求的简单判断或计算。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0084",
-    "kp_code": "cnk_j014",
-    "type": "example",
-    "content": "化学式与化合价例题：化学式 H2O 表示？ 参考答案：1 个水分子由 2 个氢原子和 1 个氧原子构成"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0085",
+    "chunk_code": "CHEMISTRY_JUNIOR-0071",
     "kp_code": "cnk_j015",
     "type": "definition",
     "content": "根据化学式的计算：能根据化学式，由相对原子质量求相对分子质量，并求元素质量比。计算用的相对原子质量在题中给出。这一部分仍属于「物质组成的表示」，不是单独的课题名。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0086",
+    "chunk_code": "CHEMISTRY_JUNIOR-0072",
     "kp_code": "cnk_j015",
     "type": "criteria",
     "content": "根据化学式的计算的掌握标准：能用微粒、元素或化学式表示物质的组成；能完成教材要求的简单判断或计算"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0087",
+    "chunk_code": "CHEMISTRY_JUNIOR-0073",
     "kp_code": "cnk_j015",
     "type": "context",
     "content": "根据化学式的计算属于物质的组成与结构模块，位于「九年级上册 第4单元 自然界的水」。学习前建议先掌握：化学式与化合价；再进入根据化学式的计算的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0088",
+    "chunk_code": "CHEMISTRY_JUNIOR-0074",
     "kp_code": "cnk_j015",
     "type": "method",
     "content": "根据化学式的计算的掌握路径：1. 能用微粒、元素或化学式表示物质的组成；2. 能完成教材要求的简单判断或计算"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0089",
+    "chunk_code": "CHEMISTRY_JUNIOR-0075",
     "kp_code": "cnk_j015",
     "type": "pitfall",
     "content": "根据化学式的计算的易错点自检：对照掌握标准逐条核对——能用微粒、元素或化学式表示物质的组成；能完成教材要求的简单判断或计算。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0090",
-    "kp_code": "cnk_j015",
-    "type": "example",
-    "content": "根据化学式的计算例题：相对分子质量等于？ 参考答案：化学式中各原子的相对原子质量之和"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0091",
+    "chunk_code": "CHEMISTRY_JUNIOR-0076",
     "kp_code": "cnk_j016",
     "type": "definition",
     "content": "水的组成及变化的探究：完成实验活动：电解水，比较两端气体体积，并检验氢气和氧气。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0092",
+    "chunk_code": "CHEMISTRY_JUNIOR-0077",
     "kp_code": "cnk_j016",
     "type": "criteria",
     "content": "水的组成及变化的探究的掌握标准：能说出本课的探究步骤或实验操作要点；能把现象和证据对应到教材中的结论"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0093",
+    "chunk_code": "CHEMISTRY_JUNIOR-0078",
     "kp_code": "cnk_j016",
     "type": "context",
     "content": "水的组成及变化的探究属于科学探究与化学实验模块，位于「九年级上册 第4单元 自然界的水」。学习前建议先掌握：根据化学式的计算、水的组成、化学实验基本操作；再进入水的组成及变化的探究的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0094",
+    "chunk_code": "CHEMISTRY_JUNIOR-0079",
     "kp_code": "cnk_j016",
     "type": "method",
     "content": "水的组成及变化的探究的掌握路径：1. 能说出本课的探究步骤或实验操作要点；2. 能把现象和证据对应到教材中的结论"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0095",
+    "chunk_code": "CHEMISTRY_JUNIOR-0080",
     "kp_code": "cnk_j016",
     "type": "pitfall",
     "content": "水的组成及变化的探究的易错点自检：对照掌握标准逐条核对——能说出本课的探究步骤或实验操作要点；能把现象和证据对应到教材中的结论。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0096",
-    "kp_code": "cnk_j016",
-    "type": "example",
-    "content": "水的组成及变化的探究例题：电解水实验中，体积较小的那一端气体能使？ 参考答案：带火星的木条复燃"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0097",
+    "chunk_code": "CHEMISTRY_JUNIOR-0081",
     "kp_code": "cnk_j017",
     "type": "definition",
     "content": "质量守恒定律：认识质量守恒定律：参加化学反应的各物质质量总和等于生成的各物质质量总和。能从原子种类、数目和质量不变来解释。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0098",
+    "chunk_code": "CHEMISTRY_JUNIOR-0082",
     "kp_code": "cnk_j017",
     "type": "criteria",
     "content": "质量守恒定律的掌握标准：能判断变化类型或写出相关的化学方程式；能用质量守恒或反应规律解释一个典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0099",
+    "chunk_code": "CHEMISTRY_JUNIOR-0083",
     "kp_code": "cnk_j017",
     "type": "context",
     "content": "质量守恒定律属于物质的化学变化模块，位于「九年级上册 第5单元 化学反应的定量关系」。学习前建议先掌握：水的组成及变化的探究、分子和原子；再进入质量守恒定律的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0100",
+    "chunk_code": "CHEMISTRY_JUNIOR-0084",
     "kp_code": "cnk_j017",
     "type": "method",
     "content": "质量守恒定律的掌握路径：1. 能判断变化类型或写出相关的化学方程式；2. 能用质量守恒或反应规律解释一个典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0101",
+    "chunk_code": "CHEMISTRY_JUNIOR-0085",
     "kp_code": "cnk_j017",
     "type": "pitfall",
     "content": "质量守恒定律的易错点自检：对照掌握标准逐条核对——能判断变化类型或写出相关的化学方程式；能用质量守恒或反应规律解释一个典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0102",
-    "kp_code": "cnk_j017",
-    "type": "example",
-    "content": "质量守恒定律例题：质量守恒定律说的是？ 参考答案：参加反应的各物质质量总和等于生成的各物质质量总和"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0103",
+    "chunk_code": "CHEMISTRY_JUNIOR-0086",
     "kp_code": "cnk_j018",
     "type": "definition",
     "content": "化学方程式的书写：能根据实验事实书写简单化学方程式：配平、注明条件，气体和沉淀用箭头标出。不能改动化学式右下角的数字来配平。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0104",
+    "chunk_code": "CHEMISTRY_JUNIOR-0087",
     "kp_code": "cnk_j018",
     "type": "criteria",
     "content": "化学方程式的书写的掌握标准：能判断变化类型或写出相关的化学方程式；能用质量守恒或反应规律解释一个典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0105",
+    "chunk_code": "CHEMISTRY_JUNIOR-0088",
     "kp_code": "cnk_j018",
     "type": "context",
     "content": "化学方程式的书写属于物质的化学变化模块，位于「九年级上册 第5单元 化学反应的定量关系」。学习前建议先掌握：质量守恒定律、化学式与化合价；再进入化学方程式的书写的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0106",
+    "chunk_code": "CHEMISTRY_JUNIOR-0089",
     "kp_code": "cnk_j018",
     "type": "method",
     "content": "化学方程式的书写的掌握路径：1. 能判断变化类型或写出相关的化学方程式；2. 能用质量守恒或反应规律解释一个典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0107",
+    "chunk_code": "CHEMISTRY_JUNIOR-0090",
     "kp_code": "cnk_j018",
     "type": "pitfall",
     "content": "化学方程式的书写的易错点自检：对照掌握标准逐条核对——能判断变化类型或写出相关的化学方程式；能用质量守恒或反应规律解释一个典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0108",
-    "kp_code": "cnk_j018",
-    "type": "example",
-    "content": "化学方程式的书写例题：书写化学方程式的依据是？ 参考答案：客观事实和质量守恒定律"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0109",
+    "chunk_code": "CHEMISTRY_JUNIOR-0091",
     "kp_code": "cnk_j019",
     "type": "definition",
     "content": "利用化学方程式的简单计算：能根据配平的化学方程式，由一种纯净物的质量求出另一种物质的质量。参加计算的必须是实际参加反应的纯净物质量。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0110",
+    "chunk_code": "CHEMISTRY_JUNIOR-0092",
     "kp_code": "cnk_j019",
     "type": "criteria",
     "content": "利用化学方程式的简单计算的掌握标准：能判断变化类型或写出相关的化学方程式；能用质量守恒或反应规律解释一个典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0111",
+    "chunk_code": "CHEMISTRY_JUNIOR-0093",
     "kp_code": "cnk_j019",
     "type": "context",
     "content": "利用化学方程式的简单计算属于物质的化学变化模块，位于「九年级上册 第5单元 化学反应的定量关系」。学习前建议先掌握：化学方程式的书写、根据化学式的计算；再进入利用化学方程式的简单计算的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0112",
+    "chunk_code": "CHEMISTRY_JUNIOR-0094",
     "kp_code": "cnk_j019",
     "type": "method",
     "content": "利用化学方程式的简单计算的掌握路径：1. 能判断变化类型或写出相关的化学方程式；2. 能用质量守恒或反应规律解释一个典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0113",
+    "chunk_code": "CHEMISTRY_JUNIOR-0095",
     "kp_code": "cnk_j019",
     "type": "pitfall",
     "content": "利用化学方程式的简单计算的易错点自检：对照掌握标准逐条核对——能判断变化类型或写出相关的化学方程式；能用质量守恒或反应规律解释一个典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0114",
-    "kp_code": "cnk_j019",
-    "type": "example",
-    "content": "利用化学方程式的简单计算例题：根据化学方程式计算时，代入的质量必须是？ 参考答案：实际参加反应的纯净物质量"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0115",
+    "chunk_code": "CHEMISTRY_JUNIOR-0096",
     "kp_code": "cnk_j020",
     "type": "definition",
     "content": "碳单质的多样性：知道金刚石、石墨等都由碳元素组成，但物理性质差异很大。知道木炭、活性炭有吸附性。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0116",
+    "chunk_code": "CHEMISTRY_JUNIOR-0097",
     "kp_code": "cnk_j020",
     "type": "criteria",
     "content": "碳单质的多样性的掌握标准：能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0117",
+    "chunk_code": "CHEMISTRY_JUNIOR-0098",
     "kp_code": "cnk_j020",
     "type": "context",
     "content": "碳单质的多样性属于物质的性质与应用模块，位于「九年级上册 第6单元 碳和碳的氧化物」。学习前建议先掌握：利用化学方程式的简单计算、元素；再进入碳单质的多样性的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0118",
+    "chunk_code": "CHEMISTRY_JUNIOR-0099",
     "kp_code": "cnk_j020",
     "type": "method",
     "content": "碳单质的多样性的掌握路径：1. 能说出本课物质的主要性质或用途；2. 能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0119",
+    "chunk_code": "CHEMISTRY_JUNIOR-0100",
     "kp_code": "cnk_j020",
     "type": "pitfall",
     "content": "碳单质的多样性的易错点自检：对照掌握标准逐条核对——能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0120",
-    "kp_code": "cnk_j020",
-    "type": "example",
-    "content": "碳单质的多样性例题：金刚石和石墨的相同点是？ 参考答案：都由碳元素组成"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0121",
+    "chunk_code": "CHEMISTRY_JUNIOR-0101",
     "kp_code": "cnk_j021",
     "type": "definition",
     "content": "二氧化碳的性质：知道二氧化碳的主要性质和用途：密度比空气大，能溶于水并与水反应，能使澄清石灰水变浑浊，一般不燃烧也不支持燃烧。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0122",
+    "chunk_code": "CHEMISTRY_JUNIOR-0102",
     "kp_code": "cnk_j021",
     "type": "criteria",
     "content": "二氧化碳的性质的掌握标准：能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0123",
+    "chunk_code": "CHEMISTRY_JUNIOR-0103",
     "kp_code": "cnk_j021",
     "type": "context",
     "content": "二氧化碳的性质属于物质的性质与应用模块，位于「九年级上册 第6单元 碳和碳的氧化物」。学习前建议先掌握：化学式与化合价、碳单质的多样性；再进入二氧化碳的性质的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0124",
+    "chunk_code": "CHEMISTRY_JUNIOR-0104",
     "kp_code": "cnk_j021",
     "type": "method",
     "content": "二氧化碳的性质的掌握路径：1. 能说出本课物质的主要性质或用途；2. 能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0125",
+    "chunk_code": "CHEMISTRY_JUNIOR-0105",
     "kp_code": "cnk_j021",
     "type": "pitfall",
     "content": "二氧化碳的性质的易错点自检：对照掌握标准逐条核对——能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0126",
-    "kp_code": "cnk_j021",
-    "type": "example",
-    "content": "二氧化碳的性质例题：检验二氧化碳的常用试剂是？ 参考答案：澄清石灰水"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0127",
+    "chunk_code": "CHEMISTRY_JUNIOR-0106",
     "kp_code": "cnk_j022",
     "type": "definition",
     "content": "一氧化碳：了解一氧化碳有可燃性和毒性，并能与某些金属氧化物反应。不把「还原性」当作必须记住的术语。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0128",
+    "chunk_code": "CHEMISTRY_JUNIOR-0107",
     "kp_code": "cnk_j022",
     "type": "criteria",
     "content": "一氧化碳的掌握标准：能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0129",
+    "chunk_code": "CHEMISTRY_JUNIOR-0108",
     "kp_code": "cnk_j022",
     "type": "context",
     "content": "一氧化碳属于物质的性质与应用模块，位于「九年级上册 第6单元 碳和碳的氧化物」。学习前建议先掌握：二氧化碳的性质；再进入一氧化碳的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0130",
+    "chunk_code": "CHEMISTRY_JUNIOR-0109",
     "kp_code": "cnk_j022",
     "type": "method",
     "content": "一氧化碳的掌握路径：1. 能说出本课物质的主要性质或用途；2. 能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0131",
+    "chunk_code": "CHEMISTRY_JUNIOR-0110",
     "kp_code": "cnk_j022",
     "type": "pitfall",
     "content": "一氧化碳的易错点自检：对照掌握标准逐条核对——能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0132",
-    "kp_code": "cnk_j022",
-    "type": "example",
-    "content": "一氧化碳例题：一氧化碳的一个显著危害是？ 参考答案：有毒，能与血液中的血红蛋白结合"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0133",
+    "chunk_code": "CHEMISTRY_JUNIOR-0111",
     "kp_code": "cnk_j023",
     "type": "definition",
     "content": "二氧化碳的实验室制取：用大理石或石灰石与稀盐酸制取二氧化碳，选择固液不加热装置和向上排空气法，并用澄清石灰水检验。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0134",
+    "chunk_code": "CHEMISTRY_JUNIOR-0112",
     "kp_code": "cnk_j023",
     "type": "criteria",
     "content": "二氧化碳的实验室制取的掌握标准：能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0135",
+    "chunk_code": "CHEMISTRY_JUNIOR-0113",
     "kp_code": "cnk_j023",
     "type": "context",
     "content": "二氧化碳的实验室制取属于物质的性质与应用模块，位于「九年级上册 第6单元 碳和碳的氧化物」。学习前建议先掌握：一氧化碳、二氧化碳的性质、制取氧气；再进入二氧化碳的实验室制取的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0136",
+    "chunk_code": "CHEMISTRY_JUNIOR-0114",
     "kp_code": "cnk_j023",
     "type": "method",
     "content": "二氧化碳的实验室制取的掌握路径：1. 能说出本课物质的主要性质或用途；2. 能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0137",
+    "chunk_code": "CHEMISTRY_JUNIOR-0115",
     "kp_code": "cnk_j023",
     "type": "pitfall",
     "content": "二氧化碳的实验室制取的易错点自检：对照掌握标准逐条核对——能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0138",
-    "kp_code": "cnk_j023",
-    "type": "example",
-    "content": "二氧化碳的实验室制取例题：实验室制取二氧化碳，常用的药品是？ 参考答案：大理石（或石灰石）和稀盐酸"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0139",
+    "chunk_code": "CHEMISTRY_JUNIOR-0116",
     "kp_code": "cnk_j024",
     "type": "definition",
     "content": "二氧化碳的实验室制取与性质：完成实验活动：制取二氧化碳，检验，并观察它不支持燃烧、密度比空气大等性质。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0140",
+    "chunk_code": "CHEMISTRY_JUNIOR-0117",
     "kp_code": "cnk_j024",
     "type": "criteria",
     "content": "二氧化碳的实验室制取与性质的掌握标准：能说出本课的探究步骤或实验操作要点；能把现象和证据对应到教材中的结论"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0141",
+    "chunk_code": "CHEMISTRY_JUNIOR-0118",
     "kp_code": "cnk_j024",
     "type": "context",
     "content": "二氧化碳的实验室制取与性质属于科学探究与化学实验模块，位于「九年级上册 第6单元 碳和碳的氧化物」。学习前建议先掌握：二氧化碳的实验室制取；再进入二氧化碳的实验室制取与性质的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0142",
+    "chunk_code": "CHEMISTRY_JUNIOR-0119",
     "kp_code": "cnk_j024",
     "type": "method",
     "content": "二氧化碳的实验室制取与性质的掌握路径：1. 能说出本课的探究步骤或实验操作要点；2. 能把现象和证据对应到教材中的结论"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0143",
+    "chunk_code": "CHEMISTRY_JUNIOR-0120",
     "kp_code": "cnk_j024",
     "type": "pitfall",
     "content": "二氧化碳的实验室制取与性质的易错点自检：对照掌握标准逐条核对——能说出本课的探究步骤或实验操作要点；能把现象和证据对应到教材中的结论。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0144",
-    "kp_code": "cnk_j024",
-    "type": "example",
-    "content": "二氧化碳的实验室制取与性质例题：制取二氧化碳时，长颈漏斗的下端应？ 参考答案：伸入液面以下"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0145",
+    "chunk_code": "CHEMISTRY_JUNIOR-0121",
     "kp_code": "cnk_j025",
     "type": "definition",
     "content": "燃料的燃烧：知道燃烧需要可燃物、与氧气接触以及温度达到着火点。灭火就是破坏其中至少一个条件。不采用具体的着火点数字。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0146",
+    "chunk_code": "CHEMISTRY_JUNIOR-0122",
     "kp_code": "cnk_j025",
     "type": "criteria",
     "content": "燃料的燃烧的掌握标准：能判断变化类型或写出相关的化学方程式；能用质量守恒或反应规律解释一个典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0147",
+    "chunk_code": "CHEMISTRY_JUNIOR-0123",
     "kp_code": "cnk_j025",
     "type": "context",
     "content": "燃料的燃烧属于物质的化学变化模块，位于「九年级上册 第7单元 能源的合理利用与开发」。学习前建议先掌握：二氧化碳的实验室制取与性质、氧气；再进入燃料的燃烧的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0148",
+    "chunk_code": "CHEMISTRY_JUNIOR-0124",
     "kp_code": "cnk_j025",
     "type": "method",
     "content": "燃料的燃烧的掌握路径：1. 能判断变化类型或写出相关的化学方程式；2. 能用质量守恒或反应规律解释一个典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0149",
+    "chunk_code": "CHEMISTRY_JUNIOR-0125",
     "kp_code": "cnk_j025",
     "type": "pitfall",
     "content": "燃料的燃烧的易错点自检：对照掌握标准逐条核对——能判断变化类型或写出相关的化学方程式；能用质量守恒或反应规律解释一个典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0150",
-    "kp_code": "cnk_j025",
-    "type": "example",
-    "content": "燃料的燃烧例题：燃烧需要同时满足的条件是？ 参考答案：可燃物、与氧气接触、温度达到着火点"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0151",
+    "chunk_code": "CHEMISTRY_JUNIOR-0126",
     "kp_code": "cnk_j026",
     "type": "definition",
     "content": "化石能源的合理利用：知道煤、石油、天然气是化石能源。石油分馏主要是物理变化。完全燃烧与不完全燃烧的产物不同。节约能源、减少排放。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0152",
+    "chunk_code": "CHEMISTRY_JUNIOR-0127",
     "kp_code": "cnk_j026",
     "type": "criteria",
     "content": "化石能源的合理利用的掌握标准：能说出化学与资源、健康或材料的一个基本事实；能判断一种常见做法是否符合节约资源和保护环境"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0153",
+    "chunk_code": "CHEMISTRY_JUNIOR-0128",
     "kp_code": "cnk_j026",
     "type": "context",
     "content": "化石能源的合理利用属于化学与社会·跨学科实践模块，位于「九年级上册 第7单元 能源的合理利用与开发」。学习前建议先掌握：燃料的燃烧；再进入化石能源的合理利用的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0154",
+    "chunk_code": "CHEMISTRY_JUNIOR-0129",
     "kp_code": "cnk_j026",
     "type": "method",
     "content": "化石能源的合理利用的掌握路径：1. 能说出化学与资源、健康或材料的一个基本事实；2. 能判断一种常见做法是否符合节约资源和保护环境"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0155",
+    "chunk_code": "CHEMISTRY_JUNIOR-0130",
     "kp_code": "cnk_j026",
     "type": "pitfall",
     "content": "化石能源的合理利用的易错点自检：对照掌握标准逐条核对——能说出化学与资源、健康或材料的一个基本事实；能判断一种常见做法是否符合节约资源和保护环境。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0156",
-    "kp_code": "cnk_j026",
-    "type": "example",
-    "content": "化石能源的合理利用例题：煤、石油、天然气属于？ 参考答案：化石能源，在短期内不能再生"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0157",
+    "chunk_code": "CHEMISTRY_JUNIOR-0131",
     "kp_code": "cnk_j027",
     "type": "definition",
     "content": "燃烧条件的探究：完成实验活动：用对照实验说明燃烧的三个条件。不记录红磷、白磷的具体着火点数字。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0158",
+    "chunk_code": "CHEMISTRY_JUNIOR-0132",
     "kp_code": "cnk_j027",
     "type": "criteria",
     "content": "燃烧条件的探究的掌握标准：能说出本课的探究步骤或实验操作要点；能把现象和证据对应到教材中的结论"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0159",
+    "chunk_code": "CHEMISTRY_JUNIOR-0133",
     "kp_code": "cnk_j027",
     "type": "context",
     "content": "燃烧条件的探究属于科学探究与化学实验模块，位于「九年级上册 第7单元 能源的合理利用与开发」。学习前建议先掌握：化石能源的合理利用、燃料的燃烧、化学实验基本操作；再进入燃烧条件的探究的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0160",
+    "chunk_code": "CHEMISTRY_JUNIOR-0134",
     "kp_code": "cnk_j027",
     "type": "method",
     "content": "燃烧条件的探究的掌握路径：1. 能说出本课的探究步骤或实验操作要点；2. 能把现象和证据对应到教材中的结论"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0161",
+    "chunk_code": "CHEMISTRY_JUNIOR-0135",
     "kp_code": "cnk_j027",
     "type": "pitfall",
     "content": "燃烧条件的探究的易错点自检：对照掌握标准逐条核对——能说出本课的探究步骤或实验操作要点；能把现象和证据对应到教材中的结论。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0162",
-    "kp_code": "cnk_j027",
-    "type": "example",
-    "content": "燃烧条件的探究例题：铜片上的白磷燃烧、红磷不燃烧，水中的白磷不燃烧。这个实验说明燃烧需要？ 参考答案：温度达到着火点，并且与氧气接触"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0163",
+    "chunk_code": "CHEMISTRY_JUNIOR-0136",
     "kp_code": "cnk_j028",
     "type": "definition",
     "content": "金属材料：知道金属的导电性、导热性、延展性和金属光泽，以及合金与纯金属的性质差异。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0164",
+    "chunk_code": "CHEMISTRY_JUNIOR-0137",
     "kp_code": "cnk_j028",
     "type": "criteria",
     "content": "金属材料的掌握标准：能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0165",
+    "chunk_code": "CHEMISTRY_JUNIOR-0138",
     "kp_code": "cnk_j028",
     "type": "context",
     "content": "金属材料属于物质的性质与应用模块，位于「九年级下册 第8单元 金属和金属材料」。学习前建议先掌握：燃烧条件的探究；再进入金属材料的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0166",
+    "chunk_code": "CHEMISTRY_JUNIOR-0139",
     "kp_code": "cnk_j028",
     "type": "method",
     "content": "金属材料的掌握路径：1. 能说出本课物质的主要性质或用途；2. 能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0167",
+    "chunk_code": "CHEMISTRY_JUNIOR-0140",
     "kp_code": "cnk_j028",
     "type": "pitfall",
     "content": "金属材料的易错点自检：对照掌握标准逐条核对——能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0168",
-    "kp_code": "cnk_j028",
-    "type": "example",
-    "content": "金属材料例题：多数金属共有的物理性质是？ 参考答案：有金属光泽，能导电、导热，有延展性"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0169",
+    "chunk_code": "CHEMISTRY_JUNIOR-0141",
     "kp_code": "cnk_j029",
     "type": "definition",
     "content": "金属与氧气、酸的反应：知道常见金属与氧气、与稀酸反应的现象和化学方程式。铝表面的致密氧化膜能保护内部。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0170",
+    "chunk_code": "CHEMISTRY_JUNIOR-0142",
     "kp_code": "cnk_j029",
     "type": "criteria",
     "content": "金属与氧气、酸的反应的掌握标准：能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0171",
+    "chunk_code": "CHEMISTRY_JUNIOR-0143",
     "kp_code": "cnk_j029",
     "type": "context",
     "content": "金属与氧气、酸的反应属于物质的性质与应用模块，位于「九年级下册 第8单元 金属和金属材料」。学习前建议先掌握：金属材料、氧气；再进入金属与氧气、酸的反应的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0172",
+    "chunk_code": "CHEMISTRY_JUNIOR-0144",
     "kp_code": "cnk_j029",
     "type": "method",
     "content": "金属与氧气、酸的反应的掌握路径：1. 能说出本课物质的主要性质或用途；2. 能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0173",
+    "chunk_code": "CHEMISTRY_JUNIOR-0145",
     "kp_code": "cnk_j029",
     "type": "pitfall",
     "content": "金属与氧气、酸的反应的易错点自检：对照掌握标准逐条核对——能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0174",
-    "kp_code": "cnk_j029",
-    "type": "example",
-    "content": "金属与氧气、酸的反应例题：铝在空气中不易继续被腐蚀，主要因为？ 参考答案：表面生成致密的氧化膜"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0175",
+    "chunk_code": "CHEMISTRY_JUNIOR-0146",
     "kp_code": "cnk_j030",
     "type": "definition",
     "content": "金属活动性顺序：能用金属活动性顺序判断金属与酸、金属与盐溶液能否反应。这一部分是「金属的化学性质」中的比较，不是单独印出的课题名。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0176",
+    "chunk_code": "CHEMISTRY_JUNIOR-0147",
     "kp_code": "cnk_j030",
     "type": "criteria",
     "content": "金属活动性顺序的掌握标准：能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0177",
+    "chunk_code": "CHEMISTRY_JUNIOR-0148",
     "kp_code": "cnk_j030",
     "type": "context",
     "content": "金属活动性顺序属于物质的性质与应用模块，位于「九年级下册 第8单元 金属和金属材料」。学习前建议先掌握：金属与氧气、酸的反应；再进入金属活动性顺序的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0178",
+    "chunk_code": "CHEMISTRY_JUNIOR-0149",
     "kp_code": "cnk_j030",
     "type": "method",
     "content": "金属活动性顺序的掌握路径：1. 能说出本课物质的主要性质或用途；2. 能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0179",
+    "chunk_code": "CHEMISTRY_JUNIOR-0150",
     "kp_code": "cnk_j030",
     "type": "pitfall",
     "content": "金属活动性顺序的易错点自检：对照掌握标准逐条核对——能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0180",
-    "kp_code": "cnk_j030",
-    "type": "example",
-    "content": "金属活动性顺序例题：金属活动性顺序里，排在氢前面的金属？ 参考答案：能与稀盐酸或稀硫酸反应产生氢气"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0181",
+    "chunk_code": "CHEMISTRY_JUNIOR-0151",
     "kp_code": "cnk_j031",
     "type": "definition",
     "content": "金属资源的利用和保护：知道铁矿石炼铁、铁锈蚀需要空气和水，以及涂油、喷漆、镀层等防锈方法。回收金属。炼铁反应不要求使用「还原性」这一术语。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0182",
+    "chunk_code": "CHEMISTRY_JUNIOR-0152",
     "kp_code": "cnk_j031",
     "type": "criteria",
     "content": "金属资源的利用和保护的掌握标准：能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0183",
+    "chunk_code": "CHEMISTRY_JUNIOR-0153",
     "kp_code": "cnk_j031",
     "type": "context",
     "content": "金属资源的利用和保护属于物质的性质与应用模块，位于「九年级下册 第8单元 金属和金属材料」。学习前建议先掌握：金属活动性顺序、金属与氧气、酸的反应、一氧化碳；再进入金属资源的利用和保护的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0184",
+    "chunk_code": "CHEMISTRY_JUNIOR-0154",
     "kp_code": "cnk_j031",
     "type": "method",
     "content": "金属资源的利用和保护的掌握路径：1. 能说出本课物质的主要性质或用途；2. 能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0185",
+    "chunk_code": "CHEMISTRY_JUNIOR-0155",
     "kp_code": "cnk_j031",
     "type": "pitfall",
     "content": "金属资源的利用和保护的易错点自检：对照掌握标准逐条核对——能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0186",
-    "kp_code": "cnk_j031",
-    "type": "example",
-    "content": "金属资源的利用和保护例题：铁生锈需要的主要条件是？ 参考答案：与氧气和水同时接触"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0187",
+    "chunk_code": "CHEMISTRY_JUNIOR-0156",
     "kp_code": "cnk_j032",
     "type": "definition",
     "content": "常见金属的物理性质和化学性质：完成实验活动：比较常见金属的导电、颜色等物理性质，以及与稀酸、与盐溶液反应的现象。实验活动名称各公开目录用词不完全一致，待核。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0188",
+    "chunk_code": "CHEMISTRY_JUNIOR-0157",
     "kp_code": "cnk_j032",
     "type": "criteria",
     "content": "常见金属的物理性质和化学性质的掌握标准：能说出本课的探究步骤或实验操作要点；能把现象和证据对应到教材中的结论"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0189",
+    "chunk_code": "CHEMISTRY_JUNIOR-0158",
     "kp_code": "cnk_j032",
     "type": "context",
     "content": "常见金属的物理性质和化学性质属于科学探究与化学实验模块，位于「九年级下册 第8单元 金属和金属材料」。学习前建议先掌握：金属资源的利用和保护、金属活动性顺序、化学实验基本操作；再进入常见金属的物理性质和化学性质的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0190",
+    "chunk_code": "CHEMISTRY_JUNIOR-0159",
     "kp_code": "cnk_j032",
     "type": "method",
     "content": "常见金属的物理性质和化学性质的掌握路径：1. 能说出本课的探究步骤或实验操作要点；2. 能把现象和证据对应到教材中的结论"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0191",
+    "chunk_code": "CHEMISTRY_JUNIOR-0160",
     "kp_code": "cnk_j032",
     "type": "pitfall",
     "content": "常见金属的物理性质和化学性质的易错点自检：对照掌握标准逐条核对——能说出本课的探究步骤或实验操作要点；能把现象和证据对应到教材中的结论。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0192",
-    "kp_code": "cnk_j032",
-    "type": "example",
-    "content": "常见金属的物理性质和化学性质例题：比较镁、铁、铜与同浓度稀盐酸的反应，产生气泡由快到慢，说明活动性？ 参考答案：镁大于铁大于铜"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0193",
+    "chunk_code": "CHEMISTRY_JUNIOR-0161",
     "kp_code": "cnk_j033",
     "type": "definition",
     "content": "溶液及其应用：认识溶液由溶质和溶剂组成，是均一、稳定的混合物。能区分溶液、悬浊液和乳浊液。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0194",
+    "chunk_code": "CHEMISTRY_JUNIOR-0162",
     "kp_code": "cnk_j033",
     "type": "criteria",
     "content": "溶液及其应用的掌握标准：能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0195",
+    "chunk_code": "CHEMISTRY_JUNIOR-0163",
     "kp_code": "cnk_j033",
     "type": "context",
     "content": "溶液及其应用属于物质的性质与应用模块，位于「九年级下册 第9单元 溶液」。学习前建议先掌握：常见金属的物理性质和化学性质、物质的变化和性质；再进入溶液及其应用的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0196",
+    "chunk_code": "CHEMISTRY_JUNIOR-0164",
     "kp_code": "cnk_j033",
     "type": "method",
     "content": "溶液及其应用的掌握路径：1. 能说出本课物质的主要性质或用途；2. 能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0197",
+    "chunk_code": "CHEMISTRY_JUNIOR-0165",
     "kp_code": "cnk_j033",
     "type": "pitfall",
     "content": "溶液及其应用的易错点自检：对照掌握标准逐条核对——能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0198",
-    "kp_code": "cnk_j033",
-    "type": "example",
-    "content": "溶液及其应用例题：溶液的特征是？ 参考答案：均一、稳定的混合物"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0199",
+    "chunk_code": "CHEMISTRY_JUNIOR-0166",
     "kp_code": "cnk_j034",
     "type": "definition",
     "content": "溶解度：理解固体溶解度要指明温度，单位是在 100 g 溶剂里达到饱和所溶解的溶质质量。知道多数固体溶解度随温度升高而增大。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0200",
+    "chunk_code": "CHEMISTRY_JUNIOR-0167",
     "kp_code": "cnk_j034",
     "type": "criteria",
     "content": "溶解度的掌握标准：能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0201",
+    "chunk_code": "CHEMISTRY_JUNIOR-0168",
     "kp_code": "cnk_j034",
     "type": "context",
     "content": "溶解度属于物质的性质与应用模块，位于「九年级下册 第9单元 溶液」。学习前建议先掌握：溶液及其应用；再进入溶解度的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0202",
+    "chunk_code": "CHEMISTRY_JUNIOR-0169",
     "kp_code": "cnk_j034",
     "type": "method",
     "content": "溶解度的掌握路径：1. 能说出本课物质的主要性质或用途；2. 能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0203",
+    "chunk_code": "CHEMISTRY_JUNIOR-0170",
     "kp_code": "cnk_j034",
     "type": "pitfall",
     "content": "溶解度的易错点自检：对照掌握标准逐条核对——能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0204",
-    "kp_code": "cnk_j034",
-    "type": "example",
-    "content": "溶解度例题：固体溶解度的含义是？ 参考答案：一定温度下，100 g 溶剂中达到饱和时溶解的溶质质量"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0205",
+    "chunk_code": "CHEMISTRY_JUNIOR-0171",
     "kp_code": "cnk_j035",
     "type": "definition",
     "content": "溶质的质量分数：能用溶质质量与溶液质量之比表示溶液组成，并计算配制溶液所需的溶质和溶剂质量。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0206",
+    "chunk_code": "CHEMISTRY_JUNIOR-0172",
     "kp_code": "cnk_j035",
     "type": "criteria",
     "content": "溶质的质量分数的掌握标准：能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0207",
+    "chunk_code": "CHEMISTRY_JUNIOR-0173",
     "kp_code": "cnk_j035",
     "type": "context",
     "content": "溶质的质量分数属于物质的性质与应用模块，位于「九年级下册 第9单元 溶液」。学习前建议先掌握：溶解度、溶液及其应用；再进入溶质的质量分数的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0208",
+    "chunk_code": "CHEMISTRY_JUNIOR-0174",
     "kp_code": "cnk_j035",
     "type": "method",
     "content": "溶质的质量分数的掌握路径：1. 能说出本课物质的主要性质或用途；2. 能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0209",
+    "chunk_code": "CHEMISTRY_JUNIOR-0175",
     "kp_code": "cnk_j035",
     "type": "pitfall",
     "content": "溶质的质量分数的易错点自检：对照掌握标准逐条核对——能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0210",
-    "kp_code": "cnk_j035",
-    "type": "example",
-    "content": "溶质的质量分数例题：溶质的质量分数等于？ 参考答案：溶质质量除以溶液质量"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0211",
+    "chunk_code": "CHEMISTRY_JUNIOR-0176",
     "kp_code": "cnk_j036",
     "type": "definition",
     "content": "一定溶质质量分数的氯化钠溶液的配制：完成实验活动：计算、称量、量取、溶解，配制一定质量分数的氯化钠溶液。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0212",
+    "chunk_code": "CHEMISTRY_JUNIOR-0177",
     "kp_code": "cnk_j036",
     "type": "criteria",
     "content": "一定溶质质量分数的氯化钠溶液的配制的掌握标准：能说出本课的探究步骤或实验操作要点；能把现象和证据对应到教材中的结论"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0213",
+    "chunk_code": "CHEMISTRY_JUNIOR-0178",
     "kp_code": "cnk_j036",
     "type": "context",
     "content": "一定溶质质量分数的氯化钠溶液的配制属于科学探究与化学实验模块，位于「九年级下册 第9单元 溶液」。学习前建议先掌握：溶质的质量分数、化学实验基本操作；再进入一定溶质质量分数的氯化钠溶液的配制的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0214",
+    "chunk_code": "CHEMISTRY_JUNIOR-0179",
     "kp_code": "cnk_j036",
     "type": "method",
     "content": "一定溶质质量分数的氯化钠溶液的配制的掌握路径：1. 能说出本课的探究步骤或实验操作要点；2. 能把现象和证据对应到教材中的结论"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0215",
+    "chunk_code": "CHEMISTRY_JUNIOR-0180",
     "kp_code": "cnk_j036",
     "type": "pitfall",
     "content": "一定溶质质量分数的氯化钠溶液的配制的易错点自检：对照掌握标准逐条核对——能说出本课的探究步骤或实验操作要点；能把现象和证据对应到教材中的结论。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0216",
-    "kp_code": "cnk_j036",
-    "type": "example",
-    "content": "一定溶质质量分数的氯化钠溶液的配制例题：配制溶液时，称量氯化钠常用？ 参考答案：托盘天平"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0217",
+    "chunk_code": "CHEMISTRY_JUNIOR-0181",
     "kp_code": "cnk_j037",
     "type": "definition",
     "content": "粗盐中难溶性杂质的去除：完成实验活动：溶解、过滤、蒸发，除去粗盐中的泥沙等难溶性杂质。可溶性杂质不能靠这一套操作除尽。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0218",
+    "chunk_code": "CHEMISTRY_JUNIOR-0182",
     "kp_code": "cnk_j037",
     "type": "criteria",
     "content": "粗盐中难溶性杂质的去除的掌握标准：能说出本课的探究步骤或实验操作要点；能把现象和证据对应到教材中的结论"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0219",
+    "chunk_code": "CHEMISTRY_JUNIOR-0183",
     "kp_code": "cnk_j037",
     "type": "context",
     "content": "粗盐中难溶性杂质的去除属于科学探究与化学实验模块，位于「九年级下册 第9单元 溶液」。学习前建议先掌握：一定溶质质量分数的氯化钠溶液的配制、化学实验基本操作、溶液及其应用；再进入粗盐中难溶性杂质的去除的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0220",
+    "chunk_code": "CHEMISTRY_JUNIOR-0184",
     "kp_code": "cnk_j037",
     "type": "method",
     "content": "粗盐中难溶性杂质的去除的掌握路径：1. 能说出本课的探究步骤或实验操作要点；2. 能把现象和证据对应到教材中的结论"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0221",
+    "chunk_code": "CHEMISTRY_JUNIOR-0185",
     "kp_code": "cnk_j037",
     "type": "pitfall",
     "content": "粗盐中难溶性杂质的去除的易错点自检：对照掌握标准逐条核对——能说出本课的探究步骤或实验操作要点；能把现象和证据对应到教材中的结论。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0222",
-    "kp_code": "cnk_j037",
-    "type": "example",
-    "content": "粗盐中难溶性杂质的去除例题：除去粗盐中的泥沙，正确的顺序是？ 参考答案：溶解、过滤、蒸发"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0223",
+    "chunk_code": "CHEMISTRY_JUNIOR-0186",
     "kp_code": "cnk_j038",
     "type": "definition",
     "content": "溶液的酸碱性：会用酸碱指示剂和 pH 判断溶液的酸碱性。酸性溶液 pH 小于 7，中性等于 7，碱性大于 7。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0224",
+    "chunk_code": "CHEMISTRY_JUNIOR-0187",
     "kp_code": "cnk_j038",
     "type": "criteria",
     "content": "溶液的酸碱性的掌握标准：能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0225",
+    "chunk_code": "CHEMISTRY_JUNIOR-0188",
     "kp_code": "cnk_j038",
     "type": "context",
     "content": "溶液的酸碱性属于物质的性质与应用模块，位于「九年级下册 第10单元 常见的酸、碱、盐」。学习前建议先掌握：粗盐中难溶性杂质的去除、溶液及其应用；再进入溶液的酸碱性的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0226",
+    "chunk_code": "CHEMISTRY_JUNIOR-0189",
     "kp_code": "cnk_j038",
     "type": "method",
     "content": "溶液的酸碱性的掌握路径：1. 能说出本课物质的主要性质或用途；2. 能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0227",
+    "chunk_code": "CHEMISTRY_JUNIOR-0190",
     "kp_code": "cnk_j038",
     "type": "pitfall",
     "content": "溶液的酸碱性的易错点自检：对照掌握标准逐条核对——能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0228",
-    "kp_code": "cnk_j038",
-    "type": "example",
-    "content": "溶液的酸碱性例题：pH 小于 7 的溶液呈？ 参考答案：酸性"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0229",
+    "chunk_code": "CHEMISTRY_JUNIOR-0191",
     "kp_code": "cnk_j039",
     "type": "definition",
     "content": "常见的酸：认识盐酸、硫酸等常见酸的主要性质：与指示剂、活泼金属、金属氧化物和碱反应。浓硫酸稀释必须酸入水。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0230",
+    "chunk_code": "CHEMISTRY_JUNIOR-0192",
     "kp_code": "cnk_j039",
     "type": "criteria",
     "content": "常见的酸的掌握标准：能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0231",
+    "chunk_code": "CHEMISTRY_JUNIOR-0193",
     "kp_code": "cnk_j039",
     "type": "context",
     "content": "常见的酸属于物质的性质与应用模块，位于「九年级下册 第10单元 常见的酸、碱、盐」。学习前建议先掌握：溶液的酸碱性；再进入常见的酸的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0232",
+    "chunk_code": "CHEMISTRY_JUNIOR-0194",
     "kp_code": "cnk_j039",
     "type": "method",
     "content": "常见的酸的掌握路径：1. 能说出本课物质的主要性质或用途；2. 能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0233",
+    "chunk_code": "CHEMISTRY_JUNIOR-0195",
     "kp_code": "cnk_j039",
     "type": "pitfall",
     "content": "常见的酸的易错点自检：对照掌握标准逐条核对——能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0234",
-    "kp_code": "cnk_j039",
-    "type": "example",
-    "content": "常见的酸例题：稀盐酸中滴入紫色石蕊试液，溶液变为？ 参考答案：红色"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0235",
+    "chunk_code": "CHEMISTRY_JUNIOR-0196",
     "kp_code": "cnk_j040",
     "type": "definition",
     "content": "常见的碱：认识氢氧化钠、氢氧化钙等碱的主要性质、用途和腐蚀性。碱溶液能使酚酞变红，能与某些非金属氧化物反应。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0236",
+    "chunk_code": "CHEMISTRY_JUNIOR-0197",
     "kp_code": "cnk_j040",
     "type": "criteria",
     "content": "常见的碱的掌握标准：能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0237",
+    "chunk_code": "CHEMISTRY_JUNIOR-0198",
     "kp_code": "cnk_j040",
     "type": "context",
     "content": "常见的碱属于物质的性质与应用模块，位于「九年级下册 第10单元 常见的酸、碱、盐」。学习前建议先掌握：常见的酸、溶液的酸碱性；再进入常见的碱的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0238",
+    "chunk_code": "CHEMISTRY_JUNIOR-0199",
     "kp_code": "cnk_j040",
     "type": "method",
     "content": "常见的碱的掌握路径：1. 能说出本课物质的主要性质或用途；2. 能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0239",
+    "chunk_code": "CHEMISTRY_JUNIOR-0200",
     "kp_code": "cnk_j040",
     "type": "pitfall",
     "content": "常见的碱的易错点自检：对照掌握标准逐条核对——能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0240",
-    "kp_code": "cnk_j040",
-    "type": "example",
-    "content": "常见的碱例题：氢氧化钠露置在空气中容易潮解，保存时应？ 参考答案：密封"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0241",
+    "chunk_code": "CHEMISTRY_JUNIOR-0201",
     "kp_code": "cnk_j041",
     "type": "definition",
     "content": "酸和碱的中和反应：知道酸与碱作用生成盐和水，属于复分解反应。了解中和反应在改良土壤、处理废水中的应用。这一部分是从「常见的酸和碱」里抽出的反应规律，不是单独印出的课题名。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0242",
+    "chunk_code": "CHEMISTRY_JUNIOR-0202",
     "kp_code": "cnk_j041",
     "type": "criteria",
     "content": "酸和碱的中和反应的掌握标准：能判断变化类型或写出相关的化学方程式；能用质量守恒或反应规律解释一个典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0243",
+    "chunk_code": "CHEMISTRY_JUNIOR-0203",
     "kp_code": "cnk_j041",
     "type": "context",
     "content": "酸和碱的中和反应属于物质的化学变化模块，位于「九年级下册 第10单元 常见的酸、碱、盐」。学习前建议先掌握：常见的酸、常见的碱；再进入酸和碱的中和反应的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0244",
+    "chunk_code": "CHEMISTRY_JUNIOR-0204",
     "kp_code": "cnk_j041",
     "type": "method",
     "content": "酸和碱的中和反应的掌握路径：1. 能判断变化类型或写出相关的化学方程式；2. 能用质量守恒或反应规律解释一个典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0245",
+    "chunk_code": "CHEMISTRY_JUNIOR-0205",
     "kp_code": "cnk_j041",
     "type": "pitfall",
     "content": "酸和碱的中和反应的易错点自检：对照掌握标准逐条核对——能判断变化类型或写出相关的化学方程式；能用质量守恒或反应规律解释一个典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0246",
-    "kp_code": "cnk_j041",
-    "type": "example",
-    "content": "酸和碱的中和反应例题：中和反应是？ 参考答案：酸与碱作用生成盐和水"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0247",
+    "chunk_code": "CHEMISTRY_JUNIOR-0206",
     "kp_code": "cnk_j042",
     "type": "definition",
     "content": "常见的盐：认识氯化钠、碳酸钠、碳酸钙等盐的组成和用途。知道盐不一定是食盐，碳酸钠溶液呈碱性。化肥中的铵盐遇碱会放出氨气。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0248",
+    "chunk_code": "CHEMISTRY_JUNIOR-0207",
     "kp_code": "cnk_j042",
     "type": "criteria",
     "content": "常见的盐的掌握标准：能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0249",
+    "chunk_code": "CHEMISTRY_JUNIOR-0208",
     "kp_code": "cnk_j042",
     "type": "context",
     "content": "常见的盐属于物质的性质与应用模块，位于「九年级下册 第10单元 常见的酸、碱、盐」。学习前建议先掌握：酸和碱的中和反应、化学式与化合价；再进入常见的盐的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0250",
+    "chunk_code": "CHEMISTRY_JUNIOR-0209",
     "kp_code": "cnk_j042",
     "type": "method",
     "content": "常见的盐的掌握路径：1. 能说出本课物质的主要性质或用途；2. 能用性质解释一个教材中的典型事实"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0251",
+    "chunk_code": "CHEMISTRY_JUNIOR-0210",
     "kp_code": "cnk_j042",
     "type": "pitfall",
     "content": "常见的盐的易错点自检：对照掌握标准逐条核对——能说出本课物质的主要性质或用途；能用性质解释一个教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0252",
-    "kp_code": "cnk_j042",
-    "type": "example",
-    "content": "常见的盐例题：食盐的主要成分是？ 参考答案：氯化钠"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0253",
+    "chunk_code": "CHEMISTRY_JUNIOR-0211",
     "kp_code": "cnk_j043",
     "type": "definition",
     "content": "常见酸、碱的化学性质：完成实验活动：试验常见酸、碱与指示剂、金属、金属氧化物或相互之间的反应，并记录现象。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0254",
+    "chunk_code": "CHEMISTRY_JUNIOR-0212",
     "kp_code": "cnk_j043",
     "type": "criteria",
     "content": "常见酸、碱的化学性质的掌握标准：能说出本课的探究步骤或实验操作要点；能把现象和证据对应到教材中的结论"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0255",
+    "chunk_code": "CHEMISTRY_JUNIOR-0213",
     "kp_code": "cnk_j043",
     "type": "context",
     "content": "常见酸、碱的化学性质属于科学探究与化学实验模块，位于「九年级下册 第10单元 常见的酸、碱、盐」。学习前建议先掌握：常见的盐、常见的酸、常见的碱、化学实验基本操作；再进入常见酸、碱的化学性质的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0256",
+    "chunk_code": "CHEMISTRY_JUNIOR-0214",
     "kp_code": "cnk_j043",
     "type": "method",
     "content": "常见酸、碱的化学性质的掌握路径：1. 能说出本课的探究步骤或实验操作要点；2. 能把现象和证据对应到教材中的结论"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0257",
+    "chunk_code": "CHEMISTRY_JUNIOR-0215",
     "kp_code": "cnk_j043",
     "type": "pitfall",
     "content": "常见酸、碱的化学性质的易错点自检：对照掌握标准逐条核对——能说出本课的探究步骤或实验操作要点；能把现象和证据对应到教材中的结论。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0258",
-    "kp_code": "cnk_j043",
-    "type": "example",
-    "content": "常见酸、碱的化学性质例题：把稀盐酸分别滴到紫色石蕊和酚酞上，现象是？ 参考答案：石蕊变红，酚酞仍为无色"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0259",
+    "chunk_code": "CHEMISTRY_JUNIOR-0216",
     "kp_code": "cnk_j044",
     "type": "definition",
     "content": "化学与人体健康：知道人体所需的蛋白质、糖类、油脂、维生素、无机盐和水，以及钙、铁、碘、锌等元素的大致作用。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0260",
+    "chunk_code": "CHEMISTRY_JUNIOR-0217",
     "kp_code": "cnk_j044",
     "type": "criteria",
     "content": "化学与人体健康的掌握标准：能说出化学与资源、健康或材料的一个基本事实；能判断一种常见做法是否符合节约资源和保护环境"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0261",
+    "chunk_code": "CHEMISTRY_JUNIOR-0218",
     "kp_code": "cnk_j044",
     "type": "context",
     "content": "化学与人体健康属于化学与社会·跨学科实践模块，位于「九年级下册 第11单元 化学与社会」。学习前建议先掌握：常见酸、碱的化学性质、元素；再进入化学与人体健康的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0262",
+    "chunk_code": "CHEMISTRY_JUNIOR-0219",
     "kp_code": "cnk_j044",
     "type": "method",
     "content": "化学与人体健康的掌握路径：1. 能说出化学与资源、健康或材料的一个基本事实；2. 能判断一种常见做法是否符合节约资源和保护环境"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0263",
+    "chunk_code": "CHEMISTRY_JUNIOR-0220",
     "kp_code": "cnk_j044",
     "type": "pitfall",
     "content": "化学与人体健康的易错点自检：对照掌握标准逐条核对——能说出化学与资源、健康或材料的一个基本事实；能判断一种常见做法是否符合节约资源和保护环境。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0264",
-    "kp_code": "cnk_j044",
-    "type": "example",
-    "content": "化学与人体健康例题：人体所需的营养物质包括？ 参考答案：蛋白质、糖类、油脂、维生素、无机盐和水"
-  },
-  {
-    "chunk_code": "CHEMISTRY_JUNIOR-0265",
+    "chunk_code": "CHEMISTRY_JUNIOR-0221",
     "kp_code": "cnk_j045",
     "type": "definition",
     "content": "化学与可持续发展：知道塑料、合成纤维、合成橡胶等合成材料，认识化学在新材料、新能源中的作用，以及减少污染、回收利用对可持续发展的意义。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0266",
+    "chunk_code": "CHEMISTRY_JUNIOR-0222",
     "kp_code": "cnk_j045",
     "type": "criteria",
     "content": "化学与可持续发展的掌握标准：能说出化学与资源、健康或材料的一个基本事实；能判断一种常见做法是否符合节约资源和保护环境"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0267",
+    "chunk_code": "CHEMISTRY_JUNIOR-0223",
     "kp_code": "cnk_j045",
     "type": "context",
     "content": "化学与可持续发展属于化学与社会·跨学科实践模块，位于「九年级下册 第11单元 化学与社会」。学习前建议先掌握：化石能源的合理利用、化学与人体健康；再进入化学与可持续发展的典型题型。"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0268",
+    "chunk_code": "CHEMISTRY_JUNIOR-0224",
     "kp_code": "cnk_j045",
     "type": "method",
     "content": "化学与可持续发展的掌握路径：1. 能说出化学与资源、健康或材料的一个基本事实；2. 能判断一种常见做法是否符合节约资源和保护环境"
   },
   {
-    "chunk_code": "CHEMISTRY_JUNIOR-0269",
+    "chunk_code": "CHEMISTRY_JUNIOR-0225",
     "kp_code": "cnk_j045",
     "type": "pitfall",
     "content": "化学与可持续发展的易错点自检：对照掌握标准逐条核对——能说出化学与资源、健康或材料的一个基本事实；能判断一种常见做法是否符合节约资源和保护环境。任一条不成立，先回到定义与前置知识，再做题。"
   },
   {
+    "chunk_code": "CHEMISTRY_JUNIOR-0226",
+    "kp_code": "cnk_j001",
+    "type": "example",
+    "content": "「化学使世界变得更加绚丽多彩」典型题（basic）：化学主要在哪个层次上研究物质？ 参考答案：C。解析：化学在分子、原子层次上研究物质的组成、结构、性质和变化。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0227",
+    "kp_code": "cnk_j001",
+    "type": "example",
+    "content": "「化学使世界变得更加绚丽多彩」典型题（standard）：化学研究的内容包括？ 参考答案：A。解析：组成、结构、性质和变化都是化学要研究的。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0228",
+    "kp_code": "cnk_j001",
+    "type": "example",
+    "content": "「化学使世界变得更加绚丽多彩」典型题（challenge）：学习化学时，较合适的态度是？ 参考答案：B。解析：化学结论要有事实和实验依据，并注意安全和用途。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0229",
+    "kp_code": "cnk_j001",
+    "type": "curriculum",
+    "content": "「化学使世界变得更加绚丽多彩」课标要求（科学探究与化学实验）：知道化学是研究物质的组成、结构、性质、转化及应用的一门基础学科，其特征是从分子层次认识物质，通过化学变化创造物质；初步了解化学科学的发展历程，体会实验探究和模型建构是化学科学研究的基本方法；认识化学科学、技术、社会、环境的相互关系，了解化学科学对社会发展和人类文明进步的重要价值。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0230",
+    "kp_code": "cnk_j002",
+    "type": "example",
+    "content": "「物质的变化和性质」典型题（basic）：有新物质生成的变化是？ 参考答案：D。解析：化学变化的特征是生成新物质；状态、形状改变不一定有新物质。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0231",
+    "kp_code": "cnk_j002",
+    "type": "example",
+    "content": "「物质的变化和性质」典型题（standard）：不需要发生化学变化就能表现出来的性质是？ 参考答案：B。解析：颜色、状态、密度属于物理性质；可燃性、与酸反应和生锈属于化学性质。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0232",
+    "kp_code": "cnk_j002",
+    "type": "example",
+    "content": "「物质的变化和性质」典型题（challenge）：蜡烛燃烧时，蜡油流下后又凝固。其中属于化学变化的是？ 参考答案：C。解析：燃烧生成了新物质；熔化、凝固和掰断没有生成新物质。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0233",
+    "kp_code": "cnk_j002",
+    "type": "curriculum",
+    "content": "「物质的变化和性质」课标要求（物质的化学变化）：化学变化有新物质生成。能区分物理变化和化学变化，也能区分物理性质和化学性质。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0234",
+    "kp_code": "cnk_j003",
+    "type": "example",
+    "content": "「科学探究」典型题（basic）：科学探究中，实验之前通常要先做的是？ 参考答案：A。解析：探究从问题和猜想开始，再用实验收集证据。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0235",
+    "kp_code": "cnk_j003",
+    "type": "example",
+    "content": "「科学探究」典型题（standard）：比较两种金属谁更容易与酸反应，较合理的做法是？ 参考答案：C。解析：比较时要控制其他条件，只改变要研究的因素。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0236",
+    "kp_code": "cnk_j003",
+    "type": "example",
+    "content": "「科学探究」典型题（challenge）：实验现象与原来的猜想不一致时，应当？ 参考答案：D。解析：证据和猜想冲突时，要复查实验并修正猜想，不能改现象。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0237",
+    "kp_code": "cnk_j003",
+    "type": "curriculum",
+    "content": "「科学探究」课标要求（科学探究与化学实验）：知道科学探究是收集证据和作出解释，进行发现、创造与应用的科学实践活动，也是获取科学知识、理解科学本质、认识客观世界的重要途径。了解科学探究过程包括提出问题、形成假设、设计并实施实验或调查方案、获取证据、分析解释数据、形成结论及建构模型、反思评价及表达交流等要素。经历科学探究的一般过程，认识从问题和假设出发确定探究目标、依据探究目标设计并实施实验方案、通过观察和实验等方法获取证据、基于证据进行分析推理及形成结论等对于科学探究的意义，体会合作与交流在科学探究中的重要作用。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0238",
+    "kp_code": "cnk_j004",
+    "type": "example",
+    "content": "「化学实验基本操作」典型题（basic）：闻气体气味时，正确的方法是？ 参考答案：B。解析：扇闻可以减少吸入量。实验室里的药品不能品尝。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0239",
+    "kp_code": "cnk_j004",
+    "type": "example",
+    "content": "「化学实验基本操作」典型题（standard）：稀释浓硫酸时，正确的操作是？ 参考答案：D。解析：稀释时把浓硫酸慢慢加入水中，并不断搅拌。水倒进浓硫酸会因放热而飞溅。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0240",
+    "kp_code": "cnk_j004",
+    "type": "example",
+    "content": "「化学实验基本操作」典型题（challenge）：过滤时，玻璃棒的作用是？ 参考答案：A。解析：玻璃棒下端靠在三层滤纸一侧，用来引流。滤纸不能戳破。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0241",
+    "kp_code": "cnk_j004",
+    "type": "curriculum",
+    "content": "「化学实验基本操作」课标要求（科学探究与化学实验）：知道化学实验是进行科学探究的重要方式，具备基本的化学实验技能是学习化学和进行探究活动的基础和保证。对于化学实验技能，应达到如下基本要求。（1）熟悉化学实验室安全警示标志，学会正确使用安全防护设施，学习妥善应对实验安全问题的必要措施。（2）学会试剂的取用、简单仪器的使用及连接、加热等实验基本操作。（3）初步学会在教师指导下根据实验需要选择实验试剂和仪器，并能安全操作。（4）初步学会配制一定溶质质量分数的溶液。（5）学会用酸碱指示剂、pH试纸检验溶液的酸碱性。（6）初步学会根据某些性质检验和区分一些常见的物质。（7）初步学习使用过滤、蒸发的方法对混合物进行分离。（8）初步学习运用简单的装置和方法制取某些气体。（9）初步学会观察实验现象，并如实记录、处理实验数据，撰写实验报告等技能。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0242",
+    "kp_code": "cnk_j005",
+    "type": "example",
+    "content": "「我们周围的空气」典型题（basic）：空气中体积分数最大的气体是？ 参考答案：C。解析：氮气约占空气体积的 78%，氧气约占 21%。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0243",
+    "kp_code": "cnk_j005",
+    "type": "example",
+    "content": "「我们周围的空气」典型题（standard）：下列关于空气的说法，正确的是？ 参考答案：A。解析：空气含有氮气、氧气、稀有气体和二氧化碳等，属于混合物。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0244",
+    "kp_code": "cnk_j005",
+    "type": "example",
+    "content": "「我们周围的空气」典型题（challenge）：空气中氧气约占体积的 21%。100 L 这样的空气里，氧气约有多少升？ 参考答案：21。解析：100 乘 21% 等于 21 L。氮气约占 78 L，不是氧气。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0245",
+    "kp_code": "cnk_j005",
+    "type": "curriculum",
+    "content": "「我们周围的空气」课标要求（物质的性质与应用）：知道空气的主要成分及用途，认识氧气的主要性质，了解实验室制取氧气的原理和检验方法。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0246",
+    "kp_code": "cnk_j005",
+    "type": "curriculum",
+    "content": "「我们周围的空气」课标要求（物质的组成与结构）：能区分纯净物和混合物、单质和化合物，知道氧化物是由两种元素组成且其中一种是氧元素的化合物。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0247",
+    "kp_code": "cnk_j006",
+    "type": "example",
+    "content": "「氧气」典型题（basic）：检验一瓶气体是不是氧气，常用的方法是？ 参考答案：D。解析：氧气能使带火星的木条复燃。无色不能区分空气和氧气。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0248",
+    "kp_code": "cnk_j006",
+    "type": "example",
+    "content": "「氧气」典型题（standard）：铁丝在氧气中燃烧的主要现象是？ 参考答案：B。解析：铁在氧气中燃烧生成四氧化三铁，是黑色固体。硫燃烧才是蓝色火焰和刺激性气味。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0249",
+    "kp_code": "cnk_j006",
+    "type": "example",
+    "content": "「氧气」典型题（challenge）：下列说法正确的是？ 参考答案：C。解析：氧气是助燃气体。可燃物在氧气中燃烧，氧气本身通常不作为燃料燃烧。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0250",
+    "kp_code": "cnk_j006",
+    "type": "curriculum",
+    "content": "「氧气」课标要求（物质的性质与应用）：知道空气的主要成分及用途，认识氧气的主要性质，了解实验室制取氧气的原理和检验方法。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0251",
+    "kp_code": "cnk_j007",
+    "type": "example",
+    "content": "「制取氧气」典型题（basic）：实验室用过氧化氢溶液和二氧化锰制氧气，二氧化锰的作用是？ 参考答案：A。解析：二氧化锰是催化剂，能改变化学反应速率，本身的质量和化学性质在反应前后不变。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0252",
+    "kp_code": "cnk_j007",
+    "type": "example",
+    "content": "「制取氧气」典型题（standard）：氧气可以用排水法收集，主要因为？ 参考答案：C。解析：氧气不易溶于水，适合排水法；密度比空气略大，也可用向上排空气法。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0253",
+    "kp_code": "cnk_j007",
+    "type": "example",
+    "content": "「制取氧气」典型题（challenge）：下列反应属于分解反应的是？ 参考答案：D。解析：一种物质生成两种或更多物质，是分解反应。后三个都是物质与氧气化合。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0254",
+    "kp_code": "cnk_j007",
+    "type": "curriculum",
+    "content": "「制取氧气」课标要求（物质的性质与应用）：知道空气的主要成分及用途，认识氧气的主要性质，了解实验室制取氧气的原理和检验方法。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0255",
+    "kp_code": "cnk_j007",
+    "type": "curriculum",
+    "content": "「制取氧气」课标要求（物质的化学变化）：认识化合反应、分解反应、置换反应和复分解反应，知道氧化反应，知道催化剂能改变化学反应速率，而本身的质量和化学性质在反应前后不变。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0256",
+    "kp_code": "cnk_j008",
+    "type": "example",
+    "content": "「氧气的实验室制取与性质」典型题（basic）：制取氧气前，必须先做的一步是？ 参考答案：B。解析：装置漏气就收集不到氧气，所以要先检查气密性。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0257",
+    "kp_code": "cnk_j008",
+    "type": "example",
+    "content": "「氧气的实验室制取与性质」典型题（standard）：收集到的氧气，检验时木条应？ 参考答案：D。解析：带火星的木条伸入氧气中会复燃。瓶口外空气多，现象不明显。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0258",
+    "kp_code": "cnk_j008",
+    "type": "example",
+    "content": "「氧气的实验室制取与性质」典型题（challenge）：实验结束后，二氧化锰应当？ 参考答案：A。解析：催化剂反应前后质量和化学性质不变，应回收，不要与试剂混放。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0259",
+    "kp_code": "cnk_j008",
+    "type": "curriculum",
+    "content": "「氧气的实验室制取与性质」课标要求（科学探究与化学实验）：（1）粗盐中难溶性杂质的去除。（2）氧气的实验室制取与性质。（3）二氧化碳的实验室制取与性质。（4）常见金属的物理性质和化学性质。（5）常见酸、碱的化学性质。（6）一定溶质质量分数的氯化钠溶液的配制。（7）水的组成及变化的探究。（8）燃烧条件的探究。（9）跨学科实践活动（原则上从学习主题5中选择，所用课时不少于本学科总课时的10%）。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0260",
+    "kp_code": "cnk_j009",
+    "type": "example",
+    "content": "「分子和原子」典型题（basic）：墙内开花墙外香，主要说明？ 参考答案：C。解析：花的香味分子运动到墙外，说明分子在不断运动。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0261",
+    "kp_code": "cnk_j009",
+    "type": "example",
+    "content": "「分子和原子」典型题（standard）：化学变化中，下列说法正确的是？ 参考答案：A。解析：化学变化中分子分裂成原子，原子重新组合。原子的种类不变。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0262",
+    "kp_code": "cnk_j009",
+    "type": "example",
+    "content": "「分子和原子」典型题（challenge）：水结成冰，水分子本身？ 参考答案：B。解析：结冰是物理变化，水分子本身不变，只是间隔和排列方式改变。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0263",
+    "kp_code": "cnk_j009",
+    "type": "curriculum",
+    "content": "「分子和原子」课标要求（物质的组成与结构）：认识物质可以由分子、原子或离子构成。分子和原子都在不断运动；化学变化中分子可以分成原子，原子可以重新组合成新的分子。原子由原子核和核外电子构成。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0264",
+    "kp_code": "cnk_j010",
+    "type": "example",
+    "content": "「原子结构」典型题（basic）：原子的中心部分是？ 参考答案：D。解析：原子核位于原子中心，电子在核外运动。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0265",
+    "kp_code": "cnk_j010",
+    "type": "example",
+    "content": "「原子结构」典型题（standard）：在原子中，质子数与核外电子数的关系是？ 参考答案：B。解析：质子带的正电与电子带的负电数量相等，原子整体不带电。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0266",
+    "kp_code": "cnk_j010",
+    "type": "example",
+    "content": "「原子结构」典型题（challenge）：相对原子质量主要取决于？ 参考答案：C。解析：质子和中子的质量远大于电子，相对原子质量主要由质子数和中子数决定。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0267",
+    "kp_code": "cnk_j010",
+    "type": "curriculum",
+    "content": "「原子结构」课标要求（物质的组成与结构）：认识物质可以由分子、原子或离子构成。分子和原子都在不断运动；化学变化中分子可以分成原子，原子可以重新组合成新的分子。原子由原子核和核外电子构成。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0268",
+    "kp_code": "cnk_j011",
+    "type": "example",
+    "content": "「元素」典型题（basic）：决定元素种类的是？ 参考答案：A。解析：质子数相同的一类原子属于同一种元素。中子数不同可以是同种元素的不同原子。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0269",
+    "kp_code": "cnk_j011",
+    "type": "example",
+    "content": "「元素」典型题（standard）：下列符号表示一种元素，而不是一种物质化学式的是？ 参考答案：C。解析：Cu 是铜元素的符号，也可表示铜单质。O2、H2O、CO2 是化学式，标出了原子个数。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
     "chunk_code": "CHEMISTRY_JUNIOR-0270",
+    "kp_code": "cnk_j011",
+    "type": "example",
+    "content": "「元素」典型题（challenge）：在元素周期表的一格中，通常能直接看到？ 参考答案：D。解析：周期表的每一格给出原子序数、元素符号、名称和相对原子质量。原子序数等于质子数。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0271",
+    "kp_code": "cnk_j011",
+    "type": "curriculum",
+    "content": "「元素」课标要求（物质的组成与结构）：元素是质子数（核电荷数）相同的一类原子的总称。能识记常见元素符号，并初步看懂元素周期表中的原子序数、元素符号和相对原子质量。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0272",
+    "kp_code": "cnk_j012",
+    "type": "example",
+    "content": "「水资源及其利用」典型题（basic）：净化水时，能把不溶性杂质与液体分离的操作是？ 参考答案：B。解析：过滤除去的是不溶性杂质。活性炭吸附色素和异味，蒸馏得到的水更纯净。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0273",
+    "kp_code": "cnk_j012",
+    "type": "example",
+    "content": "「水资源及其利用」典型题（standard）：下列做法有利于保护水资源的是？ 参考答案：D。解析：节约用水、不随意排放废水，才能保护有限的淡水。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0274",
+    "kp_code": "cnk_j012",
+    "type": "example",
+    "content": "「水资源及其利用」典型题（challenge）：要得到较纯净的蒸馏水，应采用？ 参考答案：A。解析：蒸馏把水蒸发再冷凝，得到的水比较纯净。沉淀和过滤主要去掉不溶性杂质。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0275",
+    "kp_code": "cnk_j012",
+    "type": "curriculum",
+    "content": "「水资源及其利用」课标要求（化学与社会·跨学科实践）：知道爱护水资源、保护空气，了解化石能源的合理利用，以及节约能源、减少排放对可持续发展的意义。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0276",
+    "kp_code": "cnk_j013",
+    "type": "example",
+    "content": "「水的组成」典型题（basic）：电解水的实验说明水是？ 参考答案：C。解析：水通电生成氢气和氧气，说明水由氢、氧两种元素组成，是化合物。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0277",
+    "kp_code": "cnk_j013",
+    "type": "example",
+    "content": "「水的组成」典型题（standard）：检验电解水得到的氢气，可用的现象是？ 参考答案：A。解析：氢气可燃，火焰呈淡蓝色。复燃是氧气，石灰水变浑浊是二氧化碳。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0278",
+    "kp_code": "cnk_j013",
+    "type": "example",
+    "content": "「水的组成」典型题（challenge）：电解水得到氧气 16 mL。按体积比，同时得到的氢气约是多少毫升？ 参考答案：32。解析：氢气与氧气的体积比约为 2:1，所以氢气约 32 mL。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0279",
+    "kp_code": "cnk_j013",
+    "type": "curriculum",
+    "content": "「水的组成」课标要求（物质的性质与应用）：知道水的组成和净化水的常用方法，认识溶液、溶解度，能用溶质的质量分数表示溶液组成。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0280",
+    "kp_code": "cnk_j014",
+    "type": "example",
+    "content": "「化学式与化合价」典型题（basic）：化学式 H2O 表示？ 参考答案：D。解析：元素符号右下角的数字是一个分子中该原子的个数。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0281",
+    "kp_code": "cnk_j014",
+    "type": "example",
+    "content": "「化学式与化合价」典型题（standard）：已知氧通常为 -2 价、钙为 +2 价，氧化钙的化学式是？ 参考答案：B。解析：钙 +2、氧 -2，代数和为 0，化学式写作 CaO。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0282",
+    "kp_code": "cnk_j014",
+    "type": "example",
+    "content": "「化学式与化合价」典型题（challenge）：元素符号与化学式的区别，正确的一组是？ 参考答案：C。解析：O 是元素符号；O2 是氧气的化学式，表示一个氧分子由两个氧原子构成。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0283",
+    "kp_code": "cnk_j014",
+    "type": "curriculum",
+    "content": "「化学式与化合价」课标要求（物质的组成与结构）：能用化学式表示常见物质的组成，知道常见元素的化合价，并能根据化学式计算相对分子质量和元素的质量比。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0284",
+    "kp_code": "cnk_j015",
+    "type": "example",
+    "content": "「根据化学式的计算」典型题（basic）：相对分子质量等于？ 参考答案：A。解析：把每个原子的相对原子质量相加，同种原子要乘个数。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0285",
+    "kp_code": "cnk_j015",
+    "type": "example",
+    "content": "「根据化学式的计算」典型题（standard）：已知氢的相对原子质量为 1，氧为 16。水的相对分子质量是多少？ 参考答案：18。解析：1 乘 2 再加 16，等于 18。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0286",
+    "kp_code": "cnk_j015",
+    "type": "example",
+    "content": "「根据化学式的计算」典型题（challenge）：已知氢的相对原子质量为 1，氧为 16。36 g 水中，氢元素的质量是多少克？ 参考答案：4。解析：水中氢元素的质量占 2/18。36 乘 2 再除以 18，等于 4 g。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0287",
+    "kp_code": "cnk_j015",
+    "type": "curriculum",
+    "content": "「根据化学式的计算」课标要求（物质的组成与结构）：能用化学式表示常见物质的组成，知道常见元素的化合价，并能根据化学式计算相对分子质量和元素的质量比。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0288",
+    "kp_code": "cnk_j016",
+    "type": "example",
+    "content": "「水的组成及变化的探究」典型题（basic）：电解水实验中，体积较小的那一端气体能使？ 参考答案：B。解析：体积较小的是氧气，能使带火星的木条复燃。体积较大的是氢气。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0289",
+    "kp_code": "cnk_j016",
+    "type": "example",
+    "content": "「水的组成及变化的探究」典型题（standard）：若正极得到氧气 5 mL，负极得到的氢气接近？ 参考答案：D。解析：氢气体积约是氧气的 2 倍。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0290",
+    "kp_code": "cnk_j016",
+    "type": "example",
+    "content": "「水的组成及变化的探究」典型题（challenge）：电解水生成氢气和氧气，这一变化属于？ 参考答案：A。解析：生成了新物质氢气和氧气，是化学变化。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0291",
+    "kp_code": "cnk_j016",
+    "type": "curriculum",
+    "content": "「水的组成及变化的探究」课标要求（科学探究与化学实验）：（1）粗盐中难溶性杂质的去除。（2）氧气的实验室制取与性质。（3）二氧化碳的实验室制取与性质。（4）常见金属的物理性质和化学性质。（5）常见酸、碱的化学性质。（6）一定溶质质量分数的氯化钠溶液的配制。（7）水的组成及变化的探究。（8）燃烧条件的探究。（9）跨学科实践活动（原则上从学习主题5中选择，所用课时不少于本学科总课时的10%）。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0292",
+    "kp_code": "cnk_j017",
+    "type": "example",
+    "content": "「质量守恒定律」典型题（basic）：质量守恒定律说的是？ 参考答案：C。解析：只计算实际参加反应的物质和生成的物质，两边质量相等。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0293",
+    "kp_code": "cnk_j017",
+    "type": "example",
+    "content": "「质量守恒定律」典型题（standard）：镁条在密闭容器中燃烧，反应后容器内物质的总质量？ 参考答案：A。解析：密闭时氧气也在容器内，参加反应的镁和氧气的质量等于生成的氧化镁的质量。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0294",
+    "kp_code": "cnk_j017",
+    "type": "example",
+    "content": "「质量守恒定律」典型题（challenge）：12 g 碳与 32 g 氧气完全反应，生成二氧化碳的质量是多少克？ 参考答案：44。解析：参加反应的碳和氧气一共 44 g，生成的二氧化碳也是 44 g。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0295",
+    "kp_code": "cnk_j017",
+    "type": "curriculum",
+    "content": "「质量守恒定律」课标要求（物质的化学变化）：认识质量守恒定律，能从微观上用原子的种类、数目和质量不变来解释，并据此书写简单的化学方程式。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0296",
+    "kp_code": "cnk_j018",
+    "type": "example",
+    "content": "「化学方程式的书写」典型题（basic）：书写化学方程式的依据是？ 参考答案：D。解析：必须符合事实，并且两边每种原子的个数相等。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0297",
+    "kp_code": "cnk_j018",
+    "type": "example",
+    "content": "「化学方程式的书写」典型题（standard）：化学方程式 2H2 + O2 =点燃= 2H2O 中，计量数配平后，左边氧原子个数是？ 参考答案：B。解析：一个氧气分子有 2 个氧原子，计量数是 1，左边氧原子共 2 个，与右边两个水分子中的氧原子相等。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0298",
+    "kp_code": "cnk_j018",
+    "type": "example",
+    "content": "「化学方程式的书写」典型题（challenge）：化学方程式中，标在箭号上方的「点燃」或「加热」表示？ 参考答案：C。解析：反应条件写在等号或箭号的上方。气体、沉淀的箭头表示生成物状态。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0299",
+    "kp_code": "cnk_j018",
+    "type": "curriculum",
+    "content": "「化学方程式的书写」课标要求（物质的化学变化）：认识质量守恒定律，能从微观上用原子的种类、数目和质量不变来解释，并据此书写简单的化学方程式。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0300",
+    "kp_code": "cnk_j019",
+    "type": "example",
+    "content": "「利用化学方程式的简单计算」典型题（basic）：根据化学方程式计算时，代入的质量必须是？ 参考答案：A。解析：杂质和没有参加反应的物质不能直接代入化学方程式。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0301",
+    "kp_code": "cnk_j019",
+    "type": "example",
+    "content": "「利用化学方程式的简单计算」典型题（standard）：已知氢的相对原子质量为 1，氧为 16。电解 36 g 水，理论上生成氧气多少克？ 参考答案：32。解析：2H2O 通电生成 2H2 和 O2。36 g 水对应的相对质量和是 36，氧气的相对分子质量是 32，所以生成氧气 32 g。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0302",
+    "kp_code": "cnk_j019",
+    "type": "example",
+    "content": "「利用化学方程式的简单计算」典型题（challenge）：已知钙 40、碳 12、氧 16。高温煅烧 100 g 碳酸钙，化学方程式为 CaCO3 =高温= CaO + CO2。理论上生成二氧化碳多少克？ 参考答案：44。解析：碳酸钙相对分子质量 100，二氧化碳 44。100 g 碳酸钙完全分解，生成二氧化碳 44 g。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0303",
+    "kp_code": "cnk_j019",
+    "type": "curriculum",
+    "content": "「利用化学方程式的简单计算」课标要求（物质的化学变化）：能根据化学方程式，由一种纯净物的质量求出另一种物质的质量。参加计算的质量必须是实际参加反应的纯净物质量。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0304",
+    "kp_code": "cnk_j020",
+    "type": "example",
+    "content": "「碳单质的多样性」典型题（basic）：金刚石和石墨的相同点是？ 参考答案：B。解析：二者都是碳单质，但结构不同，硬度和导电性差很多。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0305",
+    "kp_code": "cnk_j020",
+    "type": "example",
+    "content": "「碳单质的多样性」典型题（standard）：活性炭能去除水中的色素和异味，是因为？ 参考答案：D。解析：活性炭疏松多孔，能吸附一些色素和气味。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0306",
+    "kp_code": "cnk_j020",
+    "type": "example",
+    "content": "「碳单质的多样性」典型题（challenge）：下列物质都由碳元素组成的一组是？ 参考答案：A。解析：金刚石、石墨和 C60 都是碳单质。后几组不是同一种元素的单质。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0307",
+    "kp_code": "cnk_j020",
+    "type": "curriculum",
+    "content": "「碳单质的多样性」课标要求（物质的性质与应用）：知道金刚石、石墨等碳单质的物理性质差异很大，但它们都由碳元素组成。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0308",
+    "kp_code": "cnk_j021",
+    "type": "example",
+    "content": "「二氧化碳的性质」典型题（basic）：检验二氧化碳的常用试剂是？ 参考答案：C。解析：二氧化碳使澄清石灰水变浑浊，生成碳酸钙白色沉淀。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0309",
+    "kp_code": "cnk_j021",
+    "type": "example",
+    "content": "「二氧化碳的性质」典型题（standard）：把二氧化碳通入滴有紫色石蕊的水中，溶液变红，是因为？ 参考答案：A。解析：碳酸使石蕊变红。二氧化碳本身是无色气体。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0310",
+    "kp_code": "cnk_j021",
+    "type": "example",
+    "content": "「二氧化碳的性质」典型题（challenge）：干冰可用于人工降雨，是因为干冰？ 参考答案：B。解析：干冰升华吸热，使空气中的水蒸气冷凝。干冰不是冰。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0311",
+    "kp_code": "cnk_j021",
+    "type": "curriculum",
+    "content": "「二氧化碳的性质」课标要求（物质的性质与应用）：知道二氧化碳的主要性质、用途和实验室制取方法，了解一氧化碳的可燃性、毒性和与某些金属氧化物的反应。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0312",
+    "kp_code": "cnk_j022",
+    "type": "example",
+    "content": "「一氧化碳」典型题（basic）：一氧化碳的一个显著危害是？ 参考答案：D。解析：一氧化碳无色无味、有毒，容易被人忽视。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0313",
+    "kp_code": "cnk_j022",
+    "type": "example",
+    "content": "「一氧化碳」典型题（standard）：一氧化碳与氧化铜在加热时反应，生成？ 参考答案：B。解析：一氧化碳能夺走氧化铜中的氧，生成铜和二氧化碳。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0314",
+    "kp_code": "cnk_j022",
+    "type": "example",
+    "content": "「一氧化碳」典型题（challenge）：区分一氧化碳和二氧化碳，可行的是？ 参考答案：C。解析：二氧化碳使石灰水变浑浊且一般不燃烧；一氧化碳可燃，本身不能使石灰水变浑浊。二者都无色，不能靠闻。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0315",
+    "kp_code": "cnk_j022",
+    "type": "curriculum",
+    "content": "「一氧化碳」课标要求（物质的性质与应用）：知道二氧化碳的主要性质、用途和实验室制取方法，了解一氧化碳的可燃性、毒性和与某些金属氧化物的反应。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0316",
+    "kp_code": "cnk_j023",
+    "type": "example",
+    "content": "「二氧化碳的实验室制取」典型题（basic）：实验室制取二氧化碳，常用的药品是？ 参考答案：A。解析：碳酸钙与稀盐酸反应生成二氧化碳。稀硫酸与碳酸钙反应生成的硫酸钙微溶，会阻碍反应继续。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0317",
+    "kp_code": "cnk_j023",
+    "type": "example",
+    "content": "「二氧化碳的实验室制取」典型题（standard）：收集二氧化碳应选用？ 参考答案：C。解析：二氧化碳密度比空气大，能溶于水，所以用向上排空气法，不用排水法。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0318",
+    "kp_code": "cnk_j023",
+    "type": "example",
+    "content": "「二氧化碳的实验室制取」典型题（challenge）：验满二氧化碳时，应将？ 参考答案：D。解析：瓶口处木条熄灭，说明瓶内已集满不支持燃烧的二氧化碳。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0319",
+    "kp_code": "cnk_j023",
+    "type": "curriculum",
+    "content": "「二氧化碳的实验室制取」课标要求（物质的性质与应用）：知道二氧化碳的主要性质、用途和实验室制取方法，了解一氧化碳的可燃性、毒性和与某些金属氧化物的反应。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0320",
+    "kp_code": "cnk_j024",
+    "type": "example",
+    "content": "「二氧化碳的实验室制取与性质」典型题（basic）：制取二氧化碳时，长颈漏斗的下端应？ 参考答案：B。解析：下端浸入液面，气体才不会从漏斗跑掉。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0321",
+    "kp_code": "cnk_j024",
+    "type": "example",
+    "content": "「二氧化碳的实验室制取与性质」典型题（standard）：把生成的气体通入澄清石灰水，石灰水变浑浊，说明气体是？ 参考答案：D。解析：二氧化碳与氢氧化钙反应生成碳酸钙沉淀，石灰水变浑浊。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0322",
+    "kp_code": "cnk_j024",
+    "type": "example",
+    "content": "「二氧化碳的实验室制取与性质」典型题（challenge）：实验使用稀盐酸而不是浓盐酸，主要是为了？ 参考答案：A。解析：浓盐酸易挥发，挥发出的氯化氢会混入二氧化碳。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0323",
+    "kp_code": "cnk_j024",
+    "type": "curriculum",
+    "content": "「二氧化碳的实验室制取与性质」课标要求（科学探究与化学实验）：（1）粗盐中难溶性杂质的去除。（2）氧气的实验室制取与性质。（3）二氧化碳的实验室制取与性质。（4）常见金属的物理性质和化学性质。（5）常见酸、碱的化学性质。（6）一定溶质质量分数的氯化钠溶液的配制。（7）水的组成及变化的探究。（8）燃烧条件的探究。（9）跨学科实践活动（原则上从学习主题5中选择，所用课时不少于本学科总课时的10%）。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0324",
+    "kp_code": "cnk_j025",
+    "type": "example",
+    "content": "「燃料的燃烧」典型题（basic）：燃烧需要同时满足的条件是？ 参考答案：C。解析：三个条件缺一不可。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0325",
+    "kp_code": "cnk_j025",
+    "type": "example",
+    "content": "「燃料的燃烧」典型题（standard）：白磷保存在水中，是因为？ 参考答案：A。解析：白磷着火点较低，保存在水中是为了隔绝氧气。这里不记具体温度数字。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0326",
+    "kp_code": "cnk_j025",
+    "type": "example",
+    "content": "「燃料的燃烧」典型题（challenge）：灭火的原理可以是？ 参考答案：B。解析：去掉燃烧条件中的任意一个，火就会熄灭。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0327",
+    "kp_code": "cnk_j025",
+    "type": "curriculum",
+    "content": "「燃料的燃烧」课标要求（物质的化学变化）：知道燃烧需要可燃物、与氧气（或空气）接触，以及温度达到着火点。灭火就是去掉其中至少一个条件。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0328",
+    "kp_code": "cnk_j026",
+    "type": "example",
+    "content": "「化石能源的合理利用」典型题（basic）：煤、石油、天然气属于？ 参考答案：D。解析：化石能源由古代生物遗骸经过漫长变化形成，不能在短时间内再生。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0329",
+    "kp_code": "cnk_j026",
+    "type": "example",
+    "content": "「化石能源的合理利用」典型题（standard）：燃料不完全燃烧，容易产生的有害气体是？ 参考答案：B。解析：氧气不足时，碳燃烧容易生成有毒的一氧化碳。充分燃烧主要生成二氧化碳。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0330",
+    "kp_code": "cnk_j026",
+    "type": "example",
+    "content": "「化石能源的合理利用」典型题（challenge）：下列做法符合合理利用能源的是？ 参考答案：C。解析：充分燃烧、节约使用，能减少浪费和有害气体。化石能源不能在短期内再生。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0331",
+    "kp_code": "cnk_j026",
+    "type": "curriculum",
+    "content": "「化石能源的合理利用」课标要求（化学与社会·跨学科实践）：知道爱护水资源、保护空气，了解化石能源的合理利用，以及节约能源、减少排放对可持续发展的意义。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0332",
+    "kp_code": "cnk_j026",
+    "type": "curriculum",
+    "content": "「化石能源的合理利用」课标要求（化学与社会·跨学科实践）：（1）微型空气质量“检测站”的组装与使用。（2）基于特定需求设计和制作简易供氧器。（3）水质检测及自制净水器。（4）基于碳中和理念设计低碳行动方案。（5）垃圾的分类与回收利用。（6）探究土壤酸碱性对植物生长的影响。（7）海洋资源的综合利用与制盐。（8）制作模型并展示科学家探索物质组成与结构的历程。（9）调查家用燃料的变迁与合理使用。（10）调查我国航天科技领域中新型材料、新型能源的应用。注：跨学科实践活动原则上从以上10项中选择，所用课时不少于本学科总课时的10%。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0333",
+    "kp_code": "cnk_j027",
+    "type": "example",
+    "content": "「燃烧条件的探究」典型题（basic）：铜片上的白磷燃烧、红磷不燃烧，水中的白磷不燃烧。这个实验说明燃烧需要？ 参考答案：A。解析：热水使白磷达到着火点而红磷未达到；水中的白磷接触不到氧气。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0334",
+    "kp_code": "cnk_j027",
+    "type": "example",
+    "content": "「燃烧条件的探究」典型题（standard）：红磷和白磷都是可燃物。热水中只有铜片上的白磷燃烧，是因为？ 参考答案：C。解析：白磷着火点比红磷低。题中不使用具体温度。铜片上的白磷接触空气，水中的白磷不接触氧气。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0335",
+    "kp_code": "cnk_j027",
+    "type": "example",
+    "content": "「燃烧条件的探究」典型题（challenge）：实验后若白磷仍有剩余，应当？ 参考答案：D。解析：白磷易燃且有毒，必须按实验室规定处理。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0336",
+    "kp_code": "cnk_j027",
+    "type": "curriculum",
+    "content": "「燃烧条件的探究」课标要求（科学探究与化学实验）：（1）粗盐中难溶性杂质的去除。（2）氧气的实验室制取与性质。（3）二氧化碳的实验室制取与性质。（4）常见金属的物理性质和化学性质。（5）常见酸、碱的化学性质。（6）一定溶质质量分数的氯化钠溶液的配制。（7）水的组成及变化的探究。（8）燃烧条件的探究。（9）跨学科实践活动（原则上从学习主题5中选择，所用课时不少于本学科总课时的10%）。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0337",
+    "kp_code": "cnk_j028",
+    "type": "example",
+    "content": "「金属材料」典型题（basic）：多数金属共有的物理性质是？ 参考答案：B。解析：金属一般有光泽、导电、导热、延展性。汞在常温下是液体，是少数例外。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0338",
+    "kp_code": "cnk_j028",
+    "type": "example",
+    "content": "「金属材料」典型题（standard）：做导线常用铜，主要利用铜的？ 参考答案：D。解析：铜容易拉成丝，导电性良好。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0339",
+    "kp_code": "cnk_j028",
+    "type": "example",
+    "content": "「金属材料」典型题（challenge）：下列物质在常温下是液态的金属是？ 参考答案：A。解析：汞是常温下常见的液态金属。铁、铜、铝常温下是固体。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0340",
+    "kp_code": "cnk_j028",
+    "type": "curriculum",
+    "content": "「金属材料」课标要求（物质的性质与应用）：知道常见金属的物理性质和化学性质，了解金属活动性顺序、金属矿物的利用、锈蚀条件和防锈的常见方法。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0341",
+    "kp_code": "cnk_j029",
+    "type": "example",
+    "content": "「金属与氧气、酸的反应」典型题（basic）：铝在空气中不易继续被腐蚀，主要因为？ 参考答案：C。解析：铝比较活泼，但致密的氧化铝薄膜能阻止内部继续氧化。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0342",
+    "kp_code": "cnk_j029",
+    "type": "example",
+    "content": "「金属与氧气、酸的反应」典型题（standard）：铜放入稀盐酸中，通常？ 参考答案：A。解析：铜排在氢后面，不能置换出稀盐酸中的氢。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0343",
+    "kp_code": "cnk_j029",
+    "type": "example",
+    "content": "「金属与氧气、酸的反应」典型题（challenge）：铁与稀盐酸反应，生成的盐是？ 参考答案：B。解析：铁与稀盐酸反应生成氯化亚铁和氢气，溶液呈浅绿色，不是氯化铁。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0344",
+    "kp_code": "cnk_j029",
+    "type": "curriculum",
+    "content": "「金属与氧气、酸的反应」课标要求（物质的性质与应用）：知道常见金属的物理性质和化学性质，了解金属活动性顺序、金属矿物的利用、锈蚀条件和防锈的常见方法。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0345",
+    "kp_code": "cnk_j030",
+    "type": "example",
+    "content": "「金属活动性顺序」典型题（basic）：金属活动性顺序里，排在氢前面的金属？ 参考答案：D。解析：氢前金属能置换出酸中的氢。钾、钙、钠还会与水剧烈反应，不能随意投入酸中。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0346",
+    "kp_code": "cnk_j030",
+    "type": "example",
+    "content": "「金属活动性顺序」典型题（standard）：下列金属能与稀硫酸反应产生氢气的是？ 参考答案：B。解析：锌在氢前，铜、银、金在氢后。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0347",
+    "kp_code": "cnk_j030",
+    "type": "example",
+    "content": "「金属活动性顺序」典型题（challenge）：要验证锌、铜、银的活动性顺序，下列试剂组合可行的是？ 参考答案：C。解析：锌能置换出硫酸铜中的铜，银不能。由此得到锌比铜活泼、铜比银活泼。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0348",
+    "kp_code": "cnk_j030",
+    "type": "curriculum",
+    "content": "「金属活动性顺序」课标要求（物质的性质与应用）：知道常见金属的物理性质和化学性质，了解金属活动性顺序、金属矿物的利用、锈蚀条件和防锈的常见方法。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0349",
+    "kp_code": "cnk_j031",
+    "type": "example",
+    "content": "「金属资源的利用和保护」典型题（basic）：铁生锈需要的主要条件是？ 参考答案：A。解析：铁在潮湿空气中容易生锈。隔绝氧气或水都能减慢生锈。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0350",
+    "kp_code": "cnk_j031",
+    "type": "example",
+    "content": "「金属资源的利用和保护」典型题（standard）：炼铁时，一氧化碳与氧化铁在高温下反应，生成？ 参考答案：C。解析：一氧化碳夺取氧化铁中的氧，生成铁和二氧化碳。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0351",
+    "kp_code": "cnk_j031",
+    "type": "example",
+    "content": "「金属资源的利用和保护」典型题（challenge）：回收废旧金属的意义是？ 参考答案：D。解析：金属矿物有限。回收能少采矿、少炼矿，并减少废弃物。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0352",
+    "kp_code": "cnk_j031",
+    "type": "curriculum",
+    "content": "「金属资源的利用和保护」课标要求（物质的性质与应用）：知道常见金属的物理性质和化学性质，了解金属活动性顺序、金属矿物的利用、锈蚀条件和防锈的常见方法。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0353",
+    "kp_code": "cnk_j032",
+    "type": "example",
+    "content": "「常见金属的物理性质和化学性质」典型题（basic）：比较镁、铁、铜与同浓度稀盐酸的反应，产生气泡由快到慢，说明活动性？ 参考答案：B。解析：与酸反应越剧烈，通常活动性越强。铜与稀盐酸不产生氢气。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0354",
+    "kp_code": "cnk_j032",
+    "type": "example",
+    "content": "「常见金属的物理性质和化学性质」典型题（standard）：试验金属能否导电时，应当？ 参考答案：D。解析：金属导电时，串联的小灯泡会发光。不能品尝酸，也不要用手摸热金属。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0355",
+    "kp_code": "cnk_j032",
+    "type": "example",
+    "content": "「常见金属的物理性质和化学性质」典型题（challenge）：做完酸与金属的实验，剩余的酸应？ 参考答案：A。解析：剩余酸液按实验室规定倒入废液缸，不能倒回原瓶。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0356",
+    "kp_code": "cnk_j032",
+    "type": "curriculum",
+    "content": "「常见金属的物理性质和化学性质」课标要求（科学探究与化学实验）：（1）粗盐中难溶性杂质的去除。（2）氧气的实验室制取与性质。（3）二氧化碳的实验室制取与性质。（4）常见金属的物理性质和化学性质。（5）常见酸、碱的化学性质。（6）一定溶质质量分数的氯化钠溶液的配制。（7）水的组成及变化的探究。（8）燃烧条件的探究。（9）跨学科实践活动（原则上从学习主题5中选择，所用课时不少于本学科总课时的10%）。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0357",
+    "kp_code": "cnk_j033",
+    "type": "example",
+    "content": "「溶液及其应用」典型题（basic）：溶液的特征是？ 参考答案：C。解析：溶液各处浓度相同，稳定，不易分层。溶液可以有颜色，例如硫酸铜溶液。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0358",
+    "kp_code": "cnk_j033",
+    "type": "example",
+    "content": "「溶液及其应用」典型题（standard）：泥土放入水中搅拌后得到的是？ 参考答案：A。解析：泥土的固体小颗粒悬浮在水中，静置后会下沉，是悬浊液，不是溶液。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0359",
+    "kp_code": "cnk_j033",
+    "type": "example",
+    "content": "「溶液及其应用」典型题（challenge）：碘酒是碘溶解在酒精中形成的，它属于？ 参考答案：B。解析：碘是溶质，酒精是溶剂，碘酒是溶液。溶剂不一定是水。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0360",
+    "kp_code": "cnk_j033",
+    "type": "curriculum",
+    "content": "「溶液及其应用」课标要求（物质的性质与应用）：知道水的组成和净化水的常用方法，认识溶液、溶解度，能用溶质的质量分数表示溶液组成。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0361",
+    "kp_code": "cnk_j034",
+    "type": "example",
+    "content": "「溶解度」典型题（basic）：固体溶解度的含义是？ 参考答案：D。解析：溶解度必须指明温度，并且是 100 g 溶剂、饱和状态。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0362",
+    "kp_code": "cnk_j034",
+    "type": "example",
+    "content": "「溶解度」典型题（standard）：20 ℃ 时某物质溶解度为 36 g。该温度下 50 g 水中最多能溶解这种物质多少克？ 参考答案：18。解析：50 g 水是 100 g 水的一半，最多溶解 18 g。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0363",
+    "kp_code": "cnk_j034",
+    "type": "example",
+    "content": "「溶解度」典型题（challenge）：打开汽水瓶盖有气泡冒出，主要因为？ 参考答案：C。解析：气体溶解度随压强减小而减小，溶解的二氧化碳逸出。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0364",
+    "kp_code": "cnk_j034",
+    "type": "curriculum",
+    "content": "「溶解度」课标要求（物质的性质与应用）：知道水的组成和净化水的常用方法，认识溶液、溶解度，能用溶质的质量分数表示溶液组成。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0365",
+    "kp_code": "cnk_j035",
+    "type": "example",
+    "content": "「溶质的质量分数」典型题（basic）：溶质的质量分数等于？ 参考答案：A。解析：分母是溶液质量，溶液质量等于溶质质量加溶剂质量。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0366",
+    "kp_code": "cnk_j035",
+    "type": "example",
+    "content": "「溶质的质量分数」典型题（standard）：要配制 100 g 质量分数为 10% 的氯化钠溶液，需要氯化钠多少克？ 参考答案：10。解析：100 乘 10% 等于 10 g。其余 90 g 是水。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0367",
+    "kp_code": "cnk_j035",
+    "type": "example",
+    "content": "「溶质的质量分数」典型题（challenge）：要配制 150 g 质量分数为 4% 的氯化钠溶液，需要氯化钠多少克？ 参考答案：6。解析：150 乘 4% 等于 6 g。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0368",
+    "kp_code": "cnk_j035",
+    "type": "curriculum",
+    "content": "「溶质的质量分数」课标要求（物质的性质与应用）：知道水的组成和净化水的常用方法，认识溶液、溶解度，能用溶质的质量分数表示溶液组成。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0369",
+    "kp_code": "cnk_j036",
+    "type": "example",
+    "content": "「一定溶质质量分数的氯化钠溶液的配制」典型题（basic）：配制溶液时，称量氯化钠常用？ 参考答案：B。解析：固体用天平称量，水用量筒量取。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0370",
+    "kp_code": "cnk_j036",
+    "type": "example",
+    "content": "「一定溶质质量分数的氯化钠溶液的配制」典型题（standard）：溶解时用玻璃棒搅拌，是为了？ 参考答案：D。解析：搅拌加快溶解，不改变已经称好的溶质和溶剂质量。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0371",
+    "kp_code": "cnk_j036",
+    "type": "example",
+    "content": "「一定溶质质量分数的氯化钠溶液的配制」典型题（challenge）：计算需要 90 g 水。若水的密度按 1 g/mL 计，应量取水多少毫升？ 参考答案：90。解析：90 g 水的体积约是 90 mL。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0372",
+    "kp_code": "cnk_j036",
+    "type": "curriculum",
+    "content": "「一定溶质质量分数的氯化钠溶液的配制」课标要求（科学探究与化学实验）：（1）粗盐中难溶性杂质的去除。（2）氧气的实验室制取与性质。（3）二氧化碳的实验室制取与性质。（4）常见金属的物理性质和化学性质。（5）常见酸、碱的化学性质。（6）一定溶质质量分数的氯化钠溶液的配制。（7）水的组成及变化的探究。（8）燃烧条件的探究。（9）跨学科实践活动（原则上从学习主题5中选择，所用课时不少于本学科总课时的10%）。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0373",
+    "kp_code": "cnk_j037",
+    "type": "example",
+    "content": "「粗盐中难溶性杂质的去除」典型题（basic）：除去粗盐中的泥沙，正确的顺序是？ 参考答案：C。解析：先把可溶的盐溶进水里，滤去泥沙，再蒸发得到食盐。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0374",
+    "kp_code": "cnk_j037",
+    "type": "example",
+    "content": "「粗盐中难溶性杂质的去除」典型题（standard）：蒸发食盐溶液时，出现较多固体后应？ 参考答案：A。解析：余热可以蒸干剩余少量液体。热的蒸发皿要用坩埚钳取。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0375",
+    "kp_code": "cnk_j037",
+    "type": "example",
+    "content": "「粗盐中难溶性杂质的去除」典型题（challenge）：这一套操作不能除去的是？ 参考答案：B。解析：过滤除去的是不溶性杂质。溶解的可溶性杂质仍留在蒸发后的固体里。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0376",
+    "kp_code": "cnk_j037",
+    "type": "curriculum",
+    "content": "「粗盐中难溶性杂质的去除」课标要求（科学探究与化学实验）：（1）粗盐中难溶性杂质的去除。（2）氧气的实验室制取与性质。（3）二氧化碳的实验室制取与性质。（4）常见金属的物理性质和化学性质。（5）常见酸、碱的化学性质。（6）一定溶质质量分数的氯化钠溶液的配制。（7）水的组成及变化的探究。（8）燃烧条件的探究。（9）跨学科实践活动（原则上从学习主题5中选择，所用课时不少于本学科总课时的10%）。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0377",
+    "kp_code": "cnk_j038",
+    "type": "example",
+    "content": "「溶液的酸碱性」典型题（basic）：pH 小于 7 的溶液呈？ 参考答案：D。解析：pH 小于 7 为酸性，等于 7 为中性，大于 7 为碱性。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0378",
+    "kp_code": "cnk_j038",
+    "type": "example",
+    "content": "「溶液的酸碱性」典型题（standard）：酚酞试液滴入氢氧化钠溶液中，现象是？ 参考答案：B。解析：氢氧化钠溶液呈碱性，酚酞变红。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0379",
+    "kp_code": "cnk_j038",
+    "type": "example",
+    "content": "「溶液的酸碱性」典型题（challenge）：下列液体中，pH 最可能大于 7 的是？ 参考答案：C。解析：肥皂水呈碱性。白醋和稀盐酸呈酸性。食盐水接近中性。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0380",
+    "kp_code": "cnk_j038",
+    "type": "curriculum",
+    "content": "「溶液的酸碱性」课标要求（物质的性质与应用）：认识常见酸、碱、盐的主要性质和用途，知道中和反应，会用酸碱指示剂和 pH 判断溶液的酸碱性。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0381",
+    "kp_code": "cnk_j039",
+    "type": "example",
+    "content": "「常见的酸」典型题（basic）：稀盐酸中滴入紫色石蕊试液，溶液变为？ 参考答案：A。解析：酸溶液使石蕊变红。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0382",
+    "kp_code": "cnk_j039",
+    "type": "example",
+    "content": "「常见的酸」典型题（standard）：浓硫酸沾到皮肤上，正确的处理是？ 参考答案：C。解析：先用大量水冲洗。稀释浓硫酸时也要把酸慢慢加入水中。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0383",
+    "kp_code": "cnk_j039",
+    "type": "example",
+    "content": "「常见的酸」典型题（challenge）：下列物质能与稀硫酸反应产生氢气的是？ 参考答案：D。解析：锌在金属活动性顺序中位于氢前。铜和银不能置换出酸中的氢。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0384",
+    "kp_code": "cnk_j039",
+    "type": "curriculum",
+    "content": "「常见的酸」课标要求（物质的性质与应用）：认识常见酸、碱、盐的主要性质和用途，知道中和反应，会用酸碱指示剂和 pH 判断溶液的酸碱性。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0385",
+    "kp_code": "cnk_j040",
+    "type": "example",
+    "content": "「常见的碱」典型题（basic）：氢氧化钠露置在空气中容易潮解，保存时应？ 参考答案：B。解析：氢氧化钠易潮解，还会与空气中的二氧化碳反应，必须密封保存。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0386",
+    "kp_code": "cnk_j040",
+    "type": "example",
+    "content": "「常见的碱」典型题（standard）：氢氧化钠溶液沾到手上，应？ 参考答案：D。解析：氢氧化钠有强腐蚀性，要立刻大量冲洗。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0387",
+    "kp_code": "cnk_j040",
+    "type": "example",
+    "content": "「常见的碱」典型题（challenge）：下列物质属于碱的是？ 参考答案：A。解析：氢氧化钙是碱。氯化钠和碳酸钠是盐，硫酸是酸。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0388",
+    "kp_code": "cnk_j040",
+    "type": "curriculum",
+    "content": "「常见的碱」课标要求（物质的性质与应用）：认识常见酸、碱、盐的主要性质和用途，知道中和反应，会用酸碱指示剂和 pH 判断溶液的酸碱性。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0389",
+    "kp_code": "cnk_j041",
+    "type": "example",
+    "content": "「酸和碱的中和反应」典型题（basic）：中和反应是？ 参考答案：C。解析：酸和碱生成盐和水，才是中和反应。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0390",
+    "kp_code": "cnk_j041",
+    "type": "example",
+    "content": "「酸和碱的中和反应」典型题（standard）：土壤酸性太强时，可以适量施加？ 参考答案：A。解析：熟石灰是氢氧化钙，能中和土壤中的酸。不能用强酸去“中和”酸性土壤。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0391",
+    "kp_code": "cnk_j041",
+    "type": "example",
+    "content": "「酸和碱的中和反应」典型题（challenge）：在滴有酚酞的氢氧化钠溶液中逐滴加入稀盐酸，红色刚好消失。此时溶液中的溶质主要是？ 参考答案：B。解析：酚酞刚好变为无色，说明碱已被酸中和，生成的盐是氯化钠。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0392",
+    "kp_code": "cnk_j041",
+    "type": "curriculum",
+    "content": "「酸和碱的中和反应」课标要求（物质的化学变化）：认识化合反应、分解反应、置换反应和复分解反应，知道氧化反应，知道催化剂能改变化学反应速率，而本身的质量和化学性质在反应前后不变。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0393",
+    "kp_code": "cnk_j042",
+    "type": "example",
+    "content": "「常见的盐」典型题（basic）：食盐的主要成分是？ 参考答案：D。解析：食盐的主要成分是氯化钠，它是盐，不是碱。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0394",
+    "kp_code": "cnk_j042",
+    "type": "example",
+    "content": "「常见的盐」典型题（standard）：碳酸钠溶液滴入酚酞后变红，说明该溶液？ 参考答案：B。解析：碳酸钠是盐，它的溶液呈碱性，能使酚酞变红。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0395",
+    "kp_code": "cnk_j042",
+    "type": "example",
+    "content": "「常见的盐」典型题（challenge）：铵态氮肥与熟石灰混合研磨，产生刺激性气味的气体。该气体是？ 参考答案：C。解析：铵盐与碱混合会放出氨气，所以铵态氮肥不要与碱性物质混合施用。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0396",
+    "kp_code": "cnk_j042",
+    "type": "curriculum",
+    "content": "「常见的盐」课标要求（物质的性质与应用）：认识常见酸、碱、盐的主要性质和用途，知道中和反应，会用酸碱指示剂和 pH 判断溶液的酸碱性。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0397",
+    "kp_code": "cnk_j043",
+    "type": "example",
+    "content": "「常见酸、碱的化学性质」典型题（basic）：把稀盐酸分别滴到紫色石蕊和酚酞上，现象是？ 参考答案：A。解析：酸使石蕊变红，不能使酚酞变红。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0398",
+    "kp_code": "cnk_j043",
+    "type": "example",
+    "content": "「常见酸、碱的化学性质」典型题（standard）：在盛有氢氧化钠溶液的试管中先滴酚酞，再逐滴加入稀盐酸至过量。颜色变化是？ 参考答案：C。解析：碱使酚酞变红；酸把碱中和后，红色消失。酸过量时酚酞仍为无色。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0399",
+    "kp_code": "cnk_j043",
+    "type": "example",
+    "content": "「常见酸、碱的化学性质」典型题（challenge）：实验中取用稀酸、稀碱后，滴管应？ 参考答案：D。解析：混用滴管会污染试剂，也可能在瓶内发生反应。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0400",
+    "kp_code": "cnk_j043",
+    "type": "curriculum",
+    "content": "「常见酸、碱的化学性质」课标要求（科学探究与化学实验）：（1）粗盐中难溶性杂质的去除。（2）氧气的实验室制取与性质。（3）二氧化碳的实验室制取与性质。（4）常见金属的物理性质和化学性质。（5）常见酸、碱的化学性质。（6）一定溶质质量分数的氯化钠溶液的配制。（7）水的组成及变化的探究。（8）燃烧条件的探究。（9）跨学科实践活动（原则上从学习主题5中选择，所用课时不少于本学科总课时的10%）。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0401",
+    "kp_code": "cnk_j044",
+    "type": "example",
+    "content": "「化学与人体健康」典型题（basic）：人体所需的营养物质包括？ 参考答案：B。解析：六类营养物质都需要，不能只吃其中一类。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0402",
+    "kp_code": "cnk_j044",
+    "type": "example",
+    "content": "「化学与人体健康」典型题（standard）：缺乏维生素 C，容易患？ 参考答案：D。解析：维生素 C 缺乏容易患坏血病。维生素 D 与佝偻病、维生素 A 与夜盲症有关。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0403",
+    "kp_code": "cnk_j044",
+    "type": "example",
+    "content": "「化学与人体健康」典型题（challenge）：下列做法有利于健康的是？ 参考答案：A。解析：不同食物提供的营养不同。霉变食物可能含有有害物质，不应食用。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0404",
+    "kp_code": "cnk_j044",
+    "type": "curriculum",
+    "content": "「化学与人体健康」课标要求（化学与社会·跨学科实践）：知道人体所需的主要营养物质和一些常量元素、微量元素，了解合成材料，认识化学在健康、材料和可持续发展中的作用。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0405",
     "kp_code": "cnk_j045",
     "type": "example",
-    "content": "化学与可持续发展例题：塑料、合成纤维和合成橡胶属于？ 参考答案：合成材料"
+    "content": "「化学与可持续发展」典型题（basic）：塑料、合成纤维和合成橡胶属于？ 参考答案：C。解析：这三类是常见的有机合成材料。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0406",
+    "kp_code": "cnk_j045",
+    "type": "example",
+    "content": "「化学与可持续发展」典型题（standard）：下列做法更符合可持续发展的是？ 参考答案：A。解析：化学可以提供新材料和新流程，也要减少生产和使用中的污染。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0407",
+    "kp_code": "cnk_j045",
+    "type": "example",
+    "content": "「化学与可持续发展」典型题（challenge）：化学对可持续发展的作用，较全面的说法是？ 参考答案：B。解析：化学改善了生活，同时需要绿色生产和合理使用，减少对环境的不利影响。",
+    "source": "cn-math-taxonomy 题库（对齐人教版 / 统编版教材）"
+  },
+  {
+    "chunk_code": "CHEMISTRY_JUNIOR-0408",
+    "kp_code": "cnk_j045",
+    "type": "curriculum",
+    "content": "「化学与可持续发展」课标要求（化学与社会·跨学科实践）：知道人体所需的主要营养物质和一些常量元素、微量元素，了解合成材料，认识化学在健康、材料和可持续发展中的作用。",
+    "source": "国家课程标准原文（cn-math-taxonomy 整理）"
   }
 ]

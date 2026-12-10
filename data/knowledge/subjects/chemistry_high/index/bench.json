@@ -1,10 +1,10 @@
 {
   "subject": "chemistry_high",
-  "chunks": 612,
+  "chunks": 966,
   "dim": 512,
   "rounds": 200,
-  "p50Ms": 7.525,
-  "p95Ms": 10.18,
-  "indexBytes": 1253421,
+  "p50Ms": 5.6306,
+  "p95Ms": 7.2784,
+  "indexBytes": 1978413,
   "faiss": true
 }

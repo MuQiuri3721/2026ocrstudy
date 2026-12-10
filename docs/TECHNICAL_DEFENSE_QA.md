@@ -30,7 +30,7 @@
 **结论：** 每个组件都设置硬上限，且不把大模型搬进本机。
 
 - MySQL：`--innodb-buffer-pool-size=128M`、`--performance-schema=OFF`；Redis：`--maxmemory 256mb --maxmemory-policy allkeys-lru`；Celery worker：`-c 1 --pool=solo`，单任务串行，避免多进程复制模型内存。配置见 `zhiyue-qisi/deploy/docker-compose.lite.yml`。
-- 检索侧使用 24 个学科分片包，共 25,962 张卡片 × 512 维 float32（bge-small-zh-v1.5 ONNX）；运行期 `MultiSubjectRetriever` 按 `subject` 懒加载并设 LRU 上限 3，最坏常驻 FAISS 索引约 12.93 MB（24 包索引合计 50.71 MB），见 `ai-service/app/rag/retriever.py` 与 `docs/EVAL_REPORT.md` 第六章。
+- 检索侧使用 24 个学科分片包，共 38,954 张卡片 × 512 维 float32（bge-small-zh-v1.5 ONNX）；运行期 `MultiSubjectRetriever` 按 `subject` 懒加载并设 LRU 上限 3，最坏常驻 FAISS 索引约 19.63 MB（24 包索引合计 50.71 MB），见 `ai-service/app/rag/retriever.py` 与 `docs/EVAL_REPORT.md` 第六章。
 - OCR 与 LLM 通过外部 API 或离线 mock 接入（`ai-service/app/pipelines/ocr_adapter.py`、`ai-service/app/llm/client.py`），不在 8 GB 机器上加载 7B 级本地模型；bge-small-zh-v1.5 ONNX（512 维，CLS pooling）随仓库内置并默认启用，也可用 `EMBEDDING_MODEL_PATH` / `EMBEDDING_TOKENIZER_PATH` 覆盖，tokenizer 截断 512 token，加载失败自动降级为确定性哈希向量；分片加载时会校验向量维度与当前嵌入器维度一致，杜绝混用不同模型构建的索引。
 - 演示模式进一步退化为 H2 内存库 + 单进程 FastAPI（`INLINE_EXEC_MODE=true`），无需 Redis 与 MySQL，见 `zhiyue-qisi/docs/DEMO_SCRIPT.md` 方式 A。
 
@@ -120,11 +120,11 @@
 
 **结论：** 小规模知识库用精确内积索引，稳定且无需调参。
 
-- `ai-service/scripts/build_index.py --multi-subject` 将 24 包共 25,962 张卡片编码为归一化向量（默认 bge-small-zh-v1.5 ONNX 512 维，缺模型时降级 Hashing 2048 维），逐科写入 `data/knowledge/subjects/<code>/index/{faiss.index,vectors.npy}`；检索用 `IndexFlatIP`，余弦相似度即内积，无近似误差。查询侧追加 bge 官方检索指令（`encode_query`），文档侧保持原文编码。
+- `ai-service/scripts/build_index.py --multi-subject` 将 24 包共 38,954 张卡片编码为归一化向量（默认 bge-small-zh-v1.5 ONNX 512 维，缺模型时降级 Hashing 2048 维），逐科写入 `data/knowledge/subjects/<code>/index/{faiss.index,vectors.npy}`；检索用 `IndexFlatIP`，余弦相似度即内积，无近似误差。查询侧追加 bge 官方检索指令（`encode_query`），文档侧保持原文编码。
 - 实测 `python ai-service/scripts/bench_faiss.py --multi-subject --report docs/EVAL_REPORT.md`：24 科各跑 200 轮，单科 FAISS P50 0.0928–0.5612 ms、P95 0.2053–1.4601 ms，最大 P95 仍低于 2 ms；端到端（含 ONNX 在线编码）P95 9.85–15.30 ms。
 - 混合检索：在向量全量余弦分上叠加 NumPy 向量化倒排 BM25（中文二元组 + ASCII 单词/数字），融合分取 `max(cos, 0.7·cos + 0.3·BM25_norm)`；稀有术语可借关键词分逆袭，同时融合分不低于原余弦分，0.20 召回阈值语义不变。离线流水线与苏格拉底接口默认启用，单测覆盖稀有词逆袭、学科隔离、LRU 与确定性。实测 24 科各 200 轮，混合检索 P95 11.57–18.70 ms（含在线编码），自查询 Recall@5 与纯向量同为 100%。
 - 降级策略：默认自动发现仓库内置 `ai-service/models/bge-small-zh-v1.5/{model.onnx,tokenizer.json}`，也可用 `EMBEDDING_MODEL_PATH` / `EMBEDDING_TOKENIZER_PATH` 覆盖；tokenizer 截断 512，CLS pooling 且查询侧加官方检索指令；文件缺失或加载失败时回退确定性字符 n-gram 哈希向量（2048 维），保证离线测试与演示可复现。
-- 扩展边界：`IndexFlatIP` 适合万级以内知识点；24 包分片与 LRU ≤ 3 下，FAISS 索引文件最大三片合计 12.93 MB，附加 FAISS 后释放 NumPy 向量副本，实测最大三片进程增量约 67.3 MB（含 BM25/卡片；ONNX 会话另约 128 MB，整进程约 238.5 MB）。若扩展到百万级题库需换 IVF/HNSW，但当前 4,327 个知识点、25,962 张卡片不构成瓶颈。
+- 扩展边界：`IndexFlatIP` 适合万级以内知识点；24 包分片与 LRU ≤ 3 下，FAISS 索引文件最大三片合计 19.63 MB，附加 FAISS 后释放 NumPy 向量副本，实测最大三片进程增量约 67.3 MB（含 BM25/卡片；ONNX 会话另约 128 MB，整进程约 238.5 MB）。若扩展到百万级题库需换 IVF/HNSW，但当前 4,327 个知识点、38,954 张卡片不构成瓶颈。
 
 ## Q14. 任务幂等键为什么必须包含 page_range 与 pipeline_version？
 
@@ -153,7 +153,7 @@
 - 检索层 `ai-service/app/rag/retriever.py`：`MultiSubjectRetriever` 用 `OrderedDict` 实现 LRU，上限 3；首次访问某学科时才加载 chunks + vectors + FAISS，淘汰最久未用分片；`RLock` 保证并发安全，默认 `subject=math_high` 保持旧调用兼容。
 - 编排层 `ai-service/app/pipelines/orchestrator.py`：读取 `payload.subject` 选择分片与学科演示题模板，提示词注入学科标签；三层引用校验、先修 BFS 与回调结构对所有学科完全复用，回调新增 `subject/subjectLabel`。
 - 配置层：`subject_config` 表与公开接口 `GET /api/subjects?stage=` 提供学科元数据；任务、掌握度、复习接口均支持 `?subject=` 过滤，创建任务时校验学科已启用。
-- 实测：24 包合计 4,327 知识点 / 25,962 卡片 / 6,200 先修边；单科 FAISS P95 最大 1.4601 ms；LRU 上限 3 时最坏常驻索引约 12.93 MB（`docs/EVAL_REPORT.md` 第六章）。测试覆盖 4 学科端到端编排与「加载 4 科后仅缓存 3 科」的 LRU 淘汰。
+- 实测：24 包合计 4,327 知识点 / 38,954 卡片 / 6,269 先修边；单科 FAISS P95 最大 1.4601 ms；LRU 上限 3 时最坏常驻索引约 19.63 MB（`docs/EVAL_REPORT.md` 第六章）。测试覆盖 4 学科端到端编排与「加载 4 科后仅缓存 3 科」的 LRU 淘汰。
 - 扩展方式：`import_taxonomy.py --all-k12` 导入 K-12 全 11 科（24 包共 4,327 点），`generate_cards.py --multi-subject` 与 `build_index.py --multi-subject` 重建卡片与索引，无需改业务代码；`deploy/seed_knowledge_full.sql` 会把全部知识点、先修边与卡片同步入库。
 
 ## Q17. 跨学段 / 跨科目先修回溯如何实现？为什么不跨学科混检？

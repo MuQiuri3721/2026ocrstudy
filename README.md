@@ -2,7 +2,7 @@
 
 面向初中 / 高中 / 大学纸质试卷与课程文档的智能研学系统：拍照上传 → 透视矫正与页眉 PII 脱敏 → 分级 OCR / VLM 识别 → 双栏切分与红笔批改结构化 → 多学科知识点映射与 3 层先修链回溯 → 三层防幻觉引用双校验归因 → 学情诊断看板 → FSRS 间隔复习排程 → 打印级 PDF 与 Obsidian Markdown 导出。
 
-当前版本：`v1.0.0`（软件创新大赛完整交付版）。后端（SpringBoot 3.2）、AI 服务（FastAPI + Celery）、前端（Vue 3 + TypeScript 学术墨韵纸面工作台）、**小学 / 初中 / 高中 / 大学 24 个学科分片包（4,327 知识点 / 25,962 卡片 / 6,200 先修边）**与 60 题评测基准均已全链路打通并通过自动化回归验收；检索层按学科 LRU ≤ 3 懒加载分片索引，K-12 全 11 科已完成内容构建。
+当前版本：`v1.0.0`（软件创新大赛完整交付版）。后端（SpringBoot 3.2）、AI 服务（FastAPI + Celery）、前端（Vue 3 + TypeScript 学术墨韵纸面工作台）、**小学 / 初中 / 高中 / 大学 24 个学科分片包（4,327 知识点 / 38,954 卡片 / 6,269 先修边，其中 12,689 道真实题解与 4,534 条课标原文来自开源课程图谱适配）**与 60 题评测基准均已全链路打通并通过自动化回归验收；检索层按学科 LRU ≤ 3 懒加载分片索引，K-12 全 11 科已完成内容构建。
 
 ---
 
@@ -172,7 +172,7 @@ docker compose -f docker-compose.lite.yml config --quiet
 
 详见 [docs/EVAL_REPORT.md](docs/EVAL_REPORT.md)、[docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) 与 [docs/CODE_HYGIENE.md](docs/CODE_HYGIENE.md)：
 
-- **多学科知识图谱与检索**：已落地 **24 个学科包（小学 / 初中 / 高中 / 大学 408）**，合计 **4,327 知识点 / 25,962 张知识卡片 / 6,200 条先修边**；向量层默认使用仓库内置 **bge-small-zh-v1.5 ONNX（512 维，CLS pooling + 查询指令）**，24 包 FAISS `IndexFlatIP` 实测单科 `P95 0.2053–1.4601 ms`，按学科 LRU ≤ 3 懒加载；索引文件合计 50.71 MB、最大三片合计 12.93 MB，附加 FAISS 后释放 NumPy 向量副本，实测最大三片进程增量约 67.3 MB（含 BM25/卡片；ONNX 会话另约 128 MB，整进程约 238.5 MB），满足 8 GB Lite；检索层叠加向量化 BM25 混合重排，混合检索 `P95 11.57–18.70 ms`（含在线编码）、自查询 `Recall@5 100%`，融合分不低于原余弦分，0.20 召回阈值语义不变。
+- **多学科知识图谱与检索**：已落地 **24 个学科包（小学 / 初中 / 高中 / 大学 408）**，合计 **4,327 知识点 / 38,954 张知识卡片 / 6,269 条先修边**；卡片层除定义、掌握标准、定位、方法与误区外，还包含 **12,689 道真实题解** 与 **4,534 条课标原文**（由 `fetch_cn_taxonomy.py` + `enrich_knowledge_chunks.py` 对齐 cn-math-taxonomy 开源课程图谱，CC BY-NC 4.0）；向量层默认使用仓库内置 **bge-small-zh-v1.5 ONNX（512 维，CLS pooling + 查询指令）**，24 包 FAISS `IndexFlatIP` 重建后单科编码+检索 `P95 7.09–11.49 ms`，按学科 LRU ≤ 3 懒加载；索引文件合计 76.08 MB、最大三片合计 19.63 MB，附加 FAISS 后释放 NumPy 向量副本，满足 8 GB Lite；检索层叠加向量化 BM25 混合重排，混合检索 `P95 11.57–18.70 ms`（含在线编码）、自查询 `Recall@5 100%`，融合分不低于原余弦分，0.20 召回阈值语义不变。
 - **60 题评测基准**：双栏切分准确率 `100.0%`，红笔批改召回 `100.0%`，知识点 Top-3 `97.73%` / Top-5 `97.73%`，端到端（含 ONNX 编码与三层校验）`P95 29.2 ms`。
 - **多学科语义改写评测**：千问生成 90 条不含知识点原词的同义提问，覆盖 9 个学科，混合检索 `Recall@5 78.89%`、稳态 `P95 13.08 ms`，报告见 [docs/SEMANTIC_EVAL_REPORT.md](docs/SEMANTIC_EVAL_REPORT.md)。
 - **防幻觉消融实验**：启用三层引用校验（检索阈值 + ID 闭合 + 语义支撑度校验，超限拒答）后，越界引用率由 Baseline `4.55%` 降至 `0.00%`。
@@ -180,7 +180,7 @@ docker compose -f docker-compose.lite.yml config --quiet
 - **安全与性能压测**：MyBatis-Plus 14 表 `user_id` 白名单隔离跨用户越权全部返回 `404`；伪装 `.exe` 改后缀 `.jpg` 文件 100% 拦截；5 线程并发创建严格幂等；并发读接口实测 `P50 11 ms` / `P95 19–24 ms`。
 - **最终全链路验收**：`scripts/final_acceptance.py` 真实拉起 Java demo + FastAPI，**27/27 项 PASS**（24 学科配置、全量卡片回跳、知识点与先修图、画像、打卡、星图、Vault 同步、批注回流、多轮苏格拉底、真批改、自适应组卷、完整试卷流水线、Anki `.apkg`、PDF 复习卷、多卷成长对比、90 天热力图、AI 冲刺教练），报告见 [docs/FINAL_ACCEPTANCE_REPORT.md](docs/FINAL_ACCEPTANCE_REPORT.md)；浏览器真实登录 E2E（demo 账号 + H2/8080 + Vite/5173）实测通过：24 个知识包、`/task/4` 引用抽屉回跳知识卡、`/profile` 五维画像与 Obsidian 均正常。
 - **测试基线**：后端 97 项、AI 服务 127 项，合计 **224 项全绿**；覆盖率门禁 Java JaCoCo **LINE 86.43% / BRANCH 35.45%**、AI pytest-cov **88.10%** 全部达标；代码卫生审计 **243 个文件**，待办标记、修复标记、硬编码密钥均为 0。
-- **Docker 整栈**：上一轮清空卷实测 7 容器 Up、MySQL/Redis healthy、demo 账号与 4 份演示试卷、Anki/PDF/热力图全部 200；本轮已把 24 科 subject_config、4,327 知识点、6,269 先修边、25,962 卡片接入 `init + 02/03` 初始化脚本，并配置真实 qwen-plus / qwen-vl-ocr / rapidocr（Docker 引擎当前未启动，整栈 24 科复验待补）。
+- **Docker 整栈**：上一轮清空卷实测 7 容器 Up、MySQL/Redis healthy、demo 账号与 4 份演示试卷、Anki/PDF/热力图全部 200；本轮已把 24 科 subject_config、4,327 知识点、6,269 先修边、38,954 卡片接入 `init + 02/03` 初始化脚本，并配置真实 qwen-plus / qwen-vl-ocr / rapidocr（Docker 引擎当前未启动，整栈 24 科复验待补）。
 
 ### Wave 6 深度创新闭环
 

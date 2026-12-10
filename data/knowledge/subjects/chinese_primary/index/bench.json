@@ -1,10 +1,10 @@
 {
   "subject": "chinese_primary",
-  "chunks": 2964,
+  "chunks": 4446,
   "dim": 512,
   "rounds": 200,
-  "p50Ms": 6.2712,
-  "p95Ms": 7.8423,
-  "indexBytes": 6070317,
+  "p50Ms": 5.8774,
+  "p95Ms": 7.5154,
+  "indexBytes": 9105453,
   "faiss": true
 }

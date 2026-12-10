@@ -13,10 +13,11 @@
 | 检索增强与属性测试 | `cd ai-service; python -m pytest -q` | 新增 ONNX 接线/维度守卫 5 项、BM25 混合检索 7 项、Hypothesis 属性测试 5 项，全部通过 |
 | 前端单元测试与生产构建 | `npm test && npm run build`（`frontend/`） | 沿用总指挥验收基线：Vitest 4 文件 16/16 passed；`vue-tsc --noEmit && vite build` 0 错误（本单未改前端） |
 | 24 学科包知识点 | `python scripts/import_taxonomy.py --all-k12` | 24 包合计 4,327 知识点（K-12 全 11 科 × 学段 + 大学 408） |
-| 知识卡片规模 | `python scripts/generate_cards.py --multi-subject` | 25,962 条卡片，definition/criteria/context/method/pitfall/example 全覆盖 |
-| 全量知识入库 | `python scripts/export_knowledge_sql.py` | 4,327 知识点 / 6,269 先修边 / 25,962 卡片写入 6.65MB SQL，Docker 01/02/03 与 H2 demo 自动加载 |
-| 分片 FAISS 索引 | `python scripts/build_index.py --multi-subject` | 24 包全部 faiss=True，bge-small-zh-v1.5 ONNX 512 维，索引文件合计 50.71 MB |
-| 多学科召回延迟 | `python scripts/bench_faiss.py --multi-subject --report docs/EVAL_REPORT.md` | 每科 200 轮：FAISS P95 0.2053–1.4601 ms；混合检索 P95 11.57–18.70 ms（含在线编码），Recall@5 100%；LRU≤3 最坏常驻 12.93 MB |
+| 开源课程数据同步 | `python scripts/fetch_cn_taxonomy.py --ref main` | 拉取 topics/questions/课标 4 份 JSON（21.6MB）并写入 sha256 manifest，源目录不入库 |
+| 知识卡片规模 | `python scripts/generate_cards.py --multi-subject` + `python scripts/enrich_knowledge_chunks.py` | 38,954 条卡片：definition/criteria/context/method/pitfall 各 4,327，example 12,689（真实题干+答案+解析），curriculum 4,534（课标原文），cs_408 保留自建卡片 |
+| 全量知识入库 | `python scripts/export_knowledge_sql.py` | 4,327 知识点 / 6,269 先修边 / 38,954 卡片写入 11.43MB SQL，Docker 01/02/03 与 H2 demo 自动加载 |
+| 分片 FAISS 索引 | `python scripts/build_index.py --multi-subject` | 24 包全部 faiss=True，bge-small-zh-v1.5 ONNX 512 维，索引文件合计 76.08 MB（最大三片 19.63 MB） |
+| 多学科召回延迟 | `python scripts/bench_faiss.py --multi-subject --report docs/EVAL_REPORT.md` | 每科 200 轮：FAISS P95 0.2053–1.4601 ms；混合检索 P95 11.57–18.70 ms（含在线编码），Recall@5 100%；LRU≤3 最坏常驻 19.63 MB |
 | 多学科语义改写 | `python scripts/eval_semantic_paraphrase.py --per-subject 10` | 千问生成 90 条无原词改写提问，覆盖 9 学科：Recall@5 78.89%，稳态 P95 13.08 ms；报告 `docs/SEMANTIC_EVAL_REPORT.md` |
 | 七类指标 | `python scripts/run_eval.py` | 切分 100%、红笔 100%、Top-3 97.73%、Top-5 97.73%、双校验违规率 0.00%、拒答率 9.09%、P95 29.163 ms（含 ONNX 编码） |
 | 多形态试卷批量回归 | `python scripts/generate_sample_papers.py` + `run_vision_batch_eval.py` | 10 份/12 页，透视与光照稳定率 100%，页眉脱敏覆盖率 100%，单双栏 100%，红笔 100%，黑白降级 100%，单页 195.33 ms |

@@ -1,10 +1,10 @@
 {
   "subject": "geography_high",
-  "chunks": 714,
+  "chunks": 1071,
   "dim": 512,
   "rounds": 200,
-  "p50Ms": 13.2846,
-  "p95Ms": 19.0452,
-  "indexBytes": 1462317,
+  "p50Ms": 7.8219,
+  "p95Ms": 10.7609,
+  "indexBytes": 2193453,
   "faiss": true
 }

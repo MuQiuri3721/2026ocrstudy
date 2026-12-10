@@ -1,10 +1,10 @@
 {
   "subject": "morality_primary",
-  "chunks": 954,
+  "chunks": 1431,
   "dim": 512,
   "rounds": 200,
-  "p50Ms": 8.9626,
-  "p95Ms": 11.9434,
-  "indexBytes": 1953837,
+  "p50Ms": 5.6387,
+  "p95Ms": 7.4069,
+  "indexBytes": 2930733,
   "faiss": true
 }

@@ -1,10 +1,10 @@
 {
   "subject": "biology_high",
-  "chunks": 810,
+  "chunks": 1218,
   "dim": 512,
   "rounds": 200,
-  "p50Ms": 10.7265,
-  "p95Ms": 15.9011,
-  "indexBytes": 1658925,
+  "p50Ms": 7.6715,
+  "p95Ms": 11.3108,
+  "indexBytes": 2494509,
   "faiss": true
 }

@@ -1,10 +1,10 @@
 {
   "subject": "chemistry_junior",
-  "chunks": 270,
+  "chunks": 408,
   "dim": 512,
   "rounds": 200,
-  "p50Ms": 7.5968,
-  "p95Ms": 10.221,
-  "indexBytes": 553005,
+  "p50Ms": 6.0522,
+  "p95Ms": 7.6385,
+  "indexBytes": 835629,
   "faiss": true
 }

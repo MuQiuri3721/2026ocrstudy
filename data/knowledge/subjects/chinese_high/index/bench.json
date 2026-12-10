@@ -1,10 +1,10 @@
 {
   "subject": "chinese_high",
-  "chunks": 864,
+  "chunks": 1296,
   "dim": 512,
   "rounds": 200,
-  "p50Ms": 7.7616,
-  "p95Ms": 10.3625,
-  "indexBytes": 1769517,
+  "p50Ms": 6.0933,
+  "p95Ms": 8.0818,
+  "indexBytes": 2654253,
   "faiss": true
 }

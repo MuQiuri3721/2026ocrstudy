@@ -1,10 +1,10 @@
 {
   "subject": "english_high",
-  "chunks": 1554,
+  "chunks": 2331,
   "dim": 512,
   "rounds": 200,
-  "p50Ms": 8.8472,
-  "p95Ms": 12.0759,
-  "indexBytes": 3182637,
+  "p50Ms": 5.305,
+  "p95Ms": 7.0899,
+  "indexBytes": 4773933,
   "faiss": true
 }

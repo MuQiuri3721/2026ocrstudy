@@ -1,10 +1,10 @@
 {
   "subject": "biology_junior",
-  "chunks": 396,
+  "chunks": 595,
   "dim": 512,
   "rounds": 200,
-  "p50Ms": 7.8269,
-  "p95Ms": 11.2616,
-  "indexBytes": 811053,
+  "p50Ms": 5.7394,
+  "p95Ms": 7.5432,
+  "indexBytes": 1218605,
   "faiss": true
 }

@@ -107,7 +107,7 @@ def knowledge_sql(subjects: list[dict]) -> tuple[str, dict]:
         for chunk in json.loads((SUBJECTS_ROOT / code / "chunks.json").read_text(encoding="utf-8")):
             chunks.append("(" + ",".join([
                 sql(chunk["chunk_code"]), sql(chunk["kp_code"]), sql(chunk["content"]),
-                sql(chunk.get("type", "definition")), sql(code),
+                sql(chunk.get("type", "definition")), sql(chunk.get("source") or code),
             ]) + ")")
 
     lines = [

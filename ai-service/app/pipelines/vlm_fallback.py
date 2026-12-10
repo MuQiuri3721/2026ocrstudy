@@ -173,7 +173,12 @@ class OpenAIVisionVlmClient:
             parts = [str(p.get("text", "")) for p in content if isinstance(p, dict)]
             content = "".join(parts)
         text = str(content).strip()
-        return text or None
+        if not text:
+            return None
+        # 统一把模型常返回的 \(...\) / \[...\] 转为通用 $...$ / $$...$$（兼容 KaTeX 与 Obsidian Markdown）
+        text = text.replace(r"\(", "$").replace(r"\)", "$")
+        text = text.replace(r"\[", "$$").replace(r"\]", "$$")
+        return text
 
     def refine_blocks_sync(
         self,

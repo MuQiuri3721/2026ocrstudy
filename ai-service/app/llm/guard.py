@@ -110,10 +110,15 @@ def analyze_with_guard(
     errors: list[str] = []
     last: GuardOutcome | None = None
     for attempt in range(1, max_attempts + 1):
-        if subject:
-            payload = llm.analyze(stem, retrievals, errors if errors else None, subject=subject)
-        else:
-            payload = llm.analyze(stem, retrievals, errors if errors else None)
+        try:
+            if subject:
+                payload = llm.analyze(stem, retrievals, errors if errors else None, subject=subject)
+            else:
+                payload = llm.analyze(stem, retrievals, errors if errors else None)
+        except Exception as exc:
+            last = GuardOutcome(False, False, attempt, [f"模型输出解析或调用失败: {exc}"], 0.0, None, "llm_error")
+            errors = ["请严格输出完整合法的精简 JSON（禁止截断，反斜杠须双写）"]
+            continue
         outcome = run_guard(payload, retrievals, embedder, support_threshold)
         outcome.attempts = attempt
         if outcome.passed:

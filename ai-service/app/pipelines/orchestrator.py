@@ -74,9 +74,10 @@ class OfflinePipeline:
 
         for idx, (page_no, raw_image) in enumerate(raw_pages):
             pre = preprocess(raw_image, do_warp=False)
-            processed_path = self._save_processed_copy(raw_path_str, page_no, pre.processed)
+            # 脱敏副本与送入 OCR/VLM 的页面统一使用 pre.masked，确保页眉姓名/学号不进入识别与外呼 API
+            processed_path = self._save_processed_copy(raw_path_str, page_no, pre.masked)
             page_questions_raw, page_layout, page_vlm = self._ocr_and_structure_page(
-                pre.processed, raw_path_str, page_no, subject
+                pre.masked, raw_path_str, page_no, subject
             )
             if idx == 0:
                 first_layout = page_layout

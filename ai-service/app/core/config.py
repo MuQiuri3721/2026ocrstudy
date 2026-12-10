@@ -29,14 +29,14 @@ class Settings(BaseSettings):
 
     vlm_base_url: str = "https://dashscope.aliyuncs.com/compatible-mode/v1"
     vlm_api_key: str = ""
-    vlm_model: str = "qwen-vl-plus"
-    vlm_timeout_sec: int = 12
+    vlm_model: str = "qwen-vl-ocr"
+    vlm_timeout_sec: int = 15
     vlm_max_crops_per_task: int = 5
 
     llm_base_url: str = "https://dashscope.aliyuncs.com/compatible-mode/v1"
     llm_api_key: str = ""
     llm_model: str = "qwen-plus"
-    llm_timeout_sec: int = 20
+    llm_timeout_sec: int = 30
 
     @property
     def redis_url(self) -> str:

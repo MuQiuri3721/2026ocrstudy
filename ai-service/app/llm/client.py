@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 
 import httpx
 
@@ -52,7 +53,7 @@ class LlmClient:
         payload = {
             "model": self.model,
             "temperature": 0.2,
-            "max_tokens": 800,
+            "max_tokens": 1800,
             "response_format": {"type": "json_object"},
             "messages": [{"role": "user", "content": prompt}],
         }
@@ -91,7 +92,7 @@ class LlmClient:
 
 
 def _parse_llm_json(content: str) -> dict:
-    """容错解析模型返回的 JSON，兼容 ```json ... ``` 代码块包裹。"""
+    """容错解析模型返回的 JSON，兼容 ```json ... ``` 包裹与未转义 LaTeX 反斜杠。"""
     text = (content or "").strip()
     if text.startswith("```"):
         lines = text.splitlines()
@@ -100,11 +101,26 @@ def _parse_llm_json(content: str) -> dict:
         if lines and lines[-1].strip().startswith("```"):
             lines = lines[:-1]
         text = "\n".join(lines).strip()
-    try:
-        return json.loads(text)
-    except json.JSONDecodeError:
-        start = text.find("{")
-        end = text.rfind("}")
-        if start != -1 and end > start:
-            return json.loads(text[start : end + 1])
-        raise
+
+    candidates = [text]
+    start = text.find("{")
+    end = text.rfind("}")
+    if start != -1 and end > start:
+        sub = text[start : end + 1]
+        if sub != text:
+            candidates.append(sub)
+
+    last_err: Exception | None = None
+    for cand in candidates:
+        try:
+            return json.loads(cand)
+        except json.JSONDecodeError as exc:
+            last_err = exc
+            # 修复模型在 JSON 字符串中直接写 \frac / \ln / \Delta 等单反斜杠 LaTeX
+            repaired = re.sub(r'\\(?!["\\/bfnrtu])', r"\\\\", cand)
+            try:
+                return json.loads(repaired)
+            except json.JSONDecodeError as exc2:
+                last_err = exc2
+    assert last_err is not None
+    raise last_err

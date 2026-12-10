@@ -90,6 +90,10 @@ def test_rapidocr_end_to_end_real_exam_image(tmp_path: Path):
     assert (tmp_path / "real_cs408_exam_processed.png").exists()
     # 原图未被修改或删除
     assert exam_img.exists()
+    # 页眉 PII 姓名与学号已由 OpenCV pre.masked 物理遮盖，绝不进入识别题干与外呼
+    all_stems = " ".join(q["stem"] for q in out["result"]["questions"])
+    assert "测试学生" not in all_stems
+    assert "2026408001" not in all_stems
     # 引用 100% 闭合于 cs_408 分片
     for analysis in out["result"]["analyses"]:
         for cite in analysis.get("citations") or []:

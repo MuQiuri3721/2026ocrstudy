@@ -160,6 +160,44 @@ function rawMeta(key: string): string {
 const docKind = computed(() => rawMeta('type'))
 const isMistakeCard = computed(() => docKind.value === 'mistake-card')
 
+/** 元信息与标签按语义上色：批改结果、掌握度、错因一眼可辨 */
+function metaTone(m: { key: string; value: string }): string {
+  if (m.key === 'mark') {
+    if (m.value.includes('错误')) return 'danger'
+    if (m.value.includes('半对')) return 'warn'
+    if (m.value.includes('正确')) return 'ok'
+  }
+  if (m.key === 'error_type') return 'warn'
+  if (m.key === 'mastery') return 'ok'
+  if (m.key === 'type') return 'ink'
+  return 'muted'
+}
+
+function tagTone(tag: string): string {
+  if (tag.startsWith('status/weak')) return 'warn'
+  if (tag.startsWith('status/mastered')) return 'ok'
+  if (tag.startsWith('error/')) return 'danger'
+  if (tag === 'zhiyue/mistake') return 'danger'
+  if (tag === 'zhiyue/kp') return 'ok'
+  if (tag === 'zhiyue/exam') return 'ink'
+  if (tag.startsWith('zhiyue/profile')) return 'warn'
+  return 'muted'
+}
+
+/** 标签只展示最后一段，避免满屏 zhiyue/ 前缀 */
+function shortTag(tag: string): string {
+  return tag.replace(/^(zhiyue|error|status)\//, '')
+}
+
+/** 任务号太长，正文里只留 4 位流水号 */
+function shortMeta(m: { key: string; value: string }): string {
+  if (m.key === 'task_no') {
+    const hit = /^TSK-\d{8}-(\d{4})/.exec(m.value)
+    if (hit) return hit[1]
+  }
+  return m.value
+}
+
 /** 从双链里抽出形如 PHY-MAG-04 的考点编码 */
 const kpCode = computed(() => {
   for (const b of blocks.value) {
@@ -676,14 +714,22 @@ onBeforeUnmount(() => {
               <span class="crumb-title">{{ displayTitle(activeFile.title) }}</span>
             </div>
             <div class="preview-meta num-tabular">
-              <span v-for="m in frontmatter.meta" :key="m.key" class="meta-item">
-                <span class="meta-label">{{ m.label }}</span>{{ m.value }}
+              <span v-for="m in frontmatter.meta" :key="m.key" class="meta-item" :class="`meta-item--${metaTone(m)}`">
+                <span class="meta-label">{{ m.label }}</span>{{ shortMeta(m) }}
               </span>
             </div>
           </div>
 
           <div v-if="frontmatter.tags.length" class="preview-tags">
-            <span v-for="t in frontmatter.tags" :key="t" class="tag-chip">#{{ t }}</span>
+            <span
+              v-for="t in frontmatter.tags"
+              :key="t"
+              class="tag-chip"
+              :class="`tag-chip--${tagTone(t)}`"
+              :title="t"
+            >
+              #{{ shortTag(t) }}
+            </span>
           </div>
 
           <div class="note-actions">
@@ -1255,6 +1301,37 @@ onBeforeUnmount(() => {
   background: var(--bg-surface);
 }
 
+.meta-item--ink {
+  border-color: var(--border-strong);
+  background: var(--bg-surface-inset);
+  color: var(--ink-primary);
+}
+
+.meta-item--danger {
+  border-color: var(--vermilion-border);
+  background: var(--vermilion-soft);
+  color: var(--vermilion);
+}
+
+.meta-item--warn {
+  border-color: var(--amber-border);
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.meta-item--ok {
+  border-color: var(--jade-border);
+  background: var(--jade-soft);
+  color: var(--jade);
+}
+
+.meta-item--danger .meta-label,
+.meta-item--warn .meta-label,
+.meta-item--ok .meta-label {
+  color: inherit;
+  opacity: 0.7;
+}
+
 .meta-label {
   font-size: 10px;
   color: var(--ink-subtle);
@@ -1274,6 +1351,30 @@ onBeforeUnmount(() => {
   border: 1px solid var(--border-hairline);
   background: var(--bg-surface-muted);
   color: var(--ink-muted);
+}
+
+.tag-chip--ink {
+  border-color: var(--border-strong);
+  background: var(--bg-surface-inset);
+  color: var(--ink-secondary);
+}
+
+.tag-chip--danger {
+  border-color: var(--vermilion-border);
+  background: var(--vermilion-soft);
+  color: var(--vermilion);
+}
+
+.tag-chip--warn {
+  border-color: var(--amber-border);
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.tag-chip--ok {
+  border-color: var(--jade-border);
+  background: var(--jade-soft);
+  color: var(--jade);
 }
 
 /* 笔记动作条：读完立刻能练 */
@@ -1372,8 +1473,8 @@ onBeforeUnmount(() => {
 .note-journal__item {
   margin: 0;
   padding: 8px 12px;
-  border-left: 2px solid var(--border-strong);
-  background: var(--bg-surface-muted);
+  border-left: 2px solid var(--amber);
+  background: var(--amber-soft);
   font-size: 13px;
   line-height: 1.85;
   color: var(--ink-secondary);
@@ -1457,6 +1558,16 @@ onBeforeUnmount(() => {
   color: var(--ink-primary);
 }
 
+.md-h2::before {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 12px;
+  margin-right: 7px;
+  vertical-align: -1px;
+  background: var(--ink-primary);
+}
+
 .md-h3 {
   margin: 15px 0 6px;
   font-size: 13.5px;
@@ -1468,7 +1579,7 @@ onBeforeUnmount(() => {
   margin: 0 0 11px;
   font-size: 14px;
   line-height: 2;
-  color: var(--ink-secondary);
+  color: #33322f;
   white-space: pre-line;
   word-break: break-word;
 }
@@ -1481,7 +1592,7 @@ onBeforeUnmount(() => {
 .md-list li {
   font-size: 14px;
   line-height: 1.95;
-  color: var(--ink-secondary);
+  color: #33322f;
   margin-bottom: 4px;
 }
 
@@ -1491,11 +1602,13 @@ onBeforeUnmount(() => {
 
 .md-quote {
   margin: 0 0 12px;
-  padding: 2px 0 2px 12px;
-  border-left: 2.5px solid var(--border-strong);
+  padding: 8px 12px;
+  border-left: 2.5px solid var(--ink-primary);
+  border-radius: 0 8px 8px 0;
+  background: var(--bg-surface-muted);
   font-size: 12.5px;
   line-height: 1.9;
-  color: var(--ink-muted);
+  color: var(--ink-secondary);
   white-space: pre-line;
 }
 
@@ -1506,12 +1619,24 @@ onBeforeUnmount(() => {
   background: var(--bg-surface-muted);
 }
 
+.md-callout--info {
+  border-left-color: var(--ink-primary);
+  background: var(--bg-surface-muted);
+}
+
 .md-callout--tip {
   border-left-color: var(--jade);
+  background: var(--jade-soft);
 }
 
 .md-callout--warning {
   border-left-color: var(--amber);
+  background: var(--amber-soft);
+}
+
+.md-callout--note {
+  border-left-color: var(--border-strong);
+  background: var(--bg-surface-muted);
 }
 
 .md-callout__title {

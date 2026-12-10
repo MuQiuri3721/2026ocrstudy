@@ -10,6 +10,18 @@ function shortLabel(value: string): string {
   const m = /^TSK-\d{8}-(\d{4})-(.+)$/.exec(value)
   return m ? `${m[1]} · ${m[2]}` : value
 }
+
+/**
+ * 按双链指向的对象类型上色，让阅读时能一眼分清
+ * 「考点 / 试卷归档 / 错题卡 / 画像地图」，而不是满屏同色灰块。
+ */
+function linkKind(value: string): string {
+  if (/(学习地图|画像|攻坚处方)/.test(value)) return 'map'
+  if (/^TSK-\d{8}-\d{4}-试卷归档/.test(value)) return 'exam'
+  if (/^TSK-\d{8}-\d{4}-\d+/.test(value)) return 'mistake'
+  if (/^[A-Z]{2,4}-[A-Z0-9]{2,6}-\d{2}/.test(value)) return 'kp'
+  return 'plain'
+}
 </script>
 
 <template>
@@ -18,6 +30,7 @@ function shortLabel(value: string): string {
       v-if="seg.type === 'wikilink'"
       type="button"
       class="md-wikilink"
+      :class="`md-wikilink--${linkKind(seg.value)}`"
       :title="seg.value"
       @click="emit('wikilink', seg.value)"
     >
@@ -35,19 +48,78 @@ function shortLabel(value: string): string {
   display: inline;
   padding: 1px 6px;
   margin: 0 1px;
-  border: none;
+  border: 1px solid transparent;
   border-radius: 6px;
-  background: var(--bg-surface-muted);
-  color: var(--ink-primary);
   font-family: var(--font-mono);
   font-size: 0.88em;
   cursor: pointer;
   box-decoration-break: clone;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
 }
 
-.md-wikilink:hover {
+/* 未识别的普通双链：保持中性，不抢正文注意力 */
+.md-wikilink--plain {
+  border-color: var(--border-hairline);
+  background: var(--bg-surface-muted);
+  color: var(--ink-secondary);
+}
+
+.md-wikilink--plain:hover {
+  border-color: var(--ink-primary);
   background: var(--ink-primary);
   color: var(--ink-inverse);
+}
+
+/* 考点：墨绿 */
+.md-wikilink--kp {
+  border-color: var(--jade-border);
+  background: var(--jade-soft);
+  color: var(--jade);
+}
+
+.md-wikilink--kp:hover {
+  border-color: var(--jade);
+  background: var(--jade);
+  color: #ffffff;
+}
+
+/* 试卷归档：墨黑 */
+.md-wikilink--exam {
+  border-color: var(--border-strong);
+  background: var(--bg-surface-inset);
+  color: var(--ink-primary);
+}
+
+.md-wikilink--exam:hover {
+  border-color: var(--ink-primary);
+  background: var(--ink-primary);
+  color: var(--ink-inverse);
+}
+
+/* 错题卡：朱红 */
+.md-wikilink--mistake {
+  border-color: var(--vermilion-border);
+  background: var(--vermilion-soft);
+  color: var(--vermilion);
+}
+
+.md-wikilink--mistake:hover {
+  border-color: var(--vermilion);
+  background: var(--vermilion);
+  color: #ffffff;
+}
+
+/* 画像 / 学习地图：琥珀 */
+.md-wikilink--map {
+  border-color: var(--amber-border);
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.md-wikilink--map:hover {
+  border-color: var(--amber);
+  background: var(--amber);
+  color: #ffffff;
 }
 
 .md-strong {
@@ -57,10 +129,15 @@ function shortLabel(value: string): string {
 
 .md-code {
   padding: 1px 5px;
-  border-radius: 4px;
-  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-hairline);
+  border-radius: 5px;
+  background: #f7f6f2;
   font-family: var(--font-mono);
   font-size: 0.86em;
-  color: var(--ink-secondary);
+  color: #3f3e3a;
+}
+
+.md-math {
+  color: var(--ink-primary);
 }
 </style>

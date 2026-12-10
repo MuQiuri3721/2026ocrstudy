@@ -5,6 +5,7 @@ import logging
 import threading
 import time
 from dataclasses import dataclass, field
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Callable, Protocol
 
@@ -268,6 +269,229 @@ class RapidOcrAdapter:
         return parse_rapidocr_raw(raw_items, page_no=page_no)
 
 
+_PADDLE_OCR_LOCK = threading.Lock()
+_PADDLE_OCR_ENGINE: Any = None
+_PADDLE_OCR_KEY: tuple[str, ...] = ("", "", "")
+
+
+def _build_paddleocr_engine(
+    lang: str,
+    device: str,
+    version: str,
+    det_model: str = "",
+    rec_model: str = "",
+    enable_mkldnn: bool = False,
+) -> Any:
+    from paddleocr import PaddleOCR
+
+    base: dict[str, Any] = {
+        "use_doc_orientation_classify": False,
+        "use_doc_unwarping": False,
+        "use_textline_orientation": False,
+        # Windows + PP-OCRv5 在 oneDNN 下会触发 PIR 属性转换崩溃，默认关掉最稳
+        "enable_mkldnn": enable_mkldnn,
+    }
+    if det_model and rec_model:
+        base["text_detection_model_name"] = det_model
+        base["text_recognition_model_name"] = rec_model
+    else:
+        base["lang"] = lang
+        if version:
+            base["ocr_version"] = version
+
+    kwargs = dict(base)
+    if device:
+        kwargs["device"] = device
+    try:
+        return PaddleOCR(**kwargs)
+    except (TypeError, ValueError) as exc:
+        logger.debug("PaddleOCR 高级参数不可用，继续降级: %s", exc)
+    try:
+        # 3.x 早期版本可能不认识 device
+        return PaddleOCR(**base)
+    except (TypeError, ValueError) as exc:
+        # 2.x 不认识文档方向、enable_mkldnn 与模型名参数
+        logger.warning("PaddleOCR 版本较旧，退回 lang=%s 默认模型: %s", lang, exc)
+        return PaddleOCR(lang=lang)
+
+
+def _get_paddleocr_engine(
+    lang: str = "ch",
+    device: str = "cpu",
+    version: str = "PP-OCRv5",
+    det_model: str = "PP-OCRv5_mobile_det",
+    rec_model: str = "PP-OCRv5_mobile_rec",
+    enable_mkldnn: bool = False,
+) -> Any:
+    global _PADDLE_OCR_ENGINE, _PADDLE_OCR_KEY
+    key = (lang, device, version, det_model, rec_model, str(enable_mkldnn))
+    if _PADDLE_OCR_ENGINE is None or _PADDLE_OCR_KEY != key:
+        with _PADDLE_OCR_LOCK:
+            if _PADDLE_OCR_ENGINE is None or _PADDLE_OCR_KEY != key:
+                _PADDLE_OCR_ENGINE = _build_paddleocr_engine(
+                    lang, device, version, det_model, rec_model, enable_mkldnn)
+                _PADDLE_OCR_KEY = key
+    return _PADDLE_OCR_ENGINE
+
+
+@lru_cache(maxsize=1)
+def is_paddleocr_available() -> bool:
+    """PaddleOCR 与推理后端都装好才算可用，避免只装了壳却无法建引擎。"""
+    try:
+        import paddle  # noqa: F401
+        import paddleocr  # noqa: F401
+        return True
+    except Exception:
+        return False
+
+
+def _as_list(value: Any) -> list:
+    if value is None:
+        return []
+    if isinstance(value, (list, tuple)):
+        return list(value)
+    if hasattr(value, "tolist"):
+        converted = value.tolist()
+        return converted if isinstance(converted, list) else [converted]
+    return []
+
+
+def _paddle_box(poly: Any) -> tuple[float, float, float, float]:
+    points = _as_list(poly)
+    if not points:
+        return 0.0, 0.0, 0.0, 0.0
+    if isinstance(points[0], (int, float)) and len(points) >= 4:
+        x1, y1, x2, y2 = (float(v) for v in points[:4])
+        return min(x1, x2), min(y1, y2), max(x1, x2), max(y1, y2)
+    xs: list[float] = []
+    ys: list[float] = []
+    for point in points:
+        pair = _as_list(point)
+        if len(pair) >= 2:
+            xs.append(float(pair[0]))
+            ys.append(float(pair[1]))
+    if not xs:
+        return 0.0, 0.0, 0.0, 0.0
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def _paddle_res_blocks(res: dict, page_no: int) -> list[OcrBlock]:
+    texts = _as_list(res.get("rec_texts"))
+    scores = _as_list(res.get("rec_scores"))
+    polys = _as_list(res.get("rec_polys")) or _as_list(res.get("rec_boxes")) or _as_list(res.get("dt_polys"))
+    blocks: list[OcrBlock] = []
+    for index, raw_text in enumerate(texts):
+        text = str(raw_text).strip()
+        if not text:
+            continue
+        score = float(scores[index]) if index < len(scores) else 0.9
+        bbox = _paddle_box(polys[index]) if index < len(polys) else (0.0, 0.0, 0.0, 0.0)
+        blocks.append(
+            OcrBlock(
+                text=text,
+                bbox=bbox,
+                confidence=round(max(0.0, min(1.0, score)), 4),
+                page_no=page_no,
+            )
+        )
+    return blocks
+
+
+def _looks_like_legacy_page(node: list | tuple) -> bool:
+    for entry in node:
+        if (
+            isinstance(entry, (list, tuple))
+            and len(entry) >= 2
+            and isinstance(entry[1], (list, tuple))
+            and len(entry[1]) >= 2
+            and isinstance(entry[1][0], str)
+        ):
+            return True
+    return False
+
+
+def parse_paddleocr_result(raw: Any, page_no: int = 1) -> OcrResult:
+    """兼容 PaddleOCR 3.x（predict 结果对象）与 2.x（ocr 嵌套列表）两种输出。"""
+    blocks: list[OcrBlock] = []
+
+    def walk(node: Any) -> None:
+        if node is None:
+            return
+        payload = getattr(node, "json", None)
+        if isinstance(payload, dict):
+            res = payload.get("res")
+            blocks.extend(_paddle_res_blocks(res if isinstance(res, dict) else payload, page_no))
+            return
+        if isinstance(node, dict):
+            res = node.get("res")
+            if isinstance(res, dict) and "rec_texts" in res:
+                blocks.extend(_paddle_res_blocks(res, page_no))
+            elif "rec_texts" in node:
+                blocks.extend(_paddle_res_blocks(node, page_no))
+            return
+        if isinstance(node, (list, tuple)):
+            if _looks_like_legacy_page(node):
+                for entry in node:
+                    if not (isinstance(entry, (list, tuple)) and len(entry) >= 2):
+                        continue
+                    pair = entry[1]
+                    if not (isinstance(pair, (list, tuple)) and len(pair) >= 2):
+                        continue
+                    text = str(pair[0]).strip()
+                    if not text:
+                        continue
+                    blocks.append(
+                        OcrBlock(
+                            text=text,
+                            bbox=_paddle_box(entry[0]),
+                            confidence=round(max(0.0, min(1.0, float(pair[1]))), 4),
+                            page_no=page_no,
+                        )
+                    )
+                return
+            for child in node:
+                walk(child)
+
+    if raw is not None and not isinstance(raw, (dict, list, tuple)):
+        try:
+            raw = list(raw)
+        except TypeError:
+            pass
+    walk(raw)
+    return OcrResult(provider="paddleocr", blocks=blocks)
+
+
+class PaddleOcrAdapter:
+    """本地 PaddleOCR（Apache-2.0，默认 PP-OCRv5）：中文试卷、复杂版式与竖排场景覆盖更广。"""
+
+    name = "paddleocr"
+
+    def __init__(self, engine_factory: Callable[[], Any] | None = None) -> None:
+        self._engine_factory = engine_factory or (lambda: _get_paddleocr_engine())
+
+    def parse(self, image_path: str) -> OcrResult:
+        path = Path(image_path)
+        if not path.exists():
+            return OcrResult(provider=self.name, blocks=[])
+        data = np.fromfile(str(path), dtype=np.uint8)
+        image = cv2.imdecode(data, cv2.IMREAD_COLOR)
+        if image is None:
+            return OcrResult(provider=self.name, blocks=[])
+        return self.parse_image(image, page_no=1)
+
+    def parse_image(self, image: np.ndarray, page_no: int = 1) -> OcrResult:
+        engine = self._engine_factory()
+        raw: Any
+        if hasattr(engine, "predict"):
+            try:
+                raw = engine.predict(input=image)
+            except TypeError:
+                raw = engine.predict(image)
+        else:
+            raw = engine.ocr(image, cls=True)
+        return parse_paddleocr_result(raw, page_no=page_no)
+
+
 def _read_image_b64(image_or_path: str | np.ndarray) -> str:
     if isinstance(image_or_path, np.ndarray):
         ok, buf = cv2.imencode(".png", image_or_path)
@@ -355,7 +579,24 @@ def make_umi_ocr_requester(
     return _request
 
 
-PROVIDERS = ("rapidocr", "baidu_paper", "baidu_general", "umi_ocr", "mock_demo", "auto")
+PROVIDERS = ("paddleocr", "rapidocr", "baidu_paper", "baidu_general", "umi_ocr", "mock_demo", "auto")
+
+
+def _local_adapter(
+    lang: str = "ch",
+    device: str = "cpu",
+    version: str = "PP-OCRv5",
+    det_model: str = "PP-OCRv5_mobile_det",
+    rec_model: str = "PP-OCRv5_mobile_rec",
+    enable_mkldnn: bool = False,
+) -> PaperParserAdapter:
+    """本地引擎优先 PaddleOCR（PP-OCRv5），未安装则退回 RapidOCR。"""
+    if is_paddleocr_available():
+        return PaddleOcrAdapter(lambda: _get_paddleocr_engine(
+            lang, device, version, det_model, rec_model, enable_mkldnn))
+    if is_rapidocr_available():
+        return RapidOcrAdapter()
+    return MockDemoAdapter()
 
 
 def get_adapter(name: str, request: Callable[[str], dict] | None = None) -> PaperParserAdapter:
@@ -363,6 +604,8 @@ def get_adapter(name: str, request: Callable[[str], dict] | None = None) -> Pape
         return MockDemoAdapter()
     if name == "rapidocr":
         return RapidOcrAdapter()
+    if name == "paddleocr":
+        return PaddleOcrAdapter()
     if name in {"baidu_paper", "baidu_general", "umi_ocr"}:
         if request is None:
             raise ValueError(f"provider {name} requires a request callable")
@@ -377,38 +620,56 @@ def build_configured_adapter(
     baidu_secret_key: str = "",
     umi_base_url: str = "",
     timeout: float = 10.0,
+    paddleocr_lang: str = "ch",
+    paddleocr_device: str = "cpu",
+    paddleocr_version: str = "PP-OCRv5",
+    paddleocr_det_model: str = "PP-OCRv5_mobile_det",
+    paddleocr_rec_model: str = "PP-OCRv5_mobile_rec",
+    paddleocr_enable_mkldnn: bool = False,
 ) -> PaperParserAdapter:
-    """按运行期环境变量构建真实 OCR 适配器，缺少密钥时优雅回退。"""
+    """按运行期环境变量构建真实 OCR 适配器，缺少密钥或依赖时优雅回退。"""
     name = (provider or "mock_demo").strip().lower()
     if name == "mock":
         name = "mock_demo"
+
+    def local() -> PaperParserAdapter:
+        return _local_adapter(
+            paddleocr_lang, paddleocr_device, paddleocr_version,
+            paddleocr_det_model, paddleocr_rec_model, paddleocr_enable_mkldnn,
+        )
 
     if name == "auto":
         if baidu_api_key and baidu_secret_key:
             name = "baidu_paper"
         elif umi_base_url:
             name = "umi_ocr"
-        elif is_rapidocr_available():
-            name = "rapidocr"
         else:
-            name = "mock_demo"
+            return local()
+
+    if name == "paddleocr":
+        if is_paddleocr_available():
+            return PaddleOcrAdapter(lambda: _get_paddleocr_engine(
+                paddleocr_lang, paddleocr_device, paddleocr_version,
+                paddleocr_det_model, paddleocr_rec_model, paddleocr_enable_mkldnn))
+        logger.warning("paddleocr / paddlepaddle 未安装，回退本地可用引擎")
+        return local()
 
     if name == "rapidocr":
         if is_rapidocr_available():
             return RapidOcrAdapter()
-        logger.warning("rapidocr-onnxruntime 未安装，自动降级至 mock_demo")
-        return MockDemoAdapter()
+        logger.warning("rapidocr-onnxruntime 未安装，自动降级至本地可用引擎")
+        return local()
 
     if name in {"baidu_paper", "baidu_general"}:
         if baidu_api_key and baidu_secret_key:
             return HttpAdapter(name, make_baidu_requester(name, baidu_api_key, baidu_secret_key, timeout=timeout))
         logger.warning("%s 未配置 BAIDU_OCR_API_KEY / SECRET_KEY，回退本地可用引擎", name)
-        return RapidOcrAdapter() if is_rapidocr_available() else MockDemoAdapter()
+        return local()
 
     if name == "umi_ocr":
         if umi_base_url:
             return HttpAdapter(name, make_umi_ocr_requester(umi_base_url, timeout=timeout))
         logger.warning("umi_ocr 未配置 UMI_OCR_BASE_URL，回退本地可用引擎")
-        return RapidOcrAdapter() if is_rapidocr_available() else MockDemoAdapter()
+        return local()
 
     return MockDemoAdapter()

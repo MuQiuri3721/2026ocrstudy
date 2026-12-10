@@ -1,0 +1,16 @@
+# 可选本地 OCR：PaddleOCR 3.x（默认 PP-OCRv5，Apache-2.0）
+# 适用场景：中文试卷、复杂版式、竖排/手写、公式与表格混排；首次运行会自动下载官方推理模型。
+# 安装（会连带安装 paddlepaddle、paddlex 等约 1 GB 依赖，建议单独评估磁盘与内存）：
+#   .\.venv\Scripts\python.exe -m pip install -r requirements-ocr-paddle.txt
+# 启用：
+#   $env:OCR_PROVIDER='paddleocr'
+#   $env:PADDLEOCR_LANG='ch'
+#   $env:PADDLEOCR_DEVICE='cpu'
+#   $env:PADDLEOCR_VERSION='PP-OCRv5'
+#   $env:PADDLEOCR_DET_MODEL='PP-OCRv5_mobile_det'
+#   $env:PADDLEOCR_REC_MODEL='PP-OCRv5_mobile_rec'
+#   $env:PADDLEOCR_ENABLE_MKLDNN='false'   # Windows CPU 必须关闭，否则 PP-OCRv5 可能触发 oneDNN/PIR 崩溃
+# 若要接入 PaddleOCR-VL / PP-StructureV3，建议独立部署推理服务，再通过 VLM/HTTP 适配层接入，
+# 不与本进程内 PP-OCRv5 文本管线混用，避免 GPU 与内存互相抢占。
+paddlepaddle>=3.0,<4.0
+paddleocr>=3.3,<4.0

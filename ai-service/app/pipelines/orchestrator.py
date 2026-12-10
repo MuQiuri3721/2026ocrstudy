@@ -450,6 +450,12 @@ def _build_default() -> OfflinePipeline:
         baidu_secret_key=settings.baidu_ocr_secret_key,
         umi_base_url=settings.umi_ocr_base_url,
         timeout=settings.ocr_timeout_sec,
+        paddleocr_lang=settings.paddleocr_lang,
+        paddleocr_device=settings.paddleocr_device,
+        paddleocr_version=settings.paddleocr_version,
+        paddleocr_det_model=settings.paddleocr_det_model,
+        paddleocr_rec_model=settings.paddleocr_rec_model,
+        paddleocr_enable_mkldnn=settings.paddleocr_enable_mkldnn,
     )
     vlm = OpenAIVisionVlmClient(
         base_url=settings.vlm_base_url,

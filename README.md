@@ -15,8 +15,10 @@ zhiyue-qisi/
 ├─ ai-service/          FastAPI + Celery（vision / agent 双队列，OpenCV + FAISS + 三层引用校验）
 ├─ data/                24 学科分片（subjects/<code>/{taxonomy,chunks,index}）与 K-12 全量导入源
 ├─ deploy/              MySQL 20 表 DDL（init.sql）、seed_demo.sql、seed_knowledge_full.sql（全量知识图谱）、Docker Compose（完整版 / 8GB Lite）、Nginx
-└─ docs/                OpenAPI 3.0 契约、评测报告、3 分钟演示脚本、代码卫生审计与开源协议归档
+└─ docs/                OpenAPI 3.0 契约、评测报告、3 分钟演示脚本、代码卫生审计、开源协议归档与规划文档（docs/planning）
 ```
+
+> 项目计划书与答辩材料统一放在 [`docs/planning/`](docs/planning)：含 `04-项目计划书`、`05-开发计划书`、`06-技术栈与架构说明`、`07-技术实现风险清单`、`知阅启思-项目制作计划书`（Markdown + Word）、答辩 PPT 与逐页演练稿（Markdown + Word）。
 
 ---
 
@@ -67,18 +69,24 @@ npm run dev
 
 访问 `http://localhost:5173`，支持**离线演示模式**与**实时后端 API（`/api`）**一键切换；实时演示账号：`demo` / `demo1234`。
 
-### 2. AI 服务本地启动（支持离线 RapidOCR 真识卷 + 一键接真实 VLM/LLM）
+### 2. AI 服务本地启动（支持离线 PaddleOCR / RapidOCR 真识卷 + 一键接真实 VLM/LLM）
 
 ```powershell
 cd ai-service
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 
+# 可选：需要更强的中文复杂版式能力时，再装本地 PaddleOCR（默认 PP-OCRv5）
+# 依赖约 1 GB，未安装时 OCR_PROVIDER=paddleocr 会自动回退 RapidOCR
+# Windows CPU 默认使用 mobile 双模型并关闭 oneDNN（PADDLEOCR_ENABLE_MKLDNN=false）
+.\.venv\Scripts\python.exe -m pip install -r requirements-ocr-paddle.txt
+
 # 方式 2A：单进程 Inline 模式（零 Redis，推荐本地真卷实测）
-# 在 ai-service/.env 中配置 OCR_PROVIDER=rapidocr（离线免费真识别）
+# 在 ai-service/.env 中配置 OCR_PROVIDER=rapidocr（默认，离线免费）或 paddleocr（PP-OCRv5）
 # 并按需填入 VLM_API_KEY / LLM_API_KEY（推荐阿里云百炼 1 个 Key 同时跑 qwen-vl-plus + qwen-plus）
 $env:INLINE_EXEC_MODE='true'
 $env:OCR_PROVIDER='rapidocr'
+# PaddleOCR 可选参数：PADDLEOCR_LANG=ch、PADDLEOCR_DEVICE=cpu、PADDLEOCR_VERSION=PP-OCRv5
 # 默认自动发现仓库内置的 bge-small-zh-v1.5 ONNX（512 维，CLS pooling）
 # 也可用环境变量覆盖模型路径；文件缺失或加载失败时降级为 2048 维确定性哈希向量
 # $env:EMBEDDING_MODEL_PATH='D:\models\bge-small-zh\model.onnx'
@@ -89,6 +97,8 @@ $env:OCR_PROVIDER='rapidocr'
 $env:REDIS_HOST='localhost'
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --port 8000
 ```
+
+> OCR 引擎选择：`paddleocr`（PP-OCRv5，默认 mobile 双模型 + 关闭 oneDNN，中文复杂版式 / 竖排 / 手写更强）、`rapidocr`（PP-OCRv4 ONNX，轻量默认）、`baidu_paper` / `baidu_general`（云端高精度）、`umi_ocr`（本机服务）、`mock_demo`（无依赖演示）。`auto` 按「百度云 → Umi-OCR → PaddleOCR → RapidOCR → mock」顺序回退。PaddleOCR-VL 与 PP-StructureV3 建议独立部署推理服务后经 VLM/HTTP 适配层接入，不与进程内 PP-OCRv5 文本管线混跑。
 
 另开终端启动 Celery Worker（Windows 须使用 `--pool=solo`）：
 
@@ -179,7 +189,7 @@ docker compose -f docker-compose.lite.yml config --quiet
 - **多学科跨进程闭环**：`physics_high` 与 `cs_408` 真实拉起 Java + Python，16/16 步 PASS；题目知识点与引用 chunk_code 全部归属对应学科分片，Markdown 导出 5,060 / 4,673 字节。
 - **安全与性能压测**：MyBatis-Plus 14 表 `user_id` 白名单隔离跨用户越权全部返回 `404`；伪装 `.exe` 改后缀 `.jpg` 文件 100% 拦截；5 线程并发创建严格幂等；并发读接口实测 `P50 11 ms` / `P95 19–24 ms`。
 - **最终全链路验收**：`scripts/final_acceptance.py` 真实拉起 Java demo + FastAPI，**28/28 项 PASS**（24 学科配置、全量卡片回跳、知识点与先修图、画像、打卡、星图、Vault 同步、批注回流、多轮苏格拉底、学科对话双模式与引用闭合、真批改、自适应组卷、完整试卷流水线、Anki `.apkg`、PDF 复习卷、多卷成长对比、90 天热力图、AI 冲刺教练），报告见 [docs/FINAL_ACCEPTANCE_REPORT.md](docs/FINAL_ACCEPTANCE_REPORT.md)；浏览器真实登录 E2E（demo 账号 + H2/8080 + Vite/5173）实测通过：24 个知识包、`/task/4` 引用抽屉回跳知识卡、`/profile` 五维画像与 Obsidian 均正常。
-- **测试基线**：后端 97 项、AI 服务 134 项，合计 **231 项全绿**；覆盖率门禁 Java JaCoCo **LINE 86.43% / BRANCH 35.45%**、AI pytest-cov **88.36%** 全部达标；代码卫生审计 **257 个文件**，待办标记、修复标记、硬编码密钥均为 0。
+- **测试基线**：后端 97 项、AI 服务 145 项，合计 **242 项全绿**；覆盖率门禁 Java JaCoCo **LINE 86.43% / BRANCH 35.45%**、AI pytest-cov **88.30%** 全部达标；代码卫生审计 **258 个文件**，待办标记、修复标记、硬编码密钥均为 0。
 - **Docker 整栈**：上一轮清空卷实测 7 容器 Up、MySQL/Redis healthy、demo 账号与 4 份演示试卷、Anki/PDF/热力图全部 200；本轮已把 24 科 subject_config、4,327 知识点、6,269 先修边、38,954 卡片接入 `init + 02/03` 初始化脚本，并配置真实 qwen-plus / qwen-vl-ocr / rapidocr（Docker 引擎当前未启动，整栈 24 科复验待补）。
 
 ### Wave 6 深度创新闭环

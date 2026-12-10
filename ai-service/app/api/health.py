@@ -38,4 +38,17 @@ def health() -> dict:
 
 @router.get("/health/ready")
 def ready() -> dict:
-    return {"ready": True, "dataDir": settings.data_dir, "ocrProvider": settings.ocr_provider}
+    # 延迟导入：健康检查不需要加载 OCR 引擎，只报告依赖是否就绪
+    from app.pipelines.ocr_adapter import is_paddleocr_available, is_rapidocr_available
+
+    return {
+        "ready": True,
+        "dataDir": settings.data_dir,
+        "ocrProvider": settings.ocr_provider,
+        "ocrAvailable": {
+            "paddleocr": is_paddleocr_available(),
+            "rapidocr": is_rapidocr_available(),
+            "baidu": bool(settings.baidu_ocr_api_key and settings.baidu_ocr_secret_key),
+            "umiOcr": bool(settings.umi_ocr_base_url),
+        },
+    }

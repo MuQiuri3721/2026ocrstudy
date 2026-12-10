@@ -11,6 +11,7 @@ PACKAGES = [
     "fastapi", "uvicorn", "celery", "redis", "pydantic", "pydantic-settings",
     "httpx", "numpy", "opencv-python-headless", "pypdfium2", "pypdf", "pillow",
     "onnxruntime", "faiss-cpu", "tokenizers", "pytest", "packaging", "rapidocr-onnxruntime",
+    "paddleocr", "paddlepaddle",
 ]
 
 MANUAL = [
@@ -18,6 +19,8 @@ MANUAL = [
     ("MyBatis-Plus", "3.5.7", "Apache-2.0", "https://github.com/baomidou/mybatis-plus"),
     ("JJWT", "0.12.6", "Apache-2.0", "https://github.com/jwtk/jjwt"),
     ("PDFBox", "3.0.2", "Apache-2.0", "https://github.com/apache/pdfbox"),
+    ("sqlite-jdbc", "3.46.0.0", "Apache-2.0", "https://github.com/xerial/sqlite-jdbc"),
+    ("ZXing Core", "3.5.3", "Apache-2.0", "https://github.com/zxing/zxing"),
     ("metadata-extractor", "2.19.0", "Apache-2.0", "https://github.com/drewnoakes/metadata-extractor"),
     ("H2 Database", "2.x", "MPL-2.0 / EPL-1.0", "https://github.com/h2database/h2database"),
     ("Vue", "3.4.x", "MIT", "https://github.com/vuejs/core"),
@@ -28,6 +31,9 @@ MANUAL = [
     ("Vue Router", "4.4.x", "MIT", "https://github.com/vuejs/router"),
     ("Vite", "5.4.x", "MIT", "https://github.com/vitejs/vite"),
     ("cn-math-taxonomy", "v2026.11.27", "CC BY-NC 4.0", "https://github.com/xiaoyang111222/cn-math-taxonomy"),
+    ("bge-small-zh-v1.5 (ONNX)", "v1.5", "MIT", "https://www.modelscope.cn/models/BAAI/bge-small-zh-v1.5"),
+    ("PaddleOCR（可选 OCR）", "3.x", "Apache-2.0", "https://github.com/PaddlePaddle/PaddleOCR"),
+    ("PaddlePaddle（可选 OCR 推理）", "3.x", "Apache-2.0", "https://github.com/PaddlePaddle/Paddle"),
 ]
 
 
@@ -67,6 +73,7 @@ def main() -> None:
         "",
         "## 合规说明",
         "",
+        "- 内置向量模型 `ai-service/models/bge-small-zh-v1.5/model.onnx` 来自 BAAI，MIT 许可，允许随项目分发与商用。",
         "- 运行时 Python / Java 依赖均为 MIT、Apache-2.0、BSD 或 MPL 等商业友好协议。",
         "- `cn-math-taxonomy` 为 CC BY-NC 4.0：比赛阶段署名使用，商业交付前须替换自建语料或取得授权。",
         "- 项目未引入 GPL-3.0（MaxKB）与 AGPL-3.0（PyMuPDF）组件。",

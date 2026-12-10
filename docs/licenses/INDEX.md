@@ -23,6 +23,8 @@ Java 与前端依赖以官方仓库许可证为准，构建时未修改其许可
 | pytest | 8.3.4 | MIT | pypi_pytest.txt |
 | packaging | 24.2 | 见归档文本 | pypi_packaging.txt |
 | rapidocr-onnxruntime | 1.4.4 | Apache-2.0 | 未随包提供 |
+| paddleocr | - | 未安装 | 未归档 |
+| paddlepaddle | - | 未安装 | 未归档 |
 
 ## 手工登记（Java / 前端 / 数据集）
 
@@ -45,6 +47,8 @@ Java 与前端依赖以官方仓库许可证为准，构建时未修改其许可
 | Vite | 5.4.x | MIT | https://github.com/vitejs/vite |
 | cn-math-taxonomy | v2026.11.27 | CC BY-NC 4.0 | https://github.com/xiaoyang111222/cn-math-taxonomy |
 | bge-small-zh-v1.5 (ONNX) | v1.5 | MIT | https://www.modelscope.cn/models/BAAI/bge-small-zh-v1.5 |
+| PaddleOCR（可选 OCR） | 3.x | Apache-2.0 | https://github.com/PaddlePaddle/PaddleOCR |
+| PaddlePaddle（可选 OCR 推理） | 3.x | Apache-2.0 | https://github.com/PaddlePaddle/Paddle |
 
 ## 合规说明
 

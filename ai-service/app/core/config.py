@@ -29,6 +29,12 @@ class Settings(BaseSettings):
     baidu_ocr_secret_key: str = ""
     umi_ocr_base_url: str = ""
     ocr_timeout_sec: int = 10
+    paddleocr_lang: str = "ch"
+    paddleocr_device: str = "cpu"
+    paddleocr_version: str = "PP-OCRv5"
+    paddleocr_det_model: str = "PP-OCRv5_mobile_det"
+    paddleocr_rec_model: str = "PP-OCRv5_mobile_rec"
+    paddleocr_enable_mkldnn: bool = False
 
     vlm_base_url: str = "https://dashscope.aliyuncs.com/compatible-mode/v1"
     vlm_api_key: str = ""

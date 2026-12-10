@@ -24,7 +24,7 @@ from app.rag.retriever import MultiSubjectRetriever  # noqa: E402
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SUBJECTS_ROOT = PROJECT_ROOT / "data" / "knowledge" / "subjects"
-CHAPTER_SIX = "## 六、多学科分片知识库实测（初中/高中/大学 7 科）"
+CHAPTER_SIX = "## 六、多学科分片知识库实测（小学/初中/高中/大学 24 科）"
 SUBJECT_ORDER = [
     "math_junior",
     "math_high",
@@ -137,7 +137,7 @@ def build_chapter_six(rows: list[dict], rounds: int) -> str:
         CHAPTER_SIX,
         "",
         f"> 生成时间：{datetime.now().isoformat(timespec='seconds')}",
-        f"> 数据源：`data/knowledge/subjects/registry.json`（7 个示范学科包）",
+        f"> 数据源：`data/knowledge/subjects/registry.json`（{len(rows)} 个学科包）",
         f"> 复现命令：`python ai-service/scripts/bench_faiss.py --multi-subject --report docs/EVAL_REPORT.md`",
         "",
         f"每科以卡片正文前 20 条循环预热，随后执行 {rounds} 轮 FAISS 召回与 BM25 混合检索（Top-5）。",
@@ -168,7 +168,7 @@ def build_chapter_six(rows: list[dict], rounds: int) -> str:
         )
     lines.extend([
         "",
-        f"- 7 包合计 **{total_points} 知识点 / {total_chunks} 张知识卡片**，"
+        f"- {len(rows)} 包合计 **{total_points} 知识点 / {total_chunks} 张知识卡片**，"
         f"FAISS 索引文件合计 {_mb(total_index)} MB。",
         f"- 单科 FAISS 召回 P95 最大 {max_p95:.4f} ms，全部低于 2 ms 验收线；"
         f"混合检索 P95 最大 {max_hybrid_p95:.4f} ms，仍满足实时检索要求。",
@@ -192,8 +192,18 @@ def upsert_chapter(text: str, section: str) -> str:
     return text.rstrip() + "\n\n" + section
 
 
+def registry_subject_order() -> list[str]:
+    registry_path = SUBJECTS_ROOT / "registry.json"
+    if registry_path.exists():
+        registry = json.loads(registry_path.read_text(encoding="utf-8"))
+        codes = [entry["code"] for entry in registry.get("subjects", [])]
+        if codes:
+            return codes
+    return SUBJECT_ORDER
+
+
 def run_multi_subject(rounds: int, report: Path | None) -> None:
-    rows = [measure_subject(code, rounds) for code in SUBJECT_ORDER]
+    rows = [measure_subject(code, rounds) for code in registry_subject_order()]
     for row in rows:
         print(
             f"SUBJECT {row['subject']} embedder={row['embedder']} dim={row['dim']} "

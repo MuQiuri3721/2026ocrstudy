@@ -2,8 +2,8 @@
 
 > 面向软件创新大赛专家评委的 24 个深度问答。
 > 数据截止：2026-12-10 18:58（所有数字均来自本仓库脚本实跑，可复现）。
-> 当前自动化基线：后端 95 项、AI 服务 124 项，合计 219 项测试全绿；覆盖率门禁 Java LINE 86.43% / BRANCH 35.45%、AI 87.87%；OpenAPI 49 条路径 / 52 个操作。
-> 平台定位：全学段·多学科通用课程文档智能研学平台（内置初中 / 高中 / 大学 7 大示范包，支持一键导入 K-12 全 11 科 4,234 知识点）。
+> 当前自动化基线：后端 95 项、AI 服务 124 项，合计 219 项测试全绿；覆盖率门禁 Java LINE 86.43% / BRANCH 35.45%、AI 87.94%；OpenAPI 49 条路径 / 52 个操作。
+> 平台定位：全学段·多学科通用课程文档智能研学平台（内置小学 / 初中 / 高中 / 大学 24 个学科包，4,327 知识点；演示库默认启用 7 科）。
 
 ## Q1. 为什么采用 Java SpringBoot + Python FastAPI 跨进程 HTTP + HMAC，而不是同进程或 JNI？
 
@@ -30,7 +30,7 @@
 **结论：** 每个组件都设置硬上限，且不把大模型搬进本机。
 
 - MySQL：`--innodb-buffer-pool-size=128M`、`--performance-schema=OFF`；Redis：`--maxmemory 256mb --maxmemory-policy allkeys-lru`；Celery worker：`-c 1 --pool=solo`，单任务串行，避免多进程复制模型内存。配置见 `zhiyue-qisi/deploy/docker-compose.lite.yml`。
-- 检索侧使用 7 个学科分片包，共 8,184 张卡片 × 512 维 float32（bge-small-zh-v1.5 ONNX）；运行期 `MultiSubjectRetriever` 按 `subject` 懒加载并设 LRU 上限 3，最坏常驻 FAISS 索引约 9.90 MB（7 包索引合计 15.98 MB），见 `ai-service/app/rag/retriever.py` 与 `docs/EVAL_REPORT.md` 第六章。
+- 检索侧使用 24 个学科分片包，共 25,962 张卡片 × 512 维 float32（bge-small-zh-v1.5 ONNX）；运行期 `MultiSubjectRetriever` 按 `subject` 懒加载并设 LRU 上限 3，最坏常驻 FAISS 索引约 12.93 MB（24 包索引合计 50.71 MB），见 `ai-service/app/rag/retriever.py` 与 `docs/EVAL_REPORT.md` 第六章。
 - OCR 与 LLM 通过外部 API 或离线 mock 接入（`ai-service/app/pipelines/ocr_adapter.py`、`ai-service/app/llm/client.py`），不在 8 GB 机器上加载 7B 级本地模型；bge-small-zh-v1.5 ONNX（512 维，CLS pooling）随仓库内置并默认启用，也可用 `EMBEDDING_MODEL_PATH` / `EMBEDDING_TOKENIZER_PATH` 覆盖，tokenizer 截断 512 token，加载失败自动降级为确定性哈希向量；分片加载时会校验向量维度与当前嵌入器维度一致，杜绝混用不同模型构建的索引。
 - 演示模式进一步退化为 H2 内存库 + 单进程 FastAPI（`INLINE_EXEC_MODE=true`），无需 Redis 与 MySQL，见 `zhiyue-qisi/docs/DEMO_SCRIPT.md` 方式 A。
 
@@ -120,11 +120,11 @@
 
 **结论：** 小规模知识库用精确内积索引，稳定且无需调参。
 
-- `ai-service/scripts/build_index.py --multi-subject` 将 7 包共 8,184 张卡片编码为归一化向量（默认 bge-small-zh-v1.5 ONNX 512 维，缺模型时降级 Hashing 2048 维），逐科写入 `data/knowledge/subjects/<code>/index/{faiss.index,vectors.npy}`；检索用 `IndexFlatIP`，余弦相似度即内积，无近似误差。
-- 实测 `python ai-service/scripts/bench_faiss.py --multi-subject --report docs/EVAL_REPORT.md`：7 科各跑 200 轮，单科 FAISS P50 0.2195–0.5053 ms、P95 0.4855–1.3641 ms，最大 P95 仍低于 2 ms；端到端（含 ONNX 在线编码）P95 18.3718–24.6708 ms。
-- 混合检索：在向量全量余弦分上叠加 NumPy 向量化倒排 BM25（中文二元组 + ASCII 单词/数字），融合分取 `max(cos, 0.7·cos + 0.3·BM25_norm)`；稀有术语可借关键词分逆袭，同时融合分不低于原余弦分，0.20 召回阈值语义不变。离线流水线与苏格拉底接口默认启用，单测覆盖稀有词逆袭、学科隔离、LRU 与确定性。实测 7 科各 200 轮，混合检索 P95 19.2560–26.6933 ms（含在线编码），自查询 Recall@5 与纯向量同为 100%。
-- 降级策略：默认自动发现仓库内置 `ai-service/models/bge-small-zh-v1.5/{model.onnx,tokenizer.json}`，也可用 `EMBEDDING_MODEL_PATH` / `EMBEDDING_TOKENIZER_PATH` 覆盖；tokenizer 截断 512，CLS pooling；文件缺失或加载失败时回退确定性字符 n-gram 哈希向量（2048 维），保证离线测试与演示可复现。
-- 扩展边界：`IndexFlatIP` 适合万级以内知识点；7 包分片与 LRU ≤ 3 下，FAISS 索引文件最大三片合计 9.90 MB，附加 FAISS 后释放 NumPy 向量副本，实测 3 分片进程增量约 51.1 MB（含 BM25/卡片；ONNX 会话另约 128 MB，整进程约 222.6 MB）。若扩展到百万级题库需换 IVF/HNSW，但当前 1,364 个示范知识点、8,184 张卡片不构成瓶颈。
+- `ai-service/scripts/build_index.py --multi-subject` 将 24 包共 25,962 张卡片编码为归一化向量（默认 bge-small-zh-v1.5 ONNX 512 维，缺模型时降级 Hashing 2048 维），逐科写入 `data/knowledge/subjects/<code>/index/{faiss.index,vectors.npy}`；检索用 `IndexFlatIP`，余弦相似度即内积，无近似误差。查询侧追加 bge 官方检索指令（`encode_query`），文档侧保持原文编码。
+- 实测 `python ai-service/scripts/bench_faiss.py --multi-subject --report docs/EVAL_REPORT.md`：24 科各跑 200 轮，单科 FAISS P50 0.0928–0.5612 ms、P95 0.2053–1.4601 ms，最大 P95 仍低于 2 ms；端到端（含 ONNX 在线编码）P95 9.85–15.30 ms。
+- 混合检索：在向量全量余弦分上叠加 NumPy 向量化倒排 BM25（中文二元组 + ASCII 单词/数字），融合分取 `max(cos, 0.7·cos + 0.3·BM25_norm)`；稀有术语可借关键词分逆袭，同时融合分不低于原余弦分，0.20 召回阈值语义不变。离线流水线与苏格拉底接口默认启用，单测覆盖稀有词逆袭、学科隔离、LRU 与确定性。实测 24 科各 200 轮，混合检索 P95 11.57–18.70 ms（含在线编码），自查询 Recall@5 与纯向量同为 100%。
+- 降级策略：默认自动发现仓库内置 `ai-service/models/bge-small-zh-v1.5/{model.onnx,tokenizer.json}`，也可用 `EMBEDDING_MODEL_PATH` / `EMBEDDING_TOKENIZER_PATH` 覆盖；tokenizer 截断 512，CLS pooling 且查询侧加官方检索指令；文件缺失或加载失败时回退确定性字符 n-gram 哈希向量（2048 维），保证离线测试与演示可复现。
+- 扩展边界：`IndexFlatIP` 适合万级以内知识点；24 包分片与 LRU ≤ 3 下，FAISS 索引文件最大三片合计 12.93 MB，附加 FAISS 后释放 NumPy 向量副本，实测最大三片进程增量约 67.3 MB（含 BM25/卡片；ONNX 会话另约 128 MB，整进程约 238.5 MB）。若扩展到百万级题库需换 IVF/HNSW，但当前 4,327 个知识点、25,962 张卡片不构成瓶颈。
 
 ## Q14. 任务幂等键为什么必须包含 page_range 与 pipeline_version？
 
@@ -140,8 +140,8 @@
 **结论：** 脚本化审计 + 测试门禁 + 文档登记，三项都在仓库里可复跑。
 
 - 许可证：`python ai-service/scripts/collect_licenses.py` 归档 17 个组件到 `docs/licenses/`；`INDEX.md` 逐项登记版本与协议；明确未引入 GPL-3.0 / AGPL-3.0。
-- 卫生：`python ai-service/scripts/audit_hygiene.py` 当前扫描 237 个文件，待办标记 0、修复标记 0、硬编码密钥 0；敏感配置全部走环境变量，`.env.example` 只有占位符。
-- 回归：`mvn -f zhiyue-qisi/backend/pom.xml test` 95 项全绿，JaCoCo LINE 86.43% / BRANCH 35.45% 通过 80% / 28% 门禁；`cd ai-service; python -m pytest -q` 124 项全绿，pytest-cov 87.87% 通过 85% 门禁；合计 219 项，无失败。
+- 卫生：`python ai-service/scripts/audit_hygiene.py` 当前扫描 240 个文件，待办标记 0、修复标记 0、硬编码密钥 0；敏感配置全部走环境变量，`.env.example` 只有占位符。
+- 回归：`mvn -f zhiyue-qisi/backend/pom.xml test` 95 项全绿，JaCoCo LINE 86.43% / BRANCH 35.45% 通过 80% / 28% 门禁；`cd ai-service; python -m pytest -q` 124 项全绿，pytest-cov 87.94% 通过 85% 门禁；合计 219 项，无失败。
 - 跨进程：物理与 408 的 Inline HMAC 闭环各 16/16 PASS，报告见 `docs/E2E_CROSS_SERVICE_REPORT.md`。
 - 部署：`docker compose -f deploy/docker-compose.yml config --quiet` 与 lite 版均通过；4 个镜像构建成功、7 容器整栈实测通过，AI 容器内 OnnxEmbedder 512 + FAISS 冒烟通过；前端由总指挥独立验收，不在本白皮书范围。
 
@@ -153,8 +153,8 @@
 - 检索层 `ai-service/app/rag/retriever.py`：`MultiSubjectRetriever` 用 `OrderedDict` 实现 LRU，上限 3；首次访问某学科时才加载 chunks + vectors + FAISS，淘汰最久未用分片；`RLock` 保证并发安全，默认 `subject=math_high` 保持旧调用兼容。
 - 编排层 `ai-service/app/pipelines/orchestrator.py`：读取 `payload.subject` 选择分片与学科演示题模板，提示词注入学科标签；三层引用校验、先修 BFS 与回调结构对所有学科完全复用，回调新增 `subject/subjectLabel`。
 - 配置层：`subject_config` 表与公开接口 `GET /api/subjects?stage=` 提供学科元数据；任务、掌握度、复习接口均支持 `?subject=` 过滤，创建任务时校验学科已启用。
-- 实测：7 包合计 1,364 知识点 / 8,184 卡片 / 2,115 先修边；单科 FAISS P95 最大 1.3641 ms；LRU 上限 3 时最坏常驻索引约 9.90 MB（`docs/EVAL_REPORT.md` 第六章）。测试覆盖 4 学科端到端编排与「加载 4 科后仅缓存 3 科」的 LRU 淘汰。
-- 扩展方式：`import_taxonomy.py --all-k12` 导入 K-12 全 11 科（4,234 点），`generate_cards.py --multi-subject` 与 `build_index.py --multi-subject` 重建卡片与索引，无需改业务代码。
+- 实测：24 包合计 4,327 知识点 / 25,962 卡片 / 6,200 先修边；单科 FAISS P95 最大 1.4601 ms；LRU 上限 3 时最坏常驻索引约 12.93 MB（`docs/EVAL_REPORT.md` 第六章）。测试覆盖 4 学科端到端编排与「加载 4 科后仅缓存 3 科」的 LRU 淘汰。
+- 扩展方式：`import_taxonomy.py --all-k12` 导入 K-12 全 11 科（24 包共 4,327 点），`generate_cards.py --multi-subject` 与 `build_index.py --multi-subject` 重建卡片与索引，无需改业务代码；演示库默认启用 7 科，执行 `deploy/seed_k12_subjects.sql` 可启用全量。
 
 ## Q17. 跨学段 / 跨科目先修回溯如何实现？为什么不跨学科混检？
 
@@ -235,4 +235,4 @@
 - 真实 LLM 使用 JSON 模式与容错解析；提示词要求引用试卷数、正确率变化、已攻克考点名与掌握度、盲点错误次数，而不是泛泛鼓励。
 - 离线 `deterministic_rule` 会引用真实数据：如「3 份试卷正确率 0.0% → 50.0%，已攻克 2 个考点」「函数 40% → 78%（+38%）」「概率累计错 2 次」；并根据 `avgMasteryDelta` 给出提分区间与考前动作清单。
 - Java 侧 `AiClient.growthReport` 调用内部接口，`GrowthAnalyticsService` 在 `exam-comparison` 响应注入 `coachReport`；AI 不可用时 Java 本地确定性策略无缝接管，不影响接口可用性。
-- 测试证据：`test_growth_coach.py` 6/6（401、缺 exams 400、离线多情形、空历史、MockTransport、坏 JSON）；`GrowthAnalyticsControllerTest` 覆盖 AI 命中与降级两条路径；AI **124 项 / 87.87%**、后端 **95 项 / 86.43% 与 35.45%**，OpenAPI **49 路径 / 52 操作**。
+- 测试证据：`test_growth_coach.py` 6/6（401、缺 exams 400、离线多情形、空历史、MockTransport、坏 JSON）；`GrowthAnalyticsControllerTest` 覆盖 AI 命中与降级两条路径；AI **124 项 / 87.94%**、后端 **95 项 / 86.43% 与 35.45%**，OpenAPI **49 路径 / 52 操作**。

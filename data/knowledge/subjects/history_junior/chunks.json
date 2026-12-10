@@ -1,0 +1,4826 @@
+[
+  {
+    "chunk_code": "HISTORY_JUNIOR-0001",
+    "kp_code": "cnh_j001",
+    "type": "definition",
+    "content": "远古时期的人类活动：知道元谋人、北京人和山顶洞人的地点与主要特征。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0002",
+    "kp_code": "cnh_j001",
+    "type": "criteria",
+    "content": "远古时期的人类活动的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0003",
+    "kp_code": "cnh_j001",
+    "type": "context",
+    "content": "远古时期的人类活动属于中国古代史模块，位于「七年级上册 第1单元 史前时期：原始社会与中华文明的起源」，是本知识链的入门起点。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0004",
+    "kp_code": "cnh_j001",
+    "type": "method",
+    "content": "远古时期的人类活动的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0005",
+    "kp_code": "cnh_j001",
+    "type": "pitfall",
+    "content": "远古时期的人类活动的易错根因：七年级上册从史前时期讲起，远古时期的人类活动是初中历史的起点，前面没有更早的初中历史知识点。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0006",
+    "kp_code": "cnh_j001",
+    "type": "example",
+    "content": "远古时期的人类活动例题：我国境内目前已知最早的古人类是？ 参考答案：元谋人"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0007",
+    "kp_code": "cnh_j002",
+    "type": "definition",
+    "content": "原始农业与史前社会：知道河姆渡、半坡等原始农耕居民的生产生活。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0008",
+    "kp_code": "cnh_j002",
+    "type": "criteria",
+    "content": "原始农业与史前社会的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0009",
+    "kp_code": "cnh_j002",
+    "type": "context",
+    "content": "原始农业与史前社会属于中国古代史模块，位于「七年级上册 第1单元 史前时期：原始社会与中华文明的起源」。学习前建议先掌握：远古时期的人类活动；再进入原始农业与史前社会的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0010",
+    "kp_code": "cnh_j002",
+    "type": "method",
+    "content": "原始农业与史前社会的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0011",
+    "kp_code": "cnh_j002",
+    "type": "pitfall",
+    "content": "原始农业与史前社会的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0012",
+    "kp_code": "cnh_j002",
+    "type": "example",
+    "content": "原始农业与史前社会例题：河姆渡人生活的大致地点是？ 参考答案：浙江余姚"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0013",
+    "kp_code": "cnh_j003",
+    "type": "definition",
+    "content": "中华文明的起源：知道良渚等考古发现所反映的早期文明。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0014",
+    "kp_code": "cnh_j003",
+    "type": "criteria",
+    "content": "中华文明的起源的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0015",
+    "kp_code": "cnh_j003",
+    "type": "context",
+    "content": "中华文明的起源属于中国古代史模块，位于「七年级上册 第1单元 史前时期：原始社会与中华文明的起源」。学习前建议先掌握：原始农业与史前社会；再进入中华文明的起源的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0016",
+    "kp_code": "cnh_j003",
+    "type": "method",
+    "content": "中华文明的起源的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0017",
+    "kp_code": "cnh_j003",
+    "type": "pitfall",
+    "content": "中华文明的起源的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0018",
+    "kp_code": "cnh_j003",
+    "type": "example",
+    "content": "中华文明的起源例题：教材用来说明中华文明起源的重要考古文化是？ 参考答案：良渚文化"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0019",
+    "kp_code": "cnh_j004",
+    "type": "definition",
+    "content": "夏商西周王朝的更替：知道夏、商、西周的建立、都城和更替。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0020",
+    "kp_code": "cnh_j004",
+    "type": "criteria",
+    "content": "夏商西周王朝的更替的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0021",
+    "kp_code": "cnh_j004",
+    "type": "context",
+    "content": "夏商西周王朝的更替属于中国古代史模块，位于「七年级上册 第2单元 夏商周时期：奴隶制王朝的更替和向封建社会的过渡」。学习前建议先掌握：中华文明的起源；再进入夏商西周王朝的更替的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0022",
+    "kp_code": "cnh_j004",
+    "type": "method",
+    "content": "夏商西周王朝的更替的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0023",
+    "kp_code": "cnh_j004",
+    "type": "pitfall",
+    "content": "夏商西周王朝的更替的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0024",
+    "kp_code": "cnh_j004",
+    "type": "example",
+    "content": "夏商西周王朝的更替例题：我国历史上第一个奴隶制王朝是？ 参考答案：夏朝"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0025",
+    "kp_code": "cnh_j005",
+    "type": "definition",
+    "content": "动荡变化中的春秋时期：知道春秋时期王室衰微和霸主争霸的基本史实。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0026",
+    "kp_code": "cnh_j005",
+    "type": "criteria",
+    "content": "动荡变化中的春秋时期的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0027",
+    "kp_code": "cnh_j005",
+    "type": "context",
+    "content": "动荡变化中的春秋时期属于中国古代史模块，位于「七年级上册 第2单元 夏商周时期：奴隶制王朝的更替和向封建社会的过渡」。学习前建议先掌握：夏商西周王朝的更替；再进入动荡变化中的春秋时期的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0028",
+    "kp_code": "cnh_j005",
+    "type": "method",
+    "content": "动荡变化中的春秋时期的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0029",
+    "kp_code": "cnh_j005",
+    "type": "pitfall",
+    "content": "动荡变化中的春秋时期的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0030",
+    "kp_code": "cnh_j005",
+    "type": "example",
+    "content": "动荡变化中的春秋时期例题：公元前770年，周平王东迁洛邑，历史进入？ 参考答案：春秋时期"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0031",
+    "kp_code": "cnh_j006",
+    "type": "definition",
+    "content": "战国时期的社会变革：知道战国七雄、商鞅变法和都江堰。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0032",
+    "kp_code": "cnh_j006",
+    "type": "criteria",
+    "content": "战国时期的社会变革的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0033",
+    "kp_code": "cnh_j006",
+    "type": "context",
+    "content": "战国时期的社会变革属于中国古代史模块，位于「七年级上册 第2单元 夏商周时期：奴隶制王朝的更替和向封建社会的过渡」。学习前建议先掌握：动荡变化中的春秋时期；再进入战国时期的社会变革的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0034",
+    "kp_code": "cnh_j006",
+    "type": "method",
+    "content": "战国时期的社会变革的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0035",
+    "kp_code": "cnh_j006",
+    "type": "pitfall",
+    "content": "战国时期的社会变革的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0036",
+    "kp_code": "cnh_j006",
+    "type": "example",
+    "content": "战国时期的社会变革例题：战国初期，三家分晋后形成的诸侯国包括？ 参考答案：韩、赵、魏"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0037",
+    "kp_code": "cnh_j007",
+    "type": "definition",
+    "content": "百家争鸣：知道儒、道、墨、法诸家的代表人物和主要主张。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0038",
+    "kp_code": "cnh_j007",
+    "type": "criteria",
+    "content": "百家争鸣的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0039",
+    "kp_code": "cnh_j007",
+    "type": "context",
+    "content": "百家争鸣属于中国古代史模块，位于「七年级上册 第2单元 夏商周时期：奴隶制王朝的更替和向封建社会的过渡」。学习前建议先掌握：战国时期的社会变革、动荡变化中的春秋时期；再进入百家争鸣的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0040",
+    "kp_code": "cnh_j007",
+    "type": "method",
+    "content": "百家争鸣的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0041",
+    "kp_code": "cnh_j007",
+    "type": "pitfall",
+    "content": "百家争鸣的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0042",
+    "kp_code": "cnh_j007",
+    "type": "example",
+    "content": "百家争鸣例题：孔子的核心思想是？ 参考答案：仁"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0043",
+    "kp_code": "cnh_j008",
+    "type": "definition",
+    "content": "夏商周时期的科技与文化：知道甲骨文、青铜器和夏商周时期的重要文化成就。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0044",
+    "kp_code": "cnh_j008",
+    "type": "criteria",
+    "content": "夏商周时期的科技与文化的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0045",
+    "kp_code": "cnh_j008",
+    "type": "context",
+    "content": "夏商周时期的科技与文化属于中国古代史模块，位于「七年级上册 第2单元 夏商周时期：奴隶制王朝的更替和向封建社会的过渡」。学习前建议先掌握：百家争鸣；再进入夏商周时期的科技与文化的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0046",
+    "kp_code": "cnh_j008",
+    "type": "method",
+    "content": "夏商周时期的科技与文化的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0047",
+    "kp_code": "cnh_j008",
+    "type": "pitfall",
+    "content": "夏商周时期的科技与文化的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0048",
+    "kp_code": "cnh_j008",
+    "type": "example",
+    "content": "夏商周时期的科技与文化例题：我国已发现的古代文字中，年代最早、体系较完整的是？ 参考答案：甲骨文"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0049",
+    "kp_code": "cnh_j009",
+    "type": "definition",
+    "content": "秦统一中国：知道秦的统一和巩固统一的措施。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0050",
+    "kp_code": "cnh_j009",
+    "type": "criteria",
+    "content": "秦统一中国的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0051",
+    "kp_code": "cnh_j009",
+    "type": "context",
+    "content": "秦统一中国属于中国古代史模块，位于「七年级上册 第3单元 秦汉时期：统一多民族封建国家的建立和巩固」。学习前建议先掌握：夏商周时期的科技与文化、战国时期的社会变革、夏商西周王朝的更替；再进入秦统一中国的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0052",
+    "kp_code": "cnh_j009",
+    "type": "method",
+    "content": "秦统一中国的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0053",
+    "kp_code": "cnh_j009",
+    "type": "pitfall",
+    "content": "秦统一中国的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0054",
+    "kp_code": "cnh_j009",
+    "type": "example",
+    "content": "秦统一中国例题：秦统一六国是在公元前哪一年？ 参考答案：公元前221年"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0055",
+    "kp_code": "cnh_j010",
+    "type": "definition",
+    "content": "秦末农民大起义：知道陈胜、吴广起义和秦朝灭亡的基本过程。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0056",
+    "kp_code": "cnh_j010",
+    "type": "criteria",
+    "content": "秦末农民大起义的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0057",
+    "kp_code": "cnh_j010",
+    "type": "context",
+    "content": "秦末农民大起义属于中国古代史模块，位于「七年级上册 第3单元 秦汉时期：统一多民族封建国家的建立和巩固」。学习前建议先掌握：秦统一中国；再进入秦末农民大起义的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0058",
+    "kp_code": "cnh_j010",
+    "type": "method",
+    "content": "秦末农民大起义的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0059",
+    "kp_code": "cnh_j010",
+    "type": "pitfall",
+    "content": "秦末农民大起义的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0060",
+    "kp_code": "cnh_j010",
+    "type": "example",
+    "content": "秦末农民大起义例题：陈胜、吴广起义爆发的地点是？ 参考答案：大泽乡"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0061",
+    "kp_code": "cnh_j011",
+    "type": "definition",
+    "content": "西汉建立和“文景之治”：知道西汉建立和文景之治的休养生息。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0062",
+    "kp_code": "cnh_j011",
+    "type": "criteria",
+    "content": "西汉建立和“文景之治”的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0063",
+    "kp_code": "cnh_j011",
+    "type": "context",
+    "content": "西汉建立和“文景之治”属于中国古代史模块，位于「七年级上册 第3单元 秦汉时期：统一多民族封建国家的建立和巩固」。学习前建议先掌握：秦末农民大起义；再进入西汉建立和“文景之治”的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0064",
+    "kp_code": "cnh_j011",
+    "type": "method",
+    "content": "西汉建立和“文景之治”的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0065",
+    "kp_code": "cnh_j011",
+    "type": "pitfall",
+    "content": "西汉建立和“文景之治”的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0066",
+    "kp_code": "cnh_j011",
+    "type": "example",
+    "content": "西汉建立和“文景之治”例题：西汉的建立者是？ 参考答案：刘邦"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0067",
+    "kp_code": "cnh_j012",
+    "type": "definition",
+    "content": "大一统王朝的巩固：知道汉武帝在政治、思想和经济上巩固大一统的措施。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0068",
+    "kp_code": "cnh_j012",
+    "type": "criteria",
+    "content": "大一统王朝的巩固的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0069",
+    "kp_code": "cnh_j012",
+    "type": "context",
+    "content": "大一统王朝的巩固属于中国古代史模块，位于「七年级上册 第3单元 秦汉时期：统一多民族封建国家的建立和巩固」。学习前建议先掌握：西汉建立和“文景之治”、秦统一中国、百家争鸣；再进入大一统王朝的巩固的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0070",
+    "kp_code": "cnh_j012",
+    "type": "method",
+    "content": "大一统王朝的巩固的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0071",
+    "kp_code": "cnh_j012",
+    "type": "pitfall",
+    "content": "大一统王朝的巩固的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0072",
+    "kp_code": "cnh_j012",
+    "type": "example",
+    "content": "大一统王朝的巩固例题：汉武帝接受主父偃的建议，实行？ 参考答案：推恩令"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0073",
+    "kp_code": "cnh_j013",
+    "type": "definition",
+    "content": "东汉的兴衰：知道东汉建立、光武中兴和后期的衰亡。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0074",
+    "kp_code": "cnh_j013",
+    "type": "criteria",
+    "content": "东汉的兴衰的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0075",
+    "kp_code": "cnh_j013",
+    "type": "context",
+    "content": "东汉的兴衰属于中国古代史模块，位于「七年级上册 第3单元 秦汉时期：统一多民族封建国家的建立和巩固」。学习前建议先掌握：大一统王朝的巩固、西汉建立和“文景之治”；再进入东汉的兴衰的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0076",
+    "kp_code": "cnh_j013",
+    "type": "method",
+    "content": "东汉的兴衰的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0077",
+    "kp_code": "cnh_j013",
+    "type": "pitfall",
+    "content": "东汉的兴衰的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0078",
+    "kp_code": "cnh_j013",
+    "type": "example",
+    "content": "东汉的兴衰例题：东汉的建立者是？ 参考答案：刘秀"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0079",
+    "kp_code": "cnh_j014",
+    "type": "definition",
+    "content": "丝绸之路的开通与经营西域：知道张骞通西域、丝绸之路和西域都护。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0080",
+    "kp_code": "cnh_j014",
+    "type": "criteria",
+    "content": "丝绸之路的开通与经营西域的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0081",
+    "kp_code": "cnh_j014",
+    "type": "context",
+    "content": "丝绸之路的开通与经营西域属于中国古代史模块，位于「七年级上册 第3单元 秦汉时期：统一多民族封建国家的建立和巩固」。学习前建议先掌握：东汉的兴衰、大一统王朝的巩固；再进入丝绸之路的开通与经营西域的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0082",
+    "kp_code": "cnh_j014",
+    "type": "method",
+    "content": "丝绸之路的开通与经营西域的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0083",
+    "kp_code": "cnh_j014",
+    "type": "pitfall",
+    "content": "丝绸之路的开通与经营西域的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0084",
+    "kp_code": "cnh_j014",
+    "type": "example",
+    "content": "丝绸之路的开通与经营西域例题：两次出使西域的是？ 参考答案：张骞"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0085",
+    "kp_code": "cnh_j015",
+    "type": "definition",
+    "content": "秦汉时期的科技与文化：知道造纸术的改进和秦汉医学、史学、数学成就。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0086",
+    "kp_code": "cnh_j015",
+    "type": "criteria",
+    "content": "秦汉时期的科技与文化的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0087",
+    "kp_code": "cnh_j015",
+    "type": "context",
+    "content": "秦汉时期的科技与文化属于中国古代史模块，位于「七年级上册 第3单元 秦汉时期：统一多民族封建国家的建立和巩固」。学习前建议先掌握：丝绸之路的开通与经营西域、东汉的兴衰；再进入秦汉时期的科技与文化的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0088",
+    "kp_code": "cnh_j015",
+    "type": "method",
+    "content": "秦汉时期的科技与文化的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0089",
+    "kp_code": "cnh_j015",
+    "type": "pitfall",
+    "content": "秦汉时期的科技与文化的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0090",
+    "kp_code": "cnh_j015",
+    "type": "example",
+    "content": "秦汉时期的科技与文化例题：改进造纸术、使纸的使用更普遍的是？ 参考答案：蔡伦"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0091",
+    "kp_code": "cnh_j016",
+    "type": "definition",
+    "content": "三国鼎立：知道官渡之战、赤壁之战和三国建立。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0092",
+    "kp_code": "cnh_j016",
+    "type": "criteria",
+    "content": "三国鼎立的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0093",
+    "kp_code": "cnh_j016",
+    "type": "context",
+    "content": "三国鼎立属于中国古代史模块，位于「七年级上册 第4单元 三国两晋南北朝时期：孕育统一和民族交融」。学习前建议先掌握：秦汉时期的科技与文化、东汉的兴衰；再进入三国鼎立的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0094",
+    "kp_code": "cnh_j016",
+    "type": "method",
+    "content": "三国鼎立的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0095",
+    "kp_code": "cnh_j016",
+    "type": "pitfall",
+    "content": "三国鼎立的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0096",
+    "kp_code": "cnh_j016",
+    "type": "example",
+    "content": "三国鼎立例题：200年官渡之战的结果是？ 参考答案：曹操以少胜多，打败袁绍"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0097",
+    "kp_code": "cnh_j017",
+    "type": "definition",
+    "content": "西晋的短暂统一和北方各族的内迁：知道西晋统一、灭亡和北方各族内迁。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0098",
+    "kp_code": "cnh_j017",
+    "type": "criteria",
+    "content": "西晋的短暂统一和北方各族的内迁的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0099",
+    "kp_code": "cnh_j017",
+    "type": "context",
+    "content": "西晋的短暂统一和北方各族的内迁属于中国古代史模块，位于「七年级上册 第4单元 三国两晋南北朝时期：孕育统一和民族交融」。学习前建议先掌握：三国鼎立；再进入西晋的短暂统一和北方各族的内迁的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0100",
+    "kp_code": "cnh_j017",
+    "type": "method",
+    "content": "西晋的短暂统一和北方各族的内迁的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0101",
+    "kp_code": "cnh_j017",
+    "type": "pitfall",
+    "content": "西晋的短暂统一和北方各族的内迁的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0102",
+    "kp_code": "cnh_j017",
+    "type": "example",
+    "content": "西晋的短暂统一和北方各族的内迁例题：西晋统一全国是在？ 参考答案：280年"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0103",
+    "kp_code": "cnh_j018",
+    "type": "definition",
+    "content": "东晋南朝政治和江南地区开发：知道东晋建立和江南地区的开发。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0104",
+    "kp_code": "cnh_j018",
+    "type": "criteria",
+    "content": "东晋南朝政治和江南地区开发的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0105",
+    "kp_code": "cnh_j018",
+    "type": "context",
+    "content": "东晋南朝政治和江南地区开发属于中国古代史模块，位于「七年级上册 第4单元 三国两晋南北朝时期：孕育统一和民族交融」。学习前建议先掌握：西晋的短暂统一和北方各族的内迁；再进入东晋南朝政治和江南地区开发的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0106",
+    "kp_code": "cnh_j018",
+    "type": "method",
+    "content": "东晋南朝政治和江南地区开发的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0107",
+    "kp_code": "cnh_j018",
+    "type": "pitfall",
+    "content": "东晋南朝政治和江南地区开发的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0108",
+    "kp_code": "cnh_j018",
+    "type": "example",
+    "content": "东晋南朝政治和江南地区开发例题：东晋的建立者是？ 参考答案：司马睿"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0109",
+    "kp_code": "cnh_j019",
+    "type": "definition",
+    "content": "北朝政治和北方民族大交融：知道北魏统一北方和孝文帝改革。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0110",
+    "kp_code": "cnh_j019",
+    "type": "criteria",
+    "content": "北朝政治和北方民族大交融的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0111",
+    "kp_code": "cnh_j019",
+    "type": "context",
+    "content": "北朝政治和北方民族大交融属于中国古代史模块，位于「七年级上册 第4单元 三国两晋南北朝时期：孕育统一和民族交融」。学习前建议先掌握：东晋南朝政治和江南地区开发、西晋的短暂统一和北方各族的内迁；再进入北朝政治和北方民族大交融的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0112",
+    "kp_code": "cnh_j019",
+    "type": "method",
+    "content": "北朝政治和北方民族大交融的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0113",
+    "kp_code": "cnh_j019",
+    "type": "pitfall",
+    "content": "北朝政治和北方民族大交融的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0114",
+    "kp_code": "cnh_j019",
+    "type": "example",
+    "content": "北朝政治和北方民族大交融例题：439年统一北方的政权是？ 参考答案：北魏"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0115",
+    "kp_code": "cnh_j020",
+    "type": "definition",
+    "content": "三国两晋南北朝时期的科技与文化：知道祖冲之、贾思勰和这一时期的书法艺术。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0116",
+    "kp_code": "cnh_j020",
+    "type": "criteria",
+    "content": "三国两晋南北朝时期的科技与文化的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0117",
+    "kp_code": "cnh_j020",
+    "type": "context",
+    "content": "三国两晋南北朝时期的科技与文化属于中国古代史模块，位于「七年级上册 第4单元 三国两晋南北朝时期：孕育统一和民族交融」。学习前建议先掌握：北朝政治和北方民族大交融；再进入三国两晋南北朝时期的科技与文化的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0118",
+    "kp_code": "cnh_j020",
+    "type": "method",
+    "content": "三国两晋南北朝时期的科技与文化的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0119",
+    "kp_code": "cnh_j020",
+    "type": "pitfall",
+    "content": "三国两晋南北朝时期的科技与文化的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0120",
+    "kp_code": "cnh_j020",
+    "type": "example",
+    "content": "三国两晋南北朝时期的科技与文化例题：把圆周率计算到小数点后第七位的是？ 参考答案：祖冲之"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0121",
+    "kp_code": "cnh_j021",
+    "type": "definition",
+    "content": "从考古发现看中华文明的起源与形成：知道用考古材料认识中华文明起源的方法。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0122",
+    "kp_code": "cnh_j021",
+    "type": "criteria",
+    "content": "从考古发现看中华文明的起源与形成的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0123",
+    "kp_code": "cnh_j021",
+    "type": "context",
+    "content": "从考古发现看中华文明的起源与形成属于中国古代史模块，位于「七年级上册 第4单元 三国两晋南北朝时期：孕育统一和民族交融」。学习前建议先掌握：三国两晋南北朝时期的科技与文化、中华文明的起源；再进入从考古发现看中华文明的起源与形成的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0124",
+    "kp_code": "cnh_j021",
+    "type": "method",
+    "content": "从考古发现看中华文明的起源与形成的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0125",
+    "kp_code": "cnh_j021",
+    "type": "pitfall",
+    "content": "从考古发现看中华文明的起源与形成的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0126",
+    "kp_code": "cnh_j021",
+    "type": "example",
+    "content": "从考古发现看中华文明的起源与形成例题：活动课强调认识早期文明，应当主要依据？ 参考答案：考古发现的遗址、遗物和相关研究"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0127",
+    "kp_code": "cnh_j022",
+    "type": "definition",
+    "content": "隋朝统一与灭亡：知道隋朝统一、大运河和隋朝灭亡。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0128",
+    "kp_code": "cnh_j022",
+    "type": "criteria",
+    "content": "隋朝统一与灭亡的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0129",
+    "kp_code": "cnh_j022",
+    "type": "context",
+    "content": "隋朝统一与灭亡属于中国古代史模块，位于「七年级下册 第1单元 隋唐时期：繁荣与开放的时代」。学习前建议先掌握：从考古发现看中华文明的起源与形成、北朝政治和北方民族大交融；再进入隋朝统一与灭亡的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0130",
+    "kp_code": "cnh_j022",
+    "type": "method",
+    "content": "隋朝统一与灭亡的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0131",
+    "kp_code": "cnh_j022",
+    "type": "pitfall",
+    "content": "隋朝统一与灭亡的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0132",
+    "kp_code": "cnh_j022",
+    "type": "example",
+    "content": "隋朝统一与灭亡例题：581年建立隋朝的是？ 参考答案：杨坚"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0133",
+    "kp_code": "cnh_j023",
+    "type": "definition",
+    "content": "唐朝建立与“贞观之治”：知道唐朝建立和贞观之治。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0134",
+    "kp_code": "cnh_j023",
+    "type": "criteria",
+    "content": "唐朝建立与“贞观之治”的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0135",
+    "kp_code": "cnh_j023",
+    "type": "context",
+    "content": "唐朝建立与“贞观之治”属于中国古代史模块，位于「七年级下册 第1单元 隋唐时期：繁荣与开放的时代」。学习前建议先掌握：隋朝统一与灭亡；再进入唐朝建立与“贞观之治”的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0136",
+    "kp_code": "cnh_j023",
+    "type": "method",
+    "content": "唐朝建立与“贞观之治”的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0137",
+    "kp_code": "cnh_j023",
+    "type": "pitfall",
+    "content": "唐朝建立与“贞观之治”的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0138",
+    "kp_code": "cnh_j023",
+    "type": "example",
+    "content": "唐朝建立与“贞观之治”例题：618年建立唐朝的是？ 参考答案：李渊"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0139",
+    "kp_code": "cnh_j024",
+    "type": "definition",
+    "content": "“开元盛世”：知道唐玄宗前期的开元盛世。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0140",
+    "kp_code": "cnh_j024",
+    "type": "criteria",
+    "content": "“开元盛世”的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0141",
+    "kp_code": "cnh_j024",
+    "type": "context",
+    "content": "“开元盛世”属于中国古代史模块，位于「七年级下册 第1单元 隋唐时期：繁荣与开放的时代」。学习前建议先掌握：唐朝建立与“贞观之治”；再进入“开元盛世”的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0142",
+    "kp_code": "cnh_j024",
+    "type": "method",
+    "content": "“开元盛世”的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0143",
+    "kp_code": "cnh_j024",
+    "type": "pitfall",
+    "content": "“开元盛世”的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0144",
+    "kp_code": "cnh_j024",
+    "type": "example",
+    "content": "“开元盛世”例题：开元盛世出现在谁统治的前期？ 参考答案：唐玄宗"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0145",
+    "kp_code": "cnh_j025",
+    "type": "definition",
+    "content": "安史之乱与唐朝衰亡：知道安史之乱和唐朝灭亡。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0146",
+    "kp_code": "cnh_j025",
+    "type": "criteria",
+    "content": "安史之乱与唐朝衰亡的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0147",
+    "kp_code": "cnh_j025",
+    "type": "context",
+    "content": "安史之乱与唐朝衰亡属于中国古代史模块，位于「七年级下册 第1单元 隋唐时期：繁荣与开放的时代」。学习前建议先掌握：“开元盛世”；再进入安史之乱与唐朝衰亡的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0148",
+    "kp_code": "cnh_j025",
+    "type": "method",
+    "content": "安史之乱与唐朝衰亡的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0149",
+    "kp_code": "cnh_j025",
+    "type": "pitfall",
+    "content": "安史之乱与唐朝衰亡的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0150",
+    "kp_code": "cnh_j025",
+    "type": "example",
+    "content": "安史之乱与唐朝衰亡例题：安史之乱爆发于？ 参考答案：755年"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0151",
+    "kp_code": "cnh_j026",
+    "type": "definition",
+    "content": "隋唐时期的民族交往与交融：知道文成公主入藏和唐朝与周边民族的交往。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0152",
+    "kp_code": "cnh_j026",
+    "type": "criteria",
+    "content": "隋唐时期的民族交往与交融的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0153",
+    "kp_code": "cnh_j026",
+    "type": "context",
+    "content": "隋唐时期的民族交往与交融属于中国古代史模块，位于「七年级下册 第1单元 隋唐时期：繁荣与开放的时代」。学习前建议先掌握：安史之乱与唐朝衰亡、唐朝建立与“贞观之治”；再进入隋唐时期的民族交往与交融的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0154",
+    "kp_code": "cnh_j026",
+    "type": "method",
+    "content": "隋唐时期的民族交往与交融的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0155",
+    "kp_code": "cnh_j026",
+    "type": "pitfall",
+    "content": "隋唐时期的民族交往与交融的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0156",
+    "kp_code": "cnh_j026",
+    "type": "example",
+    "content": "隋唐时期的民族交往与交融例题：文成公主入藏，嫁给的是？ 参考答案：松赞干布"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0157",
+    "kp_code": "cnh_j027",
+    "type": "definition",
+    "content": "隋唐时期的中外文化交流：知道玄奘西行、鉴真东渡和遣唐使。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0158",
+    "kp_code": "cnh_j027",
+    "type": "criteria",
+    "content": "隋唐时期的中外文化交流的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0159",
+    "kp_code": "cnh_j027",
+    "type": "context",
+    "content": "隋唐时期的中外文化交流属于中国古代史模块，位于「七年级下册 第1单元 隋唐时期：繁荣与开放的时代」。学习前建议先掌握：隋唐时期的民族交往与交融、丝绸之路的开通与经营西域；再进入隋唐时期的中外文化交流的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0160",
+    "kp_code": "cnh_j027",
+    "type": "method",
+    "content": "隋唐时期的中外文化交流的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0161",
+    "kp_code": "cnh_j027",
+    "type": "pitfall",
+    "content": "隋唐时期的中外文化交流的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0162",
+    "kp_code": "cnh_j027",
+    "type": "example",
+    "content": "隋唐时期的中外文化交流例题：玄奘西行的目的地是？ 参考答案：天竺"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0163",
+    "kp_code": "cnh_j028",
+    "type": "definition",
+    "content": "隋唐时期的科技与文化：知道赵州桥、雕版印刷和唐诗。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0164",
+    "kp_code": "cnh_j028",
+    "type": "criteria",
+    "content": "隋唐时期的科技与文化的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0165",
+    "kp_code": "cnh_j028",
+    "type": "context",
+    "content": "隋唐时期的科技与文化属于中国古代史模块，位于「七年级下册 第1单元 隋唐时期：繁荣与开放的时代」。学习前建议先掌握：隋唐时期的中外文化交流；再进入隋唐时期的科技与文化的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0166",
+    "kp_code": "cnh_j028",
+    "type": "method",
+    "content": "隋唐时期的科技与文化的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0167",
+    "kp_code": "cnh_j028",
+    "type": "pitfall",
+    "content": "隋唐时期的科技与文化的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0168",
+    "kp_code": "cnh_j028",
+    "type": "example",
+    "content": "隋唐时期的科技与文化例题：设计赵州桥的是？ 参考答案：李春"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0169",
+    "kp_code": "cnh_j029",
+    "type": "definition",
+    "content": "北宋的政治：知道北宋建立和加强中央集权的办法。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0170",
+    "kp_code": "cnh_j029",
+    "type": "criteria",
+    "content": "北宋的政治的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0171",
+    "kp_code": "cnh_j029",
+    "type": "context",
+    "content": "北宋的政治属于中国古代史模块，位于「七年级下册 第2单元 辽宋夏金元时期：民族关系发展和社会变化」。学习前建议先掌握：隋唐时期的科技与文化、安史之乱与唐朝衰亡；再进入北宋的政治的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0172",
+    "kp_code": "cnh_j029",
+    "type": "method",
+    "content": "北宋的政治的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0173",
+    "kp_code": "cnh_j029",
+    "type": "pitfall",
+    "content": "北宋的政治的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0174",
+    "kp_code": "cnh_j029",
+    "type": "example",
+    "content": "北宋的政治例题：960年陈桥驿兵变后建立北宋的是？ 参考答案：赵匡胤"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0175",
+    "kp_code": "cnh_j030",
+    "type": "definition",
+    "content": "辽、西夏与北宋并立：知道辽、西夏的建立和宋与它们的和议。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0176",
+    "kp_code": "cnh_j030",
+    "type": "criteria",
+    "content": "辽、西夏与北宋并立的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0177",
+    "kp_code": "cnh_j030",
+    "type": "context",
+    "content": "辽、西夏与北宋并立属于中国古代史模块，位于「七年级下册 第2单元 辽宋夏金元时期：民族关系发展和社会变化」。学习前建议先掌握：北宋的政治；再进入辽、西夏与北宋并立的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0178",
+    "kp_code": "cnh_j030",
+    "type": "method",
+    "content": "辽、西夏与北宋并立的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0179",
+    "kp_code": "cnh_j030",
+    "type": "pitfall",
+    "content": "辽、西夏与北宋并立的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0180",
+    "kp_code": "cnh_j030",
+    "type": "example",
+    "content": "辽、西夏与北宋并立例题：916年建立契丹政权的是？ 参考答案：耶律阿保机"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0181",
+    "kp_code": "cnh_j031",
+    "type": "definition",
+    "content": "金与南宋对峙：知道靖康之变、南宋建立和岳飞抗金。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0182",
+    "kp_code": "cnh_j031",
+    "type": "criteria",
+    "content": "金与南宋对峙的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0183",
+    "kp_code": "cnh_j031",
+    "type": "context",
+    "content": "金与南宋对峙属于中国古代史模块，位于「七年级下册 第2单元 辽宋夏金元时期：民族关系发展和社会变化」。学习前建议先掌握：辽、西夏与北宋并立、北宋的政治；再进入金与南宋对峙的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0184",
+    "kp_code": "cnh_j031",
+    "type": "method",
+    "content": "金与南宋对峙的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0185",
+    "kp_code": "cnh_j031",
+    "type": "pitfall",
+    "content": "金与南宋对峙的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0186",
+    "kp_code": "cnh_j031",
+    "type": "example",
+    "content": "金与南宋对峙例题：1115年建立金朝的是？ 参考答案：完颜阿骨打"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0187",
+    "kp_code": "cnh_j032",
+    "type": "definition",
+    "content": "元朝的建立与统一：知道蒙古兴起、元朝统一和行省制度。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0188",
+    "kp_code": "cnh_j032",
+    "type": "criteria",
+    "content": "元朝的建立与统一的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0189",
+    "kp_code": "cnh_j032",
+    "type": "context",
+    "content": "元朝的建立与统一属于中国古代史模块，位于「七年级下册 第2单元 辽宋夏金元时期：民族关系发展和社会变化」。学习前建议先掌握：金与南宋对峙；再进入元朝的建立与统一的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0190",
+    "kp_code": "cnh_j032",
+    "type": "method",
+    "content": "元朝的建立与统一的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0191",
+    "kp_code": "cnh_j032",
+    "type": "pitfall",
+    "content": "元朝的建立与统一的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0192",
+    "kp_code": "cnh_j032",
+    "type": "example",
+    "content": "元朝的建立与统一例题：1206年统一蒙古各部的是？ 参考答案：铁木真"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0193",
+    "kp_code": "cnh_j033",
+    "type": "definition",
+    "content": "辽宋夏金元时期经济的繁荣：知道宋元时期农业、手工业和商业的发展。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0194",
+    "kp_code": "cnh_j033",
+    "type": "criteria",
+    "content": "辽宋夏金元时期经济的繁荣的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0195",
+    "kp_code": "cnh_j033",
+    "type": "context",
+    "content": "辽宋夏金元时期经济的繁荣属于中国古代史模块，位于「七年级下册 第2单元 辽宋夏金元时期：民族关系发展和社会变化」。学习前建议先掌握：元朝的建立与统一、东晋南朝政治和江南地区开发；再进入辽宋夏金元时期经济的繁荣的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0196",
+    "kp_code": "cnh_j033",
+    "type": "method",
+    "content": "辽宋夏金元时期经济的繁荣的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0197",
+    "kp_code": "cnh_j033",
+    "type": "pitfall",
+    "content": "辽宋夏金元时期经济的繁荣的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0198",
+    "kp_code": "cnh_j033",
+    "type": "example",
+    "content": "辽宋夏金元时期经济的繁荣例题：北宋前期出现在四川地区、被看作世界上最早纸币的是？ 参考答案：交子"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0199",
+    "kp_code": "cnh_j034",
+    "type": "definition",
+    "content": "辽宋夏金元时期的对外交流：知道海上丝绸之路和宋元港口。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0200",
+    "kp_code": "cnh_j034",
+    "type": "criteria",
+    "content": "辽宋夏金元时期的对外交流的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0201",
+    "kp_code": "cnh_j034",
+    "type": "context",
+    "content": "辽宋夏金元时期的对外交流属于中国古代史模块，位于「七年级下册 第2单元 辽宋夏金元时期：民族关系发展和社会变化」。学习前建议先掌握：辽宋夏金元时期经济的繁荣、隋唐时期的中外文化交流；再进入辽宋夏金元时期的对外交流的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0202",
+    "kp_code": "cnh_j034",
+    "type": "method",
+    "content": "辽宋夏金元时期的对外交流的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0203",
+    "kp_code": "cnh_j034",
+    "type": "pitfall",
+    "content": "辽宋夏金元时期的对外交流的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0204",
+    "kp_code": "cnh_j034",
+    "type": "example",
+    "content": "辽宋夏金元时期的对外交流例题：宋元时期海外贸易兴盛，重要港口有？ 参考答案：广州和泉州"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0205",
+    "kp_code": "cnh_j035",
+    "type": "definition",
+    "content": "辽宋夏金元时期的科技与文化：知道活字印刷、指南针、火药和宋元文学。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0206",
+    "kp_code": "cnh_j035",
+    "type": "criteria",
+    "content": "辽宋夏金元时期的科技与文化的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0207",
+    "kp_code": "cnh_j035",
+    "type": "context",
+    "content": "辽宋夏金元时期的科技与文化属于中国古代史模块，位于「七年级下册 第2单元 辽宋夏金元时期：民族关系发展和社会变化」。学习前建议先掌握：辽宋夏金元时期的对外交流、隋唐时期的科技与文化；再进入辽宋夏金元时期的科技与文化的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0208",
+    "kp_code": "cnh_j035",
+    "type": "method",
+    "content": "辽宋夏金元时期的科技与文化的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0209",
+    "kp_code": "cnh_j035",
+    "type": "pitfall",
+    "content": "辽宋夏金元时期的科技与文化的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0210",
+    "kp_code": "cnh_j035",
+    "type": "example",
+    "content": "辽宋夏金元时期的科技与文化例题：发明活字印刷术的是？ 参考答案：毕昇"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0211",
+    "kp_code": "cnh_j036",
+    "type": "definition",
+    "content": "明朝的统治：知道明朝建立和君主权力的加强。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0212",
+    "kp_code": "cnh_j036",
+    "type": "criteria",
+    "content": "明朝的统治的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0213",
+    "kp_code": "cnh_j036",
+    "type": "context",
+    "content": "明朝的统治属于中国古代史模块，位于「七年级下册 第3单元 明清时期（至鸦片战争前）：统一多民族封建国家的巩固与发展」。学习前建议先掌握：辽宋夏金元时期的科技与文化、元朝的建立与统一；再进入明朝的统治的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0214",
+    "kp_code": "cnh_j036",
+    "type": "method",
+    "content": "明朝的统治的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0215",
+    "kp_code": "cnh_j036",
+    "type": "pitfall",
+    "content": "明朝的统治的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0216",
+    "kp_code": "cnh_j036",
+    "type": "example",
+    "content": "明朝的统治例题：1368年建立明朝的是？ 参考答案：朱元璋"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0217",
+    "kp_code": "cnh_j037",
+    "type": "definition",
+    "content": "明朝的对外关系：知道郑和远航和戚继光抗倭。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0218",
+    "kp_code": "cnh_j037",
+    "type": "criteria",
+    "content": "明朝的对外关系的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0219",
+    "kp_code": "cnh_j037",
+    "type": "context",
+    "content": "明朝的对外关系属于中国古代史模块，位于「七年级下册 第3单元 明清时期（至鸦片战争前）：统一多民族封建国家的巩固与发展」。学习前建议先掌握：明朝的统治；再进入明朝的对外关系的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0220",
+    "kp_code": "cnh_j037",
+    "type": "method",
+    "content": "明朝的对外关系的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0221",
+    "kp_code": "cnh_j037",
+    "type": "pitfall",
+    "content": "明朝的对外关系的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0222",
+    "kp_code": "cnh_j037",
+    "type": "example",
+    "content": "明朝的对外关系例题：1405年开始率领船队七次远航的是？ 参考答案：郑和"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0223",
+    "kp_code": "cnh_j038",
+    "type": "definition",
+    "content": "明朝的灭亡和清朝的建立：知道后金建立、清军入关和郑成功收复台湾。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0224",
+    "kp_code": "cnh_j038",
+    "type": "criteria",
+    "content": "明朝的灭亡和清朝的建立的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0225",
+    "kp_code": "cnh_j038",
+    "type": "context",
+    "content": "明朝的灭亡和清朝的建立属于中国古代史模块，位于「七年级下册 第3单元 明清时期（至鸦片战争前）：统一多民族封建国家的巩固与发展」。学习前建议先掌握：明朝的对外关系、明朝的统治；再进入明朝的灭亡和清朝的建立的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0226",
+    "kp_code": "cnh_j038",
+    "type": "method",
+    "content": "明朝的灭亡和清朝的建立的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0227",
+    "kp_code": "cnh_j038",
+    "type": "pitfall",
+    "content": "明朝的灭亡和清朝的建立的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0228",
+    "kp_code": "cnh_j038",
+    "type": "example",
+    "content": "明朝的灭亡和清朝的建立例题：1616年统一女真各部、建立后金的是？ 参考答案：努尔哈赤"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0229",
+    "kp_code": "cnh_j039",
+    "type": "definition",
+    "content": "清朝的边疆治理：知道清朝巩固边疆的措施。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0230",
+    "kp_code": "cnh_j039",
+    "type": "criteria",
+    "content": "清朝的边疆治理的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0231",
+    "kp_code": "cnh_j039",
+    "type": "context",
+    "content": "清朝的边疆治理属于中国古代史模块，位于「七年级下册 第3单元 明清时期（至鸦片战争前）：统一多民族封建国家的巩固与发展」。学习前建议先掌握：明朝的灭亡和清朝的建立、元朝的建立与统一；再进入清朝的边疆治理的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0232",
+    "kp_code": "cnh_j039",
+    "type": "method",
+    "content": "清朝的边疆治理的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0233",
+    "kp_code": "cnh_j039",
+    "type": "pitfall",
+    "content": "清朝的边疆治理的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0234",
+    "kp_code": "cnh_j039",
+    "type": "example",
+    "content": "清朝的边疆治理例题：1689年中俄签订的平等条约是？ 参考答案：《尼布楚条约》"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0235",
+    "kp_code": "cnh_j040",
+    "type": "definition",
+    "content": "清朝君主专制的强化：知道军机处和文字狱。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0236",
+    "kp_code": "cnh_j040",
+    "type": "criteria",
+    "content": "清朝君主专制的强化的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0237",
+    "kp_code": "cnh_j040",
+    "type": "context",
+    "content": "清朝君主专制的强化属于中国古代史模块，位于「七年级下册 第3单元 明清时期（至鸦片战争前）：统一多民族封建国家的巩固与发展」。学习前建议先掌握：清朝的边疆治理、明朝的统治；再进入清朝君主专制的强化的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0238",
+    "kp_code": "cnh_j040",
+    "type": "method",
+    "content": "清朝君主专制的强化的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0239",
+    "kp_code": "cnh_j040",
+    "type": "pitfall",
+    "content": "清朝君主专制的强化的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0240",
+    "kp_code": "cnh_j040",
+    "type": "example",
+    "content": "清朝君主专制的强化例题：设立军机处的皇帝是？ 参考答案：雍正帝"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0241",
+    "kp_code": "cnh_j041",
+    "type": "definition",
+    "content": "明清时期社会经济的发展：知道明清农业、手工业和商业的发展。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0242",
+    "kp_code": "cnh_j041",
+    "type": "criteria",
+    "content": "明清时期社会经济的发展的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0243",
+    "kp_code": "cnh_j041",
+    "type": "context",
+    "content": "明清时期社会经济的发展属于中国古代史模块，位于「七年级下册 第3单元 明清时期（至鸦片战争前）：统一多民族封建国家的巩固与发展」。学习前建议先掌握：清朝君主专制的强化、辽宋夏金元时期经济的繁荣；再进入明清时期社会经济的发展的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0244",
+    "kp_code": "cnh_j041",
+    "type": "method",
+    "content": "明清时期社会经济的发展的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0245",
+    "kp_code": "cnh_j041",
+    "type": "pitfall",
+    "content": "明清时期社会经济的发展的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0246",
+    "kp_code": "cnh_j041",
+    "type": "example",
+    "content": "明清时期社会经济的发展例题：明朝后期张居正推行的赋税改革是？ 参考答案：一条鞭法"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0247",
+    "kp_code": "cnh_j042",
+    "type": "definition",
+    "content": "明清时期的科技与文化：知道李时珍、宋应星、徐光启和明清小说。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0248",
+    "kp_code": "cnh_j042",
+    "type": "criteria",
+    "content": "明清时期的科技与文化的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0249",
+    "kp_code": "cnh_j042",
+    "type": "context",
+    "content": "明清时期的科技与文化属于中国古代史模块，位于「七年级下册 第3单元 明清时期（至鸦片战争前）：统一多民族封建国家的巩固与发展」。学习前建议先掌握：明清时期社会经济的发展；再进入明清时期的科技与文化的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0250",
+    "kp_code": "cnh_j042",
+    "type": "method",
+    "content": "明清时期的科技与文化的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0251",
+    "kp_code": "cnh_j042",
+    "type": "pitfall",
+    "content": "明清时期的科技与文化的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0252",
+    "kp_code": "cnh_j042",
+    "type": "example",
+    "content": "明清时期的科技与文化例题：《本草纲目》的作者是？ 参考答案：李时珍"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0253",
+    "kp_code": "cnh_j043",
+    "type": "definition",
+    "content": "我国传统节日的起源与传承：知道主要传统节日的习俗及其由来。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0254",
+    "kp_code": "cnh_j043",
+    "type": "criteria",
+    "content": "我国传统节日的起源与传承的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0255",
+    "kp_code": "cnh_j043",
+    "type": "context",
+    "content": "我国传统节日的起源与传承属于中国古代史模块，位于「七年级下册 第3单元 明清时期（至鸦片战争前）：统一多民族封建国家的巩固与发展」。学习前建议先掌握：明清时期的科技与文化；再进入我国传统节日的起源与传承的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0256",
+    "kp_code": "cnh_j043",
+    "type": "method",
+    "content": "我国传统节日的起源与传承的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0257",
+    "kp_code": "cnh_j043",
+    "type": "pitfall",
+    "content": "我国传统节日的起源与传承的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0258",
+    "kp_code": "cnh_j043",
+    "type": "example",
+    "content": "我国传统节日的起源与传承例题：端午节常见的习俗是？ 参考答案：吃粽子、赛龙舟"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0259",
+    "kp_code": "cnh_j044",
+    "type": "definition",
+    "content": "鸦片战争：知道虎门销烟、《南京条约》和鸦片战争的结果。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0260",
+    "kp_code": "cnh_j044",
+    "type": "criteria",
+    "content": "鸦片战争的掌握标准：能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0261",
+    "kp_code": "cnh_j044",
+    "type": "context",
+    "content": "鸦片战争属于中国近代史模块，位于「八年级上册 第1单元 中国开始沦为半殖民地半封建社会」。学习前建议先掌握：我国传统节日的起源与传承、清朝君主专制的强化、明清时期社会经济的发展；再进入鸦片战争的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0262",
+    "kp_code": "cnh_j044",
+    "type": "method",
+    "content": "鸦片战争的掌握路径：1. 能说出本课的关键年代、条约或事件；2. 能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0263",
+    "kp_code": "cnh_j044",
+    "type": "pitfall",
+    "content": "鸦片战争的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0264",
+    "kp_code": "cnh_j044",
+    "type": "example",
+    "content": "鸦片战争例题：1839年在虎门销毁鸦片的是？ 参考答案：林则徐"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0265",
+    "kp_code": "cnh_j045",
+    "type": "definition",
+    "content": "第二次鸦片战争：知道第二次鸦片战争和火烧圆明园。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0266",
+    "kp_code": "cnh_j045",
+    "type": "criteria",
+    "content": "第二次鸦片战争的掌握标准：能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0267",
+    "kp_code": "cnh_j045",
+    "type": "context",
+    "content": "第二次鸦片战争属于中国近代史模块，位于「八年级上册 第1单元 中国开始沦为半殖民地半封建社会」。学习前建议先掌握：鸦片战争；再进入第二次鸦片战争的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0268",
+    "kp_code": "cnh_j045",
+    "type": "method",
+    "content": "第二次鸦片战争的掌握路径：1. 能说出本课的关键年代、条约或事件；2. 能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0269",
+    "kp_code": "cnh_j045",
+    "type": "pitfall",
+    "content": "第二次鸦片战争的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0270",
+    "kp_code": "cnh_j045",
+    "type": "example",
+    "content": "第二次鸦片战争例题：1856年到1860年发动第二次鸦片战争的主要国家是？ 参考答案：英国和法国"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0271",
+    "kp_code": "cnh_j046",
+    "type": "definition",
+    "content": "太平天国运动：知道金田起义、定都天京和天京事变。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0272",
+    "kp_code": "cnh_j046",
+    "type": "criteria",
+    "content": "太平天国运动的掌握标准：能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0273",
+    "kp_code": "cnh_j046",
+    "type": "context",
+    "content": "太平天国运动属于中国近代史模块，位于「八年级上册 第1单元 中国开始沦为半殖民地半封建社会」。学习前建议先掌握：第二次鸦片战争、鸦片战争；再进入太平天国运动的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0274",
+    "kp_code": "cnh_j046",
+    "type": "method",
+    "content": "太平天国运动的掌握路径：1. 能说出本课的关键年代、条约或事件；2. 能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0275",
+    "kp_code": "cnh_j046",
+    "type": "pitfall",
+    "content": "太平天国运动的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0276",
+    "kp_code": "cnh_j046",
+    "type": "example",
+    "content": "太平天国运动例题：1851年洪秀全在哪里发动起义？ 参考答案：金田"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0277",
+    "kp_code": "cnh_j047",
+    "type": "definition",
+    "content": "洋务运动和边疆危机：知道洋务运动的口号、企业和新疆建省。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0278",
+    "kp_code": "cnh_j047",
+    "type": "criteria",
+    "content": "洋务运动和边疆危机的掌握标准：能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0279",
+    "kp_code": "cnh_j047",
+    "type": "context",
+    "content": "洋务运动和边疆危机属于中国近代史模块，位于「八年级上册 第2单元 早期现代化的初步探索和民族危机加剧」。学习前建议先掌握：太平天国运动、第二次鸦片战争；再进入洋务运动和边疆危机的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0280",
+    "kp_code": "cnh_j047",
+    "type": "method",
+    "content": "洋务运动和边疆危机的掌握路径：1. 能说出本课的关键年代、条约或事件；2. 能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0281",
+    "kp_code": "cnh_j047",
+    "type": "pitfall",
+    "content": "洋务运动和边疆危机的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0282",
+    "kp_code": "cnh_j047",
+    "type": "example",
+    "content": "洋务运动和边疆危机例题：洋务派前期提出的口号是？ 参考答案：自强"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0283",
+    "kp_code": "cnh_j048",
+    "type": "definition",
+    "content": "甲午中日战争与列强瓜分中国狂潮：知道黄海海战和《马关条约》。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0284",
+    "kp_code": "cnh_j048",
+    "type": "criteria",
+    "content": "甲午中日战争与列强瓜分中国狂潮的掌握标准：能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0285",
+    "kp_code": "cnh_j048",
+    "type": "context",
+    "content": "甲午中日战争与列强瓜分中国狂潮属于中国近代史模块，位于「八年级上册 第2单元 早期现代化的初步探索和民族危机加剧」。学习前建议先掌握：洋务运动和边疆危机；再进入甲午中日战争与列强瓜分中国狂潮的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0286",
+    "kp_code": "cnh_j048",
+    "type": "method",
+    "content": "甲午中日战争与列强瓜分中国狂潮的掌握路径：1. 能说出本课的关键年代、条约或事件；2. 能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0287",
+    "kp_code": "cnh_j048",
+    "type": "pitfall",
+    "content": "甲午中日战争与列强瓜分中国狂潮的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0288",
+    "kp_code": "cnh_j048",
+    "type": "example",
+    "content": "甲午中日战争与列强瓜分中国狂潮例题：甲午中日战争爆发于？ 参考答案：1894年"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0289",
+    "kp_code": "cnh_j049",
+    "type": "definition",
+    "content": "戊戌变法：知道公车上书和戊戌变法的基本史实。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0290",
+    "kp_code": "cnh_j049",
+    "type": "criteria",
+    "content": "戊戌变法的掌握标准：能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0291",
+    "kp_code": "cnh_j049",
+    "type": "context",
+    "content": "戊戌变法属于中国近代史模块，位于「八年级上册 第2单元 早期现代化的初步探索和民族危机加剧」。学习前建议先掌握：甲午中日战争与列强瓜分中国狂潮、洋务运动和边疆危机、清朝君主专制的强化；再进入戊戌变法的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0292",
+    "kp_code": "cnh_j049",
+    "type": "method",
+    "content": "戊戌变法的掌握路径：1. 能说出本课的关键年代、条约或事件；2. 能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0293",
+    "kp_code": "cnh_j049",
+    "type": "pitfall",
+    "content": "戊戌变法的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0294",
+    "kp_code": "cnh_j049",
+    "type": "example",
+    "content": "戊戌变法例题：1895年康有为、梁启超领导的上书是？ 参考答案：公车上书"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0295",
+    "kp_code": "cnh_j050",
+    "type": "definition",
+    "content": "义和团运动和八国联军侵华：知道义和团运动和《辛丑条约》。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0296",
+    "kp_code": "cnh_j050",
+    "type": "criteria",
+    "content": "义和团运动和八国联军侵华的掌握标准：能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0297",
+    "kp_code": "cnh_j050",
+    "type": "context",
+    "content": "义和团运动和八国联军侵华属于中国近代史模块，位于「八年级上册 第2单元 早期现代化的初步探索和民族危机加剧」。学习前建议先掌握：戊戌变法；再进入义和团运动和八国联军侵华的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0298",
+    "kp_code": "cnh_j050",
+    "type": "method",
+    "content": "义和团运动和八国联军侵华的掌握路径：1. 能说出本课的关键年代、条约或事件；2. 能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0299",
+    "kp_code": "cnh_j050",
+    "type": "pitfall",
+    "content": "义和团运动和八国联军侵华的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0300",
+    "kp_code": "cnh_j050",
+    "type": "example",
+    "content": "义和团运动和八国联军侵华例题：1900年侵华的八国联军以哪国军官为统帅？ 参考答案：德国"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0301",
+    "kp_code": "cnh_j051",
+    "type": "definition",
+    "content": "中国同盟会：知道兴中会、同盟会和三民主义。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0302",
+    "kp_code": "cnh_j051",
+    "type": "criteria",
+    "content": "中国同盟会的掌握标准：能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0303",
+    "kp_code": "cnh_j051",
+    "type": "context",
+    "content": "中国同盟会属于中国近代史模块，位于「八年级上册 第3单元 资产阶级民主革命与中华民国的建立」。学习前建议先掌握：义和团运动和八国联军侵华、戊戌变法；再进入中国同盟会的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0304",
+    "kp_code": "cnh_j051",
+    "type": "method",
+    "content": "中国同盟会的掌握路径：1. 能说出本课的关键年代、条约或事件；2. 能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0305",
+    "kp_code": "cnh_j051",
+    "type": "pitfall",
+    "content": "中国同盟会的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0306",
+    "kp_code": "cnh_j051",
+    "type": "example",
+    "content": "中国同盟会例题：1894年孙中山在檀香山建立的团体是？ 参考答案：兴中会"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0307",
+    "kp_code": "cnh_j052",
+    "type": "definition",
+    "content": "辛亥革命：知道武昌起义和中华民国成立。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0308",
+    "kp_code": "cnh_j052",
+    "type": "criteria",
+    "content": "辛亥革命的掌握标准：能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0309",
+    "kp_code": "cnh_j052",
+    "type": "context",
+    "content": "辛亥革命属于中国近代史模块，位于「八年级上册 第3单元 资产阶级民主革命与中华民国的建立」。学习前建议先掌握：中国同盟会；再进入辛亥革命的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0310",
+    "kp_code": "cnh_j052",
+    "type": "method",
+    "content": "辛亥革命的掌握路径：1. 能说出本课的关键年代、条约或事件；2. 能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0311",
+    "kp_code": "cnh_j052",
+    "type": "pitfall",
+    "content": "辛亥革命的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0312",
+    "kp_code": "cnh_j052",
+    "type": "example",
+    "content": "辛亥革命例题：1911年10月10日爆发的起义是？ 参考答案：武昌起义"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0313",
+    "kp_code": "cnh_j053",
+    "type": "definition",
+    "content": "帝制复辟与军阀割据：知道袁世凯称帝、张勋复辟和军阀割据。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0314",
+    "kp_code": "cnh_j053",
+    "type": "criteria",
+    "content": "帝制复辟与军阀割据的掌握标准：能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0315",
+    "kp_code": "cnh_j053",
+    "type": "context",
+    "content": "帝制复辟与军阀割据属于中国近代史模块，位于「八年级上册 第3单元 资产阶级民主革命与中华民国的建立」。学习前建议先掌握：辛亥革命；再进入帝制复辟与军阀割据的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0316",
+    "kp_code": "cnh_j053",
+    "type": "method",
+    "content": "帝制复辟与军阀割据的掌握路径：1. 能说出本课的关键年代、条约或事件；2. 能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0317",
+    "kp_code": "cnh_j053",
+    "type": "pitfall",
+    "content": "帝制复辟与军阀割据的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0318",
+    "kp_code": "cnh_j053",
+    "type": "example",
+    "content": "帝制复辟与军阀割据例题：1915年底袁世凯复辟帝制，年号是？ 参考答案：洪宪"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0319",
+    "kp_code": "cnh_j054",
+    "type": "definition",
+    "content": "五四运动：知道巴黎和会与五四运动。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0320",
+    "kp_code": "cnh_j054",
+    "type": "criteria",
+    "content": "五四运动的掌握标准：能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0321",
+    "kp_code": "cnh_j054",
+    "type": "context",
+    "content": "五四运动属于中国近代史模块，位于「八年级上册 第4单元 新民主主义革命的兴起」。学习前建议先掌握：帝制复辟与军阀割据、辛亥革命；再进入五四运动的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0322",
+    "kp_code": "cnh_j054",
+    "type": "method",
+    "content": "五四运动的掌握路径：1. 能说出本课的关键年代、条约或事件；2. 能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0323",
+    "kp_code": "cnh_j054",
+    "type": "pitfall",
+    "content": "五四运动的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0324",
+    "kp_code": "cnh_j054",
+    "type": "example",
+    "content": "五四运动例题：五四运动爆发于？ 参考答案：1919年5月4日"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0325",
+    "kp_code": "cnh_j055",
+    "type": "definition",
+    "content": "中国共产党诞生：知道中共一大和党的成立。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0326",
+    "kp_code": "cnh_j055",
+    "type": "criteria",
+    "content": "中国共产党诞生的掌握标准：能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0327",
+    "kp_code": "cnh_j055",
+    "type": "context",
+    "content": "中国共产党诞生属于中国近代史模块，位于「八年级上册 第4单元 新民主主义革命的兴起」。学习前建议先掌握：五四运动；再进入中国共产党诞生的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0328",
+    "kp_code": "cnh_j055",
+    "type": "method",
+    "content": "中国共产党诞生的掌握路径：1. 能说出本课的关键年代、条约或事件；2. 能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0329",
+    "kp_code": "cnh_j055",
+    "type": "pitfall",
+    "content": "中国共产党诞生的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0330",
+    "kp_code": "cnh_j055",
+    "type": "example",
+    "content": "中国共产党诞生例题：中共一大开幕的地点是？ 参考答案：上海"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0331",
+    "kp_code": "cnh_j056",
+    "type": "definition",
+    "content": "国共合作与北伐战争：知道国民党一大、黄埔军校和北伐。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0332",
+    "kp_code": "cnh_j056",
+    "type": "criteria",
+    "content": "国共合作与北伐战争的掌握标准：能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0333",
+    "kp_code": "cnh_j056",
+    "type": "context",
+    "content": "国共合作与北伐战争属于中国近代史模块，位于「八年级上册 第5单元 从国共合作到农村革命根据地的建立」。学习前建议先掌握：中国共产党诞生、中国同盟会；再进入国共合作与北伐战争的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0334",
+    "kp_code": "cnh_j056",
+    "type": "method",
+    "content": "国共合作与北伐战争的掌握路径：1. 能说出本课的关键年代、条约或事件；2. 能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0335",
+    "kp_code": "cnh_j056",
+    "type": "pitfall",
+    "content": "国共合作与北伐战争的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0336",
+    "kp_code": "cnh_j056",
+    "type": "example",
+    "content": "国共合作与北伐战争例题：1924年标志着国共第一次合作正式形成的会议是？ 参考答案：国民党一大"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0337",
+    "kp_code": "cnh_j057",
+    "type": "definition",
+    "content": "毛泽东开辟井冈山道路：知道南昌起义、秋收起义和井冈山会师。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0338",
+    "kp_code": "cnh_j057",
+    "type": "criteria",
+    "content": "毛泽东开辟井冈山道路的掌握标准：能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0339",
+    "kp_code": "cnh_j057",
+    "type": "context",
+    "content": "毛泽东开辟井冈山道路属于中国近代史模块，位于「八年级上册 第5单元 从国共合作到农村革命根据地的建立」。学习前建议先掌握：国共合作与北伐战争、中国共产党诞生；再进入毛泽东开辟井冈山道路的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0340",
+    "kp_code": "cnh_j057",
+    "type": "method",
+    "content": "毛泽东开辟井冈山道路的掌握路径：1. 能说出本课的关键年代、条约或事件；2. 能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0341",
+    "kp_code": "cnh_j057",
+    "type": "pitfall",
+    "content": "毛泽东开辟井冈山道路的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0342",
+    "kp_code": "cnh_j057",
+    "type": "example",
+    "content": "毛泽东开辟井冈山道路例题：1927年8月1日爆发的起义是？ 参考答案：南昌起义"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0343",
+    "kp_code": "cnh_j058",
+    "type": "definition",
+    "content": "中国工农红军长征与遵义会议：知道长征的起止和遵义会议。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0344",
+    "kp_code": "cnh_j058",
+    "type": "criteria",
+    "content": "中国工农红军长征与遵义会议的掌握标准：能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0345",
+    "kp_code": "cnh_j058",
+    "type": "context",
+    "content": "中国工农红军长征与遵义会议属于中国近代史模块，位于「八年级上册 第5单元 从国共合作到农村革命根据地的建立」。学习前建议先掌握：毛泽东开辟井冈山道路；再进入中国工农红军长征与遵义会议的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0346",
+    "kp_code": "cnh_j058",
+    "type": "method",
+    "content": "中国工农红军长征与遵义会议的掌握路径：1. 能说出本课的关键年代、条约或事件；2. 能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0347",
+    "kp_code": "cnh_j058",
+    "type": "pitfall",
+    "content": "中国工农红军长征与遵义会议的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0348",
+    "kp_code": "cnh_j058",
+    "type": "example",
+    "content": "中国工农红军长征与遵义会议例题：1934年10月中央红军开始长征的出发地是？ 参考答案：瑞金"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0349",
+    "kp_code": "cnh_j059",
+    "type": "definition",
+    "content": "从九一八事变到西安事变：知道九一八事变和西安事变。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0350",
+    "kp_code": "cnh_j059",
+    "type": "criteria",
+    "content": "从九一八事变到西安事变的掌握标准：能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0351",
+    "kp_code": "cnh_j059",
+    "type": "context",
+    "content": "从九一八事变到西安事变属于中国近代史模块，位于「八年级上册 第6单元 中华民族的抗日战争」。学习前建议先掌握：中国工农红军长征与遵义会议、甲午中日战争与列强瓜分中国狂潮；再进入从九一八事变到西安事变的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0352",
+    "kp_code": "cnh_j059",
+    "type": "method",
+    "content": "从九一八事变到西安事变的掌握路径：1. 能说出本课的关键年代、条约或事件；2. 能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0353",
+    "kp_code": "cnh_j059",
+    "type": "pitfall",
+    "content": "从九一八事变到西安事变的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0354",
+    "kp_code": "cnh_j059",
+    "type": "example",
+    "content": "从九一八事变到西安事变例题：1931年9月18日日本炸毁柳条湖一段铁路，随即进攻？ 参考答案：沈阳北大营"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0355",
+    "kp_code": "cnh_j060",
+    "type": "definition",
+    "content": "七七事变与全民族抗战：知道七七事变、淞沪会战和南京大屠杀。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0356",
+    "kp_code": "cnh_j060",
+    "type": "criteria",
+    "content": "七七事变与全民族抗战的掌握标准：能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0357",
+    "kp_code": "cnh_j060",
+    "type": "context",
+    "content": "七七事变与全民族抗战属于中国近代史模块，位于「八年级上册 第6单元 中华民族的抗日战争」。学习前建议先掌握：从九一八事变到西安事变；再进入七七事变与全民族抗战的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0358",
+    "kp_code": "cnh_j060",
+    "type": "method",
+    "content": "七七事变与全民族抗战的掌握路径：1. 能说出本课的关键年代、条约或事件；2. 能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0359",
+    "kp_code": "cnh_j060",
+    "type": "pitfall",
+    "content": "七七事变与全民族抗战的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0360",
+    "kp_code": "cnh_j060",
+    "type": "example",
+    "content": "七七事变与全民族抗战例题：1937年7月7日日本进攻宛平城，这一事件称为？ 参考答案：七七事变"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0361",
+    "kp_code": "cnh_j061",
+    "type": "definition",
+    "content": "全民族抗战中的正面战场和敌后战场：知道两个战场的代表性战役。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0362",
+    "kp_code": "cnh_j061",
+    "type": "criteria",
+    "content": "全民族抗战中的正面战场和敌后战场的掌握标准：能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0363",
+    "kp_code": "cnh_j061",
+    "type": "context",
+    "content": "全民族抗战中的正面战场和敌后战场属于中国近代史模块，位于「八年级上册 第6单元 中华民族的抗日战争」。学习前建议先掌握：七七事变与全民族抗战、中国工农红军长征与遵义会议；再进入全民族抗战中的正面战场和敌后战场的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0364",
+    "kp_code": "cnh_j061",
+    "type": "method",
+    "content": "全民族抗战中的正面战场和敌后战场的掌握路径：1. 能说出本课的关键年代、条约或事件；2. 能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0365",
+    "kp_code": "cnh_j061",
+    "type": "pitfall",
+    "content": "全民族抗战中的正面战场和敌后战场的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0366",
+    "kp_code": "cnh_j061",
+    "type": "example",
+    "content": "全民族抗战中的正面战场和敌后战场例题：1937年9月林彪率领的平型关大捷属于？ 参考答案：敌后战场的伏击战"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0367",
+    "kp_code": "cnh_j062",
+    "type": "definition",
+    "content": "抗日战争的胜利：知道日本投降和台湾光复。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0368",
+    "kp_code": "cnh_j062",
+    "type": "criteria",
+    "content": "抗日战争的胜利的掌握标准：能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0369",
+    "kp_code": "cnh_j062",
+    "type": "context",
+    "content": "抗日战争的胜利属于中国近代史模块，位于「八年级上册 第6单元 中华民族的抗日战争」。学习前建议先掌握：全民族抗战中的正面战场和敌后战场、七七事变与全民族抗战；再进入抗日战争的胜利的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0370",
+    "kp_code": "cnh_j062",
+    "type": "method",
+    "content": "抗日战争的胜利的掌握路径：1. 能说出本课的关键年代、条约或事件；2. 能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0371",
+    "kp_code": "cnh_j062",
+    "type": "pitfall",
+    "content": "抗日战争的胜利的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0372",
+    "kp_code": "cnh_j062",
+    "type": "example",
+    "content": "抗日战争的胜利例题：1945年8月15日发生的事情是？ 参考答案：日本天皇宣布无条件投降"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0373",
+    "kp_code": "cnh_j063",
+    "type": "definition",
+    "content": "国民党挑起内战：知道重庆谈判和全面内战爆发。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0374",
+    "kp_code": "cnh_j063",
+    "type": "criteria",
+    "content": "国民党挑起内战的掌握标准：能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0375",
+    "kp_code": "cnh_j063",
+    "type": "context",
+    "content": "国民党挑起内战属于中国近代史模块，位于「八年级上册 第7单元 人民解放战争」。学习前建议先掌握：抗日战争的胜利；再进入国民党挑起内战的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0376",
+    "kp_code": "cnh_j063",
+    "type": "method",
+    "content": "国民党挑起内战的掌握路径：1. 能说出本课的关键年代、条约或事件；2. 能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0377",
+    "kp_code": "cnh_j063",
+    "type": "pitfall",
+    "content": "国民党挑起内战的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0378",
+    "kp_code": "cnh_j063",
+    "type": "example",
+    "content": "国民党挑起内战例题：1945年毛泽东赴重庆谈判，签订的文件是？ 参考答案：双十协定"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0379",
+    "kp_code": "cnh_j064",
+    "type": "definition",
+    "content": "人民解放战争的胜利：知道挺进大别山、三大战役和渡江战役。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0380",
+    "kp_code": "cnh_j064",
+    "type": "criteria",
+    "content": "人民解放战争的胜利的掌握标准：能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0381",
+    "kp_code": "cnh_j064",
+    "type": "context",
+    "content": "人民解放战争的胜利属于中国近代史模块，位于「八年级上册 第7单元 人民解放战争」。学习前建议先掌握：国民党挑起内战；再进入人民解放战争的胜利的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0382",
+    "kp_code": "cnh_j064",
+    "type": "method",
+    "content": "人民解放战争的胜利的掌握路径：1. 能说出本课的关键年代、条约或事件；2. 能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0383",
+    "kp_code": "cnh_j064",
+    "type": "pitfall",
+    "content": "人民解放战争的胜利的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0384",
+    "kp_code": "cnh_j064",
+    "type": "example",
+    "content": "人民解放战争的胜利例题：1947年夏，刘伯承、邓小平率军挺进的地区是？ 参考答案：大别山"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0385",
+    "kp_code": "cnh_j065",
+    "type": "definition",
+    "content": "探寻红色文化的历史基因：知道用红色遗址和文物了解革命史实的方法。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0386",
+    "kp_code": "cnh_j065",
+    "type": "criteria",
+    "content": "探寻红色文化的历史基因的掌握标准：能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0387",
+    "kp_code": "cnh_j065",
+    "type": "context",
+    "content": "探寻红色文化的历史基因属于中国近代史模块，位于「八年级上册 第7单元 人民解放战争」。学习前建议先掌握：人民解放战争的胜利、毛泽东开辟井冈山道路、中国工农红军长征与遵义会议；再进入探寻红色文化的历史基因的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0388",
+    "kp_code": "cnh_j065",
+    "type": "method",
+    "content": "探寻红色文化的历史基因的掌握路径：1. 能说出本课的关键年代、条约或事件；2. 能把原因和结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0389",
+    "kp_code": "cnh_j065",
+    "type": "pitfall",
+    "content": "探寻红色文化的历史基因的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、条约或事件；能把原因和结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0390",
+    "kp_code": "cnh_j065",
+    "type": "example",
+    "content": "探寻红色文化的历史基因例题：探寻红色文化，应当把遗址放回？ 参考答案：具体的历史事件中去理解"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0391",
+    "kp_code": "cnh_j066",
+    "type": "definition",
+    "content": "中华人民共和国成立：知道政协会议、开国大典和西藏和平解放。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0392",
+    "kp_code": "cnh_j066",
+    "type": "criteria",
+    "content": "中华人民共和国成立的掌握标准：能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0393",
+    "kp_code": "cnh_j066",
+    "type": "context",
+    "content": "中华人民共和国成立属于中国现代史模块，位于「八年级下册 第1单元 中华人民共和国成立和社会主义制度建立」。学习前建议先掌握：探寻红色文化的历史基因、人民解放战争的胜利；再进入中华人民共和国成立的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0394",
+    "kp_code": "cnh_j066",
+    "type": "method",
+    "content": "中华人民共和国成立的掌握路径：1. 能说出本课的关键年代和基本史实；2. 能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0395",
+    "kp_code": "cnh_j066",
+    "type": "pitfall",
+    "content": "中华人民共和国成立的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0396",
+    "kp_code": "cnh_j066",
+    "type": "example",
+    "content": "中华人民共和国成立例题：1949年9月中国人民政治协商会议通过的文件是？ 参考答案：《中国人民政治协商会议共同纲领》"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0397",
+    "kp_code": "cnh_j067",
+    "type": "definition",
+    "content": "巩固人民民主政权：知道抗美援朝和土地改革。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0398",
+    "kp_code": "cnh_j067",
+    "type": "criteria",
+    "content": "巩固人民民主政权的掌握标准：能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0399",
+    "kp_code": "cnh_j067",
+    "type": "context",
+    "content": "巩固人民民主政权属于中国现代史模块，位于「八年级下册 第1单元 中华人民共和国成立和社会主义制度建立」。学习前建议先掌握：中华人民共和国成立；再进入巩固人民民主政权的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0400",
+    "kp_code": "cnh_j067",
+    "type": "method",
+    "content": "巩固人民民主政权的掌握路径：1. 能说出本课的关键年代和基本史实；2. 能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0401",
+    "kp_code": "cnh_j067",
+    "type": "pitfall",
+    "content": "巩固人民民主政权的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0402",
+    "kp_code": "cnh_j067",
+    "type": "example",
+    "content": "巩固人民民主政权例题：1950年10月中国人民志愿军赴朝作战，司令员是？ 参考答案：彭德怀"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0403",
+    "kp_code": "cnh_j068",
+    "type": "definition",
+    "content": "社会主义制度建立：知道一五计划、三大改造和1954年宪法。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0404",
+    "kp_code": "cnh_j068",
+    "type": "criteria",
+    "content": "社会主义制度建立的掌握标准：能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0405",
+    "kp_code": "cnh_j068",
+    "type": "context",
+    "content": "社会主义制度建立属于中国现代史模块，位于「八年级下册 第1单元 中华人民共和国成立和社会主义制度建立」。学习前建议先掌握：巩固人民民主政权、中华人民共和国成立；再进入社会主义制度建立的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0406",
+    "kp_code": "cnh_j068",
+    "type": "method",
+    "content": "社会主义制度建立的掌握路径：1. 能说出本课的关键年代和基本史实；2. 能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0407",
+    "kp_code": "cnh_j068",
+    "type": "pitfall",
+    "content": "社会主义制度建立的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0408",
+    "kp_code": "cnh_j068",
+    "type": "example",
+    "content": "社会主义制度建立例题：第一个五年计划的时间是？ 参考答案：1953年到1957年"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0409",
+    "kp_code": "cnh_j069",
+    "type": "definition",
+    "content": "独立自主的和平外交：知道和平共处五项原则和万隆会议。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0410",
+    "kp_code": "cnh_j069",
+    "type": "criteria",
+    "content": "独立自主的和平外交的掌握标准：能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0411",
+    "kp_code": "cnh_j069",
+    "type": "context",
+    "content": "独立自主的和平外交属于中国现代史模块，位于「八年级下册 第1单元 中华人民共和国成立和社会主义制度建立」。学习前建议先掌握：社会主义制度建立；再进入独立自主的和平外交的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0412",
+    "kp_code": "cnh_j069",
+    "type": "method",
+    "content": "独立自主的和平外交的掌握路径：1. 能说出本课的关键年代和基本史实；2. 能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0413",
+    "kp_code": "cnh_j069",
+    "type": "pitfall",
+    "content": "独立自主的和平外交的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0414",
+    "kp_code": "cnh_j069",
+    "type": "example",
+    "content": "独立自主的和平外交例题：1953年底周恩来首次提出和平共处五项原则，是在接见哪国代表团时？ 参考答案：印度"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0415",
+    "kp_code": "cnh_j070",
+    "type": "definition",
+    "content": "艰辛探索与曲折发展：知道探索中的失误和文化大革命的起止时间。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0416",
+    "kp_code": "cnh_j070",
+    "type": "criteria",
+    "content": "艰辛探索与曲折发展的掌握标准：能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0417",
+    "kp_code": "cnh_j070",
+    "type": "context",
+    "content": "艰辛探索与曲折发展属于中国现代史模块，位于「八年级下册 第2单元 社会主义建设道路的探索」。学习前建议先掌握：独立自主的和平外交、社会主义制度建立；再进入艰辛探索与曲折发展的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0418",
+    "kp_code": "cnh_j070",
+    "type": "method",
+    "content": "艰辛探索与曲折发展的掌握路径：1. 能说出本课的关键年代和基本史实；2. 能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0419",
+    "kp_code": "cnh_j070",
+    "type": "pitfall",
+    "content": "艰辛探索与曲折发展的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0420",
+    "kp_code": "cnh_j070",
+    "type": "example",
+    "content": "艰辛探索与曲折发展例题：1958年提出的建设口号和运动包括？ 参考答案：总路线、大跃进、人民公社化运动"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0421",
+    "kp_code": "cnh_j071",
+    "type": "definition",
+    "content": "社会主义建设的巨大成就和先锋模范：知道建设成就和焦裕禄、王进喜、邓稼先等人物。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0422",
+    "kp_code": "cnh_j071",
+    "type": "criteria",
+    "content": "社会主义建设的巨大成就和先锋模范的掌握标准：能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0423",
+    "kp_code": "cnh_j071",
+    "type": "context",
+    "content": "社会主义建设的巨大成就和先锋模范属于中国现代史模块，位于「八年级下册 第2单元 社会主义建设道路的探索」。学习前建议先掌握：艰辛探索与曲折发展；再进入社会主义建设的巨大成就和先锋模范的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0424",
+    "kp_code": "cnh_j071",
+    "type": "method",
+    "content": "社会主义建设的巨大成就和先锋模范的掌握路径：1. 能说出本课的关键年代和基本史实；2. 能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0425",
+    "kp_code": "cnh_j071",
+    "type": "pitfall",
+    "content": "社会主义建设的巨大成就和先锋模范的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0426",
+    "kp_code": "cnh_j071",
+    "type": "example",
+    "content": "社会主义建设的巨大成就和先锋模范例题：在兰考带领群众治理风沙的县委书记是？ 参考答案：焦裕禄"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0427",
+    "kp_code": "cnh_j072",
+    "type": "definition",
+    "content": "国防现代化起步和外交工作新突破：知道两弹一星和20世纪70年代的外交突破。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0428",
+    "kp_code": "cnh_j072",
+    "type": "criteria",
+    "content": "国防现代化起步和外交工作新突破的掌握标准：能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0429",
+    "kp_code": "cnh_j072",
+    "type": "context",
+    "content": "国防现代化起步和外交工作新突破属于中国现代史模块，位于「八年级下册 第2单元 社会主义建设道路的探索」。学习前建议先掌握：社会主义建设的巨大成就和先锋模范、独立自主的和平外交；再进入国防现代化起步和外交工作新突破的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0430",
+    "kp_code": "cnh_j072",
+    "type": "method",
+    "content": "国防现代化起步和外交工作新突破的掌握路径：1. 能说出本课的关键年代和基本史实；2. 能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0431",
+    "kp_code": "cnh_j072",
+    "type": "pitfall",
+    "content": "国防现代化起步和外交工作新突破的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0432",
+    "kp_code": "cnh_j072",
+    "type": "example",
+    "content": "国防现代化起步和外交工作新突破例题：我国第一颗原子弹爆炸成功是在？ 参考答案：1964年"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0433",
+    "kp_code": "cnh_j073",
+    "type": "definition",
+    "content": "伟大的历史转折：知道十一届三中全会。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0434",
+    "kp_code": "cnh_j073",
+    "type": "criteria",
+    "content": "伟大的历史转折的掌握标准：能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0435",
+    "kp_code": "cnh_j073",
+    "type": "context",
+    "content": "伟大的历史转折属于中国现代史模块，位于「八年级下册 第3单元 改革开放与中国特色社会主义的开创」。学习前建议先掌握：国防现代化起步和外交工作新突破、艰辛探索与曲折发展；再进入伟大的历史转折的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0436",
+    "kp_code": "cnh_j073",
+    "type": "method",
+    "content": "伟大的历史转折的掌握路径：1. 能说出本课的关键年代和基本史实；2. 能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0437",
+    "kp_code": "cnh_j073",
+    "type": "pitfall",
+    "content": "伟大的历史转折的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0438",
+    "kp_code": "cnh_j073",
+    "type": "example",
+    "content": "伟大的历史转折例题：十一届三中全会召开于？ 参考答案：1978年12月"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0439",
+    "kp_code": "cnh_j074",
+    "type": "definition",
+    "content": "改革开放的起步：知道家庭联产承包责任制和经济特区。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0440",
+    "kp_code": "cnh_j074",
+    "type": "criteria",
+    "content": "改革开放的起步的掌握标准：能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0441",
+    "kp_code": "cnh_j074",
+    "type": "context",
+    "content": "改革开放的起步属于中国现代史模块，位于「八年级下册 第3单元 改革开放与中国特色社会主义的开创」。学习前建议先掌握：伟大的历史转折；再进入改革开放的起步的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0442",
+    "kp_code": "cnh_j074",
+    "type": "method",
+    "content": "改革开放的起步的掌握路径：1. 能说出本课的关键年代和基本史实；2. 能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0443",
+    "kp_code": "cnh_j074",
+    "type": "pitfall",
+    "content": "改革开放的起步的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0444",
+    "kp_code": "cnh_j074",
+    "type": "example",
+    "content": "改革开放的起步例题：家庭联产承包责任制最早在安徽得到突破的村子是？ 参考答案：凤阳小岗村"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0445",
+    "kp_code": "cnh_j075",
+    "type": "definition",
+    "content": "改革开放和社会主义现代化建设的全面展开：知道沿海开放城市和改革从农村推向城市。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0446",
+    "kp_code": "cnh_j075",
+    "type": "criteria",
+    "content": "改革开放和社会主义现代化建设的全面展开的掌握标准：能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0447",
+    "kp_code": "cnh_j075",
+    "type": "context",
+    "content": "改革开放和社会主义现代化建设的全面展开属于中国现代史模块，位于「八年级下册 第3单元 改革开放与中国特色社会主义的开创」。学习前建议先掌握：改革开放的起步；再进入改革开放和社会主义现代化建设的全面展开的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0448",
+    "kp_code": "cnh_j075",
+    "type": "method",
+    "content": "改革开放和社会主义现代化建设的全面展开的掌握路径：1. 能说出本课的关键年代和基本史实；2. 能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0449",
+    "kp_code": "cnh_j075",
+    "type": "pitfall",
+    "content": "改革开放和社会主义现代化建设的全面展开的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0450",
+    "kp_code": "cnh_j075",
+    "type": "example",
+    "content": "改革开放和社会主义现代化建设的全面展开例题：1984年进一步开放的是？ 参考答案：14个沿海港口城市"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0451",
+    "kp_code": "cnh_j076",
+    "type": "definition",
+    "content": "社会主义初级阶段基本路线：知道党的十三大和基本路线。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0452",
+    "kp_code": "cnh_j076",
+    "type": "criteria",
+    "content": "社会主义初级阶段基本路线的掌握标准：能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0453",
+    "kp_code": "cnh_j076",
+    "type": "context",
+    "content": "社会主义初级阶段基本路线属于中国现代史模块，位于「八年级下册 第3单元 改革开放与中国特色社会主义的开创」。学习前建议先掌握：改革开放和社会主义现代化建设的全面展开、伟大的历史转折；再进入社会主义初级阶段基本路线的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0454",
+    "kp_code": "cnh_j076",
+    "type": "method",
+    "content": "社会主义初级阶段基本路线的掌握路径：1. 能说出本课的关键年代和基本史实；2. 能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0455",
+    "kp_code": "cnh_j076",
+    "type": "pitfall",
+    "content": "社会主义初级阶段基本路线的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0456",
+    "kp_code": "cnh_j076",
+    "type": "example",
+    "content": "社会主义初级阶段基本路线例题：提出社会主义初级阶段基本路线的会议是？ 参考答案：中共十三大"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0457",
+    "kp_code": "cnh_j077",
+    "type": "definition",
+    "content": "加快改革开放和社会主义现代化建设步伐：知道南方谈话和中共十四大。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0458",
+    "kp_code": "cnh_j077",
+    "type": "criteria",
+    "content": "加快改革开放和社会主义现代化建设步伐的掌握标准：能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0459",
+    "kp_code": "cnh_j077",
+    "type": "context",
+    "content": "加快改革开放和社会主义现代化建设步伐属于中国现代史模块，位于「八年级下册 第4单元 中国特色社会主义迈向21世纪」。学习前建议先掌握：社会主义初级阶段基本路线；再进入加快改革开放和社会主义现代化建设步伐的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0460",
+    "kp_code": "cnh_j077",
+    "type": "method",
+    "content": "加快改革开放和社会主义现代化建设步伐的掌握路径：1. 能说出本课的关键年代和基本史实；2. 能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0461",
+    "kp_code": "cnh_j077",
+    "type": "pitfall",
+    "content": "加快改革开放和社会主义现代化建设步伐的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0462",
+    "kp_code": "cnh_j077",
+    "type": "example",
+    "content": "加快改革开放和社会主义现代化建设步伐例题：1992年邓小平视察南方并发表谈话，强调？ 参考答案：计划和市场都是经济手段"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0463",
+    "kp_code": "cnh_j078",
+    "type": "definition",
+    "content": "中国特色社会主义事业取得新成就：知道十五大、香港回归和澳门回归。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0464",
+    "kp_code": "cnh_j078",
+    "type": "criteria",
+    "content": "中国特色社会主义事业取得新成就的掌握标准：能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0465",
+    "kp_code": "cnh_j078",
+    "type": "context",
+    "content": "中国特色社会主义事业取得新成就属于中国现代史模块，位于「八年级下册 第4单元 中国特色社会主义迈向21世纪」。学习前建议先掌握：加快改革开放和社会主义现代化建设步伐；再进入中国特色社会主义事业取得新成就的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0466",
+    "kp_code": "cnh_j078",
+    "type": "method",
+    "content": "中国特色社会主义事业取得新成就的掌握路径：1. 能说出本课的关键年代和基本史实；2. 能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0467",
+    "kp_code": "cnh_j078",
+    "type": "pitfall",
+    "content": "中国特色社会主义事业取得新成就的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0468",
+    "kp_code": "cnh_j078",
+    "type": "example",
+    "content": "中国特色社会主义事业取得新成就例题：1997年中共十五大把什么确立为党的指导思想？ 参考答案：邓小平理论"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0469",
+    "kp_code": "cnh_j079",
+    "type": "definition",
+    "content": "国防和外交工作新局面：知道新时期的军队建设和大国外交进展。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0470",
+    "kp_code": "cnh_j079",
+    "type": "criteria",
+    "content": "国防和外交工作新局面的掌握标准：能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0471",
+    "kp_code": "cnh_j079",
+    "type": "context",
+    "content": "国防和外交工作新局面属于中国现代史模块，位于「八年级下册 第4单元 中国特色社会主义迈向21世纪」。学习前建议先掌握：中国特色社会主义事业取得新成就；再进入国防和外交工作新局面的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0472",
+    "kp_code": "cnh_j079",
+    "type": "method",
+    "content": "国防和外交工作新局面的掌握路径：1. 能说出本课的关键年代和基本史实；2. 能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0473",
+    "kp_code": "cnh_j079",
+    "type": "pitfall",
+    "content": "国防和外交工作新局面的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0474",
+    "kp_code": "cnh_j079",
+    "type": "example",
+    "content": "国防和外交工作新局面例题：1997年7月1日进驻香港的是？ 参考答案：中国人民解放军驻香港部队"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0475",
+    "kp_code": "cnh_j080",
+    "type": "definition",
+    "content": "开始全面建设小康社会：知道加入世贸组织和中共十六大。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0476",
+    "kp_code": "cnh_j080",
+    "type": "criteria",
+    "content": "开始全面建设小康社会的掌握标准：能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0477",
+    "kp_code": "cnh_j080",
+    "type": "context",
+    "content": "开始全面建设小康社会属于中国现代史模块，位于「八年级下册 第5单元 在新形势下坚持和发展中国特色社会主义」。学习前建议先掌握：国防和外交工作新局面、加快改革开放和社会主义现代化建设步伐；再进入开始全面建设小康社会的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0478",
+    "kp_code": "cnh_j080",
+    "type": "method",
+    "content": "开始全面建设小康社会的掌握路径：1. 能说出本课的关键年代和基本史实；2. 能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0479",
+    "kp_code": "cnh_j080",
+    "type": "pitfall",
+    "content": "开始全面建设小康社会的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0480",
+    "kp_code": "cnh_j080",
+    "type": "example",
+    "content": "开始全面建设小康社会例题：中国加入世界贸易组织是在？ 参考答案：2001年"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0481",
+    "kp_code": "cnh_j081",
+    "type": "definition",
+    "content": "夺取全面建设小康社会新胜利：知道科学发展观和这一时期的重大成就。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0482",
+    "kp_code": "cnh_j081",
+    "type": "criteria",
+    "content": "夺取全面建设小康社会新胜利的掌握标准：能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0483",
+    "kp_code": "cnh_j081",
+    "type": "context",
+    "content": "夺取全面建设小康社会新胜利属于中国现代史模块，位于「八年级下册 第5单元 在新形势下坚持和发展中国特色社会主义」。学习前建议先掌握：开始全面建设小康社会；再进入夺取全面建设小康社会新胜利的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0484",
+    "kp_code": "cnh_j081",
+    "type": "method",
+    "content": "夺取全面建设小康社会新胜利的掌握路径：1. 能说出本课的关键年代和基本史实；2. 能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0485",
+    "kp_code": "cnh_j081",
+    "type": "pitfall",
+    "content": "夺取全面建设小康社会新胜利的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0486",
+    "kp_code": "cnh_j081",
+    "type": "example",
+    "content": "夺取全面建设小康社会新胜利例题：2007年中共十七大把什么写入党章？ 参考答案：科学发展观"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0487",
+    "kp_code": "cnh_j082",
+    "type": "definition",
+    "content": "推进国防军队建设和外交工作：知道新世纪国防和外交的重要举措。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0488",
+    "kp_code": "cnh_j082",
+    "type": "criteria",
+    "content": "推进国防军队建设和外交工作的掌握标准：能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0489",
+    "kp_code": "cnh_j082",
+    "type": "context",
+    "content": "推进国防军队建设和外交工作属于中国现代史模块，位于「八年级下册 第5单元 在新形势下坚持和发展中国特色社会主义」。学习前建议先掌握：夺取全面建设小康社会新胜利；再进入推进国防军队建设和外交工作的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0490",
+    "kp_code": "cnh_j082",
+    "type": "method",
+    "content": "推进国防军队建设和外交工作的掌握路径：1. 能说出本课的关键年代和基本史实；2. 能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0491",
+    "kp_code": "cnh_j082",
+    "type": "pitfall",
+    "content": "推进国防军队建设和外交工作的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0492",
+    "kp_code": "cnh_j082",
+    "type": "example",
+    "content": "推进国防军队建设和外交工作例题：2008年12月起，中国海军在哪一海域护航？ 参考答案：亚丁湾、索马里海域"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0493",
+    "kp_code": "cnh_j083",
+    "type": "definition",
+    "content": "擘画中国梦宏伟蓝图：知道中共十八大和中国梦。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0494",
+    "kp_code": "cnh_j083",
+    "type": "criteria",
+    "content": "擘画中国梦宏伟蓝图的掌握标准：能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0495",
+    "kp_code": "cnh_j083",
+    "type": "context",
+    "content": "擘画中国梦宏伟蓝图属于中国现代史模块，位于「八年级下册 第6单元 中国特色社会主义进入新时代」。学习前建议先掌握：推进国防军队建设和外交工作；再进入擘画中国梦宏伟蓝图的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0496",
+    "kp_code": "cnh_j083",
+    "type": "method",
+    "content": "擘画中国梦宏伟蓝图的掌握路径：1. 能说出本课的关键年代和基本史实；2. 能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0497",
+    "kp_code": "cnh_j083",
+    "type": "pitfall",
+    "content": "擘画中国梦宏伟蓝图的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0498",
+    "kp_code": "cnh_j083",
+    "type": "example",
+    "content": "擘画中国梦宏伟蓝图例题：中共十八大召开于？ 参考答案：2012年"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0499",
+    "kp_code": "cnh_j084",
+    "type": "definition",
+    "content": "决胜全面建成小康社会：知道脱贫攻坚和中共十九大。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0500",
+    "kp_code": "cnh_j084",
+    "type": "criteria",
+    "content": "决胜全面建成小康社会的掌握标准：能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0501",
+    "kp_code": "cnh_j084",
+    "type": "context",
+    "content": "决胜全面建成小康社会属于中国现代史模块，位于「八年级下册 第6单元 中国特色社会主义进入新时代」。学习前建议先掌握：擘画中国梦宏伟蓝图、开始全面建设小康社会；再进入决胜全面建成小康社会的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0502",
+    "kp_code": "cnh_j084",
+    "type": "method",
+    "content": "决胜全面建成小康社会的掌握路径：1. 能说出本课的关键年代和基本史实；2. 能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0503",
+    "kp_code": "cnh_j084",
+    "type": "pitfall",
+    "content": "决胜全面建成小康社会的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0504",
+    "kp_code": "cnh_j084",
+    "type": "example",
+    "content": "决胜全面建成小康社会例题：中共十九大召开于？ 参考答案：2017年"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0505",
+    "kp_code": "cnh_j085",
+    "type": "definition",
+    "content": "维护国家安全和推进祖国统一：知道总体国家安全观和祖国统一的方针。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0506",
+    "kp_code": "cnh_j085",
+    "type": "criteria",
+    "content": "维护国家安全和推进祖国统一的掌握标准：能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0507",
+    "kp_code": "cnh_j085",
+    "type": "context",
+    "content": "维护国家安全和推进祖国统一属于中国现代史模块，位于「八年级下册 第6单元 中国特色社会主义进入新时代」。学习前建议先掌握：决胜全面建成小康社会、中国特色社会主义事业取得新成就、抗日战争的胜利；再进入维护国家安全和推进祖国统一的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0508",
+    "kp_code": "cnh_j085",
+    "type": "method",
+    "content": "维护国家安全和推进祖国统一的掌握路径：1. 能说出本课的关键年代和基本史实；2. 能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0509",
+    "kp_code": "cnh_j085",
+    "type": "pitfall",
+    "content": "维护国家安全和推进祖国统一的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0510",
+    "kp_code": "cnh_j085",
+    "type": "example",
+    "content": "维护国家安全和推进祖国统一例题：2005年全国人民代表大会通过的相关法律是？ 参考答案：《反分裂国家法》"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0511",
+    "kp_code": "cnh_j086",
+    "type": "definition",
+    "content": "构建人类命运共同体与中国特色大国外交：知道一带一路和人类命运共同体。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0512",
+    "kp_code": "cnh_j086",
+    "type": "criteria",
+    "content": "构建人类命运共同体与中国特色大国外交的掌握标准：能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0513",
+    "kp_code": "cnh_j086",
+    "type": "context",
+    "content": "构建人类命运共同体与中国特色大国外交属于中国现代史模块，位于「八年级下册 第6单元 中国特色社会主义进入新时代」。学习前建议先掌握：维护国家安全和推进祖国统一、独立自主的和平外交；再进入构建人类命运共同体与中国特色大国外交的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0514",
+    "kp_code": "cnh_j086",
+    "type": "method",
+    "content": "构建人类命运共同体与中国特色大国外交的掌握路径：1. 能说出本课的关键年代和基本史实；2. 能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0515",
+    "kp_code": "cnh_j086",
+    "type": "pitfall",
+    "content": "构建人类命运共同体与中国特色大国外交的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0516",
+    "kp_code": "cnh_j086",
+    "type": "example",
+    "content": "构建人类命运共同体与中国特色大国外交例题：2013年提出的国际合作设想是？ 参考答案：丝绸之路经济带和21世纪海上丝绸之路"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0517",
+    "kp_code": "cnh_j087",
+    "type": "definition",
+    "content": "实现第一个百年奋斗目标：知道全面建成小康社会和建党一百年。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0518",
+    "kp_code": "cnh_j087",
+    "type": "criteria",
+    "content": "实现第一个百年奋斗目标的掌握标准：能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0519",
+    "kp_code": "cnh_j087",
+    "type": "context",
+    "content": "实现第一个百年奋斗目标属于中国现代史模块，位于「八年级下册 第7单元 全面建设社会主义现代化国家」。学习前建议先掌握：构建人类命运共同体与中国特色大国外交、决胜全面建成小康社会、中国共产党诞生；再进入实现第一个百年奋斗目标的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0520",
+    "kp_code": "cnh_j087",
+    "type": "method",
+    "content": "实现第一个百年奋斗目标的掌握路径：1. 能说出本课的关键年代和基本史实；2. 能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0521",
+    "kp_code": "cnh_j087",
+    "type": "pitfall",
+    "content": "实现第一个百年奋斗目标的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0522",
+    "kp_code": "cnh_j087",
+    "type": "example",
+    "content": "实现第一个百年奋斗目标例题：第一个百年奋斗目标实现的时间节点是？ 参考答案：2021年中国共产党成立100年"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0523",
+    "kp_code": "cnh_j088",
+    "type": "definition",
+    "content": "开启全面建设社会主义现代化国家新征程：知道中国式现代化和新征程的目标。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0524",
+    "kp_code": "cnh_j088",
+    "type": "criteria",
+    "content": "开启全面建设社会主义现代化国家新征程的掌握标准：能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0525",
+    "kp_code": "cnh_j088",
+    "type": "context",
+    "content": "开启全面建设社会主义现代化国家新征程属于中国现代史模块，位于「八年级下册 第7单元 全面建设社会主义现代化国家」。学习前建议先掌握：实现第一个百年奋斗目标、擘画中国梦宏伟蓝图；再进入开启全面建设社会主义现代化国家新征程的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0526",
+    "kp_code": "cnh_j088",
+    "type": "method",
+    "content": "开启全面建设社会主义现代化国家新征程的掌握路径：1. 能说出本课的关键年代和基本史实；2. 能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0527",
+    "kp_code": "cnh_j088",
+    "type": "pitfall",
+    "content": "开启全面建设社会主义现代化国家新征程的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0528",
+    "kp_code": "cnh_j088",
+    "type": "example",
+    "content": "开启全面建设社会主义现代化国家新征程例题：中共二十大提出以什么全面推进中华民族伟大复兴？ 参考答案：中国式现代化"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0529",
+    "kp_code": "cnh_j089",
+    "type": "definition",
+    "content": "新时代社会生活的巨大变化：知道从衣食住行的变化认识时代。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0530",
+    "kp_code": "cnh_j089",
+    "type": "criteria",
+    "content": "新时代社会生活的巨大变化的掌握标准：能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0531",
+    "kp_code": "cnh_j089",
+    "type": "context",
+    "content": "新时代社会生活的巨大变化属于中国现代史模块，位于「八年级下册 第7单元 全面建设社会主义现代化国家」。学习前建议先掌握：开启全面建设社会主义现代化国家新征程、改革开放的起步；再进入新时代社会生活的巨大变化的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0532",
+    "kp_code": "cnh_j089",
+    "type": "method",
+    "content": "新时代社会生活的巨大变化的掌握路径：1. 能说出本课的关键年代和基本史实；2. 能把政策或事件与教材中的时间对应起来"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0533",
+    "kp_code": "cnh_j089",
+    "type": "pitfall",
+    "content": "新时代社会生活的巨大变化的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0534",
+    "kp_code": "cnh_j089",
+    "type": "example",
+    "content": "新时代社会生活的巨大变化例题：观察新时代社会生活，可以从哪些方面入手？ 参考答案：交通、通信、居住和消费方式"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0535",
+    "kp_code": "cnh_j090",
+    "type": "definition",
+    "content": "从原始社会到奴隶社会：知道早期人类和奴隶社会产生的基本标志。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0536",
+    "kp_code": "cnh_j090",
+    "type": "criteria",
+    "content": "从原始社会到奴隶社会的掌握标准：能说出本课的文明、人物或制度；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0537",
+    "kp_code": "cnh_j090",
+    "type": "context",
+    "content": "从原始社会到奴隶社会属于世界古代史模块，位于「九年级上册 第1单元 文明的产生和古代亚非文明」。学习前建议先掌握：新时代社会生活的巨大变化；再进入从原始社会到奴隶社会的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0538",
+    "kp_code": "cnh_j090",
+    "type": "method",
+    "content": "从原始社会到奴隶社会的掌握路径：1. 能说出本课的文明、人物或制度；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0539",
+    "kp_code": "cnh_j090",
+    "type": "pitfall",
+    "content": "从原始社会到奴隶社会的易错点自检：对照掌握标准逐条核对——能说出本课的文明、人物或制度；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0540",
+    "kp_code": "cnh_j090",
+    "type": "example",
+    "content": "从原始社会到奴隶社会例题：目前所知最早的人类化石主要发现于？ 参考答案：非洲"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0541",
+    "kp_code": "cnh_j091",
+    "type": "definition",
+    "content": "古代两河流域：知道古巴比伦和《汉谟拉比法典》。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0542",
+    "kp_code": "cnh_j091",
+    "type": "criteria",
+    "content": "古代两河流域的掌握标准：能说出本课的文明、人物或制度；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0543",
+    "kp_code": "cnh_j091",
+    "type": "context",
+    "content": "古代两河流域属于世界古代史模块，位于「九年级上册 第1单元 文明的产生和古代亚非文明」。学习前建议先掌握：从原始社会到奴隶社会；再进入古代两河流域的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0544",
+    "kp_code": "cnh_j091",
+    "type": "method",
+    "content": "古代两河流域的掌握路径：1. 能说出本课的文明、人物或制度；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0545",
+    "kp_code": "cnh_j091",
+    "type": "pitfall",
+    "content": "古代两河流域的易错点自检：对照掌握标准逐条核对——能说出本课的文明、人物或制度；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0546",
+    "kp_code": "cnh_j091",
+    "type": "example",
+    "content": "古代两河流域例题：两河是指？ 参考答案：幼发拉底河和底格里斯河"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0547",
+    "kp_code": "cnh_j092",
+    "type": "definition",
+    "content": "古代埃及：知道古埃及的统一、金字塔和象形文字。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0548",
+    "kp_code": "cnh_j092",
+    "type": "criteria",
+    "content": "古代埃及的掌握标准：能说出本课的文明、人物或制度；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0549",
+    "kp_code": "cnh_j092",
+    "type": "context",
+    "content": "古代埃及属于世界古代史模块，位于「九年级上册 第1单元 文明的产生和古代亚非文明」。学习前建议先掌握：古代两河流域；再进入古代埃及的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0550",
+    "kp_code": "cnh_j092",
+    "type": "method",
+    "content": "古代埃及的掌握路径：1. 能说出本课的文明、人物或制度；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0551",
+    "kp_code": "cnh_j092",
+    "type": "pitfall",
+    "content": "古代埃及的易错点自检：对照掌握标准逐条核对——能说出本课的文明、人物或制度；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0552",
+    "kp_code": "cnh_j092",
+    "type": "example",
+    "content": "古代埃及例题：古埃及文明发源于？ 参考答案：尼罗河流域"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0553",
+    "kp_code": "cnh_j093",
+    "type": "definition",
+    "content": "古代印度：知道种姓制度和佛教的产生。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0554",
+    "kp_code": "cnh_j093",
+    "type": "criteria",
+    "content": "古代印度的掌握标准：能说出本课的文明、人物或制度；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0555",
+    "kp_code": "cnh_j093",
+    "type": "context",
+    "content": "古代印度属于世界古代史模块，位于「九年级上册 第1单元 文明的产生和古代亚非文明」。学习前建议先掌握：古代埃及；再进入古代印度的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0556",
+    "kp_code": "cnh_j093",
+    "type": "method",
+    "content": "古代印度的掌握路径：1. 能说出本课的文明、人物或制度；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0557",
+    "kp_code": "cnh_j093",
+    "type": "pitfall",
+    "content": "古代印度的易错点自检：对照掌握标准逐条核对——能说出本课的文明、人物或制度；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0558",
+    "kp_code": "cnh_j093",
+    "type": "example",
+    "content": "古代印度例题：古代印度种姓制度中居于首位的是？ 参考答案：婆罗门"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0559",
+    "kp_code": "cnh_j094",
+    "type": "definition",
+    "content": "古代希腊：知道雅典民主政治和亚历山大东征。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0560",
+    "kp_code": "cnh_j094",
+    "type": "criteria",
+    "content": "古代希腊的掌握标准：能说出本课的文明、人物或制度；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0561",
+    "kp_code": "cnh_j094",
+    "type": "context",
+    "content": "古代希腊属于世界古代史模块，位于「九年级上册 第2单元 古代欧洲文明」。学习前建议先掌握：古代印度；再进入古代希腊的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0562",
+    "kp_code": "cnh_j094",
+    "type": "method",
+    "content": "古代希腊的掌握路径：1. 能说出本课的文明、人物或制度；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0563",
+    "kp_code": "cnh_j094",
+    "type": "pitfall",
+    "content": "古代希腊的易错点自检：对照掌握标准逐条核对——能说出本课的文明、人物或制度；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0564",
+    "kp_code": "cnh_j094",
+    "type": "example",
+    "content": "古代希腊例题：公元前5世纪雅典民主政治达到高峰，与哪位执政者有关？ 参考答案：伯里克利"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0565",
+    "kp_code": "cnh_j095",
+    "type": "definition",
+    "content": "古代罗马：知道罗马共和国、罗马帝国和西罗马帝国灭亡。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0566",
+    "kp_code": "cnh_j095",
+    "type": "criteria",
+    "content": "古代罗马的掌握标准：能说出本课的文明、人物或制度；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0567",
+    "kp_code": "cnh_j095",
+    "type": "context",
+    "content": "古代罗马属于世界古代史模块，位于「九年级上册 第2单元 古代欧洲文明」。学习前建议先掌握：古代希腊；再进入古代罗马的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0568",
+    "kp_code": "cnh_j095",
+    "type": "method",
+    "content": "古代罗马的掌握路径：1. 能说出本课的文明、人物或制度；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0569",
+    "kp_code": "cnh_j095",
+    "type": "pitfall",
+    "content": "古代罗马的易错点自检：对照掌握标准逐条核对——能说出本课的文明、人物或制度；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0570",
+    "kp_code": "cnh_j095",
+    "type": "example",
+    "content": "古代罗马例题：公元前509年，罗马建立？ 参考答案：共和国"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0571",
+    "kp_code": "cnh_j096",
+    "type": "definition",
+    "content": "法兰克王国和西欧封建制度：知道法兰克王国、封君封臣和查理曼帝国的分裂。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0572",
+    "kp_code": "cnh_j096",
+    "type": "criteria",
+    "content": "法兰克王国和西欧封建制度的掌握标准：能说出本课的文明、人物或制度；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0573",
+    "kp_code": "cnh_j096",
+    "type": "context",
+    "content": "法兰克王国和西欧封建制度属于世界古代史模块，位于「九年级上册 第3单元 封建时代的欧洲」。学习前建议先掌握：古代罗马；再进入法兰克王国和西欧封建制度的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0574",
+    "kp_code": "cnh_j096",
+    "type": "method",
+    "content": "法兰克王国和西欧封建制度的掌握路径：1. 能说出本课的文明、人物或制度；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0575",
+    "kp_code": "cnh_j096",
+    "type": "pitfall",
+    "content": "法兰克王国和西欧封建制度的易错点自检：对照掌握标准逐条核对——能说出本课的文明、人物或制度；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0576",
+    "kp_code": "cnh_j096",
+    "type": "example",
+    "content": "法兰克王国和西欧封建制度例题：481年建立法兰克王国的是？ 参考答案：克洛维"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0577",
+    "kp_code": "cnh_j097",
+    "type": "definition",
+    "content": "西欧的城市和大学：知道西欧城市自治和大学的兴起。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0578",
+    "kp_code": "cnh_j097",
+    "type": "criteria",
+    "content": "西欧的城市和大学的掌握标准：能说出本课的文明、人物或制度；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0579",
+    "kp_code": "cnh_j097",
+    "type": "context",
+    "content": "西欧的城市和大学属于世界古代史模块，位于「九年级上册 第3单元 封建时代的欧洲」。学习前建议先掌握：法兰克王国和西欧封建制度；再进入西欧的城市和大学的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0580",
+    "kp_code": "cnh_j097",
+    "type": "method",
+    "content": "西欧的城市和大学的掌握路径：1. 能说出本课的文明、人物或制度；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0581",
+    "kp_code": "cnh_j097",
+    "type": "pitfall",
+    "content": "西欧的城市和大学的易错点自检：对照掌握标准逐条核对——能说出本课的文明、人物或制度；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0582",
+    "kp_code": "cnh_j097",
+    "type": "example",
+    "content": "西欧的城市和大学例题：10世纪以后西欧城市争取自治，常用的方式是？ 参考答案：金钱赎买和武力斗争"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0583",
+    "kp_code": "cnh_j098",
+    "type": "definition",
+    "content": "拜占庭帝国：知道拜占庭帝国的兴衰和1453年的灭亡。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0584",
+    "kp_code": "cnh_j098",
+    "type": "criteria",
+    "content": "拜占庭帝国的掌握标准：能说出本课的文明、人物或制度；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0585",
+    "kp_code": "cnh_j098",
+    "type": "context",
+    "content": "拜占庭帝国属于世界古代史模块，位于「九年级上册 第3单元 封建时代的欧洲」。学习前建议先掌握：西欧的城市和大学、古代罗马；再进入拜占庭帝国的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0586",
+    "kp_code": "cnh_j098",
+    "type": "method",
+    "content": "拜占庭帝国的掌握路径：1. 能说出本课的文明、人物或制度；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0587",
+    "kp_code": "cnh_j098",
+    "type": "pitfall",
+    "content": "拜占庭帝国的易错点自检：对照掌握标准逐条核对——能说出本课的文明、人物或制度；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0588",
+    "kp_code": "cnh_j098",
+    "type": "example",
+    "content": "拜占庭帝国例题：拜占庭帝国的都城是？ 参考答案：君士坦丁堡"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0589",
+    "kp_code": "cnh_j099",
+    "type": "definition",
+    "content": "封建时代的日本：知道大化改新和幕府统治。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0590",
+    "kp_code": "cnh_j099",
+    "type": "criteria",
+    "content": "封建时代的日本的掌握标准：能说出本课的文明、人物或制度；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0591",
+    "kp_code": "cnh_j099",
+    "type": "context",
+    "content": "封建时代的日本属于世界古代史模块，位于「九年级上册 第4单元 中古时期的亚洲、非洲和美洲」。学习前建议先掌握：拜占庭帝国、唐朝建立与“贞观之治”；再进入封建时代的日本的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0592",
+    "kp_code": "cnh_j099",
+    "type": "method",
+    "content": "封建时代的日本的掌握路径：1. 能说出本课的文明、人物或制度；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0593",
+    "kp_code": "cnh_j099",
+    "type": "pitfall",
+    "content": "封建时代的日本的易错点自检：对照掌握标准逐条核对——能说出本课的文明、人物或制度；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0594",
+    "kp_code": "cnh_j099",
+    "type": "example",
+    "content": "封建时代的日本例题：646年开始的日本改革是？ 参考答案：大化改新"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0595",
+    "kp_code": "cnh_j100",
+    "type": "definition",
+    "content": "阿拉伯帝国：知道伊斯兰教的创立和阿拉伯帝国的扩张。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0596",
+    "kp_code": "cnh_j100",
+    "type": "criteria",
+    "content": "阿拉伯帝国的掌握标准：能说出本课的文明、人物或制度；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0597",
+    "kp_code": "cnh_j100",
+    "type": "context",
+    "content": "阿拉伯帝国属于世界古代史模块，位于「九年级上册 第4单元 中古时期的亚洲、非洲和美洲」。学习前建议先掌握：封建时代的日本；再进入阿拉伯帝国的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0598",
+    "kp_code": "cnh_j100",
+    "type": "method",
+    "content": "阿拉伯帝国的掌握路径：1. 能说出本课的文明、人物或制度；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0599",
+    "kp_code": "cnh_j100",
+    "type": "pitfall",
+    "content": "阿拉伯帝国的易错点自检：对照掌握标准逐条核对——能说出本课的文明、人物或制度；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0600",
+    "kp_code": "cnh_j100",
+    "type": "example",
+    "content": "阿拉伯帝国例题：7世纪初创立伊斯兰教的是？ 参考答案：穆罕默德"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0601",
+    "kp_code": "cnh_j101",
+    "type": "definition",
+    "content": "中古时期的非洲和美洲：知道加纳等非洲古国和玛雅、阿兹特克、印加。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0602",
+    "kp_code": "cnh_j101",
+    "type": "criteria",
+    "content": "中古时期的非洲和美洲的掌握标准：能说出本课的文明、人物或制度；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0603",
+    "kp_code": "cnh_j101",
+    "type": "context",
+    "content": "中古时期的非洲和美洲属于世界古代史模块，位于「九年级上册 第4单元 中古时期的亚洲、非洲和美洲」。学习前建议先掌握：阿拉伯帝国；再进入中古时期的非洲和美洲的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0604",
+    "kp_code": "cnh_j101",
+    "type": "method",
+    "content": "中古时期的非洲和美洲的掌握路径：1. 能说出本课的文明、人物或制度；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0605",
+    "kp_code": "cnh_j101",
+    "type": "pitfall",
+    "content": "中古时期的非洲和美洲的易错点自检：对照掌握标准逐条核对——能说出本课的文明、人物或制度；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0606",
+    "kp_code": "cnh_j101",
+    "type": "example",
+    "content": "中古时期的非洲和美洲例题：中古西非相继兴起的古国有？ 参考答案：加纳、马里、桑海"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0607",
+    "kp_code": "cnh_j102",
+    "type": "definition",
+    "content": "西欧经济社会发展与文艺复兴运动：知道文艺复兴的发源地和代表人物。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0608",
+    "kp_code": "cnh_j102",
+    "type": "criteria",
+    "content": "西欧经济社会发展与文艺复兴运动的掌握标准：能说出本课的关键年代、人物或文件；能把事件与结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0609",
+    "kp_code": "cnh_j102",
+    "type": "context",
+    "content": "西欧经济社会发展与文艺复兴运动属于世界近代史模块，位于「九年级上册 第5单元 走向近代」。学习前建议先掌握：中古时期的非洲和美洲、古代罗马；再进入西欧经济社会发展与文艺复兴运动的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0610",
+    "kp_code": "cnh_j102",
+    "type": "method",
+    "content": "西欧经济社会发展与文艺复兴运动的掌握路径：1. 能说出本课的关键年代、人物或文件；2. 能把事件与结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0611",
+    "kp_code": "cnh_j102",
+    "type": "pitfall",
+    "content": "西欧经济社会发展与文艺复兴运动的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、人物或文件；能把事件与结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0612",
+    "kp_code": "cnh_j102",
+    "type": "example",
+    "content": "西欧经济社会发展与文艺复兴运动例题：文艺复兴开始于？ 参考答案：14世纪的意大利"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0613",
+    "kp_code": "cnh_j103",
+    "type": "definition",
+    "content": "探寻新航路：知道迪亚士、哥伦布、达·伽马和麦哲伦船队。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0614",
+    "kp_code": "cnh_j103",
+    "type": "criteria",
+    "content": "探寻新航路的掌握标准：能说出本课的关键年代、人物或文件；能把事件与结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0615",
+    "kp_code": "cnh_j103",
+    "type": "context",
+    "content": "探寻新航路属于世界近代史模块，位于「九年级上册 第5单元 走向近代」。学习前建议先掌握：西欧经济社会发展与文艺复兴运动、辽宋夏金元时期的科技与文化；再进入探寻新航路的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0616",
+    "kp_code": "cnh_j103",
+    "type": "method",
+    "content": "探寻新航路的掌握路径：1. 能说出本课的关键年代、人物或文件；2. 能把事件与结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0617",
+    "kp_code": "cnh_j103",
+    "type": "pitfall",
+    "content": "探寻新航路的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、人物或文件；能把事件与结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0618",
+    "kp_code": "cnh_j103",
+    "type": "example",
+    "content": "探寻新航路例题：1487年迪亚士到达？ 参考答案：非洲好望角"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0619",
+    "kp_code": "cnh_j104",
+    "type": "definition",
+    "content": "早期殖民掠夺：知道新航路开辟后的早期殖民和三角贸易。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0620",
+    "kp_code": "cnh_j104",
+    "type": "criteria",
+    "content": "早期殖民掠夺的掌握标准：能说出本课的关键年代、人物或文件；能把事件与结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0621",
+    "kp_code": "cnh_j104",
+    "type": "context",
+    "content": "早期殖民掠夺属于世界近代史模块，位于「九年级上册 第5单元 走向近代」。学习前建议先掌握：探寻新航路、中古时期的非洲和美洲；再进入早期殖民掠夺的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0622",
+    "kp_code": "cnh_j104",
+    "type": "method",
+    "content": "早期殖民掠夺的掌握路径：1. 能说出本课的关键年代、人物或文件；2. 能把事件与结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0623",
+    "kp_code": "cnh_j104",
+    "type": "pitfall",
+    "content": "早期殖民掠夺的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、人物或文件；能把事件与结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0624",
+    "kp_code": "cnh_j104",
+    "type": "example",
+    "content": "早期殖民掠夺例题：最早进行殖民扩张的国家是？ 参考答案：西班牙和葡萄牙"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0625",
+    "kp_code": "cnh_j105",
+    "type": "definition",
+    "content": "英国资产阶级革命：知道英国革命的开始、光荣革命和《权利法案》。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0626",
+    "kp_code": "cnh_j105",
+    "type": "criteria",
+    "content": "英国资产阶级革命的掌握标准：能说出本课的关键年代、人物或文件；能把事件与结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0627",
+    "kp_code": "cnh_j105",
+    "type": "context",
+    "content": "英国资产阶级革命属于世界近代史模块，位于「九年级上册 第6单元 资本主义制度的初步确立」。学习前建议先掌握：早期殖民掠夺；再进入英国资产阶级革命的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0628",
+    "kp_code": "cnh_j105",
+    "type": "method",
+    "content": "英国资产阶级革命的掌握路径：1. 能说出本课的关键年代、人物或文件；2. 能把事件与结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0629",
+    "kp_code": "cnh_j105",
+    "type": "pitfall",
+    "content": "英国资产阶级革命的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、人物或文件；能把事件与结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0630",
+    "kp_code": "cnh_j105",
+    "type": "example",
+    "content": "英国资产阶级革命例题：1640年英国资产阶级革命开始的标志是？ 参考答案：议会重新召开"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0631",
+    "kp_code": "cnh_j106",
+    "type": "definition",
+    "content": "美国的独立：知道独立战争、《独立宣言》和1787年宪法。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0632",
+    "kp_code": "cnh_j106",
+    "type": "criteria",
+    "content": "美国的独立的掌握标准：能说出本课的关键年代、人物或文件；能把事件与结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0633",
+    "kp_code": "cnh_j106",
+    "type": "context",
+    "content": "美国的独立属于世界近代史模块，位于「九年级上册 第6单元 资本主义制度的初步确立」。学习前建议先掌握：英国资产阶级革命、早期殖民掠夺；再进入美国的独立的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0634",
+    "kp_code": "cnh_j106",
+    "type": "method",
+    "content": "美国的独立的掌握路径：1. 能说出本课的关键年代、人物或文件；2. 能把事件与结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0635",
+    "kp_code": "cnh_j106",
+    "type": "pitfall",
+    "content": "美国的独立的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、人物或文件；能把事件与结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0636",
+    "kp_code": "cnh_j106",
+    "type": "example",
+    "content": "美国的独立例题：1775年来克星顿枪声标志？ 参考答案：美国独立战争开始"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0637",
+    "kp_code": "cnh_j107",
+    "type": "definition",
+    "content": "法国大革命和拿破仑帝国：知道法国大革命的开始和拿破仑帝国。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0638",
+    "kp_code": "cnh_j107",
+    "type": "criteria",
+    "content": "法国大革命和拿破仑帝国的掌握标准：能说出本课的关键年代、人物或文件；能把事件与结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0639",
+    "kp_code": "cnh_j107",
+    "type": "context",
+    "content": "法国大革命和拿破仑帝国属于世界近代史模块，位于「九年级上册 第6单元 资本主义制度的初步确立」。学习前建议先掌握：美国的独立；再进入法国大革命和拿破仑帝国的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0640",
+    "kp_code": "cnh_j107",
+    "type": "method",
+    "content": "法国大革命和拿破仑帝国的掌握路径：1. 能说出本课的关键年代、人物或文件；2. 能把事件与结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0641",
+    "kp_code": "cnh_j107",
+    "type": "pitfall",
+    "content": "法国大革命和拿破仑帝国的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、人物或文件；能把事件与结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0642",
+    "kp_code": "cnh_j107",
+    "type": "example",
+    "content": "法国大革命和拿破仑帝国例题：1789年7月14日巴黎人民攻占？ 参考答案：巴士底狱"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0643",
+    "kp_code": "cnh_j108",
+    "type": "definition",
+    "content": "第一次工业革命：知道珍妮机、改良蒸汽机和火车。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0644",
+    "kp_code": "cnh_j108",
+    "type": "criteria",
+    "content": "第一次工业革命的掌握标准：能说出本课的关键年代、人物或文件；能把事件与结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0645",
+    "kp_code": "cnh_j108",
+    "type": "context",
+    "content": "第一次工业革命属于世界近代史模块，位于「九年级上册 第7单元 第一次工业革命和马克思主义的诞生」。学习前建议先掌握：法国大革命和拿破仑帝国、英国资产阶级革命；再进入第一次工业革命的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0646",
+    "kp_code": "cnh_j108",
+    "type": "method",
+    "content": "第一次工业革命的掌握路径：1. 能说出本课的关键年代、人物或文件；2. 能把事件与结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0647",
+    "kp_code": "cnh_j108",
+    "type": "pitfall",
+    "content": "第一次工业革命的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、人物或文件；能把事件与结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0648",
+    "kp_code": "cnh_j108",
+    "type": "example",
+    "content": "第一次工业革命例题：1765年哈格里夫斯发明的机器是？ 参考答案：珍妮机"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0649",
+    "kp_code": "cnh_j109",
+    "type": "definition",
+    "content": "马克思主义的诞生：知道《共产党宣言》发表的时间和作者。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0650",
+    "kp_code": "cnh_j109",
+    "type": "criteria",
+    "content": "马克思主义的诞生的掌握标准：能说出本课的关键年代、人物或文件；能把事件与结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0651",
+    "kp_code": "cnh_j109",
+    "type": "context",
+    "content": "马克思主义的诞生属于世界近代史模块，位于「九年级上册 第7单元 第一次工业革命和马克思主义的诞生」。学习前建议先掌握：第一次工业革命；再进入马克思主义的诞生的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0652",
+    "kp_code": "cnh_j109",
+    "type": "method",
+    "content": "马克思主义的诞生的掌握路径：1. 能说出本课的关键年代、人物或文件；2. 能把事件与结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0653",
+    "kp_code": "cnh_j109",
+    "type": "pitfall",
+    "content": "马克思主义的诞生的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、人物或文件；能把事件与结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0654",
+    "kp_code": "cnh_j109",
+    "type": "example",
+    "content": "马克思主义的诞生例题：1848年发表的文献是？ 参考答案：《共产党宣言》"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0655",
+    "kp_code": "cnh_j110",
+    "type": "definition",
+    "content": "第一国际和巴黎公社：知道第一国际的成立和巴黎公社。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0656",
+    "kp_code": "cnh_j110",
+    "type": "criteria",
+    "content": "第一国际和巴黎公社的掌握标准：能说出本课的关键年代、人物或文件；能把事件与结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0657",
+    "kp_code": "cnh_j110",
+    "type": "context",
+    "content": "第一国际和巴黎公社属于世界近代史模块，位于「九年级上册 第7单元 第一次工业革命和马克思主义的诞生」。学习前建议先掌握：马克思主义的诞生；再进入第一国际和巴黎公社的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0658",
+    "kp_code": "cnh_j110",
+    "type": "method",
+    "content": "第一国际和巴黎公社的掌握路径：1. 能说出本课的关键年代、人物或文件；2. 能把事件与结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0659",
+    "kp_code": "cnh_j110",
+    "type": "pitfall",
+    "content": "第一国际和巴黎公社的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、人物或文件；能把事件与结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0660",
+    "kp_code": "cnh_j110",
+    "type": "example",
+    "content": "第一国际和巴黎公社例题：1864年成立的国际工人组织是？ 参考答案：第一国际"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0661",
+    "kp_code": "cnh_j111",
+    "type": "definition",
+    "content": "唱响“国际歌”：知道《国际歌》与巴黎公社的关系。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0662",
+    "kp_code": "cnh_j111",
+    "type": "criteria",
+    "content": "唱响“国际歌”的掌握标准：能说出本课的关键年代、人物或文件；能把事件与结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0663",
+    "kp_code": "cnh_j111",
+    "type": "context",
+    "content": "唱响“国际歌”属于世界近代史模块，位于「九年级上册 第7单元 第一次工业革命和马克思主义的诞生」。学习前建议先掌握：第一国际和巴黎公社；再进入唱响“国际歌”的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0664",
+    "kp_code": "cnh_j111",
+    "type": "method",
+    "content": "唱响“国际歌”的掌握路径：1. 能说出本课的关键年代、人物或文件；2. 能把事件与结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0665",
+    "kp_code": "cnh_j111",
+    "type": "pitfall",
+    "content": "唱响“国际歌”的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、人物或文件；能把事件与结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0666",
+    "kp_code": "cnh_j111",
+    "type": "example",
+    "content": "唱响“国际歌”例题：《国际歌》的词作者是？ 参考答案：欧仁·鲍狄埃"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0667",
+    "kp_code": "cnh_j112",
+    "type": "definition",
+    "content": "殖民地人民的反抗斗争：知道拉丁美洲独立运动和印度民族大起义。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0668",
+    "kp_code": "cnh_j112",
+    "type": "criteria",
+    "content": "殖民地人民的反抗斗争的掌握标准：能说出本课的关键年代、人物或文件；能把事件与结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0669",
+    "kp_code": "cnh_j112",
+    "type": "context",
+    "content": "殖民地人民的反抗斗争属于世界近代史模块，位于「九年级下册 第1单元 殖民地人民的反抗与资本主义制度的扩展」。学习前建议先掌握：唱响“国际歌”、美国的独立；再进入殖民地人民的反抗斗争的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0670",
+    "kp_code": "cnh_j112",
+    "type": "method",
+    "content": "殖民地人民的反抗斗争的掌握路径：1. 能说出本课的关键年代、人物或文件；2. 能把事件与结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0671",
+    "kp_code": "cnh_j112",
+    "type": "pitfall",
+    "content": "殖民地人民的反抗斗争的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、人物或文件；能把事件与结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0672",
+    "kp_code": "cnh_j112",
+    "type": "example",
+    "content": "殖民地人民的反抗斗争例题：19世纪初领导西属拉丁美洲独立的北部领导人是？ 参考答案：玻利瓦尔"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0673",
+    "kp_code": "cnh_j113",
+    "type": "definition",
+    "content": "俄国的改革：知道1861年俄国农奴制改革。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0674",
+    "kp_code": "cnh_j113",
+    "type": "criteria",
+    "content": "俄国的改革的掌握标准：能说出本课的关键年代、人物或文件；能把事件与结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0675",
+    "kp_code": "cnh_j113",
+    "type": "context",
+    "content": "俄国的改革属于世界近代史模块，位于「九年级下册 第1单元 殖民地人民的反抗与资本主义制度的扩展」。学习前建议先掌握：殖民地人民的反抗斗争；再进入俄国的改革的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0676",
+    "kp_code": "cnh_j113",
+    "type": "method",
+    "content": "俄国的改革的掌握路径：1. 能说出本课的关键年代、人物或文件；2. 能把事件与结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0677",
+    "kp_code": "cnh_j113",
+    "type": "pitfall",
+    "content": "俄国的改革的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、人物或文件；能把事件与结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0678",
+    "kp_code": "cnh_j113",
+    "type": "example",
+    "content": "俄国的改革例题：1861年签署废除农奴制法令的沙皇是？ 参考答案：亚历山大二世"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0679",
+    "kp_code": "cnh_j114",
+    "type": "definition",
+    "content": "美国内战：知道南北战争和林肯的两项法令。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0680",
+    "kp_code": "cnh_j114",
+    "type": "criteria",
+    "content": "美国内战的掌握标准：能说出本课的关键年代、人物或文件；能把事件与结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0681",
+    "kp_code": "cnh_j114",
+    "type": "context",
+    "content": "美国内战属于世界近代史模块，位于「九年级下册 第1单元 殖民地人民的反抗与资本主义制度的扩展」。学习前建议先掌握：俄国的改革、美国的独立；再进入美国内战的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0682",
+    "kp_code": "cnh_j114",
+    "type": "method",
+    "content": "美国内战的掌握路径：1. 能说出本课的关键年代、人物或文件；2. 能把事件与结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0683",
+    "kp_code": "cnh_j114",
+    "type": "pitfall",
+    "content": "美国内战的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、人物或文件；能把事件与结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0684",
+    "kp_code": "cnh_j114",
+    "type": "example",
+    "content": "美国内战例题：美国内战爆发于？ 参考答案：1861年"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0685",
+    "kp_code": "cnh_j115",
+    "type": "definition",
+    "content": "日本明治维新：知道明治维新的时间和主要措施。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0686",
+    "kp_code": "cnh_j115",
+    "type": "criteria",
+    "content": "日本明治维新的掌握标准：能说出本课的关键年代、人物或文件；能把事件与结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0687",
+    "kp_code": "cnh_j115",
+    "type": "context",
+    "content": "日本明治维新属于世界近代史模块，位于「九年级下册 第1单元 殖民地人民的反抗与资本主义制度的扩展」。学习前建议先掌握：美国内战、封建时代的日本；再进入日本明治维新的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0688",
+    "kp_code": "cnh_j115",
+    "type": "method",
+    "content": "日本明治维新的掌握路径：1. 能说出本课的关键年代、人物或文件；2. 能把事件与结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0689",
+    "kp_code": "cnh_j115",
+    "type": "pitfall",
+    "content": "日本明治维新的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、人物或文件；能把事件与结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0690",
+    "kp_code": "cnh_j115",
+    "type": "example",
+    "content": "日本明治维新例题：明治维新开始于？ 参考答案：1868年"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0691",
+    "kp_code": "cnh_j116",
+    "type": "definition",
+    "content": "第二次工业革命：知道电力、内燃机、汽车和飞机。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0692",
+    "kp_code": "cnh_j116",
+    "type": "criteria",
+    "content": "第二次工业革命的掌握标准：能说出本课的关键年代、人物或文件；能把事件与结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0693",
+    "kp_code": "cnh_j116",
+    "type": "context",
+    "content": "第二次工业革命属于世界近代史模块，位于「九年级下册 第2单元 第二次工业革命和近代科学文化」。学习前建议先掌握：日本明治维新、第一次工业革命；再进入第二次工业革命的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0694",
+    "kp_code": "cnh_j116",
+    "type": "method",
+    "content": "第二次工业革命的掌握路径：1. 能说出本课的关键年代、人物或文件；2. 能把事件与结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0695",
+    "kp_code": "cnh_j116",
+    "type": "pitfall",
+    "content": "第二次工业革命的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、人物或文件；能把事件与结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0696",
+    "kp_code": "cnh_j116",
+    "type": "example",
+    "content": "第二次工业革命例题：第二次工业革命开始于？ 参考答案：19世纪六七十年代"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0697",
+    "kp_code": "cnh_j117",
+    "type": "definition",
+    "content": "工业化国家的社会变化：知道工业化带来的社会变化。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0698",
+    "kp_code": "cnh_j117",
+    "type": "criteria",
+    "content": "工业化国家的社会变化的掌握标准：能说出本课的关键年代、人物或文件；能把事件与结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0699",
+    "kp_code": "cnh_j117",
+    "type": "context",
+    "content": "工业化国家的社会变化属于世界近代史模块，位于「九年级下册 第2单元 第二次工业革命和近代科学文化」。学习前建议先掌握：第二次工业革命；再进入工业化国家的社会变化的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0700",
+    "kp_code": "cnh_j117",
+    "type": "method",
+    "content": "工业化国家的社会变化的掌握路径：1. 能说出本课的关键年代、人物或文件；2. 能把事件与结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0701",
+    "kp_code": "cnh_j117",
+    "type": "pitfall",
+    "content": "工业化国家的社会变化的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、人物或文件；能把事件与结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0702",
+    "kp_code": "cnh_j117",
+    "type": "example",
+    "content": "工业化国家的社会变化例题：第二次工业革命后，主要资本主义国家出现了？ 参考答案：垄断组织"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0703",
+    "kp_code": "cnh_j118",
+    "type": "definition",
+    "content": "近代科学与文化：知道达尔文进化论和爱因斯坦相对论。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0704",
+    "kp_code": "cnh_j118",
+    "type": "criteria",
+    "content": "近代科学与文化的掌握标准：能说出本课的关键年代、人物或文件；能把事件与结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0705",
+    "kp_code": "cnh_j118",
+    "type": "context",
+    "content": "近代科学与文化属于世界近代史模块，位于「九年级下册 第2单元 第二次工业革命和近代科学文化」。学习前建议先掌握：工业化国家的社会变化；再进入近代科学与文化的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0706",
+    "kp_code": "cnh_j118",
+    "type": "method",
+    "content": "近代科学与文化的掌握路径：1. 能说出本课的关键年代、人物或文件；2. 能把事件与结果对应到教材中的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0707",
+    "kp_code": "cnh_j118",
+    "type": "pitfall",
+    "content": "近代科学与文化的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、人物或文件；能把事件与结果对应到教材中的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0708",
+    "kp_code": "cnh_j118",
+    "type": "example",
+    "content": "近代科学与文化例题：1859年出版《物种起源》的是？ 参考答案：达尔文"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0709",
+    "kp_code": "cnh_j119",
+    "type": "definition",
+    "content": "第一次世界大战：知道萨拉热窝事件和第一次世界大战的双方。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0710",
+    "kp_code": "cnh_j119",
+    "type": "criteria",
+    "content": "第一次世界大战的掌握标准：能说出本课的关键年代、组织或事件；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0711",
+    "kp_code": "cnh_j119",
+    "type": "context",
+    "content": "第一次世界大战属于世界现代史模块，位于「九年级下册 第3单元 第一次世界大战和战后初期的世界」。学习前建议先掌握：近代科学与文化、第二次工业革命；再进入第一次世界大战的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0712",
+    "kp_code": "cnh_j119",
+    "type": "method",
+    "content": "第一次世界大战的掌握路径：1. 能说出本课的关键年代、组织或事件；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0713",
+    "kp_code": "cnh_j119",
+    "type": "pitfall",
+    "content": "第一次世界大战的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、组织或事件；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0714",
+    "kp_code": "cnh_j119",
+    "type": "example",
+    "content": "第一次世界大战例题：1914年6月萨拉热窝事件中被刺杀的是？ 参考答案：奥匈帝国皇储斐迪南大公"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0715",
+    "kp_code": "cnh_j120",
+    "type": "definition",
+    "content": "列宁与十月革命：知道二月革命和十月革命。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0716",
+    "kp_code": "cnh_j120",
+    "type": "criteria",
+    "content": "列宁与十月革命的掌握标准：能说出本课的关键年代、组织或事件；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0717",
+    "kp_code": "cnh_j120",
+    "type": "context",
+    "content": "列宁与十月革命属于世界现代史模块，位于「九年级下册 第3单元 第一次世界大战和战后初期的世界」。学习前建议先掌握：第一次世界大战、马克思主义的诞生；再进入列宁与十月革命的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0718",
+    "kp_code": "cnh_j120",
+    "type": "method",
+    "content": "列宁与十月革命的掌握路径：1. 能说出本课的关键年代、组织或事件；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0719",
+    "kp_code": "cnh_j120",
+    "type": "pitfall",
+    "content": "列宁与十月革命的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、组织或事件；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0720",
+    "kp_code": "cnh_j120",
+    "type": "example",
+    "content": "列宁与十月革命例题：1917年3月俄国二月革命推翻的是？ 参考答案：沙皇专制"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0721",
+    "kp_code": "cnh_j121",
+    "type": "definition",
+    "content": "《凡尔赛条约》和《九国公约》：知道巴黎和会、华盛顿会议和战后秩序。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0722",
+    "kp_code": "cnh_j121",
+    "type": "criteria",
+    "content": "《凡尔赛条约》和《九国公约》的掌握标准：能说出本课的关键年代、组织或事件；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0723",
+    "kp_code": "cnh_j121",
+    "type": "context",
+    "content": "《凡尔赛条约》和《九国公约》属于世界现代史模块，位于「九年级下册 第3单元 第一次世界大战和战后初期的世界」。学习前建议先掌握：列宁与十月革命、第一次世界大战、五四运动；再进入《凡尔赛条约》和《九国公约》的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0724",
+    "kp_code": "cnh_j121",
+    "type": "method",
+    "content": "《凡尔赛条约》和《九国公约》的掌握路径：1. 能说出本课的关键年代、组织或事件；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0725",
+    "kp_code": "cnh_j121",
+    "type": "pitfall",
+    "content": "《凡尔赛条约》和《九国公约》的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、组织或事件；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0726",
+    "kp_code": "cnh_j121",
+    "type": "example",
+    "content": "《凡尔赛条约》和《九国公约》例题：1919年巴黎和会与德国签订的条约是？ 参考答案：《凡尔赛条约》"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0727",
+    "kp_code": "cnh_j122",
+    "type": "definition",
+    "content": "苏联的社会主义建设：知道新经济政策、苏联成立和五年计划。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0728",
+    "kp_code": "cnh_j122",
+    "type": "criteria",
+    "content": "苏联的社会主义建设的掌握标准：能说出本课的关键年代、组织或事件；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0729",
+    "kp_code": "cnh_j122",
+    "type": "context",
+    "content": "苏联的社会主义建设属于世界现代史模块，位于「九年级下册 第3单元 第一次世界大战和战后初期的世界」。学习前建议先掌握：《凡尔赛条约》和《九国公约》、列宁与十月革命；再进入苏联的社会主义建设的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0730",
+    "kp_code": "cnh_j122",
+    "type": "method",
+    "content": "苏联的社会主义建设的掌握路径：1. 能说出本课的关键年代、组织或事件；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0731",
+    "kp_code": "cnh_j122",
+    "type": "pitfall",
+    "content": "苏联的社会主义建设的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、组织或事件；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0732",
+    "kp_code": "cnh_j122",
+    "type": "example",
+    "content": "苏联的社会主义建设例题：1921年苏俄开始实行？ 参考答案：新经济政策"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0733",
+    "kp_code": "cnh_j123",
+    "type": "definition",
+    "content": "亚非拉民族民主运动的高涨：知道甘地的非暴力不合作和这一时期的民族运动。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0734",
+    "kp_code": "cnh_j123",
+    "type": "criteria",
+    "content": "亚非拉民族民主运动的高涨的掌握标准：能说出本课的关键年代、组织或事件；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0735",
+    "kp_code": "cnh_j123",
+    "type": "context",
+    "content": "亚非拉民族民主运动的高涨属于世界现代史模块，位于「九年级下册 第3单元 第一次世界大战和战后初期的世界」。学习前建议先掌握：苏联的社会主义建设、《凡尔赛条约》和《九国公约》；再进入亚非拉民族民主运动的高涨的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0736",
+    "kp_code": "cnh_j123",
+    "type": "method",
+    "content": "亚非拉民族民主运动的高涨的掌握路径：1. 能说出本课的关键年代、组织或事件；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0737",
+    "kp_code": "cnh_j123",
+    "type": "pitfall",
+    "content": "亚非拉民族民主运动的高涨的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、组织或事件；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0738",
+    "kp_code": "cnh_j123",
+    "type": "example",
+    "content": "亚非拉民族民主运动的高涨例题：印度非暴力不合作运动的领导人是？ 参考答案：甘地"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0739",
+    "kp_code": "cnh_j124",
+    "type": "definition",
+    "content": "罗斯福新政：知道1929年经济大危机和新政的内容。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0740",
+    "kp_code": "cnh_j124",
+    "type": "criteria",
+    "content": "罗斯福新政的掌握标准：能说出本课的关键年代、组织或事件；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0741",
+    "kp_code": "cnh_j124",
+    "type": "context",
+    "content": "罗斯福新政属于世界现代史模块，位于「九年级下册 第4单元 经济大危机和第二次世界大战」。学习前建议先掌握：亚非拉民族民主运动的高涨；再进入罗斯福新政的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0742",
+    "kp_code": "cnh_j124",
+    "type": "method",
+    "content": "罗斯福新政的掌握路径：1. 能说出本课的关键年代、组织或事件；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0743",
+    "kp_code": "cnh_j124",
+    "type": "pitfall",
+    "content": "罗斯福新政的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、组织或事件；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0744",
+    "kp_code": "cnh_j124",
+    "type": "example",
+    "content": "罗斯福新政例题：资本主义世界经济大危机开始于？ 参考答案：1929年"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0745",
+    "kp_code": "cnh_j125",
+    "type": "definition",
+    "content": "法西斯国家的侵略扩张：知道德意日法西斯化和慕尼黑协定。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0746",
+    "kp_code": "cnh_j125",
+    "type": "criteria",
+    "content": "法西斯国家的侵略扩张的掌握标准：能说出本课的关键年代、组织或事件；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0747",
+    "kp_code": "cnh_j125",
+    "type": "context",
+    "content": "法西斯国家的侵略扩张属于世界现代史模块，位于「九年级下册 第4单元 经济大危机和第二次世界大战」。学习前建议先掌握：罗斯福新政、《凡尔赛条约》和《九国公约》、从九一八事变到西安事变；再进入法西斯国家的侵略扩张的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0748",
+    "kp_code": "cnh_j125",
+    "type": "method",
+    "content": "法西斯国家的侵略扩张的掌握路径：1. 能说出本课的关键年代、组织或事件；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0749",
+    "kp_code": "cnh_j125",
+    "type": "pitfall",
+    "content": "法西斯国家的侵略扩张的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、组织或事件；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0750",
+    "kp_code": "cnh_j125",
+    "type": "example",
+    "content": "法西斯国家的侵略扩张例题：1922年在意大利建立法西斯政权的是？ 参考答案：墨索里尼"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0751",
+    "kp_code": "cnh_j126",
+    "type": "definition",
+    "content": "第二次世界大战：知道二战的爆发、转折和结束。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0752",
+    "kp_code": "cnh_j126",
+    "type": "criteria",
+    "content": "第二次世界大战的掌握标准：能说出本课的关键年代、组织或事件；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0753",
+    "kp_code": "cnh_j126",
+    "type": "context",
+    "content": "第二次世界大战属于世界现代史模块，位于「九年级下册 第4单元 经济大危机和第二次世界大战」。学习前建议先掌握：法西斯国家的侵略扩张、七七事变与全民族抗战；再进入第二次世界大战的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0754",
+    "kp_code": "cnh_j126",
+    "type": "method",
+    "content": "第二次世界大战的掌握路径：1. 能说出本课的关键年代、组织或事件；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0755",
+    "kp_code": "cnh_j126",
+    "type": "pitfall",
+    "content": "第二次世界大战的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、组织或事件；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0756",
+    "kp_code": "cnh_j126",
+    "type": "example",
+    "content": "第二次世界大战例题：1939年9月1日德国突袭波兰，标志？ 参考答案：第二次世界大战全面爆发"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0757",
+    "kp_code": "cnh_j127",
+    "type": "definition",
+    "content": "冷战：知道杜鲁门主义、北约和华约。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0758",
+    "kp_code": "cnh_j127",
+    "type": "criteria",
+    "content": "冷战的掌握标准：能说出本课的关键年代、组织或事件；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0759",
+    "kp_code": "cnh_j127",
+    "type": "context",
+    "content": "冷战属于世界现代史模块，位于「九年级下册 第5单元 二战后的世界变化」。学习前建议先掌握：第二次世界大战、苏联的社会主义建设；再进入冷战的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0760",
+    "kp_code": "cnh_j127",
+    "type": "method",
+    "content": "冷战的掌握路径：1. 能说出本课的关键年代、组织或事件；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0761",
+    "kp_code": "cnh_j127",
+    "type": "pitfall",
+    "content": "冷战的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、组织或事件；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0762",
+    "kp_code": "cnh_j127",
+    "type": "example",
+    "content": "冷战例题：1947年杜鲁门主义出台，通常被看作？ 参考答案：冷战开始的标志"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0763",
+    "kp_code": "cnh_j128",
+    "type": "definition",
+    "content": "二战后资本主义的新变化：知道欧洲联合和福利国家。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0764",
+    "kp_code": "cnh_j128",
+    "type": "criteria",
+    "content": "二战后资本主义的新变化的掌握标准：能说出本课的关键年代、组织或事件；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0765",
+    "kp_code": "cnh_j128",
+    "type": "context",
+    "content": "二战后资本主义的新变化属于世界现代史模块，位于「九年级下册 第5单元 二战后的世界变化」。学习前建议先掌握：冷战、罗斯福新政；再进入二战后资本主义的新变化的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0766",
+    "kp_code": "cnh_j128",
+    "type": "method",
+    "content": "二战后资本主义的新变化的掌握路径：1. 能说出本课的关键年代、组织或事件；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0767",
+    "kp_code": "cnh_j128",
+    "type": "pitfall",
+    "content": "二战后资本主义的新变化的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、组织或事件；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0768",
+    "kp_code": "cnh_j128",
+    "type": "example",
+    "content": "二战后资本主义的新变化例题：1967年成立的欧洲共同体，后来发展为？ 参考答案：欧洲联盟"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0769",
+    "kp_code": "cnh_j129",
+    "type": "definition",
+    "content": "社会主义的发展与挫折：知道东欧剧变和苏联解体的时间。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0770",
+    "kp_code": "cnh_j129",
+    "type": "criteria",
+    "content": "社会主义的发展与挫折的掌握标准：能说出本课的关键年代、组织或事件；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0771",
+    "kp_code": "cnh_j129",
+    "type": "context",
+    "content": "社会主义的发展与挫折属于世界现代史模块，位于「九年级下册 第5单元 二战后的世界变化」。学习前建议先掌握：二战后资本主义的新变化、苏联的社会主义建设；再进入社会主义的发展与挫折的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0772",
+    "kp_code": "cnh_j129",
+    "type": "method",
+    "content": "社会主义的发展与挫折的掌握路径：1. 能说出本课的关键年代、组织或事件；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0773",
+    "kp_code": "cnh_j129",
+    "type": "pitfall",
+    "content": "社会主义的发展与挫折的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、组织或事件；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0774",
+    "kp_code": "cnh_j129",
+    "type": "example",
+    "content": "社会主义的发展与挫折例题：1991年发生的事情是？ 参考答案：苏联解体"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0775",
+    "kp_code": "cnh_j130",
+    "type": "definition",
+    "content": "亚非拉国家的新发展：知道印度独立、南非种族隔离制度的结束和拉美国家维护主权。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0776",
+    "kp_code": "cnh_j130",
+    "type": "criteria",
+    "content": "亚非拉国家的新发展的掌握标准：能说出本课的关键年代、组织或事件；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0777",
+    "kp_code": "cnh_j130",
+    "type": "context",
+    "content": "亚非拉国家的新发展属于世界现代史模块，位于「九年级下册 第5单元 二战后的世界变化」。学习前建议先掌握：社会主义的发展与挫折、亚非拉民族民主运动的高涨；再进入亚非拉国家的新发展的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0778",
+    "kp_code": "cnh_j130",
+    "type": "method",
+    "content": "亚非拉国家的新发展的掌握路径：1. 能说出本课的关键年代、组织或事件；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0779",
+    "kp_code": "cnh_j130",
+    "type": "pitfall",
+    "content": "亚非拉国家的新发展的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、组织或事件；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0780",
+    "kp_code": "cnh_j130",
+    "type": "example",
+    "content": "亚非拉国家的新发展例题：1947年印度和巴基斯坦分治，印度领导人是？ 参考答案：尼赫鲁"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0781",
+    "kp_code": "cnh_j131",
+    "type": "definition",
+    "content": "联合国与世界贸易组织：知道联合国和世界贸易组织的成立时间与职能。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0782",
+    "kp_code": "cnh_j131",
+    "type": "criteria",
+    "content": "联合国与世界贸易组织的掌握标准：能说出本课的关键年代、组织或事件；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0783",
+    "kp_code": "cnh_j131",
+    "type": "context",
+    "content": "联合国与世界贸易组织属于世界现代史模块，位于「九年级下册 第6单元 走向和平发展的世界」。学习前建议先掌握：亚非拉国家的新发展、第二次世界大战；再进入联合国与世界贸易组织的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0784",
+    "kp_code": "cnh_j131",
+    "type": "method",
+    "content": "联合国与世界贸易组织的掌握路径：1. 能说出本课的关键年代、组织或事件；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0785",
+    "kp_code": "cnh_j131",
+    "type": "pitfall",
+    "content": "联合国与世界贸易组织的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、组织或事件；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0786",
+    "kp_code": "cnh_j131",
+    "type": "example",
+    "content": "联合国与世界贸易组织例题：联合国成立于？ 参考答案：1945年"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0787",
+    "kp_code": "cnh_j132",
+    "type": "definition",
+    "content": "冷战后的世界格局：知道两极格局结束后的多极化趋势。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0788",
+    "kp_code": "cnh_j132",
+    "type": "criteria",
+    "content": "冷战后的世界格局的掌握标准：能说出本课的关键年代、组织或事件；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0789",
+    "kp_code": "cnh_j132",
+    "type": "context",
+    "content": "冷战后的世界格局属于世界现代史模块，位于「九年级下册 第6单元 走向和平发展的世界」。学习前建议先掌握：联合国与世界贸易组织、社会主义的发展与挫折；再进入冷战后的世界格局的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0790",
+    "kp_code": "cnh_j132",
+    "type": "method",
+    "content": "冷战后的世界格局的掌握路径：1. 能说出本课的关键年代、组织或事件；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0791",
+    "kp_code": "cnh_j132",
+    "type": "pitfall",
+    "content": "冷战后的世界格局的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、组织或事件；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0792",
+    "kp_code": "cnh_j132",
+    "type": "example",
+    "content": "冷战后的世界格局例题：冷战后世界格局的趋势是？ 参考答案：多极化"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0793",
+    "kp_code": "cnh_j133",
+    "type": "definition",
+    "content": "不断发展的现代社会：知道现代社会在科技、全球化和生态方面的变化。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0794",
+    "kp_code": "cnh_j133",
+    "type": "criteria",
+    "content": "不断发展的现代社会的掌握标准：能说出本课的关键年代、组织或事件；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0795",
+    "kp_code": "cnh_j133",
+    "type": "context",
+    "content": "不断发展的现代社会属于世界现代史模块，位于「九年级下册 第6单元 走向和平发展的世界」。学习前建议先掌握：冷战后的世界格局；再进入不断发展的现代社会的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0796",
+    "kp_code": "cnh_j133",
+    "type": "method",
+    "content": "不断发展的现代社会的掌握路径：1. 能说出本课的关键年代、组织或事件；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0797",
+    "kp_code": "cnh_j133",
+    "type": "pitfall",
+    "content": "不断发展的现代社会的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、组织或事件；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0798",
+    "kp_code": "cnh_j133",
+    "type": "example",
+    "content": "不断发展的现代社会例题：20世纪90年代以来加快的经济现象是？ 参考答案：经济全球化"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0799",
+    "kp_code": "cnh_j134",
+    "type": "definition",
+    "content": "时事溯源：知道把时事放回历史背景中理解的方法。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0800",
+    "kp_code": "cnh_j134",
+    "type": "criteria",
+    "content": "时事溯源的掌握标准：能说出本课的关键年代、组织或事件；能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0801",
+    "kp_code": "cnh_j134",
+    "type": "context",
+    "content": "时事溯源属于世界现代史模块，位于「九年级下册 第6单元 走向和平发展的世界」。学习前建议先掌握：不断发展的现代社会；再进入时事溯源的典型题型。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0802",
+    "kp_code": "cnh_j134",
+    "type": "method",
+    "content": "时事溯源的掌握路径：1. 能说出本课的关键年代、组织或事件；2. 能判断与教材表述相符的史实"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0803",
+    "kp_code": "cnh_j134",
+    "type": "pitfall",
+    "content": "时事溯源的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、组织或事件；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "HISTORY_JUNIOR-0804",
+    "kp_code": "cnh_j134",
+    "type": "example",
+    "content": "时事溯源例题：时事溯源要求先做的是？ 参考答案：查清事件发生的时间和相关各方"
+  }
+]

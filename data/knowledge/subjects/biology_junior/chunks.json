@@ -1,0 +1,2378 @@
+[
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0001",
+    "kp_code": "cnb_j001",
+    "type": "definition",
+    "content": "观察周边环境中的生物：能有目的地观察周边生物，并做真实记录。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0002",
+    "kp_code": "cnb_j001",
+    "type": "criteria",
+    "content": "观察周边环境中的生物的掌握标准：能说出本课的基本结构和生命活动；能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0003",
+    "kp_code": "cnb_j001",
+    "type": "context",
+    "content": "观察周边环境中的生物属于生物体的结构层次模块，位于「七年级上册 第1单元 生物和细胞」，是本知识链的入门起点。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0004",
+    "kp_code": "cnb_j001",
+    "type": "method",
+    "content": "观察周边环境中的生物的掌握路径：1. 能说出本课的基本结构和生命活动；2. 能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0005",
+    "kp_code": "cnb_j001",
+    "type": "pitfall",
+    "content": "观察周边环境中的生物的易错根因：七年级上册从观察周边环境中的生物讲起，认识什么是生物是初中生物的起点，前面没有更早的初中生物知识点。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0006",
+    "kp_code": "cnb_j001",
+    "type": "example",
+    "content": "观察周边环境中的生物例题：科学观察生物时，首先要做的是？ 参考答案：有明确的观察目的"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0007",
+    "kp_code": "cnb_j002",
+    "type": "definition",
+    "content": "生物的特征：能根据营养、呼吸、生长、繁殖和对刺激的反应等判断是否属于生物。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0008",
+    "kp_code": "cnb_j002",
+    "type": "criteria",
+    "content": "生物的特征的掌握标准：能说出本课的基本结构和生命活动；能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0009",
+    "kp_code": "cnb_j002",
+    "type": "context",
+    "content": "生物的特征属于生物体的结构层次模块，位于「七年级上册 第1单元 生物和细胞」。学习前建议先掌握：观察周边环境中的生物；再进入生物的特征的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0010",
+    "kp_code": "cnb_j002",
+    "type": "method",
+    "content": "生物的特征的掌握路径：1. 能说出本课的基本结构和生命活动；2. 能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0011",
+    "kp_code": "cnb_j002",
+    "type": "pitfall",
+    "content": "生物的特征的易错点自检：对照掌握标准逐条核对——能说出本课的基本结构和生命活动；能把结构与功能对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0012",
+    "kp_code": "cnb_j002",
+    "type": "example",
+    "content": "生物的特征例题：下列哪一项是生物的共同特征？ 参考答案：能生长和繁殖"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0013",
+    "kp_code": "cnb_j003",
+    "type": "definition",
+    "content": "学习使用显微镜：会计算显微镜的放大倍数，并按规范找到清晰物像。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0014",
+    "kp_code": "cnb_j003",
+    "type": "criteria",
+    "content": "学习使用显微镜的掌握标准：能说出本课的基本结构和生命活动；能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0015",
+    "kp_code": "cnb_j003",
+    "type": "context",
+    "content": "学习使用显微镜属于生物体的结构层次模块，位于「七年级上册 第1单元 生物和细胞」。学习前建议先掌握：生物的特征；再进入学习使用显微镜的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0016",
+    "kp_code": "cnb_j003",
+    "type": "method",
+    "content": "学习使用显微镜的掌握路径：1. 能说出本课的基本结构和生命活动；2. 能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0017",
+    "kp_code": "cnb_j003",
+    "type": "pitfall",
+    "content": "学习使用显微镜的易错点自检：对照掌握标准逐条核对——能说出本课的基本结构和生命活动；能把结构与功能对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0018",
+    "kp_code": "cnb_j003",
+    "type": "example",
+    "content": "学习使用显微镜例题：显微镜的放大倍数等于？ 参考答案：目镜放大倍数乘物镜放大倍数"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0019",
+    "kp_code": "cnb_j004",
+    "type": "definition",
+    "content": "植物细胞：能认出植物细胞的细胞壁、细胞膜、细胞质、细胞核、液泡和叶绿体。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0020",
+    "kp_code": "cnb_j004",
+    "type": "criteria",
+    "content": "植物细胞的掌握标准：能说出本课的基本结构和生命活动；能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0021",
+    "kp_code": "cnb_j004",
+    "type": "context",
+    "content": "植物细胞属于生物体的结构层次模块，位于「七年级上册 第1单元 生物和细胞」。学习前建议先掌握：学习使用显微镜；再进入植物细胞的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0022",
+    "kp_code": "cnb_j004",
+    "type": "method",
+    "content": "植物细胞的掌握路径：1. 能说出本课的基本结构和生命活动；2. 能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0023",
+    "kp_code": "cnb_j004",
+    "type": "pitfall",
+    "content": "植物细胞的易错点自检：对照掌握标准逐条核对——能说出本课的基本结构和生命活动；能把结构与功能对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0024",
+    "kp_code": "cnb_j004",
+    "type": "example",
+    "content": "植物细胞例题：对细胞起支持和保护作用的结构是？ 参考答案：细胞壁"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0025",
+    "kp_code": "cnb_j005",
+    "type": "definition",
+    "content": "动物细胞：能说出动物细胞与植物细胞在结构上的主要区别。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0026",
+    "kp_code": "cnb_j005",
+    "type": "criteria",
+    "content": "动物细胞的掌握标准：能说出本课的基本结构和生命活动；能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0027",
+    "kp_code": "cnb_j005",
+    "type": "context",
+    "content": "动物细胞属于生物体的结构层次模块，位于「七年级上册 第1单元 生物和细胞」。学习前建议先掌握：植物细胞；再进入动物细胞的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0028",
+    "kp_code": "cnb_j005",
+    "type": "method",
+    "content": "动物细胞的掌握路径：1. 能说出本课的基本结构和生命活动；2. 能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0029",
+    "kp_code": "cnb_j005",
+    "type": "pitfall",
+    "content": "动物细胞的易错点自检：对照掌握标准逐条核对——能说出本课的基本结构和生命活动；能把结构与功能对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0030",
+    "kp_code": "cnb_j005",
+    "type": "example",
+    "content": "动物细胞例题：人口腔上皮细胞属于？ 参考答案：动物细胞"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0031",
+    "kp_code": "cnb_j006",
+    "type": "definition",
+    "content": "细胞的生活：知道细胞膜、细胞质、细胞核和能量转换器在细胞生活中的作用。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0032",
+    "kp_code": "cnb_j006",
+    "type": "criteria",
+    "content": "细胞的生活的掌握标准：能说出本课的基本结构和生命活动；能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0033",
+    "kp_code": "cnb_j006",
+    "type": "context",
+    "content": "细胞的生活属于生物体的结构层次模块，位于「七年级上册 第1单元 生物和细胞」。学习前建议先掌握：动物细胞；再进入细胞的生活的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0034",
+    "kp_code": "cnb_j006",
+    "type": "method",
+    "content": "细胞的生活的掌握路径：1. 能说出本课的基本结构和生命活动；2. 能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0035",
+    "kp_code": "cnb_j006",
+    "type": "pitfall",
+    "content": "细胞的生活的易错点自检：对照掌握标准逐条核对——能说出本课的基本结构和生命活动；能把结构与功能对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0036",
+    "kp_code": "cnb_j006",
+    "type": "example",
+    "content": "细胞的生活例题：细胞中的遗传信息主要储存在？ 参考答案：细胞核"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0037",
+    "kp_code": "cnb_j007",
+    "type": "definition",
+    "content": "细胞通过分裂产生新细胞：知道细胞分裂时染色体先复制再平均分配，新细胞与原细胞染色体数目相同。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0038",
+    "kp_code": "cnb_j007",
+    "type": "criteria",
+    "content": "细胞通过分裂产生新细胞的掌握标准：能说出本课的基本结构和生命活动；能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0039",
+    "kp_code": "cnb_j007",
+    "type": "context",
+    "content": "细胞通过分裂产生新细胞属于生物体的结构层次模块，位于「七年级上册 第1单元 生物和细胞」。学习前建议先掌握：细胞的生活；再进入细胞通过分裂产生新细胞的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0040",
+    "kp_code": "cnb_j007",
+    "type": "method",
+    "content": "细胞通过分裂产生新细胞的掌握路径：1. 能说出本课的基本结构和生命活动；2. 能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0041",
+    "kp_code": "cnb_j007",
+    "type": "pitfall",
+    "content": "细胞通过分裂产生新细胞的易错点自检：对照掌握标准逐条核对——能说出本课的基本结构和生命活动；能把结构与功能对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0042",
+    "kp_code": "cnb_j007",
+    "type": "example",
+    "content": "细胞通过分裂产生新细胞例题：细胞分裂产生的新细胞，染色体数目与原细胞相比？ 参考答案：相同"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0043",
+    "kp_code": "cnb_j008",
+    "type": "definition",
+    "content": "动物体的结构层次：能按细胞、组织、器官、系统、动物体说明人体的结构层次。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0044",
+    "kp_code": "cnb_j008",
+    "type": "criteria",
+    "content": "动物体的结构层次的掌握标准：能说出本课的基本结构和生命活动；能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0045",
+    "kp_code": "cnb_j008",
+    "type": "context",
+    "content": "动物体的结构层次属于生物体的结构层次模块，位于「七年级上册 第1单元 生物和细胞」。学习前建议先掌握：细胞通过分裂产生新细胞；再进入动物体的结构层次的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0046",
+    "kp_code": "cnb_j008",
+    "type": "method",
+    "content": "动物体的结构层次的掌握路径：1. 能说出本课的基本结构和生命活动；2. 能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0047",
+    "kp_code": "cnb_j008",
+    "type": "pitfall",
+    "content": "动物体的结构层次的易错点自检：对照掌握标准逐条核对——能说出本课的基本结构和生命活动；能把结构与功能对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0048",
+    "kp_code": "cnb_j008",
+    "type": "example",
+    "content": "动物体的结构层次例题：人体的结构层次由小到大是？ 参考答案：细胞、组织、器官、系统、人体"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0049",
+    "kp_code": "cnb_j009",
+    "type": "definition",
+    "content": "植物体的结构层次：能说出植物体由细胞、组织、器官构成，并区分营养器官和生殖器官。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0050",
+    "kp_code": "cnb_j009",
+    "type": "criteria",
+    "content": "植物体的结构层次的掌握标准：能说出本课的基本结构和生命活动；能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0051",
+    "kp_code": "cnb_j009",
+    "type": "context",
+    "content": "植物体的结构层次属于生物体的结构层次模块，位于「七年级上册 第1单元 生物和细胞」。学习前建议先掌握：动物体的结构层次、细胞通过分裂产生新细胞；再进入植物体的结构层次的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0052",
+    "kp_code": "cnb_j009",
+    "type": "method",
+    "content": "植物体的结构层次的掌握路径：1. 能说出本课的基本结构和生命活动；2. 能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0053",
+    "kp_code": "cnb_j009",
+    "type": "pitfall",
+    "content": "植物体的结构层次的易错点自检：对照掌握标准逐条核对——能说出本课的基本结构和生命活动；能把结构与功能对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0054",
+    "kp_code": "cnb_j009",
+    "type": "example",
+    "content": "植物体的结构层次例题：植物体的结构层次一般是？ 参考答案：细胞、组织、器官、植物体"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0055",
+    "kp_code": "cnb_j010",
+    "type": "definition",
+    "content": "单细胞生物：知道一个细胞也能完成各项生命活动，能举出草履虫等例子。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0056",
+    "kp_code": "cnb_j010",
+    "type": "criteria",
+    "content": "单细胞生物的掌握标准：能说出本课的基本结构和生命活动；能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0057",
+    "kp_code": "cnb_j010",
+    "type": "context",
+    "content": "单细胞生物属于生物体的结构层次模块，位于「七年级上册 第1单元 生物和细胞」。学习前建议先掌握：植物体的结构层次、细胞的生活；再进入单细胞生物的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0058",
+    "kp_code": "cnb_j010",
+    "type": "method",
+    "content": "单细胞生物的掌握路径：1. 能说出本课的基本结构和生命活动；2. 能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0059",
+    "kp_code": "cnb_j010",
+    "type": "pitfall",
+    "content": "单细胞生物的易错点自检：对照掌握标准逐条核对——能说出本课的基本结构和生命活动；能把结构与功能对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0060",
+    "kp_code": "cnb_j010",
+    "type": "example",
+    "content": "单细胞生物例题：草履虫整个身体由几个细胞构成？ 参考答案：1 个"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0061",
+    "kp_code": "cnb_j011",
+    "type": "definition",
+    "content": "藻类、苔藓植物和蕨类植物：能根据有没有根茎叶的分化、有没有输导组织比较藻类、苔藓植物和蕨类植物。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0062",
+    "kp_code": "cnb_j011",
+    "type": "criteria",
+    "content": "藻类、苔藓植物和蕨类植物的掌握标准：能说出本课类群或分类的主要特征；能把类群特征对应到教材中的典型生物"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0063",
+    "kp_code": "cnb_j011",
+    "type": "context",
+    "content": "藻类、苔藓植物和蕨类植物属于生物的多样性模块，位于「七年级上册 第2单元 多种多样的生物」。学习前建议先掌握：单细胞生物；再进入藻类、苔藓植物和蕨类植物的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0064",
+    "kp_code": "cnb_j011",
+    "type": "method",
+    "content": "藻类、苔藓植物和蕨类植物的掌握路径：1. 能说出本课类群或分类的主要特征；2. 能把类群特征对应到教材中的典型生物"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0065",
+    "kp_code": "cnb_j011",
+    "type": "pitfall",
+    "content": "藻类、苔藓植物和蕨类植物的易错点自检：对照掌握标准逐条核对——能说出本课类群或分类的主要特征；能把类群特征对应到教材中的典型生物。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0066",
+    "kp_code": "cnb_j011",
+    "type": "example",
+    "content": "藻类、苔藓植物和蕨类植物例题：藻类植物的主要特点是？ 参考答案：没有根、茎、叶的分化"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0067",
+    "kp_code": "cnb_j012",
+    "type": "definition",
+    "content": "种子植物：能区分裸子植物和被子植物，并说明种子繁殖对陆地生活的意义。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0068",
+    "kp_code": "cnb_j012",
+    "type": "criteria",
+    "content": "种子植物的掌握标准：能说出本课类群或分类的主要特征；能把类群特征对应到教材中的典型生物"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0069",
+    "kp_code": "cnb_j012",
+    "type": "context",
+    "content": "种子植物属于生物的多样性模块，位于「七年级上册 第2单元 多种多样的生物」。学习前建议先掌握：藻类、苔藓植物和蕨类植物；再进入种子植物的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0070",
+    "kp_code": "cnb_j012",
+    "type": "method",
+    "content": "种子植物的掌握路径：1. 能说出本课类群或分类的主要特征；2. 能把类群特征对应到教材中的典型生物"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0071",
+    "kp_code": "cnb_j012",
+    "type": "pitfall",
+    "content": "种子植物的易错点自检：对照掌握标准逐条核对——能说出本课类群或分类的主要特征；能把类群特征对应到教材中的典型生物。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0072",
+    "kp_code": "cnb_j012",
+    "type": "example",
+    "content": "种子植物例题：种子植物包括？ 参考答案：裸子植物和被子植物"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0073",
+    "kp_code": "cnb_j013",
+    "type": "definition",
+    "content": "无脊椎动物：能根据身体是否分节、有无外骨骼等特征辨认常见无脊椎动物类群。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0074",
+    "kp_code": "cnb_j013",
+    "type": "criteria",
+    "content": "无脊椎动物的掌握标准：能说出本课类群或分类的主要特征；能把类群特征对应到教材中的典型生物"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0075",
+    "kp_code": "cnb_j013",
+    "type": "context",
+    "content": "无脊椎动物属于生物的多样性模块，位于「七年级上册 第2单元 多种多样的生物」。学习前建议先掌握：种子植物；再进入无脊椎动物的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0076",
+    "kp_code": "cnb_j013",
+    "type": "method",
+    "content": "无脊椎动物的掌握路径：1. 能说出本课类群或分类的主要特征；2. 能把类群特征对应到教材中的典型生物"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0077",
+    "kp_code": "cnb_j013",
+    "type": "pitfall",
+    "content": "无脊椎动物的易错点自检：对照掌握标准逐条核对——能说出本课类群或分类的主要特征；能把类群特征对应到教材中的典型生物。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0078",
+    "kp_code": "cnb_j013",
+    "type": "example",
+    "content": "无脊椎动物例题：无脊椎动物的共同特点是？ 参考答案：身体内没有由脊椎骨组成的脊柱"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0079",
+    "kp_code": "cnb_j014",
+    "type": "definition",
+    "content": "鱼：能说出鱼适于水中生活的形态结构和呼吸方式。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0080",
+    "kp_code": "cnb_j014",
+    "type": "criteria",
+    "content": "鱼的掌握标准：能说出本课类群或分类的主要特征；能把类群特征对应到教材中的典型生物"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0081",
+    "kp_code": "cnb_j014",
+    "type": "context",
+    "content": "鱼属于生物的多样性模块，位于「七年级上册 第2单元 多种多样的生物」。学习前建议先掌握：无脊椎动物；再进入鱼的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0082",
+    "kp_code": "cnb_j014",
+    "type": "method",
+    "content": "鱼的掌握路径：1. 能说出本课类群或分类的主要特征；2. 能把类群特征对应到教材中的典型生物"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0083",
+    "kp_code": "cnb_j014",
+    "type": "pitfall",
+    "content": "鱼的易错点自检：对照掌握标准逐条核对——能说出本课类群或分类的主要特征；能把类群特征对应到教材中的典型生物。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0084",
+    "kp_code": "cnb_j014",
+    "type": "example",
+    "content": "鱼例题：鱼在水中呼吸，进行气体交换的结构是？ 参考答案：鳃"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0085",
+    "kp_code": "cnb_j015",
+    "type": "definition",
+    "content": "两栖动物和爬行动物：能比较两栖动物和爬行动物在呼吸、皮肤和生殖上的差别。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0086",
+    "kp_code": "cnb_j015",
+    "type": "criteria",
+    "content": "两栖动物和爬行动物的掌握标准：能说出本课类群或分类的主要特征；能把类群特征对应到教材中的典型生物"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0087",
+    "kp_code": "cnb_j015",
+    "type": "context",
+    "content": "两栖动物和爬行动物属于生物的多样性模块，位于「七年级上册 第2单元 多种多样的生物」。学习前建议先掌握：鱼；再进入两栖动物和爬行动物的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0088",
+    "kp_code": "cnb_j015",
+    "type": "method",
+    "content": "两栖动物和爬行动物的掌握路径：1. 能说出本课类群或分类的主要特征；2. 能把类群特征对应到教材中的典型生物"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0089",
+    "kp_code": "cnb_j015",
+    "type": "pitfall",
+    "content": "两栖动物和爬行动物的易错点自检：对照掌握标准逐条核对——能说出本课类群或分类的主要特征；能把类群特征对应到教材中的典型生物。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0090",
+    "kp_code": "cnb_j015",
+    "type": "example",
+    "content": "两栖动物和爬行动物例题：青蛙的成体可以在陆地生活，呼吸时主要依靠？ 参考答案：肺，并靠皮肤辅助"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0091",
+    "kp_code": "cnb_j016",
+    "type": "definition",
+    "content": "鸟和哺乳动物：能说出鸟类适于飞行的特征，以及哺乳动物胎生、哺乳的特点。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0092",
+    "kp_code": "cnb_j016",
+    "type": "criteria",
+    "content": "鸟和哺乳动物的掌握标准：能说出本课类群或分类的主要特征；能把类群特征对应到教材中的典型生物"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0093",
+    "kp_code": "cnb_j016",
+    "type": "context",
+    "content": "鸟和哺乳动物属于生物的多样性模块，位于「七年级上册 第2单元 多种多样的生物」。学习前建议先掌握：两栖动物和爬行动物；再进入鸟和哺乳动物的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0094",
+    "kp_code": "cnb_j016",
+    "type": "method",
+    "content": "鸟和哺乳动物的掌握路径：1. 能说出本课类群或分类的主要特征；2. 能把类群特征对应到教材中的典型生物"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0095",
+    "kp_code": "cnb_j016",
+    "type": "pitfall",
+    "content": "鸟和哺乳动物的易错点自检：对照掌握标准逐条核对——能说出本课类群或分类的主要特征；能把类群特征对应到教材中的典型生物。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0096",
+    "kp_code": "cnb_j016",
+    "type": "example",
+    "content": "鸟和哺乳动物例题：鸟类呼吸的特点是？ 参考答案：气体两次经过肺，气囊辅助呼吸"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0097",
+    "kp_code": "cnb_j017",
+    "type": "definition",
+    "content": "微生物的分布：知道细菌和真菌分布广泛，并了解检测菌落的基本步骤。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0098",
+    "kp_code": "cnb_j017",
+    "type": "criteria",
+    "content": "微生物的分布的掌握标准：能说出本课类群或分类的主要特征；能把类群特征对应到教材中的典型生物"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0099",
+    "kp_code": "cnb_j017",
+    "type": "context",
+    "content": "微生物的分布属于生物的多样性模块，位于「七年级上册 第2单元 多种多样的生物」。学习前建议先掌握：鸟和哺乳动物；再进入微生物的分布的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0100",
+    "kp_code": "cnb_j017",
+    "type": "method",
+    "content": "微生物的分布的掌握路径：1. 能说出本课类群或分类的主要特征；2. 能把类群特征对应到教材中的典型生物"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0101",
+    "kp_code": "cnb_j017",
+    "type": "pitfall",
+    "content": "微生物的分布的易错点自检：对照掌握标准逐条核对——能说出本课类群或分类的主要特征；能把类群特征对应到教材中的典型生物。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0102",
+    "kp_code": "cnb_j017",
+    "type": "example",
+    "content": "微生物的分布例题：由一个细菌或真菌繁殖后形成的、肉眼可见的集合体叫做？ 参考答案：菌落"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0103",
+    "kp_code": "cnb_j018",
+    "type": "definition",
+    "content": "细菌：知道细菌没有成形的细胞核，靠分裂繁殖，芽孢是休眠体。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0104",
+    "kp_code": "cnb_j018",
+    "type": "criteria",
+    "content": "细菌的掌握标准：能说出本课类群或分类的主要特征；能把类群特征对应到教材中的典型生物"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0105",
+    "kp_code": "cnb_j018",
+    "type": "context",
+    "content": "细菌属于生物的多样性模块，位于「七年级上册 第2单元 多种多样的生物」。学习前建议先掌握：微生物的分布；再进入细菌的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0106",
+    "kp_code": "cnb_j018",
+    "type": "method",
+    "content": "细菌的掌握路径：1. 能说出本课类群或分类的主要特征；2. 能把类群特征对应到教材中的典型生物"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0107",
+    "kp_code": "cnb_j018",
+    "type": "pitfall",
+    "content": "细菌的易错点自检：对照掌握标准逐条核对——能说出本课类群或分类的主要特征；能把类群特征对应到教材中的典型生物。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0108",
+    "kp_code": "cnb_j018",
+    "type": "example",
+    "content": "细菌例题：细菌与酵母菌相比，结构上最主要的区别是？ 参考答案：细菌没有成形的细胞核"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0109",
+    "kp_code": "cnb_j019",
+    "type": "definition",
+    "content": "真菌：知道真菌有成形的细胞核，营异养生活，酵母菌可以出芽生殖并用于发酵。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0110",
+    "kp_code": "cnb_j019",
+    "type": "criteria",
+    "content": "真菌的掌握标准：能说出本课类群或分类的主要特征；能把类群特征对应到教材中的典型生物"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0111",
+    "kp_code": "cnb_j019",
+    "type": "context",
+    "content": "真菌属于生物的多样性模块，位于「七年级上册 第2单元 多种多样的生物」。学习前建议先掌握：细菌、微生物的分布；再进入真菌的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0112",
+    "kp_code": "cnb_j019",
+    "type": "method",
+    "content": "真菌的掌握路径：1. 能说出本课类群或分类的主要特征；2. 能把类群特征对应到教材中的典型生物"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0113",
+    "kp_code": "cnb_j019",
+    "type": "pitfall",
+    "content": "真菌的易错点自检：对照掌握标准逐条核对——能说出本课类群或分类的主要特征；能把类群特征对应到教材中的典型生物。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0114",
+    "kp_code": "cnb_j019",
+    "type": "example",
+    "content": "真菌例题：蘑菇、酵母菌和霉菌都属于？ 参考答案：真菌"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0115",
+    "kp_code": "cnb_j020",
+    "type": "definition",
+    "content": "病毒：知道病毒没有细胞结构，必须寄生在活细胞里，以复制方式增殖。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0116",
+    "kp_code": "cnb_j020",
+    "type": "criteria",
+    "content": "病毒的掌握标准：能说出本课类群或分类的主要特征；能把类群特征对应到教材中的典型生物"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0117",
+    "kp_code": "cnb_j020",
+    "type": "context",
+    "content": "病毒属于生物的多样性模块，位于「七年级上册 第2单元 多种多样的生物」。学习前建议先掌握：真菌、细菌；再进入病毒的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0118",
+    "kp_code": "cnb_j020",
+    "type": "method",
+    "content": "病毒的掌握路径：1. 能说出本课类群或分类的主要特征；2. 能把类群特征对应到教材中的典型生物"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0119",
+    "kp_code": "cnb_j020",
+    "type": "pitfall",
+    "content": "病毒的易错点自检：对照掌握标准逐条核对——能说出本课类群或分类的主要特征；能把类群特征对应到教材中的典型生物。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0120",
+    "kp_code": "cnb_j020",
+    "type": "example",
+    "content": "病毒例题：病毒的结构通常包括？ 参考答案：蛋白质外壳和内部的遗传物质"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0121",
+    "kp_code": "cnb_j021",
+    "type": "definition",
+    "content": "尝试对生物进行分类：能根据形态结构等特征，把生物逐级归类。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0122",
+    "kp_code": "cnb_j021",
+    "type": "criteria",
+    "content": "尝试对生物进行分类的掌握标准：能说出本课类群或分类的主要特征；能把类群特征对应到教材中的典型生物"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0123",
+    "kp_code": "cnb_j021",
+    "type": "context",
+    "content": "尝试对生物进行分类属于生物的多样性模块，位于「七年级上册 第2单元 多种多样的生物」。学习前建议先掌握：病毒、藻类、苔藓植物和蕨类植物、无脊椎动物；再进入尝试对生物进行分类的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0124",
+    "kp_code": "cnb_j021",
+    "type": "method",
+    "content": "尝试对生物进行分类的掌握路径：1. 能说出本课类群或分类的主要特征；2. 能把类群特征对应到教材中的典型生物"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0125",
+    "kp_code": "cnb_j021",
+    "type": "pitfall",
+    "content": "尝试对生物进行分类的易错点自检：对照掌握标准逐条核对——能说出本课类群或分类的主要特征；能把类群特征对应到教材中的典型生物。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0126",
+    "kp_code": "cnb_j021",
+    "type": "example",
+    "content": "尝试对生物进行分类例题：对生物进行分类，主要依据是？ 参考答案：形态结构等特征"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0127",
+    "kp_code": "cnb_j022",
+    "type": "definition",
+    "content": "从种到界：知道界、门、纲、目、科、属、种七个等级，种是最基本的分类单位。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0128",
+    "kp_code": "cnb_j022",
+    "type": "criteria",
+    "content": "从种到界的掌握标准：能说出本课类群或分类的主要特征；能把类群特征对应到教材中的典型生物"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0129",
+    "kp_code": "cnb_j022",
+    "type": "context",
+    "content": "从种到界属于生物的多样性模块，位于「七年级上册 第2单元 多种多样的生物」。学习前建议先掌握：尝试对生物进行分类；再进入从种到界的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0130",
+    "kp_code": "cnb_j022",
+    "type": "method",
+    "content": "从种到界的掌握路径：1. 能说出本课类群或分类的主要特征；2. 能把类群特征对应到教材中的典型生物"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0131",
+    "kp_code": "cnb_j022",
+    "type": "pitfall",
+    "content": "从种到界的易错点自检：对照掌握标准逐条核对——能说出本课类群或分类的主要特征；能把类群特征对应到教材中的典型生物。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0132",
+    "kp_code": "cnb_j022",
+    "type": "example",
+    "content": "从种到界例题：生物分类的单位从大到小依次是？ 参考答案：界、门、纲、目、科、属、种"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0133",
+    "kp_code": "cnb_j023",
+    "type": "definition",
+    "content": "种子的萌发：知道种子萌发需要完整有活力的胚、适宜的温度、一定的水分和充足的空气。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0134",
+    "kp_code": "cnb_j023",
+    "type": "criteria",
+    "content": "种子的萌发的掌握标准：能说出植物生活中的结构和生理过程；能把实验现象对应到教材中的结论"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0135",
+    "kp_code": "cnb_j023",
+    "type": "context",
+    "content": "种子的萌发属于植物的生活模块，位于「七年级下册 第3单元 植物的生活」。学习前建议先掌握：从种到界、种子植物；再进入种子的萌发的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0136",
+    "kp_code": "cnb_j023",
+    "type": "method",
+    "content": "种子的萌发的掌握路径：1. 能说出植物生活中的结构和生理过程；2. 能把实验现象对应到教材中的结论"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0137",
+    "kp_code": "cnb_j023",
+    "type": "pitfall",
+    "content": "种子的萌发的易错点自检：对照掌握标准逐条核对——能说出植物生活中的结构和生理过程；能把实验现象对应到教材中的结论。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0138",
+    "kp_code": "cnb_j023",
+    "type": "example",
+    "content": "种子的萌发例题：种子萌发所需的环境条件是？ 参考答案：适宜的温度、一定的水分和充足的空气"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0139",
+    "kp_code": "cnb_j024",
+    "type": "definition",
+    "content": "植株的生长：知道根的生长、芽的发育，以及氮、磷、钾对植株的作用。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0140",
+    "kp_code": "cnb_j024",
+    "type": "criteria",
+    "content": "植株的生长的掌握标准：能说出植物生活中的结构和生理过程；能把实验现象对应到教材中的结论"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0141",
+    "kp_code": "cnb_j024",
+    "type": "context",
+    "content": "植株的生长属于植物的生活模块，位于「七年级下册 第3单元 植物的生活」。学习前建议先掌握：种子的萌发；再进入植株的生长的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0142",
+    "kp_code": "cnb_j024",
+    "type": "method",
+    "content": "植株的生长的掌握路径：1. 能说出植物生活中的结构和生理过程；2. 能把实验现象对应到教材中的结论"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0143",
+    "kp_code": "cnb_j024",
+    "type": "pitfall",
+    "content": "植株的生长的易错点自检：对照掌握标准逐条核对——能说出植物生活中的结构和生理过程；能把实验现象对应到教材中的结论。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0144",
+    "kp_code": "cnb_j024",
+    "type": "example",
+    "content": "植株的生长例题：根吸收水分和无机盐的主要部位是？ 参考答案：成熟区"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0145",
+    "kp_code": "cnb_j025",
+    "type": "definition",
+    "content": "开花和结果：能说出花的主要结构，以及传粉、受精后子房和胚珠的发育结果。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0146",
+    "kp_code": "cnb_j025",
+    "type": "criteria",
+    "content": "开花和结果的掌握标准：能说出植物生活中的结构和生理过程；能把实验现象对应到教材中的结论"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0147",
+    "kp_code": "cnb_j025",
+    "type": "context",
+    "content": "开花和结果属于植物的生活模块，位于「七年级下册 第3单元 植物的生活」。学习前建议先掌握：植株的生长；再进入开花和结果的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0148",
+    "kp_code": "cnb_j025",
+    "type": "method",
+    "content": "开花和结果的掌握路径：1. 能说出植物生活中的结构和生理过程；2. 能把实验现象对应到教材中的结论"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0149",
+    "kp_code": "cnb_j025",
+    "type": "pitfall",
+    "content": "开花和结果的易错点自检：对照掌握标准逐条核对——能说出植物生活中的结构和生理过程；能把实验现象对应到教材中的结论。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0150",
+    "kp_code": "cnb_j025",
+    "type": "example",
+    "content": "开花和结果例题：一朵花中，与结出果实和种子直接有关的结构是？ 参考答案：雄蕊和雌蕊"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0151",
+    "kp_code": "cnb_j026",
+    "type": "definition",
+    "content": "水的利用与散失：知道导管运输水分，气孔和保卫细胞与蒸腾作用有关。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0152",
+    "kp_code": "cnb_j026",
+    "type": "criteria",
+    "content": "水的利用与散失的掌握标准：能说出植物生活中的结构和生理过程；能把实验现象对应到教材中的结论"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0153",
+    "kp_code": "cnb_j026",
+    "type": "context",
+    "content": "水的利用与散失属于植物的生活模块，位于「七年级下册 第3单元 植物的生活」。学习前建议先掌握：开花和结果、植株的生长；再进入水的利用与散失的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0154",
+    "kp_code": "cnb_j026",
+    "type": "method",
+    "content": "水的利用与散失的掌握路径：1. 能说出植物生活中的结构和生理过程；2. 能把实验现象对应到教材中的结论"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0155",
+    "kp_code": "cnb_j026",
+    "type": "pitfall",
+    "content": "水的利用与散失的易错点自检：对照掌握标准逐条核对——能说出植物生活中的结构和生理过程；能把实验现象对应到教材中的结论。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0156",
+    "kp_code": "cnb_j026",
+    "type": "example",
+    "content": "水的利用与散失例题：水分在植物体内上升，主要经过？ 参考答案：导管"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0157",
+    "kp_code": "cnb_j027",
+    "type": "definition",
+    "content": "光合作用：能说明光合作用的原料、产物、条件和场所，并解释绿叶在光下制造淀粉的实验。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0158",
+    "kp_code": "cnb_j027",
+    "type": "criteria",
+    "content": "光合作用的掌握标准：能说出植物生活中的结构和生理过程；能把实验现象对应到教材中的结论"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0159",
+    "kp_code": "cnb_j027",
+    "type": "context",
+    "content": "光合作用属于植物的生活模块，位于「七年级下册 第3单元 植物的生活」。学习前建议先掌握：水的利用与散失、植物细胞；再进入光合作用的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0160",
+    "kp_code": "cnb_j027",
+    "type": "method",
+    "content": "光合作用的掌握路径：1. 能说出植物生活中的结构和生理过程；2. 能把实验现象对应到教材中的结论"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0161",
+    "kp_code": "cnb_j027",
+    "type": "pitfall",
+    "content": "光合作用的易错点自检：对照掌握标准逐条核对——能说出植物生活中的结构和生理过程；能把实验现象对应到教材中的结论。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0162",
+    "kp_code": "cnb_j027",
+    "type": "example",
+    "content": "光合作用例题：光合作用的原料是？ 参考答案：二氧化碳和水"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0163",
+    "kp_code": "cnb_j028",
+    "type": "definition",
+    "content": "呼吸作用：能说明呼吸作用分解有机物、释放能量，并与光合作用比较。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0164",
+    "kp_code": "cnb_j028",
+    "type": "criteria",
+    "content": "呼吸作用的掌握标准：能说出植物生活中的结构和生理过程；能把实验现象对应到教材中的结论"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0165",
+    "kp_code": "cnb_j028",
+    "type": "context",
+    "content": "呼吸作用属于植物的生活模块，位于「七年级下册 第3单元 植物的生活」。学习前建议先掌握：光合作用；再进入呼吸作用的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0166",
+    "kp_code": "cnb_j028",
+    "type": "method",
+    "content": "呼吸作用的掌握路径：1. 能说出植物生活中的结构和生理过程；2. 能把实验现象对应到教材中的结论"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0167",
+    "kp_code": "cnb_j028",
+    "type": "pitfall",
+    "content": "呼吸作用的易错点自检：对照掌握标准逐条核对——能说出植物生活中的结构和生理过程；能把实验现象对应到教材中的结论。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0168",
+    "kp_code": "cnb_j028",
+    "type": "example",
+    "content": "呼吸作用例题：植物呼吸作用的主要场所是？ 参考答案：线粒体"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0169",
+    "kp_code": "cnb_j029",
+    "type": "definition",
+    "content": "植物在自然界中的作用：能说明植物为其他生物提供食物、维持碳氧平衡并参与水循环。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0170",
+    "kp_code": "cnb_j029",
+    "type": "criteria",
+    "content": "植物在自然界中的作用的掌握标准：能说出植物生活中的结构和生理过程；能把实验现象对应到教材中的结论"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0171",
+    "kp_code": "cnb_j029",
+    "type": "context",
+    "content": "植物在自然界中的作用属于植物的生活模块，位于「七年级下册 第3单元 植物的生活」。学习前建议先掌握：呼吸作用、水的利用与散失；再进入植物在自然界中的作用的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0172",
+    "kp_code": "cnb_j029",
+    "type": "method",
+    "content": "植物在自然界中的作用的掌握路径：1. 能说出植物生活中的结构和生理过程；2. 能把实验现象对应到教材中的结论"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0173",
+    "kp_code": "cnb_j029",
+    "type": "pitfall",
+    "content": "植物在自然界中的作用的易错点自检：对照掌握标准逐条核对——能说出植物生活中的结构和生理过程；能把实验现象对应到教材中的结论。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0174",
+    "kp_code": "cnb_j029",
+    "type": "example",
+    "content": "植物在自然界中的作用例题：绿色植物维持生物圈碳氧平衡，主要依靠？ 参考答案：光合作用释放氧气、吸收二氧化碳"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0175",
+    "kp_code": "cnb_j030",
+    "type": "definition",
+    "content": "人的生殖：能说出睾丸、卵巢的功能，以及受精和胚胎发育的场所。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0176",
+    "kp_code": "cnb_j030",
+    "type": "criteria",
+    "content": "人的生殖的掌握标准：能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0177",
+    "kp_code": "cnb_j030",
+    "type": "context",
+    "content": "人的生殖属于人体生理与健康模块，位于「七年级下册 第4单元 人体生理与健康（一）」。学习前建议先掌握：植物在自然界中的作用；再进入人的生殖的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0178",
+    "kp_code": "cnb_j030",
+    "type": "method",
+    "content": "人的生殖的掌握路径：1. 能说出本课涉及的结构、生理过程或健康常识；2. 能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0179",
+    "kp_code": "cnb_j030",
+    "type": "pitfall",
+    "content": "人的生殖的易错点自检：对照掌握标准逐条核对——能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0180",
+    "kp_code": "cnb_j030",
+    "type": "example",
+    "content": "人的生殖例题：男性产生精子并分泌雄性激素的器官是？ 参考答案：睾丸"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0181",
+    "kp_code": "cnb_j031",
+    "type": "definition",
+    "content": "青春期：知道青春期身体和心理的主要变化，以及遗精、月经是正常生理现象。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0182",
+    "kp_code": "cnb_j031",
+    "type": "criteria",
+    "content": "青春期的掌握标准：能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0183",
+    "kp_code": "cnb_j031",
+    "type": "context",
+    "content": "青春期属于人体生理与健康模块，位于「七年级下册 第4单元 人体生理与健康（一）」。学习前建议先掌握：人的生殖；再进入青春期的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0184",
+    "kp_code": "cnb_j031",
+    "type": "method",
+    "content": "青春期的掌握路径：1. 能说出本课涉及的结构、生理过程或健康常识；2. 能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0185",
+    "kp_code": "cnb_j031",
+    "type": "pitfall",
+    "content": "青春期的易错点自检：对照掌握标准逐条核对——能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0186",
+    "kp_code": "cnb_j031",
+    "type": "example",
+    "content": "青春期例题：青春期发育最明显的特点是？ 参考答案：身高和体重迅速增长，生殖器官发育成熟"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0187",
+    "kp_code": "cnb_j032",
+    "type": "definition",
+    "content": "食物中的营养物质：能说出六类营养物质的作用，以及缺乏维生素或无机盐时的常见表现。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0188",
+    "kp_code": "cnb_j032",
+    "type": "criteria",
+    "content": "食物中的营养物质的掌握标准：能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0189",
+    "kp_code": "cnb_j032",
+    "type": "context",
+    "content": "食物中的营养物质属于人体生理与健康模块，位于「七年级下册 第4单元 人体生理与健康（一）」。学习前建议先掌握：青春期；再进入食物中的营养物质的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0190",
+    "kp_code": "cnb_j032",
+    "type": "method",
+    "content": "食物中的营养物质的掌握路径：1. 能说出本课涉及的结构、生理过程或健康常识；2. 能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0191",
+    "kp_code": "cnb_j032",
+    "type": "pitfall",
+    "content": "食物中的营养物质的易错点自检：对照掌握标准逐条核对——能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0192",
+    "kp_code": "cnb_j032",
+    "type": "example",
+    "content": "食物中的营养物质例题：为人体生命活动提供能量的主要物质是？ 参考答案：糖类"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0193",
+    "kp_code": "cnb_j033",
+    "type": "definition",
+    "content": "消化和吸收：能说出淀粉、蛋白质、脂肪开始消化的部位，以及小肠是主要吸收场所。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0194",
+    "kp_code": "cnb_j033",
+    "type": "criteria",
+    "content": "消化和吸收的掌握标准：能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0195",
+    "kp_code": "cnb_j033",
+    "type": "context",
+    "content": "消化和吸收属于人体生理与健康模块，位于「七年级下册 第4单元 人体生理与健康（一）」。学习前建议先掌握：食物中的营养物质；再进入消化和吸收的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0196",
+    "kp_code": "cnb_j033",
+    "type": "method",
+    "content": "消化和吸收的掌握路径：1. 能说出本课涉及的结构、生理过程或健康常识；2. 能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0197",
+    "kp_code": "cnb_j033",
+    "type": "pitfall",
+    "content": "消化和吸收的易错点自检：对照掌握标准逐条核对——能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0198",
+    "kp_code": "cnb_j033",
+    "type": "example",
+    "content": "消化和吸收例题：淀粉开始被消化的部位是？ 参考答案：口腔"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0199",
+    "kp_code": "cnb_j034",
+    "type": "definition",
+    "content": "合理营养与食品安全：能根据平衡膳食判断一日三餐，并会查看食品的生产日期和保质期。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0200",
+    "kp_code": "cnb_j034",
+    "type": "criteria",
+    "content": "合理营养与食品安全的掌握标准：能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0201",
+    "kp_code": "cnb_j034",
+    "type": "context",
+    "content": "合理营养与食品安全属于人体生理与健康模块，位于「七年级下册 第4单元 人体生理与健康（一）」。学习前建议先掌握：消化和吸收；再进入合理营养与食品安全的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0202",
+    "kp_code": "cnb_j034",
+    "type": "method",
+    "content": "合理营养与食品安全的掌握路径：1. 能说出本课涉及的结构、生理过程或健康常识；2. 能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0203",
+    "kp_code": "cnb_j034",
+    "type": "pitfall",
+    "content": "合理营养与食品安全的易错点自检：对照掌握标准逐条核对——能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0204",
+    "kp_code": "cnb_j034",
+    "type": "example",
+    "content": "合理营养与食品安全例题：合理营养是指？ 参考答案：食物多样，营养比例合适，并能满足身体需要"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0205",
+    "kp_code": "cnb_j035",
+    "type": "definition",
+    "content": "呼吸道对空气的处理：能按顺序说出呼吸道的组成，并说明呼吸道对空气的温暖、湿润和清洁作用。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0206",
+    "kp_code": "cnb_j035",
+    "type": "criteria",
+    "content": "呼吸道对空气的处理的掌握标准：能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0207",
+    "kp_code": "cnb_j035",
+    "type": "context",
+    "content": "呼吸道对空气的处理属于人体生理与健康模块，位于「七年级下册 第4单元 人体生理与健康（一）」。学习前建议先掌握：合理营养与食品安全；再进入呼吸道对空气的处理的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0208",
+    "kp_code": "cnb_j035",
+    "type": "method",
+    "content": "呼吸道对空气的处理的掌握路径：1. 能说出本课涉及的结构、生理过程或健康常识；2. 能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0209",
+    "kp_code": "cnb_j035",
+    "type": "pitfall",
+    "content": "呼吸道对空气的处理的易错点自检：对照掌握标准逐条核对——能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0210",
+    "kp_code": "cnb_j035",
+    "type": "example",
+    "content": "呼吸道对空气的处理例题：呼吸道由上到下依次包括？ 参考答案：鼻、咽、喉、气管、支气管"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0211",
+    "kp_code": "cnb_j036",
+    "type": "definition",
+    "content": "发生在肺内的气体交换：能说明肺泡适于气体交换的特点，以及吸气和呼气时胸廓的变化。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0212",
+    "kp_code": "cnb_j036",
+    "type": "criteria",
+    "content": "发生在肺内的气体交换的掌握标准：能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0213",
+    "kp_code": "cnb_j036",
+    "type": "context",
+    "content": "发生在肺内的气体交换属于人体生理与健康模块，位于「七年级下册 第4单元 人体生理与健康（一）」。学习前建议先掌握：呼吸道对空气的处理；再进入发生在肺内的气体交换的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0214",
+    "kp_code": "cnb_j036",
+    "type": "method",
+    "content": "发生在肺内的气体交换的掌握路径：1. 能说出本课涉及的结构、生理过程或健康常识；2. 能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0215",
+    "kp_code": "cnb_j036",
+    "type": "pitfall",
+    "content": "发生在肺内的气体交换的易错点自检：对照掌握标准逐条核对——能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0216",
+    "kp_code": "cnb_j036",
+    "type": "example",
+    "content": "发生在肺内的气体交换例题：人体与外界进行气体交换的主要场所是？ 参考答案：肺"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0217",
+    "kp_code": "cnb_j037",
+    "type": "definition",
+    "content": "流动的组织——血液：能说出血浆和三种血细胞的功能，并解释贫血的常见原因。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0218",
+    "kp_code": "cnb_j037",
+    "type": "criteria",
+    "content": "流动的组织——血液的掌握标准：能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0219",
+    "kp_code": "cnb_j037",
+    "type": "context",
+    "content": "流动的组织——血液属于人体生理与健康模块，位于「七年级下册 第4单元 人体生理与健康（一）」。学习前建议先掌握：发生在肺内的气体交换；再进入流动的组织——血液的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0220",
+    "kp_code": "cnb_j037",
+    "type": "method",
+    "content": "流动的组织——血液的掌握路径：1. 能说出本课涉及的结构、生理过程或健康常识；2. 能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0221",
+    "kp_code": "cnb_j037",
+    "type": "pitfall",
+    "content": "流动的组织——血液的易错点自检：对照掌握标准逐条核对——能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0222",
+    "kp_code": "cnb_j037",
+    "type": "example",
+    "content": "流动的组织——血液例题：血液由哪两部分组成？ 参考答案：血浆和血细胞"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0223",
+    "kp_code": "cnb_j038",
+    "type": "definition",
+    "content": "血流的管道——血管：能比较动脉、静脉和毛细血管的结构与功能。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0224",
+    "kp_code": "cnb_j038",
+    "type": "criteria",
+    "content": "血流的管道——血管的掌握标准：能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0225",
+    "kp_code": "cnb_j038",
+    "type": "context",
+    "content": "血流的管道——血管属于人体生理与健康模块，位于「七年级下册 第4单元 人体生理与健康（一）」。学习前建议先掌握：流动的组织——血液；再进入血流的管道——血管的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0226",
+    "kp_code": "cnb_j038",
+    "type": "method",
+    "content": "血流的管道——血管的掌握路径：1. 能说出本课涉及的结构、生理过程或健康常识；2. 能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0227",
+    "kp_code": "cnb_j038",
+    "type": "pitfall",
+    "content": "血流的管道——血管的易错点自检：对照掌握标准逐条核对——能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0228",
+    "kp_code": "cnb_j038",
+    "type": "example",
+    "content": "血流的管道——血管例题：把血液从心脏送到全身各处的血管是？ 参考答案：动脉"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0229",
+    "kp_code": "cnb_j039",
+    "type": "definition",
+    "content": "输送血液的泵——心脏：能描述心脏四腔、瓣膜和体循环、肺循环的路径。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0230",
+    "kp_code": "cnb_j039",
+    "type": "criteria",
+    "content": "输送血液的泵——心脏的掌握标准：能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0231",
+    "kp_code": "cnb_j039",
+    "type": "context",
+    "content": "输送血液的泵——心脏属于人体生理与健康模块，位于「七年级下册 第4单元 人体生理与健康（一）」。学习前建议先掌握：血流的管道——血管；再进入输送血液的泵——心脏的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0232",
+    "kp_code": "cnb_j039",
+    "type": "method",
+    "content": "输送血液的泵——心脏的掌握路径：1. 能说出本课涉及的结构、生理过程或健康常识；2. 能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0233",
+    "kp_code": "cnb_j039",
+    "type": "pitfall",
+    "content": "输送血液的泵——心脏的易错点自检：对照掌握标准逐条核对——能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0234",
+    "kp_code": "cnb_j039",
+    "type": "example",
+    "content": "输送血液的泵——心脏例题：心脏四个腔中，壁最厚的是？ 参考答案：左心室"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0235",
+    "kp_code": "cnb_j040",
+    "type": "definition",
+    "content": "人体内废物的排出：能区分排泄和排遗，说出泌尿系统、肾单位以及尿的形成。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0236",
+    "kp_code": "cnb_j040",
+    "type": "criteria",
+    "content": "人体内废物的排出的掌握标准：能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0237",
+    "kp_code": "cnb_j040",
+    "type": "context",
+    "content": "人体内废物的排出属于人体生理与健康模块，位于「七年级下册 第4单元 人体生理与健康（一）」。学习前建议先掌握：输送血液的泵——心脏；再进入人体内废物的排出的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0238",
+    "kp_code": "cnb_j040",
+    "type": "method",
+    "content": "人体内废物的排出的掌握路径：1. 能说出本课涉及的结构、生理过程或健康常识；2. 能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0239",
+    "kp_code": "cnb_j040",
+    "type": "pitfall",
+    "content": "人体内废物的排出的易错点自检：对照掌握标准逐条核对——能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0240",
+    "kp_code": "cnb_j040",
+    "type": "example",
+    "content": "人体内废物的排出例题：排泄是指排出？ 参考答案：二氧化碳、尿素和多余的水、无机盐等代谢废物"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0241",
+    "kp_code": "cnb_j041",
+    "type": "definition",
+    "content": "人体对外界环境的感知：能说出视觉、听觉形成的基本路径，以及近视的成因和矫正。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0242",
+    "kp_code": "cnb_j041",
+    "type": "criteria",
+    "content": "人体对外界环境的感知的掌握标准：能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0243",
+    "kp_code": "cnb_j041",
+    "type": "context",
+    "content": "人体对外界环境的感知属于人体生理与健康模块，位于「八年级上册 第4单元 人体生理与健康（二）」。学习前建议先掌握：人体内废物的排出；再进入人体对外界环境的感知的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0244",
+    "kp_code": "cnb_j041",
+    "type": "method",
+    "content": "人体对外界环境的感知的掌握路径：1. 能说出本课涉及的结构、生理过程或健康常识；2. 能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0245",
+    "kp_code": "cnb_j041",
+    "type": "pitfall",
+    "content": "人体对外界环境的感知的易错点自检：对照掌握标准逐条核对——能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0246",
+    "kp_code": "cnb_j041",
+    "type": "example",
+    "content": "人体对外界环境的感知例题：外界物体反射来的光线，在眼球里成像的部位是？ 参考答案：视网膜"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0247",
+    "kp_code": "cnb_j042",
+    "type": "definition",
+    "content": "神经调节：能说出反射弧的五个部分，并区分简单反射和复杂反射。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0248",
+    "kp_code": "cnb_j042",
+    "type": "criteria",
+    "content": "神经调节的掌握标准：能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0249",
+    "kp_code": "cnb_j042",
+    "type": "context",
+    "content": "神经调节属于人体生理与健康模块，位于「八年级上册 第4单元 人体生理与健康（二）」。学习前建议先掌握：人体对外界环境的感知；再进入神经调节的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0250",
+    "kp_code": "cnb_j042",
+    "type": "method",
+    "content": "神经调节的掌握路径：1. 能说出本课涉及的结构、生理过程或健康常识；2. 能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0251",
+    "kp_code": "cnb_j042",
+    "type": "pitfall",
+    "content": "神经调节的易错点自检：对照掌握标准逐条核对——能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0252",
+    "kp_code": "cnb_j042",
+    "type": "example",
+    "content": "神经调节例题：完成反射的神经结构是？ 参考答案：反射弧"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0253",
+    "kp_code": "cnb_j043",
+    "type": "definition",
+    "content": "神经系统支配下的运动：知道运动系统由骨、关节和骨骼肌组成，骨骼肌要受神经支配才能收缩。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0254",
+    "kp_code": "cnb_j043",
+    "type": "criteria",
+    "content": "神经系统支配下的运动的掌握标准：能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0255",
+    "kp_code": "cnb_j043",
+    "type": "context",
+    "content": "神经系统支配下的运动属于人体生理与健康模块，位于「八年级上册 第4单元 人体生理与健康（二）」。学习前建议先掌握：神经调节；再进入神经系统支配下的运动的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0256",
+    "kp_code": "cnb_j043",
+    "type": "method",
+    "content": "神经系统支配下的运动的掌握路径：1. 能说出本课涉及的结构、生理过程或健康常识；2. 能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0257",
+    "kp_code": "cnb_j043",
+    "type": "pitfall",
+    "content": "神经系统支配下的运动的易错点自检：对照掌握标准逐条核对——能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0258",
+    "kp_code": "cnb_j043",
+    "type": "example",
+    "content": "神经系统支配下的运动例题：运动系统主要由哪些结构组成？ 参考答案：骨、关节和骨骼肌"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0259",
+    "kp_code": "cnb_j044",
+    "type": "definition",
+    "content": "激素调节：能说出生长激素、甲状腺激素和胰岛素的主要作用及异常时的表现。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0260",
+    "kp_code": "cnb_j044",
+    "type": "criteria",
+    "content": "激素调节的掌握标准：能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0261",
+    "kp_code": "cnb_j044",
+    "type": "context",
+    "content": "激素调节属于人体生理与健康模块，位于「八年级上册 第4单元 人体生理与健康（二）」。学习前建议先掌握：神经系统支配下的运动、神经调节；再进入激素调节的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0262",
+    "kp_code": "cnb_j044",
+    "type": "method",
+    "content": "激素调节的掌握路径：1. 能说出本课涉及的结构、生理过程或健康常识；2. 能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0263",
+    "kp_code": "cnb_j044",
+    "type": "pitfall",
+    "content": "激素调节的易错点自检：对照掌握标准逐条核对——能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0264",
+    "kp_code": "cnb_j044",
+    "type": "example",
+    "content": "激素调节例题：幼年时期生长激素分泌不足，可能患？ 参考答案：侏儒症"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0265",
+    "kp_code": "cnb_j045",
+    "type": "definition",
+    "content": "传染病及其预防：能说出传染病流行的三个环节和预防措施。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0266",
+    "kp_code": "cnb_j045",
+    "type": "criteria",
+    "content": "传染病及其预防的掌握标准：能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0267",
+    "kp_code": "cnb_j045",
+    "type": "context",
+    "content": "传染病及其预防属于人体生理与健康模块，位于「八年级上册 第4单元 人体生理与健康（二）」。学习前建议先掌握：激素调节；再进入传染病及其预防的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0268",
+    "kp_code": "cnb_j045",
+    "type": "method",
+    "content": "传染病及其预防的掌握路径：1. 能说出本课涉及的结构、生理过程或健康常识；2. 能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0269",
+    "kp_code": "cnb_j045",
+    "type": "pitfall",
+    "content": "传染病及其预防的易错点自检：对照掌握标准逐条核对——能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0270",
+    "kp_code": "cnb_j045",
+    "type": "example",
+    "content": "传染病及其预防例题：传染病流行必须同时具备？ 参考答案：传染源、传播途径和易感人群"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0271",
+    "kp_code": "cnb_j046",
+    "type": "definition",
+    "content": "免疫与免疫规划：能区分三道免疫防线，并说明接种疫苗属于免疫规划。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0272",
+    "kp_code": "cnb_j046",
+    "type": "criteria",
+    "content": "免疫与免疫规划的掌握标准：能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0273",
+    "kp_code": "cnb_j046",
+    "type": "context",
+    "content": "免疫与免疫规划属于人体生理与健康模块，位于「八年级上册 第4单元 人体生理与健康（二）」。学习前建议先掌握：传染病及其预防；再进入免疫与免疫规划的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0274",
+    "kp_code": "cnb_j046",
+    "type": "method",
+    "content": "免疫与免疫规划的掌握路径：1. 能说出本课涉及的结构、生理过程或健康常识；2. 能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0275",
+    "kp_code": "cnb_j046",
+    "type": "pitfall",
+    "content": "免疫与免疫规划的易错点自检：对照掌握标准逐条核对——能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0276",
+    "kp_code": "cnb_j046",
+    "type": "example",
+    "content": "免疫与免疫规划例题：皮肤和黏膜阻挡病原体，属于？ 参考答案：第一道防线"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0277",
+    "kp_code": "cnb_j047",
+    "type": "definition",
+    "content": "用药与急救：能区分处方药和非处方药，并知道常见急救原则。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0278",
+    "kp_code": "cnb_j047",
+    "type": "criteria",
+    "content": "用药与急救的掌握标准：能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0279",
+    "kp_code": "cnb_j047",
+    "type": "context",
+    "content": "用药与急救属于人体生理与健康模块，位于「八年级上册 第4单元 人体生理与健康（二）」。学习前建议先掌握：免疫与免疫规划；再进入用药与急救的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0280",
+    "kp_code": "cnb_j047",
+    "type": "method",
+    "content": "用药与急救的掌握路径：1. 能说出本课涉及的结构、生理过程或健康常识；2. 能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0281",
+    "kp_code": "cnb_j047",
+    "type": "pitfall",
+    "content": "用药与急救的易错点自检：对照掌握标准逐条核对——能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0282",
+    "kp_code": "cnb_j047",
+    "type": "example",
+    "content": "用药与急救例题：非处方药的英文简称是？ 参考答案：OTC"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0283",
+    "kp_code": "cnb_j048",
+    "type": "definition",
+    "content": "选择健康的生活方式：能说明吸烟、酗酒、毒品和缺乏运动对健康的危害。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0284",
+    "kp_code": "cnb_j048",
+    "type": "criteria",
+    "content": "选择健康的生活方式的掌握标准：能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0285",
+    "kp_code": "cnb_j048",
+    "type": "context",
+    "content": "选择健康的生活方式属于人体生理与健康模块，位于「八年级上册 第4单元 人体生理与健康（二）」。学习前建议先掌握：传染病及其预防、用药与急救；再进入选择健康的生活方式的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0286",
+    "kp_code": "cnb_j048",
+    "type": "method",
+    "content": "选择健康的生活方式的掌握路径：1. 能说出本课涉及的结构、生理过程或健康常识；2. 能把结构与功能对应到教材中的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0287",
+    "kp_code": "cnb_j048",
+    "type": "pitfall",
+    "content": "选择健康的生活方式的易错点自检：对照掌握标准逐条核对——能说出本课涉及的结构、生理过程或健康常识；能把结构与功能对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0288",
+    "kp_code": "cnb_j048",
+    "type": "example",
+    "content": "选择健康的生活方式例题：健康的生活方式包括？ 参考答案：均衡营养、坚持锻炼、不吸烟、不酗酒、拒绝毒品"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0289",
+    "kp_code": "cnb_j049",
+    "type": "definition",
+    "content": "生物与环境的相互作用：能举出环境影响生物、生物适应并影响环境的例子。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0290",
+    "kp_code": "cnb_j049",
+    "type": "criteria",
+    "content": "生物与环境的相互作用的掌握标准：能说出生物与环境、生态系统的基本关系；能判断食物链、能量流动或生态问题的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0291",
+    "kp_code": "cnb_j049",
+    "type": "context",
+    "content": "生物与环境的相互作用属于生物与环境模块，位于「八年级上册 第5单元 生物与环境」。学习前建议先掌握：选择健康的生活方式；再进入生物与环境的相互作用的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0292",
+    "kp_code": "cnb_j049",
+    "type": "method",
+    "content": "生物与环境的相互作用的掌握路径：1. 能说出生物与环境、生态系统的基本关系；2. 能判断食物链、能量流动或生态问题的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0293",
+    "kp_code": "cnb_j049",
+    "type": "pitfall",
+    "content": "生物与环境的相互作用的易错点自检：对照掌握标准逐条核对——能说出生物与环境、生态系统的基本关系；能判断食物链、能量流动或生态问题的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0294",
+    "kp_code": "cnb_j049",
+    "type": "example",
+    "content": "生物与环境的相互作用例题：影响生物生活的非生物因素包括？ 参考答案：光、温度、水和空气"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0295",
+    "kp_code": "cnb_j050",
+    "type": "definition",
+    "content": "生态系统的结构和功能：能说出生态系统的组成、食物链和能量流动的特点。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0296",
+    "kp_code": "cnb_j050",
+    "type": "criteria",
+    "content": "生态系统的结构和功能的掌握标准：能说出生物与环境、生态系统的基本关系；能判断食物链、能量流动或生态问题的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0297",
+    "kp_code": "cnb_j050",
+    "type": "context",
+    "content": "生态系统的结构和功能属于生物与环境模块，位于「八年级上册 第5单元 生物与环境」。学习前建议先掌握：生物与环境的相互作用；再进入生态系统的结构和功能的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0298",
+    "kp_code": "cnb_j050",
+    "type": "method",
+    "content": "生态系统的结构和功能的掌握路径：1. 能说出生物与环境、生态系统的基本关系；2. 能判断食物链、能量流动或生态问题的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0299",
+    "kp_code": "cnb_j050",
+    "type": "pitfall",
+    "content": "生态系统的结构和功能的易错点自检：对照掌握标准逐条核对——能说出生物与环境、生态系统的基本关系；能判断食物链、能量流动或生态问题的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0300",
+    "kp_code": "cnb_j050",
+    "type": "example",
+    "content": "生态系统的结构和功能例题：生态系统中，能把无机物制造成有机物的是？ 参考答案：生产者"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0301",
+    "kp_code": "cnb_j051",
+    "type": "definition",
+    "content": "生物圈：知道生物圈是最大的生态系统，以及生物生存的基本条件。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0302",
+    "kp_code": "cnb_j051",
+    "type": "criteria",
+    "content": "生物圈的掌握标准：能说出生物与环境、生态系统的基本关系；能判断食物链、能量流动或生态问题的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0303",
+    "kp_code": "cnb_j051",
+    "type": "context",
+    "content": "生物圈属于生物与环境模块，位于「八年级上册 第5单元 生物与环境」。学习前建议先掌握：生态系统的结构和功能；再进入生物圈的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0304",
+    "kp_code": "cnb_j051",
+    "type": "method",
+    "content": "生物圈的掌握路径：1. 能说出生物与环境、生态系统的基本关系；2. 能判断食物链、能量流动或生态问题的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0305",
+    "kp_code": "cnb_j051",
+    "type": "pitfall",
+    "content": "生物圈的易错点自检：对照掌握标准逐条核对——能说出生物与环境、生态系统的基本关系；能判断食物链、能量流动或生态问题的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0306",
+    "kp_code": "cnb_j051",
+    "type": "example",
+    "content": "生物圈例题：生物圈的范围大致包括？ 参考答案：大气圈的底部、水圈的大部和岩石圈的表面"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0307",
+    "kp_code": "cnb_j052",
+    "type": "definition",
+    "content": "分析人类活动对生态环境的影响：能用具体事例说明人类活动对植被、生物多样性和环境质量的影响。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0308",
+    "kp_code": "cnb_j052",
+    "type": "criteria",
+    "content": "分析人类活动对生态环境的影响的掌握标准：能说出生物与环境、生态系统的基本关系；能判断食物链、能量流动或生态问题的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0309",
+    "kp_code": "cnb_j052",
+    "type": "context",
+    "content": "分析人类活动对生态环境的影响属于生物与环境模块，位于「八年级上册 第5单元 生物与环境」。学习前建议先掌握：生物圈、生态系统的结构和功能；再进入分析人类活动对生态环境的影响的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0310",
+    "kp_code": "cnb_j052",
+    "type": "method",
+    "content": "分析人类活动对生态环境的影响的掌握路径：1. 能说出生物与环境、生态系统的基本关系；2. 能判断食物链、能量流动或生态问题的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0311",
+    "kp_code": "cnb_j052",
+    "type": "pitfall",
+    "content": "分析人类活动对生态环境的影响的易错点自检：对照掌握标准逐条核对——能说出生物与环境、生态系统的基本关系；能判断食物链、能量流动或生态问题的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0312",
+    "kp_code": "cnb_j052",
+    "type": "example",
+    "content": "分析人类活动对生态环境的影响例题：大量砍伐森林后，较容易引起？ 参考答案：水土流失"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0313",
+    "kp_code": "cnb_j053",
+    "type": "definition",
+    "content": "维护生态安全：能说出保护植被、建立保护区和减少污染等维护生态安全的做法。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0314",
+    "kp_code": "cnb_j053",
+    "type": "criteria",
+    "content": "维护生态安全的掌握标准：能说出生物与环境、生态系统的基本关系；能判断食物链、能量流动或生态问题的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0315",
+    "kp_code": "cnb_j053",
+    "type": "context",
+    "content": "维护生态安全属于生物与环境模块，位于「八年级上册 第5单元 生物与环境」。学习前建议先掌握：分析人类活动对生态环境的影响；再进入维护生态安全的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0316",
+    "kp_code": "cnb_j053",
+    "type": "method",
+    "content": "维护生态安全的掌握路径：1. 能说出生物与环境、生态系统的基本关系；2. 能判断食物链、能量流动或生态问题的典型事实"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0317",
+    "kp_code": "cnb_j053",
+    "type": "pitfall",
+    "content": "维护生态安全的易错点自检：对照掌握标准逐条核对——能说出生物与环境、生态系统的基本关系；能判断食物链、能量流动或生态问题的典型事实。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0318",
+    "kp_code": "cnb_j053",
+    "type": "example",
+    "content": "维护生态安全例题：维护生态安全，较合适的做法是？ 参考答案：保护植被、治理污染、防止外来物种随意扩散"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0319",
+    "kp_code": "cnb_j054",
+    "type": "definition",
+    "content": "无性生殖：能判断不经过两性生殖细胞结合的生殖方式，并说明嫁接的要点。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0320",
+    "kp_code": "cnb_j054",
+    "type": "criteria",
+    "content": "无性生殖的掌握标准：能说出生殖、遗传或进化的基本事实；能用教材中的概念解释一个典型例子"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0321",
+    "kp_code": "cnb_j054",
+    "type": "context",
+    "content": "无性生殖属于遗传与进化模块，位于「八年级下册 第6单元 生命的延续和发展」。学习前建议先掌握：维护生态安全、植物体的结构层次；再进入无性生殖的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0322",
+    "kp_code": "cnb_j054",
+    "type": "method",
+    "content": "无性生殖的掌握路径：1. 能说出生殖、遗传或进化的基本事实；2. 能用教材中的概念解释一个典型例子"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0323",
+    "kp_code": "cnb_j054",
+    "type": "pitfall",
+    "content": "无性生殖的易错点自检：对照掌握标准逐条核对——能说出生殖、遗传或进化的基本事实；能用教材中的概念解释一个典型例子。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0324",
+    "kp_code": "cnb_j054",
+    "type": "example",
+    "content": "无性生殖例题：无性生殖的特点是？ 参考答案：不经过两性生殖细胞的结合"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0325",
+    "kp_code": "cnb_j055",
+    "type": "definition",
+    "content": "有性生殖：知道有性生殖要经过两性生殖细胞结合，后代具有双亲的遗传特性。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0326",
+    "kp_code": "cnb_j055",
+    "type": "criteria",
+    "content": "有性生殖的掌握标准：能说出生殖、遗传或进化的基本事实；能用教材中的概念解释一个典型例子"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0327",
+    "kp_code": "cnb_j055",
+    "type": "context",
+    "content": "有性生殖属于遗传与进化模块，位于「八年级下册 第6单元 生命的延续和发展」。学习前建议先掌握：无性生殖、开花和结果、人的生殖；再进入有性生殖的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0328",
+    "kp_code": "cnb_j055",
+    "type": "method",
+    "content": "有性生殖的掌握路径：1. 能说出生殖、遗传或进化的基本事实；2. 能用教材中的概念解释一个典型例子"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0329",
+    "kp_code": "cnb_j055",
+    "type": "pitfall",
+    "content": "有性生殖的易错点自检：对照掌握标准逐条核对——能说出生殖、遗传或进化的基本事实；能用教材中的概念解释一个典型例子。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0330",
+    "kp_code": "cnb_j055",
+    "type": "example",
+    "content": "有性生殖例题：有性生殖必须经过？ 参考答案：两性生殖细胞结合"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0331",
+    "kp_code": "cnb_j056",
+    "type": "definition",
+    "content": "基因与生物性状的关系：知道基因是有遗传效应的 DNA 片段，基因控制性状，环境也会影响性状。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0332",
+    "kp_code": "cnb_j056",
+    "type": "criteria",
+    "content": "基因与生物性状的关系的掌握标准：能说出生殖、遗传或进化的基本事实；能用教材中的概念解释一个典型例子"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0333",
+    "kp_code": "cnb_j056",
+    "type": "context",
+    "content": "基因与生物性状的关系属于遗传与进化模块，位于「八年级下册 第6单元 生命的延续和发展」。学习前建议先掌握：有性生殖；再进入基因与生物性状的关系的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0334",
+    "kp_code": "cnb_j056",
+    "type": "method",
+    "content": "基因与生物性状的关系的掌握路径：1. 能说出生殖、遗传或进化的基本事实；2. 能用教材中的概念解释一个典型例子"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0335",
+    "kp_code": "cnb_j056",
+    "type": "pitfall",
+    "content": "基因与生物性状的关系的易错点自检：对照掌握标准逐条核对——能说出生殖、遗传或进化的基本事实；能用教材中的概念解释一个典型例子。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0336",
+    "kp_code": "cnb_j056",
+    "type": "example",
+    "content": "基因与生物性状的关系例题：基因是？ 参考答案：有遗传效应的 DNA 片段"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0337",
+    "kp_code": "cnb_j057",
+    "type": "definition",
+    "content": "基因在亲子代间的传递：知道体细胞中染色体成对、生殖细胞中染色体成单，受精后恢复成对。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0338",
+    "kp_code": "cnb_j057",
+    "type": "criteria",
+    "content": "基因在亲子代间的传递的掌握标准：能说出生殖、遗传或进化的基本事实；能用教材中的概念解释一个典型例子"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0339",
+    "kp_code": "cnb_j057",
+    "type": "context",
+    "content": "基因在亲子代间的传递属于遗传与进化模块，位于「八年级下册 第6单元 生命的延续和发展」。学习前建议先掌握：基因与生物性状的关系；再进入基因在亲子代间的传递的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0340",
+    "kp_code": "cnb_j057",
+    "type": "method",
+    "content": "基因在亲子代间的传递的掌握路径：1. 能说出生殖、遗传或进化的基本事实；2. 能用教材中的概念解释一个典型例子"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0341",
+    "kp_code": "cnb_j057",
+    "type": "pitfall",
+    "content": "基因在亲子代间的传递的易错点自检：对照掌握标准逐条核对——能说出生殖、遗传或进化的基本事实；能用教材中的概念解释一个典型例子。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0342",
+    "kp_code": "cnb_j057",
+    "type": "example",
+    "content": "基因在亲子代间的传递例题：人的体细胞中染色体数目是？ 参考答案：23 对"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0343",
+    "kp_code": "cnb_j058",
+    "type": "definition",
+    "content": "基因的显性和隐性：能根据相对性状判断显性表现和隐性纯合时的基因组成。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0344",
+    "kp_code": "cnb_j058",
+    "type": "criteria",
+    "content": "基因的显性和隐性的掌握标准：能说出生殖、遗传或进化的基本事实；能用教材中的概念解释一个典型例子"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0345",
+    "kp_code": "cnb_j058",
+    "type": "context",
+    "content": "基因的显性和隐性属于遗传与进化模块，位于「八年级下册 第6单元 生命的延续和发展」。学习前建议先掌握：基因在亲子代间的传递；再进入基因的显性和隐性的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0346",
+    "kp_code": "cnb_j058",
+    "type": "method",
+    "content": "基因的显性和隐性的掌握路径：1. 能说出生殖、遗传或进化的基本事实；2. 能用教材中的概念解释一个典型例子"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0347",
+    "kp_code": "cnb_j058",
+    "type": "pitfall",
+    "content": "基因的显性和隐性的易错点自检：对照掌握标准逐条核对——能说出生殖、遗传或进化的基本事实；能用教材中的概念解释一个典型例子。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0348",
+    "kp_code": "cnb_j058",
+    "type": "example",
+    "content": "基因的显性和隐性例题：相对性状是指？ 参考答案：同种生物同一性状的不同表现"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0349",
+    "kp_code": "cnb_j059",
+    "type": "definition",
+    "content": "人的性别决定：知道女性性染色体是 XX、男性是 XY，生男生女取决于精子的类型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0350",
+    "kp_code": "cnb_j059",
+    "type": "criteria",
+    "content": "人的性别决定的掌握标准：能说出生殖、遗传或进化的基本事实；能用教材中的概念解释一个典型例子"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0351",
+    "kp_code": "cnb_j059",
+    "type": "context",
+    "content": "人的性别决定属于遗传与进化模块，位于「八年级下册 第6单元 生命的延续和发展」。学习前建议先掌握：基因的显性和隐性、基因在亲子代间的传递；再进入人的性别决定的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0352",
+    "kp_code": "cnb_j059",
+    "type": "method",
+    "content": "人的性别决定的掌握路径：1. 能说出生殖、遗传或进化的基本事实；2. 能用教材中的概念解释一个典型例子"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0353",
+    "kp_code": "cnb_j059",
+    "type": "pitfall",
+    "content": "人的性别决定的易错点自检：对照掌握标准逐条核对——能说出生殖、遗传或进化的基本事实；能用教材中的概念解释一个典型例子。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0354",
+    "kp_code": "cnb_j059",
+    "type": "example",
+    "content": "人的性别决定例题：女性体细胞中的性染色体组成是？ 参考答案：XX"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0355",
+    "kp_code": "cnb_j060",
+    "type": "definition",
+    "content": "生物的变异：能区分可遗传变异和不可遗传变异。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0356",
+    "kp_code": "cnb_j060",
+    "type": "criteria",
+    "content": "生物的变异的掌握标准：能说出生殖、遗传或进化的基本事实；能用教材中的概念解释一个典型例子"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0357",
+    "kp_code": "cnb_j060",
+    "type": "context",
+    "content": "生物的变异属于遗传与进化模块，位于「八年级下册 第6单元 生命的延续和发展」。学习前建议先掌握：人的性别决定、基因与生物性状的关系；再进入生物的变异的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0358",
+    "kp_code": "cnb_j060",
+    "type": "method",
+    "content": "生物的变异的掌握路径：1. 能说出生殖、遗传或进化的基本事实；2. 能用教材中的概念解释一个典型例子"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0359",
+    "kp_code": "cnb_j060",
+    "type": "pitfall",
+    "content": "生物的变异的易错点自检：对照掌握标准逐条核对——能说出生殖、遗传或进化的基本事实；能用教材中的概念解释一个典型例子。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0360",
+    "kp_code": "cnb_j060",
+    "type": "example",
+    "content": "生物的变异例题：变异是指？ 参考答案：亲子代之间以及子代个体之间的差异"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0361",
+    "kp_code": "cnb_j061",
+    "type": "definition",
+    "content": "地球上生命的起源：知道原始生命起源于原始海洋，以及米勒实验说明了什么。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0362",
+    "kp_code": "cnb_j061",
+    "type": "criteria",
+    "content": "地球上生命的起源的掌握标准：能说出生殖、遗传或进化的基本事实；能用教材中的概念解释一个典型例子"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0363",
+    "kp_code": "cnb_j061",
+    "type": "context",
+    "content": "地球上生命的起源属于遗传与进化模块，位于「八年级下册 第6单元 生命的延续和发展」。学习前建议先掌握：生物的变异；再进入地球上生命的起源的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0364",
+    "kp_code": "cnb_j061",
+    "type": "method",
+    "content": "地球上生命的起源的掌握路径：1. 能说出生殖、遗传或进化的基本事实；2. 能用教材中的概念解释一个典型例子"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0365",
+    "kp_code": "cnb_j061",
+    "type": "pitfall",
+    "content": "地球上生命的起源的易错点自检：对照掌握标准逐条核对——能说出生殖、遗传或进化的基本事实；能用教材中的概念解释一个典型例子。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0366",
+    "kp_code": "cnb_j061",
+    "type": "example",
+    "content": "地球上生命的起源例题：原始生命诞生的场所，目前较普遍的认识是？ 参考答案：原始海洋"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0367",
+    "kp_code": "cnb_j062",
+    "type": "definition",
+    "content": "生物进化的历程：能根据化石和比较的证据，说出生物进化的总体趋势。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0368",
+    "kp_code": "cnb_j062",
+    "type": "criteria",
+    "content": "生物进化的历程的掌握标准：能说出生殖、遗传或进化的基本事实；能用教材中的概念解释一个典型例子"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0369",
+    "kp_code": "cnb_j062",
+    "type": "context",
+    "content": "生物进化的历程属于遗传与进化模块，位于「八年级下册 第6单元 生命的延续和发展」。学习前建议先掌握：地球上生命的起源；再进入生物进化的历程的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0370",
+    "kp_code": "cnb_j062",
+    "type": "method",
+    "content": "生物进化的历程的掌握路径：1. 能说出生殖、遗传或进化的基本事实；2. 能用教材中的概念解释一个典型例子"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0371",
+    "kp_code": "cnb_j062",
+    "type": "pitfall",
+    "content": "生物进化的历程的易错点自检：对照掌握标准逐条核对——能说出生殖、遗传或进化的基本事实；能用教材中的概念解释一个典型例子。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0372",
+    "kp_code": "cnb_j062",
+    "type": "example",
+    "content": "生物进化的历程例题：研究生物进化历程最直接的证据之一是？ 参考答案：化石"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0373",
+    "kp_code": "cnb_j063",
+    "type": "definition",
+    "content": "生物进化的原因：能用过度繁殖、遗传变异、生存斗争和适者生存说明自然选择。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0374",
+    "kp_code": "cnb_j063",
+    "type": "criteria",
+    "content": "生物进化的原因的掌握标准：能说出生殖、遗传或进化的基本事实；能用教材中的概念解释一个典型例子"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0375",
+    "kp_code": "cnb_j063",
+    "type": "context",
+    "content": "生物进化的原因属于遗传与进化模块，位于「八年级下册 第6单元 生命的延续和发展」。学习前建议先掌握：生物进化的历程、生物的变异；再进入生物进化的原因的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0376",
+    "kp_code": "cnb_j063",
+    "type": "method",
+    "content": "生物进化的原因的掌握路径：1. 能说出生殖、遗传或进化的基本事实；2. 能用教材中的概念解释一个典型例子"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0377",
+    "kp_code": "cnb_j063",
+    "type": "pitfall",
+    "content": "生物进化的原因的易错点自检：对照掌握标准逐条核对——能说出生殖、遗传或进化的基本事实；能用教材中的概念解释一个典型例子。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0378",
+    "kp_code": "cnb_j063",
+    "type": "example",
+    "content": "生物进化的原因例题：达尔文解释生物进化的学说是？ 参考答案：自然选择学说"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0379",
+    "kp_code": "cnb_j064",
+    "type": "definition",
+    "content": "人类的起源：知道现代类人猿和人类的共同祖先是森林古猿，直立行走是重要标志。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0380",
+    "kp_code": "cnb_j064",
+    "type": "criteria",
+    "content": "人类的起源的掌握标准：能说出生殖、遗传或进化的基本事实；能用教材中的概念解释一个典型例子"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0381",
+    "kp_code": "cnb_j064",
+    "type": "context",
+    "content": "人类的起源属于遗传与进化模块，位于「八年级下册 第6单元 生命的延续和发展」。学习前建议先掌握：生物进化的原因、生物进化的历程、鸟和哺乳动物；再进入人类的起源的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0382",
+    "kp_code": "cnb_j064",
+    "type": "method",
+    "content": "人类的起源的掌握路径：1. 能说出生殖、遗传或进化的基本事实；2. 能用教材中的概念解释一个典型例子"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0383",
+    "kp_code": "cnb_j064",
+    "type": "pitfall",
+    "content": "人类的起源的易错点自检：对照掌握标准逐条核对——能说出生殖、遗传或进化的基本事实；能用教材中的概念解释一个典型例子。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0384",
+    "kp_code": "cnb_j064",
+    "type": "example",
+    "content": "人类的起源例题：现代类人猿和人类的共同祖先是？ 参考答案：森林古猿"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0385",
+    "kp_code": "cnb_j065",
+    "type": "definition",
+    "content": "进化与生物多样性：能说出生物多样性的三个层次，并把多样性与进化联系起来。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0386",
+    "kp_code": "cnb_j065",
+    "type": "criteria",
+    "content": "进化与生物多样性的掌握标准：能说出本课类群或分类的主要特征；能把类群特征对应到教材中的典型生物"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0387",
+    "kp_code": "cnb_j065",
+    "type": "context",
+    "content": "进化与生物多样性属于生物的多样性模块，位于「八年级下册 第6单元 生命的延续和发展」。学习前建议先掌握：人类的起源、生物进化的历程、从种到界；再进入进化与生物多样性的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0388",
+    "kp_code": "cnb_j065",
+    "type": "method",
+    "content": "进化与生物多样性的掌握路径：1. 能说出本课类群或分类的主要特征；2. 能把类群特征对应到教材中的典型生物"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0389",
+    "kp_code": "cnb_j065",
+    "type": "pitfall",
+    "content": "进化与生物多样性的易错点自检：对照掌握标准逐条核对——能说出本课类群或分类的主要特征；能把类群特征对应到教材中的典型生物。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0390",
+    "kp_code": "cnb_j065",
+    "type": "example",
+    "content": "进化与生物多样性例题：生物多样性包括？ 参考答案：基因多样性、物种多样性和生态系统多样性"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0391",
+    "kp_code": "cnb_j066",
+    "type": "definition",
+    "content": "人与自然和谐共生：能说出威胁生物多样性的主要原因，以及就地保护和迁地保护。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0392",
+    "kp_code": "cnb_j066",
+    "type": "criteria",
+    "content": "人与自然和谐共生的掌握标准：能说出本课类群或分类的主要特征；能把类群特征对应到教材中的典型生物"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0393",
+    "kp_code": "cnb_j066",
+    "type": "context",
+    "content": "人与自然和谐共生属于生物的多样性模块，位于「八年级下册 第6单元 生命的延续和发展」。学习前建议先掌握：进化与生物多样性、维护生态安全；再进入人与自然和谐共生的典型题型。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0394",
+    "kp_code": "cnb_j066",
+    "type": "method",
+    "content": "人与自然和谐共生的掌握路径：1. 能说出本课类群或分类的主要特征；2. 能把类群特征对应到教材中的典型生物"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0395",
+    "kp_code": "cnb_j066",
+    "type": "pitfall",
+    "content": "人与自然和谐共生的易错点自检：对照掌握标准逐条核对——能说出本课类群或分类的主要特征；能把类群特征对应到教材中的典型生物。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "BIOLOGY_JUNIOR-0396",
+    "kp_code": "cnb_j066",
+    "type": "example",
+    "content": "人与自然和谐共生例题：保护生物多样性最有效的措施是？ 参考答案：建立自然保护区，就地保护"
+  }
+]

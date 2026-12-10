@@ -77,11 +77,17 @@ class ChunkIndex:
             self._faiss_index = None
             return False
 
+    def _encode_query(self, query: str) -> np.ndarray:
+        encoder = getattr(self._embedder, "encode_query", None)
+        if encoder is not None:
+            return encoder([query]).astype(np.float32)
+        return self._embedder.encode([query]).astype(np.float32)
+
     def score_all(self, query: str) -> np.ndarray:
         """返回与 chunks 下标对齐的全量余弦分，供混合检索做融合重排。"""
         if not self._chunks:
             return np.zeros(0, dtype=np.float32)
-        query_vector = self._embedder.encode([query]).astype(np.float32)
+        query_vector = self._encode_query(query)
         if self._faiss_index is not None:
             total = min(len(self._chunks), int(getattr(self._faiss_index, "ntotal", len(self._chunks))))
             if total <= 0:
@@ -97,7 +103,7 @@ class ChunkIndex:
     def search(self, query: str, top_k: int = 20) -> list[RetrievedChunk]:
         if not self._chunks:
             return []
-        query_vector = self._embedder.encode([query]).astype(np.float32)
+        query_vector = self._encode_query(query)
         k = min(top_k, len(self._chunks))
 
         if self._faiss_index is not None:

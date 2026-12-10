@@ -1,0 +1,5726 @@
+[
+  {
+    "chunk_code": "MORALITY_PRIMARY-0001",
+    "kp_code": "cnd_p001",
+    "type": "definition",
+    "content": "开开心心上学去：理解并践行「开开心心上学去」一课的基本要求，落实学校生活方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0002",
+    "kp_code": "cnd_p001",
+    "type": "criteria",
+    "content": "开开心心上学去的掌握标准：能说出校园或班级中的正确做法；能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0003",
+    "kp_code": "cnd_p001",
+    "type": "context",
+    "content": "开开心心上学去属于学校生活模块，位于「一年级上册 第1单元 我是小学生啦」，是本知识链的入门起点。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0004",
+    "kp_code": "cnd_p001",
+    "type": "method",
+    "content": "开开心心上学去的掌握路径：1. 能说出校园或班级中的正确做法；2. 能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0005",
+    "kp_code": "cnd_p001",
+    "type": "pitfall",
+    "content": "开开心心上学去的易错根因：一年级道德与法治从认识小学生活开始，前面没有更早的小学道德与法治知识点。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0006",
+    "kp_code": "cnd_p001",
+    "type": "example",
+    "content": "开开心心上学去例题：第一天去上学，最合适的做法是？ 参考答案：按时到校，认识老师和同学"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0007",
+    "kp_code": "cnd_p002",
+    "type": "definition",
+    "content": "我向国旗敬个礼：理解并践行「我向国旗敬个礼」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0008",
+    "kp_code": "cnd_p002",
+    "type": "criteria",
+    "content": "我向国旗敬个礼的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0009",
+    "kp_code": "cnd_p002",
+    "type": "context",
+    "content": "我向国旗敬个礼属于公民与国家模块，位于「一年级上册 第1单元 我是小学生啦」。学习前建议先掌握：开开心心上学去；再进入我向国旗敬个礼的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0010",
+    "kp_code": "cnd_p002",
+    "type": "method",
+    "content": "我向国旗敬个礼的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0011",
+    "kp_code": "cnd_p002",
+    "type": "pitfall",
+    "content": "我向国旗敬个礼的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0012",
+    "kp_code": "cnd_p002",
+    "type": "example",
+    "content": "我向国旗敬个礼例题：升国旗时，正确的做法是？ 参考答案：立正敬礼，安静注视国旗"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0013",
+    "kp_code": "cnd_p003",
+    "type": "definition",
+    "content": "这是我们的校园：理解并践行「这是我们的校园」一课的基本要求，落实学校生活方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0014",
+    "kp_code": "cnd_p003",
+    "type": "criteria",
+    "content": "这是我们的校园的掌握标准：能说出校园或班级中的正确做法；能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0015",
+    "kp_code": "cnd_p003",
+    "type": "context",
+    "content": "这是我们的校园属于学校生活模块，位于「一年级上册 第1单元 我是小学生啦」。学习前建议先掌握：我向国旗敬个礼；再进入这是我们的校园的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0016",
+    "kp_code": "cnd_p003",
+    "type": "method",
+    "content": "这是我们的校园的掌握路径：1. 能说出校园或班级中的正确做法；2. 能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0017",
+    "kp_code": "cnd_p003",
+    "type": "pitfall",
+    "content": "这是我们的校园的易错点自检：对照掌握标准逐条核对——能说出校园或班级中的正确做法；能说明为什么要这样做。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0018",
+    "kp_code": "cnd_p003",
+    "type": "example",
+    "content": "这是我们的校园例题：校园里常见的地方有？ 参考答案：教室、操场、图书馆等"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0019",
+    "kp_code": "cnd_p004",
+    "type": "definition",
+    "content": "平平安安回家来：理解并践行「平平安安回家来」一课的基本要求，落实生活与安全方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0020",
+    "kp_code": "cnd_p004",
+    "type": "criteria",
+    "content": "平平安安回家来的掌握标准：能说出与本课相关的安全或健康做法；能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0021",
+    "kp_code": "cnd_p004",
+    "type": "context",
+    "content": "平平安安回家来属于生活与安全模块，位于「一年级上册 第1单元 我是小学生啦」。学习前建议先掌握：这是我们的校园、开开心心上学去；再进入平平安安回家来的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0022",
+    "kp_code": "cnd_p004",
+    "type": "method",
+    "content": "平平安安回家来的掌握路径：1. 能说出与本课相关的安全或健康做法；2. 能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0023",
+    "kp_code": "cnd_p004",
+    "type": "pitfall",
+    "content": "平平安安回家来的易错点自检：对照掌握标准逐条核对——能说出与本课相关的安全或健康做法；能在情境中选择正确行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0024",
+    "kp_code": "cnd_p004",
+    "type": "example",
+    "content": "平平安安回家来例题：放学过马路时，应该怎么做？ 参考答案：走人行横道，红灯停绿灯行"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0025",
+    "kp_code": "cnd_p005",
+    "type": "definition",
+    "content": "老师，您好！：理解并践行「老师，您好！」一课的基本要求，落实学校生活方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0026",
+    "kp_code": "cnd_p005",
+    "type": "criteria",
+    "content": "老师，您好！的掌握标准：能说出校园或班级中的正确做法；能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0027",
+    "kp_code": "cnd_p005",
+    "type": "context",
+    "content": "老师，您好！属于学校生活模块，位于「一年级上册 第2单元 过好校园生活」。学习前建议先掌握：平平安安回家来；再进入老师，您好！的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0028",
+    "kp_code": "cnd_p005",
+    "type": "method",
+    "content": "老师，您好！的掌握路径：1. 能说出校园或班级中的正确做法；2. 能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0029",
+    "kp_code": "cnd_p005",
+    "type": "pitfall",
+    "content": "老师，您好！的易错点自检：对照掌握标准逐条核对——能说出校园或班级中的正确做法；能说明为什么要这样做。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0030",
+    "kp_code": "cnd_p005",
+    "type": "example",
+    "content": "老师，您好！例题：见到老师，有礼貌的做法是？ 参考答案：主动说“老师好”"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0031",
+    "kp_code": "cnd_p006",
+    "type": "definition",
+    "content": "拉拉手，交朋友：理解并践行「拉拉手，交朋友」一课的基本要求，落实学校生活方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0032",
+    "kp_code": "cnd_p006",
+    "type": "criteria",
+    "content": "拉拉手，交朋友的掌握标准：能说出校园或班级中的正确做法；能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0033",
+    "kp_code": "cnd_p006",
+    "type": "context",
+    "content": "拉拉手，交朋友属于学校生活模块，位于「一年级上册 第2单元 过好校园生活」。学习前建议先掌握：老师，您好！；再进入拉拉手，交朋友的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0034",
+    "kp_code": "cnd_p006",
+    "type": "method",
+    "content": "拉拉手，交朋友的掌握路径：1. 能说出校园或班级中的正确做法；2. 能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0035",
+    "kp_code": "cnd_p006",
+    "type": "pitfall",
+    "content": "拉拉手，交朋友的易错点自检：对照掌握标准逐条核对——能说出校园或班级中的正确做法；能说明为什么要这样做。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0036",
+    "kp_code": "cnd_p006",
+    "type": "example",
+    "content": "拉拉手，交朋友例题：交新朋友时，比较好的做法是？ 参考答案：微笑、自我介绍、一起玩"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0037",
+    "kp_code": "cnd_p007",
+    "type": "definition",
+    "content": "上课了，好好学：理解并践行「上课了，好好学」一课的基本要求，落实学校生活方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0038",
+    "kp_code": "cnd_p007",
+    "type": "criteria",
+    "content": "上课了，好好学的掌握标准：能说出校园或班级中的正确做法；能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0039",
+    "kp_code": "cnd_p007",
+    "type": "context",
+    "content": "上课了，好好学属于学校生活模块，位于「一年级上册 第2单元 过好校园生活」。学习前建议先掌握：拉拉手，交朋友、老师，您好！；再进入上课了，好好学的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0040",
+    "kp_code": "cnd_p007",
+    "type": "method",
+    "content": "上课了，好好学的掌握路径：1. 能说出校园或班级中的正确做法；2. 能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0041",
+    "kp_code": "cnd_p007",
+    "type": "pitfall",
+    "content": "上课了，好好学的易错点自检：对照掌握标准逐条核对——能说出校园或班级中的正确做法；能说明为什么要这样做。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0042",
+    "kp_code": "cnd_p007",
+    "type": "example",
+    "content": "上课了，好好学例题：上课铃响了，应该？ 参考答案：迅速回教室坐好准备上课"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0043",
+    "kp_code": "cnd_p008",
+    "type": "definition",
+    "content": "课余生活真丰富：理解并践行「课余生活真丰富」一课的基本要求，落实学校生活方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0044",
+    "kp_code": "cnd_p008",
+    "type": "criteria",
+    "content": "课余生活真丰富的掌握标准：能说出校园或班级中的正确做法；能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0045",
+    "kp_code": "cnd_p008",
+    "type": "context",
+    "content": "课余生活真丰富属于学校生活模块，位于「一年级上册 第2单元 过好校园生活」。学习前建议先掌握：上课了，好好学；再进入课余生活真丰富的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0046",
+    "kp_code": "cnd_p008",
+    "type": "method",
+    "content": "课余生活真丰富的掌握路径：1. 能说出校园或班级中的正确做法；2. 能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0047",
+    "kp_code": "cnd_p008",
+    "type": "pitfall",
+    "content": "课余生活真丰富的易错点自检：对照掌握标准逐条核对——能说出校园或班级中的正确做法；能说明为什么要这样做。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0048",
+    "kp_code": "cnd_p008",
+    "type": "example",
+    "content": "课余生活真丰富例题：课余时间适合做什么？ 参考答案：阅读、运动或参加兴趣活动"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0049",
+    "kp_code": "cnd_p009",
+    "type": "definition",
+    "content": "作息有规律：理解并践行「作息有规律」一课的基本要求，落实生活与安全方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0050",
+    "kp_code": "cnd_p009",
+    "type": "criteria",
+    "content": "作息有规律的掌握标准：能说出与本课相关的安全或健康做法；能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0051",
+    "kp_code": "cnd_p009",
+    "type": "context",
+    "content": "作息有规律属于生活与安全模块，位于「一年级上册 第3单元 养成良好习惯」。学习前建议先掌握：课余生活真丰富；再进入作息有规律的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0052",
+    "kp_code": "cnd_p009",
+    "type": "method",
+    "content": "作息有规律的掌握路径：1. 能说出与本课相关的安全或健康做法；2. 能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0053",
+    "kp_code": "cnd_p009",
+    "type": "pitfall",
+    "content": "作息有规律的易错点自检：对照掌握标准逐条核对——能说出与本课相关的安全或健康做法；能在情境中选择正确行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0054",
+    "kp_code": "cnd_p009",
+    "type": "example",
+    "content": "作息有规律例题：比较合理的作息是？ 参考答案：按时睡觉起床，保证充足睡眠"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0055",
+    "kp_code": "cnd_p010",
+    "type": "definition",
+    "content": "吃饭有讲究：理解并践行「吃饭有讲究」一课的基本要求，落实生活与安全方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0056",
+    "kp_code": "cnd_p010",
+    "type": "criteria",
+    "content": "吃饭有讲究的掌握标准：能说出与本课相关的安全或健康做法；能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0057",
+    "kp_code": "cnd_p010",
+    "type": "context",
+    "content": "吃饭有讲究属于生活与安全模块，位于「一年级上册 第3单元 养成良好习惯」。学习前建议先掌握：作息有规律；再进入吃饭有讲究的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0058",
+    "kp_code": "cnd_p010",
+    "type": "method",
+    "content": "吃饭有讲究的掌握路径：1. 能说出与本课相关的安全或健康做法；2. 能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0059",
+    "kp_code": "cnd_p010",
+    "type": "pitfall",
+    "content": "吃饭有讲究的易错点自检：对照掌握标准逐条核对——能说出与本课相关的安全或健康做法；能在情境中选择正确行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0060",
+    "kp_code": "cnd_p010",
+    "type": "example",
+    "content": "吃饭有讲究例题：吃饭时较好的习惯是？ 参考答案：细嚼慢咽，不挑食，不浪费"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0061",
+    "kp_code": "cnd_p011",
+    "type": "definition",
+    "content": "对人有礼貌：理解并践行「对人有礼貌」一课的基本要求，落实社会规则方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0062",
+    "kp_code": "cnd_p011",
+    "type": "criteria",
+    "content": "对人有礼貌的掌握标准：能说出公共场合应遵守的规则；能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0063",
+    "kp_code": "cnd_p011",
+    "type": "context",
+    "content": "对人有礼貌属于社会规则模块，位于「一年级上册 第3单元 养成良好习惯」。学习前建议先掌握：吃饭有讲究；再进入对人有礼貌的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0064",
+    "kp_code": "cnd_p011",
+    "type": "method",
+    "content": "对人有礼貌的掌握路径：1. 能说出公共场合应遵守的规则；2. 能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0065",
+    "kp_code": "cnd_p011",
+    "type": "pitfall",
+    "content": "对人有礼貌的易错点自检：对照掌握标准逐条核对——能说出公共场合应遵守的规则；能判断违反规则的行为并改正。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0066",
+    "kp_code": "cnd_p011",
+    "type": "example",
+    "content": "对人有礼貌例题：见到长辈，有礼貌的做法是？ 参考答案：主动问好"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0067",
+    "kp_code": "cnd_p012",
+    "type": "definition",
+    "content": "玩也有学问：理解并践行「玩也有学问」一课的基本要求，落实生活与安全方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0068",
+    "kp_code": "cnd_p012",
+    "type": "criteria",
+    "content": "玩也有学问的掌握标准：能说出与本课相关的安全或健康做法；能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0069",
+    "kp_code": "cnd_p012",
+    "type": "context",
+    "content": "玩也有学问属于生活与安全模块，位于「一年级上册 第3单元 养成良好习惯」。学习前建议先掌握：对人有礼貌；再进入玩也有学问的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0070",
+    "kp_code": "cnd_p012",
+    "type": "method",
+    "content": "玩也有学问的掌握路径：1. 能说出与本课相关的安全或健康做法；2. 能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0071",
+    "kp_code": "cnd_p012",
+    "type": "pitfall",
+    "content": "玩也有学问的易错点自检：对照掌握标准逐条核对——能说出与本课相关的安全或健康做法；能在情境中选择正确行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0072",
+    "kp_code": "cnd_p012",
+    "type": "example",
+    "content": "玩也有学问例题：一起玩时正确做法是？ 参考答案：遵守规则，轮流分享"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0073",
+    "kp_code": "cnd_p013",
+    "type": "definition",
+    "content": "我们小点儿声：理解并践行「我们小点儿声」一课的基本要求，落实社会规则方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0074",
+    "kp_code": "cnd_p013",
+    "type": "criteria",
+    "content": "我们小点儿声的掌握标准：能说出公共场合应遵守的规则；能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0075",
+    "kp_code": "cnd_p013",
+    "type": "context",
+    "content": "我们小点儿声属于社会规则模块，位于「一年级上册 第4单元 我们讲文明」。学习前建议先掌握：玩也有学问；再进入我们小点儿声的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0076",
+    "kp_code": "cnd_p013",
+    "type": "method",
+    "content": "我们小点儿声的掌握路径：1. 能说出公共场合应遵守的规则；2. 能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0077",
+    "kp_code": "cnd_p013",
+    "type": "pitfall",
+    "content": "我们小点儿声的易错点自检：对照掌握标准逐条核对——能说出公共场合应遵守的规则；能判断违反规则的行为并改正。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0078",
+    "kp_code": "cnd_p013",
+    "type": "example",
+    "content": "我们小点儿声例题：在图书馆应怎么做？ 参考答案：轻声说话或保持安静"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0079",
+    "kp_code": "cnd_p014",
+    "type": "definition",
+    "content": "人人爱护公物：理解并践行「人人爱护公物」一课的基本要求，落实社会规则方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0080",
+    "kp_code": "cnd_p014",
+    "type": "criteria",
+    "content": "人人爱护公物的掌握标准：能说出公共场合应遵守的规则；能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0081",
+    "kp_code": "cnd_p014",
+    "type": "context",
+    "content": "人人爱护公物属于社会规则模块，位于「一年级上册 第4单元 我们讲文明」。学习前建议先掌握：我们小点儿声；再进入人人爱护公物的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0082",
+    "kp_code": "cnd_p014",
+    "type": "method",
+    "content": "人人爱护公物的掌握路径：1. 能说出公共场合应遵守的规则；2. 能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0083",
+    "kp_code": "cnd_p014",
+    "type": "pitfall",
+    "content": "人人爱护公物的易错点自检：对照掌握标准逐条核对——能说出公共场合应遵守的规则；能判断违反规则的行为并改正。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0084",
+    "kp_code": "cnd_p014",
+    "type": "example",
+    "content": "人人爱护公物例题：学校课桌椅属于？ 参考答案：公物，大家共同使用"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0085",
+    "kp_code": "cnd_p015",
+    "type": "definition",
+    "content": "我们不乱扔：理解并践行「我们不乱扔」一课的基本要求，落实社会规则方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0086",
+    "kp_code": "cnd_p015",
+    "type": "criteria",
+    "content": "我们不乱扔的掌握标准：能说出公共场合应遵守的规则；能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0087",
+    "kp_code": "cnd_p015",
+    "type": "context",
+    "content": "我们不乱扔属于社会规则模块，位于「一年级上册 第4单元 我们讲文明」。学习前建议先掌握：人人爱护公物；再进入我们不乱扔的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0088",
+    "kp_code": "cnd_p015",
+    "type": "method",
+    "content": "我们不乱扔的掌握路径：1. 能说出公共场合应遵守的规则；2. 能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0089",
+    "kp_code": "cnd_p015",
+    "type": "pitfall",
+    "content": "我们不乱扔的易错点自检：对照掌握标准逐条核对——能说出公共场合应遵守的规则；能判断违反规则的行为并改正。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0090",
+    "kp_code": "cnd_p015",
+    "type": "example",
+    "content": "我们不乱扔例题：零食包装袋应怎么处理？ 参考答案：扔进垃圾桶"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0091",
+    "kp_code": "cnd_p016",
+    "type": "definition",
+    "content": "大家排好队：理解并践行「大家排好队」一课的基本要求，落实社会规则方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0092",
+    "kp_code": "cnd_p016",
+    "type": "criteria",
+    "content": "大家排好队的掌握标准：能说出公共场合应遵守的规则；能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0093",
+    "kp_code": "cnd_p016",
+    "type": "context",
+    "content": "大家排好队属于社会规则模块，位于「一年级上册 第4单元 我们讲文明」。学习前建议先掌握：我们不乱扔、我们小点儿声；再进入大家排好队的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0094",
+    "kp_code": "cnd_p016",
+    "type": "method",
+    "content": "大家排好队的掌握路径：1. 能说出公共场合应遵守的规则；2. 能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0095",
+    "kp_code": "cnd_p016",
+    "type": "pitfall",
+    "content": "大家排好队的易错点自检：对照掌握标准逐条核对——能说出公共场合应遵守的规则；能判断违反规则的行为并改正。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0096",
+    "kp_code": "cnd_p016",
+    "type": "example",
+    "content": "大家排好队例题：打饭时人多，正确做法是？ 参考答案：自觉排队，不插队"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0097",
+    "kp_code": "cnd_p017",
+    "type": "definition",
+    "content": "有个新目标：理解并践行「有个新目标」一课的基本要求，落实生活与安全方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0098",
+    "kp_code": "cnd_p017",
+    "type": "criteria",
+    "content": "有个新目标的掌握标准：能说出与本课相关的安全或健康做法；能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0099",
+    "kp_code": "cnd_p017",
+    "type": "context",
+    "content": "有个新目标属于生活与安全模块，位于「一年级下册 第1单元 我有新面貌」。学习前建议先掌握：大家排好队；再进入有个新目标的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0100",
+    "kp_code": "cnd_p017",
+    "type": "method",
+    "content": "有个新目标的掌握路径：1. 能说出与本课相关的安全或健康做法；2. 能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0101",
+    "kp_code": "cnd_p017",
+    "type": "pitfall",
+    "content": "有个新目标的易错点自检：对照掌握标准逐条核对——能说出与本课相关的安全或健康做法；能在情境中选择正确行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0102",
+    "kp_code": "cnd_p017",
+    "type": "example",
+    "content": "有个新目标例题：新学期开始了，我们可以怎么做？ 参考答案：为自己定一个努力能做到的新目标"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0103",
+    "kp_code": "cnd_p018",
+    "type": "definition",
+    "content": "做事要仔细：理解并践行「做事要仔细」一课的基本要求，落实生活与安全方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0104",
+    "kp_code": "cnd_p018",
+    "type": "criteria",
+    "content": "做事要仔细的掌握标准：能说出与本课相关的安全或健康做法；能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0105",
+    "kp_code": "cnd_p018",
+    "type": "context",
+    "content": "做事要仔细属于生活与安全模块，位于「一年级下册 第1单元 我有新面貌」。学习前建议先掌握：有个新目标；再进入做事要仔细的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0106",
+    "kp_code": "cnd_p018",
+    "type": "method",
+    "content": "做事要仔细的掌握路径：1. 能说出与本课相关的安全或健康做法；2. 能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0107",
+    "kp_code": "cnd_p018",
+    "type": "pitfall",
+    "content": "做事要仔细的易错点自检：对照掌握标准逐条核对——能说出与本课相关的安全或健康做法；能在情境中选择正确行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0108",
+    "kp_code": "cnd_p018",
+    "type": "example",
+    "content": "做事要仔细例题：做事仔细是指什么？ 参考答案：做事认真，不马虎，做完后再检查"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0109",
+    "kp_code": "cnd_p019",
+    "type": "definition",
+    "content": "错了就要改：理解并践行「错了就要改」一课的基本要求，落实生活与安全方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0110",
+    "kp_code": "cnd_p019",
+    "type": "criteria",
+    "content": "错了就要改的掌握标准：能说出与本课相关的安全或健康做法；能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0111",
+    "kp_code": "cnd_p019",
+    "type": "context",
+    "content": "错了就要改属于生活与安全模块，位于「一年级下册 第1单元 我有新面貌」。学习前建议先掌握：做事要仔细；再进入错了就要改的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0112",
+    "kp_code": "cnd_p019",
+    "type": "method",
+    "content": "错了就要改的掌握路径：1. 能说出与本课相关的安全或健康做法；2. 能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0113",
+    "kp_code": "cnd_p019",
+    "type": "pitfall",
+    "content": "错了就要改的易错点自检：对照掌握标准逐条核对——能说出与本课相关的安全或健康做法；能在情境中选择正确行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0114",
+    "kp_code": "cnd_p019",
+    "type": "example",
+    "content": "错了就要改例题：做错了事，应该怎么做？ 参考答案：承认错误，并及时改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0115",
+    "kp_code": "cnd_p020",
+    "type": "definition",
+    "content": "我们有精神：理解并践行「我们有精神」一课的基本要求，落实生活与安全方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0116",
+    "kp_code": "cnd_p020",
+    "type": "criteria",
+    "content": "我们有精神的掌握标准：能说出与本课相关的安全或健康做法；能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0117",
+    "kp_code": "cnd_p020",
+    "type": "context",
+    "content": "我们有精神属于生活与安全模块，位于「一年级下册 第1单元 我有新面貌」。学习前建议先掌握：错了就要改；再进入我们有精神的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0118",
+    "kp_code": "cnd_p020",
+    "type": "method",
+    "content": "我们有精神的掌握路径：1. 能说出与本课相关的安全或健康做法；2. 能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0119",
+    "kp_code": "cnd_p020",
+    "type": "pitfall",
+    "content": "我们有精神的易错点自检：对照掌握标准逐条核对——能说出与本课相关的安全或健康做法；能在情境中选择正确行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0120",
+    "kp_code": "cnd_p020",
+    "type": "example",
+    "content": "我们有精神例题：想让自己更有精神，下面哪种做法是对的？ 参考答案：早睡早起，按时锻炼，姿势端正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0121",
+    "kp_code": "cnd_p021",
+    "type": "definition",
+    "content": "和大家在一起：理解并践行「和大家在一起」一课的基本要求，落实学校生活方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0122",
+    "kp_code": "cnd_p021",
+    "type": "criteria",
+    "content": "和大家在一起的掌握标准：能说出校园或班级中的正确做法；能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0123",
+    "kp_code": "cnd_p021",
+    "type": "context",
+    "content": "和大家在一起属于学校生活模块，位于「一年级下册 第2单元 我们一起长大」。学习前建议先掌握：我们有精神；再进入和大家在一起的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0124",
+    "kp_code": "cnd_p021",
+    "type": "method",
+    "content": "和大家在一起的掌握路径：1. 能说出校园或班级中的正确做法；2. 能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0125",
+    "kp_code": "cnd_p021",
+    "type": "pitfall",
+    "content": "和大家在一起的易错点自检：对照掌握标准逐条核对——能说出校园或班级中的正确做法；能说明为什么要这样做。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0126",
+    "kp_code": "cnd_p021",
+    "type": "example",
+    "content": "和大家在一起例题：和同学一起玩游戏，比一个人玩多了什么好处？ 参考答案：更热闹，还能交到新朋友"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0127",
+    "kp_code": "cnd_p022",
+    "type": "definition",
+    "content": "请帮我一下：理解并践行「请帮我一下」一课的基本要求，落实学校生活方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0128",
+    "kp_code": "cnd_p022",
+    "type": "criteria",
+    "content": "请帮我一下的掌握标准：能说出校园或班级中的正确做法；能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0129",
+    "kp_code": "cnd_p022",
+    "type": "context",
+    "content": "请帮我一下属于学校生活模块，位于「一年级下册 第2单元 我们一起长大」。学习前建议先掌握：和大家在一起；再进入请帮我一下的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0130",
+    "kp_code": "cnd_p022",
+    "type": "method",
+    "content": "请帮我一下的掌握路径：1. 能说出校园或班级中的正确做法；2. 能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0131",
+    "kp_code": "cnd_p022",
+    "type": "pitfall",
+    "content": "请帮我一下的易错点自检：对照掌握标准逐条核对——能说出校园或班级中的正确做法；能说明为什么要这样做。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0132",
+    "kp_code": "cnd_p022",
+    "type": "example",
+    "content": "请帮我一下例题：同学搬不动椅子，你可以？ 参考答案：主动过去帮忙"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0133",
+    "kp_code": "cnd_p023",
+    "type": "definition",
+    "content": "我们爱分享：理解并践行「我们爱分享」一课的基本要求，落实学校生活方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0134",
+    "kp_code": "cnd_p023",
+    "type": "criteria",
+    "content": "我们爱分享的掌握标准：能说出校园或班级中的正确做法；能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0135",
+    "kp_code": "cnd_p023",
+    "type": "context",
+    "content": "我们爱分享属于学校生活模块，位于「一年级下册 第2单元 我们一起长大」。学习前建议先掌握：请帮我一下；再进入我们爱分享的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0136",
+    "kp_code": "cnd_p023",
+    "type": "method",
+    "content": "我们爱分享的掌握路径：1. 能说出校园或班级中的正确做法；2. 能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0137",
+    "kp_code": "cnd_p023",
+    "type": "pitfall",
+    "content": "我们爱分享的易错点自检：对照掌握标准逐条核对——能说出校园或班级中的正确做法；能说明为什么要这样做。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0138",
+    "kp_code": "cnd_p023",
+    "type": "example",
+    "content": "我们爱分享例题：有好吃的点心，较好的做法是？ 参考答案：和同伴一起分享"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0139",
+    "kp_code": "cnd_p024",
+    "type": "definition",
+    "content": "大家来合作：理解并践行「大家来合作」一课的基本要求，落实学校生活方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0140",
+    "kp_code": "cnd_p024",
+    "type": "criteria",
+    "content": "大家来合作的掌握标准：能说出校园或班级中的正确做法；能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0141",
+    "kp_code": "cnd_p024",
+    "type": "context",
+    "content": "大家来合作属于学校生活模块，位于「一年级下册 第2单元 我们一起长大」。学习前建议先掌握：我们爱分享；再进入大家来合作的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0142",
+    "kp_code": "cnd_p024",
+    "type": "method",
+    "content": "大家来合作的掌握路径：1. 能说出校园或班级中的正确做法；2. 能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0143",
+    "kp_code": "cnd_p024",
+    "type": "pitfall",
+    "content": "大家来合作的易错点自检：对照掌握标准逐条核对——能说出校园或班级中的正确做法；能说明为什么要这样做。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0144",
+    "kp_code": "cnd_p024",
+    "type": "example",
+    "content": "大家来合作例题：小组完成任务，正确做法是？ 参考答案：分工合作，互相配合"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0145",
+    "kp_code": "cnd_p025",
+    "type": "definition",
+    "content": "这是我的家：理解并践行「这是我的家」一课的基本要求，落实家庭与亲情方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0146",
+    "kp_code": "cnd_p025",
+    "type": "criteria",
+    "content": "这是我的家的掌握标准：能说出关爱家人、分担家务的做法；能在情境中选择体贴家人的行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0147",
+    "kp_code": "cnd_p025",
+    "type": "context",
+    "content": "这是我的家属于家庭与亲情模块，位于「一年级下册 第3单元 幸福一家人」。学习前建议先掌握：大家来合作；再进入这是我的家的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0148",
+    "kp_code": "cnd_p025",
+    "type": "method",
+    "content": "这是我的家的掌握路径：1. 能说出关爱家人、分担家务的做法；2. 能在情境中选择体贴家人的行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0149",
+    "kp_code": "cnd_p025",
+    "type": "pitfall",
+    "content": "这是我的家的易错点自检：对照掌握标准逐条核对——能说出关爱家人、分担家务的做法；能在情境中选择体贴家人的行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0150",
+    "kp_code": "cnd_p025",
+    "type": "example",
+    "content": "这是我的家例题：下面哪一句话最能说明“家”是什么？ 参考答案：家是家人生活在一起、互相关爱的地方"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0151",
+    "kp_code": "cnd_p026",
+    "type": "definition",
+    "content": "相亲相爱一家人：理解并践行「相亲相爱一家人」一课的基本要求，落实家庭与亲情方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0152",
+    "kp_code": "cnd_p026",
+    "type": "criteria",
+    "content": "相亲相爱一家人的掌握标准：能说出关爱家人、分担家务的做法；能在情境中选择体贴家人的行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0153",
+    "kp_code": "cnd_p026",
+    "type": "context",
+    "content": "相亲相爱一家人属于家庭与亲情模块，位于「一年级下册 第3单元 幸福一家人」。学习前建议先掌握：这是我的家；再进入相亲相爱一家人的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0154",
+    "kp_code": "cnd_p026",
+    "type": "method",
+    "content": "相亲相爱一家人的掌握路径：1. 能说出关爱家人、分担家务的做法；2. 能在情境中选择体贴家人的行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0155",
+    "kp_code": "cnd_p026",
+    "type": "pitfall",
+    "content": "相亲相爱一家人的易错点自检：对照掌握标准逐条核对——能说出关爱家人、分担家务的做法；能在情境中选择体贴家人的行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0156",
+    "kp_code": "cnd_p026",
+    "type": "example",
+    "content": "相亲相爱一家人例题：爸爸妈妈每天辛苦工作、照顾我们，主要是因为什么？ 参考答案：他们爱我们，希望我们健康快乐地成长"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0157",
+    "kp_code": "cnd_p027",
+    "type": "definition",
+    "content": "让我自己来整理：理解并践行「让我自己来整理」一课的基本要求，落实家庭与亲情方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0158",
+    "kp_code": "cnd_p027",
+    "type": "criteria",
+    "content": "让我自己来整理的掌握标准：能说出关爱家人、分担家务的做法；能在情境中选择体贴家人的行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0159",
+    "kp_code": "cnd_p027",
+    "type": "context",
+    "content": "让我自己来整理属于家庭与亲情模块，位于「一年级下册 第3单元 幸福一家人」。学习前建议先掌握：相亲相爱一家人；再进入让我自己来整理的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0160",
+    "kp_code": "cnd_p027",
+    "type": "method",
+    "content": "让我自己来整理的掌握路径：1. 能说出关爱家人、分担家务的做法；2. 能在情境中选择体贴家人的行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0161",
+    "kp_code": "cnd_p027",
+    "type": "pitfall",
+    "content": "让我自己来整理的易错点自检：对照掌握标准逐条核对——能说出关爱家人、分担家务的做法；能在情境中选择体贴家人的行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0162",
+    "kp_code": "cnd_p027",
+    "type": "example",
+    "content": "让我自己来整理例题：整理书包时，哪种做法比较好？ 参考答案：按课表把书本、文具分类放整齐"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0163",
+    "kp_code": "cnd_p028",
+    "type": "definition",
+    "content": "学做家务活：理解并践行「学做家务活」一课的基本要求，落实家庭与亲情方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0164",
+    "kp_code": "cnd_p028",
+    "type": "criteria",
+    "content": "学做家务活的掌握标准：能说出关爱家人、分担家务的做法；能在情境中选择体贴家人的行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0165",
+    "kp_code": "cnd_p028",
+    "type": "context",
+    "content": "学做家务活属于家庭与亲情模块，位于「一年级下册 第3单元 幸福一家人」。学习前建议先掌握：让我自己来整理；再进入学做家务活的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0166",
+    "kp_code": "cnd_p028",
+    "type": "method",
+    "content": "学做家务活的掌握路径：1. 能说出关爱家人、分担家务的做法；2. 能在情境中选择体贴家人的行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0167",
+    "kp_code": "cnd_p028",
+    "type": "pitfall",
+    "content": "学做家务活的易错点自检：对照掌握标准逐条核对——能说出关爱家人、分担家务的做法；能在情境中选择体贴家人的行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0168",
+    "kp_code": "cnd_p028",
+    "type": "example",
+    "content": "学做家务活例题：下面哪件家务是一年级小朋友可以做的？ 参考答案：摆碗筷、擦桌子"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0169",
+    "kp_code": "cnd_p029",
+    "type": "definition",
+    "content": "快乐儿童节：理解并践行「快乐儿童节」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0170",
+    "kp_code": "cnd_p029",
+    "type": "criteria",
+    "content": "快乐儿童节的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0171",
+    "kp_code": "cnd_p029",
+    "type": "context",
+    "content": "快乐儿童节属于公民与国家模块，位于「一年级下册 第4单元 争做中国好儿童」。学习前建议先掌握：学做家务活；再进入快乐儿童节的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0172",
+    "kp_code": "cnd_p029",
+    "type": "method",
+    "content": "快乐儿童节的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0173",
+    "kp_code": "cnd_p029",
+    "type": "pitfall",
+    "content": "快乐儿童节的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0174",
+    "kp_code": "cnd_p029",
+    "type": "example",
+    "content": "快乐儿童节例题：国际儿童节是每年的几月几日？ 参考答案：6月1日"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0175",
+    "kp_code": "cnd_p030",
+    "type": "definition",
+    "content": "光荣的少先队：理解并践行「光荣的少先队」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0176",
+    "kp_code": "cnd_p030",
+    "type": "criteria",
+    "content": "光荣的少先队的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0177",
+    "kp_code": "cnd_p030",
+    "type": "context",
+    "content": "光荣的少先队属于公民与国家模块，位于「一年级下册 第4单元 争做中国好儿童」。学习前建议先掌握：快乐儿童节；再进入光荣的少先队的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0178",
+    "kp_code": "cnd_p030",
+    "type": "method",
+    "content": "光荣的少先队的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0179",
+    "kp_code": "cnd_p030",
+    "type": "pitfall",
+    "content": "光荣的少先队的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0180",
+    "kp_code": "cnd_p030",
+    "type": "example",
+    "content": "光荣的少先队例题：中国少年先锋队的队礼是怎样的？ 参考答案：右手五指并拢，高举过头"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0181",
+    "kp_code": "cnd_p031",
+    "type": "definition",
+    "content": "戴上红领巾：理解并践行「戴上红领巾」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0182",
+    "kp_code": "cnd_p031",
+    "type": "criteria",
+    "content": "戴上红领巾的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0183",
+    "kp_code": "cnd_p031",
+    "type": "context",
+    "content": "戴上红领巾属于公民与国家模块，位于「一年级下册 第4单元 争做中国好儿童」。学习前建议先掌握：光荣的少先队；再进入戴上红领巾的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0184",
+    "kp_code": "cnd_p031",
+    "type": "method",
+    "content": "戴上红领巾的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0185",
+    "kp_code": "cnd_p031",
+    "type": "pitfall",
+    "content": "戴上红领巾的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0186",
+    "kp_code": "cnd_p031",
+    "type": "example",
+    "content": "戴上红领巾例题：红领巾象征着什么？ 参考答案：红旗的一角，是用革命先烈的鲜血染成的"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0187",
+    "kp_code": "cnd_p032",
+    "type": "definition",
+    "content": "学先锋 做先锋：理解并践行「学先锋 做先锋」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0188",
+    "kp_code": "cnd_p032",
+    "type": "criteria",
+    "content": "学先锋 做先锋的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0189",
+    "kp_code": "cnd_p032",
+    "type": "context",
+    "content": "学先锋 做先锋属于公民与国家模块，位于「一年级下册 第4单元 争做中国好儿童」。学习前建议先掌握：戴上红领巾；再进入学先锋 做先锋的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0190",
+    "kp_code": "cnd_p032",
+    "type": "method",
+    "content": "学先锋 做先锋的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0191",
+    "kp_code": "cnd_p032",
+    "type": "pitfall",
+    "content": "学先锋 做先锋的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0192",
+    "kp_code": "cnd_p032",
+    "type": "example",
+    "content": "学先锋 做先锋例题：每年的哪一天是“学雷锋纪念日”？ 参考答案：3月5日"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0193",
+    "kp_code": "cnd_p033",
+    "type": "definition",
+    "content": "假期有收获：理解并践行「假期有收获」一课的基本要求，落实生活与安全方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0194",
+    "kp_code": "cnd_p033",
+    "type": "criteria",
+    "content": "假期有收获的掌握标准：能说出与本课相关的安全或健康做法；能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0195",
+    "kp_code": "cnd_p033",
+    "type": "context",
+    "content": "假期有收获属于生活与安全模块，位于「二年级上册 第1单元 过好节假日」。学习前建议先掌握：学先锋 做先锋；再进入假期有收获的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0196",
+    "kp_code": "cnd_p033",
+    "type": "method",
+    "content": "假期有收获的掌握路径：1. 能说出与本课相关的安全或健康做法；2. 能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0197",
+    "kp_code": "cnd_p033",
+    "type": "pitfall",
+    "content": "假期有收获的易错点自检：对照掌握标准逐条核对——能说出与本课相关的安全或健康做法；能在情境中选择正确行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0198",
+    "kp_code": "cnd_p033",
+    "type": "example",
+    "content": "假期有收获例题：过节假日较好的安排是？ 参考答案：劳逸结合，做有意义的事"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0199",
+    "kp_code": "cnd_p034",
+    "type": "definition",
+    "content": "教师节快乐：理解并践行「教师节快乐」一课的基本要求，落实学校生活方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0200",
+    "kp_code": "cnd_p034",
+    "type": "criteria",
+    "content": "教师节快乐的掌握标准：能说出校园或班级中的正确做法；能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0201",
+    "kp_code": "cnd_p034",
+    "type": "context",
+    "content": "教师节快乐属于学校生活模块，位于「二年级上册 第1单元 过好节假日」。学习前建议先掌握：假期有收获；再进入教师节快乐的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0202",
+    "kp_code": "cnd_p034",
+    "type": "method",
+    "content": "教师节快乐的掌握路径：1. 能说出校园或班级中的正确做法；2. 能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0203",
+    "kp_code": "cnd_p034",
+    "type": "pitfall",
+    "content": "教师节快乐的易错点自检：对照掌握标准逐条核对——能说出校园或班级中的正确做法；能说明为什么要这样做。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0204",
+    "kp_code": "cnd_p034",
+    "type": "example",
+    "content": "教师节快乐例题：教师节是为了？ 参考答案：感谢老师的辛勤教导"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0205",
+    "kp_code": "cnd_p035",
+    "type": "definition",
+    "content": "团团圆圆过中秋：理解并践行「团团圆圆过中秋」一课的基本要求，落实家庭与亲情方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0206",
+    "kp_code": "cnd_p035",
+    "type": "criteria",
+    "content": "团团圆圆过中秋的掌握标准：能说出关爱家人、分担家务的做法；能在情境中选择体贴家人的行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0207",
+    "kp_code": "cnd_p035",
+    "type": "context",
+    "content": "团团圆圆过中秋属于家庭与亲情模块，位于「二年级上册 第1单元 过好节假日」。学习前建议先掌握：教师节快乐；再进入团团圆圆过中秋的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0208",
+    "kp_code": "cnd_p035",
+    "type": "method",
+    "content": "团团圆圆过中秋的掌握路径：1. 能说出关爱家人、分担家务的做法；2. 能在情境中选择体贴家人的行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0209",
+    "kp_code": "cnd_p035",
+    "type": "pitfall",
+    "content": "团团圆圆过中秋的易错点自检：对照掌握标准逐条核对——能说出关爱家人、分担家务的做法；能在情境中选择体贴家人的行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0210",
+    "kp_code": "cnd_p035",
+    "type": "example",
+    "content": "团团圆圆过中秋例题：中秋节人们常做的事情是？ 参考答案：家人团圆，赏月吃月饼"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0211",
+    "kp_code": "cnd_p036",
+    "type": "definition",
+    "content": "欢欢喜喜庆国庆：理解并践行「欢欢喜喜庆国庆」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0212",
+    "kp_code": "cnd_p036",
+    "type": "criteria",
+    "content": "欢欢喜喜庆国庆的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0213",
+    "kp_code": "cnd_p036",
+    "type": "context",
+    "content": "欢欢喜喜庆国庆属于公民与国家模块，位于「二年级上册 第1单元 过好节假日」。学习前建议先掌握：团团圆圆过中秋；再进入欢欢喜喜庆国庆的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0214",
+    "kp_code": "cnd_p036",
+    "type": "method",
+    "content": "欢欢喜喜庆国庆的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0215",
+    "kp_code": "cnd_p036",
+    "type": "pitfall",
+    "content": "欢欢喜喜庆国庆的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0216",
+    "kp_code": "cnd_p036",
+    "type": "example",
+    "content": "欢欢喜喜庆国庆例题：国庆节是纪念什么？ 参考答案：中华人民共和国成立"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0217",
+    "kp_code": "cnd_p037",
+    "type": "definition",
+    "content": "这是我们班：理解并践行「这是我们班」一课的基本要求，落实学校生活方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0218",
+    "kp_code": "cnd_p037",
+    "type": "criteria",
+    "content": "这是我们班的掌握标准：能说出校园或班级中的正确做法；能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0219",
+    "kp_code": "cnd_p037",
+    "type": "context",
+    "content": "这是我们班属于学校生活模块，位于「二年级上册 第2单元 我爱我们班」。学习前建议先掌握：欢欢喜喜庆国庆；再进入这是我们班的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0220",
+    "kp_code": "cnd_p037",
+    "type": "method",
+    "content": "这是我们班的掌握路径：1. 能说出校园或班级中的正确做法；2. 能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0221",
+    "kp_code": "cnd_p037",
+    "type": "pitfall",
+    "content": "这是我们班的易错点自检：对照掌握标准逐条核对——能说出校园或班级中的正确做法；能说明为什么要这样做。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0222",
+    "kp_code": "cnd_p037",
+    "type": "example",
+    "content": "这是我们班例题：班级是什么？ 参考答案：老师和同学一起学习生活的大集体"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0223",
+    "kp_code": "cnd_p038",
+    "type": "definition",
+    "content": "班级生活有规则：理解并践行「班级生活有规则」一课的基本要求，落实学校生活方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0224",
+    "kp_code": "cnd_p038",
+    "type": "criteria",
+    "content": "班级生活有规则的掌握标准：能说出校园或班级中的正确做法；能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0225",
+    "kp_code": "cnd_p038",
+    "type": "context",
+    "content": "班级生活有规则属于学校生活模块，位于「二年级上册 第2单元 我爱我们班」。学习前建议先掌握：这是我们班；再进入班级生活有规则的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0226",
+    "kp_code": "cnd_p038",
+    "type": "method",
+    "content": "班级生活有规则的掌握路径：1. 能说出校园或班级中的正确做法；2. 能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0227",
+    "kp_code": "cnd_p038",
+    "type": "pitfall",
+    "content": "班级生活有规则的易错点自检：对照掌握标准逐条核对——能说出校园或班级中的正确做法；能说明为什么要这样做。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0228",
+    "kp_code": "cnd_p038",
+    "type": "example",
+    "content": "班级生活有规则例题：班级里为什么要有规则？ 参考答案：让大家的学习和生活有序、安全"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0229",
+    "kp_code": "cnd_p039",
+    "type": "definition",
+    "content": "我是班级值日生：理解并践行「我是班级值日生」一课的基本要求，落实学校生活方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0230",
+    "kp_code": "cnd_p039",
+    "type": "criteria",
+    "content": "我是班级值日生的掌握标准：能说出校园或班级中的正确做法；能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0231",
+    "kp_code": "cnd_p039",
+    "type": "context",
+    "content": "我是班级值日生属于学校生活模块，位于「二年级上册 第2单元 我爱我们班」。学习前建议先掌握：班级生活有规则；再进入我是班级值日生的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0232",
+    "kp_code": "cnd_p039",
+    "type": "method",
+    "content": "我是班级值日生的掌握路径：1. 能说出校园或班级中的正确做法；2. 能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0233",
+    "kp_code": "cnd_p039",
+    "type": "pitfall",
+    "content": "我是班级值日生的易错点自检：对照掌握标准逐条核对——能说出校园或班级中的正确做法；能说明为什么要这样做。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0234",
+    "kp_code": "cnd_p039",
+    "type": "example",
+    "content": "我是班级值日生例题：值日生的任务通常是什么？ 参考答案：擦黑板、扫地、整理教室"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0235",
+    "kp_code": "cnd_p040",
+    "type": "definition",
+    "content": "我为班级作贡献：理解并践行「我为班级作贡献」一课的基本要求，落实学校生活方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0236",
+    "kp_code": "cnd_p040",
+    "type": "criteria",
+    "content": "我为班级作贡献的掌握标准：能说出校园或班级中的正确做法；能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0237",
+    "kp_code": "cnd_p040",
+    "type": "context",
+    "content": "我为班级作贡献属于学校生活模块，位于「二年级上册 第2单元 我爱我们班」。学习前建议先掌握：我是班级值日生；再进入我为班级作贡献的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0238",
+    "kp_code": "cnd_p040",
+    "type": "method",
+    "content": "我为班级作贡献的掌握路径：1. 能说出校园或班级中的正确做法；2. 能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0239",
+    "kp_code": "cnd_p040",
+    "type": "pitfall",
+    "content": "我为班级作贡献的易错点自检：对照掌握标准逐条核对——能说出校园或班级中的正确做法；能说明为什么要这样做。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0240",
+    "kp_code": "cnd_p040",
+    "type": "example",
+    "content": "我为班级作贡献例题：下面哪件事是为班级作贡献？ 参考答案：主动管理图书角，把书摆放整齐"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0241",
+    "kp_code": "cnd_p041",
+    "type": "definition",
+    "content": "我爱家乡山和水：理解并践行「我爱家乡山和水」一课的基本要求，落实自然与环境方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0242",
+    "kp_code": "cnd_p041",
+    "type": "criteria",
+    "content": "我爱家乡山和水的掌握标准：能说出爱护自然或节约资源的做法；能在生活中选择环保行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0243",
+    "kp_code": "cnd_p041",
+    "type": "context",
+    "content": "我爱家乡山和水属于自然与环境模块，位于「二年级上册 第3单元 我的家乡美」。学习前建议先掌握：我为班级作贡献；再进入我爱家乡山和水的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0244",
+    "kp_code": "cnd_p041",
+    "type": "method",
+    "content": "我爱家乡山和水的掌握路径：1. 能说出爱护自然或节约资源的做法；2. 能在生活中选择环保行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0245",
+    "kp_code": "cnd_p041",
+    "type": "pitfall",
+    "content": "我爱家乡山和水的易错点自检：对照掌握标准逐条核对——能说出爱护自然或节约资源的做法；能在生活中选择环保行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0246",
+    "kp_code": "cnd_p041",
+    "type": "example",
+    "content": "我爱家乡山和水例题：下面哪一项属于家乡的自然风光？ 参考答案：家乡的河流和山峦"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0247",
+    "kp_code": "cnd_p042",
+    "type": "definition",
+    "content": "家乡物产养育我：理解并践行「家乡物产养育我」一课的基本要求，落实自然与环境方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0248",
+    "kp_code": "cnd_p042",
+    "type": "criteria",
+    "content": "家乡物产养育我的掌握标准：能说出爱护自然或节约资源的做法；能在生活中选择环保行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0249",
+    "kp_code": "cnd_p042",
+    "type": "context",
+    "content": "家乡物产养育我属于自然与环境模块，位于「二年级上册 第3单元 我的家乡美」。学习前建议先掌握：我爱家乡山和水；再进入家乡物产养育我的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0250",
+    "kp_code": "cnd_p042",
+    "type": "method",
+    "content": "家乡物产养育我的掌握路径：1. 能说出爱护自然或节约资源的做法；2. 能在生活中选择环保行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0251",
+    "kp_code": "cnd_p042",
+    "type": "pitfall",
+    "content": "家乡物产养育我的易错点自检：对照掌握标准逐条核对——能说出爱护自然或节约资源的做法；能在生活中选择环保行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0252",
+    "kp_code": "cnd_p042",
+    "type": "example",
+    "content": "家乡物产养育我例题：家乡的物产是指什么？ 参考答案：家乡出产的粮食、水果、手工艺品等东西"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0253",
+    "kp_code": "cnd_p043",
+    "type": "definition",
+    "content": "可亲可敬的家乡人：理解并践行「可亲可敬的家乡人」一课的基本要求，落实社会规则方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0254",
+    "kp_code": "cnd_p043",
+    "type": "criteria",
+    "content": "可亲可敬的家乡人的掌握标准：能说出公共场合应遵守的规则；能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0255",
+    "kp_code": "cnd_p043",
+    "type": "context",
+    "content": "可亲可敬的家乡人属于社会规则模块，位于「二年级上册 第3单元 我的家乡美」。学习前建议先掌握：家乡物产养育我；再进入可亲可敬的家乡人的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0256",
+    "kp_code": "cnd_p043",
+    "type": "method",
+    "content": "可亲可敬的家乡人的掌握路径：1. 能说出公共场合应遵守的规则；2. 能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0257",
+    "kp_code": "cnd_p043",
+    "type": "pitfall",
+    "content": "可亲可敬的家乡人的易错点自检：对照掌握标准逐条核对——能说出公共场合应遵守的规则；能判断违反规则的行为并改正。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0258",
+    "kp_code": "cnd_p043",
+    "type": "example",
+    "content": "可亲可敬的家乡人例题：环卫工人、医生、快递员等家乡人，用自己的工作能为大家做什么？ 参考答案：给大家的生活带来方便和帮助"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0259",
+    "kp_code": "cnd_p044",
+    "type": "definition",
+    "content": "家乡新变化：理解并践行「家乡新变化」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0260",
+    "kp_code": "cnd_p044",
+    "type": "criteria",
+    "content": "家乡新变化的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0261",
+    "kp_code": "cnd_p044",
+    "type": "context",
+    "content": "家乡新变化属于公民与国家模块，位于「二年级上册 第3单元 我的家乡美」。学习前建议先掌握：可亲可敬的家乡人；再进入家乡新变化的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0262",
+    "kp_code": "cnd_p044",
+    "type": "method",
+    "content": "家乡新变化的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0263",
+    "kp_code": "cnd_p044",
+    "type": "pitfall",
+    "content": "家乡新变化的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0264",
+    "kp_code": "cnd_p044",
+    "type": "example",
+    "content": "家乡新变化例题：下面哪一项是家乡人希望看到的新变化？ 参考答案：新建了公园，道路更宽更平整"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0265",
+    "kp_code": "cnd_p045",
+    "type": "definition",
+    "content": "美丽中国我们的家：理解并践行「美丽中国我们的家」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0266",
+    "kp_code": "cnd_p045",
+    "type": "criteria",
+    "content": "美丽中国我们的家的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0267",
+    "kp_code": "cnd_p045",
+    "type": "context",
+    "content": "美丽中国我们的家属于公民与国家模块，位于「二年级上册 第4单元 我爱我们的祖国」。学习前建议先掌握：家乡新变化；再进入美丽中国我们的家的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0268",
+    "kp_code": "cnd_p045",
+    "type": "method",
+    "content": "美丽中国我们的家的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0269",
+    "kp_code": "cnd_p045",
+    "type": "pitfall",
+    "content": "美丽中国我们的家的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0270",
+    "kp_code": "cnd_p045",
+    "type": "example",
+    "content": "美丽中国我们的家例题：下面哪一处是我国的著名景点？ 参考答案：万里长城"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0271",
+    "kp_code": "cnd_p046",
+    "type": "definition",
+    "content": "我们都是中国人：理解并践行「我们都是中国人」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0272",
+    "kp_code": "cnd_p046",
+    "type": "criteria",
+    "content": "我们都是中国人的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0273",
+    "kp_code": "cnd_p046",
+    "type": "context",
+    "content": "我们都是中国人属于公民与国家模块，位于「二年级上册 第4单元 我爱我们的祖国」。学习前建议先掌握：美丽中国我们的家；再进入我们都是中国人的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0274",
+    "kp_code": "cnd_p046",
+    "type": "method",
+    "content": "我们都是中国人的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0275",
+    "kp_code": "cnd_p046",
+    "type": "pitfall",
+    "content": "我们都是中国人的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0276",
+    "kp_code": "cnd_p046",
+    "type": "example",
+    "content": "我们都是中国人例题：我国一共有多少个民族？ 参考答案：56个"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0277",
+    "kp_code": "cnd_p047",
+    "type": "definition",
+    "content": "红红火火中国年：理解并践行「红红火火中国年」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0278",
+    "kp_code": "cnd_p047",
+    "type": "criteria",
+    "content": "红红火火中国年的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0279",
+    "kp_code": "cnd_p047",
+    "type": "context",
+    "content": "红红火火中国年属于公民与国家模块，位于「二年级上册 第4单元 我爱我们的祖国」。学习前建议先掌握：我们都是中国人；再进入红红火火中国年的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0280",
+    "kp_code": "cnd_p047",
+    "type": "method",
+    "content": "红红火火中国年的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0281",
+    "kp_code": "cnd_p047",
+    "type": "pitfall",
+    "content": "红红火火中国年的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0282",
+    "kp_code": "cnd_p047",
+    "type": "example",
+    "content": "红红火火中国年例题：中国年（春节）的传统习俗有？ 参考答案：贴春联、吃年夜饭、拜年等"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0283",
+    "kp_code": "cnd_p048",
+    "type": "definition",
+    "content": "祖国，我为您自豪：理解并践行「祖国，我为您自豪」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0284",
+    "kp_code": "cnd_p048",
+    "type": "criteria",
+    "content": "祖国，我为您自豪的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0285",
+    "kp_code": "cnd_p048",
+    "type": "context",
+    "content": "祖国，我为您自豪属于公民与国家模块，位于「二年级上册 第4单元 我爱我们的祖国」。学习前建议先掌握：红红火火中国年、美丽中国我们的家；再进入祖国，我为您自豪的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0286",
+    "kp_code": "cnd_p048",
+    "type": "method",
+    "content": "祖国，我为您自豪的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0287",
+    "kp_code": "cnd_p048",
+    "type": "pitfall",
+    "content": "祖国，我为您自豪的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0288",
+    "kp_code": "cnd_p048",
+    "type": "example",
+    "content": "祖国，我为您自豪例题：我国古代的四大发明是？ 参考答案：造纸术、印刷术、指南针、火药"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0289",
+    "kp_code": "cnd_p049",
+    "type": "definition",
+    "content": "身心健康很重要：理解并践行「身心健康很重要」一课的基本要求，落实生活与安全方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0290",
+    "kp_code": "cnd_p049",
+    "type": "criteria",
+    "content": "身心健康很重要的掌握标准：能说出与本课相关的安全或健康做法；能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0291",
+    "kp_code": "cnd_p049",
+    "type": "context",
+    "content": "身心健康很重要属于生活与安全模块，位于「二年级下册 第1单元 我乐观我向上」。学习前建议先掌握：祖国，我为您自豪、作息有规律；再进入身心健康很重要的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0292",
+    "kp_code": "cnd_p049",
+    "type": "method",
+    "content": "身心健康很重要的掌握路径：1. 能说出与本课相关的安全或健康做法；2. 能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0293",
+    "kp_code": "cnd_p049",
+    "type": "pitfall",
+    "content": "身心健康很重要的易错点自检：对照掌握标准逐条核对——能说出与本课相关的安全或健康做法；能在情境中选择正确行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0294",
+    "kp_code": "cnd_p049",
+    "type": "example",
+    "content": "身心健康很重要例题：身心健康包括哪两个方面？ 参考答案：身体健康和心理健康"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0295",
+    "kp_code": "cnd_p050",
+    "type": "definition",
+    "content": "学做“快乐鸟”：理解并践行「学做“快乐鸟”」一课的基本要求，落实生活与安全方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0296",
+    "kp_code": "cnd_p050",
+    "type": "criteria",
+    "content": "学做“快乐鸟”的掌握标准：能说出与本课相关的安全或健康做法；能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0297",
+    "kp_code": "cnd_p050",
+    "type": "context",
+    "content": "学做“快乐鸟”属于生活与安全模块，位于「二年级下册 第1单元 我乐观我向上」。学习前建议先掌握：身心健康很重要；再进入学做“快乐鸟”的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0298",
+    "kp_code": "cnd_p050",
+    "type": "method",
+    "content": "学做“快乐鸟”的掌握路径：1. 能说出与本课相关的安全或健康做法；2. 能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0299",
+    "kp_code": "cnd_p050",
+    "type": "pitfall",
+    "content": "学做“快乐鸟”的易错点自检：对照掌握标准逐条核对——能说出与本课相关的安全或健康做法；能在情境中选择正确行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0300",
+    "kp_code": "cnd_p050",
+    "type": "example",
+    "content": "学做“快乐鸟”例题：“快乐鸟”形象地比喻怎样的人？ 参考答案：心态乐观开心，也能给周围人带来快乐的人"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0301",
+    "kp_code": "cnd_p051",
+    "type": "definition",
+    "content": "做个“开心果”：理解并践行「做个“开心果”」一课的基本要求，落实生活与安全方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0302",
+    "kp_code": "cnd_p051",
+    "type": "criteria",
+    "content": "做个“开心果”的掌握标准：能说出与本课相关的安全或健康做法；能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0303",
+    "kp_code": "cnd_p051",
+    "type": "context",
+    "content": "做个“开心果”属于生活与安全模块，位于「二年级下册 第1单元 我乐观我向上」。学习前建议先掌握：学做“快乐鸟”；再进入做个“开心果”的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0304",
+    "kp_code": "cnd_p051",
+    "type": "method",
+    "content": "做个“开心果”的掌握路径：1. 能说出与本课相关的安全或健康做法；2. 能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0305",
+    "kp_code": "cnd_p051",
+    "type": "pitfall",
+    "content": "做个“开心果”的易错点自检：对照掌握标准逐条核对——能说出与本课相关的安全或健康做法；能在情境中选择正确行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0306",
+    "kp_code": "cnd_p051",
+    "type": "example",
+    "content": "做个“开心果”例题：“开心果”指的是怎样的人？ 参考答案：能给身边的人带来快乐的人"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0307",
+    "kp_code": "cnd_p052",
+    "type": "definition",
+    "content": "坚持才会有收获：理解并践行「坚持才会有收获」一课的基本要求，落实生活与安全方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0308",
+    "kp_code": "cnd_p052",
+    "type": "criteria",
+    "content": "坚持才会有收获的掌握标准：能说出与本课相关的安全或健康做法；能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0309",
+    "kp_code": "cnd_p052",
+    "type": "context",
+    "content": "坚持才会有收获属于生活与安全模块，位于「二年级下册 第1单元 我乐观我向上」。学习前建议先掌握：做个“开心果”、学做“快乐鸟”；再进入坚持才会有收获的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0310",
+    "kp_code": "cnd_p052",
+    "type": "method",
+    "content": "坚持才会有收获的掌握路径：1. 能说出与本课相关的安全或健康做法；2. 能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0311",
+    "kp_code": "cnd_p052",
+    "type": "pitfall",
+    "content": "坚持才会有收获的易错点自检：对照掌握标准逐条核对——能说出与本课相关的安全或健康做法；能在情境中选择正确行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0312",
+    "kp_code": "cnd_p052",
+    "type": "example",
+    "content": "坚持才会有收获例题：下面哪个成语最能说明坚持的重要？ 参考答案：水滴石穿"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0313",
+    "kp_code": "cnd_p053",
+    "type": "definition",
+    "content": "亲近大自然：理解并践行「亲近大自然」一课的基本要求，落实自然与环境方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0314",
+    "kp_code": "cnd_p053",
+    "type": "criteria",
+    "content": "亲近大自然的掌握标准：能说出爱护自然或节约资源的做法；能在生活中选择环保行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0315",
+    "kp_code": "cnd_p053",
+    "type": "context",
+    "content": "亲近大自然属于自然与环境模块，位于「二年级下册 第2单元 大自然，谢谢您」。学习前建议先掌握：坚持才会有收获、我爱家乡山和水；再进入亲近大自然的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0316",
+    "kp_code": "cnd_p053",
+    "type": "method",
+    "content": "亲近大自然的掌握路径：1. 能说出爱护自然或节约资源的做法；2. 能在生活中选择环保行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0317",
+    "kp_code": "cnd_p053",
+    "type": "pitfall",
+    "content": "亲近大自然的易错点自检：对照掌握标准逐条核对——能说出爱护自然或节约资源的做法；能在生活中选择环保行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0318",
+    "kp_code": "cnd_p053",
+    "type": "example",
+    "content": "亲近大自然例题：亲近大自然时，我们可以怎样感受它？ 参考答案：用眼睛看、耳朵听、鼻子闻、手轻轻摸"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0319",
+    "kp_code": "cnd_p054",
+    "type": "definition",
+    "content": "爱护动植物：理解并践行「爱护动植物」一课的基本要求，落实自然与环境方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0320",
+    "kp_code": "cnd_p054",
+    "type": "criteria",
+    "content": "爱护动植物的掌握标准：能说出爱护自然或节约资源的做法；能在生活中选择环保行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0321",
+    "kp_code": "cnd_p054",
+    "type": "context",
+    "content": "爱护动植物属于自然与环境模块，位于「二年级下册 第2单元 大自然，谢谢您」。学习前建议先掌握：亲近大自然；再进入爱护动植物的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0322",
+    "kp_code": "cnd_p054",
+    "type": "method",
+    "content": "爱护动植物的掌握路径：1. 能说出爱护自然或节约资源的做法；2. 能在生活中选择环保行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0323",
+    "kp_code": "cnd_p054",
+    "type": "pitfall",
+    "content": "爱护动植物的易错点自检：对照掌握标准逐条核对——能说出爱护自然或节约资源的做法；能在生活中选择环保行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0324",
+    "kp_code": "cnd_p054",
+    "type": "example",
+    "content": "爱护动植物例题：小鸟、青蛙等动物是人类的朋友，是因为什么？ 参考答案：它们能捉害虫，保护庄稼和树木"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0325",
+    "kp_code": "cnd_p055",
+    "type": "definition",
+    "content": "小水滴的诉说：理解并践行「小水滴的诉说」一课的基本要求，落实自然与环境方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0326",
+    "kp_code": "cnd_p055",
+    "type": "criteria",
+    "content": "小水滴的诉说的掌握标准：能说出爱护自然或节约资源的做法；能在生活中选择环保行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0327",
+    "kp_code": "cnd_p055",
+    "type": "context",
+    "content": "小水滴的诉说属于自然与环境模块，位于「二年级下册 第2单元 大自然，谢谢您」。学习前建议先掌握：爱护动植物；再进入小水滴的诉说的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0328",
+    "kp_code": "cnd_p055",
+    "type": "method",
+    "content": "小水滴的诉说的掌握路径：1. 能说出爱护自然或节约资源的做法；2. 能在生活中选择环保行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0329",
+    "kp_code": "cnd_p055",
+    "type": "pitfall",
+    "content": "小水滴的诉说的易错点自检：对照掌握标准逐条核对——能说出爱护自然或节约资源的做法；能在生活中选择环保行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0330",
+    "kp_code": "cnd_p055",
+    "type": "example",
+    "content": "小水滴的诉说例题：小水滴告诉我们：水对生命来说怎么样？ 参考答案：人、动物、植物都离不开水"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0331",
+    "kp_code": "cnd_p056",
+    "type": "definition",
+    "content": "我是一张纸：理解并践行「我是一张纸」一课的基本要求，落实自然与环境方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0332",
+    "kp_code": "cnd_p056",
+    "type": "criteria",
+    "content": "我是一张纸的掌握标准：能说出爱护自然或节约资源的做法；能在生活中选择环保行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0333",
+    "kp_code": "cnd_p056",
+    "type": "context",
+    "content": "我是一张纸属于自然与环境模块，位于「二年级下册 第2单元 大自然，谢谢您」。学习前建议先掌握：小水滴的诉说；再进入我是一张纸的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0334",
+    "kp_code": "cnd_p056",
+    "type": "method",
+    "content": "我是一张纸的掌握路径：1. 能说出爱护自然或节约资源的做法；2. 能在生活中选择环保行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0335",
+    "kp_code": "cnd_p056",
+    "type": "pitfall",
+    "content": "我是一张纸的易错点自检：对照掌握标准逐条核对——能说出爱护自然或节约资源的做法；能在生活中选择环保行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0336",
+    "kp_code": "cnd_p056",
+    "type": "example",
+    "content": "我是一张纸例题：纸主要是用什么做成的？ 参考答案：木头等植物原料"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0337",
+    "kp_code": "cnd_p057",
+    "type": "definition",
+    "content": "勤俭传家好：理解并践行「勤俭传家好」一课的基本要求，落实社会规则方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0338",
+    "kp_code": "cnd_p057",
+    "type": "criteria",
+    "content": "勤俭传家好的掌握标准：能说出公共场合应遵守的规则；能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0339",
+    "kp_code": "cnd_p057",
+    "type": "context",
+    "content": "勤俭传家好属于社会规则模块，位于「二年级下册 第3单元 传统美德我弘扬」。学习前建议先掌握：我是一张纸；再进入勤俭传家好的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0340",
+    "kp_code": "cnd_p057",
+    "type": "method",
+    "content": "勤俭传家好的掌握路径：1. 能说出公共场合应遵守的规则；2. 能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0341",
+    "kp_code": "cnd_p057",
+    "type": "pitfall",
+    "content": "勤俭传家好的易错点自检：对照掌握标准逐条核对——能说出公共场合应遵守的规则；能判断违反规则的行为并改正。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0342",
+    "kp_code": "cnd_p057",
+    "type": "example",
+    "content": "勤俭传家好例题：“勤俭”是什么意思？ 参考答案：勤劳而节俭，不浪费"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0343",
+    "kp_code": "cnd_p058",
+    "type": "definition",
+    "content": "诚信贵如金：理解并践行「诚信贵如金」一课的基本要求，落实社会规则方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0344",
+    "kp_code": "cnd_p058",
+    "type": "criteria",
+    "content": "诚信贵如金的掌握标准：能说出公共场合应遵守的规则；能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0345",
+    "kp_code": "cnd_p058",
+    "type": "context",
+    "content": "诚信贵如金属于社会规则模块，位于「二年级下册 第3单元 传统美德我弘扬」。学习前建议先掌握：勤俭传家好；再进入诚信贵如金的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0346",
+    "kp_code": "cnd_p058",
+    "type": "method",
+    "content": "诚信贵如金的掌握路径：1. 能说出公共场合应遵守的规则；2. 能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0347",
+    "kp_code": "cnd_p058",
+    "type": "pitfall",
+    "content": "诚信贵如金的易错点自检：对照掌握标准逐条核对——能说出公共场合应遵守的规则；能判断违反规则的行为并改正。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0348",
+    "kp_code": "cnd_p058",
+    "type": "example",
+    "content": "诚信贵如金例题：“诚信”是指什么？ 参考答案：说老实话，办老实事，答应的事要做到"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0349",
+    "kp_code": "cnd_p059",
+    "type": "definition",
+    "content": "少年当自强：理解并践行「少年当自强」一课的基本要求，落实生活与安全方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0350",
+    "kp_code": "cnd_p059",
+    "type": "criteria",
+    "content": "少年当自强的掌握标准：能说出与本课相关的安全或健康做法；能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0351",
+    "kp_code": "cnd_p059",
+    "type": "context",
+    "content": "少年当自强属于生活与安全模块，位于「二年级下册 第3单元 传统美德我弘扬」。学习前建议先掌握：诚信贵如金；再进入少年当自强的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0352",
+    "kp_code": "cnd_p059",
+    "type": "method",
+    "content": "少年当自强的掌握路径：1. 能说出与本课相关的安全或健康做法；2. 能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0353",
+    "kp_code": "cnd_p059",
+    "type": "pitfall",
+    "content": "少年当自强的易错点自检：对照掌握标准逐条核对——能说出与本课相关的安全或健康做法；能在情境中选择正确行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0354",
+    "kp_code": "cnd_p059",
+    "type": "example",
+    "content": "少年当自强例题：“少年当自强”的意思是什么？ 参考答案：少年人要自己努力，不断进步"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0355",
+    "kp_code": "cnd_p060",
+    "type": "definition",
+    "content": "见贤要思齐：理解并践行「见贤要思齐」一课的基本要求，落实社会规则方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0356",
+    "kp_code": "cnd_p060",
+    "type": "criteria",
+    "content": "见贤要思齐的掌握标准：能说出公共场合应遵守的规则；能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0357",
+    "kp_code": "cnd_p060",
+    "type": "context",
+    "content": "见贤要思齐属于社会规则模块，位于「二年级下册 第3单元 传统美德我弘扬」。学习前建议先掌握：少年当自强、学先锋 做先锋；再进入见贤要思齐的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0358",
+    "kp_code": "cnd_p060",
+    "type": "method",
+    "content": "见贤要思齐的掌握路径：1. 能说出公共场合应遵守的规则；2. 能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0359",
+    "kp_code": "cnd_p060",
+    "type": "pitfall",
+    "content": "见贤要思齐的易错点自检：对照掌握标准逐条核对——能说出公共场合应遵守的规则；能判断违反规则的行为并改正。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0360",
+    "kp_code": "cnd_p060",
+    "type": "example",
+    "content": "见贤要思齐例题：“见贤思齐”的意思是什么？ 参考答案：看见品德或本领好的人，就想向他学习，努力赶上"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0361",
+    "kp_code": "cnd_p061",
+    "type": "definition",
+    "content": "每个人都有梦想：理解并践行「每个人都有梦想」一课的基本要求，落实生活与安全方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0362",
+    "kp_code": "cnd_p061",
+    "type": "criteria",
+    "content": "每个人都有梦想的掌握标准：能说出与本课相关的安全或健康做法；能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0363",
+    "kp_code": "cnd_p061",
+    "type": "context",
+    "content": "每个人都有梦想属于生活与安全模块，位于「二年级下册 第4单元 播下梦想的种子」。学习前建议先掌握：见贤要思齐；再进入每个人都有梦想的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0364",
+    "kp_code": "cnd_p061",
+    "type": "method",
+    "content": "每个人都有梦想的掌握路径：1. 能说出与本课相关的安全或健康做法；2. 能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0365",
+    "kp_code": "cnd_p061",
+    "type": "pitfall",
+    "content": "每个人都有梦想的易错点自检：对照掌握标准逐条核对——能说出与本课相关的安全或健康做法；能在情境中选择正确行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0366",
+    "kp_code": "cnd_p061",
+    "type": "example",
+    "content": "每个人都有梦想例题：关于梦想，下面说法正确的是？ 参考答案：梦想是对未来美好生活的向往和愿望"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0367",
+    "kp_code": "cnd_p062",
+    "type": "definition",
+    "content": "我们共同的梦想：理解并践行「我们共同的梦想」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0368",
+    "kp_code": "cnd_p062",
+    "type": "criteria",
+    "content": "我们共同的梦想的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0369",
+    "kp_code": "cnd_p062",
+    "type": "context",
+    "content": "我们共同的梦想属于公民与国家模块，位于「二年级下册 第4单元 播下梦想的种子」。学习前建议先掌握：每个人都有梦想；再进入我们共同的梦想的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0370",
+    "kp_code": "cnd_p062",
+    "type": "method",
+    "content": "我们共同的梦想的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0371",
+    "kp_code": "cnd_p062",
+    "type": "pitfall",
+    "content": "我们共同的梦想的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0372",
+    "kp_code": "cnd_p062",
+    "type": "example",
+    "content": "我们共同的梦想例题：下面哪一项是许多中国人共同的梦想？ 参考答案：让祖国更加繁荣富强，人民生活幸福"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0373",
+    "kp_code": "cnd_p063",
+    "type": "definition",
+    "content": "梦想接力棒：理解并践行「梦想接力棒」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0374",
+    "kp_code": "cnd_p063",
+    "type": "criteria",
+    "content": "梦想接力棒的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0375",
+    "kp_code": "cnd_p063",
+    "type": "context",
+    "content": "梦想接力棒属于公民与国家模块，位于「二年级下册 第4单元 播下梦想的种子」。学习前建议先掌握：我们共同的梦想；再进入梦想接力棒的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0376",
+    "kp_code": "cnd_p063",
+    "type": "method",
+    "content": "梦想接力棒的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0377",
+    "kp_code": "cnd_p063",
+    "type": "pitfall",
+    "content": "梦想接力棒的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0378",
+    "kp_code": "cnd_p063",
+    "type": "example",
+    "content": "梦想接力棒例题：“梦想接力棒”告诉我们什么？ 参考答案：前人的梦想需要一代一代人接着努力去实现"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0379",
+    "kp_code": "cnd_p064",
+    "type": "definition",
+    "content": "实现梦想从现在做起：理解并践行「实现梦想从现在做起」一课的基本要求，落实生活与安全方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0380",
+    "kp_code": "cnd_p064",
+    "type": "criteria",
+    "content": "实现梦想从现在做起的掌握标准：能说出与本课相关的安全或健康做法；能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0381",
+    "kp_code": "cnd_p064",
+    "type": "context",
+    "content": "实现梦想从现在做起属于生活与安全模块，位于「二年级下册 第4单元 播下梦想的种子」。学习前建议先掌握：梦想接力棒、每个人都有梦想；再进入实现梦想从现在做起的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0382",
+    "kp_code": "cnd_p064",
+    "type": "method",
+    "content": "实现梦想从现在做起的掌握路径：1. 能说出与本课相关的安全或健康做法；2. 能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0383",
+    "kp_code": "cnd_p064",
+    "type": "pitfall",
+    "content": "实现梦想从现在做起的易错点自检：对照掌握标准逐条核对——能说出与本课相关的安全或健康做法；能在情境中选择正确行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0384",
+    "kp_code": "cnd_p064",
+    "type": "example",
+    "content": "实现梦想从现在做起例题：要让梦想变成现实，最关键的是什么？ 参考答案：从现在开始，一点一点踏实努力"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0385",
+    "kp_code": "cnd_p065",
+    "type": "definition",
+    "content": "学习伴我成长：理解并践行「学习伴我成长」一课的基本要求，落实学校生活方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0386",
+    "kp_code": "cnd_p065",
+    "type": "criteria",
+    "content": "学习伴我成长的掌握标准：能说出校园或班级中的正确做法；能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0387",
+    "kp_code": "cnd_p065",
+    "type": "context",
+    "content": "学习伴我成长属于学校生活模块，位于「三年级上册 第1单元 做学习的主人」。学习前建议先掌握：实现梦想从现在做起、上课了，好好学；再进入学习伴我成长的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0388",
+    "kp_code": "cnd_p065",
+    "type": "method",
+    "content": "学习伴我成长的掌握路径：1. 能说出校园或班级中的正确做法；2. 能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0389",
+    "kp_code": "cnd_p065",
+    "type": "pitfall",
+    "content": "学习伴我成长的易错点自检：对照掌握标准逐条核对——能说出校园或班级中的正确做法；能说明为什么要这样做。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0390",
+    "kp_code": "cnd_p065",
+    "type": "example",
+    "content": "学习伴我成长例题：关于学习，下面说法正确的是？ 参考答案：生活中学骑车、学做饭、学做人，也都是学习"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0391",
+    "kp_code": "cnd_p066",
+    "type": "definition",
+    "content": "我学习，我快乐：理解并践行「我学习，我快乐」一课的基本要求，落实学校生活方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0392",
+    "kp_code": "cnd_p066",
+    "type": "criteria",
+    "content": "我学习，我快乐的掌握标准：能说出校园或班级中的正确做法；能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0393",
+    "kp_code": "cnd_p066",
+    "type": "context",
+    "content": "我学习，我快乐属于学校生活模块，位于「三年级上册 第1单元 做学习的主人」。学习前建议先掌握：学习伴我成长；再进入我学习，我快乐的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0394",
+    "kp_code": "cnd_p066",
+    "type": "method",
+    "content": "我学习，我快乐的掌握路径：1. 能说出校园或班级中的正确做法；2. 能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0395",
+    "kp_code": "cnd_p066",
+    "type": "pitfall",
+    "content": "我学习，我快乐的易错点自检：对照掌握标准逐条核对——能说出校园或班级中的正确做法；能说明为什么要这样做。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0396",
+    "kp_code": "cnd_p066",
+    "type": "example",
+    "content": "我学习，我快乐例题：下面哪种情况最能让我们体会到学习的快乐？ 参考答案：解开一道难题，发现了新知识"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0397",
+    "kp_code": "cnd_p067",
+    "type": "definition",
+    "content": "学习有方法：理解并践行「学习有方法」一课的基本要求，落实学校生活方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0398",
+    "kp_code": "cnd_p067",
+    "type": "criteria",
+    "content": "学习有方法的掌握标准：能说出校园或班级中的正确做法；能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0399",
+    "kp_code": "cnd_p067",
+    "type": "context",
+    "content": "学习有方法属于学校生活模块，位于「三年级上册 第1单元 做学习的主人」。学习前建议先掌握：我学习，我快乐；再进入学习有方法的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0400",
+    "kp_code": "cnd_p067",
+    "type": "method",
+    "content": "学习有方法的掌握路径：1. 能说出校园或班级中的正确做法；2. 能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0401",
+    "kp_code": "cnd_p067",
+    "type": "pitfall",
+    "content": "学习有方法的易错点自检：对照掌握标准逐条核对——能说出校园或班级中的正确做法；能说明为什么要这样做。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0402",
+    "kp_code": "cnd_p067",
+    "type": "example",
+    "content": "学习有方法例题：上课前先把要学的内容看一看，这种学习方法叫什么？ 参考答案：预习"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0403",
+    "kp_code": "cnd_p068",
+    "type": "definition",
+    "content": "科技力量大：理解并践行「科技力量大」一课的基本要求，落实生活与安全方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0404",
+    "kp_code": "cnd_p068",
+    "type": "criteria",
+    "content": "科技力量大的掌握标准：能说出与本课相关的安全或健康做法；能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0405",
+    "kp_code": "cnd_p068",
+    "type": "context",
+    "content": "科技力量大属于生活与安全模块，位于「三年级上册 第2单元 爱科学 学科学」。学习前建议先掌握：学习有方法；再进入科技力量大的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0406",
+    "kp_code": "cnd_p068",
+    "type": "method",
+    "content": "科技力量大的掌握路径：1. 能说出与本课相关的安全或健康做法；2. 能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0407",
+    "kp_code": "cnd_p068",
+    "type": "pitfall",
+    "content": "科技力量大的易错点自检：对照掌握标准逐条核对——能说出与本课相关的安全或健康做法；能在情境中选择正确行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0408",
+    "kp_code": "cnd_p068",
+    "type": "example",
+    "content": "科技力量大例题：下面哪一项是科技给生活带来的变化？ 参考答案：手机视频通话让远方的亲人像面对面一样交流"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0409",
+    "kp_code": "cnd_p069",
+    "type": "definition",
+    "content": "走近科学家：理解并践行「走近科学家」一课的基本要求，落实生活与安全方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0410",
+    "kp_code": "cnd_p069",
+    "type": "criteria",
+    "content": "走近科学家的掌握标准：能说出与本课相关的安全或健康做法；能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0411",
+    "kp_code": "cnd_p069",
+    "type": "context",
+    "content": "走近科学家属于生活与安全模块，位于「三年级上册 第2单元 爱科学 学科学」。学习前建议先掌握：科技力量大；再进入走近科学家的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0412",
+    "kp_code": "cnd_p069",
+    "type": "method",
+    "content": "走近科学家的掌握路径：1. 能说出与本课相关的安全或健康做法；2. 能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0413",
+    "kp_code": "cnd_p069",
+    "type": "pitfall",
+    "content": "走近科学家的易错点自检：对照掌握标准逐条核对——能说出与本课相关的安全或健康做法；能在情境中选择正确行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0414",
+    "kp_code": "cnd_p069",
+    "type": "example",
+    "content": "走近科学家例题：被称为“杂交水稻之父”的科学家是谁？ 参考答案：袁隆平"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0415",
+    "kp_code": "cnd_p070",
+    "type": "definition",
+    "content": "从小爱科学：理解并践行「从小爱科学」一课的基本要求，落实生活与安全方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0416",
+    "kp_code": "cnd_p070",
+    "type": "criteria",
+    "content": "从小爱科学的掌握标准：能说出与本课相关的安全或健康做法；能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0417",
+    "kp_code": "cnd_p070",
+    "type": "context",
+    "content": "从小爱科学属于生活与安全模块，位于「三年级上册 第2单元 爱科学 学科学」。学习前建议先掌握：走近科学家；再进入从小爱科学的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0418",
+    "kp_code": "cnd_p070",
+    "type": "method",
+    "content": "从小爱科学的掌握路径：1. 能说出与本课相关的安全或健康做法；2. 能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0419",
+    "kp_code": "cnd_p070",
+    "type": "pitfall",
+    "content": "从小爱科学的易错点自检：对照掌握标准逐条核对——能说出与本课相关的安全或健康做法；能在情境中选择正确行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0420",
+    "kp_code": "cnd_p070",
+    "type": "example",
+    "content": "从小爱科学例题：科学探究常常从哪里开始？ 参考答案：从观察身边现象、提出问题开始"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0421",
+    "kp_code": "cnd_p071",
+    "type": "definition",
+    "content": "走近我们的老师：理解并践行「走近我们的老师」一课的基本要求，落实学校生活方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0422",
+    "kp_code": "cnd_p071",
+    "type": "criteria",
+    "content": "走近我们的老师的掌握标准：能说出校园或班级中的正确做法；能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0423",
+    "kp_code": "cnd_p071",
+    "type": "context",
+    "content": "走近我们的老师属于学校生活模块，位于「三年级上册 第3单元 在集体中成长」。学习前建议先掌握：从小爱科学、教师节快乐、老师，您好！；再进入走近我们的老师的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0424",
+    "kp_code": "cnd_p071",
+    "type": "method",
+    "content": "走近我们的老师的掌握路径：1. 能说出校园或班级中的正确做法；2. 能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0425",
+    "kp_code": "cnd_p071",
+    "type": "pitfall",
+    "content": "走近我们的老师的易错点自检：对照掌握标准逐条核对——能说出校园或班级中的正确做法；能说明为什么要这样做。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0426",
+    "kp_code": "cnd_p071",
+    "type": "example",
+    "content": "走近我们的老师例题：老师为我们付出了很多辛劳。我国的教师节是每年的哪一天？ 参考答案：9月10日"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0427",
+    "kp_code": "cnd_p072",
+    "type": "definition",
+    "content": "同学相伴：理解并践行「同学相伴」一课的基本要求，落实学校生活方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0428",
+    "kp_code": "cnd_p072",
+    "type": "criteria",
+    "content": "同学相伴的掌握标准：能说出校园或班级中的正确做法；能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0429",
+    "kp_code": "cnd_p072",
+    "type": "context",
+    "content": "同学相伴属于学校生活模块，位于「三年级上册 第3单元 在集体中成长」。学习前建议先掌握：走近我们的老师、和大家在一起；再进入同学相伴的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0430",
+    "kp_code": "cnd_p072",
+    "type": "method",
+    "content": "同学相伴的掌握路径：1. 能说出校园或班级中的正确做法；2. 能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0431",
+    "kp_code": "cnd_p072",
+    "type": "pitfall",
+    "content": "同学相伴的易错点自检：对照掌握标准逐条核对——能说出校园或班级中的正确做法；能说明为什么要这样做。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0432",
+    "kp_code": "cnd_p072",
+    "type": "example",
+    "content": "同学相伴例题：同学之间相处，下面哪种做法是友好的？ 参考答案：同学有困难时主动帮助"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0433",
+    "kp_code": "cnd_p073",
+    "type": "definition",
+    "content": "让我们的学校更美好：理解并践行「让我们的学校更美好」一课的基本要求，落实学校生活方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0434",
+    "kp_code": "cnd_p073",
+    "type": "criteria",
+    "content": "让我们的学校更美好的掌握标准：能说出校园或班级中的正确做法；能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0435",
+    "kp_code": "cnd_p073",
+    "type": "context",
+    "content": "让我们的学校更美好属于学校生活模块，位于「三年级上册 第3单元 在集体中成长」。学习前建议先掌握：同学相伴；再进入让我们的学校更美好的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0436",
+    "kp_code": "cnd_p073",
+    "type": "method",
+    "content": "让我们的学校更美好的掌握路径：1. 能说出校园或班级中的正确做法；2. 能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0437",
+    "kp_code": "cnd_p073",
+    "type": "pitfall",
+    "content": "让我们的学校更美好的易错点自检：对照掌握标准逐条核对——能说出校园或班级中的正确做法；能说明为什么要这样做。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0438",
+    "kp_code": "cnd_p073",
+    "type": "example",
+    "content": "让我们的学校更美好例题：要让学校变得更美好，我们应该怎样做？ 参考答案：爱护校园环境和设施，积极为学校出力"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0439",
+    "kp_code": "cnd_p074",
+    "type": "definition",
+    "content": "公共场所的文明素养：理解并践行「公共场所的文明素养」一课的基本要求，落实社会规则方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0440",
+    "kp_code": "cnd_p074",
+    "type": "criteria",
+    "content": "公共场所的文明素养的掌握标准：能说出公共场合应遵守的规则；能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0441",
+    "kp_code": "cnd_p074",
+    "type": "context",
+    "content": "公共场所的文明素养属于社会规则模块，位于「三年级上册 第4单元 公共生活靠大家」。学习前建议先掌握：让我们的学校更美好、我们小点儿声；再进入公共场所的文明素养的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0442",
+    "kp_code": "cnd_p074",
+    "type": "method",
+    "content": "公共场所的文明素养的掌握路径：1. 能说出公共场合应遵守的规则；2. 能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0443",
+    "kp_code": "cnd_p074",
+    "type": "pitfall",
+    "content": "公共场所的文明素养的易错点自检：对照掌握标准逐条核对——能说出公共场合应遵守的规则；能判断违反规则的行为并改正。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0444",
+    "kp_code": "cnd_p074",
+    "type": "example",
+    "content": "公共场所的文明素养例题：在图书馆里，下面哪种行为是文明的？ 参考答案：轻声说话，轻拿轻放书籍"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0445",
+    "kp_code": "cnd_p075",
+    "type": "definition",
+    "content": "我们都是热心人：理解并践行「我们都是热心人」一课的基本要求，落实社会规则方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0446",
+    "kp_code": "cnd_p075",
+    "type": "criteria",
+    "content": "我们都是热心人的掌握标准：能说出公共场合应遵守的规则；能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0447",
+    "kp_code": "cnd_p075",
+    "type": "context",
+    "content": "我们都是热心人属于社会规则模块，位于「三年级上册 第4单元 公共生活靠大家」。学习前建议先掌握：公共场所的文明素养；再进入我们都是热心人的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0448",
+    "kp_code": "cnd_p075",
+    "type": "method",
+    "content": "我们都是热心人的掌握路径：1. 能说出公共场合应遵守的规则；2. 能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0449",
+    "kp_code": "cnd_p075",
+    "type": "pitfall",
+    "content": "我们都是热心人的易错点自检：对照掌握标准逐条核对——能说出公共场合应遵守的规则；能判断违反规则的行为并改正。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0450",
+    "kp_code": "cnd_p075",
+    "type": "example",
+    "content": "我们都是热心人例题：在公共生活中，做一个热心人是指什么？ 参考答案：愿意在别人需要时伸出援手，为大家做好事"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0451",
+    "kp_code": "cnd_p076",
+    "type": "definition",
+    "content": "生活离不开规则：理解并践行「生活离不开规则」一课的基本要求，落实社会规则方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0452",
+    "kp_code": "cnd_p076",
+    "type": "criteria",
+    "content": "生活离不开规则的掌握标准：能说出公共场合应遵守的规则；能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0453",
+    "kp_code": "cnd_p076",
+    "type": "context",
+    "content": "生活离不开规则属于社会规则模块，位于「三年级上册 第4单元 公共生活靠大家」。学习前建议先掌握：我们都是热心人、公共场所的文明素养、班级生活有规则；再进入生活离不开规则的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0454",
+    "kp_code": "cnd_p076",
+    "type": "method",
+    "content": "生活离不开规则的掌握路径：1. 能说出公共场合应遵守的规则；2. 能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0455",
+    "kp_code": "cnd_p076",
+    "type": "pitfall",
+    "content": "生活离不开规则的易错点自检：对照掌握标准逐条核对——能说出公共场合应遵守的规则；能判断违反规则的行为并改正。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0456",
+    "kp_code": "cnd_p076",
+    "type": "example",
+    "content": "生活离不开规则例题：为什么公共生活离不开规则？ 参考答案：规则让生活有序、安全，保护大家的权益"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0457",
+    "kp_code": "cnd_p077",
+    "type": "definition",
+    "content": "安全记心上：理解并践行「安全记心上」一课的基本要求，落实生活与安全方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0458",
+    "kp_code": "cnd_p077",
+    "type": "criteria",
+    "content": "安全记心上的掌握标准：能说出与本课相关的安全或健康做法；能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0459",
+    "kp_code": "cnd_p077",
+    "type": "context",
+    "content": "安全记心上属于生活与安全模块，位于「三年级上册 第4单元 公共生活靠大家」。学习前建议先掌握：生活离不开规则、平平安安回家来；再进入安全记心上的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0460",
+    "kp_code": "cnd_p077",
+    "type": "method",
+    "content": "安全记心上的掌握路径：1. 能说出与本课相关的安全或健康做法；2. 能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0461",
+    "kp_code": "cnd_p077",
+    "type": "pitfall",
+    "content": "安全记心上的易错点自检：对照掌握标准逐条核对——能说出与本课相关的安全或健康做法；能在情境中选择正确行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0462",
+    "kp_code": "cnd_p077",
+    "type": "example",
+    "content": "安全记心上例题：遇到火灾，应该拨打哪个电话报警？ 参考答案：119"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0463",
+    "kp_code": "cnd_p078",
+    "type": "definition",
+    "content": "我们的生活越来越幸福：理解并践行「我们的生活越来越幸福」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0464",
+    "kp_code": "cnd_p078",
+    "type": "criteria",
+    "content": "我们的生活越来越幸福的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0465",
+    "kp_code": "cnd_p078",
+    "type": "context",
+    "content": "我们的生活越来越幸福属于公民与国家模块，位于「三年级下册 第1单元 共建美好生活」。学习前建议先掌握：安全记心上；再进入我们的生活越来越幸福的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0466",
+    "kp_code": "cnd_p078",
+    "type": "method",
+    "content": "我们的生活越来越幸福的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0467",
+    "kp_code": "cnd_p078",
+    "type": "pitfall",
+    "content": "我们的生活越来越幸福的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0468",
+    "kp_code": "cnd_p078",
+    "type": "example",
+    "content": "我们的生活越来越幸福例题：与几十年前相比，我们的生活发生了哪些变化？ 参考答案：吃穿住行等条件明显改善"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0469",
+    "kp_code": "cnd_p079",
+    "type": "definition",
+    "content": "幸福生活是奋斗出来的：理解并践行「幸福生活是奋斗出来的」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0470",
+    "kp_code": "cnd_p079",
+    "type": "criteria",
+    "content": "幸福生活是奋斗出来的的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0471",
+    "kp_code": "cnd_p079",
+    "type": "context",
+    "content": "幸福生活是奋斗出来的属于公民与国家模块，位于「三年级下册 第1单元 共建美好生活」。学习前建议先掌握：我们的生活越来越幸福；再进入幸福生活是奋斗出来的的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0472",
+    "kp_code": "cnd_p079",
+    "type": "method",
+    "content": "幸福生活是奋斗出来的的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0473",
+    "kp_code": "cnd_p079",
+    "type": "pitfall",
+    "content": "幸福生活是奋斗出来的的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0474",
+    "kp_code": "cnd_p079",
+    "type": "example",
+    "content": "幸福生活是奋斗出来的例题：我们的幸福生活是怎么来的？ 参考答案：靠一代代人辛勤劳动、不懈奋斗创造出来"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0475",
+    "kp_code": "cnd_p080",
+    "type": "definition",
+    "content": "一切靠劳动：理解并践行「一切靠劳动」一课的基本要求，落实生活与安全方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0476",
+    "kp_code": "cnd_p080",
+    "type": "criteria",
+    "content": "一切靠劳动的掌握标准：能说出与本课相关的安全或健康做法；能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0477",
+    "kp_code": "cnd_p080",
+    "type": "context",
+    "content": "一切靠劳动属于生活与安全模块，位于「三年级下册 第2单元 劳动最光荣」。学习前建议先掌握：幸福生活是奋斗出来的；再进入一切靠劳动的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0478",
+    "kp_code": "cnd_p080",
+    "type": "method",
+    "content": "一切靠劳动的掌握路径：1. 能说出与本课相关的安全或健康做法；2. 能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0479",
+    "kp_code": "cnd_p080",
+    "type": "pitfall",
+    "content": "一切靠劳动的易错点自检：对照掌握标准逐条核对——能说出与本课相关的安全或健康做法；能在情境中选择正确行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0480",
+    "kp_code": "cnd_p080",
+    "type": "example",
+    "content": "一切靠劳动例题：我们吃的粮食、穿的衣服、用的物品，是从哪里来的？ 参考答案：许多劳动者辛勤劳动创造出来的"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0481",
+    "kp_code": "cnd_p081",
+    "type": "definition",
+    "content": "致敬劳动者：理解并践行「致敬劳动者」一课的基本要求，落实社会规则方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0482",
+    "kp_code": "cnd_p081",
+    "type": "criteria",
+    "content": "致敬劳动者的掌握标准：能说出公共场合应遵守的规则；能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0483",
+    "kp_code": "cnd_p081",
+    "type": "context",
+    "content": "致敬劳动者属于社会规则模块，位于「三年级下册 第2单元 劳动最光荣」。学习前建议先掌握：一切靠劳动；再进入致敬劳动者的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0484",
+    "kp_code": "cnd_p081",
+    "type": "method",
+    "content": "致敬劳动者的掌握路径：1. 能说出公共场合应遵守的规则；2. 能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0485",
+    "kp_code": "cnd_p081",
+    "type": "pitfall",
+    "content": "致敬劳动者的易错点自检：对照掌握标准逐条核对——能说出公共场合应遵守的规则；能判断违反规则的行为并改正。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0486",
+    "kp_code": "cnd_p081",
+    "type": "example",
+    "content": "致敬劳动者例题：我们每天吃的饭菜、穿的衣服、走的路，主要靠谁的劳动得来？ 参考答案：各行各业劳动者的辛勤付出"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0487",
+    "kp_code": "cnd_p082",
+    "type": "definition",
+    "content": "从小爱劳动：理解并践行「从小爱劳动」一课的基本要求，落实生活与安全方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0488",
+    "kp_code": "cnd_p082",
+    "type": "criteria",
+    "content": "从小爱劳动的掌握标准：能说出与本课相关的安全或健康做法；能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0489",
+    "kp_code": "cnd_p082",
+    "type": "context",
+    "content": "从小爱劳动属于生活与安全模块，位于「三年级下册 第2单元 劳动最光荣」。学习前建议先掌握：致敬劳动者、一切靠劳动、学做家务活；再进入从小爱劳动的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0490",
+    "kp_code": "cnd_p082",
+    "type": "method",
+    "content": "从小爱劳动的掌握路径：1. 能说出与本课相关的安全或健康做法；2. 能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0491",
+    "kp_code": "cnd_p082",
+    "type": "pitfall",
+    "content": "从小爱劳动的易错点自检：对照掌握标准逐条核对——能说出与本课相关的安全或健康做法；能在情境中选择正确行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0492",
+    "kp_code": "cnd_p082",
+    "type": "example",
+    "content": "从小爱劳动例题：下面哪件事属于为自己服务的劳动？ 参考答案：自己穿衣服、整理书包"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0493",
+    "kp_code": "cnd_p083",
+    "type": "definition",
+    "content": "少让父母操心：理解并践行「少让父母操心」一课的基本要求，落实家庭与亲情方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0494",
+    "kp_code": "cnd_p083",
+    "type": "criteria",
+    "content": "少让父母操心的掌握标准：能说出关爱家人、分担家务的做法；能在情境中选择体贴家人的行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0495",
+    "kp_code": "cnd_p083",
+    "type": "context",
+    "content": "少让父母操心属于家庭与亲情模块，位于「三年级下册 第3单元 我是家庭一员」。学习前建议先掌握：从小爱劳动、学做家务活；再进入少让父母操心的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0496",
+    "kp_code": "cnd_p083",
+    "type": "method",
+    "content": "少让父母操心的掌握路径：1. 能说出关爱家人、分担家务的做法；2. 能在情境中选择体贴家人的行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0497",
+    "kp_code": "cnd_p083",
+    "type": "pitfall",
+    "content": "少让父母操心的易错点自检：对照掌握标准逐条核对——能说出关爱家人、分担家务的做法；能在情境中选择体贴家人的行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0498",
+    "kp_code": "cnd_p083",
+    "type": "example",
+    "content": "少让父母操心例题：爸爸妈妈常常为我们操心，主要是因为？ 参考答案：他们关心我们的安全、健康和成长"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0499",
+    "kp_code": "cnd_p084",
+    "type": "definition",
+    "content": "我的家庭贡献与责任：理解并践行「我的家庭贡献与责任」一课的基本要求，落实家庭与亲情方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0500",
+    "kp_code": "cnd_p084",
+    "type": "criteria",
+    "content": "我的家庭贡献与责任的掌握标准：能说出关爱家人、分担家务的做法；能在情境中选择体贴家人的行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0501",
+    "kp_code": "cnd_p084",
+    "type": "context",
+    "content": "我的家庭贡献与责任属于家庭与亲情模块，位于「三年级下册 第3单元 我是家庭一员」。学习前建议先掌握：少让父母操心、学做家务活；再进入我的家庭贡献与责任的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0502",
+    "kp_code": "cnd_p084",
+    "type": "method",
+    "content": "我的家庭贡献与责任的掌握路径：1. 能说出关爱家人、分担家务的做法；2. 能在情境中选择体贴家人的行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0503",
+    "kp_code": "cnd_p084",
+    "type": "pitfall",
+    "content": "我的家庭贡献与责任的易错点自检：对照掌握标准逐条核对——能说出关爱家人、分担家务的做法；能在情境中选择体贴家人的行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0504",
+    "kp_code": "cnd_p084",
+    "type": "example",
+    "content": "我的家庭贡献与责任例题：作为家庭的一员，我们应该怎样做？ 参考答案：承担力所能及的责任，为家庭做贡献"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0505",
+    "kp_code": "cnd_p085",
+    "type": "definition",
+    "content": "弘扬家庭美德：理解并践行「弘扬家庭美德」一课的基本要求，落实家庭与亲情方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0506",
+    "kp_code": "cnd_p085",
+    "type": "criteria",
+    "content": "弘扬家庭美德的掌握标准：能说出关爱家人、分担家务的做法；能在情境中选择体贴家人的行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0507",
+    "kp_code": "cnd_p085",
+    "type": "context",
+    "content": "弘扬家庭美德属于家庭与亲情模块，位于「三年级下册 第3单元 我是家庭一员」。学习前建议先掌握：我的家庭贡献与责任、相亲相爱一家人；再进入弘扬家庭美德的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0508",
+    "kp_code": "cnd_p085",
+    "type": "method",
+    "content": "弘扬家庭美德的掌握路径：1. 能说出关爱家人、分担家务的做法；2. 能在情境中选择体贴家人的行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0509",
+    "kp_code": "cnd_p085",
+    "type": "pitfall",
+    "content": "弘扬家庭美德的易错点自检：对照掌握标准逐条核对——能说出关爱家人、分担家务的做法；能在情境中选择体贴家人的行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0510",
+    "kp_code": "cnd_p085",
+    "type": "example",
+    "content": "弘扬家庭美德例题：下列属于中华民族传统家庭美德的是？ 参考答案：尊老爱幼，勤俭持家"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0511",
+    "kp_code": "cnd_p086",
+    "type": "definition",
+    "content": "学会倾听：理解并践行「学会倾听」一课的基本要求，落实社会规则方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0512",
+    "kp_code": "cnd_p086",
+    "type": "criteria",
+    "content": "学会倾听的掌握标准：能说出公共场合应遵守的规则；能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0513",
+    "kp_code": "cnd_p086",
+    "type": "context",
+    "content": "学会倾听属于社会规则模块，位于「三年级下册 第4单元 我们来交往」。学习前建议先掌握：弘扬家庭美德；再进入学会倾听的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0514",
+    "kp_code": "cnd_p086",
+    "type": "method",
+    "content": "学会倾听的掌握路径：1. 能说出公共场合应遵守的规则；2. 能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0515",
+    "kp_code": "cnd_p086",
+    "type": "pitfall",
+    "content": "学会倾听的易错点自检：对照掌握标准逐条核对——能说出公共场合应遵守的规则；能判断违反规则的行为并改正。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0516",
+    "kp_code": "cnd_p086",
+    "type": "example",
+    "content": "学会倾听例题：倾听别人说话时，正确的做法是？ 参考答案：注视对方，认真听，听完再发表意见"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0517",
+    "kp_code": "cnd_p087",
+    "type": "definition",
+    "content": "学会表达：理解并践行「学会表达」一课的基本要求，落实社会规则方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0518",
+    "kp_code": "cnd_p087",
+    "type": "criteria",
+    "content": "学会表达的掌握标准：能说出公共场合应遵守的规则；能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0519",
+    "kp_code": "cnd_p087",
+    "type": "context",
+    "content": "学会表达属于社会规则模块，位于「三年级下册 第4单元 我们来交往」。学习前建议先掌握：学会倾听；再进入学会表达的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0520",
+    "kp_code": "cnd_p087",
+    "type": "method",
+    "content": "学会表达的掌握路径：1. 能说出公共场合应遵守的规则；2. 能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0521",
+    "kp_code": "cnd_p087",
+    "type": "pitfall",
+    "content": "学会表达的易错点自检：对照掌握标准逐条核对——能说出公共场合应遵守的规则；能判断违反规则的行为并改正。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0522",
+    "kp_code": "cnd_p087",
+    "type": "example",
+    "content": "学会表达例题：想让别人听明白，说话时应做到？ 参考答案：声音适中，条理清楚，态度有礼貌"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0523",
+    "kp_code": "cnd_p088",
+    "type": "definition",
+    "content": "同学要互助：理解并践行「同学要互助」一课的基本要求，落实学校生活方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0524",
+    "kp_code": "cnd_p088",
+    "type": "criteria",
+    "content": "同学要互助的掌握标准：能说出校园或班级中的正确做法；能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0525",
+    "kp_code": "cnd_p088",
+    "type": "context",
+    "content": "同学要互助属于学校生活模块，位于「三年级下册 第4单元 我们来交往」。学习前建议先掌握：学会表达、请帮我一下；再进入同学要互助的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0526",
+    "kp_code": "cnd_p088",
+    "type": "method",
+    "content": "同学要互助的掌握路径：1. 能说出校园或班级中的正确做法；2. 能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0527",
+    "kp_code": "cnd_p088",
+    "type": "pitfall",
+    "content": "同学要互助的易错点自检：对照掌握标准逐条核对——能说出校园或班级中的正确做法；能说明为什么要这样做。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0528",
+    "kp_code": "cnd_p088",
+    "type": "example",
+    "content": "同学要互助例题：同学之间互相帮助，最主要体现了什么？ 参考答案：关心他人，一起解决困难，共同进步"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0529",
+    "kp_code": "cnd_p089",
+    "type": "definition",
+    "content": "待人要诚信：理解并践行「待人要诚信」一课的基本要求，落实社会规则方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0530",
+    "kp_code": "cnd_p089",
+    "type": "criteria",
+    "content": "待人要诚信的掌握标准：能说出公共场合应遵守的规则；能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0531",
+    "kp_code": "cnd_p089",
+    "type": "context",
+    "content": "待人要诚信属于社会规则模块，位于「三年级下册 第4单元 我们来交往」。学习前建议先掌握：同学要互助、学会表达、诚信贵如金；再进入待人要诚信的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0532",
+    "kp_code": "cnd_p089",
+    "type": "method",
+    "content": "待人要诚信的掌握路径：1. 能说出公共场合应遵守的规则；2. 能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0533",
+    "kp_code": "cnd_p089",
+    "type": "pitfall",
+    "content": "待人要诚信的易错点自检：对照掌握标准逐条核对——能说出公共场合应遵守的规则；能判断违反规则的行为并改正。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0534",
+    "kp_code": "cnd_p089",
+    "type": "example",
+    "content": "待人要诚信例题：“诚信”的意思是？ 参考答案：诚实守信，说话算数，答应的事努力做到"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0535",
+    "kp_code": "cnd_p090",
+    "type": "definition",
+    "content": "热爱班集体：理解并践行「热爱班集体」一课的基本要求，落实学校生活方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0536",
+    "kp_code": "cnd_p090",
+    "type": "criteria",
+    "content": "热爱班集体的掌握标准：能说出校园或班级中的正确做法；能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0537",
+    "kp_code": "cnd_p090",
+    "type": "context",
+    "content": "热爱班集体属于学校生活模块，位于「四年级上册 第1单元 我们的班集体」。学习前建议先掌握：待人要诚信、这是我们班；再进入热爱班集体的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0538",
+    "kp_code": "cnd_p090",
+    "type": "method",
+    "content": "热爱班集体的掌握路径：1. 能说出校园或班级中的正确做法；2. 能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0539",
+    "kp_code": "cnd_p090",
+    "type": "pitfall",
+    "content": "热爱班集体的易错点自检：对照掌握标准逐条核对——能说出校园或班级中的正确做法；能说明为什么要这样做。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0540",
+    "kp_code": "cnd_p090",
+    "type": "example",
+    "content": "热爱班集体例题：班级荣誉是怎样得来的？ 参考答案：靠全班同学共同努力"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0541",
+    "kp_code": "cnd_p091",
+    "type": "definition",
+    "content": "选举班委会：理解并践行「选举班委会」一课的基本要求，落实学校生活方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0542",
+    "kp_code": "cnd_p091",
+    "type": "criteria",
+    "content": "选举班委会的掌握标准：能说出校园或班级中的正确做法；能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0543",
+    "kp_code": "cnd_p091",
+    "type": "context",
+    "content": "选举班委会属于学校生活模块，位于「四年级上册 第1单元 我们的班集体」。学习前建议先掌握：热爱班集体；再进入选举班委会的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0544",
+    "kp_code": "cnd_p091",
+    "type": "method",
+    "content": "选举班委会的掌握路径：1. 能说出校园或班级中的正确做法；2. 能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0545",
+    "kp_code": "cnd_p091",
+    "type": "pitfall",
+    "content": "选举班委会的易错点自检：对照掌握标准逐条核对——能说出校园或班级中的正确做法；能说明为什么要这样做。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0546",
+    "kp_code": "cnd_p091",
+    "type": "example",
+    "content": "选举班委会例题：班委会的班干部，应该通过什么方式产生？ 参考答案：民主选举，由同学们投票"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0547",
+    "kp_code": "cnd_p092",
+    "type": "definition",
+    "content": "协商决定班级事务：理解并践行「协商决定班级事务」一课的基本要求，落实学校生活方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0548",
+    "kp_code": "cnd_p092",
+    "type": "criteria",
+    "content": "协商决定班级事务的掌握标准：能说出校园或班级中的正确做法；能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0549",
+    "kp_code": "cnd_p092",
+    "type": "context",
+    "content": "协商决定班级事务属于学校生活模块，位于「四年级上册 第1单元 我们的班集体」。学习前建议先掌握：选举班委会、班级生活有规则；再进入协商决定班级事务的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0550",
+    "kp_code": "cnd_p092",
+    "type": "method",
+    "content": "协商决定班级事务的掌握路径：1. 能说出校园或班级中的正确做法；2. 能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0551",
+    "kp_code": "cnd_p092",
+    "type": "pitfall",
+    "content": "协商决定班级事务的易错点自检：对照掌握标准逐条核对——能说出校园或班级中的正确做法；能说明为什么要这样做。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0552",
+    "kp_code": "cnd_p092",
+    "type": "example",
+    "content": "协商决定班级事务例题：班里要决定春游去哪儿，最合适的方式是？ 参考答案：大家商量，充分发表意见后再决定"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0553",
+    "kp_code": "cnd_p093",
+    "type": "definition",
+    "content": "我是独特的：理解并践行「我是独特的」一课的基本要求，落实生活与安全方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0554",
+    "kp_code": "cnd_p093",
+    "type": "criteria",
+    "content": "我是独特的的掌握标准：能说出与本课相关的安全或健康做法；能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0555",
+    "kp_code": "cnd_p093",
+    "type": "context",
+    "content": "我是独特的属于生活与安全模块，位于「四年级上册 第2单元 少年在成长」。学习前建议先掌握：协商决定班级事务；再进入我是独特的的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0556",
+    "kp_code": "cnd_p093",
+    "type": "method",
+    "content": "我是独特的的掌握路径：1. 能说出与本课相关的安全或健康做法；2. 能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0557",
+    "kp_code": "cnd_p093",
+    "type": "pitfall",
+    "content": "我是独特的的易错点自检：对照掌握标准逐条核对——能说出与本课相关的安全或健康做法；能在情境中选择正确行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0558",
+    "kp_code": "cnd_p093",
+    "type": "example",
+    "content": "我是独特的例题：每个人都是独一无二的，主要是因为？ 参考答案：我们的长相、性格、爱好和优点各不相同"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0559",
+    "kp_code": "cnd_p094",
+    "type": "definition",
+    "content": "生命最宝贵：理解并践行「生命最宝贵」一课的基本要求，落实生活与安全方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0560",
+    "kp_code": "cnd_p094",
+    "type": "criteria",
+    "content": "生命最宝贵的掌握标准：能说出与本课相关的安全或健康做法；能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0561",
+    "kp_code": "cnd_p094",
+    "type": "context",
+    "content": "生命最宝贵属于生活与安全模块，位于「四年级上册 第2单元 少年在成长」。学习前建议先掌握：我是独特的、身心健康很重要；再进入生命最宝贵的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0562",
+    "kp_code": "cnd_p094",
+    "type": "method",
+    "content": "生命最宝贵的掌握路径：1. 能说出与本课相关的安全或健康做法；2. 能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0563",
+    "kp_code": "cnd_p094",
+    "type": "pitfall",
+    "content": "生命最宝贵的易错点自检：对照掌握标准逐条核对——能说出与本课相关的安全或健康做法；能在情境中选择正确行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0564",
+    "kp_code": "cnd_p094",
+    "type": "example",
+    "content": "生命最宝贵例题：为什么说生命最宝贵？ 参考答案：每个人的生命只有一次，失去了不能重来"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0565",
+    "kp_code": "cnd_p095",
+    "type": "definition",
+    "content": "自我保护，免受伤害：理解并践行「自我保护，免受伤害」一课的基本要求，落实生活与安全方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0566",
+    "kp_code": "cnd_p095",
+    "type": "criteria",
+    "content": "自我保护，免受伤害的掌握标准：能说出与本课相关的安全或健康做法；能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0567",
+    "kp_code": "cnd_p095",
+    "type": "context",
+    "content": "自我保护，免受伤害属于生活与安全模块，位于「四年级上册 第2单元 少年在成长」。学习前建议先掌握：生命最宝贵、安全记心上；再进入自我保护，免受伤害的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0568",
+    "kp_code": "cnd_p095",
+    "type": "method",
+    "content": "自我保护，免受伤害的掌握路径：1. 能说出与本课相关的安全或健康做法；2. 能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0569",
+    "kp_code": "cnd_p095",
+    "type": "pitfall",
+    "content": "自我保护，免受伤害的易错点自检：对照掌握标准逐条核对——能说出与本课相关的安全或健康做法；能在情境中选择正确行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0570",
+    "kp_code": "cnd_p095",
+    "type": "example",
+    "content": "自我保护，免受伤害例题：发生火灾时，应该拨打的报警电话是？ 参考答案：119"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0571",
+    "kp_code": "cnd_p096",
+    "type": "definition",
+    "content": "神奇的世界：理解并践行「神奇的世界」一课的基本要求，落实生活与安全方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0572",
+    "kp_code": "cnd_p096",
+    "type": "criteria",
+    "content": "神奇的世界的掌握标准：能说出与本课相关的安全或健康做法；能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0573",
+    "kp_code": "cnd_p096",
+    "type": "context",
+    "content": "神奇的世界属于生活与安全模块，位于「四年级上册 第3单元 生活在信息社会」。学习前建议先掌握：自我保护，免受伤害；再进入神奇的世界的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0574",
+    "kp_code": "cnd_p096",
+    "type": "method",
+    "content": "神奇的世界的掌握路径：1. 能说出与本课相关的安全或健康做法；2. 能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0575",
+    "kp_code": "cnd_p096",
+    "type": "pitfall",
+    "content": "神奇的世界的易错点自检：对照掌握标准逐条核对——能说出与本课相关的安全或健康做法；能在情境中选择正确行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0576",
+    "kp_code": "cnd_p096",
+    "type": "example",
+    "content": "神奇的世界例题：下列属于网络给我们生活带来的便利的是？ 参考答案：可以在线查资料、视频通话和学习"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0577",
+    "kp_code": "cnd_p097",
+    "type": "definition",
+    "content": "别让它抢走太多：理解并践行「别让它抢走太多」一课的基本要求，落实生活与安全方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0578",
+    "kp_code": "cnd_p097",
+    "type": "criteria",
+    "content": "别让它抢走太多的掌握标准：能说出与本课相关的安全或健康做法；能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0579",
+    "kp_code": "cnd_p097",
+    "type": "context",
+    "content": "别让它抢走太多属于生活与安全模块，位于「四年级上册 第3单元 生活在信息社会」。学习前建议先掌握：神奇的世界、玩也有学问；再进入别让它抢走太多的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0580",
+    "kp_code": "cnd_p097",
+    "type": "method",
+    "content": "别让它抢走太多的掌握路径：1. 能说出与本课相关的安全或健康做法；2. 能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0581",
+    "kp_code": "cnd_p097",
+    "type": "pitfall",
+    "content": "别让它抢走太多的易错点自检：对照掌握标准逐条核对——能说出与本课相关的安全或健康做法；能在情境中选择正确行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0582",
+    "kp_code": "cnd_p097",
+    "type": "example",
+    "content": "别让它抢走太多例题：长时间玩手机、玩游戏，对小学生的主要危害是？ 参考答案：伤害视力，影响睡眠和学习，占用其他活动时间"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0583",
+    "kp_code": "cnd_p098",
+    "type": "definition",
+    "content": "安全文明上网：理解并践行「安全文明上网」一课的基本要求，落实生活与安全方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0584",
+    "kp_code": "cnd_p098",
+    "type": "criteria",
+    "content": "安全文明上网的掌握标准：能说出与本课相关的安全或健康做法；能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0585",
+    "kp_code": "cnd_p098",
+    "type": "context",
+    "content": "安全文明上网属于生活与安全模块，位于「四年级上册 第3单元 生活在信息社会」。学习前建议先掌握：别让它抢走太多；再进入安全文明上网的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0586",
+    "kp_code": "cnd_p098",
+    "type": "method",
+    "content": "安全文明上网的掌握路径：1. 能说出与本课相关的安全或健康做法；2. 能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0587",
+    "kp_code": "cnd_p098",
+    "type": "pitfall",
+    "content": "安全文明上网的易错点自检：对照掌握标准逐条核对——能说出与本课相关的安全或健康做法；能在情境中选择正确行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0588",
+    "kp_code": "cnd_p098",
+    "type": "example",
+    "content": "安全文明上网例题：在网上，下列哪类信息不应随便告诉陌生人？ 参考答案：真实姓名、家庭住址、电话号码"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0589",
+    "kp_code": "cnd_p099",
+    "type": "definition",
+    "content": "购物有学问：理解并践行「购物有学问」一课的基本要求，落实社会规则方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0590",
+    "kp_code": "cnd_p099",
+    "type": "criteria",
+    "content": "购物有学问的掌握标准：能说出公共场合应遵守的规则；能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0591",
+    "kp_code": "cnd_p099",
+    "type": "context",
+    "content": "购物有学问属于社会规则模块，位于「四年级上册 第4单元 做文明的消费者」。学习前建议先掌握：安全文明上网；再进入购物有学问的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0592",
+    "kp_code": "cnd_p099",
+    "type": "method",
+    "content": "购物有学问的掌握路径：1. 能说出公共场合应遵守的规则；2. 能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0593",
+    "kp_code": "cnd_p099",
+    "type": "pitfall",
+    "content": "购物有学问的易错点自检：对照掌握标准逐条核对——能说出公共场合应遵守的规则；能判断违反规则的行为并改正。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0594",
+    "kp_code": "cnd_p099",
+    "type": "example",
+    "content": "购物有学问例题：购买袋装食品时，应该先看什么？ 参考答案：生产日期和保质期"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0595",
+    "kp_code": "cnd_p100",
+    "type": "definition",
+    "content": "学会合理消费：理解并践行「学会合理消费」一课的基本要求，落实社会规则方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0596",
+    "kp_code": "cnd_p100",
+    "type": "criteria",
+    "content": "学会合理消费的掌握标准：能说出公共场合应遵守的规则；能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0597",
+    "kp_code": "cnd_p100",
+    "type": "context",
+    "content": "学会合理消费属于社会规则模块，位于「四年级上册 第4单元 做文明的消费者」。学习前建议先掌握：购物有学问；再进入学会合理消费的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0598",
+    "kp_code": "cnd_p100",
+    "type": "method",
+    "content": "学会合理消费的掌握路径：1. 能说出公共场合应遵守的规则；2. 能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0599",
+    "kp_code": "cnd_p100",
+    "type": "pitfall",
+    "content": "学会合理消费的易错点自检：对照掌握标准逐条核对——能说出公共场合应遵守的规则；能判断违反规则的行为并改正。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0600",
+    "kp_code": "cnd_p100",
+    "type": "example",
+    "content": "学会合理消费例题：合理消费的意思是？ 参考答案：根据实际需要和家庭条件，有计划地花钱"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0601",
+    "kp_code": "cnd_p101",
+    "type": "definition",
+    "content": "反对浪费：理解并践行「反对浪费」一课的基本要求，落实社会规则方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0602",
+    "kp_code": "cnd_p101",
+    "type": "criteria",
+    "content": "反对浪费的掌握标准：能说出公共场合应遵守的规则；能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0603",
+    "kp_code": "cnd_p101",
+    "type": "context",
+    "content": "反对浪费属于社会规则模块，位于「四年级上册 第4单元 做文明的消费者」。学习前建议先掌握：学会合理消费、勤俭传家好；再进入反对浪费的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0604",
+    "kp_code": "cnd_p101",
+    "type": "method",
+    "content": "反对浪费的掌握路径：1. 能说出公共场合应遵守的规则；2. 能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0605",
+    "kp_code": "cnd_p101",
+    "type": "pitfall",
+    "content": "反对浪费的易错点自检：对照掌握标准逐条核对——能说出公共场合应遵守的规则；能判断违反规则的行为并改正。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0606",
+    "kp_code": "cnd_p101",
+    "type": "example",
+    "content": "反对浪费例题：「谁知盘中餐，粒粒皆辛苦」这句诗提醒我们要？ 参考答案：珍惜粮食，不浪费"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0607",
+    "kp_code": "cnd_p102",
+    "type": "definition",
+    "content": "我们的好朋友：理解并践行「我们的好朋友」一课的基本要求，落实学校生活方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0608",
+    "kp_code": "cnd_p102",
+    "type": "criteria",
+    "content": "我们的好朋友的掌握标准：能说出校园或班级中的正确做法；能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0609",
+    "kp_code": "cnd_p102",
+    "type": "context",
+    "content": "我们的好朋友属于学校生活模块，位于「四年级下册 第1单元 同伴与交往」。学习前建议先掌握：反对浪费、拉拉手，交朋友；再进入我们的好朋友的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0610",
+    "kp_code": "cnd_p102",
+    "type": "method",
+    "content": "我们的好朋友的掌握路径：1. 能说出校园或班级中的正确做法；2. 能说明为什么要这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0611",
+    "kp_code": "cnd_p102",
+    "type": "pitfall",
+    "content": "我们的好朋友的易错点自检：对照掌握标准逐条核对——能说出校园或班级中的正确做法；能说明为什么要这样做。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0612",
+    "kp_code": "cnd_p102",
+    "type": "example",
+    "content": "我们的好朋友例题：下列关于交朋友的说法，正确的是？ 参考答案：好朋友性格爱好可以不同，能取长补短"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0613",
+    "kp_code": "cnd_p103",
+    "type": "definition",
+    "content": "说话要算数：理解并践行「说话要算数」一课的基本要求，落实社会规则方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0614",
+    "kp_code": "cnd_p103",
+    "type": "criteria",
+    "content": "说话要算数的掌握标准：能说出公共场合应遵守的规则；能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0615",
+    "kp_code": "cnd_p103",
+    "type": "context",
+    "content": "说话要算数属于社会规则模块，位于「四年级下册 第1单元 同伴与交往」。学习前建议先掌握：我们的好朋友、待人要诚信；再进入说话要算数的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0616",
+    "kp_code": "cnd_p103",
+    "type": "method",
+    "content": "说话要算数的掌握路径：1. 能说出公共场合应遵守的规则；2. 能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0617",
+    "kp_code": "cnd_p103",
+    "type": "pitfall",
+    "content": "说话要算数的易错点自检：对照掌握标准逐条核对——能说出公共场合应遵守的规则；能判断违反规则的行为并改正。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0618",
+    "kp_code": "cnd_p103",
+    "type": "example",
+    "content": "说话要算数例题：说话算数是指什么？ 参考答案：答应别人的事，就要尽力做到"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0619",
+    "kp_code": "cnd_p104",
+    "type": "definition",
+    "content": "当冲突发生：理解并践行「当冲突发生」一课的基本要求，落实社会规则方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0620",
+    "kp_code": "cnd_p104",
+    "type": "criteria",
+    "content": "当冲突发生的掌握标准：能说出公共场合应遵守的规则；能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0621",
+    "kp_code": "cnd_p104",
+    "type": "context",
+    "content": "当冲突发生属于社会规则模块，位于「四年级下册 第1单元 同伴与交往」。学习前建议先掌握：说话要算数、我们的好朋友；再进入当冲突发生的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0622",
+    "kp_code": "cnd_p104",
+    "type": "method",
+    "content": "当冲突发生的掌握路径：1. 能说出公共场合应遵守的规则；2. 能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0623",
+    "kp_code": "cnd_p104",
+    "type": "pitfall",
+    "content": "当冲突发生的易错点自检：对照掌握标准逐条核对——能说出公共场合应遵守的规则；能判断违反规则的行为并改正。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0624",
+    "kp_code": "cnd_p104",
+    "type": "example",
+    "content": "当冲突发生例题：同学之间发生矛盾冲突，下面说法正确的是？ 参考答案：冲突难免，关键是用合适的方式化解"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0625",
+    "kp_code": "cnd_p105",
+    "type": "definition",
+    "content": "买东西的学问：理解并践行「买东西的学问」一课的基本要求，落实社会规则方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0626",
+    "kp_code": "cnd_p105",
+    "type": "criteria",
+    "content": "买东西的学问的掌握标准：能说出公共场合应遵守的规则；能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0627",
+    "kp_code": "cnd_p105",
+    "type": "context",
+    "content": "买东西的学问属于社会规则模块，位于「四年级下册 第2单元 做聪明的消费者」。学习前建议先掌握：当冲突发生、购物有学问；再进入买东西的学问的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0628",
+    "kp_code": "cnd_p105",
+    "type": "method",
+    "content": "买东西的学问的掌握路径：1. 能说出公共场合应遵守的规则；2. 能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0629",
+    "kp_code": "cnd_p105",
+    "type": "pitfall",
+    "content": "买东西的学问的易错点自检：对照掌握标准逐条核对——能说出公共场合应遵守的规则；能判断违反规则的行为并改正。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0630",
+    "kp_code": "cnd_p105",
+    "type": "example",
+    "content": "买东西的学问例题：买袋装零食时，想知道它是否还能放心吃，应首先看包装上的？ 参考答案：生产日期和保质期"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0631",
+    "kp_code": "cnd_p106",
+    "type": "definition",
+    "content": "合理消费：理解并践行「合理消费」一课的基本要求，落实社会规则方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0632",
+    "kp_code": "cnd_p106",
+    "type": "criteria",
+    "content": "合理消费的掌握标准：能说出公共场合应遵守的规则；能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0633",
+    "kp_code": "cnd_p106",
+    "type": "context",
+    "content": "合理消费属于社会规则模块，位于「四年级下册 第2单元 做聪明的消费者」。学习前建议先掌握：买东西的学问、学会合理消费；再进入合理消费的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0634",
+    "kp_code": "cnd_p106",
+    "type": "method",
+    "content": "合理消费的掌握路径：1. 能说出公共场合应遵守的规则；2. 能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0635",
+    "kp_code": "cnd_p106",
+    "type": "pitfall",
+    "content": "合理消费的易错点自检：对照掌握标准逐条核对——能说出公共场合应遵守的规则；能判断违反规则的行为并改正。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0636",
+    "kp_code": "cnd_p106",
+    "type": "example",
+    "content": "合理消费例题：合理消费首先要考虑的是什么？ 参考答案：自己的实际需要和家庭经济能力"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0637",
+    "kp_code": "cnd_p107",
+    "type": "definition",
+    "content": "有多少浪费本可以避免：理解并践行「有多少浪费本可以避免」一课的基本要求，落实社会规则方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0638",
+    "kp_code": "cnd_p107",
+    "type": "criteria",
+    "content": "有多少浪费本可以避免的掌握标准：能说出公共场合应遵守的规则；能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0639",
+    "kp_code": "cnd_p107",
+    "type": "context",
+    "content": "有多少浪费本可以避免属于社会规则模块，位于「四年级下册 第2单元 做聪明的消费者」。学习前建议先掌握：合理消费、反对浪费；再进入有多少浪费本可以避免的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0640",
+    "kp_code": "cnd_p107",
+    "type": "method",
+    "content": "有多少浪费本可以避免的掌握路径：1. 能说出公共场合应遵守的规则；2. 能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0641",
+    "kp_code": "cnd_p107",
+    "type": "pitfall",
+    "content": "有多少浪费本可以避免的易错点自检：对照掌握标准逐条核对——能说出公共场合应遵守的规则；能判断违反规则的行为并改正。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0642",
+    "kp_code": "cnd_p107",
+    "type": "example",
+    "content": "有多少浪费本可以避免例题：下列属于可以避免的浪费的是？ 参考答案：离开教室时忘记关灯和风扇"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0643",
+    "kp_code": "cnd_p108",
+    "type": "definition",
+    "content": "我们的衣食之源：理解并践行「我们的衣食之源」一课的基本要求，落实自然与环境方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0644",
+    "kp_code": "cnd_p108",
+    "type": "criteria",
+    "content": "我们的衣食之源的掌握标准：能说出爱护自然或节约资源的做法；能在生活中选择环保行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0645",
+    "kp_code": "cnd_p108",
+    "type": "context",
+    "content": "我们的衣食之源属于自然与环境模块，位于「四年级下册 第3单元 美好生活哪里来」。学习前建议先掌握：有多少浪费本可以避免、家乡物产养育我；再进入我们的衣食之源的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0646",
+    "kp_code": "cnd_p108",
+    "type": "method",
+    "content": "我们的衣食之源的掌握路径：1. 能说出爱护自然或节约资源的做法；2. 能在生活中选择环保行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0647",
+    "kp_code": "cnd_p108",
+    "type": "pitfall",
+    "content": "我们的衣食之源的易错点自检：对照掌握标准逐条核对——能说出爱护自然或节约资源的做法；能在生活中选择环保行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0648",
+    "kp_code": "cnd_p108",
+    "type": "example",
+    "content": "我们的衣食之源例题：我们每天吃的粮食和棉布做的衣服，最初主要来自哪里？ 参考答案：农民在土地上的辛勤种植"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0649",
+    "kp_code": "cnd_p109",
+    "type": "definition",
+    "content": "这些东西哪里来：理解并践行「这些东西哪里来」一课的基本要求，落实社会规则方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0650",
+    "kp_code": "cnd_p109",
+    "type": "criteria",
+    "content": "这些东西哪里来的掌握标准：能说出公共场合应遵守的规则；能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0651",
+    "kp_code": "cnd_p109",
+    "type": "context",
+    "content": "这些东西哪里来属于社会规则模块，位于「四年级下册 第3单元 美好生活哪里来」。学习前建议先掌握：我们的衣食之源、我是一张纸；再进入这些东西哪里来的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0652",
+    "kp_code": "cnd_p109",
+    "type": "method",
+    "content": "这些东西哪里来的掌握路径：1. 能说出公共场合应遵守的规则；2. 能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0653",
+    "kp_code": "cnd_p109",
+    "type": "pitfall",
+    "content": "这些东西哪里来的易错点自检：对照掌握标准逐条核对——能说出公共场合应遵守的规则；能判断违反规则的行为并改正。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0654",
+    "kp_code": "cnd_p109",
+    "type": "example",
+    "content": "这些东西哪里来例题：一支铅笔从原料到送到我们手中，需要经过什么？ 参考答案：许多人分工合作的劳动"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0655",
+    "kp_code": "cnd_p110",
+    "type": "definition",
+    "content": "生活离不开他们：理解并践行「生活离不开他们」一课的基本要求，落实社会规则方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0656",
+    "kp_code": "cnd_p110",
+    "type": "criteria",
+    "content": "生活离不开他们的掌握标准：能说出公共场合应遵守的规则；能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0657",
+    "kp_code": "cnd_p110",
+    "type": "context",
+    "content": "生活离不开他们属于社会规则模块，位于「四年级下册 第3单元 美好生活哪里来」。学习前建议先掌握：这些东西哪里来、致敬劳动者；再进入生活离不开他们的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0658",
+    "kp_code": "cnd_p110",
+    "type": "method",
+    "content": "生活离不开他们的掌握路径：1. 能说出公共场合应遵守的规则；2. 能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0659",
+    "kp_code": "cnd_p110",
+    "type": "pitfall",
+    "content": "生活离不开他们的易错点自检：对照掌握标准逐条核对——能说出公共场合应遵守的规则；能判断违反规则的行为并改正。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0660",
+    "kp_code": "cnd_p110",
+    "type": "example",
+    "content": "生活离不开他们例题：我们的生活离不开各行各业的劳动者，是因为？ 参考答案：他们的劳动为大家提供各种服务和便利"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0661",
+    "kp_code": "cnd_p111",
+    "type": "definition",
+    "content": "我们当地的风俗：理解并践行「我们当地的风俗」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0662",
+    "kp_code": "cnd_p111",
+    "type": "criteria",
+    "content": "我们当地的风俗的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0663",
+    "kp_code": "cnd_p111",
+    "type": "context",
+    "content": "我们当地的风俗属于公民与国家模块，位于「四年级下册 第4单元 感受家乡文化 关心家乡发展」。学习前建议先掌握：生活离不开他们、红红火火中国年；再进入我们当地的风俗的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0664",
+    "kp_code": "cnd_p111",
+    "type": "method",
+    "content": "我们当地的风俗的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0665",
+    "kp_code": "cnd_p111",
+    "type": "pitfall",
+    "content": "我们当地的风俗的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0666",
+    "kp_code": "cnd_p111",
+    "type": "example",
+    "content": "我们当地的风俗例题：各地的风俗习惯是怎样形成的？ 参考答案：人们在长期生活中逐渐形成，并代代相传"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0667",
+    "kp_code": "cnd_p112",
+    "type": "definition",
+    "content": "多姿多彩的民间艺术：理解并践行「多姿多彩的民间艺术」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0668",
+    "kp_code": "cnd_p112",
+    "type": "criteria",
+    "content": "多姿多彩的民间艺术的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0669",
+    "kp_code": "cnd_p112",
+    "type": "context",
+    "content": "多姿多彩的民间艺术属于公民与国家模块，位于「四年级下册 第4单元 感受家乡文化 关心家乡发展」。学习前建议先掌握：我们当地的风俗；再进入多姿多彩的民间艺术的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0670",
+    "kp_code": "cnd_p112",
+    "type": "method",
+    "content": "多姿多彩的民间艺术的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0671",
+    "kp_code": "cnd_p112",
+    "type": "pitfall",
+    "content": "多姿多彩的民间艺术的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0672",
+    "kp_code": "cnd_p112",
+    "type": "example",
+    "content": "多姿多彩的民间艺术例题：我国的民间艺术主要是由谁创造并流传下来的？ 参考答案：劳动人民在生活中创造，代代相传"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0673",
+    "kp_code": "cnd_p113",
+    "type": "definition",
+    "content": "家乡的喜与忧：理解并践行「家乡的喜与忧」一课的基本要求，落实自然与环境方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0674",
+    "kp_code": "cnd_p113",
+    "type": "criteria",
+    "content": "家乡的喜与忧的掌握标准：能说出爱护自然或节约资源的做法；能在生活中选择环保行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0675",
+    "kp_code": "cnd_p113",
+    "type": "context",
+    "content": "家乡的喜与忧属于自然与环境模块，位于「四年级下册 第4单元 感受家乡文化 关心家乡发展」。学习前建议先掌握：多姿多彩的民间艺术、我爱家乡山和水；再进入家乡的喜与忧的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0676",
+    "kp_code": "cnd_p113",
+    "type": "method",
+    "content": "家乡的喜与忧的掌握路径：1. 能说出爱护自然或节约资源的做法；2. 能在生活中选择环保行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0677",
+    "kp_code": "cnd_p113",
+    "type": "pitfall",
+    "content": "家乡的喜与忧的易错点自检：对照掌握标准逐条核对——能说出爱护自然或节约资源的做法；能在生活中选择环保行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0678",
+    "kp_code": "cnd_p113",
+    "type": "example",
+    "content": "家乡的喜与忧例题：我们对待家乡的发展，比较正确的态度是？ 参考答案：为变化高兴，也关心还存在的问题"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0679",
+    "kp_code": "cnd_p114",
+    "type": "definition",
+    "content": "开天辟地的大事变：理解并践行「开天辟地的大事变」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0680",
+    "kp_code": "cnd_p114",
+    "type": "criteria",
+    "content": "开天辟地的大事变的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0681",
+    "kp_code": "cnd_p114",
+    "type": "context",
+    "content": "开天辟地的大事变属于公民与国家模块，位于「五年级上册 第1单元 没有共产党就没有新中国」。学习前建议先掌握：家乡的喜与忧；再进入开天辟地的大事变的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0682",
+    "kp_code": "cnd_p114",
+    "type": "method",
+    "content": "开天辟地的大事变的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0683",
+    "kp_code": "cnd_p114",
+    "type": "pitfall",
+    "content": "开天辟地的大事变的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0684",
+    "kp_code": "cnd_p114",
+    "type": "example",
+    "content": "开天辟地的大事变例题：1921年，中国发生的开天辟地的大事是？ 参考答案：中国共产党成立"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0685",
+    "kp_code": "cnd_p115",
+    "type": "definition",
+    "content": "探索中国革命道路：理解并践行「探索中国革命道路」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0686",
+    "kp_code": "cnd_p115",
+    "type": "criteria",
+    "content": "探索中国革命道路的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0687",
+    "kp_code": "cnd_p115",
+    "type": "context",
+    "content": "探索中国革命道路属于公民与国家模块，位于「五年级上册 第1单元 没有共产党就没有新中国」。学习前建议先掌握：开天辟地的大事变；再进入探索中国革命道路的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0688",
+    "kp_code": "cnd_p115",
+    "type": "method",
+    "content": "探索中国革命道路的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0689",
+    "kp_code": "cnd_p115",
+    "type": "pitfall",
+    "content": "探索中国革命道路的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0690",
+    "kp_code": "cnd_p115",
+    "type": "example",
+    "content": "探索中国革命道路例题：1927年8月1日，在中国共产党领导下，打响武装反抗国民党反动派第一枪的是？ 参考答案：南昌起义"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0691",
+    "kp_code": "cnd_p116",
+    "type": "definition",
+    "content": "抗日战争的中流砥柱：理解并践行「抗日战争的中流砥柱」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0692",
+    "kp_code": "cnd_p116",
+    "type": "criteria",
+    "content": "抗日战争的中流砥柱的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0693",
+    "kp_code": "cnd_p116",
+    "type": "context",
+    "content": "抗日战争的中流砥柱属于公民与国家模块，位于「五年级上册 第1单元 没有共产党就没有新中国」。学习前建议先掌握：探索中国革命道路；再进入抗日战争的中流砥柱的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0694",
+    "kp_code": "cnd_p116",
+    "type": "method",
+    "content": "抗日战争的中流砥柱的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0695",
+    "kp_code": "cnd_p116",
+    "type": "pitfall",
+    "content": "抗日战争的中流砥柱的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0696",
+    "kp_code": "cnd_p116",
+    "type": "example",
+    "content": "抗日战争的中流砥柱例题：标志着全国性抗日战争开始的事件是？ 参考答案：1937年七七事变"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0697",
+    "kp_code": "cnd_p117",
+    "type": "definition",
+    "content": "夺取胜利的解放战争：理解并践行「夺取胜利的解放战争」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0698",
+    "kp_code": "cnd_p117",
+    "type": "criteria",
+    "content": "夺取胜利的解放战争的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0699",
+    "kp_code": "cnd_p117",
+    "type": "context",
+    "content": "夺取胜利的解放战争属于公民与国家模块，位于「五年级上册 第1单元 没有共产党就没有新中国」。学习前建议先掌握：抗日战争的中流砥柱；再进入夺取胜利的解放战争的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0700",
+    "kp_code": "cnd_p117",
+    "type": "method",
+    "content": "夺取胜利的解放战争的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0701",
+    "kp_code": "cnd_p117",
+    "type": "pitfall",
+    "content": "夺取胜利的解放战争的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0702",
+    "kp_code": "cnd_p117",
+    "type": "example",
+    "content": "夺取胜利的解放战争例题：解放战争是中国共产党领导的人民解放军同谁进行的战争？ 参考答案：国民党反动派"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0703",
+    "kp_code": "cnd_p118",
+    "type": "definition",
+    "content": "中国人民站起来了：理解并践行「中国人民站起来了」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0704",
+    "kp_code": "cnd_p118",
+    "type": "criteria",
+    "content": "中国人民站起来了的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0705",
+    "kp_code": "cnd_p118",
+    "type": "context",
+    "content": "中国人民站起来了属于公民与国家模块，位于「五年级上册 第2单元 建设社会主义新中国」。学习前建议先掌握：夺取胜利的解放战争、欢欢喜喜庆国庆；再进入中国人民站起来了的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0706",
+    "kp_code": "cnd_p118",
+    "type": "method",
+    "content": "中国人民站起来了的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0707",
+    "kp_code": "cnd_p118",
+    "type": "pitfall",
+    "content": "中国人民站起来了的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0708",
+    "kp_code": "cnd_p118",
+    "type": "example",
+    "content": "中国人民站起来了例题：开国大典上，毛泽东在天安门城楼庄严宣告了什么？ 参考答案：中华人民共和国中央人民政府成立了"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0709",
+    "kp_code": "cnd_p119",
+    "type": "definition",
+    "content": "人民当家作主：理解并践行「人民当家作主」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0710",
+    "kp_code": "cnd_p119",
+    "type": "criteria",
+    "content": "人民当家作主的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0711",
+    "kp_code": "cnd_p119",
+    "type": "context",
+    "content": "人民当家作主属于公民与国家模块，位于「五年级上册 第2单元 建设社会主义新中国」。学习前建议先掌握：中国人民站起来了；再进入人民当家作主的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0712",
+    "kp_code": "cnd_p119",
+    "type": "method",
+    "content": "人民当家作主的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0713",
+    "kp_code": "cnd_p119",
+    "type": "pitfall",
+    "content": "人民当家作主的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0714",
+    "kp_code": "cnd_p119",
+    "type": "example",
+    "content": "人民当家作主例题：我国的一切权力属于谁？ 参考答案：人民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0715",
+    "kp_code": "cnd_p120",
+    "type": "definition",
+    "content": "社会主义好：理解并践行「社会主义好」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0716",
+    "kp_code": "cnd_p120",
+    "type": "criteria",
+    "content": "社会主义好的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0717",
+    "kp_code": "cnd_p120",
+    "type": "context",
+    "content": "社会主义好属于公民与国家模块，位于「五年级上册 第2单元 建设社会主义新中国」。学习前建议先掌握：人民当家作主；再进入社会主义好的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0718",
+    "kp_code": "cnd_p120",
+    "type": "method",
+    "content": "社会主义好的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0719",
+    "kp_code": "cnd_p120",
+    "type": "pitfall",
+    "content": "社会主义好的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0720",
+    "kp_code": "cnd_p120",
+    "type": "example",
+    "content": "社会主义好例题：新中国成立后建成的第一座长江大桥是？ 参考答案：武汉长江大桥"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0721",
+    "kp_code": "cnd_p121",
+    "type": "definition",
+    "content": "改革开放展宏图：理解并践行「改革开放展宏图」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0722",
+    "kp_code": "cnd_p121",
+    "type": "criteria",
+    "content": "改革开放展宏图的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0723",
+    "kp_code": "cnd_p121",
+    "type": "context",
+    "content": "改革开放展宏图属于公民与国家模块，位于「五年级上册 第3单元 进行改革开放」。学习前建议先掌握：社会主义好；再进入改革开放展宏图的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0724",
+    "kp_code": "cnd_p121",
+    "type": "method",
+    "content": "改革开放展宏图的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0725",
+    "kp_code": "cnd_p121",
+    "type": "pitfall",
+    "content": "改革开放展宏图的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0726",
+    "kp_code": "cnd_p121",
+    "type": "example",
+    "content": "改革开放展宏图例题：党的十一届三中全会作出实行改革开放重大决策，是在哪一年？ 参考答案：1978年"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0727",
+    "kp_code": "cnd_p122",
+    "type": "definition",
+    "content": "综合国力日益提升：理解并践行「综合国力日益提升」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0728",
+    "kp_code": "cnd_p122",
+    "type": "criteria",
+    "content": "综合国力日益提升的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0729",
+    "kp_code": "cnd_p122",
+    "type": "context",
+    "content": "综合国力日益提升属于公民与国家模块，位于「五年级上册 第3单元 进行改革开放」。学习前建议先掌握：改革开放展宏图；再进入综合国力日益提升的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0730",
+    "kp_code": "cnd_p122",
+    "type": "method",
+    "content": "综合国力日益提升的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0731",
+    "kp_code": "cnd_p122",
+    "type": "pitfall",
+    "content": "综合国力日益提升的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0732",
+    "kp_code": "cnd_p122",
+    "type": "example",
+    "content": "综合国力日益提升例题：2003年，乘神舟五号飞船进入太空的中国航天员是？ 参考答案：杨利伟"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0733",
+    "kp_code": "cnd_p123",
+    "type": "definition",
+    "content": "祖国统一大业不断推进：理解并践行「祖国统一大业不断推进」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0734",
+    "kp_code": "cnd_p123",
+    "type": "criteria",
+    "content": "祖国统一大业不断推进的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0735",
+    "kp_code": "cnd_p123",
+    "type": "context",
+    "content": "祖国统一大业不断推进属于公民与国家模块，位于「五年级上册 第3单元 进行改革开放」。学习前建议先掌握：综合国力日益提升；再进入祖国统一大业不断推进的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0736",
+    "kp_code": "cnd_p123",
+    "type": "method",
+    "content": "祖国统一大业不断推进的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0737",
+    "kp_code": "cnd_p123",
+    "type": "pitfall",
+    "content": "祖国统一大业不断推进的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0738",
+    "kp_code": "cnd_p123",
+    "type": "example",
+    "content": "祖国统一大业不断推进例题：香港回归祖国的时间是？ 参考答案：1997年7月1日"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0739",
+    "kp_code": "cnd_p124",
+    "type": "definition",
+    "content": "走进新时代：理解并践行「走进新时代」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0740",
+    "kp_code": "cnd_p124",
+    "type": "criteria",
+    "content": "走进新时代的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0741",
+    "kp_code": "cnd_p124",
+    "type": "context",
+    "content": "走进新时代属于公民与国家模块，位于「五年级上册 第4单元 开创新时代」。学习前建议先掌握：祖国统一大业不断推进、改革开放展宏图；再进入走进新时代的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0742",
+    "kp_code": "cnd_p124",
+    "type": "method",
+    "content": "走进新时代的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0743",
+    "kp_code": "cnd_p124",
+    "type": "pitfall",
+    "content": "走进新时代的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0744",
+    "kp_code": "cnd_p124",
+    "type": "example",
+    "content": "走进新时代例题：宣布「中国特色社会主义进入了新时代」的是党的哪次全国代表大会？ 参考答案：党的十九大"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0745",
+    "kp_code": "cnd_p125",
+    "type": "definition",
+    "content": "历史性成就：理解并践行「历史性成就」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0746",
+    "kp_code": "cnd_p125",
+    "type": "criteria",
+    "content": "历史性成就的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0747",
+    "kp_code": "cnd_p125",
+    "type": "context",
+    "content": "历史性成就属于公民与国家模块，位于「五年级上册 第4单元 开创新时代」。学习前建议先掌握：走进新时代；再进入历史性成就的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0748",
+    "kp_code": "cnd_p125",
+    "type": "method",
+    "content": "历史性成就的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0749",
+    "kp_code": "cnd_p125",
+    "type": "pitfall",
+    "content": "历史性成就的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0750",
+    "kp_code": "cnd_p125",
+    "type": "example",
+    "content": "历史性成就例题：2020年底，我国现行标准下的脱贫攻坚目标任务如期完成，2021年宣告脱贫攻坚战取得全面胜利。这说明现行标准下的农村贫困人口怎样了？ 参考答案：全部实现脱贫"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0751",
+    "kp_code": "cnd_p126",
+    "type": "definition",
+    "content": "开启新征程：理解并践行「开启新征程」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0752",
+    "kp_code": "cnd_p126",
+    "type": "criteria",
+    "content": "开启新征程的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0753",
+    "kp_code": "cnd_p126",
+    "type": "context",
+    "content": "开启新征程属于公民与国家模块，位于「五年级上册 第4单元 开创新时代」。学习前建议先掌握：历史性成就、走进新时代、梦想接力棒；再进入开启新征程的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0754",
+    "kp_code": "cnd_p126",
+    "type": "method",
+    "content": "开启新征程的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0755",
+    "kp_code": "cnd_p126",
+    "type": "pitfall",
+    "content": "开启新征程的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0756",
+    "kp_code": "cnd_p126",
+    "type": "example",
+    "content": "开启新征程例题：我国提出，到本世纪中叶要实现的奋斗目标是？ 参考答案：建成社会主义现代化强国"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0757",
+    "kp_code": "cnd_p127",
+    "type": "definition",
+    "content": "读懂彼此的心：理解并践行「读懂彼此的心」一课的基本要求，落实家庭与亲情方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0758",
+    "kp_code": "cnd_p127",
+    "type": "criteria",
+    "content": "读懂彼此的心的掌握标准：能说出关爱家人、分担家务的做法；能在情境中选择体贴家人的行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0759",
+    "kp_code": "cnd_p127",
+    "type": "context",
+    "content": "读懂彼此的心属于家庭与亲情模块，位于「五年级下册 第1单元 我们一家人」。学习前建议先掌握：开启新征程、少让父母操心；再进入读懂彼此的心的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0760",
+    "kp_code": "cnd_p127",
+    "type": "method",
+    "content": "读懂彼此的心的掌握路径：1. 能说出关爱家人、分担家务的做法；2. 能在情境中选择体贴家人的行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0761",
+    "kp_code": "cnd_p127",
+    "type": "pitfall",
+    "content": "读懂彼此的心的易错点自检：对照掌握标准逐条核对——能说出关爱家人、分担家务的做法；能在情境中选择体贴家人的行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0762",
+    "kp_code": "cnd_p127",
+    "type": "example",
+    "content": "读懂彼此的心例题：和家人沟通时，「换位思考」的意思是？ 参考答案：站在对方的角度想一想他为什么这样做"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0763",
+    "kp_code": "cnd_p128",
+    "type": "definition",
+    "content": "让我们的家更美好：理解并践行「让我们的家更美好」一课的基本要求，落实家庭与亲情方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0764",
+    "kp_code": "cnd_p128",
+    "type": "criteria",
+    "content": "让我们的家更美好的掌握标准：能说出关爱家人、分担家务的做法；能在情境中选择体贴家人的行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0765",
+    "kp_code": "cnd_p128",
+    "type": "context",
+    "content": "让我们的家更美好属于家庭与亲情模块，位于「五年级下册 第1单元 我们一家人」。学习前建议先掌握：读懂彼此的心、我的家庭贡献与责任；再进入让我们的家更美好的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0766",
+    "kp_code": "cnd_p128",
+    "type": "method",
+    "content": "让我们的家更美好的掌握路径：1. 能说出关爱家人、分担家务的做法；2. 能在情境中选择体贴家人的行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0767",
+    "kp_code": "cnd_p128",
+    "type": "pitfall",
+    "content": "让我们的家更美好的易错点自检：对照掌握标准逐条核对——能说出关爱家人、分担家务的做法；能在情境中选择体贴家人的行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0768",
+    "kp_code": "cnd_p128",
+    "type": "example",
+    "content": "让我们的家更美好例题：要让家更美好，家庭成员应该怎样做？ 参考答案：互相关爱，共同努力营造温暖的家"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0769",
+    "kp_code": "cnd_p129",
+    "type": "definition",
+    "content": "弘扬优秀家风：理解并践行「弘扬优秀家风」一课的基本要求，落实家庭与亲情方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0770",
+    "kp_code": "cnd_p129",
+    "type": "criteria",
+    "content": "弘扬优秀家风的掌握标准：能说出关爱家人、分担家务的做法；能在情境中选择体贴家人的行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0771",
+    "kp_code": "cnd_p129",
+    "type": "context",
+    "content": "弘扬优秀家风属于家庭与亲情模块，位于「五年级下册 第1单元 我们一家人」。学习前建议先掌握：让我们的家更美好、弘扬家庭美德；再进入弘扬优秀家风的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0772",
+    "kp_code": "cnd_p129",
+    "type": "method",
+    "content": "弘扬优秀家风的掌握路径：1. 能说出关爱家人、分担家务的做法；2. 能在情境中选择体贴家人的行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0773",
+    "kp_code": "cnd_p129",
+    "type": "pitfall",
+    "content": "弘扬优秀家风的易错点自检：对照掌握标准逐条核对——能说出关爱家人、分担家务的做法；能在情境中选择体贴家人的行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0774",
+    "kp_code": "cnd_p129",
+    "type": "example",
+    "content": "弘扬优秀家风例题：家风是指什么？ 参考答案：一个家庭世代相传的生活作风和价值追求"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0775",
+    "kp_code": "cnd_p130",
+    "type": "definition",
+    "content": "我们的公共生活：理解并践行「我们的公共生活」一课的基本要求，落实社会规则方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0776",
+    "kp_code": "cnd_p130",
+    "type": "criteria",
+    "content": "我们的公共生活的掌握标准：能说出公共场合应遵守的规则；能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0777",
+    "kp_code": "cnd_p130",
+    "type": "context",
+    "content": "我们的公共生活属于社会规则模块，位于「五年级下册 第2单元 公共生活靠大家」。学习前建议先掌握：弘扬优秀家风、人人爱护公物；再进入我们的公共生活的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0778",
+    "kp_code": "cnd_p130",
+    "type": "method",
+    "content": "我们的公共生活的掌握路径：1. 能说出公共场合应遵守的规则；2. 能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0779",
+    "kp_code": "cnd_p130",
+    "type": "pitfall",
+    "content": "我们的公共生活的易错点自检：对照掌握标准逐条核对——能说出公共场合应遵守的规则；能判断违反规则的行为并改正。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0780",
+    "kp_code": "cnd_p130",
+    "type": "example",
+    "content": "我们的公共生活例题：下面哪项最能说明「公共生活」？ 参考答案：人们在公共场所与他人共同活动、相互交往的生活"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0781",
+    "kp_code": "cnd_p131",
+    "type": "definition",
+    "content": "建立良好的公共秩序：理解并践行「建立良好的公共秩序」一课的基本要求，落实社会规则方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0782",
+    "kp_code": "cnd_p131",
+    "type": "criteria",
+    "content": "建立良好的公共秩序的掌握标准：能说出公共场合应遵守的规则；能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0783",
+    "kp_code": "cnd_p131",
+    "type": "context",
+    "content": "建立良好的公共秩序属于社会规则模块，位于「五年级下册 第2单元 公共生活靠大家」。学习前建议先掌握：我们的公共生活、生活离不开规则；再进入建立良好的公共秩序的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0784",
+    "kp_code": "cnd_p131",
+    "type": "method",
+    "content": "建立良好的公共秩序的掌握路径：1. 能说出公共场合应遵守的规则；2. 能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0785",
+    "kp_code": "cnd_p131",
+    "type": "pitfall",
+    "content": "建立良好的公共秩序的易错点自检：对照掌握标准逐条核对——能说出公共场合应遵守的规则；能判断违反规则的行为并改正。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0786",
+    "kp_code": "cnd_p131",
+    "type": "example",
+    "content": "建立良好的公共秩序例题：公共秩序是指什么？ 参考答案：人们在公共生活中共同遵守规则所形成的有序状态"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0787",
+    "kp_code": "cnd_p132",
+    "type": "definition",
+    "content": "我参与 我奉献：理解并践行「我参与 我奉献」一课的基本要求，落实社会规则方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0788",
+    "kp_code": "cnd_p132",
+    "type": "criteria",
+    "content": "我参与 我奉献的掌握标准：能说出公共场合应遵守的规则；能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0789",
+    "kp_code": "cnd_p132",
+    "type": "context",
+    "content": "我参与 我奉献属于社会规则模块，位于「五年级下册 第2单元 公共生活靠大家」。学习前建议先掌握：建立良好的公共秩序、我们都是热心人；再进入我参与 我奉献的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0790",
+    "kp_code": "cnd_p132",
+    "type": "method",
+    "content": "我参与 我奉献的掌握路径：1. 能说出公共场合应遵守的规则；2. 能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0791",
+    "kp_code": "cnd_p132",
+    "type": "pitfall",
+    "content": "我参与 我奉献的易错点自检：对照掌握标准逐条核对——能说出公共场合应遵守的规则；能判断违反规则的行为并改正。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0792",
+    "kp_code": "cnd_p132",
+    "type": "example",
+    "content": "我参与 我奉献例题：志愿者是指什么样的人？ 参考答案：自愿、不求报酬地为社会和他人提供服务的人"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0793",
+    "kp_code": "cnd_p133",
+    "type": "definition",
+    "content": "不甘屈辱 奋勇抗争：理解并践行「不甘屈辱 奋勇抗争」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0794",
+    "kp_code": "cnd_p133",
+    "type": "criteria",
+    "content": "不甘屈辱 奋勇抗争的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0795",
+    "kp_code": "cnd_p133",
+    "type": "context",
+    "content": "不甘屈辱 奋勇抗争属于公民与国家模块，位于「五年级下册 第3单元 百年追梦 复兴中华」。学习前建议先掌握：我参与 我奉献；再进入不甘屈辱 奋勇抗争的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0796",
+    "kp_code": "cnd_p133",
+    "type": "method",
+    "content": "不甘屈辱 奋勇抗争的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0797",
+    "kp_code": "cnd_p133",
+    "type": "pitfall",
+    "content": "不甘屈辱 奋勇抗争的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0798",
+    "kp_code": "cnd_p133",
+    "type": "example",
+    "content": "不甘屈辱 奋勇抗争例题：1839年，在虎门销毁鸦片的是谁？ 参考答案：林则徐"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0799",
+    "kp_code": "cnd_p134",
+    "type": "definition",
+    "content": "推翻帝制 民族觉醒：理解并践行「推翻帝制 民族觉醒」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0800",
+    "kp_code": "cnd_p134",
+    "type": "criteria",
+    "content": "推翻帝制 民族觉醒的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0801",
+    "kp_code": "cnd_p134",
+    "type": "context",
+    "content": "推翻帝制 民族觉醒属于公民与国家模块，位于「五年级下册 第3单元 百年追梦 复兴中华」。学习前建议先掌握：不甘屈辱 奋勇抗争；再进入推翻帝制 民族觉醒的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0802",
+    "kp_code": "cnd_p134",
+    "type": "method",
+    "content": "推翻帝制 民族觉醒的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0803",
+    "kp_code": "cnd_p134",
+    "type": "pitfall",
+    "content": "推翻帝制 民族觉醒的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0804",
+    "kp_code": "cnd_p134",
+    "type": "example",
+    "content": "推翻帝制 民族觉醒例题：领导辛亥革命、推翻清王朝统治的革命先行者是谁？ 参考答案：孙中山"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0805",
+    "kp_code": "cnd_p135",
+    "type": "definition",
+    "content": "中国有了共产党：理解并践行「中国有了共产党」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0806",
+    "kp_code": "cnd_p135",
+    "type": "criteria",
+    "content": "中国有了共产党的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0807",
+    "kp_code": "cnd_p135",
+    "type": "context",
+    "content": "中国有了共产党属于公民与国家模块，位于「五年级下册 第3单元 百年追梦 复兴中华」。学习前建议先掌握：推翻帝制 民族觉醒、开天辟地的大事变；再进入中国有了共产党的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0808",
+    "kp_code": "cnd_p135",
+    "type": "method",
+    "content": "中国有了共产党的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0809",
+    "kp_code": "cnd_p135",
+    "type": "pitfall",
+    "content": "中国有了共产党的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0810",
+    "kp_code": "cnd_p135",
+    "type": "example",
+    "content": "中国有了共产党例题：中国共产党成立于哪一年？ 参考答案：1921年"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0811",
+    "kp_code": "cnd_p136",
+    "type": "definition",
+    "content": "夺取抗日战争和人民解放战争的胜利：理解并践行「夺取抗日战争和人民解放战争的胜利」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0812",
+    "kp_code": "cnd_p136",
+    "type": "criteria",
+    "content": "夺取抗日战争和人民解放战争的胜利的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0813",
+    "kp_code": "cnd_p136",
+    "type": "context",
+    "content": "夺取抗日战争和人民解放战争的胜利属于公民与国家模块，位于「五年级下册 第3单元 百年追梦 复兴中华」。学习前建议先掌握：中国有了共产党、抗日战争的中流砥柱、夺取胜利的解放战争；再进入夺取抗日战争和人民解放战争的胜利的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0814",
+    "kp_code": "cnd_p136",
+    "type": "method",
+    "content": "夺取抗日战争和人民解放战争的胜利的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0815",
+    "kp_code": "cnd_p136",
+    "type": "pitfall",
+    "content": "夺取抗日战争和人民解放战争的胜利的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0816",
+    "kp_code": "cnd_p136",
+    "type": "example",
+    "content": "夺取抗日战争和人民解放战争的胜利例题：日本宣布无条件投降、中国人民抗日战争取得完全胜利，是在哪一年？ 参考答案：1945年"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0817",
+    "kp_code": "cnd_p137",
+    "type": "definition",
+    "content": "屹立在世界的东方：理解并践行「屹立在世界的东方」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0818",
+    "kp_code": "cnd_p137",
+    "type": "criteria",
+    "content": "屹立在世界的东方的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0819",
+    "kp_code": "cnd_p137",
+    "type": "context",
+    "content": "屹立在世界的东方属于公民与国家模块，位于「五年级下册 第3单元 百年追梦 复兴中华」。学习前建议先掌握：夺取抗日战争和人民解放战争的胜利、中国人民站起来了；再进入屹立在世界的东方的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0820",
+    "kp_code": "cnd_p137",
+    "type": "method",
+    "content": "屹立在世界的东方的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0821",
+    "kp_code": "cnd_p137",
+    "type": "pitfall",
+    "content": "屹立在世界的东方的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0822",
+    "kp_code": "cnd_p137",
+    "type": "example",
+    "content": "屹立在世界的东方例题：1949年10月1日，在天安门城楼上宣告中华人民共和国成立的是谁？ 参考答案：毛泽东"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0823",
+    "kp_code": "cnd_p138",
+    "type": "definition",
+    "content": "富起来到强起来：理解并践行「富起来到强起来」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0824",
+    "kp_code": "cnd_p138",
+    "type": "criteria",
+    "content": "富起来到强起来的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0825",
+    "kp_code": "cnd_p138",
+    "type": "context",
+    "content": "富起来到强起来属于公民与国家模块，位于「五年级下册 第3单元 百年追梦 复兴中华」。学习前建议先掌握：屹立在世界的东方、改革开放展宏图、历史性成就；再进入富起来到强起来的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0826",
+    "kp_code": "cnd_p138",
+    "type": "method",
+    "content": "富起来到强起来的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0827",
+    "kp_code": "cnd_p138",
+    "type": "pitfall",
+    "content": "富起来到强起来的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0828",
+    "kp_code": "cnd_p138",
+    "type": "example",
+    "content": "富起来到强起来例题：在「站起来、富起来、强起来」的发展历程中，标志着中国人民「站起来」的是？ 参考答案：中华人民共和国成立"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0829",
+    "kp_code": "cnd_p139",
+    "type": "definition",
+    "content": "法律是什么：理解并践行「法律是什么」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0830",
+    "kp_code": "cnd_p139",
+    "type": "criteria",
+    "content": "法律是什么的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0831",
+    "kp_code": "cnd_p139",
+    "type": "context",
+    "content": "法律是什么属于公民与国家模块，位于「六年级上册 第1单元 生活中的法律」。学习前建议先掌握：富起来到强起来、生活离不开规则；再进入法律是什么的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0832",
+    "kp_code": "cnd_p139",
+    "type": "method",
+    "content": "法律是什么的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0833",
+    "kp_code": "cnd_p139",
+    "type": "pitfall",
+    "content": "法律是什么的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0834",
+    "kp_code": "cnd_p139",
+    "type": "example",
+    "content": "法律是什么例题：关于法律，下列说法正确的是？ 参考答案：法律由国家制定或认可，人人都必须遵守"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0835",
+    "kp_code": "cnd_p140",
+    "type": "definition",
+    "content": "法律作用大：理解并践行「法律作用大」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0836",
+    "kp_code": "cnd_p140",
+    "type": "criteria",
+    "content": "法律作用大的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0837",
+    "kp_code": "cnd_p140",
+    "type": "context",
+    "content": "法律作用大属于公民与国家模块，位于「六年级上册 第1单元 生活中的法律」。学习前建议先掌握：法律是什么；再进入法律作用大的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0838",
+    "kp_code": "cnd_p140",
+    "type": "method",
+    "content": "法律作用大的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0839",
+    "kp_code": "cnd_p140",
+    "type": "pitfall",
+    "content": "法律作用大的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0840",
+    "kp_code": "cnd_p140",
+    "type": "example",
+    "content": "法律作用大例题：在我国，具有最高法律效力的是哪部法律？ 参考答案：宪法"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0841",
+    "kp_code": "cnd_p141",
+    "type": "definition",
+    "content": "宪法是根本法：理解并践行「宪法是根本法」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0842",
+    "kp_code": "cnd_p141",
+    "type": "criteria",
+    "content": "宪法是根本法的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0843",
+    "kp_code": "cnd_p141",
+    "type": "context",
+    "content": "宪法是根本法属于公民与国家模块，位于「六年级上册 第1单元 生活中的法律」。学习前建议先掌握：法律作用大、法律是什么；再进入宪法是根本法的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0844",
+    "kp_code": "cnd_p141",
+    "type": "method",
+    "content": "宪法是根本法的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0845",
+    "kp_code": "cnd_p141",
+    "type": "pitfall",
+    "content": "宪法是根本法的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0846",
+    "kp_code": "cnd_p141",
+    "type": "example",
+    "content": "宪法是根本法例题：我国宪法在国家法律体系中的地位是？ 参考答案：国家的根本法，法律效力最高"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0847",
+    "kp_code": "cnd_p142",
+    "type": "definition",
+    "content": "我是中国公民：理解并践行「我是中国公民」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0848",
+    "kp_code": "cnd_p142",
+    "type": "criteria",
+    "content": "我是中国公民的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0849",
+    "kp_code": "cnd_p142",
+    "type": "context",
+    "content": "我是中国公民属于公民与国家模块，位于「六年级上册 第2单元 公民与国家」。学习前建议先掌握：宪法是根本法、我们都是中国人；再进入我是中国公民的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0850",
+    "kp_code": "cnd_p142",
+    "type": "method",
+    "content": "我是中国公民的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0851",
+    "kp_code": "cnd_p142",
+    "type": "pitfall",
+    "content": "我是中国公民的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0852",
+    "kp_code": "cnd_p142",
+    "type": "example",
+    "content": "我是中国公民例题：判断一个人是不是中华人民共和国公民，依据是什么？ 参考答案：是否具有中华人民共和国国籍"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0853",
+    "kp_code": "cnd_p143",
+    "type": "definition",
+    "content": "公民的基本权利和义务：理解并践行「公民的基本权利和义务」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0854",
+    "kp_code": "cnd_p143",
+    "type": "criteria",
+    "content": "公民的基本权利和义务的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0855",
+    "kp_code": "cnd_p143",
+    "type": "context",
+    "content": "公民的基本权利和义务属于公民与国家模块，位于「六年级上册 第2单元 公民与国家」。学习前建议先掌握：我是中国公民；再进入公民的基本权利和义务的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0856",
+    "kp_code": "cnd_p143",
+    "type": "method",
+    "content": "公民的基本权利和义务的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0857",
+    "kp_code": "cnd_p143",
+    "type": "pitfall",
+    "content": "公民的基本权利和义务的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0858",
+    "kp_code": "cnd_p143",
+    "type": "example",
+    "content": "公民的基本权利和义务例题：下列属于我国公民基本义务的是？ 参考答案：依法纳税"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0859",
+    "kp_code": "cnd_p144",
+    "type": "definition",
+    "content": "了解国家机构：理解并践行「了解国家机构」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0860",
+    "kp_code": "cnd_p144",
+    "type": "criteria",
+    "content": "了解国家机构的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0861",
+    "kp_code": "cnd_p144",
+    "type": "context",
+    "content": "了解国家机构属于公民与国家模块，位于「六年级上册 第2单元 公民与国家」。学习前建议先掌握：公民的基本权利和义务；再进入了解国家机构的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0862",
+    "kp_code": "cnd_p144",
+    "type": "method",
+    "content": "了解国家机构的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0863",
+    "kp_code": "cnd_p144",
+    "type": "pitfall",
+    "content": "了解国家机构的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0864",
+    "kp_code": "cnd_p144",
+    "type": "example",
+    "content": "了解国家机构例题：我国的最高国家权力机关是？ 参考答案：全国人民代表大会"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0865",
+    "kp_code": "cnd_p145",
+    "type": "definition",
+    "content": "未成年人需特殊保护：理解并践行「未成年人需特殊保护」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0866",
+    "kp_code": "cnd_p145",
+    "type": "criteria",
+    "content": "未成年人需特殊保护的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0867",
+    "kp_code": "cnd_p145",
+    "type": "context",
+    "content": "未成年人需特殊保护属于公民与国家模块，位于「六年级上册 第3单元 我们受特殊保护」。学习前建议先掌握：了解国家机构、自我保护，免受伤害；再进入未成年人需特殊保护的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0868",
+    "kp_code": "cnd_p145",
+    "type": "method",
+    "content": "未成年人需特殊保护的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0869",
+    "kp_code": "cnd_p145",
+    "type": "pitfall",
+    "content": "未成年人需特殊保护的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0870",
+    "kp_code": "cnd_p145",
+    "type": "example",
+    "content": "未成年人需特殊保护例题：在我国法律中，未成年人是指？ 参考答案：未满十八周岁的公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0871",
+    "kp_code": "cnd_p146",
+    "type": "definition",
+    "content": "专门法律来保护：理解并践行「专门法律来保护」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0872",
+    "kp_code": "cnd_p146",
+    "type": "criteria",
+    "content": "专门法律来保护的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0873",
+    "kp_code": "cnd_p146",
+    "type": "context",
+    "content": "专门法律来保护属于公民与国家模块，位于「六年级上册 第3单元 我们受特殊保护」。学习前建议先掌握：未成年人需特殊保护；再进入专门法律来保护的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0874",
+    "kp_code": "cnd_p146",
+    "type": "method",
+    "content": "专门法律来保护的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0875",
+    "kp_code": "cnd_p146",
+    "type": "pitfall",
+    "content": "专门法律来保护的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0876",
+    "kp_code": "cnd_p146",
+    "type": "example",
+    "content": "专门法律来保护例题：专门保护未成年人合法权益的法律是？ 参考答案：《中华人民共和国未成年人保护法》"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0877",
+    "kp_code": "cnd_p147",
+    "type": "definition",
+    "content": "特殊关爱 助我成长：理解并践行「特殊关爱 助我成长」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0878",
+    "kp_code": "cnd_p147",
+    "type": "criteria",
+    "content": "特殊关爱 助我成长的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0879",
+    "kp_code": "cnd_p147",
+    "type": "context",
+    "content": "特殊关爱 助我成长属于公民与国家模块，位于「六年级上册 第3单元 我们受特殊保护」。学习前建议先掌握：专门法律来保护；再进入特殊关爱 助我成长的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0880",
+    "kp_code": "cnd_p147",
+    "type": "method",
+    "content": "特殊关爱 助我成长的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0881",
+    "kp_code": "cnd_p147",
+    "type": "pitfall",
+    "content": "特殊关爱 助我成长的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0882",
+    "kp_code": "cnd_p147",
+    "type": "example",
+    "content": "特殊关爱 助我成长例题：法院设立少年法庭，对涉及未成年人的案件特殊审理，这属于哪方面的保护？ 参考答案：司法保护"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0883",
+    "kp_code": "cnd_p148",
+    "type": "definition",
+    "content": "用好法律 维护权利：理解并践行「用好法律 维护权利」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0884",
+    "kp_code": "cnd_p148",
+    "type": "criteria",
+    "content": "用好法律 维护权利的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0885",
+    "kp_code": "cnd_p148",
+    "type": "context",
+    "content": "用好法律 维护权利属于公民与国家模块，位于「六年级上册 第4单元 知法守法 依法维权」。学习前建议先掌握：特殊关爱 助我成长、法律作用大；再进入用好法律 维护权利的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0886",
+    "kp_code": "cnd_p148",
+    "type": "method",
+    "content": "用好法律 维护权利的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0887",
+    "kp_code": "cnd_p148",
+    "type": "pitfall",
+    "content": "用好法律 维护权利的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0888",
+    "kp_code": "cnd_p148",
+    "type": "example",
+    "content": "用好法律 维护权利例题：消费者买到有质量问题的商品，可以拨打哪个电话投诉？ 参考答案：12315"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0889",
+    "kp_code": "cnd_p149",
+    "type": "definition",
+    "content": "做守法公民：理解并践行「做守法公民」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0890",
+    "kp_code": "cnd_p149",
+    "type": "criteria",
+    "content": "做守法公民的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0891",
+    "kp_code": "cnd_p149",
+    "type": "context",
+    "content": "做守法公民属于公民与国家模块，位于「六年级上册 第4单元 知法守法 依法维权」。学习前建议先掌握：用好法律 维护权利、建立良好的公共秩序；再进入做守法公民的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0892",
+    "kp_code": "cnd_p149",
+    "type": "method",
+    "content": "做守法公民的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0893",
+    "kp_code": "cnd_p149",
+    "type": "pitfall",
+    "content": "做守法公民的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0894",
+    "kp_code": "cnd_p149",
+    "type": "example",
+    "content": "做守法公民例题：在各类违法行为中，社会危害最严重、要受刑罚处罚的是？ 参考答案：犯罪"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0895",
+    "kp_code": "cnd_p150",
+    "type": "definition",
+    "content": "学会尊重：理解并践行「学会尊重」一课的基本要求，落实社会规则方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0896",
+    "kp_code": "cnd_p150",
+    "type": "criteria",
+    "content": "学会尊重的掌握标准：能说出公共场合应遵守的规则；能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0897",
+    "kp_code": "cnd_p150",
+    "type": "context",
+    "content": "学会尊重属于社会规则模块，位于「六年级下册 第1单元 完善自我 健康成长」。学习前建议先掌握：做守法公民；再进入学会尊重的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0898",
+    "kp_code": "cnd_p150",
+    "type": "method",
+    "content": "学会尊重的掌握路径：1. 能说出公共场合应遵守的规则；2. 能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0899",
+    "kp_code": "cnd_p150",
+    "type": "pitfall",
+    "content": "学会尊重的易错点自检：对照掌握标准逐条核对——能说出公共场合应遵守的规则；能判断违反规则的行为并改正。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0900",
+    "kp_code": "cnd_p150",
+    "type": "example",
+    "content": "学会尊重例题：尊重他人首先要做到什么？ 参考答案：平等待人，不因外貌家境轻视别人"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0901",
+    "kp_code": "cnd_p151",
+    "type": "definition",
+    "content": "学会宽容：理解并践行「学会宽容」一课的基本要求，落实社会规则方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0902",
+    "kp_code": "cnd_p151",
+    "type": "criteria",
+    "content": "学会宽容的掌握标准：能说出公共场合应遵守的规则；能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0903",
+    "kp_code": "cnd_p151",
+    "type": "context",
+    "content": "学会宽容属于社会规则模块，位于「六年级下册 第1单元 完善自我 健康成长」。学习前建议先掌握：学会尊重、当冲突发生；再进入学会宽容的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0904",
+    "kp_code": "cnd_p151",
+    "type": "method",
+    "content": "学会宽容的掌握路径：1. 能说出公共场合应遵守的规则；2. 能判断违反规则的行为并改正"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0905",
+    "kp_code": "cnd_p151",
+    "type": "pitfall",
+    "content": "学会宽容的易错点自检：对照掌握标准逐条核对——能说出公共场合应遵守的规则；能判断违反规则的行为并改正。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0906",
+    "kp_code": "cnd_p151",
+    "type": "example",
+    "content": "学会宽容例题：宽容的意思是？ 参考答案：能容忍别人的过失，不斤斤计较"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0907",
+    "kp_code": "cnd_p152",
+    "type": "definition",
+    "content": "学会反思：理解并践行「学会反思」一课的基本要求，落实生活与安全方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0908",
+    "kp_code": "cnd_p152",
+    "type": "criteria",
+    "content": "学会反思的掌握标准：能说出与本课相关的安全或健康做法；能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0909",
+    "kp_code": "cnd_p152",
+    "type": "context",
+    "content": "学会反思属于生活与安全模块，位于「六年级下册 第1单元 完善自我 健康成长」。学习前建议先掌握：学会宽容、错了就要改；再进入学会反思的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0910",
+    "kp_code": "cnd_p152",
+    "type": "method",
+    "content": "学会反思的掌握路径：1. 能说出与本课相关的安全或健康做法；2. 能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0911",
+    "kp_code": "cnd_p152",
+    "type": "pitfall",
+    "content": "学会反思的易错点自检：对照掌握标准逐条核对——能说出与本课相关的安全或健康做法；能在情境中选择正确行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0912",
+    "kp_code": "cnd_p152",
+    "type": "example",
+    "content": "学会反思例题：“吾日三省吾身”提倡的是？ 参考答案：每天多次反省自己的言行"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0913",
+    "kp_code": "cnd_p153",
+    "type": "definition",
+    "content": "地球——我们的家园：理解并践行「地球——我们的家园」一课的基本要求，落实自然与环境方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0914",
+    "kp_code": "cnd_p153",
+    "type": "criteria",
+    "content": "地球——我们的家园的掌握标准：能说出爱护自然或节约资源的做法；能在生活中选择环保行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0915",
+    "kp_code": "cnd_p153",
+    "type": "context",
+    "content": "地球——我们的家园属于自然与环境模块，位于「六年级下册 第2单元 爱护地球 共同责任」。学习前建议先掌握：学会反思、爱护动植物、家乡的喜与忧；再进入地球——我们的家园的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0916",
+    "kp_code": "cnd_p153",
+    "type": "method",
+    "content": "地球——我们的家园的掌握路径：1. 能说出爱护自然或节约资源的做法；2. 能在生活中选择环保行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0917",
+    "kp_code": "cnd_p153",
+    "type": "pitfall",
+    "content": "地球——我们的家园的易错点自检：对照掌握标准逐条核对——能说出爱护自然或节约资源的做法；能在生活中选择环保行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0918",
+    "kp_code": "cnd_p153",
+    "type": "example",
+    "content": "地球——我们的家园例题：全球气候变暖主要与下面哪种现象有关？ 参考答案：大量排放二氧化碳等温室气体"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0919",
+    "kp_code": "cnd_p154",
+    "type": "definition",
+    "content": "应对自然灾害：理解并践行「应对自然灾害」一课的基本要求，落实自然与环境方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0920",
+    "kp_code": "cnd_p154",
+    "type": "criteria",
+    "content": "应对自然灾害的掌握标准：能说出爱护自然或节约资源的做法；能在生活中选择环保行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0921",
+    "kp_code": "cnd_p154",
+    "type": "context",
+    "content": "应对自然灾害属于自然与环境模块，位于「六年级下册 第2单元 爱护地球 共同责任」。学习前建议先掌握：地球——我们的家园；再进入应对自然灾害的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0922",
+    "kp_code": "cnd_p154",
+    "type": "method",
+    "content": "应对自然灾害的掌握路径：1. 能说出爱护自然或节约资源的做法；2. 能在生活中选择环保行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0923",
+    "kp_code": "cnd_p154",
+    "type": "pitfall",
+    "content": "应对自然灾害的易错点自检：对照掌握标准逐条核对——能说出爱护自然或节约资源的做法；能在生活中选择环保行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0924",
+    "kp_code": "cnd_p154",
+    "type": "example",
+    "content": "应对自然灾害例题：我国的“全国防灾减灾日”是每年的哪一天？ 参考答案：5月12日"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0925",
+    "kp_code": "cnd_p155",
+    "type": "definition",
+    "content": "探访古代文明：理解并践行「探访古代文明」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0926",
+    "kp_code": "cnd_p155",
+    "type": "criteria",
+    "content": "探访古代文明的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0927",
+    "kp_code": "cnd_p155",
+    "type": "context",
+    "content": "探访古代文明属于公民与国家模块，位于「六年级下册 第3单元 多样文明 多彩生活」。学习前建议先掌握：应对自然灾害；再进入探访古代文明的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0928",
+    "kp_code": "cnd_p155",
+    "type": "method",
+    "content": "探访古代文明的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0929",
+    "kp_code": "cnd_p155",
+    "type": "pitfall",
+    "content": "探访古代文明的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0930",
+    "kp_code": "cnd_p155",
+    "type": "example",
+    "content": "探访古代文明例题：世界四大文明古国是？ 参考答案：中国、古埃及、古巴比伦、古印度"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0931",
+    "kp_code": "cnd_p156",
+    "type": "definition",
+    "content": "多元文化 多样魅力：理解并践行「多元文化 多样魅力」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0932",
+    "kp_code": "cnd_p156",
+    "type": "criteria",
+    "content": "多元文化 多样魅力的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0933",
+    "kp_code": "cnd_p156",
+    "type": "context",
+    "content": "多元文化 多样魅力属于公民与国家模块，位于「六年级下册 第3单元 多样文明 多彩生活」。学习前建议先掌握：探访古代文明；再进入多元文化 多样魅力的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0934",
+    "kp_code": "cnd_p156",
+    "type": "method",
+    "content": "多元文化 多样魅力的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0935",
+    "kp_code": "cnd_p156",
+    "type": "pitfall",
+    "content": "多元文化 多样魅力的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0936",
+    "kp_code": "cnd_p156",
+    "type": "example",
+    "content": "多元文化 多样魅力例题：各国各民族有不同的语言、服饰、节日和艺术，这说明世界文化具有什么特点？ 参考答案：多样性"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0937",
+    "kp_code": "cnd_p157",
+    "type": "definition",
+    "content": "科技发展 造福人类：理解并践行「科技发展 造福人类」一课的基本要求，落实生活与安全方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0938",
+    "kp_code": "cnd_p157",
+    "type": "criteria",
+    "content": "科技发展 造福人类的掌握标准：能说出与本课相关的安全或健康做法；能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0939",
+    "kp_code": "cnd_p157",
+    "type": "context",
+    "content": "科技发展 造福人类属于生活与安全模块，位于「六年级下册 第4单元 让世界更美好」。学习前建议先掌握：多元文化 多样魅力、科技力量大；再进入科技发展 造福人类的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0940",
+    "kp_code": "cnd_p157",
+    "type": "method",
+    "content": "科技发展 造福人类的掌握路径：1. 能说出与本课相关的安全或健康做法；2. 能在情境中选择正确行为"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0941",
+    "kp_code": "cnd_p157",
+    "type": "pitfall",
+    "content": "科技发展 造福人类的易错点自检：对照掌握标准逐条核对——能说出与本课相关的安全或健康做法；能在情境中选择正确行为。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0942",
+    "kp_code": "cnd_p157",
+    "type": "example",
+    "content": "科技发展 造福人类例题：我国科学家袁隆平的杰出贡献是？ 参考答案：成功培育出杂交水稻"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0943",
+    "kp_code": "cnd_p158",
+    "type": "definition",
+    "content": "日益重要的国际组织：理解并践行「日益重要的国际组织」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0944",
+    "kp_code": "cnd_p158",
+    "type": "criteria",
+    "content": "日益重要的国际组织的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0945",
+    "kp_code": "cnd_p158",
+    "type": "context",
+    "content": "日益重要的国际组织属于公民与国家模块，位于「六年级下册 第4单元 让世界更美好」。学习前建议先掌握：科技发展 造福人类；再进入日益重要的国际组织的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0946",
+    "kp_code": "cnd_p158",
+    "type": "method",
+    "content": "日益重要的国际组织的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0947",
+    "kp_code": "cnd_p158",
+    "type": "pitfall",
+    "content": "日益重要的国际组织的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0948",
+    "kp_code": "cnd_p158",
+    "type": "example",
+    "content": "日益重要的国际组织例题：联合国成立的主要目的是？ 参考答案：维护世界和平，促进国际合作"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0949",
+    "kp_code": "cnd_p159",
+    "type": "definition",
+    "content": "我们爱和平：理解并践行「我们爱和平」一课的基本要求，落实公民与国家方面的正确做法。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0950",
+    "kp_code": "cnd_p159",
+    "type": "criteria",
+    "content": "我们爱和平的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0951",
+    "kp_code": "cnd_p159",
+    "type": "context",
+    "content": "我们爱和平属于公民与国家模块，位于「六年级下册 第4单元 让世界更美好」。学习前建议先掌握：日益重要的国际组织；再进入我们爱和平的典型题型。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0952",
+    "kp_code": "cnd_p159",
+    "type": "method",
+    "content": "我们爱和平的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0953",
+    "kp_code": "cnd_p159",
+    "type": "pitfall",
+    "content": "我们爱和平的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "MORALITY_PRIMARY-0954",
+    "kp_code": "cnd_p159",
+    "type": "example",
+    "content": "我们爱和平例题：联合国确定的国际和平日是每年的哪一天？ 参考答案：9月21日"
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "subject": "history_high",
+  "chunks": 720,
+  "dim": 512,
+  "rounds": 200,
+  "p50Ms": 13.7919,
+  "p95Ms": 20.14,
+  "indexBytes": 1474605,
+  "faiss": true
+}

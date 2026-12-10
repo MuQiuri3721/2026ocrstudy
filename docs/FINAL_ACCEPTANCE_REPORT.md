@@ -1,6 +1,6 @@
 # 知阅启思 · 最终全链路验收报告
 
-- 执行时间：2026-12-10T21:14:00
+- 执行时间：2026-12-10T23:53:47
 - 结论：PASS
 - 环境：SpringBoot `demo`（H2）+ FastAPI `INLINE_EXEC_MODE`
 - 复现命令：`python ai-service/scripts/final_acceptance.py`
@@ -19,16 +19,16 @@
 | Vault 五类目录与 Wikilink | PASS | files=10 links=27 |
 | Obsidian 批注反向导入与查询 | PASS | noteKeys=['02-错题原子卡/T-DEMO-004-Q1-虚拟内存.md'] |
 | 重新导出自动回填用户批注 | PASS | path=02-错题原子卡/T-DEMO-004-Q1-虚拟内存.md |
-| 本地增量同步首次落盘 | PASS | vault=E:\kaifa\软件创新大赛\zhiyue-qisi\backend\data\demo\obsidian-vaults\user-1\final-211423 created=10 |
+| 本地增量同步首次落盘 | PASS | vault=E:\kaifa\软件创新大赛\zhiyue-qisi\backend\data\demo\obsidian-vaults\user-1\final-235410 created=10 |
 | 二次同步保留用户批注 | PASS | preserved=7 |
 | 非法 vaultDirName 被拒绝 | PASS | http=400 |
 | 多轮苏格拉底持久化与轮次感知 | PASS | round=2 messages=4 |
 | 苏格拉底历史可重置 | PASS | deleted=4 |
 | AI/本地变式真批改 | PASS | score=0 verdict=wrong |
-| 自适应薄弱攻坚组卷 | PASS | quizId=QUIZ-C8E29615 count=3 |
-| 完整试卷流水线终态落库 | PASS | taskNo=T20261210211425853 status=SUCCEEDED questions=3 cited=3 |
-| Markdown 研学报告导出 | PASS | bytes=3443 |
-| Anki .apkg ZIP + 真实 SQLite collection.anki2 | PASS | bytes=7371 notes=38 cards=38 |
+| 自适应薄弱攻坚组卷 | PASS | quizId=QUIZ-85D7E42E count=3 |
+| 完整试卷流水线终态落库 | PASS | taskNo=T20261210235412530 status=SUCCEEDED questions=3 cited=3 |
+| Markdown 研学报告导出 | PASS | bytes=3437 |
+| Anki .apkg ZIP + 真实 SQLite collection.anki2 | PASS | bytes=7359 notes=38 cards=38 |
 | 错题 PDF 复习卷可下载 | PASS | bytes=47426 |
 | 多卷成长对比 + AI 考前冲刺教练 | PASS | exams=5 coachModel=deterministic_rule |
 | 90 天学习活跃度热力图 | PASS | cells=90 events=23 active=3 |

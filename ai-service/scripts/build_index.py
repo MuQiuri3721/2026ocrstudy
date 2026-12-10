@@ -53,12 +53,18 @@ def benchmark(index: ChunkIndex, queries: list[str], rounds: int = 200) -> tuple
     return round(statistics.mean(latencies), 4), round(percentile(latencies, 0.95), 4)
 
 
-def build_multi_subject() -> None:
+def build_multi_subject(subject_filter: str = "") -> None:
     registry_path = SUBJECTS_ROOT / "registry.json"
     registry = json.loads(registry_path.read_text(encoding="utf-8"))
     embedder = get_embedder()
     print(f"EMBEDDER {type(embedder).__name__} dim={embedder.dim}")
-    for subject in registry["subjects"]:
+    targets = [
+        item for item in registry["subjects"]
+        if not subject_filter or item["code"] == subject_filter
+    ]
+    if not targets:
+        raise SystemExit(f"未找到学科分片: {subject_filter}")
+    for subject in targets:
         code = subject["code"]
         chunks_path = SUBJECTS_ROOT / code / "chunks.json"
         if not chunks_path.exists():
@@ -117,10 +123,11 @@ def main() -> None:
     parser.add_argument("--chunks", default=str(PROJECT_ROOT / "data" / "knowledge" / "chunks.json"))
     parser.add_argument("--out", default=str(PROJECT_ROOT / "data" / "knowledge" / "index"))
     parser.add_argument("--multi-subject", action="store_true", help="按 registry 构建各学科分片索引")
+    parser.add_argument("--subject", default="", help="仅构建指定学科分片（配合 --multi-subject）")
     args = parser.parse_args()
 
     if args.multi_subject:
-        build_multi_subject()
+        build_multi_subject(args.subject)
         return
 
     chunks = load_chunks(args.chunks)

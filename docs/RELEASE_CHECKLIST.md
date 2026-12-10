@@ -1,22 +1,23 @@
 # 知阅启思 · 封版验证清单
 
-> 版本：v0.5.0　验证时间：2026-12-10 21:17
+> 版本：v0.5.0　验证时间：2026-12-10 23:55
 > 环境：Windows 10 / JDK 21（release 17）/ Maven 3.9.14 / Python 3.11.9 / Node 20
-> 平台定位：全学段·多学科通用课程文档智能研学平台（内置初中 / 高中 / 大学 7 大示范包，支持一键导入 K-12 全 11 科 4,234 知识点）
+> 平台定位：全学段·多学科通用课程文档智能研学平台（内置小学 / 初中 / 高中 / 大学 24 个学科包，4,327 知识点）
 
 ## 一、自动化验证结果
 
 | 项目 | 命令 | 实测结果 |
 |---|---|---|
 | 后端单元与集成测试 | `mvn -f zhiyue-qisi/backend/pom.xml test` | 95 项，Failures 0，Errors 0；JaCoCo LINE 86.43% / BRANCH 35.45%（门禁 80% / 28%）；BUILD SUCCESS |
-| AI 服务测试 | `cd ai-service; python -m pytest tests/ -q` | 124 passed；pytest-cov 总覆盖率 87.87%（门禁 85%） |
+| AI 服务测试 | `cd ai-service; python -m pytest tests/ -q` | 124 passed；pytest-cov 总覆盖率 87.94%（门禁 85%） |
 | 检索增强与属性测试 | `cd ai-service; python -m pytest -q` | 新增 ONNX 接线/维度守卫 5 项、BM25 混合检索 7 项、Hypothesis 属性测试 5 项，全部通过 |
 | 前端单元测试与生产构建 | `npm test && npm run build`（`frontend/`） | 沿用总指挥验收基线：Vitest 4 文件 16/16 passed；`vue-tsc --noEmit && vite build` 0 错误（本单未改前端） |
-| 7 学科示范包知识点 | `python scripts/import_taxonomy.py --multi-subject` | 7 包合计 1,364 知识点（初中数学 315 / 高中数学 271 / 物理 177 / 化学 102 / 英语 259 / 语文 144 / 计算机 408 96） |
-| 知识卡片规模 | `python scripts/generate_cards.py --multi-subject` | 8,184 条卡片，definition/method/pitfall/example 全覆盖 |
-| 分片 FAISS 索引 | `python scripts/build_index.py --multi-subject` | 7 包全部 faiss=True，bge-small-zh-v1.5 ONNX 512 维，索引文件合计 15.98 MB |
-| 多学科召回延迟 | `python scripts/bench_faiss.py --multi-subject --report docs/EVAL_REPORT.md` | 每科 200 轮：FAISS P95 0.4855–1.3641 ms；混合检索 P95 19.26–26.69 ms（含在线编码），Recall@5 100%；LRU≤3 最坏常驻 9.90 MB |
-| 七类指标 | `python scripts/run_eval.py` | 切分 100%、红笔 100%、Top-3 97.73%、Top-5 97.73%、双校验违规率 0.00%、拒答率 9.09%、P95 60.501 ms（含 ONNX 编码） |
+| 24 学科包知识点 | `python scripts/import_taxonomy.py --all-k12` | 24 包合计 4,327 知识点（K-12 全 11 科 × 学段 + 大学 408） |
+| 知识卡片规模 | `python scripts/generate_cards.py --multi-subject` | 25,962 条卡片，definition/criteria/context/method/pitfall/example 全覆盖 |
+| 分片 FAISS 索引 | `python scripts/build_index.py --multi-subject` | 24 包全部 faiss=True，bge-small-zh-v1.5 ONNX 512 维，索引文件合计 50.71 MB |
+| 多学科召回延迟 | `python scripts/bench_faiss.py --multi-subject --report docs/EVAL_REPORT.md` | 每科 200 轮：FAISS P95 0.2053–1.4601 ms；混合检索 P95 11.57–18.70 ms（含在线编码），Recall@5 100%；LRU≤3 最坏常驻 12.93 MB |
+| 多学科语义改写 | `python scripts/eval_semantic_paraphrase.py --per-subject 10` | 千问生成 90 条无原词改写提问，覆盖 9 学科：Recall@5 78.89%，稳态 P95 13.08 ms；报告 `docs/SEMANTIC_EVAL_REPORT.md` |
+| 七类指标 | `python scripts/run_eval.py` | 切分 100%、红笔 100%、Top-3 97.73%、Top-5 97.73%、双校验违规率 0.00%、拒答率 9.09%、P95 29.163 ms（含 ONNX 编码） |
 | 多形态试卷批量回归 | `python scripts/generate_sample_papers.py` + `run_vision_batch_eval.py` | 10 份/12 页，透视与光照稳定率 100%，页眉脱敏覆盖率 100%，单双栏 100%，红笔 100%，黑白降级 100%，单页 195.33 ms |
 | 多页 PDF 回归 | `python scripts/eval_multipage_pdf.py` | 3 份/9 页，页数解析 100%，pageRange 6/6，切分与红笔 100%，单页 165.11 ms |
 | 跨语言 HMAC 闭环（物理） | `python scripts/e2e_cross_service.py --mode inline --subject physics_high` | 16/16 PASS；taskNo=T20261210104726087；3 题、wrong/correct/half、3 条 PHYSICS_HIGH-* 引用、Markdown 5,060 字节 |
@@ -30,7 +31,7 @@
 | Wave 7 AI 冲刺教练 | `test_growth_coach.py` | 6/6 PASS：HMAC 401、缺 exams 400、离线多情形、空历史、MockTransport、坏 JSON 降级 |
 | 最终全链路验收 | `python ai-service/scripts/final_acceptance.py` | **25/25 PASS**：Wave 6 全链路 + Anki 38 notes/38 cards、PDF 47,426 bytes、5 份试卷成长对比、90 天热力图 23 events；报告 `docs/FINAL_ACCEPTANCE_REPORT.md` |
 | 前端浏览器只读 E2E | 现有 Vite `5173` + demo `8080` | `/dashboard` 工作台、`/profile` 个人画像与 Obsidian、`/review` FSRS 复习均 PASS，无崩溃 |
-| 代码卫生 | `python scripts/audit_hygiene.py` | 扫描 237 文件，待办标记=0，修复标记=0，硬编码密钥=0 |
+| 代码卫生 | `python scripts/audit_hygiene.py` | 扫描 238 文件，待办标记=0，修复标记=0，硬编码密钥=0 |
 | Compose 校验 | `docker compose -f deploy/docker-compose.yml config --quiet` | 完整版与 lite 版均通过 |
 | Compose 镜像构建 | `docker compose -f deploy/docker-compose.yml build` | 4 个服务镜像（ai-api / ai-worker / backend / frontend）全部构建成功；backend 多阶段镜像使用 Maven 阿里云镜像源 + BuildKit 依赖缓存，约 89s 完成；ai-api 容器内 FAISS/BM25 冒烟通过 |
 | Docker 整栈运行 | `docker compose -f deploy/docker-compose.yml up -d` | 清空卷后从零启动：7 容器 Up；MySQL/Redis healthy；`/api/health` UP；`/api/subjects` 7 学科；init + seed 自动创建 demo 账号；Anki 30 notes/30 cards、PDF 15,426 bytes、4 份试卷成长对比、90 天热力图 20 events 全部 200 |
@@ -87,7 +88,7 @@
 ## 六、已知边界
 
 1. demo 与离线评测使用 `mock_demo` OCR 适配器与本地 mock 大模型；真实 OCR / VLM / DeepSeek / qwen-plus 需在 `.env` 配置密钥后联调。
-2. 7 大示范包已预构建分片索引；K-12 全 11 科 4,234 点可通过 `import_taxonomy.py --all-k12` 一键导入，但未全部预构建索引。
+2. 24 个学科包已全部预构建分片索引；演示库默认启用 7 科，执行 `deploy/seed_k12_subjects.sql` 可一键启用全量 24 科。
 3. Docker 守护进程在本机未启动，镜像构建与容器运行未实测；Compose 配置已通过语法与依赖校验。
 4. 前端工作台（7 大视图 + 5 大核心组件 + 工程评测审计抽屉）由总指挥实现并验收：Vitest 16/16、TypeScript 零错误构建、实时全栈浏览器 E2E 通过。
 5. 手写潦草字迹仍依赖人工校对，不承诺全自动识别。

@@ -1,0 +1,10 @@
+{
+  "subject": "morality_junior",
+  "chunks": 660,
+  "dim": 512,
+  "rounds": 200,
+  "p50Ms": 12.8994,
+  "p95Ms": 17.2623,
+  "indexBytes": 1351725,
+  "faiss": true
+}

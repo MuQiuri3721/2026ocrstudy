@@ -1,0 +1,3314 @@
+[
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0001",
+    "kp_code": "cnp_001",
+    "type": "definition",
+    "content": "长度和时间的测量：认识长度和时间的国际单位，会用刻度尺测长度、用停表测时间，会读数（估读到分度值下一位），知道误差不是错误。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0002",
+    "kp_code": "cnp_001",
+    "type": "criteria",
+    "content": "长度和时间的测量的掌握标准：能进行长度、时间的单位换算；会正确使用刻度尺读数并估读；能区分误差与错误，知道多次测量取平均值可以减小误差"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0003",
+    "kp_code": "cnp_001",
+    "type": "context",
+    "content": "长度和时间的测量属于运动和相互作用模块，位于「八上 第一章 机械运动 1.1」，是本知识链的入门起点。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0004",
+    "kp_code": "cnp_001",
+    "type": "method",
+    "content": "长度和时间的测量的掌握路径：1. 能进行长度、时间的单位换算；2. 会正确使用刻度尺读数并估读；3. 能区分误差与错误，知道多次测量取平均值可以减小误差"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0005",
+    "kp_code": "cnp_001",
+    "type": "pitfall",
+    "content": "长度和时间的测量的易错根因：八年级物理的起点之一：测量只用到小学的长度、时间单位和小数，没有物理先修。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0006",
+    "kp_code": "cnp_001",
+    "type": "example",
+    "content": "长度和时间的测量例题：长度的国际单位是什么？ 参考答案：米（m）"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0007",
+    "kp_code": "cnp_002",
+    "type": "definition",
+    "content": "运动的描述：知道机械运动；知道判断物体是运动还是静止要先选参照物，同一物体选不同参照物时运动情况可能不同。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0008",
+    "kp_code": "cnp_002",
+    "type": "criteria",
+    "content": "运动的描述的掌握标准：能说出什么是机械运动；能根据参照物判断物体是运动还是静止；能举例说明运动和静止的相对性"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0009",
+    "kp_code": "cnp_002",
+    "type": "context",
+    "content": "运动的描述属于运动和相互作用模块，位于「八上 第一章 机械运动 1.2」。学习前建议先掌握：长度和时间的测量；再进入运动的描述的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0010",
+    "kp_code": "cnp_002",
+    "type": "method",
+    "content": "运动的描述的掌握路径：1. 能说出什么是机械运动；2. 能根据参照物判断物体是运动还是静止；3. 能举例说明运动和静止的相对性"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0011",
+    "kp_code": "cnp_002",
+    "type": "pitfall",
+    "content": "运动的描述的易错点自检：对照掌握标准逐条核对——能说出什么是机械运动；能根据参照物判断物体是运动还是静止；能举例说明运动和静止的相对性。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0012",
+    "kp_code": "cnp_002",
+    "type": "example",
+    "content": "运动的描述例题：坐在行驶的列车里的乘客，以哪个物体为参照物时，他是静止的？ 参考答案：他坐的车厢"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0013",
+    "kp_code": "cnp_003",
+    "type": "definition",
+    "content": "运动的快慢：理解速度的意义和公式 v = s/t，知道单位 m/s 与 km/h 的换算，能区分匀速直线运动和变速运动，会用平均速度做简单计算。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0014",
+    "kp_code": "cnp_003",
+    "type": "criteria",
+    "content": "运动的快慢的掌握标准：能用 v = s/t 及其变形进行计算；能进行 m/s 与 km/h 的换算（1 m/s = 3.6 km/h）；知道平均速度要用总路程除以总时间"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0015",
+    "kp_code": "cnp_003",
+    "type": "context",
+    "content": "运动的快慢属于运动和相互作用模块，位于「八上 第一章 机械运动 1.3」。学习前建议先掌握：长度和时间的测量、运动的描述；再进入运动的快慢的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0016",
+    "kp_code": "cnp_003",
+    "type": "method",
+    "content": "运动的快慢的掌握路径：1. 能用 v = s/t 及其变形进行计算；2. 能进行 m/s 与 km/h 的换算（1 m/s = 3.6 km/h）；3. 知道平均速度要用总路程除以总时间"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0017",
+    "kp_code": "cnp_003",
+    "type": "pitfall",
+    "content": "运动的快慢的易错点自检：对照掌握标准逐条核对——能用 v = s/t 及其变形进行计算；能进行 m/s 与 km/h 的换算（1 m/s = 3.6 km/h）；知道平均速度要用总路程除以总时间。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0018",
+    "kp_code": "cnp_003",
+    "type": "example",
+    "content": "运动的快慢例题：一辆汽车 2 h 行驶了 144 km，它的平均速度是多少？ 参考答案：72 km/h"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0019",
+    "kp_code": "cnp_004",
+    "type": "definition",
+    "content": "速度的测量：会用刻度尺和停表（或传感器）测量物体运动的平均速度，知道实验原理是 v = s/t，能分析斜面上小车前后半程的速度变化。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0020",
+    "kp_code": "cnp_004",
+    "type": "criteria",
+    "content": "速度的测量的掌握标准：能说出测平均速度的原理和器材；会根据测量数据计算各段的平均速度；知道小车沿斜面下滑时速度越来越大"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0021",
+    "kp_code": "cnp_004",
+    "type": "context",
+    "content": "速度的测量属于运动和相互作用模块，位于「八上 第一章 机械运动 1.4」。学习前建议先掌握：运动的快慢；再进入速度的测量的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0022",
+    "kp_code": "cnp_004",
+    "type": "method",
+    "content": "速度的测量的掌握路径：1. 能说出测平均速度的原理和器材；2. 会根据测量数据计算各段的平均速度；3. 知道小车沿斜面下滑时速度越来越大"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0023",
+    "kp_code": "cnp_004",
+    "type": "pitfall",
+    "content": "速度的测量的易错点自检：对照掌握标准逐条核对——能说出测平均速度的原理和器材；会根据测量数据计算各段的平均速度；知道小车沿斜面下滑时速度越来越大。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0024",
+    "kp_code": "cnp_004",
+    "type": "example",
+    "content": "速度的测量例题：测量小车沿斜面下滑的平均速度，实验原理是什么？ 参考答案：v = s/t"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0025",
+    "kp_code": "cnp_005",
+    "type": "definition",
+    "content": "声音的产生与传播：知道声音是由物体振动产生的，声音的传播需要介质，真空不能传声；知道声速与介质种类和温度有关，15 ℃ 空气中声速约 340 m/s。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0026",
+    "kp_code": "cnp_005",
+    "type": "criteria",
+    "content": "声音的产生与传播的掌握标准：能说出声音产生和传播的条件；知道真空不能传声；能比较声音在固体、液体、气体中传播的快慢"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0027",
+    "kp_code": "cnp_005",
+    "type": "context",
+    "content": "声音的产生与传播属于运动和相互作用模块，位于「八上 第二章 声现象 2.1」，是本知识链的入门起点。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0028",
+    "kp_code": "cnp_005",
+    "type": "method",
+    "content": "声音的产生与传播的掌握路径：1. 能说出声音产生和传播的条件；2. 知道真空不能传声；3. 能比较声音在固体、液体、气体中传播的快慢"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0029",
+    "kp_code": "cnp_005",
+    "type": "pitfall",
+    "content": "声音的产生与传播的易错根因：八年级物理声学的起点，只用到生活经验。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0030",
+    "kp_code": "cnp_005",
+    "type": "example",
+    "content": "声音的产生与传播例题：声音是怎样产生的？ 参考答案：由物体振动产生"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0031",
+    "kp_code": "cnp_006",
+    "type": "definition",
+    "content": "声音的特性：知道音调、响度、音色是声音的三个特性：音调与频率有关，响度与振幅和距离发声体远近有关，音色由发声体本身决定。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0032",
+    "kp_code": "cnp_006",
+    "type": "criteria",
+    "content": "声音的特性的掌握标准：能区分音调、响度和音色；知道音调由频率决定，响度与振幅有关；知道人耳听觉的频率范围及超声、次声"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0033",
+    "kp_code": "cnp_006",
+    "type": "context",
+    "content": "声音的特性属于运动和相互作用模块，位于「八上 第二章 声现象 2.2」。学习前建议先掌握：声音的产生与传播；再进入声音的特性的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0034",
+    "kp_code": "cnp_006",
+    "type": "method",
+    "content": "声音的特性的掌握路径：1. 能区分音调、响度和音色；2. 知道音调由频率决定，响度与振幅有关；3. 知道人耳听觉的频率范围及超声、次声"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0035",
+    "kp_code": "cnp_006",
+    "type": "pitfall",
+    "content": "声音的特性的易错点自检：对照掌握标准逐条核对——能区分音调、响度和音色；知道音调由频率决定，响度与振幅有关；知道人耳听觉的频率范围及超声、次声。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0036",
+    "kp_code": "cnp_006",
+    "type": "example",
+    "content": "声音的特性例题：“闻其声而知其人”，主要是根据声音的哪个特性？ 参考答案：音色"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0037",
+    "kp_code": "cnp_007",
+    "type": "definition",
+    "content": "声的利用：知道声可以传递信息，也可以传递能量，能举出回声定位、B 超、超声波清洗、碎石等实例。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0038",
+    "kp_code": "cnp_007",
+    "type": "criteria",
+    "content": "声的利用的掌握标准：能区分声传递信息与传递能量的实例；会用回声测距进行简单计算"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0039",
+    "kp_code": "cnp_007",
+    "type": "context",
+    "content": "声的利用属于运动和相互作用模块，位于「八上 第二章 声现象 2.3」。学习前建议先掌握：声音的特性、运动的快慢；再进入声的利用的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0040",
+    "kp_code": "cnp_007",
+    "type": "method",
+    "content": "声的利用的掌握路径：1. 能区分声传递信息与传递能量的实例；2. 会用回声测距进行简单计算"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0041",
+    "kp_code": "cnp_007",
+    "type": "pitfall",
+    "content": "声的利用的易错点自检：对照掌握标准逐条核对——能区分声传递信息与传递能量的实例；会用回声测距进行简单计算。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0042",
+    "kp_code": "cnp_007",
+    "type": "example",
+    "content": "声的利用例题：医生用 B 超检查身体，利用了声的什么作用？ 参考答案：传递信息"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0043",
+    "kp_code": "cnp_008",
+    "type": "definition",
+    "content": "噪声的危害和控制：知道噪声的来源和危害，知道用分贝（dB）表示声音强弱的等级，知道在声源处、传播过程中、人耳处控制噪声的方法。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0044",
+    "kp_code": "cnp_008",
+    "type": "criteria",
+    "content": "噪声的危害和控制的掌握标准：能说出控制噪声的三个途径并举例；知道分贝表示声音强弱的等级"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0045",
+    "kp_code": "cnp_008",
+    "type": "context",
+    "content": "噪声的危害和控制属于运动和相互作用模块，位于「八上 第二章 声现象 2.4」。学习前建议先掌握：声音的特性；再进入噪声的危害和控制的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0046",
+    "kp_code": "cnp_008",
+    "type": "method",
+    "content": "噪声的危害和控制的掌握路径：1. 能说出控制噪声的三个途径并举例；2. 知道分贝表示声音强弱的等级"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0047",
+    "kp_code": "cnp_008",
+    "type": "pitfall",
+    "content": "噪声的危害和控制的易错点自检：对照掌握标准逐条核对——能说出控制噪声的三个途径并举例；知道分贝表示声音强弱的等级。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0048",
+    "kp_code": "cnp_008",
+    "type": "example",
+    "content": "噪声的危害和控制例题：声音的强弱等级用什么单位表示？ 参考答案：分贝（dB）"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0049",
+    "kp_code": "cnp_009",
+    "type": "definition",
+    "content": "跨学科实践：制作隔音房间模型：运用声的传播和噪声控制知识，选择材料、设计并制作隔音房间模型，比较不同材料的隔音效果。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0050",
+    "kp_code": "cnp_009",
+    "type": "criteria",
+    "content": "跨学科实践：制作隔音房间模型的掌握标准：能说出选择隔音材料要考虑的因素；能设计控制变量的比较方案"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0051",
+    "kp_code": "cnp_009",
+    "type": "context",
+    "content": "跨学科实践：制作隔音房间模型属于跨学科实践模块，位于「八上 第二章 声现象 2.5」。学习前建议先掌握：噪声的危害和控制；再进入跨学科实践：制作隔音房间模型的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0052",
+    "kp_code": "cnp_009",
+    "type": "method",
+    "content": "跨学科实践：制作隔音房间模型的掌握路径：1. 能说出选择隔音材料要考虑的因素；2. 能设计控制变量的比较方案"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0053",
+    "kp_code": "cnp_009",
+    "type": "pitfall",
+    "content": "跨学科实践：制作隔音房间模型的易错点自检：对照掌握标准逐条核对——能说出选择隔音材料要考虑的因素；能设计控制变量的比较方案。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0054",
+    "kp_code": "cnp_009",
+    "type": "example",
+    "content": "跨学科实践：制作隔音房间模型例题：下列材料中，做隔音房间模型的内衬隔音效果较好的是哪一种？ 参考答案：多孔的泡沫塑料"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0055",
+    "kp_code": "cnp_010",
+    "type": "definition",
+    "content": "温度：知道温度表示物体的冷热程度，知道摄氏温度的规定，了解液体温度计的原理（液体热胀冷缩），会正确使用温度计和体温计。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0056",
+    "kp_code": "cnp_010",
+    "type": "criteria",
+    "content": "温度的掌握标准：能说出摄氏温度的规定和常见温度值；会正确使用温度计测量并读数（含零下读数）；知道体温计的特点与使用注意"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0057",
+    "kp_code": "cnp_010",
+    "type": "context",
+    "content": "温度属于物质模块，位于「八上 第三章 物态变化 3.1」，是本知识链的入门起点。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0058",
+    "kp_code": "cnp_010",
+    "type": "method",
+    "content": "温度的掌握路径：1. 能说出摄氏温度的规定和常见温度值；2. 会正确使用温度计测量并读数（含零下读数）；3. 知道体温计的特点与使用注意"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0059",
+    "kp_code": "cnp_010",
+    "type": "pitfall",
+    "content": "温度的易错根因：热学的起点，只用到生活经验和正负数。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0060",
+    "kp_code": "cnp_010",
+    "type": "example",
+    "content": "温度例题：常用液体温度计是根据什么原理制成的？ 参考答案：液体的热胀冷缩"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0061",
+    "kp_code": "cnp_011",
+    "type": "definition",
+    "content": "熔化和凝固：知道熔化和凝固的概念，知道晶体有熔点、非晶体没有，晶体熔化时吸热温度不变，能读熔化、凝固图像。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0062",
+    "kp_code": "cnp_011",
+    "type": "criteria",
+    "content": "熔化和凝固的掌握标准：能区分熔化与凝固，说出吸热、放热；能区分晶体和非晶体；能从熔化图像读出熔点和熔化时间"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0063",
+    "kp_code": "cnp_011",
+    "type": "context",
+    "content": "熔化和凝固属于物质模块，位于「八上 第三章 物态变化 3.2」。学习前建议先掌握：温度；再进入熔化和凝固的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0064",
+    "kp_code": "cnp_011",
+    "type": "method",
+    "content": "熔化和凝固的掌握路径：1. 能区分熔化与凝固，说出吸热、放热；2. 能区分晶体和非晶体；3. 能从熔化图像读出熔点和熔化时间"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0065",
+    "kp_code": "cnp_011",
+    "type": "pitfall",
+    "content": "熔化和凝固的易错点自检：对照掌握标准逐条核对——能区分熔化与凝固，说出吸热、放热；能区分晶体和非晶体；能从熔化图像读出熔点和熔化时间。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0066",
+    "kp_code": "cnp_011",
+    "type": "example",
+    "content": "熔化和凝固例题：物质从固态变成液态叫什么？ 参考答案：熔化"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0067",
+    "kp_code": "cnp_012",
+    "type": "definition",
+    "content": "汽化和液化：知道汽化的两种方式（蒸发和沸腾）及其特点，知道影响蒸发快慢的因素、沸点与气压的关系，知道液化的两种方法；会探究水沸腾前后温度变化的特点。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0068",
+    "kp_code": "cnp_012",
+    "type": "criteria",
+    "content": "汽化和液化的掌握标准：能区分蒸发与沸腾；能说出影响蒸发快慢的三个因素；知道沸腾的条件和沸腾时温度不变"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0069",
+    "kp_code": "cnp_012",
+    "type": "context",
+    "content": "汽化和液化属于物质模块，位于「八上 第三章 物态变化 3.3」。学习前建议先掌握：温度、熔化和凝固；再进入汽化和液化的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0070",
+    "kp_code": "cnp_012",
+    "type": "method",
+    "content": "汽化和液化的掌握路径：1. 能区分蒸发与沸腾；2. 能说出影响蒸发快慢的三个因素；3. 知道沸腾的条件和沸腾时温度不变"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0071",
+    "kp_code": "cnp_012",
+    "type": "pitfall",
+    "content": "汽化和液化的易错点自检：对照掌握标准逐条核对——能区分蒸发与沸腾；能说出影响蒸发快慢的三个因素；知道沸腾的条件和沸腾时温度不变。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0072",
+    "kp_code": "cnp_012",
+    "type": "example",
+    "content": "汽化和液化例题：夏天从冰箱里拿出的饮料瓶外壁会“出汗”，这是什么物态变化？ 参考答案：液化"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0073",
+    "kp_code": "cnp_013",
+    "type": "definition",
+    "content": "升华和凝华：知道升华和凝华，升华吸热、凝华放热；能用六种物态变化解释雪、霜、雾、露和水循环等现象。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0074",
+    "kp_code": "cnp_013",
+    "type": "criteria",
+    "content": "升华和凝华的掌握标准：能区分升华与凝华；能判断霜、雾、露、雪等现象对应的物态变化；能说出六种物态变化的吸放热"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0075",
+    "kp_code": "cnp_013",
+    "type": "context",
+    "content": "升华和凝华属于物质模块，位于「八上 第三章 物态变化 3.4」。学习前建议先掌握：熔化和凝固、汽化和液化；再进入升华和凝华的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0076",
+    "kp_code": "cnp_013",
+    "type": "method",
+    "content": "升华和凝华的掌握路径：1. 能区分升华与凝华；2. 能判断霜、雾、露、雪等现象对应的物态变化；3. 能说出六种物态变化的吸放热"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0077",
+    "kp_code": "cnp_013",
+    "type": "pitfall",
+    "content": "升华和凝华的易错点自检：对照掌握标准逐条核对——能区分升华与凝华；能判断霜、雾、露、雪等现象对应的物态变化；能说出六种物态变化的吸放热。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0078",
+    "kp_code": "cnp_013",
+    "type": "example",
+    "content": "升华和凝华例题：冬天窗玻璃内侧出现的冰花，是什么物态变化形成的？ 参考答案：凝华"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0079",
+    "kp_code": "cnp_014",
+    "type": "definition",
+    "content": "跨学科实践：探索厨房中的物态变化问题：在厨房情境中观察和解释蒸、煮、冷冻、解冻等过程中的物态变化，提出节能、安全的改进办法。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0080",
+    "kp_code": "cnp_014",
+    "type": "criteria",
+    "content": "跨学科实践：探索厨房中的物态变化问题的掌握标准：能用物态变化解释厨房中的常见现象；能提出与物态变化有关的安全或节能建议"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0081",
+    "kp_code": "cnp_014",
+    "type": "context",
+    "content": "跨学科实践：探索厨房中的物态变化问题属于跨学科实践模块，位于「八上 第三章 物态变化 3.5」。学习前建议先掌握：升华和凝华；再进入跨学科实践：探索厨房中的物态变化问题的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0082",
+    "kp_code": "cnp_014",
+    "type": "method",
+    "content": "跨学科实践：探索厨房中的物态变化问题的掌握路径：1. 能用物态变化解释厨房中的常见现象；2. 能提出与物态变化有关的安全或节能建议"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0083",
+    "kp_code": "cnp_014",
+    "type": "pitfall",
+    "content": "跨学科实践：探索厨房中的物态变化问题的易错点自检：对照掌握标准逐条核对——能用物态变化解释厨房中的常见现象；能提出与物态变化有关的安全或节能建议。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0084",
+    "kp_code": "cnp_014",
+    "type": "example",
+    "content": "跨学科实践：探索厨房中的物态变化问题例题：揭开蒸锅盖时，被锅里出来的水蒸气烫伤往往比被同温度的开水烫伤更严重，原因是什么？ 参考答案：水蒸气液化时还要放出大量热"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0085",
+    "kp_code": "cnp_015",
+    "type": "definition",
+    "content": "光的直线传播：知道光源，知道光在同种均匀介质中沿直线传播，能解释影子、小孔成像、日食月食；知道真空中光速约 3×10⁸ m/s。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0086",
+    "kp_code": "cnp_015",
+    "type": "criteria",
+    "content": "光的直线传播的掌握标准：能用光的直线传播解释影子、小孔成像等现象；知道光速大小，知道光年是长度单位"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0087",
+    "kp_code": "cnp_015",
+    "type": "context",
+    "content": "光的直线传播属于运动和相互作用模块，位于「八上 第四章 光现象 4.1」，是本知识链的入门起点。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0088",
+    "kp_code": "cnp_015",
+    "type": "method",
+    "content": "光的直线传播的掌握路径：1. 能用光的直线传播解释影子、小孔成像等现象；2. 知道光速大小，知道光年是长度单位"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0089",
+    "kp_code": "cnp_015",
+    "type": "pitfall",
+    "content": "光的直线传播的易错根因：光学的起点，只用到生活经验。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0090",
+    "kp_code": "cnp_015",
+    "type": "example",
+    "content": "光的直线传播例题：下列物体中属于光源的是哪一个？ 参考答案：正在发光的萤火虫"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0091",
+    "kp_code": "cnp_016",
+    "type": "definition",
+    "content": "光的反射：探究并了解光的反射定律：反射光线、入射光线和法线在同一平面内，反射光线和入射光线分居法线两侧，反射角等于入射角；知道镜面反射和漫反射，知道光路可逆。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0092",
+    "kp_code": "cnp_016",
+    "type": "criteria",
+    "content": "光的反射的掌握标准：能说出光的反射定律；会根据入射角求反射角（角都与法线相比）；能区分镜面反射和漫反射"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0093",
+    "kp_code": "cnp_016",
+    "type": "context",
+    "content": "光的反射属于运动和相互作用模块，位于「八上 第四章 光现象 4.2」。学习前建议先掌握：光的直线传播；再进入光的反射的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0094",
+    "kp_code": "cnp_016",
+    "type": "method",
+    "content": "光的反射的掌握路径：1. 能说出光的反射定律；2. 会根据入射角求反射角（角都与法线相比）；3. 能区分镜面反射和漫反射"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0095",
+    "kp_code": "cnp_016",
+    "type": "pitfall",
+    "content": "光的反射的易错点自检：对照掌握标准逐条核对——能说出光的反射定律；会根据入射角求反射角（角都与法线相比）；能区分镜面反射和漫反射。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0096",
+    "kp_code": "cnp_016",
+    "type": "example",
+    "content": "光的反射例题：入射光线与法线的夹角是 40°，反射角是多少？ 参考答案：40°"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0097",
+    "kp_code": "cnp_017",
+    "type": "definition",
+    "content": "平面镜成像：探究并了解平面镜成像的特点：像与物大小相等，像与物到镜面的距离相等，像与物的连线与镜面垂直，成的是虚像；知道平面镜的应用。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0098",
+    "kp_code": "cnp_017",
+    "type": "criteria",
+    "content": "平面镜成像的掌握标准：能说出平面镜成像的特点；能根据物距求像距、像与物的距离；知道探究中用玻璃板代替平面镜的原因"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0099",
+    "kp_code": "cnp_017",
+    "type": "context",
+    "content": "平面镜成像属于运动和相互作用模块，位于「八上 第四章 光现象 4.3」。学习前建议先掌握：光的反射；再进入平面镜成像的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0100",
+    "kp_code": "cnp_017",
+    "type": "method",
+    "content": "平面镜成像的掌握路径：1. 能说出平面镜成像的特点；2. 能根据物距求像距、像与物的距离；3. 知道探究中用玻璃板代替平面镜的原因"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0101",
+    "kp_code": "cnp_017",
+    "type": "pitfall",
+    "content": "平面镜成像的易错点自检：对照掌握标准逐条核对——能说出平面镜成像的特点；能根据物距求像距、像与物的距离；知道探究中用玻璃板代替平面镜的原因。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0102",
+    "kp_code": "cnp_017",
+    "type": "example",
+    "content": "平面镜成像例题：人站在平面镜前 2 m 处，人与镜中像的距离是多少？ 参考答案：4 m"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0103",
+    "kp_code": "cnp_018",
+    "type": "definition",
+    "content": "光的折射：通过实验了解光的折射现象及特点：光从空气斜射入水或玻璃中，折射角小于入射角；垂直入射时传播方向不变；能解释池水变浅、筷子“折断”等现象。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0104",
+    "kp_code": "cnp_018",
+    "type": "criteria",
+    "content": "光的折射的掌握标准：能说出光从空气斜射入水中时折射光线的偏折方向；能用光的折射解释常见现象；知道折射中光路可逆"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0105",
+    "kp_code": "cnp_018",
+    "type": "context",
+    "content": "光的折射属于运动和相互作用模块，位于「八上 第四章 光现象 4.4」。学习前建议先掌握：光的反射、光的直线传播；再进入光的折射的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0106",
+    "kp_code": "cnp_018",
+    "type": "method",
+    "content": "光的折射的掌握路径：1. 能说出光从空气斜射入水中时折射光线的偏折方向；2. 能用光的折射解释常见现象；3. 知道折射中光路可逆"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0107",
+    "kp_code": "cnp_018",
+    "type": "pitfall",
+    "content": "光的折射的易错点自检：对照掌握标准逐条核对——能说出光从空气斜射入水中时折射光线的偏折方向；能用光的折射解释常见现象；知道折射中光路可逆。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0108",
+    "kp_code": "cnp_018",
+    "type": "example",
+    "content": "光的折射例题：光从空气斜射入水中时，折射角与入射角相比怎样？ 参考答案：折射角小于入射角"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0109",
+    "kp_code": "cnp_019",
+    "type": "definition",
+    "content": "光的色散：通过实验了解白光由多种色光组成，知道光的三原色是红、绿、蓝，了解不同色光混合现象；了解红外线和紫外线的应用。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0110",
+    "kp_code": "cnp_019",
+    "type": "criteria",
+    "content": "光的色散的掌握标准：知道太阳光经三棱镜分解成七种色光；能说出光的三原色；能举出红外线和紫外线的应用"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0111",
+    "kp_code": "cnp_019",
+    "type": "context",
+    "content": "光的色散属于运动和相互作用模块，位于「八上 第四章 光现象 4.5」。学习前建议先掌握：光的折射；再进入光的色散的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0112",
+    "kp_code": "cnp_019",
+    "type": "method",
+    "content": "光的色散的掌握路径：1. 知道太阳光经三棱镜分解成七种色光；2. 能说出光的三原色；3. 能举出红外线和紫外线的应用"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0113",
+    "kp_code": "cnp_019",
+    "type": "pitfall",
+    "content": "光的色散的易错点自检：对照掌握标准逐条核对——知道太阳光经三棱镜分解成七种色光；能说出光的三原色；能举出红外线和紫外线的应用。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0114",
+    "kp_code": "cnp_019",
+    "type": "example",
+    "content": "光的色散例题：光的三原色是哪三种？ 参考答案：红、绿、蓝"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0115",
+    "kp_code": "cnp_020",
+    "type": "definition",
+    "content": "透镜：认识凸透镜和凹透镜，知道主光轴、光心、焦点、焦距；了解凸透镜对光有会聚作用，凹透镜对光有发散作用，会画三条特殊光线。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0116",
+    "kp_code": "cnp_020",
+    "type": "criteria",
+    "content": "透镜的掌握标准：能区分凸透镜和凹透镜；知道凸透镜的会聚作用、凹透镜的发散作用；会画平行于主光轴、过光心、过焦点的特殊光线"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0117",
+    "kp_code": "cnp_020",
+    "type": "context",
+    "content": "透镜属于运动和相互作用模块，位于「八上 第五章 透镜及其应用 5.1」。学习前建议先掌握：光的折射；再进入透镜的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0118",
+    "kp_code": "cnp_020",
+    "type": "method",
+    "content": "透镜的掌握路径：1. 能区分凸透镜和凹透镜；2. 知道凸透镜的会聚作用、凹透镜的发散作用；3. 会画平行于主光轴、过光心、过焦点的特殊光线"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0119",
+    "kp_code": "cnp_020",
+    "type": "pitfall",
+    "content": "透镜的易错点自检：对照掌握标准逐条核对——能区分凸透镜和凹透镜；知道凸透镜的会聚作用、凹透镜的发散作用；会画平行于主光轴、过光心、过焦点的特殊光线。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0120",
+    "kp_code": "cnp_020",
+    "type": "example",
+    "content": "透镜例题：中间厚、边缘薄的透镜叫什么？ 参考答案：凸透镜"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0121",
+    "kp_code": "cnp_021",
+    "type": "definition",
+    "content": "生活中的透镜：了解照相机、投影仪、放大镜的成像特点，知道实像和虚像的区别。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0122",
+    "kp_code": "cnp_021",
+    "type": "criteria",
+    "content": "生活中的透镜的掌握标准：能说出照相机、投影仪、放大镜所成像的性质；能区分实像和虚像"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0123",
+    "kp_code": "cnp_021",
+    "type": "context",
+    "content": "生活中的透镜属于运动和相互作用模块，位于「八上 第五章 透镜及其应用 5.2」。学习前建议先掌握：透镜；再进入生活中的透镜的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0124",
+    "kp_code": "cnp_021",
+    "type": "method",
+    "content": "生活中的透镜的掌握路径：1. 能说出照相机、投影仪、放大镜所成像的性质；2. 能区分实像和虚像"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0125",
+    "kp_code": "cnp_021",
+    "type": "pitfall",
+    "content": "生活中的透镜的易错点自检：对照掌握标准逐条核对——能说出照相机、投影仪、放大镜所成像的性质；能区分实像和虚像。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0126",
+    "kp_code": "cnp_021",
+    "type": "example",
+    "content": "生活中的透镜例题：照相机成的是什么像？ 参考答案：倒立、缩小的实像"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0127",
+    "kp_code": "cnp_022",
+    "type": "definition",
+    "content": "凸透镜成像的规律：探究并了解凸透镜成像规律：u > 2f 成倒立缩小实像，f < u < 2f 成倒立放大实像，u < f 成正立放大虚像；成实像时物近像远像变大。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0128",
+    "kp_code": "cnp_022",
+    "type": "criteria",
+    "content": "凸透镜成像的规律的掌握标准：能根据物距与焦距的关系判断像的性质；知道成实像时“物近像远像变大”；能由成像情况推算焦距范围"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0129",
+    "kp_code": "cnp_022",
+    "type": "context",
+    "content": "凸透镜成像的规律属于运动和相互作用模块，位于「八上 第五章 透镜及其应用 5.3」。学习前建议先掌握：生活中的透镜；再进入凸透镜成像的规律的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0130",
+    "kp_code": "cnp_022",
+    "type": "method",
+    "content": "凸透镜成像的规律的掌握路径：1. 能根据物距与焦距的关系判断像的性质；2. 知道成实像时“物近像远像变大”；3. 能由成像情况推算焦距范围"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0131",
+    "kp_code": "cnp_022",
+    "type": "pitfall",
+    "content": "凸透镜成像的规律的易错点自检：对照掌握标准逐条核对——能根据物距与焦距的关系判断像的性质；知道成实像时“物近像远像变大”；能由成像情况推算焦距范围。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0132",
+    "kp_code": "cnp_022",
+    "type": "example",
+    "content": "凸透镜成像的规律例题：凸透镜焦距 10 cm，蜡烛放在离透镜 30 cm 处，成什么像？ 参考答案：倒立、缩小的实像"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0133",
+    "kp_code": "cnp_023",
+    "type": "definition",
+    "content": "眼睛和眼镜：知道眼睛相当于照相机，晶状体相当于凸透镜，视网膜上成倒立、缩小的实像；知道近视眼、远视眼的成因和矫正方法。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0134",
+    "kp_code": "cnp_023",
+    "type": "criteria",
+    "content": "眼睛和眼镜的掌握标准：能说出近视眼像成在视网膜前方、用凹透镜矫正；能说出远视眼像成在视网膜后方、用凸透镜矫正"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0135",
+    "kp_code": "cnp_023",
+    "type": "context",
+    "content": "眼睛和眼镜属于运动和相互作用模块，位于「八上 第五章 透镜及其应用 5.4」。学习前建议先掌握：凸透镜成像的规律；再进入眼睛和眼镜的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0136",
+    "kp_code": "cnp_023",
+    "type": "method",
+    "content": "眼睛和眼镜的掌握路径：1. 能说出近视眼像成在视网膜前方、用凹透镜矫正；2. 能说出远视眼像成在视网膜后方、用凸透镜矫正"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0137",
+    "kp_code": "cnp_023",
+    "type": "pitfall",
+    "content": "眼睛和眼镜的易错点自检：对照掌握标准逐条核对——能说出近视眼像成在视网膜前方、用凹透镜矫正；能说出远视眼像成在视网膜后方、用凸透镜矫正。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0138",
+    "kp_code": "cnp_023",
+    "type": "example",
+    "content": "眼睛和眼镜例题：近视眼应该配戴什么透镜矫正？ 参考答案：凹透镜"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0139",
+    "kp_code": "cnp_024",
+    "type": "definition",
+    "content": "跨学科实践：制作望远镜：了解开普勒望远镜由两个凸透镜组成，物镜成倒立、缩小的实像，目镜相当于放大镜；动手制作简易望远镜并调节。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0140",
+    "kp_code": "cnp_024",
+    "type": "criteria",
+    "content": "跨学科实践：制作望远镜的掌握标准：知道望远镜物镜和目镜的作用；能根据透镜焦距选择物镜和目镜"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0141",
+    "kp_code": "cnp_024",
+    "type": "context",
+    "content": "跨学科实践：制作望远镜属于跨学科实践模块，位于「八上 第五章 透镜及其应用 5.5」。学习前建议先掌握：凸透镜成像的规律；再进入跨学科实践：制作望远镜的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0142",
+    "kp_code": "cnp_024",
+    "type": "method",
+    "content": "跨学科实践：制作望远镜的掌握路径：1. 知道望远镜物镜和目镜的作用；2. 能根据透镜焦距选择物镜和目镜"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0143",
+    "kp_code": "cnp_024",
+    "type": "pitfall",
+    "content": "跨学科实践：制作望远镜的易错点自检：对照掌握标准逐条核对——知道望远镜物镜和目镜的作用；能根据透镜焦距选择物镜和目镜。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0144",
+    "kp_code": "cnp_024",
+    "type": "example",
+    "content": "跨学科实践：制作望远镜例题：由两个凸透镜组成的望远镜，靠近眼睛的透镜叫什么？ 参考答案：目镜"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0145",
+    "kp_code": "cnp_025",
+    "type": "definition",
+    "content": "质量：知道质量是物体所含物质的多少，是物体的属性，不随形状、状态、位置、温度改变；会用托盘天平测量质量。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0146",
+    "kp_code": "cnp_025",
+    "type": "criteria",
+    "content": "质量的掌握标准：能进行质量单位换算并估测常见物体质量；知道质量不随形状、状态、位置变化；会正确使用托盘天平（放平、归零、调平衡、左物右码）"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0147",
+    "kp_code": "cnp_025",
+    "type": "context",
+    "content": "质量属于物质模块，位于「八上 第六章 质量与密度 6.1」，是本知识链的入门起点。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0148",
+    "kp_code": "cnp_025",
+    "type": "method",
+    "content": "质量的掌握路径：1. 能进行质量单位换算并估测常见物体质量；2. 知道质量不随形状、状态、位置变化；3. 会正确使用托盘天平（放平、归零、调平衡、左物右码）"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0149",
+    "kp_code": "cnp_025",
+    "type": "pitfall",
+    "content": "质量的易错根因：力学测量的起点：质量只用到小学的克、千克换算。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0150",
+    "kp_code": "cnp_025",
+    "type": "example",
+    "content": "质量例题：一名中学生的质量大约是多少？ 参考答案：50 kg"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0151",
+    "kp_code": "cnp_026",
+    "type": "definition",
+    "content": "密度：理解密度是物质的一种特性，ρ = m/V，单位 kg/m³ 和 g/cm³（1 g/cm³ = 1×10³ kg/m³），能用公式进行计算。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0152",
+    "kp_code": "cnp_026",
+    "type": "criteria",
+    "content": "密度的掌握标准：能用 ρ = m/V 及变形计算；能进行 g/cm³ 与 kg/m³ 的换算；知道同种物质密度一般不随质量、体积变化"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0153",
+    "kp_code": "cnp_026",
+    "type": "context",
+    "content": "密度属于物质模块，位于「八上 第六章 质量与密度 6.2」。学习前建议先掌握：质量；再进入密度的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0154",
+    "kp_code": "cnp_026",
+    "type": "method",
+    "content": "密度的掌握路径：1. 能用 ρ = m/V 及变形计算；2. 能进行 g/cm³ 与 kg/m³ 的换算；3. 知道同种物质密度一般不随质量、体积变化"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0155",
+    "kp_code": "cnp_026",
+    "type": "pitfall",
+    "content": "密度的易错点自检：对照掌握标准逐条核对——能用 ρ = m/V 及变形计算；能进行 g/cm³ 与 kg/m³ 的换算；知道同种物质密度一般不随质量、体积变化。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0156",
+    "kp_code": "cnp_026",
+    "type": "example",
+    "content": "密度例题：水的密度是 1.0×10³ kg/m³，它的物理意义是什么？ 参考答案：1 m³ 的水质量是 1.0×10³ kg"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0157",
+    "kp_code": "cnp_027",
+    "type": "definition",
+    "content": "测量液体和固体的密度：会用量筒测体积，会用天平和量筒测量固体和液体的密度，能分析实验步骤顺序对误差的影响。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0158",
+    "kp_code": "cnp_027",
+    "type": "criteria",
+    "content": "测量液体和固体的密度的掌握标准：会正确读量筒（视线与凹液面底部相平）；会用排水法测固体体积并算密度；能设计减小误差的液体密度测量步骤"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0159",
+    "kp_code": "cnp_027",
+    "type": "context",
+    "content": "测量液体和固体的密度属于物质模块，位于「八上 第六章 质量与密度 6.3」。学习前建议先掌握：密度；再进入测量液体和固体的密度的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0160",
+    "kp_code": "cnp_027",
+    "type": "method",
+    "content": "测量液体和固体的密度的掌握路径：1. 会正确读量筒（视线与凹液面底部相平）；2. 会用排水法测固体体积并算密度；3. 能设计减小误差的液体密度测量步骤"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0161",
+    "kp_code": "cnp_027",
+    "type": "pitfall",
+    "content": "测量液体和固体的密度的易错点自检：对照掌握标准逐条核对——会正确读量筒（视线与凹液面底部相平）；会用排水法测固体体积并算密度；能设计减小误差的液体密度测量步骤。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0162",
+    "kp_code": "cnp_027",
+    "type": "example",
+    "content": "测量液体和固体的密度例题：用量筒测水的体积，读数时视线应怎样？ 参考答案：与凹液面的底部相平"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0163",
+    "kp_code": "cnp_028",
+    "type": "definition",
+    "content": "密度的应用：能利用密度鉴别物质、计算不便直接测量的质量或体积，解释水结冰体积变大、气体密度受温度影响等现象。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0164",
+    "kp_code": "cnp_028",
+    "type": "criteria",
+    "content": "密度的应用的掌握标准：会用密度鉴别物质；会用 m = ρV、V = m/ρ 求不能直接测量的量；能解释水的反常膨胀等现象"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0165",
+    "kp_code": "cnp_028",
+    "type": "context",
+    "content": "密度的应用属于物质模块，位于「八上 第六章 质量与密度 6.4」。学习前建议先掌握：测量液体和固体的密度；再进入密度的应用的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0166",
+    "kp_code": "cnp_028",
+    "type": "method",
+    "content": "密度的应用的掌握路径：1. 会用密度鉴别物质；2. 会用 m = ρV、V = m/ρ 求不能直接测量的量；3. 能解释水的反常膨胀等现象"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0167",
+    "kp_code": "cnp_028",
+    "type": "pitfall",
+    "content": "密度的应用的易错点自检：对照掌握标准逐条核对——会用密度鉴别物质；会用 m = ρV、V = m/ρ 求不能直接测量的量；能解释水的反常膨胀等现象。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0168",
+    "kp_code": "cnp_028",
+    "type": "example",
+    "content": "密度的应用例题：一块冰的体积是 2 m³，冰的密度取 0.9×10³ kg/m³，它的质量是多少 kg？（只填数值） 参考答案：1800"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0169",
+    "kp_code": "cnp_029",
+    "type": "definition",
+    "content": "力：知道力是物体对物体的作用，物体间力的作用是相互的；知道力可以改变物体的运动状态和形状；知道力的三要素，会画力的示意图，力的单位是牛顿（N）。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0170",
+    "kp_code": "cnp_029",
+    "type": "criteria",
+    "content": "力的掌握标准：能说出力的作用效果；知道物体间力的作用是相互的；知道力的三要素并会画力的示意图"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0171",
+    "kp_code": "cnp_029",
+    "type": "context",
+    "content": "力属于运动和相互作用模块，位于「八下 第七章 力 7.1」。学习前建议先掌握：运动的描述；再进入力的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0172",
+    "kp_code": "cnp_029",
+    "type": "method",
+    "content": "力的掌握路径：1. 能说出力的作用效果；2. 知道物体间力的作用是相互的；3. 知道力的三要素并会画力的示意图"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0173",
+    "kp_code": "cnp_029",
+    "type": "pitfall",
+    "content": "力的易错点自检：对照掌握标准逐条核对——能说出力的作用效果；知道物体间力的作用是相互的；知道力的三要素并会画力的示意图。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0174",
+    "kp_code": "cnp_029",
+    "type": "example",
+    "content": "力例题：力的单位是什么？ 参考答案：牛顿（N）"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0175",
+    "kp_code": "cnp_030",
+    "type": "definition",
+    "content": "弹力：知道弹性和弹力，知道在弹性限度内弹簧伸长量与拉力成正比，会正确使用弹簧测力计测量力。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0176",
+    "kp_code": "cnp_030",
+    "type": "criteria",
+    "content": "弹力的掌握标准：能说出弹力产生的条件；会正确使用并读取弹簧测力计；知道弹簧伸长量与拉力成正比（弹性限度内）"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0177",
+    "kp_code": "cnp_030",
+    "type": "context",
+    "content": "弹力属于运动和相互作用模块，位于「八下 第七章 力 7.2」。学习前建议先掌握：力；再进入弹力的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0178",
+    "kp_code": "cnp_030",
+    "type": "method",
+    "content": "弹力的掌握路径：1. 能说出弹力产生的条件；2. 会正确使用并读取弹簧测力计；3. 知道弹簧伸长量与拉力成正比（弹性限度内）"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0179",
+    "kp_code": "cnp_030",
+    "type": "pitfall",
+    "content": "弹力的易错点自检：对照掌握标准逐条核对——能说出弹力产生的条件；会正确使用并读取弹簧测力计；知道弹簧伸长量与拉力成正比（弹性限度内）。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0180",
+    "kp_code": "cnp_030",
+    "type": "example",
+    "content": "弹力例题：下列力中不属于弹力的是哪一个？ 参考答案：地球对物体的吸引力"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0181",
+    "kp_code": "cnp_031",
+    "type": "definition",
+    "content": "重力：知道重力是由于地球的吸引而使物体受到的力，方向竖直向下，作用点在重心；知道 G = mg，g 约为 9.8 N/kg（题中常取 10 N/kg）。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0182",
+    "kp_code": "cnp_031",
+    "type": "criteria",
+    "content": "重力的掌握标准：能用 G = mg 计算重力或质量；知道重力方向竖直向下并说出应用；能区分质量和重力"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0183",
+    "kp_code": "cnp_031",
+    "type": "context",
+    "content": "重力属于运动和相互作用模块，位于「八下 第七章 力 7.3」。学习前建议先掌握：弹力、质量；再进入重力的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0184",
+    "kp_code": "cnp_031",
+    "type": "method",
+    "content": "重力的掌握路径：1. 能用 G = mg 计算重力或质量；2. 知道重力方向竖直向下并说出应用；3. 能区分质量和重力"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0185",
+    "kp_code": "cnp_031",
+    "type": "pitfall",
+    "content": "重力的易错点自检：对照掌握标准逐条核对——能用 G = mg 计算重力或质量；知道重力方向竖直向下并说出应用；能区分质量和重力。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0186",
+    "kp_code": "cnp_031",
+    "type": "example",
+    "content": "重力例题：质量为 50 kg 的同学，受到的重力是多少 N？（g 取 10 N/kg，只填数值） 参考答案：500"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0187",
+    "kp_code": "cnp_032",
+    "type": "definition",
+    "content": "牛顿第一定律：通过阻力对物体运动影响的实验和科学推理认识牛顿第一定律；知道一切物体都有惯性，惯性只与质量有关，能用惯性解释生活现象。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0188",
+    "kp_code": "cnp_032",
+    "type": "criteria",
+    "content": "牛顿第一定律的掌握标准：能说出牛顿第一定律及其得出方法（实验 + 推理）；知道惯性大小只与质量有关；能用惯性解释急刹车、安全带等现象"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0189",
+    "kp_code": "cnp_032",
+    "type": "context",
+    "content": "牛顿第一定律属于运动和相互作用模块，位于「八下 第八章 运动和力 8.1」。学习前建议先掌握：力；再进入牛顿第一定律的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0190",
+    "kp_code": "cnp_032",
+    "type": "method",
+    "content": "牛顿第一定律的掌握路径：1. 能说出牛顿第一定律及其得出方法（实验 + 推理）；2. 知道惯性大小只与质量有关；3. 能用惯性解释急刹车、安全带等现象"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0191",
+    "kp_code": "cnp_032",
+    "type": "pitfall",
+    "content": "牛顿第一定律的易错点自检：对照掌握标准逐条核对——能说出牛顿第一定律及其得出方法（实验 + 推理）；知道惯性大小只与质量有关；能用惯性解释急刹车、安全带等现象。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0192",
+    "kp_code": "cnp_032",
+    "type": "example",
+    "content": "牛顿第一定律例题：一切物体在没有受到力的作用时，总保持什么状态？ 参考答案：静止状态或匀速直线运动状态"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0193",
+    "kp_code": "cnp_033",
+    "type": "definition",
+    "content": "二力平衡：知道平衡状态和平衡力，知道二力平衡的条件：作用在同一物体上，大小相等、方向相反、作用在同一直线上；能区分平衡力与相互作用力。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0194",
+    "kp_code": "cnp_033",
+    "type": "criteria",
+    "content": "二力平衡的掌握标准：能说出二力平衡的四个条件；能区分平衡力与相互作用力；会用二力平衡求未知力"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0195",
+    "kp_code": "cnp_033",
+    "type": "context",
+    "content": "二力平衡属于运动和相互作用模块，位于「八下 第八章 运动和力 8.2」。学习前建议先掌握：牛顿第一定律、重力；再进入二力平衡的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0196",
+    "kp_code": "cnp_033",
+    "type": "method",
+    "content": "二力平衡的掌握路径：1. 能说出二力平衡的四个条件；2. 能区分平衡力与相互作用力；3. 会用二力平衡求未知力"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0197",
+    "kp_code": "cnp_033",
+    "type": "pitfall",
+    "content": "二力平衡的易错点自检：对照掌握标准逐条核对——能说出二力平衡的四个条件；能区分平衡力与相互作用力；会用二力平衡求未知力。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0198",
+    "kp_code": "cnp_033",
+    "type": "example",
+    "content": "二力平衡例题：静止在水平桌面上的书，受到的平衡力是哪一对？ 参考答案：书受到的重力和桌面对书的支持力"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0199",
+    "kp_code": "cnp_034",
+    "type": "definition",
+    "content": "摩擦力：知道摩擦力，探究并了解滑动摩擦力大小与压力大小和接触面粗糙程度有关；知道增大和减小摩擦的方法。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0200",
+    "kp_code": "cnp_034",
+    "type": "criteria",
+    "content": "摩擦力的掌握标准：能说出影响滑动摩擦力大小的两个因素；知道测滑动摩擦力要匀速直线拉动木块；能判断增大或减小摩擦的方法"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0201",
+    "kp_code": "cnp_034",
+    "type": "context",
+    "content": "摩擦力属于运动和相互作用模块，位于「八下 第八章 运动和力 8.3」。学习前建议先掌握：二力平衡；再进入摩擦力的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0202",
+    "kp_code": "cnp_034",
+    "type": "method",
+    "content": "摩擦力的掌握路径：1. 能说出影响滑动摩擦力大小的两个因素；2. 知道测滑动摩擦力要匀速直线拉动木块；3. 能判断增大或减小摩擦的方法"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0203",
+    "kp_code": "cnp_034",
+    "type": "pitfall",
+    "content": "摩擦力的易错点自检：对照掌握标准逐条核对——能说出影响滑动摩擦力大小的两个因素；知道测滑动摩擦力要匀速直线拉动木块；能判断增大或减小摩擦的方法。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0204",
+    "kp_code": "cnp_034",
+    "type": "example",
+    "content": "摩擦力例题：滑动摩擦力的大小与下列哪个因素有关？ 参考答案：接触面的粗糙程度"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0205",
+    "kp_code": "cnp_035",
+    "type": "definition",
+    "content": "同一直线上二力的合成：了解合力的概念，知道同一直线上方向相同的两个力的合力等于二力之和，方向相反时等于二力之差、方向与较大的力相同。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0206",
+    "kp_code": "cnp_035",
+    "type": "criteria",
+    "content": "同一直线上二力的合成的掌握标准：会求同一直线上同向两力的合力；会求同一直线上反向两力的合力并判断方向"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0207",
+    "kp_code": "cnp_035",
+    "type": "context",
+    "content": "同一直线上二力的合成属于运动和相互作用模块，位于「八下 第八章 运动和力 8.4」。学习前建议先掌握：二力平衡；再进入同一直线上二力的合成的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0208",
+    "kp_code": "cnp_035",
+    "type": "method",
+    "content": "同一直线上二力的合成的掌握路径：1. 会求同一直线上同向两力的合力；2. 会求同一直线上反向两力的合力并判断方向"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0209",
+    "kp_code": "cnp_035",
+    "type": "pitfall",
+    "content": "同一直线上二力的合成的易错点自检：对照掌握标准逐条核对——会求同一直线上同向两力的合力；会求同一直线上反向两力的合力并判断方向。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0210",
+    "kp_code": "cnp_035",
+    "type": "example",
+    "content": "同一直线上二力的合成例题：同一直线上方向相同的 3 N 和 5 N 两个力，合力是多少？ 参考答案：8 N"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0211",
+    "kp_code": "cnp_036",
+    "type": "definition",
+    "content": "压强：理解压强 p = F/S，单位帕斯卡（Pa），知道增大和减小压强的方法；会计算固体压强。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0212",
+    "kp_code": "cnp_036",
+    "type": "criteria",
+    "content": "压强的掌握标准：能用 p = F/S 计算并统一单位（面积用 m²）；能判断增大或减小压强的方法；知道压力作用效果与压力和受力面积有关"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0213",
+    "kp_code": "cnp_036",
+    "type": "context",
+    "content": "压强属于运动和相互作用模块，位于「八下 第九章 压强 9.1」。学习前建议先掌握：重力、二力平衡；再进入压强的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0214",
+    "kp_code": "cnp_036",
+    "type": "method",
+    "content": "压强的掌握路径：1. 能用 p = F/S 计算并统一单位（面积用 m²）；2. 能判断增大或减小压强的方法；3. 知道压力作用效果与压力和受力面积有关"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0215",
+    "kp_code": "cnp_036",
+    "type": "pitfall",
+    "content": "压强的易错点自检：对照掌握标准逐条核对——能用 p = F/S 计算并统一单位（面积用 m²）；能判断增大或减小压强的方法；知道压力作用效果与压力和受力面积有关。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0216",
+    "kp_code": "cnp_036",
+    "type": "example",
+    "content": "压强例题：压强的单位是什么？ 参考答案：帕斯卡（Pa）"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0217",
+    "kp_code": "cnp_037",
+    "type": "definition",
+    "content": "液体的压强：知道液体内部向各个方向都有压强；探究并了解液体压强与深度和液体密度有关，p = ρgh；了解连通器及其应用。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0218",
+    "kp_code": "cnp_037",
+    "type": "criteria",
+    "content": "液体的压强的掌握标准：知道液体压强随深度增加而增大，与液体密度有关；会用 p = ρgh 计算（h 是到自由液面的竖直距离）；能举出连通器的应用"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0219",
+    "kp_code": "cnp_037",
+    "type": "context",
+    "content": "液体的压强属于运动和相互作用模块，位于「八下 第九章 压强 9.2」。学习前建议先掌握：压强、密度；再进入液体的压强的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0220",
+    "kp_code": "cnp_037",
+    "type": "method",
+    "content": "液体的压强的掌握路径：1. 知道液体压强随深度增加而增大，与液体密度有关；2. 会用 p = ρgh 计算（h 是到自由液面的竖直距离）；3. 能举出连通器的应用"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0221",
+    "kp_code": "cnp_037",
+    "type": "pitfall",
+    "content": "液体的压强的易错点自检：对照掌握标准逐条核对——知道液体压强随深度增加而增大，与液体密度有关；会用 p = ρgh 计算（h 是到自由液面的竖直距离）；能举出连通器的应用。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0222",
+    "kp_code": "cnp_037",
+    "type": "example",
+    "content": "液体的压强例题：水深 2 m 处，水产生的压强是多少 Pa？（ρ水 = 1.0×10³ kg/m³，g 取 10 N/kg，只填数值） 参考答案：20000"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0223",
+    "kp_code": "cnp_038",
+    "type": "definition",
+    "content": "大气压强：知道大气压强的存在，了解托里拆利实验和标准大气压（约 1.013×10⁵ Pa，相当于 760 mm 水银柱），知道大气压随高度增加而减小及其与生活的关系。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0224",
+    "kp_code": "cnp_038",
+    "type": "criteria",
+    "content": "大气压强的掌握标准：能举例说明大气压的存在；知道标准大气压的数值；知道大气压随海拔升高而减小"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0225",
+    "kp_code": "cnp_038",
+    "type": "context",
+    "content": "大气压强属于运动和相互作用模块，位于「八下 第九章 压强 9.3」。学习前建议先掌握：液体的压强；再进入大气压强的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0226",
+    "kp_code": "cnp_038",
+    "type": "method",
+    "content": "大气压强的掌握路径：1. 能举例说明大气压的存在；2. 知道标准大气压的数值；3. 知道大气压随海拔升高而减小"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0227",
+    "kp_code": "cnp_038",
+    "type": "pitfall",
+    "content": "大气压强的易错点自检：对照掌握标准逐条核对——能举例说明大气压的存在；知道标准大气压的数值；知道大气压随海拔升高而减小。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0228",
+    "kp_code": "cnp_038",
+    "type": "example",
+    "content": "大气压强例题：首先证明大气压存在的著名实验是什么？ 参考答案：马德堡半球实验"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0229",
+    "kp_code": "cnp_039",
+    "type": "definition",
+    "content": "跨学科实践：制作简易活塞式抽水机：了解活塞式抽水机利用大气压把水抽上来的原理，动手制作简易抽水机，知道它能把水抽高的高度受大气压限制。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0230",
+    "kp_code": "cnp_039",
+    "type": "criteria",
+    "content": "跨学科实践：制作简易活塞式抽水机的掌握标准：能说出活塞式抽水机的工作原理；知道在 1 个标准大气压下抽水高度约为 10 m"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0231",
+    "kp_code": "cnp_039",
+    "type": "context",
+    "content": "跨学科实践：制作简易活塞式抽水机属于跨学科实践模块，位于「八下 第九章 压强 9.4」。学习前建议先掌握：大气压强；再进入跨学科实践：制作简易活塞式抽水机的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0232",
+    "kp_code": "cnp_039",
+    "type": "method",
+    "content": "跨学科实践：制作简易活塞式抽水机的掌握路径：1. 能说出活塞式抽水机的工作原理；2. 知道在 1 个标准大气压下抽水高度约为 10 m"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0233",
+    "kp_code": "cnp_039",
+    "type": "pitfall",
+    "content": "跨学科实践：制作简易活塞式抽水机的易错点自检：对照掌握标准逐条核对——能说出活塞式抽水机的工作原理；知道在 1 个标准大气压下抽水高度约为 10 m。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0234",
+    "kp_code": "cnp_039",
+    "type": "example",
+    "content": "跨学科实践：制作简易活塞式抽水机例题：活塞式抽水机是利用什么把水抽上来的？ 参考答案：大气压"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0235",
+    "kp_code": "cnp_040",
+    "type": "definition",
+    "content": "流体压强与流速的关系：知道流体在流速大的地方压强小、流速小的地方压强大，能解释飞机升力、站台安全线等现象。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0236",
+    "kp_code": "cnp_040",
+    "type": "criteria",
+    "content": "流体压强与流速的关系的掌握标准：能说出流体压强与流速的关系；能用它解释飞机升力和安全线等现象"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0237",
+    "kp_code": "cnp_040",
+    "type": "context",
+    "content": "流体压强与流速的关系属于运动和相互作用模块，位于「八下 第九章 压强 9.5」。学习前建议先掌握：大气压强；再进入流体压强与流速的关系的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0238",
+    "kp_code": "cnp_040",
+    "type": "method",
+    "content": "流体压强与流速的关系的掌握路径：1. 能说出流体压强与流速的关系；2. 能用它解释飞机升力和安全线等现象"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0239",
+    "kp_code": "cnp_040",
+    "type": "pitfall",
+    "content": "流体压强与流速的关系的易错点自检：对照掌握标准逐条核对——能说出流体压强与流速的关系；能用它解释飞机升力和安全线等现象。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0240",
+    "kp_code": "cnp_040",
+    "type": "example",
+    "content": "流体压强与流速的关系例题：流体中流速越大的位置，压强怎样？ 参考答案：越小"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0241",
+    "kp_code": "cnp_041",
+    "type": "definition",
+    "content": "浮力：知道浮力的方向竖直向上，浮力产生的原因是液体对物体上下表面的压力差；会用称重法测浮力；探究并了解浮力大小与排开液体的体积和液体密度有关。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0242",
+    "kp_code": "cnp_041",
+    "type": "criteria",
+    "content": "浮力的掌握标准：会用称重法 F浮 = G - F示 求浮力；知道浮力方向竖直向上；知道浮力大小与 V排 和 ρ液 有关，与浸没深度无关"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0243",
+    "kp_code": "cnp_041",
+    "type": "context",
+    "content": "浮力属于运动和相互作用模块，位于「八下 第十章 浮力 10.1」。学习前建议先掌握：液体的压强、同一直线上二力的合成；再进入浮力的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0244",
+    "kp_code": "cnp_041",
+    "type": "method",
+    "content": "浮力的掌握路径：1. 会用称重法 F浮 = G - F示 求浮力；2. 知道浮力方向竖直向上；3. 知道浮力大小与 V排 和 ρ液 有关，与浸没深度无关"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0245",
+    "kp_code": "cnp_041",
+    "type": "pitfall",
+    "content": "浮力的易错点自检：对照掌握标准逐条核对——会用称重法 F浮 = G - F示 求浮力；知道浮力方向竖直向上；知道浮力大小与 V排 和 ρ液 有关，与浸没深度无关。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0246",
+    "kp_code": "cnp_041",
+    "type": "example",
+    "content": "浮力例题：浮力的方向是怎样的？ 参考答案：竖直向上"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0247",
+    "kp_code": "cnp_042",
+    "type": "definition",
+    "content": "阿基米德原理：知道阿基米德原理：浸在液体中的物体受到向上的浮力，大小等于它排开液体所受的重力，F浮 = G排 = ρ液 g V排。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0248",
+    "kp_code": "cnp_042",
+    "type": "criteria",
+    "content": "阿基米德原理的掌握标准：能说出阿基米德原理；会用 F浮 = ρ液 g V排 计算；知道 V排 与物体体积的关系（浸没时相等）"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0249",
+    "kp_code": "cnp_042",
+    "type": "context",
+    "content": "阿基米德原理属于运动和相互作用模块，位于「八下 第十章 浮力 10.2」。学习前建议先掌握：浮力、密度、重力；再进入阿基米德原理的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0250",
+    "kp_code": "cnp_042",
+    "type": "method",
+    "content": "阿基米德原理的掌握路径：1. 能说出阿基米德原理；2. 会用 F浮 = ρ液 g V排 计算；3. 知道 V排 与物体体积的关系（浸没时相等）"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0251",
+    "kp_code": "cnp_042",
+    "type": "pitfall",
+    "content": "阿基米德原理的易错点自检：对照掌握标准逐条核对——能说出阿基米德原理；会用 F浮 = ρ液 g V排 计算；知道 V排 与物体体积的关系（浸没时相等）。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0252",
+    "kp_code": "cnp_042",
+    "type": "example",
+    "content": "阿基米德原理例题：根据阿基米德原理，物体受到的浮力大小等于什么？ 参考答案：它排开的液体所受的重力"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0253",
+    "kp_code": "cnp_043",
+    "type": "definition",
+    "content": "物体的浮沉条件及应用：知道物体的浮沉条件（比较 F浮 与 G，或 ρ物 与 ρ液），知道漂浮时 F浮 = G，了解轮船、潜水艇、气球、密度计的原理。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0254",
+    "kp_code": "cnp_043",
+    "type": "criteria",
+    "content": "物体的浮沉条件及应用的掌握标准：能用浮力与重力或密度比较判断浮沉；知道漂浮、悬浮时 F浮 = G；能说出潜水艇靠改变自身重力实现浮沉"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0255",
+    "kp_code": "cnp_043",
+    "type": "context",
+    "content": "物体的浮沉条件及应用属于运动和相互作用模块，位于「八下 第十章 浮力 10.3」。学习前建议先掌握：阿基米德原理、二力平衡；再进入物体的浮沉条件及应用的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0256",
+    "kp_code": "cnp_043",
+    "type": "method",
+    "content": "物体的浮沉条件及应用的掌握路径：1. 能用浮力与重力或密度比较判断浮沉；2. 知道漂浮、悬浮时 F浮 = G；3. 能说出潜水艇靠改变自身重力实现浮沉"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0257",
+    "kp_code": "cnp_043",
+    "type": "pitfall",
+    "content": "物体的浮沉条件及应用的易错点自检：对照掌握标准逐条核对——能用浮力与重力或密度比较判断浮沉；知道漂浮、悬浮时 F浮 = G；能说出潜水艇靠改变自身重力实现浮沉。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0258",
+    "kp_code": "cnp_043",
+    "type": "example",
+    "content": "物体的浮沉条件及应用例题：实心物体的密度小于液体密度时，放入液体中最终会怎样？ 参考答案：漂浮"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0259",
+    "kp_code": "cnp_044",
+    "type": "definition",
+    "content": "跨学科实践：制作微型密度计：利用漂浮条件制作简易密度计，知道密度计在不同液体中受到的浮力相等，液体密度越大，浸入越浅，刻度上小下大。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0260",
+    "kp_code": "cnp_044",
+    "type": "criteria",
+    "content": "跨学科实践：制作微型密度计的掌握标准：知道密度计利用漂浮时 F浮 = G 的原理；能判断密度计刻度的分布特点"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0261",
+    "kp_code": "cnp_044",
+    "type": "context",
+    "content": "跨学科实践：制作微型密度计属于跨学科实践模块，位于「八下 第十章 浮力 10.4」。学习前建议先掌握：物体的浮沉条件及应用；再进入跨学科实践：制作微型密度计的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0262",
+    "kp_code": "cnp_044",
+    "type": "method",
+    "content": "跨学科实践：制作微型密度计的掌握路径：1. 知道密度计利用漂浮时 F浮 = G 的原理；2. 能判断密度计刻度的分布特点"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0263",
+    "kp_code": "cnp_044",
+    "type": "pitfall",
+    "content": "跨学科实践：制作微型密度计的易错点自检：对照掌握标准逐条核对——知道密度计利用漂浮时 F浮 = G 的原理；能判断密度计刻度的分布特点。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0264",
+    "kp_code": "cnp_044",
+    "type": "example",
+    "content": "跨学科实践：制作微型密度计例题：同一支密度计放在不同液体中都漂浮，它受到的浮力有什么关系？ 参考答案：相等"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0265",
+    "kp_code": "cnp_045",
+    "type": "definition",
+    "content": "功：知道做功的两个必要因素（作用在物体上的力、物体在力的方向上移动的距离），会用 W = Fs 计算，单位焦耳（J）。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0266",
+    "kp_code": "cnp_045",
+    "type": "criteria",
+    "content": "功的掌握标准：能判断力是否对物体做功；会用 W = Fs 计算功"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0267",
+    "kp_code": "cnp_045",
+    "type": "context",
+    "content": "功属于能量模块，位于「八下 第十一章 功和机械能 11.1」。学习前建议先掌握：力、重力；再进入功的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0268",
+    "kp_code": "cnp_045",
+    "type": "method",
+    "content": "功的掌握路径：1. 能判断力是否对物体做功；2. 会用 W = Fs 计算功"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0269",
+    "kp_code": "cnp_045",
+    "type": "pitfall",
+    "content": "功的易错点自检：对照掌握标准逐条核对——能判断力是否对物体做功；会用 W = Fs 计算功。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0270",
+    "kp_code": "cnp_045",
+    "type": "example",
+    "content": "功例题：下列情况中，人对物体做了功的是哪一个？ 参考答案：把箱子从地面搬到桌上"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0271",
+    "kp_code": "cnp_046",
+    "type": "definition",
+    "content": "功率：知道功率表示做功的快慢，P = W/t，单位瓦特（W）；能推导并使用 P = Fv。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0272",
+    "kp_code": "cnp_046",
+    "type": "criteria",
+    "content": "功率的掌握标准：会用 P = W/t 计算功率；能区分功和功率；会用 P = Fv 进行简单计算"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0273",
+    "kp_code": "cnp_046",
+    "type": "context",
+    "content": "功率属于能量模块，位于「八下 第十一章 功和机械能 11.2」。学习前建议先掌握：功、运动的快慢；再进入功率的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0274",
+    "kp_code": "cnp_046",
+    "type": "method",
+    "content": "功率的掌握路径：1. 会用 P = W/t 计算功率；2. 能区分功和功率；3. 会用 P = Fv 进行简单计算"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0275",
+    "kp_code": "cnp_046",
+    "type": "pitfall",
+    "content": "功率的易错点自检：对照掌握标准逐条核对——会用 P = W/t 计算功率；能区分功和功率；会用 P = Fv 进行简单计算。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0276",
+    "kp_code": "cnp_046",
+    "type": "example",
+    "content": "功率例题：功率是表示什么的物理量？ 参考答案：做功快慢"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0277",
+    "kp_code": "cnp_047",
+    "type": "definition",
+    "content": "动能和势能：知道动能、重力势能、弹性势能；知道动能与质量和速度有关，重力势能与质量和高度有关，弹性势能与弹性形变程度有关。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0278",
+    "kp_code": "cnp_047",
+    "type": "criteria",
+    "content": "动能和势能的掌握标准：能说出影响动能、重力势能大小的因素；能用控制变量法分析探究动能大小的实验"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0279",
+    "kp_code": "cnp_047",
+    "type": "context",
+    "content": "动能和势能属于能量模块，位于「八下 第十一章 功和机械能 11.3」。学习前建议先掌握：功；再进入动能和势能的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0280",
+    "kp_code": "cnp_047",
+    "type": "method",
+    "content": "动能和势能的掌握路径：1. 能说出影响动能、重力势能大小的因素；2. 能用控制变量法分析探究动能大小的实验"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0281",
+    "kp_code": "cnp_047",
+    "type": "pitfall",
+    "content": "动能和势能的易错点自检：对照掌握标准逐条核对——能说出影响动能、重力势能大小的因素；能用控制变量法分析探究动能大小的实验。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0282",
+    "kp_code": "cnp_047",
+    "type": "example",
+    "content": "动能和势能例题：动能的大小与哪些因素有关？ 参考答案：质量和速度"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0283",
+    "kp_code": "cnp_048",
+    "type": "definition",
+    "content": "机械能及其转化：知道机械能是动能和势能的总和，能分析动能和势能的相互转化，知道只有动能和势能相互转化时机械能守恒。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0284",
+    "kp_code": "cnp_048",
+    "type": "criteria",
+    "content": "机械能及其转化的掌握标准：能分析滚摆、单摆、人造卫星等过程中的能量转化；知道不计空气阻力时机械能守恒"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0285",
+    "kp_code": "cnp_048",
+    "type": "context",
+    "content": "机械能及其转化属于能量模块，位于「八下 第十一章 功和机械能 11.4」。学习前建议先掌握：动能和势能；再进入机械能及其转化的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0286",
+    "kp_code": "cnp_048",
+    "type": "method",
+    "content": "机械能及其转化的掌握路径：1. 能分析滚摆、单摆、人造卫星等过程中的能量转化；2. 知道不计空气阻力时机械能守恒"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0287",
+    "kp_code": "cnp_048",
+    "type": "pitfall",
+    "content": "机械能及其转化的易错点自检：对照掌握标准逐条核对——能分析滚摆、单摆、人造卫星等过程中的能量转化；知道不计空气阻力时机械能守恒。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0288",
+    "kp_code": "cnp_048",
+    "type": "example",
+    "content": "机械能及其转化例题：苹果从树上加速下落，能量是怎样转化的？ 参考答案：重力势能转化为动能"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0289",
+    "kp_code": "cnp_049",
+    "type": "definition",
+    "content": "杠杆：知道杠杆的五要素，会画力臂；探究并了解杠杆的平衡条件 F₁l₁ = F₂l₂；能区分省力杠杆、费力杠杆和等臂杠杆。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0290",
+    "kp_code": "cnp_049",
+    "type": "criteria",
+    "content": "杠杆的掌握标准：会找支点、画力臂（支点到力的作用线的距离）；会用 F₁l₁ = F₂l₂ 计算；能判断省力杠杆、费力杠杆"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0291",
+    "kp_code": "cnp_049",
+    "type": "context",
+    "content": "杠杆属于运动和相互作用模块，位于「八下 第十二章 简单机械 12.1」。学习前建议先掌握：二力平衡、重力；再进入杠杆的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0292",
+    "kp_code": "cnp_049",
+    "type": "method",
+    "content": "杠杆的掌握路径：1. 会找支点、画力臂（支点到力的作用线的距离）；2. 会用 F₁l₁ = F₂l₂ 计算；3. 能判断省力杠杆、费力杠杆"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0293",
+    "kp_code": "cnp_049",
+    "type": "pitfall",
+    "content": "杠杆的易错点自检：对照掌握标准逐条核对——会找支点、画力臂（支点到力的作用线的距离）；会用 F₁l₁ = F₂l₂ 计算；能判断省力杠杆、费力杠杆。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0294",
+    "kp_code": "cnp_049",
+    "type": "example",
+    "content": "杠杆例题：下列工具中属于费力杠杆的是哪一个？ 参考答案：钓鱼竿"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0295",
+    "kp_code": "cnp_050",
+    "type": "definition",
+    "content": "跨学科实践：制作简易杆秤：运用杠杆平衡条件设计并制作简易杆秤，确定定盘星（零刻度）和刻度，了解我国古代杆秤的智慧。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0296",
+    "kp_code": "cnp_050",
+    "type": "criteria",
+    "content": "跨学科实践：制作简易杆秤的掌握标准：能用杠杆平衡条件说明杆秤的原理；知道杆秤的刻度是均匀的"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0297",
+    "kp_code": "cnp_050",
+    "type": "context",
+    "content": "跨学科实践：制作简易杆秤属于跨学科实践模块，位于「八下 第十二章 简单机械 12.2」。学习前建议先掌握：杠杆；再进入跨学科实践：制作简易杆秤的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0298",
+    "kp_code": "cnp_050",
+    "type": "method",
+    "content": "跨学科实践：制作简易杆秤的掌握路径：1. 能用杠杆平衡条件说明杆秤的原理；2. 知道杆秤的刻度是均匀的"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0299",
+    "kp_code": "cnp_050",
+    "type": "pitfall",
+    "content": "跨学科实践：制作简易杆秤的易错点自检：对照掌握标准逐条核对——能用杠杆平衡条件说明杆秤的原理；知道杆秤的刻度是均匀的。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0300",
+    "kp_code": "cnp_050",
+    "type": "example",
+    "content": "跨学科实践：制作简易杆秤例题：杆秤是利用什么原理称量物体质量的？ 参考答案：杠杆平衡条件"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0301",
+    "kp_code": "cnp_051",
+    "type": "definition",
+    "content": "滑轮：知道定滑轮不省力但能改变力的方向，动滑轮能省一半力但费距离；会分析滑轮组的承重绳子段数，F = (G物 + G动)/n，s = nh。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0302",
+    "kp_code": "cnp_051",
+    "type": "criteria",
+    "content": "滑轮的掌握标准：能说出定滑轮、动滑轮的特点；会数滑轮组承担物重的绳子段数 n；会用 F = (G + G动)/n 和 s = nh 计算"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0303",
+    "kp_code": "cnp_051",
+    "type": "context",
+    "content": "滑轮属于运动和相互作用模块，位于「八下 第十二章 简单机械 12.3」。学习前建议先掌握：杠杆；再进入滑轮的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0304",
+    "kp_code": "cnp_051",
+    "type": "method",
+    "content": "滑轮的掌握路径：1. 能说出定滑轮、动滑轮的特点；2. 会数滑轮组承担物重的绳子段数 n；3. 会用 F = (G + G动)/n 和 s = nh 计算"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0305",
+    "kp_code": "cnp_051",
+    "type": "pitfall",
+    "content": "滑轮的易错点自检：对照掌握标准逐条核对——能说出定滑轮、动滑轮的特点；会数滑轮组承担物重的绳子段数 n；会用 F = (G + G动)/n 和 s = nh 计算。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0306",
+    "kp_code": "cnp_051",
+    "type": "example",
+    "content": "滑轮例题：旗杆顶部的滑轮是什么滑轮？它有什么作用？ 参考答案：定滑轮，改变力的方向"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0307",
+    "kp_code": "cnp_052",
+    "type": "definition",
+    "content": "机械效率：知道有用功、额外功、总功，知道机械效率 η = W有/W总，机械效率总小于 1；了解提高机械效率的方法。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0308",
+    "kp_code": "cnp_052",
+    "type": "criteria",
+    "content": "机械效率的掌握标准：能区分有用功、额外功和总功；会计算滑轮组、斜面的机械效率；能说出提高机械效率的方法"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0309",
+    "kp_code": "cnp_052",
+    "type": "context",
+    "content": "机械效率属于能量模块，位于「八下 第十二章 简单机械 12.4」。学习前建议先掌握：滑轮、功；再进入机械效率的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0310",
+    "kp_code": "cnp_052",
+    "type": "method",
+    "content": "机械效率的掌握路径：1. 能区分有用功、额外功和总功；2. 会计算滑轮组、斜面的机械效率；3. 能说出提高机械效率的方法"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0311",
+    "kp_code": "cnp_052",
+    "type": "pitfall",
+    "content": "机械效率的易错点自检：对照掌握标准逐条核对——能区分有用功、额外功和总功；会计算滑轮组、斜面的机械效率；能说出提高机械效率的方法。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0312",
+    "kp_code": "cnp_052",
+    "type": "example",
+    "content": "机械效率例题：使用任何机械时，机械效率总是怎样？ 参考答案：小于 1（100%）"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0313",
+    "kp_code": "cnp_053",
+    "type": "definition",
+    "content": "热量 比热容：知道热量是热传递过程中传递内能的多少；通过实验了解比热容，会用 Q = cmΔt 计算吸收或放出的热量；能用水的比热容大解释生活现象。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0314",
+    "kp_code": "cnp_053",
+    "type": "criteria",
+    "content": "热量 比热容的掌握标准：会用 Q = cmΔt 计算；知道水的比热容是 4.2×10³ J/(kg·℃) 并能解释应用；知道比热容是物质的特性"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0315",
+    "kp_code": "cnp_053",
+    "type": "context",
+    "content": "热量 比热容属于能量模块，位于「九全 第十三章 内能 13.1」。学习前建议先掌握：温度、质量；再进入热量 比热容的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0316",
+    "kp_code": "cnp_053",
+    "type": "method",
+    "content": "热量 比热容的掌握路径：1. 会用 Q = cmΔt 计算；2. 知道水的比热容是 4.2×10³ J/(kg·℃) 并能解释应用；3. 知道比热容是物质的特性"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0317",
+    "kp_code": "cnp_053",
+    "type": "pitfall",
+    "content": "热量 比热容的易错点自检：对照掌握标准逐条核对——会用 Q = cmΔt 计算；知道水的比热容是 4.2×10³ J/(kg·℃) 并能解释应用；知道比热容是物质的特性。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0318",
+    "kp_code": "cnp_053",
+    "type": "example",
+    "content": "热量 比热容例题：质量为 2 kg 的水温度升高 10 ℃，吸收多少 J 的热量？（c水 = 4.2×10³ J/(kg·℃)，只填数值） 参考答案：84000"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0319",
+    "kp_code": "cnp_054",
+    "type": "definition",
+    "content": "分子动理论的初步知识：知道物质由分子、原子构成；知道分子在不停地做无规则运动，温度越高运动越剧烈（扩散现象）；知道分子间存在引力和斥力，分子间有间隙。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0320",
+    "kp_code": "cnp_054",
+    "type": "criteria",
+    "content": "分子动理论的初步知识的掌握标准：能用扩散现象说明分子在运动；知道温度越高分子热运动越剧烈；知道分子间有引力和斥力"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0321",
+    "kp_code": "cnp_054",
+    "type": "context",
+    "content": "分子动理论的初步知识属于物质模块，位于「九全 第十三章 内能 13.2」，是本知识链的入门起点。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0322",
+    "kp_code": "cnp_054",
+    "type": "method",
+    "content": "分子动理论的初步知识的掌握路径：1. 能用扩散现象说明分子在运动；2. 知道温度越高分子热运动越剧烈；3. 知道分子间有引力和斥力"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0323",
+    "kp_code": "cnp_054",
+    "type": "pitfall",
+    "content": "分子动理论的初步知识的易错根因：分子动理论是九年级热学的起点，学生在八年级只学过宏观的物态和质量，没有更基础的物理先修。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0324",
+    "kp_code": "cnp_054",
+    "type": "example",
+    "content": "分子动理论的初步知识例题：走进花园闻到花香，说明了什么？ 参考答案：分子在不停地做无规则运动"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0325",
+    "kp_code": "cnp_055",
+    "type": "definition",
+    "content": "内能：知道内能是物体内所有分子动能和分子势能的总和，一切物体都有内能；知道做功和热传递是改变内能的两种方式；能区分温度、热量和内能。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0326",
+    "kp_code": "cnp_055",
+    "type": "criteria",
+    "content": "内能的掌握标准：能说出改变内能的两种方式并举例；知道一切物体都有内能；能区分温度、热量、内能"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0327",
+    "kp_code": "cnp_055",
+    "type": "context",
+    "content": "内能属于能量模块，位于「九全 第十三章 内能 13.3」。学习前建议先掌握：分子动理论的初步知识、热量 比热容；再进入内能的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0328",
+    "kp_code": "cnp_055",
+    "type": "method",
+    "content": "内能的掌握路径：1. 能说出改变内能的两种方式并举例；2. 知道一切物体都有内能；3. 能区分温度、热量、内能"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0329",
+    "kp_code": "cnp_055",
+    "type": "pitfall",
+    "content": "内能的易错点自检：对照掌握标准逐条核对——能说出改变内能的两种方式并举例；知道一切物体都有内能；能区分温度、热量、内能。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0330",
+    "kp_code": "cnp_055",
+    "type": "example",
+    "content": "内能例题：冬天搓手取暖，是通过什么方式改变手的内能的？ 参考答案：做功"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0331",
+    "kp_code": "cnp_056",
+    "type": "definition",
+    "content": "能量的转化与守恒：知道能量既不会凭空消灭，也不会凭空产生，只会从一种形式转化为其他形式或从一个物体转移到其他物体，总量保持不变；知道永动机不可能实现。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0332",
+    "kp_code": "cnp_056",
+    "type": "criteria",
+    "content": "能量的转化与守恒的掌握标准：能说出能量守恒定律；能分析常见过程中的能量转化；能解释永动机为什么不可能实现"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0333",
+    "kp_code": "cnp_056",
+    "type": "context",
+    "content": "能量的转化与守恒属于能量模块，位于「九全 第十四章 内能的利用 14.1」。学习前建议先掌握：内能、机械能及其转化；再进入能量的转化与守恒的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0334",
+    "kp_code": "cnp_056",
+    "type": "method",
+    "content": "能量的转化与守恒的掌握路径：1. 能说出能量守恒定律；2. 能分析常见过程中的能量转化；3. 能解释永动机为什么不可能实现"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0335",
+    "kp_code": "cnp_056",
+    "type": "pitfall",
+    "content": "能量的转化与守恒的易错点自检：对照掌握标准逐条核对——能说出能量守恒定律；能分析常见过程中的能量转化；能解释永动机为什么不可能实现。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0336",
+    "kp_code": "cnp_056",
+    "type": "example",
+    "content": "能量的转化与守恒例题：能量守恒定律指出，在能量转化和转移的过程中，能量的总量怎样？ 参考答案：保持不变"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0337",
+    "kp_code": "cnp_057",
+    "type": "definition",
+    "content": "热机：了解热机是把内能转化为机械能的机器；知道汽油机四个冲程（吸气、压缩、做功、排气）及其能量转化。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0338",
+    "kp_code": "cnp_057",
+    "type": "criteria",
+    "content": "热机的掌握标准：能说出汽油机四个冲程的顺序；知道压缩冲程机械能转化为内能，做功冲程内能转化为机械能；能根据飞轮转速算做功次数"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0339",
+    "kp_code": "cnp_057",
+    "type": "context",
+    "content": "热机属于能量模块，位于「九全 第十四章 内能的利用 14.2」。学习前建议先掌握：内能、能量的转化与守恒；再进入热机的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0340",
+    "kp_code": "cnp_057",
+    "type": "method",
+    "content": "热机的掌握路径：1. 能说出汽油机四个冲程的顺序；2. 知道压缩冲程机械能转化为内能，做功冲程内能转化为机械能；3. 能根据飞轮转速算做功次数"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0341",
+    "kp_code": "cnp_057",
+    "type": "pitfall",
+    "content": "热机的易错点自检：对照掌握标准逐条核对——能说出汽油机四个冲程的顺序；知道压缩冲程机械能转化为内能，做功冲程内能转化为机械能；能根据飞轮转速算做功次数。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0342",
+    "kp_code": "cnp_057",
+    "type": "example",
+    "content": "热机例题：汽油机的哪个冲程把内能转化为机械能？ 参考答案：做功冲程"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0343",
+    "kp_code": "cnp_058",
+    "type": "definition",
+    "content": "热机的效率：知道燃料的热值，会用 Q放 = mq 计算；知道热机效率是用来做有用功的能量与燃料完全燃烧放出能量之比，了解提高热机效率的途径。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0344",
+    "kp_code": "cnp_058",
+    "type": "criteria",
+    "content": "热机的效率的掌握标准：会用 Q = mq 计算燃料放出的热量；知道热值是燃料的特性；会计算热机效率"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0345",
+    "kp_code": "cnp_058",
+    "type": "context",
+    "content": "热机的效率属于能量模块，位于「九全 第十四章 内能的利用 14.3」。学习前建议先掌握：热机、热量 比热容；再进入热机的效率的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0346",
+    "kp_code": "cnp_058",
+    "type": "method",
+    "content": "热机的效率的掌握路径：1. 会用 Q = mq 计算燃料放出的热量；2. 知道热值是燃料的特性；3. 会计算热机效率"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0347",
+    "kp_code": "cnp_058",
+    "type": "pitfall",
+    "content": "热机的效率的易错点自检：对照掌握标准逐条核对——会用 Q = mq 计算燃料放出的热量；知道热值是燃料的特性；会计算热机效率。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0348",
+    "kp_code": "cnp_058",
+    "type": "example",
+    "content": "热机的效率例题：完全燃烧 0.2 kg 汽油放出多少 J 的热量？（q汽油 = 4.6×10⁷ J/kg，只填数值） 参考答案：9200000"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0349",
+    "kp_code": "cnp_059",
+    "type": "definition",
+    "content": "跨学科实践：制作简易热机模型：利用内能做功的原理设计并制作简易热机模型（如蒸汽小船、热气流风车），分析其中的能量转化和提高效率的方法。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0350",
+    "kp_code": "cnp_059",
+    "type": "criteria",
+    "content": "跨学科实践：制作简易热机模型的掌握标准：能说出简易热机模型中的能量转化；能提出提高模型效率的改进办法"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0351",
+    "kp_code": "cnp_059",
+    "type": "context",
+    "content": "跨学科实践：制作简易热机模型属于跨学科实践模块，位于「九全 第十四章 内能的利用 14.4」。学习前建议先掌握：热机的效率；再进入跨学科实践：制作简易热机模型的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0352",
+    "kp_code": "cnp_059",
+    "type": "method",
+    "content": "跨学科实践：制作简易热机模型的掌握路径：1. 能说出简易热机模型中的能量转化；2. 能提出提高模型效率的改进办法"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0353",
+    "kp_code": "cnp_059",
+    "type": "pitfall",
+    "content": "跨学科实践：制作简易热机模型的易错点自检：对照掌握标准逐条核对——能说出简易热机模型中的能量转化；能提出提高模型效率的改进办法。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0354",
+    "kp_code": "cnp_059",
+    "type": "example",
+    "content": "跨学科实践：制作简易热机模型例题：试管中的水沸腾后，水蒸气把塞子冲出，这一过程相当于汽油机的哪个冲程？ 参考答案：做功冲程"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0355",
+    "kp_code": "cnp_060",
+    "type": "definition",
+    "content": "两种电荷：知道摩擦起电和两种电荷，同种电荷相互排斥、异种电荷相互吸引；了解验电器、导体和绝缘体；知道原子由原子核和电子构成，摩擦起电是电子的转移。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0356",
+    "kp_code": "cnp_060",
+    "type": "criteria",
+    "content": "两种电荷的掌握标准：知道电荷间的相互作用规律；知道摩擦起电的实质是电子转移；能区分常见的导体和绝缘体"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0357",
+    "kp_code": "cnp_060",
+    "type": "context",
+    "content": "两种电荷属于运动和相互作用模块，位于「九全 第十五章 电流和电路 15.1」。学习前建议先掌握：分子动理论的初步知识；再进入两种电荷的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0358",
+    "kp_code": "cnp_060",
+    "type": "method",
+    "content": "两种电荷的掌握路径：1. 知道电荷间的相互作用规律；2. 知道摩擦起电的实质是电子转移；3. 能区分常见的导体和绝缘体"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0359",
+    "kp_code": "cnp_060",
+    "type": "pitfall",
+    "content": "两种电荷的易错点自检：对照掌握标准逐条核对——知道电荷间的相互作用规律；知道摩擦起电的实质是电子转移；能区分常见的导体和绝缘体。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0360",
+    "kp_code": "cnp_060",
+    "type": "example",
+    "content": "两种电荷例题：电荷间的相互作用规律是什么？ 参考答案：同种电荷相互排斥，异种电荷相互吸引"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0361",
+    "kp_code": "cnp_061",
+    "type": "definition",
+    "content": "电流和电路：知道电流的形成和方向（正电荷定向移动的方向），知道电路的组成（电源、用电器、开关、导线），会看、会画简单电路图，了解通路、断路、短路。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0362",
+    "kp_code": "cnp_061",
+    "type": "criteria",
+    "content": "电流和电路的掌握标准：能说出电路的基本组成；知道电流方向的规定；能识别通路、断路和短路"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0363",
+    "kp_code": "cnp_061",
+    "type": "context",
+    "content": "电流和电路属于运动和相互作用模块，位于「九全 第十五章 电流和电路 15.2」。学习前建议先掌握：两种电荷；再进入电流和电路的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0364",
+    "kp_code": "cnp_061",
+    "type": "method",
+    "content": "电流和电路的掌握路径：1. 能说出电路的基本组成；2. 知道电流方向的规定；3. 能识别通路、断路和短路"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0365",
+    "kp_code": "cnp_061",
+    "type": "pitfall",
+    "content": "电流和电路的易错点自检：对照掌握标准逐条核对——能说出电路的基本组成；知道电流方向的规定；能识别通路、断路和短路。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0366",
+    "kp_code": "cnp_061",
+    "type": "example",
+    "content": "电流和电路例题：物理学中规定的电流方向是什么？ 参考答案：正电荷定向移动的方向"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0367",
+    "kp_code": "cnp_062",
+    "type": "definition",
+    "content": "串联电路和并联电路：知道串联电路和并联电路的连接特点，会连接简单的串联、并联电路，能说出生活中采用串联或并联的实例。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0368",
+    "kp_code": "cnp_062",
+    "type": "criteria",
+    "content": "串联电路和并联电路的掌握标准：能根据电流路径判断串联和并联；知道串联电路中开关控制整个电路、并联电路干路开关控制全部；能举出家庭电路用电器并联等实例"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0369",
+    "kp_code": "cnp_062",
+    "type": "context",
+    "content": "串联电路和并联电路属于运动和相互作用模块，位于「九全 第十五章 电流和电路 15.3」。学习前建议先掌握：电流和电路；再进入串联电路和并联电路的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0370",
+    "kp_code": "cnp_062",
+    "type": "method",
+    "content": "串联电路和并联电路的掌握路径：1. 能根据电流路径判断串联和并联；2. 知道串联电路中开关控制整个电路、并联电路干路开关控制全部；3. 能举出家庭电路用电器并联等实例"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0371",
+    "kp_code": "cnp_062",
+    "type": "pitfall",
+    "content": "串联电路和并联电路的易错点自检：对照掌握标准逐条核对——能根据电流路径判断串联和并联；知道串联电路中开关控制整个电路、并联电路干路开关控制全部；能举出家庭电路用电器并联等实例。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0372",
+    "kp_code": "cnp_062",
+    "type": "example",
+    "content": "串联电路和并联电路例题：家庭电路中的电灯、电视机、冰箱之间是怎样连接的？ 参考答案：并联"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0373",
+    "kp_code": "cnp_063",
+    "type": "definition",
+    "content": "电流的测量：知道电流的单位安培（A）和毫安（mA），会使用电流表：串联在电路中，电流从“+”接线柱流入，选择合适的量程并正确读数。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0374",
+    "kp_code": "cnp_063",
+    "type": "criteria",
+    "content": "电流的测量的掌握标准：会进行电流单位换算；知道电流表要串联、正进负出；会根据量程正确读数"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0375",
+    "kp_code": "cnp_063",
+    "type": "context",
+    "content": "电流的测量属于运动和相互作用模块，位于「九全 第十五章 电流和电路 15.4」。学习前建议先掌握：电流和电路；再进入电流的测量的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0376",
+    "kp_code": "cnp_063",
+    "type": "method",
+    "content": "电流的测量的掌握路径：1. 会进行电流单位换算；2. 知道电流表要串联、正进负出；3. 会根据量程正确读数"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0377",
+    "kp_code": "cnp_063",
+    "type": "pitfall",
+    "content": "电流的测量的易错点自检：对照掌握标准逐条核对——会进行电流单位换算；知道电流表要串联、正进负出；会根据量程正确读数。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0378",
+    "kp_code": "cnp_063",
+    "type": "example",
+    "content": "电流的测量例题：电流表应怎样接入电路？ 参考答案：串联在被测电路中"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0379",
+    "kp_code": "cnp_064",
+    "type": "definition",
+    "content": "串、并联电路中电流的规律：探究并了解串联电路中电流处处相等，并联电路中干路电流等于各支路电流之和。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0380",
+    "kp_code": "cnp_064",
+    "type": "criteria",
+    "content": "串、并联电路中电流的规律的掌握标准：知道串联电路电流处处相等；知道并联电路干路电流等于各支路电流之和；能用规律求未知电流"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0381",
+    "kp_code": "cnp_064",
+    "type": "context",
+    "content": "串、并联电路中电流的规律属于运动和相互作用模块，位于「九全 第十五章 电流和电路 15.5」。学习前建议先掌握：电流的测量、串联电路和并联电路；再进入串、并联电路中电流的规律的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0382",
+    "kp_code": "cnp_064",
+    "type": "method",
+    "content": "串、并联电路中电流的规律的掌握路径：1. 知道串联电路电流处处相等；2. 知道并联电路干路电流等于各支路电流之和；3. 能用规律求未知电流"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0383",
+    "kp_code": "cnp_064",
+    "type": "pitfall",
+    "content": "串、并联电路中电流的规律的易错点自检：对照掌握标准逐条核对——知道串联电路电流处处相等；知道并联电路干路电流等于各支路电流之和；能用规律求未知电流。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0384",
+    "kp_code": "cnp_064",
+    "type": "example",
+    "content": "串、并联电路中电流的规律例题：两只不同的灯泡串联，通过它们的电流有什么关系？ 参考答案：相等"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0385",
+    "kp_code": "cnp_065",
+    "type": "definition",
+    "content": "电压：知道电压是形成电流的原因，单位伏特（V），记住一节干电池 1.5 V、家庭电路 220 V；会使用电压表：并联在被测电路两端，正进负出。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0386",
+    "kp_code": "cnp_065",
+    "type": "criteria",
+    "content": "电压的掌握标准：知道常见电压值；知道电压表要并联；会进行电压单位换算"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0387",
+    "kp_code": "cnp_065",
+    "type": "context",
+    "content": "电压属于运动和相互作用模块，位于「九全 第十六章 电压·电阻 16.1」。学习前建议先掌握：电流和电路、电流的测量；再进入电压的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0388",
+    "kp_code": "cnp_065",
+    "type": "method",
+    "content": "电压的掌握路径：1. 知道常见电压值；2. 知道电压表要并联；3. 会进行电压单位换算"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0389",
+    "kp_code": "cnp_065",
+    "type": "pitfall",
+    "content": "电压的易错点自检：对照掌握标准逐条核对——知道常见电压值；知道电压表要并联；会进行电压单位换算。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0390",
+    "kp_code": "cnp_065",
+    "type": "example",
+    "content": "电压例题：我国家庭电路的电压是多少？ 参考答案：220 V"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0391",
+    "kp_code": "cnp_066",
+    "type": "definition",
+    "content": "串、并联电路中电压的规律：探究并了解串联电路两端的总电压等于各部分电路两端电压之和，并联电路中各支路两端的电压相等且等于电源电压。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0392",
+    "kp_code": "cnp_066",
+    "type": "criteria",
+    "content": "串、并联电路中电压的规律的掌握标准：知道串联电路电压规律 U = U₁ + U₂；知道并联电路各支路电压相等；能用规律求未知电压"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0393",
+    "kp_code": "cnp_066",
+    "type": "context",
+    "content": "串、并联电路中电压的规律属于运动和相互作用模块，位于「九全 第十六章 电压·电阻 16.2」。学习前建议先掌握：电压、串、并联电路中电流的规律；再进入串、并联电路中电压的规律的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0394",
+    "kp_code": "cnp_066",
+    "type": "method",
+    "content": "串、并联电路中电压的规律的掌握路径：1. 知道串联电路电压规律 U = U₁ + U₂；2. 知道并联电路各支路电压相等；3. 能用规律求未知电压"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0395",
+    "kp_code": "cnp_066",
+    "type": "pitfall",
+    "content": "串、并联电路中电压的规律的易错点自检：对照掌握标准逐条核对——知道串联电路电压规律 U = U₁ + U₂；知道并联电路各支路电压相等；能用规律求未知电压。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0396",
+    "kp_code": "cnp_066",
+    "type": "example",
+    "content": "串、并联电路中电压的规律例题：两个电阻串联在 6 V 的电源上，其中一个电阻两端的电压为 2 V，另一个电阻两端的电压是多少 V？（只填数值） 参考答案：4"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0397",
+    "kp_code": "cnp_067",
+    "type": "definition",
+    "content": "电阻：知道电阻表示导体对电流的阻碍作用，单位欧姆（Ω）；知道导体的电阻与材料、长度、横截面积和温度有关，与电压、电流无关。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0398",
+    "kp_code": "cnp_067",
+    "type": "criteria",
+    "content": "电阻的掌握标准：能说出影响电阻大小的因素；知道电阻是导体的性质，与电压电流无关；会进行电阻单位换算"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0399",
+    "kp_code": "cnp_067",
+    "type": "context",
+    "content": "电阻属于运动和相互作用模块，位于「九全 第十六章 电压·电阻 16.3」。学习前建议先掌握：电压；再进入电阻的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0400",
+    "kp_code": "cnp_067",
+    "type": "method",
+    "content": "电阻的掌握路径：1. 能说出影响电阻大小的因素；2. 知道电阻是导体的性质，与电压电流无关；3. 会进行电阻单位换算"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0401",
+    "kp_code": "cnp_067",
+    "type": "pitfall",
+    "content": "电阻的易错点自检：对照掌握标准逐条核对——能说出影响电阻大小的因素；知道电阻是导体的性质，与电压电流无关；会进行电阻单位换算。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0402",
+    "kp_code": "cnp_067",
+    "type": "example",
+    "content": "电阻例题：导体的电阻与下列哪个因素无关？ 参考答案：导体两端的电压"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0403",
+    "kp_code": "cnp_068",
+    "type": "definition",
+    "content": "变阻器：知道滑动变阻器通过改变接入电路中电阻丝的长度来改变电阻，会正确连接（一上一下）并判断滑片移动时电阻的变化；了解其在电路中的作用。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0404",
+    "kp_code": "cnp_068",
+    "type": "criteria",
+    "content": "变阻器的掌握标准：知道滑动变阻器的原理；会“一上一下”连接并判断电阻变化；知道闭合开关前滑片应处于最大阻值处"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0405",
+    "kp_code": "cnp_068",
+    "type": "context",
+    "content": "变阻器属于运动和相互作用模块，位于「九全 第十六章 电压·电阻 16.4」。学习前建议先掌握：电阻；再进入变阻器的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0406",
+    "kp_code": "cnp_068",
+    "type": "method",
+    "content": "变阻器的掌握路径：1. 知道滑动变阻器的原理；2. 会“一上一下”连接并判断电阻变化；3. 知道闭合开关前滑片应处于最大阻值处"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0407",
+    "kp_code": "cnp_068",
+    "type": "pitfall",
+    "content": "变阻器的易错点自检：对照掌握标准逐条核对——知道滑动变阻器的原理；会“一上一下”连接并判断电阻变化；知道闭合开关前滑片应处于最大阻值处。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0408",
+    "kp_code": "cnp_068",
+    "type": "example",
+    "content": "变阻器例题：滑动变阻器是通过改变什么来改变电阻的？ 参考答案：接入电路中电阻丝的长度"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0409",
+    "kp_code": "cnp_069",
+    "type": "definition",
+    "content": "跨学科实践：制作简易调光台灯：运用电路连接和变阻器知识设计并制作简易调光台灯，分析滑片位置与灯泡亮度的关系，注意用电安全。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0410",
+    "kp_code": "cnp_069",
+    "type": "criteria",
+    "content": "跨学科实践：制作简易调光台灯的掌握标准：能画出调光台灯的电路图（灯与变阻器串联）；能分析滑片移动时灯泡亮度变化"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0411",
+    "kp_code": "cnp_069",
+    "type": "context",
+    "content": "跨学科实践：制作简易调光台灯属于跨学科实践模块，位于「九全 第十六章 电压·电阻 16.5」。学习前建议先掌握：变阻器；再进入跨学科实践：制作简易调光台灯的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0412",
+    "kp_code": "cnp_069",
+    "type": "method",
+    "content": "跨学科实践：制作简易调光台灯的掌握路径：1. 能画出调光台灯的电路图（灯与变阻器串联）；2. 能分析滑片移动时灯泡亮度变化"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0413",
+    "kp_code": "cnp_069",
+    "type": "pitfall",
+    "content": "跨学科实践：制作简易调光台灯的易错点自检：对照掌握标准逐条核对——能画出调光台灯的电路图（灯与变阻器串联）；能分析滑片移动时灯泡亮度变化。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0414",
+    "kp_code": "cnp_069",
+    "type": "example",
+    "content": "跨学科实践：制作简易调光台灯例题：简易调光台灯中，灯泡和滑动变阻器应怎样连接？ 参考答案：串联"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0415",
+    "kp_code": "cnp_070",
+    "type": "definition",
+    "content": "电流与电压、电阻的关系：探究电流与电压、电阻的关系：电阻一定时电流与电压成正比，电压一定时电流与电阻成反比；会用控制变量法设计实验并分析数据。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0416",
+    "kp_code": "cnp_070",
+    "type": "criteria",
+    "content": "电流与电压、电阻的关系的掌握标准：知道电阻一定时 I 与 U 成正比；知道电压一定时 I 与 R 成反比；知道实验中滑动变阻器的作用"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0417",
+    "kp_code": "cnp_070",
+    "type": "context",
+    "content": "电流与电压、电阻的关系属于运动和相互作用模块，位于「九全 第十七章 欧姆定律 17.1」。学习前建议先掌握：变阻器、串、并联电路中电压的规律；再进入电流与电压、电阻的关系的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0418",
+    "kp_code": "cnp_070",
+    "type": "method",
+    "content": "电流与电压、电阻的关系的掌握路径：1. 知道电阻一定时 I 与 U 成正比；2. 知道电压一定时 I 与 R 成反比；3. 知道实验中滑动变阻器的作用"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0419",
+    "kp_code": "cnp_070",
+    "type": "pitfall",
+    "content": "电流与电压、电阻的关系的易错点自检：对照掌握标准逐条核对——知道电阻一定时 I 与 U 成正比；知道电压一定时 I 与 R 成反比；知道实验中滑动变阻器的作用。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0420",
+    "kp_code": "cnp_070",
+    "type": "example",
+    "content": "电流与电压、电阻的关系例题：在电阻一定时，通过导体的电流与导体两端的电压是什么关系？ 参考答案：成正比"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0421",
+    "kp_code": "cnp_071",
+    "type": "definition",
+    "content": "欧姆定律：理解欧姆定律 I = U/R，会用它及变形式 U = IR、R = U/I 进行计算；知道 R = U/I 只是计算电阻的方法，电阻不由电压和电流决定。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0422",
+    "kp_code": "cnp_071",
+    "type": "criteria",
+    "content": "欧姆定律的掌握标准：会用 I = U/R 及其变形计算；知道公式中各量要对应同一导体同一时刻；理解 R = U/I 不表示电阻与电压成正比"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0423",
+    "kp_code": "cnp_071",
+    "type": "context",
+    "content": "欧姆定律属于运动和相互作用模块，位于「九全 第十七章 欧姆定律 17.2」。学习前建议先掌握：电流与电压、电阻的关系；再进入欧姆定律的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0424",
+    "kp_code": "cnp_071",
+    "type": "method",
+    "content": "欧姆定律的掌握路径：1. 会用 I = U/R 及其变形计算；2. 知道公式中各量要对应同一导体同一时刻；3. 理解 R = U/I 不表示电阻与电压成正比"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0425",
+    "kp_code": "cnp_071",
+    "type": "pitfall",
+    "content": "欧姆定律的易错点自检：对照掌握标准逐条核对——会用 I = U/R 及其变形计算；知道公式中各量要对应同一导体同一时刻；理解 R = U/I 不表示电阻与电压成正比。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0426",
+    "kp_code": "cnp_071",
+    "type": "example",
+    "content": "欧姆定律例题：一个 10 Ω 的电阻两端电压为 3 V，通过它的电流是多少 A？（只填数值） 参考答案：0.3"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0427",
+    "kp_code": "cnp_072",
+    "type": "definition",
+    "content": "电阻的测量：会用伏安法（电流表和电压表）测量电阻：原理 R = U/I，能画电路图、连接电路、多次测量求平均值；知道小灯泡电阻随温度变化。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0428",
+    "kp_code": "cnp_072",
+    "type": "criteria",
+    "content": "电阻的测量的掌握标准：知道伏安法测电阻的原理和电路图；知道测定值电阻要多次测量取平均值；知道小灯泡电阻随温度升高而增大，不宜求平均"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0429",
+    "kp_code": "cnp_072",
+    "type": "context",
+    "content": "电阻的测量属于运动和相互作用模块，位于「九全 第十七章 欧姆定律 17.3」。学习前建议先掌握：欧姆定律、电压；再进入电阻的测量的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0430",
+    "kp_code": "cnp_072",
+    "type": "method",
+    "content": "电阻的测量的掌握路径：1. 知道伏安法测电阻的原理和电路图；2. 知道测定值电阻要多次测量取平均值；3. 知道小灯泡电阻随温度升高而增大，不宜求平均"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0431",
+    "kp_code": "cnp_072",
+    "type": "pitfall",
+    "content": "电阻的测量的易错点自检：对照掌握标准逐条核对——知道伏安法测电阻的原理和电路图；知道测定值电阻要多次测量取平均值；知道小灯泡电阻随温度升高而增大，不宜求平均。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0432",
+    "kp_code": "cnp_072",
+    "type": "example",
+    "content": "电阻的测量例题：伏安法测电阻的原理是什么？ 参考答案：R = U/I"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0433",
+    "kp_code": "cnp_073",
+    "type": "definition",
+    "content": "欧姆定律在串、并联电路中的应用：能运用欧姆定律和串、并联电路的电流、电压规律进行计算；知道串联总电阻 R = R₁ + R₂，并联电路总电阻小于任一分电阻。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0434",
+    "kp_code": "cnp_073",
+    "type": "criteria",
+    "content": "欧姆定律在串、并联电路中的应用的掌握标准：会求串联电路总电阻和电流；会用欧姆定律解并联电路问题；能分析滑片移动时电表示数的变化"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0435",
+    "kp_code": "cnp_073",
+    "type": "context",
+    "content": "欧姆定律在串、并联电路中的应用属于运动和相互作用模块，位于「九全 第十七章 欧姆定律 17.4」。学习前建议先掌握：欧姆定律、串、并联电路中电压的规律、串、并联电路中电流的规律；再进入欧姆定律在串、并联电路中的应用的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0436",
+    "kp_code": "cnp_073",
+    "type": "method",
+    "content": "欧姆定律在串、并联电路中的应用的掌握路径：1. 会求串联电路总电阻和电流；2. 会用欧姆定律解并联电路问题；3. 能分析滑片移动时电表示数的变化"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0437",
+    "kp_code": "cnp_073",
+    "type": "pitfall",
+    "content": "欧姆定律在串、并联电路中的应用的易错点自检：对照掌握标准逐条核对——会求串联电路总电阻和电流；会用欧姆定律解并联电路问题；能分析滑片移动时电表示数的变化。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0438",
+    "kp_code": "cnp_073",
+    "type": "example",
+    "content": "欧姆定律在串、并联电路中的应用例题：5 Ω 和 10 Ω 的电阻串联，总电阻是多少 Ω？（只填数值） 参考答案：15"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0439",
+    "kp_code": "cnp_074",
+    "type": "definition",
+    "content": "电能 电功：知道电能的单位焦耳和千瓦时（度），1 kW·h = 3.6×10⁶ J；会读电能表并计算消耗的电能；知道电功 W = UIt。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0440",
+    "kp_code": "cnp_074",
+    "type": "criteria",
+    "content": "电能 电功的掌握标准：会换算 kW·h 与 J；会读电能表并算出用电量；会用 W = UIt 计算电功"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0441",
+    "kp_code": "cnp_074",
+    "type": "context",
+    "content": "电能 电功属于能量模块，位于「九全 第十八章 电功率 18.1」。学习前建议先掌握：欧姆定律、功；再进入电能 电功的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0442",
+    "kp_code": "cnp_074",
+    "type": "method",
+    "content": "电能 电功的掌握路径：1. 会换算 kW·h 与 J；2. 会读电能表并算出用电量；3. 会用 W = UIt 计算电功"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0443",
+    "kp_code": "cnp_074",
+    "type": "pitfall",
+    "content": "电能 电功的易错点自检：对照掌握标准逐条核对——会换算 kW·h 与 J；会读电能表并算出用电量；会用 W = UIt 计算电功。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0444",
+    "kp_code": "cnp_074",
+    "type": "example",
+    "content": "电能 电功例题：1 kW·h 等于多少焦耳？ 参考答案：3.6×10⁶ J"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0445",
+    "kp_code": "cnp_075",
+    "type": "definition",
+    "content": "电功率：知道电功率表示电流做功的快慢，P = W/t = UI；知道额定电压、额定功率和实际功率；会进行简单计算。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0446",
+    "kp_code": "cnp_075",
+    "type": "criteria",
+    "content": "电功率的掌握标准：会用 P = UI、P = W/t 计算；能区分额定功率和实际功率；会根据铭牌计算电流或电阻"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0447",
+    "kp_code": "cnp_075",
+    "type": "context",
+    "content": "电功率属于能量模块，位于「九全 第十八章 电功率 18.2」。学习前建议先掌握：电能 电功、功率；再进入电功率的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0448",
+    "kp_code": "cnp_075",
+    "type": "method",
+    "content": "电功率的掌握路径：1. 会用 P = UI、P = W/t 计算；2. 能区分额定功率和实际功率；3. 会根据铭牌计算电流或电阻"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0449",
+    "kp_code": "cnp_075",
+    "type": "pitfall",
+    "content": "电功率的易错点自检：对照掌握标准逐条核对——会用 P = UI、P = W/t 计算；能区分额定功率和实际功率；会根据铭牌计算电流或电阻。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0450",
+    "kp_code": "cnp_075",
+    "type": "example",
+    "content": "电功率例题：一盏灯两端电压 220 V，通过的电流为 0.2 A，它的电功率是多少 W？（只填数值） 参考答案：44"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0451",
+    "kp_code": "cnp_076",
+    "type": "definition",
+    "content": "跨学科实践：为家庭节约用电提建议：调查家庭用电情况，运用电功和电功率知识估算用电量，从减小功率、缩短时间等方面提出节约用电的建议。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0452",
+    "kp_code": "cnp_076",
+    "type": "criteria",
+    "content": "跨学科实践：为家庭节约用电提建议的掌握标准：能用 W = Pt 估算家用电器用电量；能提出合理的节约用电建议"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0453",
+    "kp_code": "cnp_076",
+    "type": "context",
+    "content": "跨学科实践：为家庭节约用电提建议属于跨学科实践模块，位于「九全 第十八章 电功率 18.3」。学习前建议先掌握：电功率；再进入跨学科实践：为家庭节约用电提建议的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0454",
+    "kp_code": "cnp_076",
+    "type": "method",
+    "content": "跨学科实践：为家庭节约用电提建议的掌握路径：1. 能用 W = Pt 估算家用电器用电量；2. 能提出合理的节约用电建议"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0455",
+    "kp_code": "cnp_076",
+    "type": "pitfall",
+    "content": "跨学科实践：为家庭节约用电提建议的易错点自检：对照掌握标准逐条核对——能用 W = Pt 估算家用电器用电量；能提出合理的节约用电建议。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0456",
+    "kp_code": "cnp_076",
+    "type": "example",
+    "content": "跨学科实践：为家庭节约用电提建议例题：一台 100 W 的电视机每天待机和观看共 5 h，一个月（30 天）消耗多少 kW·h 的电能？（只填数值） 参考答案：15"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0457",
+    "kp_code": "cnp_077",
+    "type": "definition",
+    "content": "焦耳定律：通过实验了解电流的热效应，知道焦耳定律 Q = I²Rt；能用焦耳定律说明电热的利用和防止。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0458",
+    "kp_code": "cnp_077",
+    "type": "criteria",
+    "content": "焦耳定律的掌握标准：会用 Q = I²Rt 计算；能解释电炉丝热而导线不热等现象；能举例说明电热的利用和防止"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0459",
+    "kp_code": "cnp_077",
+    "type": "context",
+    "content": "焦耳定律属于能量模块，位于「九全 第十八章 电功率 18.4」。学习前建议先掌握：电功率；再进入焦耳定律的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0460",
+    "kp_code": "cnp_077",
+    "type": "method",
+    "content": "焦耳定律的掌握路径：1. 会用 Q = I²Rt 计算；2. 能解释电炉丝热而导线不热等现象；3. 能举例说明电热的利用和防止"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0461",
+    "kp_code": "cnp_077",
+    "type": "pitfall",
+    "content": "焦耳定律的易错点自检：对照掌握标准逐条核对——会用 Q = I²Rt 计算；能解释电炉丝热而导线不热等现象；能举例说明电热的利用和防止。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0462",
+    "kp_code": "cnp_077",
+    "type": "example",
+    "content": "焦耳定律例题：电流 2 A 通过 10 Ω 的电阻，通电 60 s 产生多少 J 的热量？（只填数值） 参考答案：2400"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0463",
+    "kp_code": "cnp_078",
+    "type": "definition",
+    "content": "安全用电：知道人体的安全电压不高于 36 V，了解触电的类型和原因，知道安全用电原则（不接触低压带电体，不靠近高压带电体）和触电急救方法。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0464",
+    "kp_code": "cnp_078",
+    "type": "criteria",
+    "content": "安全用电的掌握标准：知道安全电压；能判断安全与不安全的用电行为；知道发现触电先切断电源"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0465",
+    "kp_code": "cnp_078",
+    "type": "context",
+    "content": "安全用电属于能量模块，位于「九全 第十九章 生活用电 19.1」。学习前建议先掌握：电压、欧姆定律；再进入安全用电的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0466",
+    "kp_code": "cnp_078",
+    "type": "method",
+    "content": "安全用电的掌握路径：1. 知道安全电压；2. 能判断安全与不安全的用电行为；3. 知道发现触电先切断电源"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0467",
+    "kp_code": "cnp_078",
+    "type": "pitfall",
+    "content": "安全用电的易错点自检：对照掌握标准逐条核对——知道安全电压；能判断安全与不安全的用电行为；知道发现触电先切断电源。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0468",
+    "kp_code": "cnp_078",
+    "type": "example",
+    "content": "安全用电例题：对人体安全的电压是多少？ 参考答案：不高于 36 V"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0469",
+    "kp_code": "cnp_079",
+    "type": "definition",
+    "content": "家庭电路的基本组成：了解家庭电路的组成（进户线、电能表、总开关、保险装置、插座、灯泡、开关等），知道火线和零线、试电笔的使用、三线插头和漏电保护器的作用，知道电流过大的原因。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0470",
+    "kp_code": "cnp_079",
+    "type": "criteria",
+    "content": "家庭电路的基本组成的掌握标准：能说出家庭电路的组成顺序；会正确使用试电笔辨别火线零线；知道电流过大的两个原因（短路、总功率过大）"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0471",
+    "kp_code": "cnp_079",
+    "type": "context",
+    "content": "家庭电路的基本组成属于能量模块，位于「九全 第十九章 生活用电 19.2」。学习前建议先掌握：安全用电、电功率、串联电路和并联电路；再进入家庭电路的基本组成的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0472",
+    "kp_code": "cnp_079",
+    "type": "method",
+    "content": "家庭电路的基本组成的掌握路径：1. 能说出家庭电路的组成顺序；2. 会正确使用试电笔辨别火线零线；3. 知道电流过大的两个原因（短路、总功率过大）"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0473",
+    "kp_code": "cnp_079",
+    "type": "pitfall",
+    "content": "家庭电路的基本组成的易错点自检：对照掌握标准逐条核对——能说出家庭电路的组成顺序；会正确使用试电笔辨别火线零线；知道电流过大的两个原因（短路、总功率过大）。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0474",
+    "kp_code": "cnp_079",
+    "type": "example",
+    "content": "家庭电路的基本组成例题：用试电笔辨别火线和零线时，氖管发光的是哪一根？ 参考答案：火线"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0475",
+    "kp_code": "cnp_080",
+    "type": "definition",
+    "content": "跨学科实践：为家庭电路做设计：综合家庭电路组成、安全用电和电功率知识，为房间设计电路：确定用电器连接方式、开关和插座位置，估算总功率并选择合适的导线和保险装置。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0476",
+    "kp_code": "cnp_080",
+    "type": "criteria",
+    "content": "跨学科实践：为家庭电路做设计的掌握标准：能设计各用电器并联、开关控制火线的电路；能根据总功率估算干路电流并选择器材"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0477",
+    "kp_code": "cnp_080",
+    "type": "context",
+    "content": "跨学科实践：为家庭电路做设计属于跨学科实践模块，位于「九全 第十九章 生活用电 19.3」。学习前建议先掌握：家庭电路的基本组成；再进入跨学科实践：为家庭电路做设计的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0478",
+    "kp_code": "cnp_080",
+    "type": "method",
+    "content": "跨学科实践：为家庭电路做设计的掌握路径：1. 能设计各用电器并联、开关控制火线的电路；2. 能根据总功率估算干路电流并选择器材"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0479",
+    "kp_code": "cnp_080",
+    "type": "pitfall",
+    "content": "跨学科实践：为家庭电路做设计的易错点自检：对照掌握标准逐条核对——能设计各用电器并联、开关控制火线的电路；能根据总功率估算干路电流并选择器材。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0480",
+    "kp_code": "cnp_080",
+    "type": "example",
+    "content": "跨学科实践：为家庭电路做设计例题：某房间同时使用 1100 W 的空调和 220 W 的电视，干路电流是多少 A？（电压 220 V，只填数值） 参考答案：6"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0481",
+    "kp_code": "cnp_081",
+    "type": "definition",
+    "content": "磁现象 磁场：知道磁体的磁极及磁极间相互作用规律；通过实验认识磁场，知道磁感线可以形象描述磁场，磁体外部磁感线从 N 极出发回到 S 极；知道地磁场。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0482",
+    "kp_code": "cnp_081",
+    "type": "criteria",
+    "content": "磁现象 磁场的掌握标准：知道磁极间相互作用规律；知道磁感线的方向；知道地磁场的 N 极在地理南极附近"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0483",
+    "kp_code": "cnp_081",
+    "type": "context",
+    "content": "磁现象 磁场属于运动和相互作用模块，位于「九全 第二十章 电与磁 20.1」，是本知识链的入门起点。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0484",
+    "kp_code": "cnp_081",
+    "type": "method",
+    "content": "磁现象 磁场的掌握路径：1. 知道磁极间相互作用规律；2. 知道磁感线的方向；3. 知道地磁场的 N 极在地理南极附近"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0485",
+    "kp_code": "cnp_081",
+    "type": "pitfall",
+    "content": "磁现象 磁场的易错根因：磁现象是初中电磁学的起点，学生此前只在小学科学中接触过磁铁，物理图谱内没有更基础的先修知识点。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0486",
+    "kp_code": "cnp_081",
+    "type": "example",
+    "content": "磁现象 磁场例题：磁极间的相互作用规律是什么？ 参考答案：同名磁极相互排斥，异名磁极相互吸引"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0487",
+    "kp_code": "cnp_082",
+    "type": "definition",
+    "content": "电生磁：通过奥斯特实验知道电流周围存在磁场；探究并了解通电螺线管外部磁场的方向，会用安培定则判断通电螺线管的极性。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0488",
+    "kp_code": "cnp_082",
+    "type": "criteria",
+    "content": "电生磁的掌握标准：知道奥斯特实验说明电流周围有磁场；会用安培定则判断螺线管 N 极；知道螺线管外部磁场与条形磁体相似"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0489",
+    "kp_code": "cnp_082",
+    "type": "context",
+    "content": "电生磁属于运动和相互作用模块，位于「九全 第二十章 电与磁 20.2」。学习前建议先掌握：磁现象 磁场、电流和电路；再进入电生磁的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0490",
+    "kp_code": "cnp_082",
+    "type": "method",
+    "content": "电生磁的掌握路径：1. 知道奥斯特实验说明电流周围有磁场；2. 会用安培定则判断螺线管 N 极；3. 知道螺线管外部磁场与条形磁体相似"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0491",
+    "kp_code": "cnp_082",
+    "type": "pitfall",
+    "content": "电生磁的易错点自检：对照掌握标准逐条核对——知道奥斯特实验说明电流周围有磁场；会用安培定则判断螺线管 N 极；知道螺线管外部磁场与条形磁体相似。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0492",
+    "kp_code": "cnp_082",
+    "type": "example",
+    "content": "电生磁例题：首先发现电流周围存在磁场的科学家是谁？ 参考答案：奥斯特"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0493",
+    "kp_code": "cnp_083",
+    "type": "definition",
+    "content": "电磁铁 电磁继电器：知道电磁铁的磁性有无可由通断电控制，磁性强弱与电流大小和线圈匝数有关；了解电磁继电器是利用低压控制电路控制高压工作电路的开关。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0494",
+    "kp_code": "cnp_083",
+    "type": "criteria",
+    "content": "电磁铁 电磁继电器的掌握标准：能说出影响电磁铁磁性强弱的因素；知道电磁继电器的作用和原理；能举出电磁铁的应用"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0495",
+    "kp_code": "cnp_083",
+    "type": "context",
+    "content": "电磁铁 电磁继电器属于运动和相互作用模块，位于「九全 第二十章 电与磁 20.3」。学习前建议先掌握：电生磁；再进入电磁铁 电磁继电器的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0496",
+    "kp_code": "cnp_083",
+    "type": "method",
+    "content": "电磁铁 电磁继电器的掌握路径：1. 能说出影响电磁铁磁性强弱的因素；2. 知道电磁继电器的作用和原理；3. 能举出电磁铁的应用"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0497",
+    "kp_code": "cnp_083",
+    "type": "pitfall",
+    "content": "电磁铁 电磁继电器的易错点自检：对照掌握标准逐条核对——能说出影响电磁铁磁性强弱的因素；知道电磁继电器的作用和原理；能举出电磁铁的应用。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0498",
+    "kp_code": "cnp_083",
+    "type": "example",
+    "content": "电磁铁 电磁继电器例题：下列方法中，能增强电磁铁磁性的是哪一个？ 参考答案：增加线圈匝数"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0499",
+    "kp_code": "cnp_084",
+    "type": "definition",
+    "content": "电动机：通过实验了解通电导线在磁场中受力的作用，知道受力方向与电流方向和磁场方向有关；知道电动机的原理和能量转化，了解换向器的作用。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0500",
+    "kp_code": "cnp_084",
+    "type": "criteria",
+    "content": "电动机的掌握标准：知道通电导线在磁场中受力及影响方向的因素；知道电动机把电能转化为机械能；知道换向器的作用"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0501",
+    "kp_code": "cnp_084",
+    "type": "context",
+    "content": "电动机属于运动和相互作用模块，位于「九全 第二十章 电与磁 20.4」。学习前建议先掌握：电生磁；再进入电动机的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0502",
+    "kp_code": "cnp_084",
+    "type": "method",
+    "content": "电动机的掌握路径：1. 知道通电导线在磁场中受力及影响方向的因素；2. 知道电动机把电能转化为机械能；3. 知道换向器的作用"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0503",
+    "kp_code": "cnp_084",
+    "type": "pitfall",
+    "content": "电动机的易错点自检：对照掌握标准逐条核对——知道通电导线在磁场中受力及影响方向的因素；知道电动机把电能转化为机械能；知道换向器的作用。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0504",
+    "kp_code": "cnp_084",
+    "type": "example",
+    "content": "电动机例题：电动机是根据什么原理工作的？ 参考答案：通电导线在磁场中受到力的作用"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0505",
+    "kp_code": "cnp_085",
+    "type": "definition",
+    "content": "跨学科实践：制作简易直流电动机：利用磁体、漆包线、电池等制作简易直流电动机，理解线圈转动的原因，能排查不转的故障并提出改进方法。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0506",
+    "kp_code": "cnp_085",
+    "type": "criteria",
+    "content": "跨学科实践：制作简易直流电动机的掌握标准：能说出简易电动机的结构和原理；能分析线圈不转的原因并改进"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0507",
+    "kp_code": "cnp_085",
+    "type": "context",
+    "content": "跨学科实践：制作简易直流电动机属于跨学科实践模块，位于「九全 第二十章 电与磁 20.5」。学习前建议先掌握：电动机；再进入跨学科实践：制作简易直流电动机的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0508",
+    "kp_code": "cnp_085",
+    "type": "method",
+    "content": "跨学科实践：制作简易直流电动机的掌握路径：1. 能说出简易电动机的结构和原理；2. 能分析线圈不转的原因并改进"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0509",
+    "kp_code": "cnp_085",
+    "type": "pitfall",
+    "content": "跨学科实践：制作简易直流电动机的易错点自检：对照掌握标准逐条核对——能说出简易电动机的结构和原理；能分析线圈不转的原因并改进。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0510",
+    "kp_code": "cnp_085",
+    "type": "example",
+    "content": "跨学科实践：制作简易直流电动机例题：制作简易电动机时，线圈引线一端漆皮全刮掉、另一端只刮半周，作用相当于什么？ 参考答案：换向器"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0511",
+    "kp_code": "cnp_086",
+    "type": "definition",
+    "content": "磁生电：探究并了解导体在磁场中运动时产生感应电流的条件（闭合电路的一部分导体做切割磁感线运动）；知道发电机的原理和能量转化，了解交流电。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0512",
+    "kp_code": "cnp_086",
+    "type": "criteria",
+    "content": "磁生电的掌握标准：能说出产生感应电流的条件；知道发电机把机械能转化为电能；能区分电动机和发电机的原理"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0513",
+    "kp_code": "cnp_086",
+    "type": "context",
+    "content": "磁生电属于运动和相互作用模块，位于「九全 第二十章 电与磁 20.6」。学习前建议先掌握：电动机；再进入磁生电的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0514",
+    "kp_code": "cnp_086",
+    "type": "method",
+    "content": "磁生电的掌握路径：1. 能说出产生感应电流的条件；2. 知道发电机把机械能转化为电能；3. 能区分电动机和发电机的原理"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0515",
+    "kp_code": "cnp_086",
+    "type": "pitfall",
+    "content": "磁生电的易错点自检：对照掌握标准逐条核对——能说出产生感应电流的条件；知道发电机把机械能转化为电能；能区分电动机和发电机的原理。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0516",
+    "kp_code": "cnp_086",
+    "type": "example",
+    "content": "磁生电例题：发现电磁感应现象的科学家是谁？ 参考答案：法拉第"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0517",
+    "kp_code": "cnp_087",
+    "type": "definition",
+    "content": "电磁波的海洋：知道电磁波的产生和传播，电磁波可以在真空中传播，速度 c = 3×10⁸ m/s；知道波长、频率和波速的关系 c = λf。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0518",
+    "kp_code": "cnp_087",
+    "type": "criteria",
+    "content": "电磁波的海洋的掌握标准：知道电磁波在真空中的传播速度；会用 c = λf 计算；知道电磁波能在真空中传播"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0519",
+    "kp_code": "cnp_087",
+    "type": "context",
+    "content": "电磁波的海洋属于运动和相互作用模块，位于「九全 第二十一章 电磁波及其应用 21.1」。学习前建议先掌握：光的直线传播、声音的特性；再进入电磁波的海洋的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0520",
+    "kp_code": "cnp_087",
+    "type": "method",
+    "content": "电磁波的海洋的掌握路径：1. 知道电磁波在真空中的传播速度；2. 会用 c = λf 计算；3. 知道电磁波能在真空中传播"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0521",
+    "kp_code": "cnp_087",
+    "type": "pitfall",
+    "content": "电磁波的海洋的易错点自检：对照掌握标准逐条核对——知道电磁波在真空中的传播速度；会用 c = λf 计算；知道电磁波能在真空中传播。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0522",
+    "kp_code": "cnp_087",
+    "type": "example",
+    "content": "电磁波的海洋例题：电磁波在真空中的传播速度是多少？ 参考答案：3×10⁸ m/s"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0523",
+    "kp_code": "cnp_088",
+    "type": "definition",
+    "content": "广播、电视和移动通信：了解广播、电视、移动电话利用电磁波传递信息的大致过程，知道手机既是发射台又是接收台。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0524",
+    "kp_code": "cnp_088",
+    "type": "criteria",
+    "content": "广播、电视和移动通信的掌握标准：知道广播、电视和手机都用电磁波传递信息；知道手机既能发射又能接收电磁波"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0525",
+    "kp_code": "cnp_088",
+    "type": "context",
+    "content": "广播、电视和移动通信属于运动和相互作用模块，位于「九全 第二十一章 电磁波及其应用 21.2」。学习前建议先掌握：电磁波的海洋；再进入广播、电视和移动通信的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0526",
+    "kp_code": "cnp_088",
+    "type": "method",
+    "content": "广播、电视和移动通信的掌握路径：1. 知道广播、电视和手机都用电磁波传递信息；2. 知道手机既能发射又能接收电磁波"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0527",
+    "kp_code": "cnp_088",
+    "type": "pitfall",
+    "content": "广播、电视和移动通信的易错点自检：对照掌握标准逐条核对——知道广播、电视和手机都用电磁波传递信息；知道手机既能发射又能接收电磁波。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0528",
+    "kp_code": "cnp_088",
+    "type": "example",
+    "content": "广播、电视和移动通信例题：手机通话时，是利用什么传递信息的？ 参考答案：电磁波"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0529",
+    "kp_code": "cnp_089",
+    "type": "definition",
+    "content": "卫星通信和光纤通信：了解卫星通信（如北斗卫星导航系统）、光纤通信的特点；知道光纤是利用激光在光导纤维中多次反射传递信息。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0530",
+    "kp_code": "cnp_089",
+    "type": "criteria",
+    "content": "卫星通信和光纤通信的掌握标准：知道光纤通信利用激光在光纤内反射传播；知道卫星通信和北斗系统利用电磁波"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0531",
+    "kp_code": "cnp_089",
+    "type": "context",
+    "content": "卫星通信和光纤通信属于运动和相互作用模块，位于「九全 第二十一章 电磁波及其应用 21.3」。学习前建议先掌握：广播、电视和移动通信、光的反射；再进入卫星通信和光纤通信的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0532",
+    "kp_code": "cnp_089",
+    "type": "method",
+    "content": "卫星通信和光纤通信的掌握路径：1. 知道光纤通信利用激光在光纤内反射传播；2. 知道卫星通信和北斗系统利用电磁波"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0533",
+    "kp_code": "cnp_089",
+    "type": "pitfall",
+    "content": "卫星通信和光纤通信的易错点自检：对照掌握标准逐条核对——知道光纤通信利用激光在光纤内反射传播；知道卫星通信和北斗系统利用电磁波。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0534",
+    "kp_code": "cnp_089",
+    "type": "example",
+    "content": "卫星通信和光纤通信例题：北斗卫星导航系统是利用什么传递信息的？ 参考答案：电磁波"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0535",
+    "kp_code": "cnp_090",
+    "type": "definition",
+    "content": "能源利用的现状和面临的挑战：知道一次能源和二次能源、可再生能源和不可再生能源，了解化石能源的使用现状和带来的环境问题，知道能量的转化和转移具有方向性。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0536",
+    "kp_code": "cnp_090",
+    "type": "criteria",
+    "content": "能源利用的现状和面临的挑战的掌握标准：能区分可再生能源和不可再生能源；能举出化石能源带来的环境问题；知道能量转化具有方向性"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0537",
+    "kp_code": "cnp_090",
+    "type": "context",
+    "content": "能源利用的现状和面临的挑战属于能量模块，位于「九全 第二十二章 能源与可持续发展 22.1」。学习前建议先掌握：能量的转化与守恒；再进入能源利用的现状和面临的挑战的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0538",
+    "kp_code": "cnp_090",
+    "type": "method",
+    "content": "能源利用的现状和面临的挑战的掌握路径：1. 能区分可再生能源和不可再生能源；2. 能举出化石能源带来的环境问题；3. 知道能量转化具有方向性"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0539",
+    "kp_code": "cnp_090",
+    "type": "pitfall",
+    "content": "能源利用的现状和面临的挑战的易错点自检：对照掌握标准逐条核对——能区分可再生能源和不可再生能源；能举出化石能源带来的环境问题；知道能量转化具有方向性。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0540",
+    "kp_code": "cnp_090",
+    "type": "example",
+    "content": "能源利用的现状和面临的挑战例题：下列能源中属于不可再生能源的是哪一个？ 参考答案：石油"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0541",
+    "kp_code": "cnp_091",
+    "type": "definition",
+    "content": "新能源的发展：了解核能（裂变、聚变）、太阳能、风能等新能源，知道核电站利用核裂变、太阳内部发生核聚变，知道核能利用可能带来的问题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0542",
+    "kp_code": "cnp_091",
+    "type": "criteria",
+    "content": "新能源的发展的掌握标准：知道核电站利用核裂变；知道太阳能来自太阳内部的核聚变；知道核能利用的优点和风险"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0543",
+    "kp_code": "cnp_091",
+    "type": "context",
+    "content": "新能源的发展属于能量模块，位于「九全 第二十二章 能源与可持续发展 22.2」。学习前建议先掌握：能源利用的现状和面临的挑战；再进入新能源的发展的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0544",
+    "kp_code": "cnp_091",
+    "type": "method",
+    "content": "新能源的发展的掌握路径：1. 知道核电站利用核裂变；2. 知道太阳能来自太阳内部的核聚变；3. 知道核能利用的优点和风险"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0545",
+    "kp_code": "cnp_091",
+    "type": "pitfall",
+    "content": "新能源的发展的易错点自检：对照掌握标准逐条核对——知道核电站利用核裂变；知道太阳能来自太阳内部的核聚变；知道核能利用的优点和风险。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0546",
+    "kp_code": "cnp_091",
+    "type": "example",
+    "content": "新能源的发展例题：目前核电站获得核能的途径是什么？ 参考答案：核裂变"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0547",
+    "kp_code": "cnp_092",
+    "type": "definition",
+    "content": "跨学科实践：为节约能源设计方案：调查学校或家庭的能源使用情况，运用效率、电功率等知识估算节能效果，设计可行的节约能源方案，体会可持续发展的重要性。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0548",
+    "kp_code": "cnp_092",
+    "type": "criteria",
+    "content": "跨学科实践：为节约能源设计方案的掌握标准：能估算节能措施的节约量；能提出合理可行的节能方案"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0549",
+    "kp_code": "cnp_092",
+    "type": "context",
+    "content": "跨学科实践：为节约能源设计方案属于跨学科实践模块，位于「九全 第二十二章 能源与可持续发展 22.3」。学习前建议先掌握：新能源的发展、跨学科实践：为家庭节约用电提建议；再进入跨学科实践：为节约能源设计方案的典型题型。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0550",
+    "kp_code": "cnp_092",
+    "type": "method",
+    "content": "跨学科实践：为节约能源设计方案的掌握路径：1. 能估算节能措施的节约量；2. 能提出合理可行的节能方案"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0551",
+    "kp_code": "cnp_092",
+    "type": "pitfall",
+    "content": "跨学科实践：为节约能源设计方案的易错点自检：对照掌握标准逐条核对——能估算节能措施的节约量；能提出合理可行的节能方案。任一条不成立，先回到定义与前置知识，再做题。"
+  },
+  {
+    "chunk_code": "PHYSICS_JUNIOR-0552",
+    "kp_code": "cnp_092",
+    "type": "example",
+    "content": "跨学科实践：为节约能源设计方案例题：学校 50 盏 40 W 的日光灯，课间每天少开 2 h，每天可节约多少 kW·h 的电能？（只填数值） 参考答案：4"
+  }
+]

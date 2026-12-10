@@ -12,12 +12,16 @@ logger = logging.getLogger(__name__)
 DEFAULT_DIM = 2048
 ONNX_DIM = 512
 ONNX_MAX_TOKENS = 512
+QUERY_INSTRUCTION = "为这个句子生成表示以用于检索相关文章："
 
 
 class Embedder(Protocol):
     dim: int
 
     def encode(self, texts: list[str]) -> np.ndarray:
+        ...
+
+    def encode_query(self, texts: list[str]) -> np.ndarray:
         ...
 
 
@@ -48,6 +52,9 @@ class HashingEmbedder:
             return np.zeros((0, self.dim), dtype=np.float32)
         return np.vstack([self._encode_one(text) for text in texts]).astype(np.float32)
 
+    def encode_query(self, texts: list[str]) -> np.ndarray:
+        return self.encode(texts)
+
 
 class OnnxEmbedder:
     """bge-small-zh-v1.5 ONNX 推理；缺少模型或 tokenizer 时由工厂降级。"""
@@ -65,23 +72,32 @@ class OnnxEmbedder:
     def encode(self, texts: list[str]) -> np.ndarray:
         if not texts:
             return np.zeros((0, self.dim), dtype=np.float32)
-        encodings = self._tokenizer.encode_batch(texts)
-        max_len = max(len(item.ids) for item in encodings)
-        input_ids = np.zeros((len(texts), max_len), dtype=np.int64)
-        attention = np.zeros((len(texts), max_len), dtype=np.int64)
-        for row, encoding in enumerate(encodings):
-            length = len(encoding.ids)
-            input_ids[row, :length] = encoding.ids
-            attention[row, :length] = encoding.attention_mask
+        # 大分片（数千张卡）一次性编码会撑爆内存，按 32 条小批量推理
+        batch_size = 32
+        outputs: list[np.ndarray] = []
+        for start in range(0, len(texts), batch_size):
+            batch = texts[start:start + batch_size]
+            encodings = self._tokenizer.encode_batch(batch)
+            max_len = max(len(item.ids) for item in encodings)
+            input_ids = np.zeros((len(batch), max_len), dtype=np.int64)
+            attention = np.zeros((len(batch), max_len), dtype=np.int64)
+            for row, encoding in enumerate(encodings):
+                length = len(encoding.ids)
+                input_ids[row, :length] = encoding.ids
+                attention[row, :length] = encoding.attention_mask
 
-        feeds = {"input_ids": input_ids, "attention_mask": attention}
-        if "token_type_ids" in self._input_names:
-            feeds["token_type_ids"] = np.zeros_like(input_ids)
-        outputs = self._session.run(None, feeds)
+            feeds = {"input_ids": input_ids, "attention_mask": attention}
+            if "token_type_ids" in self._input_names:
+                feeds["token_type_ids"] = np.zeros_like(input_ids)
+            outputs.append(self._session.run(None, feeds)[0][:, 0])
+        pooled = np.vstack(outputs)
         # bge 系列官方使用 CLS pooling，而非 mean pooling
-        pooled = outputs[0][:, 0]
         norms = np.linalg.norm(pooled, axis=1, keepdims=True)
         return (pooled / np.clip(norms, 1e-6, None)).astype(np.float32)
+
+    def encode_query(self, texts: list[str]) -> np.ndarray:
+        """bge 检索建议给查询加指令前缀，文档侧仍用原始卡片文本编码。"""
+        return self.encode([QUERY_INSTRUCTION + text for text in texts])
 
 
 def _default_model_dir() -> Path:

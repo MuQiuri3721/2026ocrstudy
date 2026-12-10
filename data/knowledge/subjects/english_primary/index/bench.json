@@ -1,0 +1,10 @@
+{
+  "subject": "english_primary",
+  "chunks": 1650,
+  "dim": 512,
+  "rounds": 200,
+  "p50Ms": 11.0933,
+  "p95Ms": 13.7584,
+  "indexBytes": 3379245,
+  "faiss": true
+}

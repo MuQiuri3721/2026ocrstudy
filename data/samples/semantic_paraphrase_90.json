@@ -1,0 +1,452 @@
+[
+  {
+    "subject": "math_high",
+    "kp_code": "cnm_h001",
+    "query": "什么叫一个东西能叫‘集合’？它里面的东西有什么特点？"
+  },
+  {
+    "subject": "math_high",
+    "kp_code": "cnm_h002",
+    "query": "怎么判断某个数是不是某个集合里的？重复写两次算不算两个？"
+  },
+  {
+    "subject": "math_high",
+    "kp_code": "cnm_h003",
+    "query": "如果集合里只有几个数，比如1、3、5，该怎么把它写出来？"
+  },
+  {
+    "subject": "math_high",
+    "kp_code": "cnm_h004",
+    "query": "像‘所有大于2的偶数’这种集合，不挨个写怎么表示？"
+  },
+  {
+    "subject": "math_high",
+    "kp_code": "cnm_h005",
+    "query": "自然数、整数、有理数这些数的范围分别是啥？谁包含谁？"
+  },
+  {
+    "subject": "math_high",
+    "kp_code": "cnm_h006",
+    "query": "什么情况下说一个集合‘装在’另一个集合里面？完全一样呢？"
+  },
+  {
+    "subject": "math_high",
+    "kp_code": "cnm_h007",
+    "query": "子集但不能和原来一模一样，这样的子集有多少个？"
+  },
+  {
+    "subject": "math_high",
+    "kp_code": "cnm_h008",
+    "query": "两个集合里都有的数，合起来组成的新集合叫什么？怎么找？"
+  },
+  {
+    "subject": "math_high",
+    "kp_code": "cnm_h009",
+    "query": "把两个集合的所有数合在一起（不重复），怎么算一共有几个？"
+  },
+  {
+    "subject": "math_high",
+    "kp_code": "cnm_h010",
+    "query": "在某个大范围内，不属于某个集合的那些数，怎么表示？"
+  },
+  {
+    "subject": "math_junior",
+    "kp_code": "cnm_067",
+    "query": "同一平面内两条直线永不相交，它们叫什么？过直线外一点能画几条这样的线？"
+  },
+  {
+    "subject": "math_junior",
+    "kp_code": "cnm_071",
+    "query": "什么叫定义？命题一定是对的吗？公理和定理有什么区别？"
+  },
+  {
+    "subject": "math_junior",
+    "kp_code": "cnm_020",
+    "query": "负数乘方时，结果什么时候是正的，什么时候是负的？0的几次方等于0？"
+  },
+  {
+    "subject": "math_junior",
+    "kp_code": "cnm_028",
+    "query": "怎么用生活中的例子说明像3a+2b这样的式子表示的实际数量？"
+  },
+  {
+    "subject": "math_junior",
+    "kp_code": "cnm_037",
+    "query": "化简完一个整式后，把字母换成具体数字，该怎么算出最后结果？"
+  },
+  {
+    "subject": "math_junior",
+    "kp_code": "cnm_038",
+    "query": "怎么用带字母的式子表示长方形周长或两个班人数差，并化简它？"
+  },
+  {
+    "subject": "math_junior",
+    "kp_code": "cnm_051",
+    "query": "从前面、上面、左面看一个立体图形，看到的形状一样吗？正方体展开后有几种样子？"
+  },
+  {
+    "subject": "math_junior",
+    "kp_code": "cnm_054",
+    "query": "至少几个点才能确定一条直线？两点之间哪条路线最短？"
+  },
+  {
+    "subject": "math_junior",
+    "kp_code": "cnm_058",
+    "query": "怎么比两个角谁大谁小？怎样算一个角减另一个角？平分线是怎么分角的？"
+  },
+  {
+    "subject": "math_junior",
+    "kp_code": "cnm_061",
+    "query": "设计学校运动会跑道和场地，需要考虑哪些图形、长度和测量知识？"
+  },
+  {
+    "subject": "math_primary",
+    "kp_code": "cnm_p006",
+    "query": "3加2等于多少？得数不能超过5哦。"
+  },
+  {
+    "subject": "math_primary",
+    "kp_code": "cnm_p010",
+    "query": "7加4等于几？结果要小于或等于10。"
+  },
+  {
+    "subject": "math_primary",
+    "kp_code": "cnm_p013",
+    "query": "8减3加2，从左到右怎么算？"
+  },
+  {
+    "subject": "math_primary",
+    "kp_code": "cnm_p021",
+    "query": "8加6怎么凑成十再算？"
+  },
+  {
+    "subject": "math_primary",
+    "kp_code": "cnm_p022",
+    "query": "在教室里找东西，数一数再分成两堆，怎么做？"
+  },
+  {
+    "subject": "math_primary",
+    "kp_code": "cnm_p027",
+    "query": "13减4等于多少？十几减几的题。"
+  },
+  {
+    "subject": "math_primary",
+    "kp_code": "cnm_p035",
+    "query": "苹果有3个，梨有5个，一共有几个？"
+  },
+  {
+    "subject": "math_primary",
+    "kp_code": "cnm_p217",
+    "query": "小明有9颗糖，小红有5颗，谁多？多几个？"
+  },
+  {
+    "subject": "math_primary",
+    "kp_code": "cnm_p218",
+    "query": "小华有12本书，比小刚多3本，小刚有几本？"
+  },
+  {
+    "subject": "math_primary",
+    "kp_code": "cnm_p037",
+    "query": "把铅笔、橡皮、尺子分分类，再数每类有几个？"
+  },
+  {
+    "subject": "physics_high",
+    "kp_code": "cnp_h082",
+    "query": "为什么烧掉的煤不能变回来？太阳能和核能哪个用完就没了？"
+  },
+  {
+    "subject": "physics_high",
+    "kp_code": "cnp_h088",
+    "query": "手机信号怎么传到远处？红外遥控和紫外线消毒原理一样吗？"
+  },
+  {
+    "subject": "physics_high",
+    "kp_code": "cnp_h005",
+    "query": "打点计时器纸带上怎么算小车每一点的速度和加速度？"
+  },
+  {
+    "subject": "physics_high",
+    "kp_code": "cnp_h012",
+    "query": "挂不同钩码时弹簧伸长多少？怎么从图像看出弹簧原来多长？"
+  },
+  {
+    "subject": "physics_high",
+    "kp_code": "cnp_h015",
+    "query": "我推墙时墙也推我，为啥我不动而墙不动？这和二力平衡一样吗？"
+  },
+  {
+    "subject": "physics_high",
+    "kp_code": "cnp_h017",
+    "query": "两个弹簧测力计斜着拉橡皮条，怎么验证合力不是简单相加？"
+  },
+  {
+    "subject": "physics_high",
+    "kp_code": "cnp_h022",
+    "query": "小车加速度跟拉它的力、它自己质量到底啥关系？怎么设计实验？"
+  },
+  {
+    "subject": "physics_high",
+    "kp_code": "cnp_h024",
+    "query": "1牛顿到底等于多少千克乘米除以秒平方？单位写错公式还对吗？"
+  },
+  {
+    "subject": "physics_high",
+    "kp_code": "cnp_h029",
+    "query": "小船斜着过河，怎么算它实际走的路线和时间？"
+  },
+  {
+    "subject": "physics_high",
+    "kp_code": "cnp_h030",
+    "query": "平抛的小球为啥竖直方向像自由落体？怎么从轨迹算出初速度？"
+  },
+  {
+    "subject": "chemistry_high",
+    "kp_code": "cnk_h005",
+    "query": "第一章学完后，怎么把物质分类、离子反应和氧化还原串起来复习？"
+  },
+  {
+    "subject": "chemistry_high",
+    "kp_code": "cnk_h023",
+    "query": "硫、氮和常见非金属材料的知识，怎么系统地串起来复习？"
+  },
+  {
+    "subject": "chemistry_high",
+    "kp_code": "cnk_h035",
+    "query": "有机物入门、乙烯、乙醇乙酸和营养物质，怎么整体梳理？"
+  },
+  {
+    "subject": "chemistry_high",
+    "kp_code": "cnk_h041",
+    "query": "自然资源开发、化学品使用和环保知识，怎么整合复习？"
+  },
+  {
+    "subject": "chemistry_high",
+    "kp_code": "cnk_h050",
+    "query": "反应快慢、平衡状态、反应能发生吗这些内容，怎么一起复习？"
+  },
+  {
+    "subject": "chemistry_high",
+    "kp_code": "cnk_h051",
+    "query": "做平衡移动实验时，只变浓度或温度，现象怎么看？"
+  },
+  {
+    "subject": "chemistry_high",
+    "kp_code": "cnk_h056",
+    "query": "弱酸弱碱电离、pH、盐溶液为啥显酸碱性，怎么联系起来？"
+  },
+  {
+    "subject": "chemistry_high",
+    "kp_code": "cnk_h062",
+    "query": "电池怎么发电、电解怎么做、铁为啥生锈，怎么一起理解？"
+  },
+  {
+    "subject": "chemistry_high",
+    "kp_code": "cnk_h072",
+    "query": "共价键和分子形状，怎么影响物质性质？怎么系统复习？"
+  },
+  {
+    "subject": "chemistry_high",
+    "kp_code": "cnk_h077",
+    "query": "晶体有哪几类？不同晶体结构和性质的关系怎么理清楚？"
+  },
+  {
+    "subject": "english_high",
+    "kp_code": "cne_h001",
+    "query": "怎么找出一个简单句里谁在做动作、做了什么、动作对谁做的？"
+  },
+  {
+    "subject": "english_high",
+    "kp_code": "cne_h002",
+    "query": "英语里有哪五种最常用的句子结构？怎么区分它们？"
+  },
+  {
+    "subject": "english_high",
+    "kp_code": "cne_h003",
+    "query": "怎么判断句子里哪个词是补充说明宾语的，而不是另一个宾语？"
+  },
+  {
+    "subject": "english_high",
+    "kp_code": "cne_h004",
+    "query": "campus、lecture、locker和freshman这几个词怎么读、什么意思？"
+  },
+  {
+    "subject": "english_high",
+    "kp_code": "cne_h005",
+    "query": "刚进班怎么跟新同学打招呼并告诉他们我在几班？"
+  },
+  {
+    "subject": "english_high",
+    "kp_code": "cne_h006",
+    "query": "读一段新生自我介绍，怎么快速找到他/她几班和第一节上什么课？"
+  },
+  {
+    "subject": "english_high",
+    "kp_code": "cne_h007",
+    "query": "写自我介绍时，哪些句子必须写，哪些可以不写？"
+  },
+  {
+    "subject": "english_high",
+    "kp_code": "cne_h008",
+    "query": "说句子时，什么时候句尾声音往上扬，什么时候往下压？"
+  },
+  {
+    "subject": "english_high",
+    "kp_code": "cne_h009",
+    "query": "course、homework、quiz和grade这几个词怎么读、什么意思？"
+  },
+  {
+    "subject": "english_high",
+    "kp_code": "cne_h010",
+    "query": "challenge、debate、volunteer和confident这几个词怎么读、什么意思？"
+  },
+  {
+    "subject": "chinese_high",
+    "kp_code": "cnc_h001",
+    "query": "毛泽东写的那首‘独立寒秋，湘江北去’的词叫什么名字？"
+  },
+  {
+    "subject": "chinese_high",
+    "kp_code": "cnc_h002",
+    "query": "郭沫若写的那首气势磅礴的现代诗题目是什么？"
+  },
+  {
+    "subject": "chinese_high",
+    "kp_code": "cnc_h003",
+    "query": "闻一多写红烛象征奉献精神的那首诗叫什么？"
+  },
+  {
+    "subject": "chinese_high",
+    "kp_code": "cnc_h004",
+    "query": "昌耀写的关于雪峰悬崖边的自读现代诗题目是？"
+  },
+  {
+    "subject": "chinese_high",
+    "kp_code": "cnc_h005",
+    "query": "雪莱写给云雀、充满浪漫激情的自读英文诗译名是？"
+  },
+  {
+    "subject": "chinese_high",
+    "kp_code": "cnc_h006",
+    "query": "茹志鹃写的讲小通讯员和新媳妇的现代小说叫什么？"
+  },
+  {
+    "subject": "chinese_high",
+    "kp_code": "cnc_h007",
+    "query": "铁凝写的讲香雪换铅笔盒的自读短篇小说题目是？"
+  },
+  {
+    "subject": "chinese_high",
+    "kp_code": "cnc_h008",
+    "query": "写袁隆平种水稻事迹的那篇新闻稿标题是什么？"
+  },
+  {
+    "subject": "chinese_high",
+    "kp_code": "cnc_h009",
+    "query": "写售货员张秉贵事迹的那篇自读新闻通讯叫什么？"
+  },
+  {
+    "subject": "chinese_high",
+    "kp_code": "cnc_h010",
+    "query": "写复旦大学钟扬教授援藏事迹的自读新闻标题是？"
+  },
+  {
+    "subject": "biology_high",
+    "kp_code": "cnb_h042",
+    "query": "为什么白眼果蝇的遗传总和性别有关，而且只在雄性中出现？"
+  },
+  {
+    "subject": "biology_high",
+    "kp_code": "cnb_h068",
+    "query": "为什么紧张时心跳加快，放松后又变慢？这和哪些神经有关？"
+  },
+  {
+    "subject": "biology_high",
+    "kp_code": "cnb_h117",
+    "query": "做酸奶或抗生素时，怎么让细菌大量繁殖并保证不被杂菌污染？"
+  },
+  {
+    "subject": "biology_high",
+    "kp_code": "cnb_h001",
+    "query": "为什么所有动植物都是由细胞组成的，新细胞又是从哪里来的？"
+  },
+  {
+    "subject": "biology_high",
+    "kp_code": "cnb_h002",
+    "query": "一棵树、一片森林、一个池塘里的所有鱼，分别属于生命系统的哪一层？"
+  },
+  {
+    "subject": "biology_high",
+    "kp_code": "cnb_h003",
+    "query": "细菌和人体细胞差别那么大，为什么说它们有共同的基本结构？"
+  },
+  {
+    "subject": "biology_high",
+    "kp_code": "cnb_h004",
+    "query": "为什么说碳是生命的核心元素？活细胞里最多的元素和化合物各是什么？"
+  },
+  {
+    "subject": "biology_high",
+    "kp_code": "cnb_h005",
+    "query": "怎样用化学试剂区分苹果汁、豆浆和花生油里分别含有什么营养物质？"
+  },
+  {
+    "subject": "biology_high",
+    "kp_code": "cnb_h006",
+    "query": "为什么运动后要喝淡盐水？水在细胞里到底起什么作用？"
+  },
+  {
+    "subject": "biology_high",
+    "kp_code": "cnb_h007",
+    "query": "淀粉、糖原、纤维素都由葡萄糖组成，为什么功能完全不同？"
+  },
+  {
+    "subject": "cs_408",
+    "kp_code": "CS408-DS-001",
+    "query": "数据按顺序排成一列，怎么存、怎么查改删，时间花多少？"
+  },
+  {
+    "subject": "cs_408",
+    "kp_code": "CS408-DS-002",
+    "query": "用数组存一串连续数据，增删改查各要几步？"
+  },
+  {
+    "subject": "cs_408",
+    "kp_code": "CS408-DS-003",
+    "query": "每个数记着下一个在哪，这种链式结构怎么操作和分析？"
+  },
+  {
+    "subject": "cs_408",
+    "kp_code": "CS408-DS-004",
+    "query": "只允许一端进出的数据结构，压入弹出怎么实现？"
+  },
+  {
+    "subject": "cs_408",
+    "kp_code": "CS408-DS-005",
+    "query": "一头进另一头出的数据结构，怎么存和算操作快慢？"
+  },
+  {
+    "subject": "cs_408",
+    "kp_code": "CS408-DS-006",
+    "query": "两头都能进出的数据结构，怎么存、操作复杂度是多少？"
+  },
+  {
+    "subject": "cs_408",
+    "kp_code": "CS408-DS-007",
+    "query": "由字符组成的序列，怎么存、匹配和查找子串？"
+  },
+  {
+    "subject": "cs_408",
+    "kp_code": "CS408-DS-008",
+    "query": "有根有分支的层次结构，怎么存、遍历和找节点？"
+  },
+  {
+    "subject": "cs_408",
+    "kp_code": "CS408-CO-001",
+    "query": "计算机硬件分哪几部分？指令和数据怎么放、怎么跑？"
+  },
+  {
+    "subject": "cs_408",
+    "kp_code": "CS408-CO-002",
+    "query": "数字和符号怎么用0和1表示？不同编码有啥区别？"
+  }
+]

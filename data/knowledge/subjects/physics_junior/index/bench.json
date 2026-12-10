@@ -1,0 +1,10 @@
+{
+  "subject": "physics_junior",
+  "chunks": 552,
+  "dim": 512,
+  "rounds": 200,
+  "p50Ms": 9.7327,
+  "p95Ms": 13.0026,
+  "indexBytes": 1130541,
+  "faiss": true
+}

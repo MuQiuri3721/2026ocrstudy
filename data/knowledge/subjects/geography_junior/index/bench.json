@@ -1,0 +1,10 @@
+{
+  "subject": "geography_junior",
+  "chunks": 354,
+  "dim": 512,
+  "rounds": 200,
+  "p50Ms": 8.8365,
+  "p95Ms": 12.6384,
+  "indexBytes": 725037,
+  "faiss": true
+}

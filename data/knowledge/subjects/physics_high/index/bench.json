@@ -3,8 +3,8 @@
   "chunks": 1062,
   "dim": 512,
   "rounds": 200,
-  "p50Ms": 13.5745,
-  "p95Ms": 19.3986,
+  "p50Ms": 11.4487,
+  "p95Ms": 15.4655,
   "indexBytes": 2175021,
   "faiss": true
 }

@@ -1,0 +1,10 @@
+{
+  "subject": "science_primary",
+  "chunks": 1572,
+  "dim": 512,
+  "rounds": 200,
+  "p50Ms": 8.3103,
+  "p95Ms": 11.8391,
+  "indexBytes": 3219501,
+  "faiss": true
+}

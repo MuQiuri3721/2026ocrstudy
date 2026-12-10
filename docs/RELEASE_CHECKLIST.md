@@ -31,7 +31,7 @@
 | Wave 7 成长对比 / 热力图 | `GrowthAnalyticsControllerTest` | 7/7 PASS：多卷时间排序、accuracyRate/已攻克/顽固盲点、90 天 cells、AI coach 命中与降级、跨用户隔离 |
 | Wave 7 AI 冲刺教练 | `test_growth_coach.py` | 6/6 PASS：HMAC 401、缺 exams 400、离线多情形、空历史、MockTransport、坏 JSON 降级 |
 | 最终全链路验收 | `python ai-service/scripts/final_acceptance.py` | **27/27 PASS**：24 学科配置、全量卡片回跳、知识点与先修图、Wave 6 全链路、Anki 68 notes/68 cards、PDF 47,424 bytes、5 份试卷成长对比、90 天热力图 23 events；报告 `docs/FINAL_ACCEPTANCE_REPORT.md` |
-| 前端浏览器只读 E2E | 现有 Vite `5173` + demo `8080` | `/dashboard` 工作台、`/profile` 个人画像与 Obsidian、`/review` FSRS 复习均 PASS，无崩溃 |
+| 前端浏览器真实登录 E2E | Vite `5173` + demo `8080` | 登录 demo/demo1234：看板显示 24 个知识包；`/task/4` 点击 `[CHK-0037]` 抽屉显示知识卡原文；`/profile` 五维雷达与 Obsidian 工作室渲染正常 |
 | 代码卫生 | `python scripts/audit_hygiene.py` | 扫描 241 文件，待办标记=0，修复标记=0，硬编码密钥=0 |
 | Compose 校验 | `docker compose -f deploy/docker-compose.yml config --quiet` | 完整版与 lite 版均通过 |
 | Compose 镜像构建 | `docker compose -f deploy/docker-compose.yml build` | 4 个服务镜像（ai-api / ai-worker / backend / frontend）全部构建成功；backend 多阶段镜像使用 Maven 阿里云镜像源 + BuildKit 依赖缓存，约 89s 完成；ai-api 容器内 FAISS/BM25 冒烟通过 |

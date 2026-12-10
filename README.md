@@ -178,7 +178,7 @@ docker compose -f docker-compose.lite.yml config --quiet
 - **防幻觉消融实验**：启用三层引用校验（检索阈值 + ID 闭合 + 语义支撑度校验，超限拒答）后，越界引用率由 Baseline `4.55%` 降至 `0.00%`。
 - **多学科跨进程闭环**：`physics_high` 与 `cs_408` 真实拉起 Java + Python，16/16 步 PASS；题目知识点与引用 chunk_code 全部归属对应学科分片，Markdown 导出 5,060 / 4,673 字节。
 - **安全与性能压测**：MyBatis-Plus 14 表 `user_id` 白名单隔离跨用户越权全部返回 `404`；伪装 `.exe` 改后缀 `.jpg` 文件 100% 拦截；5 线程并发创建严格幂等；并发读接口实测 `P50 11 ms` / `P95 19–24 ms`。
-- **最终全链路验收**：`scripts/final_acceptance.py` 真实拉起 Java demo + FastAPI，**27/27 项 PASS**（24 学科配置、全量卡片回跳、知识点与先修图、画像、打卡、星图、Vault 同步、批注回流、多轮苏格拉底、真批改、自适应组卷、完整试卷流水线、Anki `.apkg`、PDF 复习卷、多卷成长对比、90 天热力图、AI 冲刺教练），报告见 [docs/FINAL_ACCEPTANCE_REPORT.md](docs/FINAL_ACCEPTANCE_REPORT.md)；现有前端浏览器只读验收通过工作台 `/dashboard`、画像 `/profile`、复习 `/review`。
+- **最终全链路验收**：`scripts/final_acceptance.py` 真实拉起 Java demo + FastAPI，**27/27 项 PASS**（24 学科配置、全量卡片回跳、知识点与先修图、画像、打卡、星图、Vault 同步、批注回流、多轮苏格拉底、真批改、自适应组卷、完整试卷流水线、Anki `.apkg`、PDF 复习卷、多卷成长对比、90 天热力图、AI 冲刺教练），报告见 [docs/FINAL_ACCEPTANCE_REPORT.md](docs/FINAL_ACCEPTANCE_REPORT.md)；浏览器真实登录 E2E（demo 账号 + H2/8080 + Vite/5173）实测通过：24 个知识包、`/task/4` 引用抽屉回跳知识卡、`/profile` 五维画像与 Obsidian 均正常。
 - **测试基线**：后端 95 项、AI 服务 127 项，合计 **222 项全绿**；覆盖率门禁 Java JaCoCo **LINE 86.43% / BRANCH 35.45%**、AI pytest-cov **87.97%** 全部达标；代码卫生审计 **241 个文件**，待办标记、修复标记、硬编码密钥均为 0。
 - **Docker 整栈**：上一轮清空卷实测 7 容器 Up、MySQL/Redis healthy、demo 账号与 4 份演示试卷、Anki/PDF/热力图全部 200；本轮已把 24 科 subject_config、4,327 知识点、6,269 先修边、25,962 卡片接入 `init + 02/03` 初始化脚本，并配置真实 qwen-plus / qwen-vl-ocr / rapidocr（Docker 引擎当前未启动，整栈 24 科复验待补）。
 

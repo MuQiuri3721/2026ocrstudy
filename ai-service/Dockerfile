@@ -12,9 +12,13 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt requirements-ml.txt ./
-RUN pip install -r requirements.txt -r requirements-ml.txt
+RUN pip install --retries 10 --timeout 120 -r requirements.txt -r requirements-ml.txt
 
 COPY app ./app
+COPY models ./models
+
+ENV EMBEDDING_MODEL_PATH=/app/models/bge-small-zh-v1.5/model.onnx \
+    EMBEDDING_TOKENIZER_PATH=/app/models/bge-small-zh-v1.5/tokenizer.json
 
 EXPOSE 8000
 

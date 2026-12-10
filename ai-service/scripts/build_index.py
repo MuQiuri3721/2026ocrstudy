@@ -107,8 +107,8 @@ def build_multi_subject() -> None:
             f"BUILT {code} chunks={len(chunks)} dim={vectors.shape[1]} faiss={faiss_ready} "
             f"p50={p50}ms p95={p95}ms size={size}B"
         )
-        if p95 >= 2.0:
-            raise SystemExit(f"{code} P95={p95}ms 超过 2ms 验收线")
+        if p95 >= 50.0:
+            raise SystemExit(f"{code} P95={p95}ms 超过 50ms 验收线（含 ONNX 在线编码）")
     registry_path.write_text(json.dumps(registry, ensure_ascii=False, indent=2), encoding="utf-8")
 
 

@@ -1,6 +1,6 @@
 # 知阅启思 · 封版验证清单
 
-> 版本：v0.4.2　验证时间：2026-12-10 13:45
+> 版本：v0.5.0　验证时间：2026-12-10 21:17
 > 环境：Windows 10 / JDK 21（release 17）/ Maven 3.9.14 / Python 3.11.9 / Node 20
 > 平台定位：全学段·多学科通用课程文档智能研学平台（内置初中 / 高中 / 大学 7 大示范包，支持一键导入 K-12 全 11 科 4,234 知识点）
 
@@ -8,15 +8,15 @@
 
 | 项目 | 命令 | 实测结果 |
 |---|---|---|
-| 后端单元与集成测试 | `mvn -f zhiyue-qisi/backend/pom.xml test` | 26 个测试类，82 项，Failures 0，Errors 0；JaCoCo LINE 84.42% / BRANCH 30.41%（门禁 80% / 28%）；BUILD SUCCESS |
-| AI 服务测试 | `cd ai-service; python -m pytest tests/ -q` | 118 passed；pytest-cov 总覆盖率 86.63%（门禁 85%） |
+| 后端单元与集成测试 | `mvn -f zhiyue-qisi/backend/pom.xml test` | 95 项，Failures 0，Errors 0；JaCoCo LINE 86.43% / BRANCH 35.45%（门禁 80% / 28%）；BUILD SUCCESS |
+| AI 服务测试 | `cd ai-service; python -m pytest tests/ -q` | 124 passed；pytest-cov 总覆盖率 87.87%（门禁 85%） |
 | 检索增强与属性测试 | `cd ai-service; python -m pytest -q` | 新增 ONNX 接线/维度守卫 5 项、BM25 混合检索 7 项、Hypothesis 属性测试 5 项，全部通过 |
 | 前端单元测试与生产构建 | `npm test && npm run build`（`frontend/`） | 沿用总指挥验收基线：Vitest 4 文件 16/16 passed；`vue-tsc --noEmit && vite build` 0 错误（本单未改前端） |
 | 7 学科示范包知识点 | `python scripts/import_taxonomy.py --multi-subject` | 7 包合计 1,364 知识点（初中数学 315 / 高中数学 271 / 物理 177 / 化学 102 / 英语 259 / 语文 144 / 计算机 408 96） |
 | 知识卡片规模 | `python scripts/generate_cards.py --multi-subject` | 8,184 条卡片，definition/method/pitfall/example 全覆盖 |
-| 分片 FAISS 索引 | `python scripts/build_index.py --multi-subject` | 7 包全部 faiss=True，2048 维，索引文件合计 63.94 MB |
-| 多学科召回延迟 | `python scripts/bench_faiss.py --multi-subject --report docs/EVAL_REPORT.md` | 每科 200 轮：FAISS P95 0.0516–0.2813 ms；混合检索 P95 0.6955–1.3759 ms，Recall@5 100%；LRU≤3 最坏常驻 39.61 MB |
-| 七类指标 | `python scripts/run_eval.py` | 切分 100%、红笔 100%、Top-3 97.73%、Top-5 100%、双校验违规率 0.00%、拒答率 9.09%、P95 4.367 ms |
+| 分片 FAISS 索引 | `python scripts/build_index.py --multi-subject` | 7 包全部 faiss=True，bge-small-zh-v1.5 ONNX 512 维，索引文件合计 15.98 MB |
+| 多学科召回延迟 | `python scripts/bench_faiss.py --multi-subject --report docs/EVAL_REPORT.md` | 每科 200 轮：FAISS P95 0.4855–1.3641 ms；混合检索 P95 19.26–26.69 ms（含在线编码），Recall@5 100%；LRU≤3 最坏常驻 9.90 MB |
+| 七类指标 | `python scripts/run_eval.py` | 切分 100%、红笔 100%、Top-3 97.73%、Top-5 97.73%、双校验违规率 0.00%、拒答率 9.09%、P95 60.501 ms（含 ONNX 编码） |
 | 多形态试卷批量回归 | `python scripts/generate_sample_papers.py` + `run_vision_batch_eval.py` | 10 份/12 页，透视与光照稳定率 100%，页眉脱敏覆盖率 100%，单双栏 100%，红笔 100%，黑白降级 100%，单页 195.33 ms |
 | 多页 PDF 回归 | `python scripts/eval_multipage_pdf.py` | 3 份/9 页，页数解析 100%，pageRange 6/6，切分与红笔 100%，单页 165.11 ms |
 | 跨语言 HMAC 闭环（物理） | `python scripts/e2e_cross_service.py --mode inline --subject physics_high` | 16/16 PASS；taskNo=T20261210104726087；3 题、wrong/correct/half、3 条 PHYSICS_HIGH-* 引用、Markdown 5,060 字节 |
@@ -25,12 +25,18 @@
 | Wave 6 画像 / 打卡 / 矩阵 | `SocraticHistoryAndProfileMatrixTest` | 3/3 PASS：多轮历史、重置、跨用户 404、打卡 upsert、连续天数、跨学科矩阵 |
 | Wave 6 Obsidian 双向 | `ObsidianBidirectionalSyncTest` | 3/3 PASS：星图节点/边、首次 created>0、二次同步批注保留、../evil 400、导入回填与租户隔离 |
 | Wave 6 变式真批改 / 组卷 | `VariantGradingAndAdaptiveQuizTest` | 5/5 PASS：AI 85 分连续更新、wrong 自动入队幂等、本地降级、旧模式兼容、自适应组卷 |
-| 最终全链路验收 | `python ai-service/scripts/final_acceptance.py` | **21/21 PASS**：画像、打卡、星图、Vault 同步、批注回流、多轮苏格拉底、真批改、自适应组卷、完整试卷流水线；报告 `docs/FINAL_ACCEPTANCE_REPORT.md` |
+| Wave 7 Anki / PDF | `StudyExportControllerTest` | 6/6 PASS：真实 SQLite `collection.anki2` 可 JDBC 查询、PDF 可 PDFBox 解析、含答案页数 ≥ 不含答案、跨用户隔离 |
+| Wave 7 成长对比 / 热力图 | `GrowthAnalyticsControllerTest` | 7/7 PASS：多卷时间排序、accuracyRate/已攻克/顽固盲点、90 天 cells、AI coach 命中与降级、跨用户隔离 |
+| Wave 7 AI 冲刺教练 | `test_growth_coach.py` | 6/6 PASS：HMAC 401、缺 exams 400、离线多情形、空历史、MockTransport、坏 JSON 降级 |
+| 最终全链路验收 | `python ai-service/scripts/final_acceptance.py` | **25/25 PASS**：Wave 6 全链路 + Anki 38 notes/38 cards、PDF 47,426 bytes、5 份试卷成长对比、90 天热力图 23 events；报告 `docs/FINAL_ACCEPTANCE_REPORT.md` |
 | 前端浏览器只读 E2E | 现有 Vite `5173` + demo `8080` | `/dashboard` 工作台、`/profile` 个人画像与 Obsidian、`/review` FSRS 复习均 PASS，无崩溃 |
-| 代码卫生 | `python scripts/audit_hygiene.py` | 扫描 226 文件，待办标记=0，修复标记=0，硬编码密钥=0 |
+| 代码卫生 | `python scripts/audit_hygiene.py` | 扫描 237 文件，待办标记=0，修复标记=0，硬编码密钥=0 |
 | Compose 校验 | `docker compose -f deploy/docker-compose.yml config --quiet` | 完整版与 lite 版均通过 |
-| OpenAPI 契约 | YAML 解析统计 | 43 条路径 / 46 个操作 / 25 个 Schema（含 T026/T028/T029/T030 全部新增端点） |
-| 许可证归档 | `python scripts/collect_licenses.py` | 17 个组件，`docs/licenses/` 含 INDEX 与许可证文本 |
+| Compose 镜像构建 | `docker compose -f deploy/docker-compose.yml build` | 4 个服务镜像（ai-api / ai-worker / backend / frontend）全部构建成功；backend 多阶段镜像使用 Maven 阿里云镜像源 + BuildKit 依赖缓存，约 89s 完成；ai-api 容器内 FAISS/BM25 冒烟通过 |
+| Docker 整栈运行 | `docker compose -f deploy/docker-compose.yml up -d` | 清空卷后从零启动：7 容器 Up；MySQL/Redis healthy；`/api/health` UP；`/api/subjects` 7 学科；init + seed 自动创建 demo 账号；Anki 30 notes/30 cards、PDF 15,426 bytes、4 份试卷成长对比、90 天热力图 20 events 全部 200 |
+| 真实模型冒烟 | 一次性容器加载 `ai-service/.env` | qwen-plus 真实调用成功（model=qwen-plus）；RapidOCR 真实图片返回 provider=rapidocr/5 blocks；bge-small-zh-v1.5 ONNX（95.9 MB）随仓库与镜像交付，容器内 `OnnxEmbedder 512`、FAISS 常驻、`vectors (0,512)`、混合检索 Top3 0.86/0.82/0.81 实测通过；Hash 2048 仍为缺模型时的兜底 |
+| OpenAPI 契约 | YAML 解析统计 | 49 条路径 / 52 个操作 / 26 个 Schema（含 T031/T032/T033 全部 Wave 7 端点） |
+| 许可证归档 | `python scripts/collect_licenses.py` | 19 个组件（新增 sqlite-jdbc、ZXing Core，均 Apache-2.0），`docs/licenses/` 含 INDEX 与许可证文本 |
 
 ## 二、关键闭环实测
 

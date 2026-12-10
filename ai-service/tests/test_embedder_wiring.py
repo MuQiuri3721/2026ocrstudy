@@ -1,10 +1,11 @@
 import json
+from pathlib import Path
 
 import numpy as np
 import pytest
 
 from app.core.config import settings
-from app.rag.embedder import HashingEmbedder, get_embedder
+from app.rag.embedder import HashingEmbedder, OnnxEmbedder, get_embedder
 from app.rag.retriever import MultiSubjectRetriever
 
 
@@ -23,12 +24,17 @@ def _write_shard(root, code: str, texts: list[str], dim: int) -> None:
 
 
 class TestEmbedderFactory:
-    def test_unconfigured_paths_fall_back_to_hashing(self, monkeypatch):
+    def test_unconfigured_paths_auto_discover_bundled_model(self, monkeypatch):
         monkeypatch.setattr(settings, "embedding_model_path", "")
         monkeypatch.setattr(settings, "embedding_tokenizer_path", "")
         embedder = get_embedder()
-        assert isinstance(embedder, HashingEmbedder)
-        assert embedder.dim == 2048
+        model_dir = Path(__file__).resolve().parents[1] / "models" / "bge-small-zh-v1.5"
+        if (model_dir / "model.onnx").is_file() and (model_dir / "tokenizer.json").is_file():
+            assert isinstance(embedder, OnnxEmbedder)
+            assert embedder.dim == 512
+        else:
+            assert isinstance(embedder, HashingEmbedder)
+            assert embedder.dim == 2048
 
     def test_missing_files_fall_back_to_hashing(self, tmp_path):
         embedder = get_embedder(tmp_path / "missing.onnx", tmp_path / "missing-tokenizer.json")

@@ -1,4 +1,5 @@
 import json
+from functools import lru_cache
 from pathlib import Path
 
 import pytest
@@ -7,12 +8,23 @@ from app.llm.client import LlmClient
 from app.llm.prompts import build_user_prompt
 from app.pipelines.ocr_adapter import MockDemoAdapter
 from app.pipelines.orchestrator import OfflinePipeline
-from app.rag.embedder import HashingEmbedder
+from app.rag.embedder import Embedder, HashingEmbedder, OnnxEmbedder
 from app.rag.retriever import MultiSubjectRetriever
 
 DATA = Path(__file__).resolve().parents[2] / "data" / "knowledge"
 SUBJECTS = DATA / "subjects"
+MODEL_DIR = Path(__file__).resolve().parents[1] / "models" / "bge-small-zh-v1.5"
 SUBJECT_CODES = ["math_high", "physics_high", "cs_408", "english_high"]
+
+
+@lru_cache(maxsize=1)
+def _embedder() -> Embedder:
+    """仓库自带 ONNX 模型时使用真实语义向量，否则退回与旧索引一致的 Hash 维度。"""
+    model = MODEL_DIR / "model.onnx"
+    tokenizer = MODEL_DIR / "tokenizer.json"
+    if model.is_file() and tokenizer.is_file():
+        return OnnxEmbedder(model, tokenizer)
+    return HashingEmbedder()
 
 
 def _subject_assets(subject: str) -> tuple[set[str], set[str]]:
@@ -22,13 +34,13 @@ def _subject_assets(subject: str) -> tuple[set[str], set[str]]:
 
 
 def _retriever(limit: int = 3) -> MultiSubjectRetriever:
-    return MultiSubjectRetriever(subjects_root=SUBJECTS, limit=limit, embedder=HashingEmbedder())
+    return MultiSubjectRetriever(subjects_root=SUBJECTS, limit=limit, embedder=_embedder())
 
 
 def _pipeline(tmp_path, retriever: MultiSubjectRetriever) -> OfflinePipeline:
     return OfflinePipeline(
         index=None,
-        embedder=HashingEmbedder(),
+        embedder=_embedder(),
         llm=LlmClient(mock=True),
         adapter=MockDemoAdapter(),
         data_dir=tmp_path,

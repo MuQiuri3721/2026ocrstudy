@@ -478,3 +478,121 @@ export interface AdaptiveQuizResponse {
   totalCount: number
   items: AdaptiveQuizItem[]
 }
+
+/** Wave 7：纸质错题复习卷（含二维码回链）与 Anki .apkg 导出 */
+export interface PracticeSheetItem {
+  index: number
+  itemType: 'question' | 'variant'
+  questionId: number
+  variantId?: number | null
+  kpCode: string
+  kpName: string
+  errorType: string
+  difficulty: number
+  stem: string
+  answerSpaceLines: number
+  referenceAnswer: string
+  explanation: string
+  qrUrl: string
+}
+
+export interface PracticeSheetSection {
+  sectionTitle: string
+  kpCode: string
+  kpName: string
+  items: PracticeSheetItem[]
+}
+
+export interface PracticeSheetPreview {
+  sheetId: string
+  title: string
+  subject: string
+  subjectName: string
+  generatedAt: string
+  qrTargetUrl: string
+  totalQuestions: number
+  estimatedMinutes: number
+  sections: PracticeSheetSection[]
+}
+
+/** Wave 7：多份试卷横向成长对比 + AI 考前冲刺教练 */
+export interface ExamComparisonRow {
+  taskId: number
+  taskNo: string
+  title: string
+  subject: string
+  subjectName: string
+  createdAt: string
+  questionCount: number
+  wrongCount: number
+  accuracyRate: number
+  avgMastery: number
+  masteryDeltaFromPrev: number
+  errorTypeCounts: Record<string, number>
+  weakKps: Array<{ kpCode: string; kpName: string; mastery: number }>
+}
+
+export interface ConqueredKpItem {
+  kpCode: string
+  kpName: string
+  firstMastery: number
+  latestMastery: number
+  gain: number
+}
+
+export interface RecurringWeakKpItem {
+  kpCode: string
+  kpName: string
+  appearances: number
+  latestMastery: number
+}
+
+export interface GrowthCoachReport {
+  headline: string
+  conqueredHighlights: string[]
+  persistentRisks: string[]
+  examDayChecklist: string[]
+  predictedGainRange: string
+  model?: string
+}
+
+export interface ExamComparisonResponse {
+  subject: string
+  examCount: number
+  exams: ExamComparisonRow[]
+  conqueredKps: ConqueredKpItem[]
+  recurringWeakKps: RecurringWeakKpItem[]
+  summary: {
+    accuracyDelta: number
+    avgMasteryDelta: number
+    conqueredCount: number
+    recurringWeakCount: number
+    growthVelocity: string | number
+    bestExamTitle: string
+    focusRecommendation: string
+  }
+  coachReport?: GrowthCoachReport
+}
+
+/** Wave 7：90 天学习贡献热力图 */
+export interface StudyHeatmapCell {
+  date: string
+  count: number
+  level: 0 | 1 | 2 | 3 | 4
+  breakdown: {
+    tasks: number
+    reviews: number
+    snapshots: number
+    checkins: number
+    socratic: number
+  }
+}
+
+export interface StudyHeatmapResponse {
+  days: number
+  totalEvents: number
+  activeDays: number
+  currentStreak: number
+  longestStreak: number
+  cells: StudyHeatmapCell[]
+}

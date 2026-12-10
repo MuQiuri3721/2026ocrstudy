@@ -25,6 +25,7 @@ import { api } from '@/api/client'
 import { useSubjectStore } from '@/stores/subject'
 import { triggerBlobDownload } from '@/utils/obsidianVault'
 import AdaptiveQuizDrawer from '@/components/AdaptiveQuizDrawer.vue'
+import PracticeSheetDrawer from '@/components/PracticeSheetDrawer.vue'
 import type {
   LearnerProfileOverview,
   ObsidianGraphResponse,
@@ -42,6 +43,7 @@ const downloading = ref(false)
 const syncingLocal = ref(false)
 const importingNotes = ref(false)
 const quizOpen = ref(false)
+const sheetOpen = ref(false)
 
 const profile = ref<LearnerProfileOverview | null>(null)
 const vault = ref<ObsidianVaultPreview | null>(null)
@@ -394,6 +396,9 @@ onBeforeUnmount(() => {
         </p>
       </div>
       <div class="header-actions">
+        <el-button size="small" @click="sheetOpen = true">
+          <FileText :size="13" style="margin-right: 5px" />纸质复习卷 / Anki
+        </el-button>
         <el-button size="small" @click="quizOpen = true">
           <PlayCircle :size="13" style="margin-right: 5px" />AI 靶向微测验特训
         </el-button>
@@ -811,6 +816,8 @@ onBeforeUnmount(() => {
       :subject="subjectStore.activeSubject"
       @completed="loadAll"
     />
+
+    <PracticeSheetDrawer v-model="sheetOpen" :subject="subjectStore.activeSubject" />
   </div>
 </template>
 

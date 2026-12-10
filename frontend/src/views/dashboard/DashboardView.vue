@@ -1,13 +1,15 @@
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import * as echarts from 'echarts'
-import { ArrowRight, BookOpenCheck, Clock3, FileUp, GitBranch, Target, TrendingUp } from 'lucide-vue-next'
+import { ArrowRight, BookOpenCheck, Clock3, FileText, FileUp, GitBranch, Target, TrendingUp } from 'lucide-vue-next'
 import { api } from '@/api/client'
 import type { MasteryOverview, MasteryTrendPoint, PrerequisiteGraph as PrereqGraphData } from '@/types/domain'
 import { useSubjectStore } from '@/stores/subject'
 import MathText from '@/components/MathText.vue'
 import PrerequisiteGraph from '@/components/PrerequisiteGraph.vue'
+import GrowthAnalyticsSection from '@/components/GrowthAnalyticsSection.vue'
+import PracticeSheetDrawer from '@/components/PracticeSheetDrawer.vue'
 
 const router = useRouter()
 const subjectStore = useSubjectStore()
@@ -16,6 +18,7 @@ const overview = ref<MasteryOverview | null>(null)
 const trend = ref<MasteryTrendPoint[]>([])
 
 const graphDialogOpen = ref(false)
+const sheetOpen = ref(false)
 const activeKpTitle = ref('')
 const activeGraph = ref<PrereqGraphData | null>(null)
 const graphLoading = ref(false)
@@ -159,7 +162,7 @@ function handleResize() {
   lineChart?.resize()
 }
 
-onMounted(async () => {
+async function loadDashboard() {
   loading.value = true
   try {
     const sub = subjectStore.activeSubject
@@ -171,6 +174,12 @@ onMounted(async () => {
     await nextTick()
     renderCharts()
   }
+}
+
+watch(() => subjectStore.activeSubject, loadDashboard)
+
+onMounted(async () => {
+  await loadDashboard()
   window.addEventListener('resize', handleResize)
 })
 
@@ -193,6 +202,9 @@ onBeforeUnmount(() => {
         </p>
       </div>
       <div class="head-btns">
+        <el-button @click="sheetOpen = true">
+          <FileText :size="14" style="margin-right: 5px" />纸质复习卷 / Anki
+        </el-button>
         <el-button @click="router.push('/review')">
           <Clock3 :size="14" style="margin-right: 5px" />今日待复习 ({{ overview?.dueReviewCount ?? 0 }})
         </el-button>
@@ -284,7 +296,7 @@ onBeforeUnmount(() => {
           <h2 class="editorial-title box-title">薄弱知识点攻克优先级 Top-6</h2>
           <p class="box-sub">按「薄弱缺口 × 考纲权重 w_k」排序，附先修有向图回溯出的上游根因</p>
         </div>
-        <el-button text type="primary" @click="router.push('/task/101')">
+        <el-button text type="primary" @click="router.push('/task/latest')">
           查看最近一次试卷归因 <ArrowRight :size="14" style="margin-left: 4px" />
         </el-button>
       </div>
@@ -333,12 +345,16 @@ onBeforeUnmount(() => {
               <button type="button" class="row-link" style="margin-right: 12px" @click="openKpGraph(row.kpCode, row.kpName)">
                 <GitBranch :size="12" style="vertical-align: -1px; margin-right: 3px" />先修链
               </button>
-              <button type="button" class="row-link" @click="router.push('/task/101')">定位错题</button>
+              <button type="button" class="row-link" @click="router.push('/task/latest')">定位错题</button>
             </td>
           </tr>
         </tbody>
       </table>
     </section>
+
+    <GrowthAnalyticsSection :subject="subjectStore.activeSubject" />
+
+    <PracticeSheetDrawer v-model="sheetOpen" :subject="subjectStore.activeSubject" />
 
     <el-dialog v-model="graphDialogOpen" :title="activeKpTitle" width="880px">
       <div v-loading="graphLoading">
@@ -348,12 +364,12 @@ onBeforeUnmount(() => {
           :edges="activeGraph.edges"
         />
         <div class="dialog-tip">
-          沿 271 高中数学有向先修图向上 BFS（≤3 层）自动定位上游薄弱节点；建议先巩固标红「根因」节点，再回攻本题型。
+          沿多学科有向先修图向上 BFS（≤3 层）自动定位上游薄弱节点；建议先巩固标红「根因」节点，再回攻本题型。
         </div>
       </div>
       <template #footer>
         <el-button @click="graphDialogOpen = false">关闭</el-button>
-        <el-button type="primary" @click="graphDialogOpen = false; router.push('/task/101')">前往对应试卷归因台</el-button>
+        <el-button type="primary" @click="graphDialogOpen = false; router.push('/task/latest')">前往对应试卷归因台</el-button>
       </template>
     </el-dialog>
   </div>

@@ -1,8 +1,12 @@
 """最终验收：真实拉起 SpringBoot demo + FastAPI inline，串联基线、多学科与 Wave 6 全部关键接口。"""
 from __future__ import annotations
 
+import io
 import json
+import sqlite3
+import tempfile
 import time
+import zipfile
 from datetime import datetime
 from pathlib import Path
 
@@ -188,6 +192,52 @@ def main() -> None:
               f"taskNo={task['taskNo']} status={final_status} questions={len(questions)} cited={cited}")
         check("Markdown 研学报告导出", markdown.status_code == 200
               and len(markdown.content) >= 500, f"bytes={len(markdown.content)}")
+
+        try:
+            anki = client.get("/api/export/anki/apkg", headers=headers)
+            with zipfile.ZipFile(io.BytesIO(anki.content)) as archive:
+                names = archive.namelist()
+                collection = archive.read("collection.anki2")
+                media = archive.read("media")
+            with tempfile.NamedTemporaryFile(suffix=".anki2", delete=False) as handle:
+                handle.write(collection)
+                database = Path(handle.name)
+            connection = sqlite3.connect(database)
+            try:
+                notes = connection.execute("SELECT COUNT(*) FROM notes").fetchone()[0]
+                cards = connection.execute("SELECT COUNT(*) FROM cards").fetchone()[0]
+            finally:
+                connection.close()
+                database.unlink(missing_ok=True)
+            check("Anki .apkg ZIP + 真实 SQLite collection.anki2",
+                  anki.status_code == 200 and anki.content[:2] == b"PK"
+                  and "collection.anki2" in names and media == b"{}"
+                  and notes > 0 and cards > 0,
+                  f"bytes={len(anki.content)} notes={notes} cards={cards}")
+        except Exception as exc:
+            check("Anki .apkg ZIP + 真实 SQLite collection.anki2", False, str(exc))
+
+        pdf = client.get("/api/export/practice-sheet/pdf?includeAnswers=true", headers=headers)
+        check("错题 PDF 复习卷可下载", pdf.status_code == 200
+              and pdf.content.startswith(b"%PDF-") and len(pdf.content) > 1000,
+              f"bytes={len(pdf.content)}")
+
+        growth = get_data(client, "/api/analytics/exam-comparison?subject=all", headers)
+        coach = growth.get("coachReport") or {}
+        check("多卷成长对比 + AI 考前冲刺教练",
+              growth.get("examCount", 0) >= 1
+              and {"headline", "conqueredHighlights", "persistentRisks",
+                   "examDayChecklist", "predictedGainRange", "model"}.issubset(coach),
+              f"exams={growth.get('examCount')} coachModel={coach.get('model')}")
+
+        heatmap = get_data(client, "/api/analytics/study-heatmap?days=90", headers)
+        cells = heatmap.get("cells", [])
+        check("90 天学习活跃度热力图",
+              heatmap.get("days") == 90 and len(cells) == 90
+              and heatmap.get("totalEvents", 0) >= 1
+              and all({"date", "count", "level", "breakdown"}.issubset(cell) for cell in cells),
+              f"cells={len(cells)} events={heatmap.get('totalEvents')} "
+              f"active={heatmap.get('activeDays')}")
     except Exception as exc:
         check("执行异常", False, str(exc))
     finally:
@@ -212,6 +262,7 @@ def main() -> None:
         "",
         "## 结论",
         "",
+        "- Wave 7 Anki 真实 SQLite 记忆卡包、A4 错题 PDF 复习卷、多卷成长对比、90 天热力图与 AI 考前冲刺教练均通过真实跨进程验收。",
         "- Wave 6 个人画像、Obsidian 双向同步、多轮苏格拉底、AI 变式真批改与自适应组卷均通过真实跨进程验收。",
         "- 多学科配置、五维画像、打卡、星图、Vault 导出、批注回流、自适应组卷与完整试卷流水线全部 PASS。",
         "",

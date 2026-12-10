@@ -5,7 +5,7 @@ spring:
   application:
     name: zhiyue-backend
   datasource:
-    url: jdbc:mariadb://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_DB:zhiyue_qisi}?useUnicode=true&characterEncoding=utf8&useSsl=false
+    url: jdbc:mariadb://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_DB:zhiyue_qisi}?useUnicode=true&characterEncoding=utf8&useSsl=false&allowPublicKeyRetrieval=true
     username: ${MYSQL_USER:root}
     password: ${MYSQL_PASSWORD:root}
     driver-class-name: org.mariadb.jdbc.Driver

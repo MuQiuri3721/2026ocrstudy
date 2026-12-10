@@ -100,6 +100,16 @@
       <version>3.0.2</version>
     </dependency>
     <dependency>
+      <groupId>org.xerial</groupId>
+      <artifactId>sqlite-jdbc</artifactId>
+      <version>3.46.0.0</version>
+    </dependency>
+    <dependency>
+      <groupId>com.google.zxing</groupId>
+      <artifactId>core</artifactId>
+      <version>3.5.3</version>
+    </dependency>
+    <dependency>
       <groupId>com.h2database</groupId>
       <artifactId>h2</artifactId>
       <scope>runtime</scope>
@@ -141,7 +151,7 @@
                   <artifactId>org.jacoco.agent</artifactId>
                   <version>0.8.12</version>
                   <classifier>runtime</classifier>
-                  <outputDirectory>${project.build.directory}</outputDirectory>
+                  <outputDirectory>${project.build.directory}/jacoco</outputDirectory>
                   <destFileName>jacoco-agent.jar</destFileName>
                 </artifactItem>
               </artifactItems>
@@ -153,7 +163,7 @@
         <artifactId>maven-surefire-plugin</artifactId>
         <configuration>
           <!-- 使用相对路径，规避 Windows 中文/空格路径经 cmd 传递 javaagent 时的编码损坏 -->
-          <argLine>-javaagent:target/jacoco-agent.jar=destfile=target/jacoco.exec</argLine>
+          <argLine>-javaagent:target/jacoco/jacoco-agent.jar=destfile=target/jacoco.exec</argLine>
         </configuration>
       </plugin>
       <plugin>

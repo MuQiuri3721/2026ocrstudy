@@ -1,10 +1,12 @@
 -- 知阅启思 演示种子数据（MySQL 8 / H2 MySQL 模式通用，需空库执行）
 -- 演示账号：demo / demo1234
 
-INSERT INTO sys_user(id, username, password, email, nickname, status) VALUES
+SET NAMES utf8mb4;
+
+INSERT IGNORE INTO sys_user(id, username, password, email, nickname, status) VALUES
 (1, 'demo', '$2b$10$95xmwbHeDOXR3X6NSHbEL.ACsR6UUyrTFAK40jiY8GjmX5tf0EaOe', 'demo@example.com', '演示学生', 1);
 
-INSERT INTO subject_config(id, subject_code, subject_name, stage, category, kp_count, chunk_count,
+INSERT IGNORE INTO subject_config(id, subject_code, subject_name, stage, category, kp_count, chunk_count,
                            edge_count, has_math_formula, description, source_license, index_path,
                            prompt_version, question_regex, enabled)
 VALUES
@@ -16,7 +18,7 @@ VALUES
 (6, 'chinese_high', '高中语文', 'high', 'K12', 144, 864, 183, 0, '高中语文示范包', 'CC BY-NC 4.0', '/app/data/knowledge/subjects/chinese_high/index/faiss.index', 'v1', '^[0-9]{1,2}[.、．]', 1),
 (7, 'cs_408', '计算机专业基础 408', 'university', 'University', 96, 576, 114, 1, '计算机 408 原创考点包', 'Apache-2.0', '/app/data/knowledge/subjects/cs_408/index/faiss.index', 'v1', '^[0-9]{1,2}[.、．]', 1);
 
-INSERT INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VALUES
+INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VALUES
 ('HS-M-FUNC-001', 'math_high', '必修', '函数的概念与表示', '函数', 1.2),
 ('HS-M-FUNC-002', 'math_high', '必修', '函数的单调性', '函数', 1.4),
 ('HS-M-FUNC-003', 'math_high', '必修', '二次函数的图象与性质', '函数', 1.3),
@@ -45,7 +47,7 @@ INSERT INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VA
 ('HS-M-INE-002', 'math_high', '必修', '一元二次不等式', '不等式', 1.2),
 ('HS-M-INE-003', 'math_high', '必修', '基本不等式', '不等式', 1.2);
 
-INSERT INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
+INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('HS-M-FUNC-001', 'HS-M-FUNC-002', 'hard'),
 ('HS-M-FUNC-002', 'HS-M-FUNC-003', 'hard'),
 ('HS-M-FUNC-002', 'HS-M-DER-001', 'hard'),
@@ -70,7 +72,7 @@ INSERT INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('HS-M-FUNC-003', 'HS-M-INE-002', 'hard'),
 ('HS-M-INE-002', 'HS-M-INE-003', 'hard');
 
-INSERT INTO kp_chunk(chunk_code, kp_code, content, chunk_type) VALUES
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type) VALUES
 ('CHK-0001', 'HS-M-FUNC-001', '函数是定义域到值域的对应关系，每个自变量有唯一确定的函数值。判断两个函数相同需要定义域与对应关系都相同。', 'definition'),
 ('CHK-0002', 'HS-M-FUNC-002', '判断单调性可用定义法或导数法：任取 x1<x2 比较 f(x1) 与 f(x2)；或求导后判断导函数在区间上的符号。', 'method'),
 ('CHK-0003', 'HS-M-FUNC-003', '二次函数 f(x)=ax^2+bx+c 的对称轴为 x=-b/(2a)，最值与开口方向有关，配方时注意 a 的符号。', 'pitfall'),
@@ -102,19 +104,19 @@ INSERT INTO kp_chunk(chunk_code, kp_code, content, chunk_type) VALUES
 ('CHK-0029', 'HS-M-SEQ-002', '等差数列求和可用首末项公式，也可用倒序相加法推导。', 'method'),
 ('CHK-0030', 'HS-M-ANA-003', '圆锥曲线弦长问题联立后注意判别式与斜率不存在的情况。', 'pitfall');
 
-INSERT INTO file_record(id, user_id, original_name, storage_path, ext, mime, size, page_count, sha256) VALUES
+INSERT IGNORE INTO file_record(id, user_id, original_name, storage_path, ext, mime, size, page_count, sha256) VALUES
 (1, 1, 'demo-paper-1.png', 'demo/paper-1.png', 'png', 'image/png', 102400, 1, 'demo-sha-1'),
 (2, 1, 'demo-paper-2.png', 'demo/paper-2.png', 'png', 'image/png', 112640, 1, 'demo-sha-2');
 
-INSERT INTO parse_task(id, task_no, trace_id, user_id, file_id, subject, page_range, status, stage, progress, retry_count, idempotent_key, pipeline_version, deleted, finished_at) VALUES
+INSERT IGNORE INTO parse_task(id, task_no, trace_id, user_id, file_id, subject, page_range, status, stage, progress, retry_count, idempotent_key, pipeline_version, deleted, finished_at) VALUES
 (1, 'T-DEMO-001', 'tr-demo-1', 1, 1, 'math_high', '1-1', 'SUCCEEDED', 'SUCCEEDED', 100, 0, 'demo-key-1', 'v1', 0, '2026-12-08 10:00:00'),
 (2, 'T-DEMO-002', 'tr-demo-2', 1, 2, 'math_high', '1-1', 'SUCCEEDED', 'SUCCEEDED', 100, 0, 'demo-key-2', 'v1', 0, '2026-12-09 10:00:00');
 
-INSERT INTO doc_page(user_id, task_id, page_no, raw_image_path, processed_image_path, layout_type, raw_width, raw_height, processed_width, processed_height, avg_confidence) VALUES
+INSERT IGNORE INTO doc_page(user_id, task_id, page_no, raw_image_path, processed_image_path, layout_type, raw_width, raw_height, processed_width, processed_height, avg_confidence) VALUES
 (1, 1, 1, 'demo/paper-1.png', 'demo/paper-1-processed.png', 'single_column', 1000, 1400, 1000, 1400, 0.93),
 (1, 2, 1, 'demo/paper-2.png', 'demo/paper-2-processed.png', 'double_column', 1000, 1400, 1000, 1400, 0.90);
 
-INSERT INTO question(id, user_id, task_id, page_id, qid, bbox, bbox_coord, stem, original_stem, answer_text, original_answer, mark_type, score, full_score, difficulty, ocr_confidence, needs_review, is_reviewed, source) VALUES
+INSERT IGNORE INTO question(id, user_id, task_id, page_id, qid, bbox, bbox_coord, stem, original_stem, answer_text, original_answer, mark_type, score, full_score, difficulty, ocr_confidence, needs_review, is_reviewed, source) VALUES
 (1, 1, 1, 1, 'Q1', '[80,120,900,200]', 'processed', '已知函数 $f(x)=x^2$，求 $f(2)$。', '已知函数 $f(x)=x^2$，求 $f(2)$。', '4', '4', 'correct', 6, 6, 1.0, 0.93, 0, 0, 'ocr_paper_api'),
 (2, 1, 1, 1, 'Q2', '[80,120,900,200]', 'processed', '求函数 $f(x)=x^2-4x+3$ 的单调递减区间。', '求函数 $f(x)=x^2-4x+3$ 的单调递减区间。', '$x<2$', '$x<2$', 'wrong', 0, 6, 1.0, 0.93, 0, 0, 'ocr_paper_api'),
 (3, 1, 1, 1, 'Q3', '[80,120,900,200]', 'processed', '解方程 $2^{x-1}=8$。', '解方程 $2^{x-1}=8$。', 'x=4', 'x=4', 'wrong', 0, 6, 1.0, 0.93, 0, 0, 'ocr_paper_api'),
@@ -122,20 +124,21 @@ INSERT INTO question(id, user_id, task_id, page_id, qid, bbox, bbox_coord, stem,
 (5, 1, 2, 2, 'Q5', '[80,120,900,200]', 'processed', '求 sin30° 的值。', '求 sin30° 的值。', '1/2', '1/2', 'correct', 6, 6, 1.0, 0.93, 0, 0, 'ocr_paper_api'),
 (6, 1, 2, 2, 'Q6', '[80,120,900,200]', 'processed', '求函数 $y=x^3-3x$ 的极值点。', '求函数 $y=x^3-3x$ 的极值点。', 'x=±1', 'x=±1', 'wrong', 0, 8, 1.0, 0.93, 0, 0, 'ocr_paper_api');
 
-INSERT INTO question_kp(user_id, question_id, kp_code, confidence) VALUES
+INSERT IGNORE INTO question_kp(user_id, question_id, kp_code, confidence) VALUES
 (1, 1, 'HS-M-FUNC-001', 0.92),
 (1, 2, 'HS-M-FUNC-002', 0.92),
+(1, 2, 'HS-M-DER-003', 0.70),
 (1, 3, 'HS-M-FUNC-003', 0.92),
 (1, 4, 'HS-M-SEQ-002', 0.92),
 (1, 5, 'HS-M-TRI-001', 0.92),
 (1, 6, 'HS-M-DER-003', 0.92);
 
-INSERT INTO question_analysis(id, user_id, task_id, question_id, error_type, claims_json, citations_json, root_cause_chain, min_support_sim, is_refused) VALUES
+INSERT IGNORE INTO question_analysis(id, user_id, task_id, question_id, error_type, claims_json, citations_json, root_cause_chain, min_support_sim, is_refused) VALUES
 (1, 1, 1, 2, '概念混淆', '[{"claim_id":"c1","text":"开口向上的二次函数在对称轴左侧递减"}]', '[{"claim_id":"c1","chunk_codes":["CHK-0002"]}]', '[{"code":"HS-M-FUNC-002"},{"code":"HS-M-FUNC-001"}]', 0.78, 0),
 (2, 1, 1, 3, '计算失误', '[{"claim_id":"c1","text":"指数方程化同底后指数相等"}]', '[{"claim_id":"c1","chunk_codes":["CHK-0003"]}]', '[{"code":"HS-M-FUNC-003"}]', 0.72, 0),
 (3, 1, 2, 6, '方法缺失', '[{"claim_id":"c1","text":"先求导再令导数为零判断极值"}]', '[{"claim_id":"c1","chunk_codes":["CHK-0006"]}]', '[{"code":"HS-M-DER-003"},{"code":"HS-M-DER-002"}]', 0.81, 0);
 
-INSERT INTO variant_question(id, user_id, task_id, question_id, kp_code, difficulty, stem, answer, explanation) VALUES
+INSERT IGNORE INTO variant_question(id, user_id, task_id, question_id, kp_code, difficulty, stem, answer, explanation) VALUES
 (1, 1, 1, 2, 'HS-M-FUNC-002', 1.0, '变式题 1：围绕该错题更换条件后重新求解。', '答案见解析', '先定位知识点，再按通法分步求解。'),
 (2, 1, 1, 2, 'HS-M-FUNC-002', 1.0, '变式题 2：围绕该错题更换条件后重新求解。', '答案见解析', '先定位知识点，再按通法分步求解。'),
 (3, 1, 1, 2, 'HS-M-FUNC-002', 1.0, '变式题 3：围绕该错题更换条件后重新求解。', '答案见解析', '先定位知识点，再按通法分步求解。'),
@@ -146,23 +149,23 @@ INSERT INTO variant_question(id, user_id, task_id, question_id, kp_code, difficu
 (8, 1, 2, 6, 'HS-M-FUNC-002', 1.0, '变式题 2：围绕该错题更换条件后重新求解。', '答案见解析', '先定位知识点，再按通法分步求解。'),
 (9, 1, 2, 6, 'HS-M-FUNC-002', 1.0, '变式题 3：围绕该错题更换条件后重新求解。', '答案见解析', '先定位知识点，再按通法分步求解。');
 
-INSERT INTO analysis_result(user_id, task_id, summary, weak_points, vlm_trigger_rate, citation_violation_rate, refusal_rate, model, prompt_ver, token_in, token_out) VALUES
+INSERT IGNORE INTO analysis_result(user_id, task_id, summary, weak_points, vlm_trigger_rate, citation_violation_rate, refusal_rate, model, prompt_ver, token_in, token_out) VALUES
 (1, 1, '本次试卷共 3 题，错 2 题，薄弱点在函数单调性与指数方程。', '["HS-M-FUNC-002","HS-M-FUNC-003"]', 0.05, 0, 0, 'deepseek-chat', 'v1', 4200, 1200),
 (1, 2, '本次试卷共 3 题，错 1 题，薄弱点在导数极值判定。', '["HS-M-DER-003"]', 0.03, 0, 0, 'deepseek-chat', 'v1', 3800, 1100);
 
-INSERT INTO mastery(user_id, kp_code, score, evidence, evidence_status) VALUES
+INSERT IGNORE INTO mastery(user_id, kp_code, score, evidence, evidence_status) VALUES
 (1, 'HS-M-FUNC-001', 0.82, 3.0, 'sufficient'),
-(1, 'HS-M-FUNC-002', 0.45, 3.0, 'sufficient'),
+(1, 'HS-M-FUNC-002', 0.78, 3.0, 'sufficient'),
 (1, 'HS-M-FUNC-003', 0.38, 3.0, 'sufficient'),
 (1, 'HS-M-SEQ-002', 0.76, 3.0, 'sufficient'),
 (1, 'HS-M-TRI-001', 0.88, 3.0, 'sufficient'),
 (1, 'HS-M-DER-003', 0.42, 3.0, 'sufficient');
 
-INSERT INTO mastery_snapshot(user_id, task_id, kp_code, exam_score, mastery_before, mastery_after, created_at) VALUES
+INSERT IGNORE INTO mastery_snapshot(user_id, task_id, kp_code, exam_score, mastery_before, mastery_after, created_at) VALUES
 (1, 1, 'HS-M-FUNC-001', 0.72, 0.5, 0.77, '2026-12-01 10:00:00'),
 (1, 2, 'HS-M-FUNC-001', 0.82, 0.77, 0.82, '2026-12-09 10:00:00'),
 (1, 1, 'HS-M-FUNC-002', 0.35, 0.5, 0.4, '2026-12-01 10:00:00'),
-(1, 2, 'HS-M-FUNC-002', 0.45, 0.4, 0.45, '2026-12-09 10:00:00'),
+(1, 2, 'HS-M-FUNC-002', 0.75, 0.4, 0.75, '2026-12-09 10:00:00'),
 (1, 1, 'HS-M-FUNC-003', 0.28, 0.5, 0.33, '2026-12-01 10:00:00'),
 (1, 2, 'HS-M-FUNC-003', 0.38, 0.33, 0.38, '2026-12-09 10:00:00'),
 (1, 1, 'HS-M-SEQ-002', 0.66, 0.5, 0.71, '2026-12-01 10:00:00'),
@@ -172,24 +175,24 @@ INSERT INTO mastery_snapshot(user_id, task_id, kp_code, exam_score, mastery_befo
 (1, 1, 'HS-M-DER-003', 0.32, 0.5, 0.37, '2026-12-01 10:00:00'),
 (1, 2, 'HS-M-DER-003', 0.42, 0.37, 0.42, '2026-12-09 10:00:00');
 
-INSERT INTO review_item(user_id, question_id, state, stability, difficulty, due_at, reps, lapses) VALUES
+INSERT IGNORE INTO review_item(user_id, question_id, state, stability, difficulty, due_at, reps, lapses) VALUES
 (1, 2, 'REVIEW', 4, 5, '2026-12-09 08:00:00', 1, 0),
 (1, 6, 'REVIEW', 2, 6, '2026-12-09 09:00:00', 1, 1);
 
 -- ===== 跨学科学科包种子：physics_high / cs_408（任务 3/4）=====
-INSERT INTO file_record(id, user_id, original_name, storage_path, ext, mime, size, page_count, sha256) VALUES
+INSERT IGNORE INTO file_record(id, user_id, original_name, storage_path, ext, mime, size, page_count, sha256) VALUES
 (3, 1, 'demo-physics.png', 'demo/physics.png', 'png', 'image/png', 118000, 1, 'demo-sha-3'),
 (4, 1, 'demo-cs408.png', 'demo/cs408.png', 'png', 'image/png', 126000, 1, 'demo-sha-4');
 
-INSERT INTO parse_task(id, task_no, trace_id, user_id, file_id, subject, page_range, status, stage, progress, retry_count, idempotent_key, pipeline_version, deleted, finished_at) VALUES
+INSERT IGNORE INTO parse_task(id, task_no, trace_id, user_id, file_id, subject, page_range, status, stage, progress, retry_count, idempotent_key, pipeline_version, deleted, finished_at) VALUES
 (3, 'T-DEMO-003', 'tr-demo-3', 1, 3, 'physics_high', '1-1', 'SUCCEEDED', 'SUCCEEDED', 100, 0, 'demo-key-3', 'v1', 0, '2026-12-09 15:00:00'),
 (4, 'T-DEMO-004', 'tr-demo-4', 1, 4, 'cs_408', '1-1', 'SUCCEEDED', 'SUCCEEDED', 100, 0, 'demo-key-4', 'v1', 0, '2026-12-09 16:00:00');
 
-INSERT INTO doc_page(user_id, task_id, page_no, raw_image_path, processed_image_path, layout_type, raw_width, raw_height, processed_width, processed_height, avg_confidence) VALUES
+INSERT IGNORE INTO doc_page(user_id, task_id, page_no, raw_image_path, processed_image_path, layout_type, raw_width, raw_height, processed_width, processed_height, avg_confidence) VALUES
 (1, 3, 1, 'demo/physics.png', 'demo/physics-processed.png', 'single_column', 1000, 1400, 1000, 1400, 0.92),
 (1, 4, 1, 'demo/cs408.png', 'demo/cs408-processed.png', 'single_column', 1000, 1400, 1000, 1400, 0.94);
 
-INSERT INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VALUES
+INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VALUES
 ('PHY-H-MECH-001', 'physics_high', '必修', '牛顿第二定律', '力学', 1.5),
 ('PHY-H-MECH-002', 'physics_high', '必修', '圆周运动', '力学', 1.4),
 ('PHY-H-ELEC-001', 'physics_high', '选择性必修', '电磁感应', '电磁学', 1.4),
@@ -198,12 +201,12 @@ INSERT INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VA
 ('CS408-DS-012', 'cs_408', '大学', '堆', '数据结构', 1.3),
 ('CS408-NET-012', 'cs_408', '大学', '可靠传输', '计算机网络', 1.5);
 
-INSERT INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
+INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('PHY-H-MECH-001', 'PHY-H-MECH-002', 'hard'),
 ('PHY-H-MECH-001', 'PHY-H-ELEC-001', 'soft'),
 ('CS408-CO-014', 'CS408-OS-011', 'hard');
 
-INSERT INTO kp_chunk(chunk_code, kp_code, content, chunk_type) VALUES
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type) VALUES
 ('CHK-0031', 'PHY-H-MECH-001', '牛顿第二定律：物体加速度与所受合外力成正比、与质量成反比，方向与合外力相同。', 'definition'),
 ('CHK-0032', 'PHY-H-MECH-001', '应用牛顿第二定律先选研究对象，再受力分析、建立坐标、列方程并检验单位。', 'method'),
 ('CHK-0033', 'PHY-H-MECH-002', '匀速圆周运动的向心加速度始终指向圆心，只改变速度方向不改变速率。', 'definition'),
@@ -219,7 +222,7 @@ INSERT INTO kp_chunk(chunk_code, kp_code, content, chunk_type) VALUES
 ('CHK-0043', 'CS408-NET-012', 'TCP 通过序号、确认号、超时重传与滑动窗口实现可靠传输。', 'definition'),
 ('CHK-0044', 'CS408-NET-012', 'TCP 可靠传输易错点：确认号表示期望收到的下一个字节序号。', 'pitfall');
 
-INSERT INTO question(id, user_id, task_id, page_id, qid, bbox, bbox_coord, stem, original_stem, answer_text, original_answer, mark_type, score, full_score, difficulty, ocr_confidence, needs_review, is_reviewed, source) VALUES
+INSERT IGNORE INTO question(id, user_id, task_id, page_id, qid, bbox, bbox_coord, stem, original_stem, answer_text, original_answer, mark_type, score, full_score, difficulty, ocr_confidence, needs_review, is_reviewed, source) VALUES
 (7, 1, 3, 3, 'Q1', '[80,120,900,200]', 'processed', '质量为 2kg 的物体在水平恒力 6N 作用下运动，求加速度。', '质量为 2kg 的物体在水平恒力 6N 作用下运动，求加速度。', '3m/s^2', '3m/s^2', 'wrong', 0, 6, 1.0, 0.92, 0, 0, 'ocr_paper_api'),
 (8, 1, 3, 3, 'Q2', '[80,320,900,400]', 'processed', '闭合回路磁通量均匀增加时，感应电动势方向如何判断？', '闭合回路磁通量均匀增加时，感应电动势方向如何判断？', '楞次定律', '楞次定律', 'correct', 6, 6, 1.0, 0.92, 0, 0, 'ocr_paper_api'),
 (9, 1, 3, 3, 'Q3', '[80,520,900,600]', 'processed', '细绳系小球做匀速圆周运动，向心加速度方向如何？', '细绳系小球做匀速圆周运动，向心加速度方向如何？', '指向圆心', '指向圆心', 'wrong', 0, 6, 1.0, 0.92, 0, 0, 'ocr_paper_api'),
@@ -227,7 +230,7 @@ INSERT INTO question(id, user_id, task_id, page_id, qid, bbox, bbox_coord, stem,
 (11, 1, 4, 4, 'Q2', '[80,320,900,400]', 'processed', '堆的插入与删除堆顶操作的时间复杂度是多少？', '堆的插入与删除堆顶操作的时间复杂度是多少？', 'O(log n)', 'O(log n)', 'correct', 6, 6, 1.0, 0.94, 0, 0, 'ocr_paper_api'),
 (12, 1, 4, 4, 'Q3', '[80,520,900,600]', 'processed', 'TCP 如何通过序号、确认与重传实现可靠传输？', 'TCP 如何通过序号、确认与重传实现可靠传输？', '序号标识字节流，确认号表示期望的下一个字节，超时重传丢失报文', '序号标识字节流，确认号表示期望的下一个字节，超时重传丢失报文', 'half', 3, 6, 1.0, 0.94, 0, 0, 'ocr_paper_api');
 
-INSERT INTO question_kp(user_id, question_id, kp_code, confidence) VALUES
+INSERT IGNORE INTO question_kp(user_id, question_id, kp_code, confidence) VALUES
 (1, 7, 'PHY-H-MECH-001', 0.93),
 (1, 8, 'PHY-H-ELEC-001', 0.93),
 (1, 9, 'PHY-H-MECH-002', 0.93),
@@ -235,22 +238,22 @@ INSERT INTO question_kp(user_id, question_id, kp_code, confidence) VALUES
 (1, 11, 'CS408-DS-012', 0.95),
 (1, 12, 'CS408-NET-012', 0.95);
 
-INSERT INTO question_analysis(id, user_id, task_id, question_id, error_type, claims_json, citations_json, root_cause_chain, min_support_sim, is_refused) VALUES
+INSERT IGNORE INTO question_analysis(id, user_id, task_id, question_id, error_type, claims_json, citations_json, root_cause_chain, min_support_sim, is_refused) VALUES
 (4, 1, 3, 7, '概念混淆', '[{"claim_id":"c1","text":"先求合外力再用 F=ma 求加速度"}]', '[{"claim_id":"c1","chunk_codes":["CHK-0031","CHK-0032"]}]', '[{"code":"PHY-H-MECH-001"}]', 0.79, 0),
 (5, 1, 3, 9, '概念混淆', '[{"claim_id":"c1","text":"向心加速度方向始终指向圆心"}]', '[{"claim_id":"c1","chunk_codes":["CHK-0033","CHK-0034"]}]', '[{"code":"PHY-H-MECH-002"},{"code":"PHY-H-MECH-001"}]', 0.76, 0),
 (6, 1, 4, 10, '概念混淆', '[{"claim_id":"c1","text":"有效位判断页是否在内存，访问位供置换算法参考"}]', '[{"claim_id":"c1","chunk_codes":["CHK-0037","CHK-0039"]}]', '[{"code":"CS408-OS-011"},{"code":"CS408-CO-014"}]', 0.84, 0),
 (7, 1, 4, 12, '方法缺失', '[{"claim_id":"c1","text":"TCP 用序号、确认号与超时重传保证可靠"}]', '[{"claim_id":"c1","chunk_codes":["CHK-0043","CHK-0044"]}]', '[{"code":"CS408-NET-012"}]', 0.81, 0);
 
-INSERT INTO variant_question(id, user_id, task_id, question_id, kp_code, difficulty, stem, answer, explanation) VALUES
+INSERT IGNORE INTO variant_question(id, user_id, task_id, question_id, kp_code, difficulty, stem, answer, explanation) VALUES
 (10, 1, 4, 10, 'CS408-OS-011', 1.0, '变式：说明多级页表如何减少页表占用。', '答案见解析', '按页表分级与 TLB 命中过程作答。'),
 (11, 1, 4, 10, 'CS408-OS-011', 1.2, '变式：缺页中断处理流程包含哪些步骤？', '答案见解析', '按中断、置换、页表更新、恢复执行作答。'),
 (12, 1, 4, 12, 'CS408-NET-012', 1.0, '变式：TCP 超时重传时间如何估算？', '答案见解析', '结合 RTT 与 RTO 自适应计算作答。');
 
-INSERT INTO analysis_result(user_id, task_id, summary, weak_points, vlm_trigger_rate, citation_violation_rate, refusal_rate, model, prompt_ver, token_in, token_out) VALUES
+INSERT IGNORE INTO analysis_result(user_id, task_id, summary, weak_points, vlm_trigger_rate, citation_violation_rate, refusal_rate, model, prompt_ver, token_in, token_out) VALUES
 (1, 3, '本次物理阶段测共 3 题，错 2 题，薄弱点在牛顿第二定律与圆周运动。', '["PHY-H-MECH-001","PHY-H-MECH-002"]', 0.02, 0, 0, 'deepseek-chat', 'v1', 2600, 900),
 (1, 4, '本次 408 真题卷共 3 题，错 1 题半对 1 题，薄弱点在虚拟内存与 TCP 可靠传输。', '["CS408-OS-011","CS408-NET-012"]', 0.04, 0, 0, 'deepseek-chat', 'v1', 3100, 1000);
 
-INSERT INTO mastery(user_id, kp_code, score, evidence, evidence_status) VALUES
+INSERT IGNORE INTO mastery(user_id, kp_code, score, evidence, evidence_status) VALUES
 (1, 'PHY-H-MECH-001', 0.52, 3.0, 'sufficient'),
 (1, 'PHY-H-MECH-002', 0.44, 3.0, 'sufficient'),
 (1, 'PHY-H-ELEC-001', 0.88, 3.0, 'sufficient'),
@@ -259,13 +262,13 @@ INSERT INTO mastery(user_id, kp_code, score, evidence, evidence_status) VALUES
 (1, 'CS408-DS-012', 0.86, 3.0, 'sufficient'),
 (1, 'CS408-NET-012', 0.58, 3.0, 'sufficient');
 
-INSERT INTO mastery_snapshot(user_id, task_id, kp_code, exam_score, mastery_before, mastery_after, created_at) VALUES
+INSERT IGNORE INTO mastery_snapshot(user_id, task_id, kp_code, exam_score, mastery_before, mastery_after, created_at) VALUES
 (1, 3, 'PHY-H-MECH-001', 0.30, 0.50, 0.52, '2026-12-09 15:00:00'),
 (1, 3, 'PHY-H-MECH-002', 0.28, 0.50, 0.44, '2026-12-09 15:00:00'),
 (1, 4, 'CS408-OS-011', 0.32, 0.50, 0.41, '2026-12-09 16:00:00'),
 (1, 4, 'CS408-NET-012', 0.50, 0.50, 0.58, '2026-12-09 16:00:00');
 
-INSERT INTO review_item(user_id, question_id, state, stability, difficulty, due_at, reps, lapses) VALUES
+INSERT IGNORE INTO review_item(user_id, question_id, state, stability, difficulty, due_at, reps, lapses) VALUES
 (1, 7, 'REVIEW', 2, 5, '2026-12-09 18:00:00', 1, 0),
 (1, 9, 'REVIEW', 2, 6, '2026-12-09 18:30:00', 1, 1),
 (1, 10, 'REVIEW', 3, 5, '2026-12-09 19:00:00', 1, 1),

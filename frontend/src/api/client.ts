@@ -4,6 +4,7 @@ import type {
   ApiResponse,
   AuthResponse,
   CaptchaResponse,
+  ExamComparisonResponse,
   KnowledgeChunkDetail,
   LearnerProfileOverview,
   MasteryOverview,
@@ -13,10 +14,12 @@ import type {
   ObsidianLocalSyncResponse,
   ObsidianVaultPreview,
   ParseTaskItem,
+  PracticeSheetPreview,
   PrerequisiteGraph,
   QuestionItem,
   ReviewItem,
   SocraticHintResponse,
+  StudyHeatmapResponse,
   SubjectPack,
   TaskAnalysisBundle,
   TaskStatus,
@@ -48,6 +51,11 @@ import {
   buildZipBlob,
   extractObsidianUserNotes
 } from '@/utils/obsidianVault'
+import {
+  buildDemoExamComparison,
+  buildDemoPracticeSheet,
+  buildDemoStudyHeatmap
+} from '@/utils/wave7Demo'
 import { useAuthStore } from '@/stores/auth'
 import {
   adaptLiveAnalysis,
@@ -1026,6 +1034,97 @@ export const api = {
         count
       })
     )
+  },
+
+  // ---------------- Wave 7：纸质错题复习卷 / Anki .apkg / 跨卷成长 / 热力图 ----------------
+  async getPracticeSheetPreview(subject?: string, taskId?: number): Promise<PracticeSheetPreview> {
+    const cleanSubject = subject && subject !== 'all' ? subject : undefined
+    if (isDemo()) {
+      return buildDemoPracticeSheet(cleanSubject, taskId, demoTasks, demoQuestions, demoAnalysis, demoVariants)
+    }
+    const params: Record<string, unknown> = {}
+    if (cleanSubject) params.subject = cleanSubject
+    if (taskId) params.taskId = taskId
+    return unwrap(await http.get<ApiResponse<PracticeSheetPreview>>('/export/practice-sheet/preview', { params }))
+  },
+
+  async downloadPracticeSheetPdf(subject?: string, taskId?: number, includeAnswers = true): Promise<Blob> {
+    const cleanSubject = subject && subject !== 'all' ? subject : undefined
+    if (isDemo()) {
+      const preview = buildDemoPracticeSheet(cleanSubject, taskId, demoTasks, demoQuestions, demoAnalysis, demoVariants)
+      const lines = [
+        `# ${preview.title}`,
+        `生成日期：${preview.generatedAt} | 题量：${preview.totalQuestions} | 预计耗时：${preview.estimatedMinutes} 分钟`,
+        `回链地址：${preview.qrTargetUrl}`,
+        ''
+      ]
+      for (const sec of preview.sections) {
+        lines.push(`## ${sec.sectionTitle} (${sec.kpCode})`)
+        for (const it of sec.items) {
+          lines.push(`${it.index}. [${it.itemType === 'variant' ? '变式' : '原卷错题'}] ${it.stem}`)
+          if (includeAnswers) {
+            lines.push(`   参考答案：${it.referenceAnswer}`)
+            lines.push(`   解析要点：${it.explanation}`)
+          }
+        }
+        lines.push('')
+      }
+      return new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' })
+    }
+    const params: Record<string, unknown> = { includeAnswers }
+    if (cleanSubject) params.subject = cleanSubject
+    if (taskId) params.taskId = taskId
+    const res = await http.get<Blob>('/export/practice-sheet/pdf', {
+      params,
+      responseType: 'blob'
+    })
+    return res.data
+  },
+
+  async downloadAnkiApkg(subject?: string, taskId?: number): Promise<Blob> {
+    const cleanSubject = subject && subject !== 'all' ? subject : undefined
+    if (isDemo()) {
+      const preview = buildDemoPracticeSheet(cleanSubject, taskId, demoTasks, demoQuestions, demoAnalysis, demoVariants)
+      const tsv = preview.sections
+        .flatMap((s) =>
+          s.items.map(
+            (it) =>
+              `${it.stem.replace(/\s+/g, ' ')}\t${it.referenceAnswer.replace(/\s+/g, ' ')}<br/>${it.explanation.replace(/\s+/g, ' ')}\tzhiyue::${preview.subject} kp::${it.kpCode}`
+          )
+        )
+        .join('\n')
+      return buildZipBlob([
+        { path: 'zhiyue-anki-cards.tsv', content: tsv },
+        { path: 'README.txt', content: '离线演示模式导出 TSV 卡包；连接实时 SpringBoot 后端可导出完整 Anki 2.1 SQLite .apkg。' }
+      ])
+    }
+    const params: Record<string, unknown> = {}
+    if (cleanSubject) params.subject = cleanSubject
+    if (taskId) params.taskId = taskId
+    const res = await http.get<Blob>('/export/anki/apkg', {
+      params,
+      responseType: 'blob'
+    })
+    return res.data
+  },
+
+  async getExamComparison(subject?: string): Promise<ExamComparisonResponse> {
+    const cleanSubject = subject && subject !== 'all' ? subject : undefined
+    if (isDemo()) {
+      return buildDemoExamComparison(cleanSubject, demoTasks, demoQuestions, demoAnalysis)
+    }
+    return unwrap(
+      await http.get<ApiResponse<ExamComparisonResponse>>('/analytics/exam-comparison', {
+        params: cleanSubject ? { subject: cleanSubject } : undefined
+      })
+    )
+  },
+
+  async getStudyHeatmap(days = 90): Promise<StudyHeatmapResponse> {
+    if (isDemo()) {
+      return buildDemoStudyHeatmap(days)
+    }
+    return unwrap(await http.get<ApiResponse<StudyHeatmapResponse>>('/analytics/study-heatmap', { params: { days } }))
   }
 }
 

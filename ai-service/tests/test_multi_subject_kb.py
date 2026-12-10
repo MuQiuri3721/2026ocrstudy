@@ -46,7 +46,7 @@ def test_registry_contains_seven_complete_packs():
         assert (SUBJECTS_ROOT / code / "taxonomy.json").exists()
         assert (SUBJECTS_ROOT / code / "chunks.json").exists()
         assert (SUBJECTS_ROOT / code / "index" / "faiss.index").exists()
-        assert entry["p95Ms"] < 2.0
+        assert entry["p95Ms"] < 50.0  # 端到端检索含 bge ONNX 在线编码
         assert entry["chunkCount"] > entry["kpCount"]
 
 

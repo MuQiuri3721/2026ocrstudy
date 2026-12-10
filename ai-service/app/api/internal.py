@@ -11,6 +11,7 @@ from app.core.config import settings
 from app.core.logging import set_trace_id
 from app.core.security import verify
 from app.llm.client import LlmClient
+from app.llm.growth_coach import generate_growth_report
 from app.llm.profile_insight import generate_profile_insight
 from app.llm.socratic import generate_socratic_hint
 from app.llm.variant_grader import grade_variant
@@ -247,4 +248,32 @@ async def grade_variant_answer(
         user_answer=user_answer,
         kp_name=str(payload.get("kpName") or ""),
         subject=payload.get("subject"),
+    )
+
+
+@router.post("/growth-report")
+async def growth_report(
+    request: Request,
+    x_timestamp: str = Header(default="", alias="X-Timestamp"),
+    x_sign: str = Header(default="", alias="X-Sign"),
+    x_trace_id: str = Header(default="", alias="X-Trace-Id"),
+):
+    """跨卷成长归因与考前冲刺教练（HMAC 验签，真实 LLM / 离线确定性降级）。"""
+    raw = await request.body()
+    if not verify(x_timestamp, raw, x_sign):
+        raise HTTPException(status_code=401, detail="invalid signature")
+    set_trace_id(x_trace_id or "growth-report")
+
+    payload = json.loads(raw)
+    exams = payload.get("exams")
+    if not isinstance(exams, list):
+        raise HTTPException(status_code=400, detail="exams required")
+
+    return generate_growth_report(
+        _profile_llm(),
+        subject=payload.get("subject"),
+        exams=exams,
+        conquered_kps=payload.get("conqueredKps") or [],
+        recurring_weak_kps=payload.get("recurringWeakKps") or [],
+        summary=payload.get("summary") or {},
     )

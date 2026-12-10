@@ -1,8 +1,8 @@
 # 知阅启思 · 答辩技术问答白皮书
 
-> 面向软件创新大赛专家评委的 21 个深度问答。
-> 数据截止：2026-12-10 13:45（所有数字均来自本仓库脚本实跑，可复现）。
-> 当前自动化基线：后端 82 项、AI 服务 118 项，合计 200 项测试全绿；覆盖率门禁 Java LINE 84.42% / BRANCH 30.41%、AI 86.63%。
+> 面向软件创新大赛专家评委的 24 个深度问答。
+> 数据截止：2026-12-10 18:58（所有数字均来自本仓库脚本实跑，可复现）。
+> 当前自动化基线：后端 95 项、AI 服务 124 项，合计 219 项测试全绿；覆盖率门禁 Java LINE 86.43% / BRANCH 35.45%、AI 87.87%；OpenAPI 49 条路径 / 52 个操作。
 > 平台定位：全学段·多学科通用课程文档智能研学平台（内置初中 / 高中 / 大学 7 大示范包，支持一键导入 K-12 全 11 科 4,234 知识点）。
 
 ## Q1. 为什么采用 Java SpringBoot + Python FastAPI 跨进程 HTTP + HMAC，而不是同进程或 JNI？
@@ -30,8 +30,8 @@
 **结论：** 每个组件都设置硬上限，且不把大模型搬进本机。
 
 - MySQL：`--innodb-buffer-pool-size=128M`、`--performance-schema=OFF`；Redis：`--maxmemory 256mb --maxmemory-policy allkeys-lru`；Celery worker：`-c 1 --pool=solo`，单任务串行，避免多进程复制模型内存。配置见 `zhiyue-qisi/deploy/docker-compose.lite.yml`。
-- 检索侧使用 7 个学科分片包，共 8,184 张卡片 × 2048 维 float32；运行期 `MultiSubjectRetriever` 按 `subject` 懒加载并设 LRU 上限 3，最坏常驻 FAISS 索引约 39.61 MB（7 包索引合计 63.94 MB），见 `ai-service/app/rag/retriever.py` 与 `docs/EVAL_REPORT.md` 第六章。
-- OCR 与 LLM 通过外部 API 或离线 mock 接入（`ai-service/app/pipelines/ocr_adapter.py`、`ai-service/app/llm/client.py`），不在 8 GB 机器上加载 7B 级本地模型；ONNX bge-small 仅在 `EMBEDDING_MODEL_PATH` / `EMBEDDING_TOKENIZER_PATH` 指向真实模型与 tokenizer 时启用，tokenizer 截断 512 token，加载失败自动降级为确定性哈希向量；分片加载时会校验向量维度与当前嵌入器维度一致，杜绝混用不同模型构建的索引。
+- 检索侧使用 7 个学科分片包，共 8,184 张卡片 × 512 维 float32（bge-small-zh-v1.5 ONNX）；运行期 `MultiSubjectRetriever` 按 `subject` 懒加载并设 LRU 上限 3，最坏常驻 FAISS 索引约 9.90 MB（7 包索引合计 15.98 MB），见 `ai-service/app/rag/retriever.py` 与 `docs/EVAL_REPORT.md` 第六章。
+- OCR 与 LLM 通过外部 API 或离线 mock 接入（`ai-service/app/pipelines/ocr_adapter.py`、`ai-service/app/llm/client.py`），不在 8 GB 机器上加载 7B 级本地模型；bge-small-zh-v1.5 ONNX（512 维，CLS pooling）随仓库内置并默认启用，也可用 `EMBEDDING_MODEL_PATH` / `EMBEDDING_TOKENIZER_PATH` 覆盖，tokenizer 截断 512 token，加载失败自动降级为确定性哈希向量；分片加载时会校验向量维度与当前嵌入器维度一致，杜绝混用不同模型构建的索引。
 - 演示模式进一步退化为 H2 内存库 + 单进程 FastAPI（`INLINE_EXEC_MODE=true`），无需 Redis 与 MySQL，见 `zhiyue-qisi/docs/DEMO_SCRIPT.md` 方式 A。
 
 ## Q4. 三层防幻觉引用校验如何把引用越界率从 4.55% 降到 0%？
@@ -41,7 +41,7 @@
 - 第一层 `ai-service/app/llm/citation_guard.py`：校验每条 claim 引用的 `chunk_code` 必须属于本次真实召回集合，伪造 ID 直接判违规。
 - 第二层 `ai-service/app/llm/guard.py::semantic_support`：用本地 embedding 计算 claim 与所引原文余弦相似度，低于 0.45 判定弱支撑。
 - 第三层 `analyze_with_guard`：失败重试一次，二次仍失败则拒答，不向学生输出不可信结论。
-- 实测（`zhiyue-qisi/docs/EVAL_REPORT.md` 第二、三章，60 题基准集）：基线引用违规率 4.55%，开启双校验后 0.00%；拒答率 9.09%，与对抗样本占比一致；Top-3 知识点召回 97.73%，Top-5 100%。
+- 实测（`zhiyue-qisi/docs/EVAL_REPORT.md` 第二、三章，60 题基准集）：基线引用违规率 4.55%，开启双校验后 0.00%；拒答率 9.09%，与对抗样本占比一致；Top-3 知识点召回 97.73%，Top-5 97.73%。
 - 交叉验证：多学科跨进程 E2E 中，物理与 408 各 3 道题全部落库 `claimsJson` 与真实分片引用（`PHYSICS_HIGH-*`、`CS_408-*`），且引用集合严格属于对应学科 chunks，说明链路不是只写了状态。
 
 ## Q5. 为什么掌握度与先修回溯用确定性公式 / BFS，而不是让 LLM 直接给分？
@@ -120,11 +120,11 @@
 
 **结论：** 小规模知识库用精确内积索引，稳定且无需调参。
 
-- `ai-service/scripts/build_index.py --multi-subject` 将 7 包共 8,184 张卡片编码为归一化向量（Hashing 降级 2048 维，ONNX bge-small 384 维），逐科写入 `data/knowledge/subjects/<code>/index/{faiss.index,vectors.npy}`；检索用 `IndexFlatIP`，余弦相似度即内积，无近似误差。
-- 实测 `python ai-service/scripts/bench_faiss.py --multi-subject --report docs/EVAL_REPORT.md`：7 科各跑 200 轮，单科 FAISS P50 0.0580–0.3083 ms、P95 0.0934–0.5851 ms，最大 P95 仍低于 1 ms；端到端（含向量编码）P95 0.5622–1.1250 ms。
-- 混合检索：在向量全量余弦分上叠加 NumPy 向量化倒排 BM25（中文二元组 + ASCII 单词/数字），融合分取 `max(cos, 0.7·cos + 0.3·BM25_norm)`；稀有术语可借关键词分逆袭，同时融合分不低于原余弦分，0.20 召回阈值语义不变。离线流水线与苏格拉底接口默认启用，单测覆盖稀有词逆袭、学科隔离、LRU 与确定性。实测 7 科各 200 轮，混合检索 P95 0.6955–1.3759 ms，自查询 Recall@5 与纯向量同为 100%。
-- 降级策略：无 ONNX 模型时使用确定性字符 n-gram 哈希向量（2048 维），保证离线测试与演示可复现；ONNX bge-small 通过环境变量启用，tokenizer 截断 512，加载失败自动回退。
-- 扩展边界：`IndexFlatIP` 适合万级以内知识点；7 包分片与 LRU ≤ 3 已把常驻索引压到 39.61 MB。若扩展到百万级题库需换 IVF/HNSW，但当前 1,364 个示范知识点、8,184 张卡片不构成瓶颈。
+- `ai-service/scripts/build_index.py --multi-subject` 将 7 包共 8,184 张卡片编码为归一化向量（默认 bge-small-zh-v1.5 ONNX 512 维，缺模型时降级 Hashing 2048 维），逐科写入 `data/knowledge/subjects/<code>/index/{faiss.index,vectors.npy}`；检索用 `IndexFlatIP`，余弦相似度即内积，无近似误差。
+- 实测 `python ai-service/scripts/bench_faiss.py --multi-subject --report docs/EVAL_REPORT.md`：7 科各跑 200 轮，单科 FAISS P50 0.2195–0.5053 ms、P95 0.4855–1.3641 ms，最大 P95 仍低于 2 ms；端到端（含 ONNX 在线编码）P95 18.3718–24.6708 ms。
+- 混合检索：在向量全量余弦分上叠加 NumPy 向量化倒排 BM25（中文二元组 + ASCII 单词/数字），融合分取 `max(cos, 0.7·cos + 0.3·BM25_norm)`；稀有术语可借关键词分逆袭，同时融合分不低于原余弦分，0.20 召回阈值语义不变。离线流水线与苏格拉底接口默认启用，单测覆盖稀有词逆袭、学科隔离、LRU 与确定性。实测 7 科各 200 轮，混合检索 P95 19.2560–26.6933 ms（含在线编码），自查询 Recall@5 与纯向量同为 100%。
+- 降级策略：默认自动发现仓库内置 `ai-service/models/bge-small-zh-v1.5/{model.onnx,tokenizer.json}`，也可用 `EMBEDDING_MODEL_PATH` / `EMBEDDING_TOKENIZER_PATH` 覆盖；tokenizer 截断 512，CLS pooling；文件缺失或加载失败时回退确定性字符 n-gram 哈希向量（2048 维），保证离线测试与演示可复现。
+- 扩展边界：`IndexFlatIP` 适合万级以内知识点；7 包分片与 LRU ≤ 3 下，FAISS 索引文件最大三片合计 9.90 MB，附加 FAISS 后释放 NumPy 向量副本，实测 3 分片进程增量约 51.1 MB（含 BM25/卡片；ONNX 会话另约 128 MB，整进程约 222.6 MB）。若扩展到百万级题库需换 IVF/HNSW，但当前 1,364 个示范知识点、8,184 张卡片不构成瓶颈。
 
 ## Q14. 任务幂等键为什么必须包含 page_range 与 pipeline_version？
 
@@ -140,10 +140,10 @@
 **结论：** 脚本化审计 + 测试门禁 + 文档登记，三项都在仓库里可复跑。
 
 - 许可证：`python ai-service/scripts/collect_licenses.py` 归档 17 个组件到 `docs/licenses/`；`INDEX.md` 逐项登记版本与协议；明确未引入 GPL-3.0 / AGPL-3.0。
-- 卫生：`python ai-service/scripts/audit_hygiene.py` 当前扫描 226 个文件，待办标记 0、修复标记 0、硬编码密钥 0；敏感配置全部走环境变量，`.env.example` 只有占位符。
-- 回归：`mvn -f zhiyue-qisi/backend/pom.xml test` 26 个测试类 82 项全绿，JaCoCo LINE 84.42% / BRANCH 30.41% 通过 80% / 28% 门禁；`cd ai-service; python -m pytest tests/ -v` 118 项全绿，pytest-cov 86.63% 通过 85% 门禁；合计 200 项，无失败。
+- 卫生：`python ai-service/scripts/audit_hygiene.py` 当前扫描 237 个文件，待办标记 0、修复标记 0、硬编码密钥 0；敏感配置全部走环境变量，`.env.example` 只有占位符。
+- 回归：`mvn -f zhiyue-qisi/backend/pom.xml test` 95 项全绿，JaCoCo LINE 86.43% / BRANCH 35.45% 通过 80% / 28% 门禁；`cd ai-service; python -m pytest -q` 124 项全绿，pytest-cov 87.87% 通过 85% 门禁；合计 219 项，无失败。
 - 跨进程：物理与 408 的 Inline HMAC 闭环各 16/16 PASS，报告见 `docs/E2E_CROSS_SERVICE_REPORT.md`。
-- 部署：`docker compose -f deploy/docker-compose.yml config --quiet` 与 lite 版均通过。已知边界：本机 Docker 守护进程未启动，镜像构建与容器运行未实测；前端由总指挥独立验收，不在本白皮书范围。
+- 部署：`docker compose -f deploy/docker-compose.yml config --quiet` 与 lite 版均通过；4 个镜像构建成功、7 容器整栈实测通过，AI 容器内 OnnxEmbedder 512 + FAISS 冒烟通过；前端由总指挥独立验收，不在本白皮书范围。
 
 ## Q16. 多学科分片知识库如何组织？LRU ≤ 3 的内存上限是怎么实现的？
 
@@ -153,7 +153,7 @@
 - 检索层 `ai-service/app/rag/retriever.py`：`MultiSubjectRetriever` 用 `OrderedDict` 实现 LRU，上限 3；首次访问某学科时才加载 chunks + vectors + FAISS，淘汰最久未用分片；`RLock` 保证并发安全，默认 `subject=math_high` 保持旧调用兼容。
 - 编排层 `ai-service/app/pipelines/orchestrator.py`：读取 `payload.subject` 选择分片与学科演示题模板，提示词注入学科标签；三层引用校验、先修 BFS 与回调结构对所有学科完全复用，回调新增 `subject/subjectLabel`。
 - 配置层：`subject_config` 表与公开接口 `GET /api/subjects?stage=` 提供学科元数据；任务、掌握度、复习接口均支持 `?subject=` 过滤，创建任务时校验学科已启用。
-- 实测：7 包合计 1,364 知识点 / 8,184 卡片 / 2,115 先修边；单科 FAISS P95 最大 0.5851 ms；LRU 上限 3 时最坏常驻索引约 39.61 MB（`docs/EVAL_REPORT.md` 第六章）。测试覆盖 4 学科端到端编排与「加载 4 科后仅缓存 3 科」的 LRU 淘汰。
+- 实测：7 包合计 1,364 知识点 / 8,184 卡片 / 2,115 先修边；单科 FAISS P95 最大 1.3641 ms；LRU 上限 3 时最坏常驻索引约 9.90 MB（`docs/EVAL_REPORT.md` 第六章）。测试覆盖 4 学科端到端编排与「加载 4 科后仅缓存 3 科」的 LRU 淘汰。
 - 扩展方式：`import_taxonomy.py --all-k12` 导入 K-12 全 11 科（4,234 点），`generate_cards.py --multi-subject` 与 `build_index.py --multi-subject` 重建卡片与索引，无需改业务代码。
 
 ## Q17. 跨学段 / 跨科目先修回溯如何实现？为什么不跨学科混检？
@@ -206,3 +206,33 @@
 - 自适应组卷：`POST /api/quiz/adaptive/generate` 按画像高杠杆靶点优先，从用户变式题与错题中交替组装 `count`（默认 5、上限 10）道题，返回 `quizId/focusKps/estimatedMinutes/items`，每题带 `leverageScore/leverageReason`。
 - 契约：T026/T028/T029/T030 新增端点已全部补入 `docs/openapi.yaml`，当前 43 条路径 / 46 个操作 / 25 个 Schema，YAML 解析通过。
 - 测试证据：`test_variant_grader.py` 4/4（全对、部分、错误、空答、MockTransport、HMAC）；`VariantGradingAndAdaptiveQuizTest` 5/5（AI 85 分连续更新、wrong 自动入队且幂等、AI 不可用本地降级、旧模式兼容、自适应组卷与租户隔离）。
+
+## Q22. Anki .apkg 如何做到“真实可导入”？纸质复习卷如何避免中文乱码与二维码回链？
+
+**结论：** 不生成伪 JSON，直接构造 Anki 2.1 标准 SQLite；PDF 用真实字体探测、逐字降级与 ZXing 真二维码。
+
+- `.apkg` 本质是 ZIP：内含真实 `collection.anki2` 与 `media`（内容 `{}`）。SQLite 建 `col / notes / cards / revlog / graves` 五表，`col.ver=11`，`models/decks/dconf` 为合法 JSON；`notes.flds` 用 `\x1f` 分隔 Front/Back，标签规范为 `zhiyue::<subject>`、`kp::<kpCode>`、`type::wrong|variant|card`，按学科/章节分组 deck。
+- 依赖 `org.xerial:sqlite-jdbc:3.46.0.0`（Apache-2.0），临时库写完立即读取字节打包，避免残留 WAL；测试用 SQLite JDBC 真实 `SELECT COUNT(*) FROM notes/cards`，不是字符串断言。
+- PDF 使用 Apache PDFBox 3.0.2 + ZXing core 3.5.3：A4 黑白、答题留白线、卷首真实二维码。字体按 `simhei.ttf → msyh.ttc → simsun.ttc → Linux Noto/wqy → Helvetica` 顺序探测；SimHei 缺失 `² / ≤ / ×` 等字形时逐字降级为 `^2 / <= / x`，避免 `No glyph` 导致 500。
+- 二维码：题目指向 `/task/{taskId}?q=`，变式指向 `?v=`，无 taskId 指向 `/review`；卷首 `qrTargetUrl` 与逐题 `qrUrl` 都来自真实任务/复习路由。
+- 实测：`StudyExportControllerTest` 6/6；`final_acceptance.py` Wave 7 项 Anki **38 notes / 38 cards**、PDF **47,340 bytes**，跨用户导出为空。
+
+## Q23. 多份试卷横向成长对比、已攻克 vs 顽固盲点与 90 天学习热力图如何计算？
+
+**结论：** 全部基于落库事实与确定性公式；AI 只写教练建议，不参与数值判定。
+
+- `GET /api/analytics/exam-comparison?subject=`：只聚合 `SUCCEEDED` 试卷，按 `created_at` 正序；每卷返回 `questionCount / wrongCount / accuracyRate(一位小数) / avgMastery(三位小数) / masteryDeltaFromPrev / errorTypeCounts / weakKps(Top3)`。`avgMastery` 优先取该卷 `mastery_snapshot` 的当时值，缺失才回退当前 mastery 或 0.5 中性先验。
+- `conqueredKps`：历史曾错且（首末掌握度 `gain >= 0.08` 或最新 `>= 0.72`）；`recurringWeakKps`：错题出现次数 `>= 2` 且最新掌握度 `< 0.72`，按次数降序、掌握度升序。
+- `summary`：`accuracyDelta`、`avgMasteryDelta`、`growthVelocity=(末卷-首卷)/(卷数-1)`、`bestExamTitle`、`focusRecommendation`。
+- `GET /api/analytics/study-heatmap?days=90`：`days` 限制 7–365；聚合 `parse_task` 创建、`review_item.last_review`、`mastery_snapshot.created_at`、`study_plan_checkin.updated_at`、`socratic_message.created_at` 五类事件；`cells` 按天补齐，`level` 为 0 / 1–2 / 3–5 / 6–9 / ≥10，并计算 `activeDays / currentStreak / longestStreak`。
+- 实测：`GrowthAnalyticsControllerTest` 7/7（排序、准确率、已攻克、顽固盲点、coach 两条路径、热力图长度与真实计数、跨用户隔离）；`final_acceptance.py` 返回 **5 份试卷**、热力图 **90 cells / 23 events / 3 active**。
+
+## Q24. AI 跨卷考前冲刺教练如何生成？离线为什么不是模板废话？
+
+**结论：** 有 Key 时由 qwen-plus 结构化生成；无 Key/异常时按真实统计字段确定性拼装，三端都有降级。
+
+- `POST /internal/growth-report`（HMAC）接收 `subject / exams / conqueredKps / recurringWeakKps / summary`，返回 `headline / conqueredHighlights / persistentRisks / examDayChecklist / predictedGainRange / model`。
+- 真实 LLM 使用 JSON 模式与容错解析；提示词要求引用试卷数、正确率变化、已攻克考点名与掌握度、盲点错误次数，而不是泛泛鼓励。
+- 离线 `deterministic_rule` 会引用真实数据：如「3 份试卷正确率 0.0% → 50.0%，已攻克 2 个考点」「函数 40% → 78%（+38%）」「概率累计错 2 次」；并根据 `avgMasteryDelta` 给出提分区间与考前动作清单。
+- Java 侧 `AiClient.growthReport` 调用内部接口，`GrowthAnalyticsService` 在 `exam-comparison` 响应注入 `coachReport`；AI 不可用时 Java 本地确定性策略无缝接管，不影响接口可用性。
+- 测试证据：`test_growth_coach.py` 6/6（401、缺 exams 400、离线多情形、空历史、MockTransport、坏 JSON）；`GrowthAnalyticsControllerTest` 覆盖 AI 命中与降级两条路径；AI **124 项 / 87.87%**、后端 **95 项 / 86.43% 与 35.45%**，OpenAPI **49 路径 / 52 操作**。

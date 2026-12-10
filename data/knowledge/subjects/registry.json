@@ -18,10 +18,10 @@
       "chunksPath": "subjects/chemistry_high/chunks.json",
       "indexPath": "subjects/chemistry_high/index/faiss.index",
       "chunkCount": 612,
-      "vectorDim": 2048,
-      "p50Ms": 0.4479,
-      "p95Ms": 0.6292,
-      "indexBytes": 5013549,
+      "vectorDim": 512,
+      "p50Ms": 11.3897,
+      "p95Ms": 14.6575,
+      "indexBytes": 1253421,
       "faissReady": true
     },
     {
@@ -38,10 +38,10 @@
       "chunksPath": "subjects/chinese_high/chunks.json",
       "indexPath": "subjects/chinese_high/index/faiss.index",
       "chunkCount": 864,
-      "vectorDim": 2048,
-      "p50Ms": 0.3774,
-      "p95Ms": 0.5588,
-      "indexBytes": 7077933,
+      "vectorDim": 512,
+      "p50Ms": 11.719,
+      "p95Ms": 18.6129,
+      "indexBytes": 1769517,
       "faissReady": true
     },
     {
@@ -58,10 +58,10 @@
       "chunksPath": "subjects/cs_408/chunks.json",
       "indexPath": "subjects/cs_408/index/faiss.index",
       "chunkCount": 576,
-      "vectorDim": 2048,
-      "p50Ms": 0.361,
-      "p95Ms": 0.5569,
-      "indexBytes": 4718637,
+      "vectorDim": 512,
+      "p50Ms": 11.3035,
+      "p95Ms": 15.6336,
+      "indexBytes": 1179693,
       "faissReady": true
     },
     {
@@ -78,10 +78,10 @@
       "chunksPath": "subjects/english_high/chunks.json",
       "indexPath": "subjects/english_high/index/faiss.index",
       "chunkCount": 1554,
-      "vectorDim": 2048,
-      "p50Ms": 0.4807,
-      "p95Ms": 0.8293,
-      "indexBytes": 12730413,
+      "vectorDim": 512,
+      "p50Ms": 12.8488,
+      "p95Ms": 17.9781,
+      "indexBytes": 3182637,
       "faissReady": true
     },
     {
@@ -98,10 +98,10 @@
       "chunksPath": "subjects/math_high/chunks.json",
       "indexPath": "subjects/math_high/index/faiss.index",
       "chunkCount": 1626,
-      "vectorDim": 2048,
-      "p50Ms": 0.3859,
-      "p95Ms": 0.5494,
-      "indexBytes": 13320237,
+      "vectorDim": 512,
+      "p50Ms": 12.2191,
+      "p95Ms": 15.9022,
+      "indexBytes": 3330093,
       "faissReady": true
     },
     {
@@ -118,10 +118,10 @@
       "chunksPath": "subjects/math_junior/chunks.json",
       "indexPath": "subjects/math_junior/index/faiss.index",
       "chunkCount": 1890,
-      "vectorDim": 2048,
-      "p50Ms": 0.4765,
-      "p95Ms": 0.6701,
-      "indexBytes": 15482925,
+      "vectorDim": 512,
+      "p50Ms": 12.1721,
+      "p95Ms": 13.9218,
+      "indexBytes": 3870765,
       "faissReady": true
     },
     {
@@ -138,10 +138,10 @@
       "chunksPath": "subjects/physics_high/chunks.json",
       "indexPath": "subjects/physics_high/index/faiss.index",
       "chunkCount": 1062,
-      "vectorDim": 2048,
-      "p50Ms": 0.6097,
-      "p95Ms": 0.9217,
-      "indexBytes": 8699949,
+      "vectorDim": 512,
+      "p50Ms": 13.5745,
+      "p95Ms": 19.3986,
+      "indexBytes": 2175021,
       "faissReady": true
     }
   ]

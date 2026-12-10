@@ -104,6 +104,26 @@ public class AiClient {
     }
 
     @SuppressWarnings("unchecked")
+    public Map<String, Object> growthReport(Map<String, Object> payload, String traceId) {
+        try {
+            byte[] body = objectMapper.writeValueAsBytes(payload);
+            String timestamp = String.valueOf(Instant.now().getEpochSecond());
+            String sign = hmacHex(timestamp + "\n", body);
+            return client.post()
+                    .uri("/internal/growth-report")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .header("X-Timestamp", timestamp)
+                    .header("X-Sign", sign)
+                    .header("X-Trace-Id", traceId == null ? "growth-report" : traceId)
+                    .body(new ByteArrayResource(body))
+                    .retrieve()
+                    .body(Map.class);
+        } catch (Exception ignored) {
+            return null;
+        }
+    }
+
+    @SuppressWarnings("unchecked")
     public Map<String, Object> gradeVariant(Map<String, Object> payload, String traceId) {
         try {
             byte[] body = objectMapper.writeValueAsBytes(payload);

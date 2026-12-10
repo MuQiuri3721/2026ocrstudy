@@ -12,6 +12,8 @@
 | MyBatis-Plus | 3.5.7 | Apache-2.0 |
 | JJWT（jjwt-api / impl / jackson） | 0.12.6 | Apache-2.0 |
 | Apache PDFBox | 3.0.2 | Apache-2.0 |
+| sqlite-jdbc（Anki collection.anki2） | 3.46.0.0 | Apache-2.0 |
+| ZXing Core（二维码回链） | 3.5.3 | Apache-2.0 |
 | metadata-extractor | 2.19.0 | Apache-2.0 |
 | MariaDB Connector/J | 3.4.1 | LGPL-2.1 |
 | H2 Database（仅 demo/test） | 2.x | MPL-2.0 / EPL-1.0 |

@@ -10,7 +10,7 @@ import numpy as np
 logger = logging.getLogger(__name__)
 
 DEFAULT_DIM = 2048
-ONNX_DIM = 384
+ONNX_DIM = 512
 ONNX_MAX_TOKENS = 512
 
 
@@ -78,11 +78,15 @@ class OnnxEmbedder:
         if "token_type_ids" in self._input_names:
             feeds["token_type_ids"] = np.zeros_like(input_ids)
         outputs = self._session.run(None, feeds)
-        hidden = outputs[0]
-        mask = attention[..., None].astype(np.float32)
-        pooled = (hidden * mask).sum(axis=1) / np.clip(mask.sum(axis=1), 1e-6, None)
+        # bge 系列官方使用 CLS pooling，而非 mean pooling
+        pooled = outputs[0][:, 0]
         norms = np.linalg.norm(pooled, axis=1, keepdims=True)
         return (pooled / np.clip(norms, 1e-6, None)).astype(np.float32)
+
+
+def _default_model_dir() -> Path:
+    """仓库/镜像内置模型目录：ai-service/models/bge-small-zh-v1.5。"""
+    return Path(__file__).resolve().parents[2] / "models" / "bge-small-zh-v1.5"
 
 
 def _resolve_embedding_paths(
@@ -92,10 +96,13 @@ def _resolve_embedding_paths(
         return Path(model_path), Path(tokenizer_path)
     from app.core.config import settings
 
-    return (
-        Path(model_path or settings.embedding_model_path),
-        Path(tokenizer_path or settings.embedding_tokenizer_path),
-    )
+    resolved_model = Path(model_path or settings.embedding_model_path)
+    resolved_tokenizer = Path(tokenizer_path or settings.embedding_tokenizer_path)
+    if not resolved_model.is_file() and not resolved_tokenizer.is_file():
+        bundled = _default_model_dir()
+        resolved_model = bundled / "model.onnx"
+        resolved_tokenizer = bundled / "tokenizer.json"
+    return resolved_model, resolved_tokenizer
 
 
 def get_embedder(model_path: str | Path | None = None, tokenizer_path: str | Path | None = None) -> Embedder:

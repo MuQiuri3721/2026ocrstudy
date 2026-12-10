@@ -79,10 +79,10 @@ python -m venv .venv
 # 并按需填入 VLM_API_KEY / LLM_API_KEY（推荐阿里云百炼 1 个 Key 同时跑 qwen-vl-plus + qwen-plus）
 $env:INLINE_EXEC_MODE='true'
 $env:OCR_PROVIDER='rapidocr'
-# 可选：启用 ONNX bge-small 中文向量（自备 model.onnx 与 tokenizer.json）
+# 默认自动发现仓库内置的 bge-small-zh-v1.5 ONNX（512 维，CLS pooling）
+# 也可用环境变量覆盖模型路径；文件缺失或加载失败时降级为 2048 维确定性哈希向量
 # $env:EMBEDDING_MODEL_PATH='D:\models\bge-small-zh\model.onnx'
 # $env:EMBEDDING_TOKENIZER_PATH='D:\models\bge-small-zh\tokenizer.json'
-# 未配置或加载失败时自动降级为 2048 维确定性哈希向量
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --port 8000
 
 # 方式 2B：标准 Redis + Celery 双队列模式
@@ -103,17 +103,21 @@ $env:REDIS_HOST='localhost'
 ### 3. 生产数据库初始化与 Docker Compose 部署
 
 ```powershell
-# 手动初始化 MySQL 17 张核心表（若非 Docker 首次挂载）
-mysql -uroot -p < deploy/init.sql
+# 手动初始化 MySQL 表结构（若非 Docker 首次挂载）
+# 必须指定 utf8mb4，否则中文会被客户端按 latin1 双重编码
+mysql --default-character-set=utf8mb4 -uroot -p < deploy/init.sql
 
 # Docker Compose 一键部署（完整版）
-cd deploy
+# .env 必须放在仓库根目录（compose 通过 env_file: ../.env 读取）
 Copy-Item .env.example .env
+cd deploy
 docker compose up -d --build
 
 # 8 GB 内存单机 Lite 编排
 docker compose -f docker-compose.lite.yml up -d --build
 ```
+
+启动完成后访问 `http://localhost:8088`（端口由 `.env` 的 `HTTP_PORT` 控制）。首次使用可在登录页直接注册账号；前端登录页也提供「离线演示体验」入口。停止服务用 `docker compose down`，清空数据库重来用 `docker compose down -v`。
 
 ---
 
@@ -166,13 +170,14 @@ docker compose -f docker-compose.lite.yml config --quiet
 
 详见 [docs/EVAL_REPORT.md](docs/EVAL_REPORT.md)、[docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) 与 [docs/CODE_HYGIENE.md](docs/CODE_HYGIENE.md)：
 
-- **多学科知识图谱与检索**：初中数学 315、高中数学 271、高中物理 177、高中化学 102、高中英语 259、高中语文 144、大学/考研计算机 408 共 96 个知识点，合计 **1,364 知识点 / 8,184 张知识卡片 / 2,115 条先修边**；7 包 FAISS `IndexFlatIP` 实测单科 `P95 ≤ 0.2813 ms`，按学科 LRU ≤ 3 懒加载，最坏常驻索引约 39.61 MB；检索层叠加向量化 BM25 混合重排，混合检索 `P95 ≤ 1.3759 ms`、自查询 `Recall@5 100%`，融合分不低于原余弦分，0.20 召回阈值语义不变。
-- **60 题评测基准**：双栏切分准确率 `100.0%`，红笔批改召回 `100.0%`，知识点 Top-3 `97.73%` / Top-5 `100.0%`，端到端检索 `P95 < 5 ms`。
+- **多学科知识图谱与检索**：初中数学 315、高中数学 271、高中物理 177、高中化学 102、高中英语 259、高中语文 144、大学/考研计算机 408 共 96 个知识点，合计 **1,364 知识点 / 8,184 张知识卡片 / 2,115 条先修边**；向量层默认使用仓库内置 **bge-small-zh-v1.5 ONNX（512 维，CLS pooling）**，7 包 FAISS `IndexFlatIP` 实测单科 `P95 0.4855–1.3641 ms`，按学科 LRU ≤ 3 懒加载；索引文件合计 15.98 MB、最大三片合计 9.90 MB，附加 FAISS 后释放 NumPy 向量副本，实测 3 分片进程增量约 51.1 MB（含 BM25/卡片；ONNX 会话另约 128 MB，整进程约 222.6 MB），满足 8 GB Lite；检索层叠加向量化 BM25 混合重排，混合检索 `P95 19.26–26.69 ms`（含在线编码）、自查询 `Recall@5 100%`，融合分不低于原余弦分，0.20 召回阈值语义不变。
+- **60 题评测基准**：双栏切分准确率 `100.0%`，红笔批改召回 `100.0%`，知识点 Top-3 `97.73%` / Top-5 `97.73%`，端到端（含 ONNX 编码与三层校验）`P95 60.5 ms`。
 - **防幻觉消融实验**：启用三层引用校验（检索阈值 + ID 闭合 + 语义支撑度校验，超限拒答）后，越界引用率由 Baseline `4.55%` 降至 `0.00%`。
 - **多学科跨进程闭环**：`physics_high` 与 `cs_408` 真实拉起 Java + Python，16/16 步 PASS；题目知识点与引用 chunk_code 全部归属对应学科分片，Markdown 导出 5,060 / 4,673 字节。
 - **安全与性能压测**：MyBatis-Plus 14 表 `user_id` 白名单隔离跨用户越权全部返回 `404`；伪装 `.exe` 改后缀 `.jpg` 文件 100% 拦截；5 线程并发创建严格幂等；并发读接口实测 `P50 11 ms` / `P95 19–24 ms`。
-- **最终全链路验收**：`scripts/final_acceptance.py` 真实拉起 Java demo + FastAPI，21/21 项 PASS（画像、打卡、星图、Vault 同步、批注回流、多轮苏格拉底、真批改、自适应组卷、完整试卷流水线），报告见 [docs/FINAL_ACCEPTANCE_REPORT.md](docs/FINAL_ACCEPTANCE_REPORT.md)；现有前端浏览器只读验收通过工作台 `/dashboard`、画像 `/profile`、复习 `/review`。
-- **测试基线**：后端 26 个测试类 82 项、AI 服务 118 项，合计 200 项全绿；覆盖率门禁 Java JaCoCo LINE 84.42% / BRANCH 30.41%、AI pytest-cov 86.63% 全部达标；代码卫生审计 226 个文件，待办标记、修复标记、硬编码密钥均为 0。
+- **最终全链路验收**：`scripts/final_acceptance.py` 真实拉起 Java demo + FastAPI，**25/25 项 PASS**（画像、打卡、星图、Vault 同步、批注回流、多轮苏格拉底、真批改、自适应组卷、完整试卷流水线、Anki `.apkg`、PDF 复习卷、多卷成长对比、90 天热力图、AI 冲刺教练），报告见 [docs/FINAL_ACCEPTANCE_REPORT.md](docs/FINAL_ACCEPTANCE_REPORT.md)；现有前端浏览器只读验收通过工作台 `/dashboard`、画像 `/profile`、复习 `/review`。
+- **测试基线**：后端 95 项、AI 服务 124 项，合计 **219 项全绿**；覆盖率门禁 Java JaCoCo **LINE 86.43% / BRANCH 35.45%**、AI pytest-cov **87.87%** 全部达标；代码卫生审计 **237 个文件**，待办标记、修复标记、硬编码密钥均为 0。
+- **Docker 整栈实测**：清空卷后 `docker compose up -d` 从零启动，7 容器 Up，MySQL/Redis healthy，`/api/health` UP，`/api/subjects` 7 学科；init + seed 自动创建 demo 账号并导入 4 份演示试卷；Anki 30 notes/30 cards、PDF 15,426 bytes、成长对比 1 已攻克/1 顽固盲点、90 天热力图 20 events 全部 200；真实 qwen-plus、qwen-vl-ocr 与 RapidOCR 冒烟通过（bge-small-zh-v1.5 ONNX 随镜像交付，容器内实测 OnnxEmbedder 512 维 + FAISS + 混合检索）。
 
 ### Wave 6 深度创新闭环
 
@@ -182,11 +187,18 @@ docker compose -f docker-compose.lite.yml config --quiet
 - **持久化多轮苏格拉底**：`/api/questions/{id}/socratic` 自动携带历史对话并落库，`GET/DELETE .../history` 支持回放与重置；1/2 阶不剧透、3 阶完整溯源。
 - **AI 变式真批改 + 自适应组卷**：`/api/variants/{id}/practice` 支持 `userAnswer` 真批改并按 score/100 连续更新掌握度，wrong/partial 自动幂等入 FSRS；`POST /api/quiz/adaptive/generate` 按高杠杆薄弱点组装个性化微测验。
 
+### Wave 7 学习资产与成长分析闭环
+
+- **Anki 真实记忆卡包**：`GET /api/export/anki/apkg` 生成标准 Anki 2.1 `.apkg`，ZIP 内是真实 SQLite `collection.anki2`（`col/notes/cards/revlog/graves` + `media`），按学科/章节分 deck，标签含 `zhiyue::<subject>` 与 `kp::<kpCode>`。
+- **A4 错题纸质复习卷**：`GET /api/export/practice-sheet/{preview,pdf}` 返回结构化题组与朴素黑白 PDF；PDFBox 3.0.2 + ZXing 3.5.3，中文字体自动探测并对 `²/≤/×` 等缺字形逐字降级，卷首与逐题二维码回链任务/复习页。
+- **多卷成长对比 + 90 天热力图**：`GET /api/analytics/exam-comparison` 按时间正序对比多份试卷，识别已攻克考点与顽固盲点；`GET /api/analytics/study-heatmap` 聚合任务、复习、掌握度快照、打卡、苏格拉底五类事件，返回连续学习天数与五级热力等级。
+- **AI 考前冲刺教练**：`POST /internal/growth-report`（HMAC）有 Key 时调用 qwen-plus 生成结构化冲刺策略，无 Key 时按真实 `conqueredKps / recurringWeakKps / accuracyDelta` 确定性降级；`exam-comparison` 响应自动带 `coachReport`。
+
 ---
 
 ## 六、关键接口与工程约定
 
-完整 43 条路径 / 46 个操作（38 条对外路径 + 5 个内部签名接口）契约见 [docs/openapi.yaml](docs/openapi.yaml)：
+完整 **49 条路径 / 52 个操作**（含 Wave 7 的 Anki/PDF、成长对比、热力图与 AI 冲刺教练，以及全部内部 HMAC 接口）契约见 [docs/openapi.yaml](docs/openapi.yaml)：
 
 - **F0 学科配置**：`GET /api/subjects?stage=` 公开返回启用学科（学段、类别、知识点 / 卡片 / 先修边规模与数学公式标记）
 - **F1 认证鉴权**：`/api/auth/{captcha, code/email, register, login, me}`

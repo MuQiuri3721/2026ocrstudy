@@ -2,6 +2,8 @@
 -- 版本：v2.0  对应《05-开发计划书》第四章
 -- 字符集：utf8mb4  时区：Asia/Shanghai
 
+SET NAMES utf8mb4;
+
 CREATE DATABASE IF NOT EXISTS zhiyue_qisi
   DEFAULT CHARACTER SET utf8mb4
   DEFAULT COLLATE utf8mb4_0900_ai_ci;
@@ -328,7 +330,29 @@ CREATE TABLE IF NOT EXISTS study_plan_checkin (
   UNIQUE KEY uk_user_subject_day (user_id, subject, plan_day)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='7 日计划打卡';
 
--- 初始学科配置
-INSERT INTO subject_config (subject_code, subject_name, index_path, prompt_version, question_regex)
-VALUES ('math_high', '高中数学', '/app/data/knowledge/math_high/faiss.index', 'v1', '^\\s*(\\d{1,2})\\s*[.、．]')
-ON DUPLICATE KEY UPDATE subject_name = VALUES(subject_name);
+-- 初始学科配置：与 data/knowledge/subjects/registry.json 的 7 个示范学科包保持一致
+INSERT INTO subject_config
+(subject_code, subject_name, stage, category, kp_count, chunk_count, edge_count,
+ has_math_formula, description, source_license, index_path, prompt_version, question_regex, enabled)
+VALUES
+('math_high', '高中数学', 'high', 'K12', 271, 1626, 389, 1, '高中数学示范包', 'CC BY-NC 4.0',
+ '/app/data/knowledge/subjects/math_high/index/faiss.index', 'v1', '^[0-9]{1,2}[.、．]', 1),
+('math_junior', '初中数学', 'junior', 'K12', 315, 1890, 563, 1, '初中数学示范包', 'CC BY-NC 4.0',
+ '/app/data/knowledge/subjects/math_junior/index/faiss.index', 'v1', '^[0-9]{1,2}[.、．]', 1),
+('physics_high', '高中物理', 'high', 'K12', 177, 1062, 409, 1, '高中物理示范包', 'CC BY-NC 4.0',
+ '/app/data/knowledge/subjects/physics_high/index/faiss.index', 'v1', '^[0-9]{1,2}[.、．]', 1),
+('chemistry_high', '高中化学', 'high', 'K12', 102, 612, 180, 1, '高中化学示范包', 'CC BY-NC 4.0',
+ '/app/data/knowledge/subjects/chemistry_high/index/faiss.index', 'v1', '^[0-9]{1,2}[.、．]', 1),
+('english_high', '高中英语', 'high', 'K12', 259, 1554, 277, 0, '高中英语示范包', 'CC BY-NC 4.0',
+ '/app/data/knowledge/subjects/english_high/index/faiss.index', 'v1', '^[0-9]{1,2}[.、．]', 1),
+('chinese_high', '高中语文', 'high', 'K12', 144, 864, 183, 0, '高中语文示范包', 'CC BY-NC 4.0',
+ '/app/data/knowledge/subjects/chinese_high/index/faiss.index', 'v1', '^[0-9]{1,2}[.、．]', 1),
+('cs_408', '计算机专业基础 408', 'university', 'University', 96, 576, 114, 1, '计算机 408 原创考点包', 'Apache-2.0',
+ '/app/data/knowledge/subjects/cs_408/index/faiss.index', 'v1', '^[0-9]{1,2}[.、．]', 1)
+ON DUPLICATE KEY UPDATE
+ subject_name = VALUES(subject_name), stage = VALUES(stage), category = VALUES(category),
+ kp_count = VALUES(kp_count), chunk_count = VALUES(chunk_count), edge_count = VALUES(edge_count),
+ has_math_formula = VALUES(has_math_formula), description = VALUES(description),
+ source_license = VALUES(source_license), index_path = VALUES(index_path),
+ prompt_version = VALUES(prompt_version), question_regex = VALUES(question_regex),
+ enabled = VALUES(enabled);

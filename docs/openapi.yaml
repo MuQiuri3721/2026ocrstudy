@@ -17,6 +17,7 @@ tags:
   - name: export
   - name: interactive
   - name: quiz
+  - name: analytics
   - name: internal
 
 paths:
@@ -542,6 +543,126 @@ paths:
       responses:
         '200': { description: 趋势点列表 }
 
+  /api/analytics/exam-comparison:
+    get:
+      tags: [analytics]
+      summary: 多份试卷横向成长对比与 AI 考前冲刺教练
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: query
+          name: subject
+          schema: { type: string, example: math_high }
+      responses:
+        '200':
+          description: 按时间正序的试卷成长对比、已攻克/顽固盲点、汇总与 coachReport
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code: { type: integer }
+                  message: { type: string }
+                  traceId: { type: string }
+                  data:
+                    type: object
+                    properties:
+                      subject: { type: string }
+                      examCount: { type: integer }
+                      exams:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            taskId: { type: integer, format: int64 }
+                            taskNo: { type: string }
+                            title: { type: string }
+                            subject: { type: string }
+                            subjectName: { type: string }
+                            createdAt: { type: string }
+                            questionCount: { type: integer }
+                            wrongCount: { type: integer }
+                            accuracyRate: { type: number }
+                            avgMastery: { type: number }
+                            masteryDeltaFromPrev: { type: number }
+                            errorTypeCounts: { type: object, additionalProperties: { type: integer } }
+                            weakKps:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  kpCode: { type: string }
+                                  kpName: { type: string }
+                                  mastery: { type: number }
+                      conqueredKps:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            kpCode: { type: string }
+                            kpName: { type: string }
+                            firstMastery: { type: number }
+                            latestMastery: { type: number }
+                            gain: { type: number }
+                      recurringWeakKps:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            kpCode: { type: string }
+                            kpName: { type: string }
+                            appearances: { type: integer }
+                            latestMastery: { type: number }
+                      summary: { type: object, additionalProperties: true }
+                      coachReport:
+                        $ref: '#/components/schemas/GrowthCoachResponse'
+        '401': { description: 未登录 }
+
+  /api/analytics/study-heatmap:
+    get:
+      tags: [analytics]
+      summary: 最近 N 天学习活跃度热力图
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: query
+          name: days
+          schema: { type: integer, minimum: 7, maximum: 365, default: 90 }
+      responses:
+        '200':
+          description: 每日五类学习事件聚合与连续学习天数
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code: { type: integer }
+                  message: { type: string }
+                  traceId: { type: string }
+                  data:
+                    type: object
+                    properties:
+                      days: { type: integer }
+                      totalEvents: { type: integer }
+                      activeDays: { type: integer }
+                      currentStreak: { type: integer }
+                      longestStreak: { type: integer }
+                      cells:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            date: { type: string, format: date }
+                            count: { type: integer }
+                            level: { type: integer, minimum: 0, maximum: 4 }
+                            breakdown:
+                              type: object
+                              properties:
+                                tasks: { type: integer }
+                                reviews: { type: integer }
+                                snapshots: { type: integer }
+                                checkins: { type: integer }
+                                socratic: { type: integer }
+        '401': { description: 未登录 }
+
   /api/review/today:
     get:
       tags: [review]
@@ -683,6 +804,111 @@ paths:
               schema:
                 type: string
                 format: binary
+
+  /api/export/anki/apkg:
+    get:
+      tags: [export]
+      summary: 导出 Anki 2.1 .apkg 记忆卡包（真实 SQLite collection.anki2）
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: query
+          name: subject
+          schema: { type: string, example: math_high }
+        - in: query
+          name: taskId
+          schema: { type: integer, format: int64 }
+      responses:
+        '200':
+          description: Anki .apkg 压缩包
+          content:
+            application/octet-stream:
+              schema: { type: string, format: binary }
+        '401': { description: 未登录 }
+
+  /api/export/practice-sheet/preview:
+    get:
+      tags: [export]
+      summary: 结构化错题纸质复习卷预览
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: query
+          name: subject
+          schema: { type: string, example: math_high }
+        - in: query
+          name: taskId
+          schema: { type: integer, format: int64 }
+      responses:
+        '200':
+          description: 按知识点分组的题目与二维码回链
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code: { type: integer }
+                  message: { type: string }
+                  traceId: { type: string }
+                  data:
+                    type: object
+                    properties:
+                      sheetId: { type: string }
+                      title: { type: string }
+                      subject: { type: string }
+                      subjectName: { type: string }
+                      generatedAt: { type: string, format: date }
+                      qrTargetUrl: { type: string }
+                      totalQuestions: { type: integer }
+                      estimatedMinutes: { type: integer }
+                      sections:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            sectionTitle: { type: string }
+                            kpCode: { type: string }
+                            kpName: { type: string }
+                            items:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  index: { type: integer }
+                                  itemType: { type: string, enum: [question, variant] }
+                                  questionId: { type: integer, format: int64 }
+                                  variantId: { type: integer, format: int64, nullable: true }
+                                  kpCode: { type: string }
+                                  kpName: { type: string }
+                                  errorType: { type: string }
+                                  difficulty: { type: number, nullable: true }
+                                  stem: { type: string }
+                                  answerSpaceLines: { type: integer }
+                                  referenceAnswer: { type: string }
+                                  explanation: { type: string }
+                                  qrUrl: { type: string }
+        '401': { description: 未登录 }
+
+  /api/export/practice-sheet/pdf:
+    get:
+      tags: [export]
+      summary: A4 黑白错题纸质复习卷 PDF（含 ZXing 二维码回链）
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: query
+          name: subject
+          schema: { type: string, example: math_high }
+        - in: query
+          name: taskId
+          schema: { type: integer, format: int64 }
+        - in: query
+          name: includeAnswers
+          schema: { type: boolean, default: true }
+      responses:
+        '200':
+          description: application/pdf 复习卷
+          content:
+            application/pdf:
+              schema: { type: string, format: binary }
+        '401': { description: 未登录 }
 
   /api/questions/{id}/socratic:
     post:
@@ -1066,6 +1292,53 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/GradeVariantResponse'
+        '401':
+          description: 签名不合法
+
+  /internal/growth-report:
+    post:
+      tags: [internal]
+      summary: 跨卷成长归因与考前冲刺教练（HMAC）
+      parameters:
+        - in: header
+          name: X-Timestamp
+          required: true
+          schema: { type: string }
+        - in: header
+          name: X-Sign
+          required: true
+          schema: { type: string }
+        - in: header
+          name: X-Trace-Id
+          required: false
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [exams]
+              properties:
+                subject: { type: string }
+                exams:
+                  type: array
+                  items: { type: object }
+                conqueredKps:
+                  type: array
+                  items: { type: object }
+                recurringWeakKps:
+                  type: array
+                  items: { type: object }
+                summary: { type: object }
+      responses:
+        '200':
+          description: 考前冲刺教练结构化报告
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GrowthCoachResponse'
+        '400': { description: exams 缺失 }
         '401':
           description: 签名不合法
 
@@ -1580,3 +1853,19 @@ components:
         reviewRhythm: { type: string }
         model: { type: string }
         subject: { type: string }
+
+    GrowthCoachResponse:
+      type: object
+      properties:
+        headline: { type: string }
+        conqueredHighlights:
+          type: array
+          items: { type: string }
+        persistentRisks:
+          type: array
+          items: { type: string }
+        examDayChecklist:
+          type: array
+          items: { type: string }
+        predictedGainRange: { type: string }
+        model: { type: string }

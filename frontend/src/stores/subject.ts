@@ -2,6 +2,15 @@ import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 import type { SubjectPack } from '@/types/domain'
 
+export function normalizeStageLabel(raw?: string): string {
+  const s = (raw || '').trim().toLowerCase()
+  if (s === 'high' || s === 'senior' || s === '高中') return '高中'
+  if (s === 'junior' || s === 'middle' || s === '初中') return '初中'
+  if (s === 'primary' || s === 'elementary' || s === '小学') return '小学'
+  if (s === 'university' || s === 'college' || s === '大学' || s === '大学 / 考研' || s === '考研') return '大学 / 考研'
+  return raw || '通用'
+}
+
 export const DEFAULT_SUBJECT_PACKS: SubjectPack[] = [
   {
     code: 'math_high',
@@ -10,9 +19,9 @@ export const DEFAULT_SUBJECT_PACKS: SubjectPack[] = [
     category: '理科核心',
     kpCount: 271,
     chunkCount: 1626,
-    edgeCount: 540,
+    edgeCount: 389,
     hasMathFormula: true,
-    description: '必修 + 选必全册 14 大模块，支持跨学段回溯初中数学先修根因',
+    description: '必修 + 选必全册 14 大模块，支持跨学段回溯初中数学先修根因（FAISS P95 0.55 ms）',
     sourceLicense: 'CC BY-NC 4.0 (cn-math-taxonomy)',
     enabled: true
   },
@@ -22,10 +31,10 @@ export const DEFAULT_SUBJECT_PACKS: SubjectPack[] = [
     stage: '初中',
     category: '理科核心',
     kpCount: 315,
-    chunkCount: 1260,
-    edgeCount: 612,
+    chunkCount: 1890,
+    edgeCount: 563,
     hasMathFormula: true,
-    description: '七至九年级代数、平面几何与函数基础体系，衔接高中先修图谱',
+    description: '七至九年级代数、平面几何与函数基础体系，衔接高中先修图谱（FAISS P95 0.67 ms）',
     sourceLicense: 'CC BY-NC 4.0 (cn-math-taxonomy)',
     enabled: true
   },
@@ -35,10 +44,10 @@ export const DEFAULT_SUBJECT_PACKS: SubjectPack[] = [
     stage: '高中',
     category: '理科核心',
     kpCount: 177,
-    chunkCount: 708,
-    edgeCount: 418,
+    chunkCount: 1062,
+    edgeCount: 409,
     hasMathFormula: true,
-    description: '力学、能量动量、电磁场与近代物理公式推演及受力分析归因',
+    description: '力学、能量动量、电磁场与近代物理公式推演及受力分析归因（FAISS P95 0.92 ms）',
     sourceLicense: 'CC BY-NC 4.0 (cn-math-taxonomy)',
     enabled: true
   },
@@ -48,10 +57,10 @@ export const DEFAULT_SUBJECT_PACKS: SubjectPack[] = [
     stage: '高中',
     category: '理科核心',
     kpCount: 102,
-    chunkCount: 408,
-    edgeCount: 210,
+    chunkCount: 612,
+    edgeCount: 180,
     hasMathFormula: true,
-    description: '反应原理、电化学、有机合成与物质结构方程式及易错辨析',
+    description: '反应原理、电化学、有机合成与物质结构方程式及易错辨析（FAISS P95 0.63 ms）',
     sourceLicense: 'CC BY-NC 4.0 (cn-math-taxonomy)',
     enabled: true
   },
@@ -61,10 +70,10 @@ export const DEFAULT_SUBJECT_PACKS: SubjectPack[] = [
     stage: '高中',
     category: '语言与阅读',
     kpCount: 259,
-    chunkCount: 1036,
-    edgeCount: 365,
+    chunkCount: 1554,
+    edgeCount: 277,
     hasMathFormula: false,
-    description: '长难句语法、非谓语从句、阅读理解逻辑与 FSRS 高频易错巩固',
+    description: '长难句语法、非谓语从句、阅读理解逻辑与 FSRS 高频易错巩固（FAISS P95 0.83 ms）',
     sourceLicense: 'CC BY-NC 4.0 (cn-math-taxonomy)',
     enabled: true
   },
@@ -74,23 +83,23 @@ export const DEFAULT_SUBJECT_PACKS: SubjectPack[] = [
     stage: '高中',
     category: '人文与阅读',
     kpCount: 144,
-    chunkCount: 576,
-    edgeCount: 248,
+    chunkCount: 864,
+    edgeCount: 183,
     hasMathFormula: false,
-    description: '文言实虚词、诗歌鉴赏与现代文论证结构卡片溯源诊断',
+    description: '文言实虚词、诗歌鉴赏与现代文论证结构卡片溯源诊断（FAISS P95 0.56 ms）',
     sourceLicense: 'CC BY-NC 4.0 (cn-math-taxonomy)',
     enabled: true
   },
   {
     code: 'cs_408',
-    name: '计算机 408',
+    name: '计算机专业基础 408',
     stage: '大学 / 考研',
     category: '计算机专业课',
-    kpCount: 84,
-    chunkCount: 336,
-    edgeCount: 128,
+    kpCount: 96,
+    chunkCount: 576,
+    edgeCount: 114,
     hasMathFormula: true,
-    description: '数据结构、计算机组成原理、操作系统、计算机网络四科跨科先修图谱',
+    description: '数据结构、计算机组成原理、操作系统、计算机网络四科跨科先修图谱（FAISS P95 0.56 ms）',
     sourceLicense: 'Apache-2.0（自建原创）',
     enabled: true
   }
@@ -137,7 +146,10 @@ export const useSubjectStore = defineStore('subject', () => {
 
   function setPacks(next: SubjectPack[]) {
     if (Array.isArray(next) && next.length > 0) {
-      packs.value = next
+      packs.value = next.map((p) => ({
+        ...p,
+        stage: normalizeStageLabel(p.stage)
+      }))
       loadedFromServer.value = true
     }
   }

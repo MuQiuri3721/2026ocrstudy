@@ -39,8 +39,20 @@ public class MasteryService {
     }
 
     public MasteryOverview overview() {
+        return overview(null);
+    }
+
+    public MasteryOverview overview(String subject) {
         List<Mastery> records = masteryMapper.selectList(null);
         Map<String, KnowledgePoint> points = loadPoints(records.stream().map(Mastery::getKpCode).toList());
+        if (subject != null && !subject.isBlank()) {
+            records = records.stream()
+                    .filter(record -> {
+                        KnowledgePoint point = points.get(record.getKpCode());
+                        return point != null && subject.equals(point.getSubject());
+                    })
+                    .toList();
+        }
 
         int[] buckets = new int[4];
         for (Mastery record : records) {
@@ -79,21 +91,44 @@ public class MasteryService {
                 .toList();
 
         Long userId = UserContext.getUserId();
-        List<Map<String, Object>> errorTypes = jdbcTemplate.queryForList("""
-                SELECT error_type AS type, COUNT(*) AS count
-                FROM question_analysis
-                WHERE user_id = ?
-                GROUP BY error_type
-                """, userId);
+        List<Map<String, Object>> errorTypes;
+        if (subject == null || subject.isBlank()) {
+            errorTypes = jdbcTemplate.queryForList("""
+                    SELECT error_type AS type, COUNT(*) AS count
+                    FROM question_analysis
+                    WHERE user_id = ?
+                    GROUP BY error_type
+                    """, userId);
+        } else {
+            errorTypes = jdbcTemplate.queryForList("""
+                    SELECT qa.error_type AS type, COUNT(*) AS count
+                    FROM question_analysis qa
+                    JOIN parse_task t ON t.id = qa.task_id
+                    WHERE qa.user_id = ? AND t.subject = ?
+                    GROUP BY qa.error_type
+                    """, userId, subject);
+        }
 
         return new MasteryOverview(distribution, weak, errorTypes);
     }
 
     public List<TrendPoint> trend() {
+        return trend(null);
+    }
+
+    public List<TrendPoint> trend(String subject) {
         List<MasterySnapshot> snapshots = snapshotMapper.selectList(new LambdaQueryWrapper<MasterySnapshot>()
                 .orderByAsc(MasterySnapshot::getCreatedAt)
                 .last("limit 200"));
         Map<String, KnowledgePoint> points = loadPoints(snapshots.stream().map(MasterySnapshot::getKpCode).toList());
+        if (subject != null && !subject.isBlank()) {
+            snapshots = snapshots.stream()
+                    .filter(snapshot -> {
+                        KnowledgePoint point = points.get(snapshot.getKpCode());
+                        return point != null && subject.equals(point.getSubject());
+                    })
+                    .toList();
+        }
 
         List<TrendPoint> result = new ArrayList<>();
         for (MasterySnapshot snapshot : snapshots) {

@@ -4,8 +4,17 @@
 INSERT INTO sys_user(id, username, password, email, nickname, status) VALUES
 (1, 'demo', '$2b$10$95xmwbHeDOXR3X6NSHbEL.ACsR6UUyrTFAK40jiY8GjmX5tf0EaOe', 'demo@example.com', '演示学生', 1);
 
-INSERT INTO subject_config(id, subject_code, subject_name, index_path, prompt_version, question_regex, enabled)
-VALUES (1, 'math_high', '高中数学', '/app/data/knowledge/index/faiss.index', 'v1', '^[0-9]{1,2}[.、．]', 1);
+INSERT INTO subject_config(id, subject_code, subject_name, stage, category, kp_count, chunk_count,
+                           edge_count, has_math_formula, description, source_license, index_path,
+                           prompt_version, question_regex, enabled)
+VALUES
+(1, 'math_high', '高中数学', 'high', 'K12', 271, 1626, 389, 1, '高中数学示范包', 'CC BY-NC 4.0', '/app/data/knowledge/subjects/math_high/index/faiss.index', 'v1', '^[0-9]{1,2}[.、．]', 1),
+(2, 'math_junior', '初中数学', 'junior', 'K12', 315, 1890, 563, 1, '初中数学示范包', 'CC BY-NC 4.0', '/app/data/knowledge/subjects/math_junior/index/faiss.index', 'v1', '^[0-9]{1,2}[.、．]', 1),
+(3, 'physics_high', '高中物理', 'high', 'K12', 177, 1062, 409, 1, '高中物理示范包', 'CC BY-NC 4.0', '/app/data/knowledge/subjects/physics_high/index/faiss.index', 'v1', '^[0-9]{1,2}[.、．]', 1),
+(4, 'chemistry_high', '高中化学', 'high', 'K12', 102, 612, 180, 1, '高中化学示范包', 'CC BY-NC 4.0', '/app/data/knowledge/subjects/chemistry_high/index/faiss.index', 'v1', '^[0-9]{1,2}[.、．]', 1),
+(5, 'english_high', '高中英语', 'high', 'K12', 259, 1554, 277, 0, '高中英语示范包', 'CC BY-NC 4.0', '/app/data/knowledge/subjects/english_high/index/faiss.index', 'v1', '^[0-9]{1,2}[.、．]', 1),
+(6, 'chinese_high', '高中语文', 'high', 'K12', 144, 864, 183, 0, '高中语文示范包', 'CC BY-NC 4.0', '/app/data/knowledge/subjects/chinese_high/index/faiss.index', 'v1', '^[0-9]{1,2}[.、．]', 1),
+(7, 'cs_408', '计算机专业基础 408', 'university', 'University', 96, 576, 114, 1, '计算机 408 原创考点包', 'Apache-2.0', '/app/data/knowledge/subjects/cs_408/index/faiss.index', 'v1', '^[0-9]{1,2}[.、．]', 1);
 
 INSERT INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VALUES
 ('HS-M-FUNC-001', 'math_high', '必修', '函数的概念与表示', '函数', 1.2),
@@ -166,3 +175,98 @@ INSERT INTO mastery_snapshot(user_id, task_id, kp_code, exam_score, mastery_befo
 INSERT INTO review_item(user_id, question_id, state, stability, difficulty, due_at, reps, lapses) VALUES
 (1, 2, 'REVIEW', 4, 5, '2026-12-09 08:00:00', 1, 0),
 (1, 6, 'REVIEW', 2, 6, '2026-12-09 09:00:00', 1, 1);
+
+-- ===== 跨学科学科包种子：physics_high / cs_408（任务 3/4）=====
+INSERT INTO file_record(id, user_id, original_name, storage_path, ext, mime, size, page_count, sha256) VALUES
+(3, 1, 'demo-physics.png', 'demo/physics.png', 'png', 'image/png', 118000, 1, 'demo-sha-3'),
+(4, 1, 'demo-cs408.png', 'demo/cs408.png', 'png', 'image/png', 126000, 1, 'demo-sha-4');
+
+INSERT INTO parse_task(id, task_no, trace_id, user_id, file_id, subject, page_range, status, stage, progress, retry_count, idempotent_key, pipeline_version, deleted, finished_at) VALUES
+(3, 'T-DEMO-003', 'tr-demo-3', 1, 3, 'physics_high', '1-1', 'SUCCEEDED', 'SUCCEEDED', 100, 0, 'demo-key-3', 'v1', 0, '2026-12-09 15:00:00'),
+(4, 'T-DEMO-004', 'tr-demo-4', 1, 4, 'cs_408', '1-1', 'SUCCEEDED', 'SUCCEEDED', 100, 0, 'demo-key-4', 'v1', 0, '2026-12-09 16:00:00');
+
+INSERT INTO doc_page(user_id, task_id, page_no, raw_image_path, processed_image_path, layout_type, raw_width, raw_height, processed_width, processed_height, avg_confidence) VALUES
+(1, 3, 1, 'demo/physics.png', 'demo/physics-processed.png', 'single_column', 1000, 1400, 1000, 1400, 0.92),
+(1, 4, 1, 'demo/cs408.png', 'demo/cs408-processed.png', 'single_column', 1000, 1400, 1000, 1400, 0.94);
+
+INSERT INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VALUES
+('PHY-H-MECH-001', 'physics_high', '必修', '牛顿第二定律', '力学', 1.5),
+('PHY-H-MECH-002', 'physics_high', '必修', '圆周运动', '力学', 1.4),
+('PHY-H-ELEC-001', 'physics_high', '选择性必修', '电磁感应', '电磁学', 1.4),
+('CS408-OS-011', 'cs_408', '大学', '虚拟内存', '操作系统', 1.5),
+('CS408-CO-014', 'cs_408', '大学', '页表', '计算机组成原理', 1.4),
+('CS408-DS-012', 'cs_408', '大学', '堆', '数据结构', 1.3),
+('CS408-NET-012', 'cs_408', '大学', '可靠传输', '计算机网络', 1.5);
+
+INSERT INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
+('PHY-H-MECH-001', 'PHY-H-MECH-002', 'hard'),
+('PHY-H-MECH-001', 'PHY-H-ELEC-001', 'soft'),
+('CS408-CO-014', 'CS408-OS-011', 'hard');
+
+INSERT INTO kp_chunk(chunk_code, kp_code, content, chunk_type) VALUES
+('CHK-0031', 'PHY-H-MECH-001', '牛顿第二定律：物体加速度与所受合外力成正比、与质量成反比，方向与合外力相同。', 'definition'),
+('CHK-0032', 'PHY-H-MECH-001', '应用牛顿第二定律先选研究对象，再受力分析、建立坐标、列方程并检验单位。', 'method'),
+('CHK-0033', 'PHY-H-MECH-002', '匀速圆周运动的向心加速度始终指向圆心，只改变速度方向不改变速率。', 'definition'),
+('CHK-0034', 'PHY-H-MECH-002', '圆周运动易错点：向心力是效果力，不能重复计入受力分析。', 'pitfall'),
+('CHK-0035', 'PHY-H-ELEC-001', '电磁感应中感应电流的磁场总是阻碍引起感应电流的磁通量变化。', 'definition'),
+('CHK-0036', 'PHY-H-ELEC-001', '判断感应电动势方向用楞次定律或右手定则，先明确磁通量增减再判断。', 'method'),
+('CHK-0037', 'CS408-OS-011', '虚拟内存通过页表把虚拟地址映射到物理页框，使进程获得连续地址空间。', 'definition'),
+('CHK-0038', 'CS408-OS-011', '缺页时触发缺页中断，由操作系统选择页面置换算法并更新页表。', 'method'),
+('CHK-0039', 'CS408-CO-014', '页表记录虚拟页号到物理页框号的映射，页表项包含有效位、访问位与脏位。', 'definition'),
+('CHK-0040', 'CS408-CO-014', '多级页表可减少页表占用，但会增加地址转换次数，需用 TLB 加速。', 'pitfall'),
+('CHK-0041', 'CS408-DS-012', '堆是完全二叉树，通常用数组存储，根结点为最值，插入与删除需向上/向下调整。', 'definition'),
+('CHK-0042', 'CS408-DS-012', '建堆可自底向上调整，时间复杂度 O(n)；单次插入或删除堆顶为 O(log n)。', 'method'),
+('CHK-0043', 'CS408-NET-012', 'TCP 通过序号、确认号、超时重传与滑动窗口实现可靠传输。', 'definition'),
+('CHK-0044', 'CS408-NET-012', 'TCP 可靠传输易错点：确认号表示期望收到的下一个字节序号。', 'pitfall');
+
+INSERT INTO question(id, user_id, task_id, page_id, qid, bbox, bbox_coord, stem, original_stem, answer_text, original_answer, mark_type, score, full_score, difficulty, ocr_confidence, needs_review, is_reviewed, source) VALUES
+(7, 1, 3, 3, 'Q1', '[80,120,900,200]', 'processed', '质量为 2kg 的物体在水平恒力 6N 作用下运动，求加速度。', '质量为 2kg 的物体在水平恒力 6N 作用下运动，求加速度。', '3m/s^2', '3m/s^2', 'wrong', 0, 6, 1.0, 0.92, 0, 0, 'ocr_paper_api'),
+(8, 1, 3, 3, 'Q2', '[80,320,900,400]', 'processed', '闭合回路磁通量均匀增加时，感应电动势方向如何判断？', '闭合回路磁通量均匀增加时，感应电动势方向如何判断？', '楞次定律', '楞次定律', 'correct', 6, 6, 1.0, 0.92, 0, 0, 'ocr_paper_api'),
+(9, 1, 3, 3, 'Q3', '[80,520,900,600]', 'processed', '细绳系小球做匀速圆周运动，向心加速度方向如何？', '细绳系小球做匀速圆周运动，向心加速度方向如何？', '指向圆心', '指向圆心', 'wrong', 0, 6, 1.0, 0.92, 0, 0, 'ocr_paper_api'),
+(10, 1, 4, 4, 'Q1', '[80,120,900,200]', 'processed', '虚拟内存页表项中的有效位与访问位分别起什么作用？', '虚拟内存页表项中的有效位与访问位分别起什么作用？', '有效位标识映射是否有效，访问位用于页面置换', '有效位标识映射是否有效，访问位用于页面置换', 'wrong', 0, 6, 1.0, 0.94, 0, 0, 'ocr_paper_api'),
+(11, 1, 4, 4, 'Q2', '[80,320,900,400]', 'processed', '堆的插入与删除堆顶操作的时间复杂度是多少？', '堆的插入与删除堆顶操作的时间复杂度是多少？', 'O(log n)', 'O(log n)', 'correct', 6, 6, 1.0, 0.94, 0, 0, 'ocr_paper_api'),
+(12, 1, 4, 4, 'Q3', '[80,520,900,600]', 'processed', 'TCP 如何通过序号、确认与重传实现可靠传输？', 'TCP 如何通过序号、确认与重传实现可靠传输？', '序号标识字节流，确认号表示期望的下一个字节，超时重传丢失报文', '序号标识字节流，确认号表示期望的下一个字节，超时重传丢失报文', 'half', 3, 6, 1.0, 0.94, 0, 0, 'ocr_paper_api');
+
+INSERT INTO question_kp(user_id, question_id, kp_code, confidence) VALUES
+(1, 7, 'PHY-H-MECH-001', 0.93),
+(1, 8, 'PHY-H-ELEC-001', 0.93),
+(1, 9, 'PHY-H-MECH-002', 0.93),
+(1, 10, 'CS408-OS-011', 0.95),
+(1, 11, 'CS408-DS-012', 0.95),
+(1, 12, 'CS408-NET-012', 0.95);
+
+INSERT INTO question_analysis(id, user_id, task_id, question_id, error_type, claims_json, citations_json, root_cause_chain, min_support_sim, is_refused) VALUES
+(4, 1, 3, 7, '概念混淆', '[{"claim_id":"c1","text":"先求合外力再用 F=ma 求加速度"}]', '[{"claim_id":"c1","chunk_codes":["CHK-0031","CHK-0032"]}]', '[{"code":"PHY-H-MECH-001"}]', 0.79, 0),
+(5, 1, 3, 9, '概念混淆', '[{"claim_id":"c1","text":"向心加速度方向始终指向圆心"}]', '[{"claim_id":"c1","chunk_codes":["CHK-0033","CHK-0034"]}]', '[{"code":"PHY-H-MECH-002"},{"code":"PHY-H-MECH-001"}]', 0.76, 0),
+(6, 1, 4, 10, '概念混淆', '[{"claim_id":"c1","text":"有效位判断页是否在内存，访问位供置换算法参考"}]', '[{"claim_id":"c1","chunk_codes":["CHK-0037","CHK-0039"]}]', '[{"code":"CS408-OS-011"},{"code":"CS408-CO-014"}]', 0.84, 0),
+(7, 1, 4, 12, '方法缺失', '[{"claim_id":"c1","text":"TCP 用序号、确认号与超时重传保证可靠"}]', '[{"claim_id":"c1","chunk_codes":["CHK-0043","CHK-0044"]}]', '[{"code":"CS408-NET-012"}]', 0.81, 0);
+
+INSERT INTO variant_question(id, user_id, task_id, question_id, kp_code, difficulty, stem, answer, explanation) VALUES
+(10, 1, 4, 10, 'CS408-OS-011', 1.0, '变式：说明多级页表如何减少页表占用。', '答案见解析', '按页表分级与 TLB 命中过程作答。'),
+(11, 1, 4, 10, 'CS408-OS-011', 1.2, '变式：缺页中断处理流程包含哪些步骤？', '答案见解析', '按中断、置换、页表更新、恢复执行作答。'),
+(12, 1, 4, 12, 'CS408-NET-012', 1.0, '变式：TCP 超时重传时间如何估算？', '答案见解析', '结合 RTT 与 RTO 自适应计算作答。');
+
+INSERT INTO analysis_result(user_id, task_id, summary, weak_points, vlm_trigger_rate, citation_violation_rate, refusal_rate, model, prompt_ver, token_in, token_out) VALUES
+(1, 3, '本次物理阶段测共 3 题，错 2 题，薄弱点在牛顿第二定律与圆周运动。', '["PHY-H-MECH-001","PHY-H-MECH-002"]', 0.02, 0, 0, 'deepseek-chat', 'v1', 2600, 900),
+(1, 4, '本次 408 真题卷共 3 题，错 1 题半对 1 题，薄弱点在虚拟内存与 TCP 可靠传输。', '["CS408-OS-011","CS408-NET-012"]', 0.04, 0, 0, 'deepseek-chat', 'v1', 3100, 1000);
+
+INSERT INTO mastery(user_id, kp_code, score, evidence, evidence_status) VALUES
+(1, 'PHY-H-MECH-001', 0.52, 3.0, 'sufficient'),
+(1, 'PHY-H-MECH-002', 0.44, 3.0, 'sufficient'),
+(1, 'PHY-H-ELEC-001', 0.88, 3.0, 'sufficient'),
+(1, 'CS408-OS-011', 0.41, 3.0, 'sufficient'),
+(1, 'CS408-CO-014', 0.63, 3.0, 'sufficient'),
+(1, 'CS408-DS-012', 0.86, 3.0, 'sufficient'),
+(1, 'CS408-NET-012', 0.58, 3.0, 'sufficient');
+
+INSERT INTO mastery_snapshot(user_id, task_id, kp_code, exam_score, mastery_before, mastery_after, created_at) VALUES
+(1, 3, 'PHY-H-MECH-001', 0.30, 0.50, 0.52, '2026-12-09 15:00:00'),
+(1, 3, 'PHY-H-MECH-002', 0.28, 0.50, 0.44, '2026-12-09 15:00:00'),
+(1, 4, 'CS408-OS-011', 0.32, 0.50, 0.41, '2026-12-09 16:00:00'),
+(1, 4, 'CS408-NET-012', 0.50, 0.50, 0.58, '2026-12-09 16:00:00');
+
+INSERT INTO review_item(user_id, question_id, state, stability, difficulty, due_at, reps, lapses) VALUES
+(1, 7, 'REVIEW', 2, 5, '2026-12-09 18:00:00', 1, 0),
+(1, 9, 'REVIEW', 2, 6, '2026-12-09 18:30:00', 1, 1),
+(1, 10, 'REVIEW', 3, 5, '2026-12-09 19:00:00', 1, 1),
+(1, 12, 'NEW', 1, 5, '2026-12-09 19:30:00', 0, 0);

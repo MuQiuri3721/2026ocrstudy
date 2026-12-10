@@ -44,16 +44,26 @@ public class FsrsService {
     }
 
     public List<ReviewItemView> today() {
+        return today(null);
+    }
+
+    public List<ReviewItemView> today(String subject) {
         Long userId = UserContext.getUserId();
-        List<Map<String, Object>> rows = jdbcTemplate.queryForList("""
+        String sql = """
                 SELECT r.id, r.question_id, q.qid, q.stem, q.answer_text, r.state, r.stability, r.difficulty,
                        r.due_at, r.reps, r.lapses, qa.error_type, qa.claims_json, qa.citations_json
                 FROM review_item r
                 LEFT JOIN question q ON q.id = r.question_id
+                LEFT JOIN parse_task t ON t.id = q.task_id AND t.user_id = r.user_id
                 LEFT JOIN question_analysis qa ON qa.question_id = r.question_id AND qa.user_id = r.user_id
                 WHERE r.user_id = ? AND r.due_at <= NOW()
-                ORDER BY r.due_at ASC
-                """, userId);
+                """;
+        List<Map<String, Object>> rows;
+        if (subject == null || subject.isBlank()) {
+            rows = jdbcTemplate.queryForList(sql + " ORDER BY r.due_at ASC", userId);
+        } else {
+            rows = jdbcTemplate.queryForList(sql + " AND t.subject = ? ORDER BY r.due_at ASC", userId, subject);
+        }
 
         return rows.stream().map(row -> new ReviewItemView(
                 ((Number) row.get("id")).longValue(),

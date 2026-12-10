@@ -37,9 +37,10 @@ public class TaskController {
     @GetMapping
     public ApiResponse<Page<TaskResponse>> list(@RequestParam(defaultValue = "1") int page,
                                                 @RequestParam(defaultValue = "10") int size,
-                                                @RequestParam(required = false) String status) {
+                                                @RequestParam(required = false) String status,
+                                                @RequestParam(required = false) String subject) {
         requireLogin();
-        return ApiResponse.ok(taskService.list(page, Math.min(size, 50), status));
+        return ApiResponse.ok(taskService.list(page, Math.min(size, 50), status, subject));
     }
 
     @GetMapping("/{id}")

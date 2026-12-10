@@ -9,6 +9,36 @@ CREATE TABLE IF NOT EXISTS sys_user (
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE IF NOT EXISTS subject_config (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  subject_code VARCHAR(32) NOT NULL UNIQUE,
+  subject_name VARCHAR(64) NOT NULL,
+  stage VARCHAR(20),
+  category VARCHAR(20),
+  kp_count INT DEFAULT 0,
+  chunk_count INT DEFAULT 0,
+  edge_count INT DEFAULT 0,
+  has_math_formula INT DEFAULT 0,
+  description VARCHAR(255),
+  source_license VARCHAR(100),
+  index_path VARCHAR(255),
+  prompt_version VARCHAR(20),
+  question_regex VARCHAR(255),
+  enabled INT DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+MERGE INTO subject_config(subject_code, subject_name, stage, category, kp_count, chunk_count,
+                          edge_count, has_math_formula, description, source_license, index_path, enabled)
+KEY(subject_code) VALUES
+('math_high', '高中数学', 'high', 'K12', 271, 1626, 389, 1, '高中数学示范包', 'CC BY-NC 4.0', '/app/data/knowledge/subjects/math_high/index/faiss.index', 1),
+('math_junior', '初中数学', 'junior', 'K12', 315, 1890, 563, 1, '初中数学示范包', 'CC BY-NC 4.0', '/app/data/knowledge/subjects/math_junior/index/faiss.index', 1),
+('physics_high', '高中物理', 'high', 'K12', 177, 1062, 409, 1, '高中物理示范包', 'CC BY-NC 4.0', '/app/data/knowledge/subjects/physics_high/index/faiss.index', 1),
+('chemistry_high', '高中化学', 'high', 'K12', 102, 612, 180, 1, '高中化学示范包', 'CC BY-NC 4.0', '/app/data/knowledge/subjects/chemistry_high/index/faiss.index', 1),
+('english_high', '高中英语', 'high', 'K12', 259, 1554, 277, 0, '高中英语示范包', 'CC BY-NC 4.0', '/app/data/knowledge/subjects/english_high/index/faiss.index', 1),
+('chinese_high', '高中语文', 'high', 'K12', 144, 864, 183, 0, '高中语文示范包', 'CC BY-NC 4.0', '/app/data/knowledge/subjects/chinese_high/index/faiss.index', 1),
+('cs_408', '计算机专业基础 408', 'university', 'University', 96, 576, 114, 1, '计算机 408 原创考点包', 'Apache-2.0', '/app/data/knowledge/subjects/cs_408/index/faiss.index', 1);
+
 CREATE TABLE IF NOT EXISTS file_record (
   id            BIGINT AUTO_INCREMENT PRIMARY KEY,
   user_id       BIGINT NOT NULL,

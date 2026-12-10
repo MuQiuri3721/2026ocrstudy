@@ -39,12 +39,12 @@ public class KnowledgeController {
     }
 
     @GetMapping("/mastery/overview")
-    public ApiResponse<MasteryOverview> overview() {
-        return ApiResponse.ok(masteryService.overview());
+    public ApiResponse<MasteryOverview> overview(@RequestParam(required = false) String subject) {
+        return ApiResponse.ok(masteryService.overview(subject));
     }
 
     @GetMapping("/mastery/trend")
-    public ApiResponse<List<TrendPoint>> trend() {
-        return ApiResponse.ok(masteryService.trend());
+    public ApiResponse<List<TrendPoint>> trend(@RequestParam(required = false) String subject) {
+        return ApiResponse.ok(masteryService.trend(subject));
     }
 }

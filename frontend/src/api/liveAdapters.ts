@@ -102,7 +102,14 @@ const KNOWN_KP_NAMES: Record<string, string> = {
   'HS-M-VEC-003': '向量的数量积与应用',
   'HS-M-INE-001': '不等式的性质',
   'HS-M-INE-002': '一元二次不等式',
-  'HS-M-INE-003': '基本不等式'
+  'HS-M-INE-003': '基本不等式',
+  'PHY-H-MECH-001': '牛顿第二定律',
+  'PHY-H-MECH-002': '圆周运动',
+  'PHY-H-ELEC-001': '电磁感应',
+  'CS408-OS-011': '虚拟内存',
+  'CS408-CO-014': '页表',
+  'CS408-DS-012': '堆',
+  'CS408-NET-012': 'TCP 可靠传输'
 }
 
 function isFetchableServerImagePath(raw: unknown): string | undefined {

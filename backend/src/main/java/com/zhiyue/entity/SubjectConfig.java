@@ -17,6 +17,14 @@ public class SubjectConfig {
     private Long id;
     private String subjectCode;
     private String subjectName;
+    private String stage;
+    private String category;
+    private Integer kpCount;
+    private Integer chunkCount;
+    private Integer edgeCount;
+    private Integer hasMathFormula;
+    private String description;
+    private String sourceLicense;
     private String indexPath;
     private String promptVersion;
     private String questionRegex;

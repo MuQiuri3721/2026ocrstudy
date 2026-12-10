@@ -40,6 +40,7 @@ public class TaskService {
     private final StorageService storageService;
     private final AiClient aiClient;
     private final JdbcTemplate jdbcTemplate;
+    private final SubjectService subjectService;
     /** 分段锁：同一幂等键的并发创建串行化，避免双击产生重复任务 */
     private final Object[] createLocks = new Object[64];
 
@@ -48,19 +49,22 @@ public class TaskService {
                        FileRecordMapper fileRecordMapper,
                        StorageService storageService,
                        AiClient aiClient,
-                       JdbcTemplate jdbcTemplate) {
+                       JdbcTemplate jdbcTemplate,
+                       SubjectService subjectService) {
         this.taskMapper = taskMapper;
         this.docPageMapper = docPageMapper;
         this.fileRecordMapper = fileRecordMapper;
         this.storageService = storageService;
         this.aiClient = aiClient;
         this.jdbcTemplate = jdbcTemplate;
+        this.subjectService = subjectService;
         for (int i = 0; i < createLocks.length; i++) {
             createLocks[i] = new Object();
         }
     }
 
     public TaskResponse create(Long userId, Long fileId, String subject, String pageRange) {
+        subjectService.requireEnabled(subject);
         FileRecord file = storageService.requireOwned(fileId);
         String range = (pageRange == null || pageRange.isBlank()) ? DEFAULT_PAGE_RANGE : pageRange;
         String idempotentKey = sha256Hex(String.join(":",
@@ -104,12 +108,15 @@ public class TaskService {
         }
     }
 
-    public Page<TaskResponse> list(int page, int size, String status) {
+    public Page<TaskResponse> list(int page, int size, String status, String subject) {
         Page<ParseTask> query = new Page<>(page, size);
         LambdaQueryWrapper<ParseTask> wrapper = new LambdaQueryWrapper<ParseTask>()
                 .orderByDesc(ParseTask::getId);
         if (status != null && !status.isBlank()) {
             wrapper.eq(ParseTask::getStatus, status);
+        }
+        if (subject != null && !subject.isBlank()) {
+            wrapper.eq(ParseTask::getSubject, subject);
         }
         Page<ParseTask> result = taskMapper.selectPage(query, wrapper);
         Page<TaskResponse> response = new Page<>(result.getCurrent(), result.getSize(), result.getTotal());

@@ -172,6 +172,9 @@ paths:
         - in: query
           name: status
           schema: { type: string }
+        - in: query
+          name: subject
+          schema: { type: string, example: physics_high }
       responses:
         '200':
           description: 分页结果
@@ -493,11 +496,33 @@ paths:
       responses:
         '200': { description: 节点与边 }
 
+  /api/subjects:
+    get:
+      tags: [subjects]
+      summary: 学科配置列表（公开读取）
+      parameters:
+        - in: query
+          name: stage
+          schema: { type: string, enum: [primary, junior, high, university] }
+      responses:
+        '200':
+          description: 启用的学科配置
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SubjectView'
+
   /api/mastery/overview:
     get:
       tags: [mastery]
       summary: 掌握度概览
       security: [{ bearerAuth: [] }]
+      parameters:
+        - in: query
+          name: subject
+          schema: { type: string, example: physics_high }
       responses:
         '200': { description: 分布、薄弱 TopN、错题类型 }
 
@@ -506,6 +531,10 @@ paths:
       tags: [mastery]
       summary: 跨次趋势
       security: [{ bearerAuth: [] }]
+      parameters:
+        - in: query
+          name: subject
+          schema: { type: string, example: cs_408 }
       responses:
         '200': { description: 趋势点列表 }
 
@@ -514,6 +543,10 @@ paths:
       tags: [review]
       summary: 今日待复习
       security: [{ bearerAuth: [] }]
+      parameters:
+        - in: query
+          name: subject
+          schema: { type: string, example: cs_408 }
       responses:
         '200': { description: 到期复习条目 }
 
@@ -728,6 +761,21 @@ components:
         totalDue: { type: integer }
         reviewItem:
           $ref: '#/components/schemas/ReviewItemView'
+
+    SubjectView:
+      type: object
+      properties:
+        code: { type: string }
+        name: { type: string }
+        stage: { type: string, enum: [primary, junior, high, university] }
+        category: { type: string, enum: [K12, University] }
+        kpCount: { type: integer }
+        chunkCount: { type: integer }
+        edgeCount: { type: integer }
+        hasMathFormula: { type: boolean }
+        description: { type: string }
+        sourceLicense: { type: string }
+        enabled: { type: boolean }
 
     WeakPoint:
       type: object

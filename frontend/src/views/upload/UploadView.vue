@@ -16,13 +16,15 @@ import {
 import { api } from '@/api/client'
 import type { ParseTaskItem, TaskStatus } from '@/types/domain'
 import { buildDemoMathPaperFile } from '@/utils/samplePaperFile'
+import { useSubjectStore } from '@/stores/subject'
 
 const router = useRouter()
+const subjectStore = useSubjectStore()
 
 const selectedFile = ref<File | null>(null)
 const uploadedInfo = ref<{ fileId: number; pageCount: number; fileName: string } | null>(null)
 const pageRange = ref('1-2')
-const subject = ref('math_high')
+const subject = ref(subjectStore.activeSubject === 'all' ? 'math_high' : subjectStore.activeSubject)
 const uploading = ref(false)
 const activeTask = ref<ParseTaskItem | null>(null)
 let pollTimer: number | null = null
@@ -62,9 +64,10 @@ function onFileChange(e: Event) {
 }
 
 async function loadDemoSample() {
-  selectedFile.value = await buildDemoMathPaperFile()
+  selectedFile.value = await buildDemoMathPaperFile(subject.value)
   pageRange.value = '1-1'
-  ElMessage.info('已载入合法 PNG 双栏高三数学模拟卷（含页眉姓名区与红笔标记），支持离线与实时后端上传校验')
+  const label = subjectStore.getSubjectName(subject.value)
+  ElMessage.info(`已载入「${label}」合法 PNG 双栏模拟卷（含页眉姓名区与红笔标记），支持离线与实时后端校验`)
 }
 
 function stopPolling() {
@@ -129,7 +132,7 @@ onBeforeUnmount(() => {
         </p>
       </div>
       <el-button @click="loadDemoSample">
-        <Sparkles :size="15" style="margin-right: 6px" />一键载入高三数学演示卷
+        <Sparkles :size="15" style="margin-right: 6px" />一键载入当前学科演示卷
       </el-button>
     </header>
 
@@ -143,23 +146,29 @@ onBeforeUnmount(() => {
             <FileUp v-else :size="30" />
           </div>
           <div v-if="selectedFile" class="dropzone-title">{{ selectedFile.name }}</div>
-          <div v-else class="dropzone-title">点击选择或拖拽高中数学试卷至此</div>
+          <div v-else class="dropzone-title">点击选择或拖拽试卷 / 课程文档至此</div>
           <div class="dropzone-sub">
             <template v-if="selectedFile">
               大小 {{ Math.max(1, Math.round(selectedFile.size / 1024)) }} KB · 点击可重新选择
             </template>
             <template v-else>
-              支持单栏 / 双栏印刷体与红笔手写批改卷，单页端到端 P95 ≤ 30 秒
+              支持多学科单双栏试卷、红笔批改件与 PDF 讲义，单页端到端 P95 ≤ 30 秒
             </template>
           </div>
         </label>
 
         <div class="form-row">
           <div class="form-group">
-            <label>学科配置（subject_config）</label>
+            <label>学科知识包（subject_config · 分片 FAISS）</label>
             <el-select v-model="subject" style="width: 100%">
-              <el-option label="高中数学（271 知识点 · FAISS 索引已就绪）" value="math_high" />
-              <el-option label="高中物理（接口预留）" value="physics_high" disabled />
+              <el-option-group v-for="[stage, items] in subjectStore.groupedPacks" :key="stage" :label="stage">
+                <el-option
+                  v-for="pack in items"
+                  :key="pack.code"
+                  :label="`${pack.name}（${pack.kpCount} 知识点 · ${pack.chunkCount} 卡片）`"
+                  :value="pack.code"
+                />
+              </el-option-group>
             </el-select>
           </div>
           <div class="form-group" style="width: 190px">

@@ -1,3 +1,17 @@
+export interface SubjectPack {
+  code: string
+  name: string
+  stage: '小学' | '初中' | '高中' | '大学 / 考研' | string
+  category: string
+  kpCount: number
+  chunkCount: number
+  edgeCount: number
+  hasMathFormula: boolean
+  description: string
+  sourceLicense: string
+  enabled?: boolean
+}
+
 export interface ApiResponse<T> {
   code: number
   message: string
@@ -239,6 +253,8 @@ export interface ReviewItem {
   questionId: number
   taskId: number
   taskTitle: string
+  subject?: string
+  subjectName?: string
   qid: string
   kpCode: string
   kpName: string

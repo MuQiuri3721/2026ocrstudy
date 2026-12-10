@@ -5,10 +5,12 @@ import * as echarts from 'echarts'
 import { ArrowRight, BookOpenCheck, Clock3, FileUp, GitBranch, Target, TrendingUp } from 'lucide-vue-next'
 import { api } from '@/api/client'
 import type { MasteryOverview, MasteryTrendPoint, PrerequisiteGraph as PrereqGraphData } from '@/types/domain'
+import { useSubjectStore } from '@/stores/subject'
 import MathText from '@/components/MathText.vue'
 import PrerequisiteGraph from '@/components/PrerequisiteGraph.vue'
 
 const router = useRouter()
+const subjectStore = useSubjectStore()
 const loading = ref(true)
 const overview = ref<MasteryOverview | null>(null)
 const trend = ref<MasteryTrendPoint[]>([])
@@ -160,7 +162,8 @@ function handleResize() {
 onMounted(async () => {
   loading.value = true
   try {
-    const [ov, tr] = await Promise.all([api.getMasteryOverview(), api.getMasteryTrend()])
+    const sub = subjectStore.activeSubject
+    const [ov, tr] = await Promise.all([api.getMasteryOverview(sub), api.getMasteryTrend(sub)])
     overview.value = ov
     trend.value = tr
   } finally {
@@ -183,10 +186,10 @@ onBeforeUnmount(() => {
   <div class="page-container" v-loading="loading">
     <header class="page-header">
       <div>
-        <div class="page-header__eyebrow">DETERMINISTIC MASTERY ANALYTICS</div>
-        <h1 class="page-header__title">高中数学学情诊断看板</h1>
+        <div class="page-header__eyebrow">DETERMINISTIC MASTERY ANALYTICS · {{ subjectStore.activeLabel }}</div>
+        <h1 class="page-header__title">{{ subjectStore.activePack ? `${subjectStore.activePack.name}学情诊断看板` : '全学段多学科学情诊断看板' }}</h1>
         <p class="page-header__subtitle">
-          基于连续得分率 + 贝叶斯冷启动平滑 + 指数滑动融合计算；相同试卷重复分析结论 100% 确定可复现。
+          基于连续得分率 + 贝叶斯冷启动平滑 + 指数滑动融合计算；可在左侧边栏一键切换初/高中与大学考研学科视角。
         </p>
       </div>
       <div class="head-btns">
@@ -206,7 +209,13 @@ onBeforeUnmount(() => {
           <TrendingUp :size="16" class="kpi-ico kpi-ico--indigo" />
         </div>
         <div class="kpi-val">{{ (overview.overallMastery * 100).toFixed(1) }}%</div>
-        <div class="kpi-foot">271 考纲知识点实时加权均值</div>
+        <div class="kpi-foot">
+          {{
+            subjectStore.activePack
+              ? `${subjectStore.activePack.kpCount} 学科考点实时加权均值`
+              : `${subjectStore.packs.reduce((s, p) => s + p.kpCount, 0).toLocaleString()} 多学科示范考点实时加权均值`
+          }}
+        </div>
       </div>
 
       <div class="paper-card kpi-card">

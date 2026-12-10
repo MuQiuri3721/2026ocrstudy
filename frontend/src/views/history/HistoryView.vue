@@ -6,8 +6,10 @@ import { Download, ExternalLink, Printer, RefreshCw, Trash2 } from 'lucide-vue-n
 import { api } from '@/api/client'
 import type { ParseTaskItem, TaskStatus } from '@/types/domain'
 import { triggerMarkdownDownload } from '@/utils/markdownExport'
+import { useSubjectStore } from '@/stores/subject'
 
 const router = useRouter()
+const subjectStore = useSubjectStore()
 const loading = ref(true)
 const tasks = ref<ParseTaskItem[]>([])
 const statusFilter = ref<string>('ALL')
@@ -32,7 +34,7 @@ function statusMeta(st: TaskStatus): { label: string; cls: string } {
 async function loadTasks() {
   loading.value = true
   try {
-    tasks.value = await api.listTasks()
+    tasks.value = await api.listTasks(undefined, subjectStore.activeSubject)
   } finally {
     loading.value = false
   }
@@ -112,7 +114,12 @@ onMounted(loadTasks)
         <tbody>
           <tr v-for="t in filtered" :key="t.id">
             <td>
-              <div class="file-title">{{ t.fileName }}</div>
+              <div class="file-title">
+                <span>{{ t.fileName }}</span>
+                <span class="pill-badge pill-badge--indigo" style="margin-left: 8px; font-size: 10.5px">
+                  {{ t.subjectName || subjectStore.getSubjectName(t.subject) }}
+                </span>
+              </div>
               <div class="file-sub">{{ t.taskNo }} · trace: {{ t.traceId }}</div>
               <div v-if="t.errorMsg" class="err-hint">{{ t.errorMsg }}</div>
             </td>

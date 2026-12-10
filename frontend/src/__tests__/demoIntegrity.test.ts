@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { buildDemoMathPaperFile } from '@/utils/samplePaperFile'
+import { DEFAULT_SUBJECT_PACKS } from '@/stores/subject'
 import {
   DEMO_ANALYSIS,
   DEMO_CHUNKS,
@@ -89,12 +90,27 @@ describe('demoData referential integrity', () => {
     }
   })
 
-  it('generates a valid PNG demo paper file with genuine PNG magic bytes', async () => {
-    const file = await buildDemoMathPaperFile()
-    expect(file.type).toBe('image/png')
-    expect(file.name.endsWith('.png')).toBe(true)
-    const buf = new Uint8Array(await file.arrayBuffer())
-    expect(buf.length).toBeGreaterThan(20)
-    expect(Array.from(buf.slice(0, 4))).toEqual([0x89, 0x50, 0x4e, 0x47])
+  it('generates valid PNG demo paper files across multiple subjects', async () => {
+    for (const sub of ['math_high', 'physics_high', 'cs_408']) {
+      const file = await buildDemoMathPaperFile(sub)
+      expect(file.type).toBe('image/png')
+      expect(file.name.endsWith('.png')).toBe(true)
+      const buf = new Uint8Array(await file.arrayBuffer())
+      expect(buf.length).toBeGreaterThan(20)
+      expect(Array.from(buf.slice(0, 4))).toEqual([0x89, 0x50, 0x4e, 0x47])
+    }
+  })
+
+  it('registers multi-stage multi-subject packs and demo tasks across math, physics, and cs_408', () => {
+    const stages = new Set(DEFAULT_SUBJECT_PACKS.map((p) => p.stage))
+    expect(stages.has('初中')).toBe(true)
+    expect(stages.has('高中')).toBe(true)
+    expect(stages.has('大学 / 考研')).toBe(true)
+    expect(DEFAULT_SUBJECT_PACKS.length).toBeGreaterThanOrEqual(7)
+
+    const subjects = new Set(DEMO_TASKS.map((t) => t.subject))
+    expect(subjects.has('math_high')).toBe(true)
+    expect(subjects.has('physics_high')).toBe(true)
+    expect(subjects.has('cs_408')).toBe(true)
   })
 })

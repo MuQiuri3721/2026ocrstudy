@@ -17,6 +17,16 @@ import type {
   VariantQuestionItem
 } from '@/types/domain'
 import { DEMO_PAPER_PROCESSED_SVG, DEMO_PAPER_RAW_SVG } from '@/data/demoPaperSvg'
+import { DEFAULT_SUBJECT_PACKS } from '@/stores/subject'
+
+const SUBJECT_NAME_MAP: Record<string, string> = Object.fromEntries(
+  DEFAULT_SUBJECT_PACKS.map((p) => [p.code, p.name])
+)
+
+export function resolveSubjectDisplayName(code: unknown): string {
+  const s = typeof code === 'string' && code.trim() ? code.trim() : 'math_high'
+  return SUBJECT_NAME_MAP[s] || s
+}
 
 type AnyRec = Record<string, unknown>
 
@@ -137,9 +147,9 @@ export function adaptLiveTask(raw: AnyRec, fallbackName?: string): ParseTaskItem
     taskNo: String(raw.taskNo || `TSK-${raw.id ?? 'LIVE'}`),
     traceId: String(raw.traceId || 'tr-live'),
     fileId: Number(raw.fileId ?? 0),
-    fileName: String(raw.fileName || raw.originalName || fallbackName || raw.taskNo || '高中数学试卷'),
+    fileName: String(raw.fileName || raw.originalName || fallbackName || raw.taskNo || '课程试卷文档'),
     subject: String(raw.subject || 'math_high'),
-    subjectName: raw.subject === 'math_high' || !raw.subject ? '高中数学' : String(raw.subject),
+    subjectName: String(raw.subjectName || resolveSubjectDisplayName(raw.subject)),
     pageRange: String(raw.pageRange || '1-10'),
     status: (String(raw.status || 'CREATED') as TaskStatus),
     stage: String(raw.stage || raw.status || 'CREATED'),
@@ -459,6 +469,8 @@ export function adaptLiveReviewItem(raw: AnyRec): ReviewItem {
     questionId: Number(raw.questionId ?? 0),
     taskId: Number(raw.taskId ?? 1),
     taskTitle: String(raw.taskTitle || raw.fileName || '历史错题复盘'),
+    subject: raw.subject ? String(raw.subject) : undefined,
+    subjectName: raw.subject ? resolveSubjectDisplayName(raw.subject) : undefined,
     qid: rawQid ? `Q${rawQid}` : `Q${raw.questionId ?? ''}`,
     kpCode,
     kpName: String(raw.kpName || KNOWN_KP_NAMES[kpCode] || 'FSRS 间隔复习题'),

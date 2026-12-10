@@ -1,0 +1,169 @@
+import { computed, ref } from 'vue'
+import { defineStore } from 'pinia'
+import type { SubjectPack } from '@/types/domain'
+
+export const DEFAULT_SUBJECT_PACKS: SubjectPack[] = [
+  {
+    code: 'math_high',
+    name: '高中数学',
+    stage: '高中',
+    category: '理科核心',
+    kpCount: 271,
+    chunkCount: 1626,
+    edgeCount: 540,
+    hasMathFormula: true,
+    description: '必修 + 选必全册 14 大模块，支持跨学段回溯初中数学先修根因',
+    sourceLicense: 'CC BY-NC 4.0 (cn-math-taxonomy)',
+    enabled: true
+  },
+  {
+    code: 'math_junior',
+    name: '初中数学',
+    stage: '初中',
+    category: '理科核心',
+    kpCount: 315,
+    chunkCount: 1260,
+    edgeCount: 612,
+    hasMathFormula: true,
+    description: '七至九年级代数、平面几何与函数基础体系，衔接高中先修图谱',
+    sourceLicense: 'CC BY-NC 4.0 (cn-math-taxonomy)',
+    enabled: true
+  },
+  {
+    code: 'physics_high',
+    name: '高中物理',
+    stage: '高中',
+    category: '理科核心',
+    kpCount: 177,
+    chunkCount: 708,
+    edgeCount: 418,
+    hasMathFormula: true,
+    description: '力学、能量动量、电磁场与近代物理公式推演及受力分析归因',
+    sourceLicense: 'CC BY-NC 4.0 (cn-math-taxonomy)',
+    enabled: true
+  },
+  {
+    code: 'chemistry_high',
+    name: '高中化学',
+    stage: '高中',
+    category: '理科核心',
+    kpCount: 102,
+    chunkCount: 408,
+    edgeCount: 210,
+    hasMathFormula: true,
+    description: '反应原理、电化学、有机合成与物质结构方程式及易错辨析',
+    sourceLicense: 'CC BY-NC 4.0 (cn-math-taxonomy)',
+    enabled: true
+  },
+  {
+    code: 'english_high',
+    name: '高中英语',
+    stage: '高中',
+    category: '语言与阅读',
+    kpCount: 259,
+    chunkCount: 1036,
+    edgeCount: 365,
+    hasMathFormula: false,
+    description: '长难句语法、非谓语从句、阅读理解逻辑与 FSRS 高频易错巩固',
+    sourceLicense: 'CC BY-NC 4.0 (cn-math-taxonomy)',
+    enabled: true
+  },
+  {
+    code: 'chinese_high',
+    name: '高中语文',
+    stage: '高中',
+    category: '人文与阅读',
+    kpCount: 144,
+    chunkCount: 576,
+    edgeCount: 248,
+    hasMathFormula: false,
+    description: '文言实虚词、诗歌鉴赏与现代文论证结构卡片溯源诊断',
+    sourceLicense: 'CC BY-NC 4.0 (cn-math-taxonomy)',
+    enabled: true
+  },
+  {
+    code: 'cs_408',
+    name: '计算机 408',
+    stage: '大学 / 考研',
+    category: '计算机专业课',
+    kpCount: 84,
+    chunkCount: 336,
+    edgeCount: 128,
+    hasMathFormula: true,
+    description: '数据结构、计算机组成原理、操作系统、计算机网络四科跨科先修图谱',
+    sourceLicense: 'Apache-2.0（自建原创）',
+    enabled: true
+  }
+]
+
+const STORAGE_KEY = 'zhiyue_active_subject'
+
+export const useSubjectStore = defineStore('subject', () => {
+  const packs = ref<SubjectPack[]>(structuredClone(DEFAULT_SUBJECT_PACKS))
+  const activeSubject = ref<string>(localStorage.getItem(STORAGE_KEY) || 'all')
+  const loadedFromServer = ref(false)
+
+  const activePack = computed<SubjectPack | null>(() => {
+    if (activeSubject.value === 'all') return null
+    return packs.value.find((p) => p.code === activeSubject.value) || null
+  })
+
+  const activeLabel = computed(() => {
+    if (activeSubject.value === 'all') return '全学段 · 多学科'
+    const p = activePack.value
+    return p ? `${p.stage} · ${p.name}` : activeSubject.value
+  })
+
+  const groupedPacks = computed(() => {
+    const order = ['初中', '高中', '大学 / 考研', '小学']
+    const groups = new Map<string, SubjectPack[]>()
+    for (const p of packs.value) {
+      if (p.enabled === false) continue
+      const list = groups.get(p.stage) || []
+      list.push(p)
+      groups.set(p.stage, list)
+    }
+    return Array.from(groups.entries()).sort((a, b) => {
+      const ia = order.indexOf(a[0])
+      const ib = order.indexOf(b[0])
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib)
+    })
+  })
+
+  function setActiveSubject(code: string) {
+    activeSubject.value = code || 'all'
+    localStorage.setItem(STORAGE_KEY, activeSubject.value)
+  }
+
+  function setPacks(next: SubjectPack[]) {
+    if (Array.isArray(next) && next.length > 0) {
+      packs.value = next
+      loadedFromServer.value = true
+    }
+  }
+
+  function getSubjectName(code?: string): string {
+    if (!code) return '多学科研学'
+    const found = packs.value.find((p) => p.code === code)
+    return found ? found.name : code
+  }
+
+  function getStageByCode(code?: string): string {
+    if (!code) return '多学段'
+    const found = packs.value.find((p) => p.code === code)
+    return found ? found.stage : '通用'
+  }
+
+  return {
+    packs,
+    activeSubject,
+    activePack,
+    activeLabel,
+    groupedPacks,
+    loadedFromServer,
+    setActiveSubject,
+    setPacks,
+    getSubjectName,
+    getStageByCode
+  }
+})

@@ -106,7 +106,7 @@ async function handleRegister() {
 
 function enterDemo() {
   auth.enterDemoMode()
-  ElMessage.success('已进入离线完整演示模式（含高三一模真题数据与全流程交互）')
+  ElMessage.success('已进入离线完整演示模式（内置高中数学、高中物理与计算机 408 多学科真题档案）')
   router.push('/dashboard')
 }
 
@@ -125,12 +125,12 @@ onMounted(() => {
         </div>
 
         <h1 class="hero-headline">
-          让每一份数学试卷，<br />
+          让每一份课程文档与试卷，<br />
           都成为可溯源的认知诊断档案。
         </h1>
         <p class="hero-lead">
-          融合 OpenCV 脱敏矫正、双栏结构化识别、271 知识点先修链回溯与引用双校验引擎，
-          把红笔错题精准转化为根因诊断与 FSRS 间隔复习闭环。
+          融合 OpenCV 脱敏矫正、双栏结构化识别、可插拔多学科分片知识库与三层引用双校验引擎，
+          横跨初中、高中与大学考研，把错题精准转化为先修根因诊断与 FSRS 间隔复习闭环。
         </p>
 
         <div class="feature-grid">
@@ -224,7 +224,7 @@ onMounted(() => {
         <button type="button" class="demo-entry-btn" @click="enterDemo">
           <div>
             <div class="demo-entry-title">一键进入离线完整演示模式</div>
-            <div class="demo-entry-sub">内置高三一模双栏试卷 · 原图/脱敏对比 · 先修根因图 · FSRS 复习</div>
+            <div class="demo-entry-sub">内置高中数学 / 高中物理 / 计算机 408 多学科试卷 · 先修图 · FSRS 复习</div>
           </div>
           <ArrowRight :size="18" />
         </button>

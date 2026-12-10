@@ -70,7 +70,7 @@ onMounted(async () => {
     <!-- A4 纸面主体（严守朴素黑白、宽松留白规范） -->
     <article v-if="task && analysis" class="a4-sheet">
       <header class="sheet-header">
-        <div class="sheet-org">知阅启思 · 高中数学多模态试卷诊断报告</div>
+        <div class="sheet-org">知阅启思 · {{ task.subjectName || '多学科' }}多模态课程试卷诊断报告</div>
         <h1 class="sheet-title">{{ task.fileName }}</h1>
         <div class="sheet-meta num-tabular">
           <span>任务编号：{{ task.taskNo }}</span>

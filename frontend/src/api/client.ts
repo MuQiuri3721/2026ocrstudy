@@ -11,11 +11,14 @@ import type {
   PrerequisiteGraph,
   QuestionItem,
   ReviewItem,
+  SubjectPack,
   TaskAnalysisBundle,
   TaskStatus,
   UserProfile,
   VariantQuestionItem
 } from '@/types/domain'
+import { SUBJECT_DEMO_OVERVIEWS } from '@/data/multiSubjectDemo'
+import { DEFAULT_SUBJECT_PACKS } from '@/stores/subject'
 import {
   DEMO_ANALYSIS,
   DEMO_CHUNKS,
@@ -90,6 +93,24 @@ function unwrap<T>(resp: { data: ApiResponse<T> }): T {
 }
 
 export const api = {
+  // ---------------- 多学科配置注册表 ----------------
+  async listSubjects(stage?: string): Promise<SubjectPack[]> {
+    if (isDemo()) {
+      const list = stage ? DEFAULT_SUBJECT_PACKS.filter((p) => p.stage === stage) : DEFAULT_SUBJECT_PACKS
+      return structuredClone(list)
+    }
+    try {
+      const raw = unwrap(
+        await http.get<ApiResponse<SubjectPack[]>>('/subjects', {
+          params: stage ? { stage } : undefined
+        })
+      )
+      return Array.isArray(raw) && raw.length ? raw : structuredClone(DEFAULT_SUBJECT_PACKS)
+    } catch {
+      return structuredClone(DEFAULT_SUBJECT_PACKS)
+    }
+  },
+
   // ---------------- F1 认证鉴权 ----------------
   async getCaptcha(): Promise<CaptchaResponse> {
     if (isDemo()) {
@@ -170,22 +191,27 @@ export const api = {
     if (isDemo()) {
       const nextId = Math.max(...demoTasks.map((t) => t.id), 100) + 1
       const nowStr = new Date().toISOString().slice(0, 19).replace('T', ' ')
+      const subCode = payload.subject || 'math_high'
+      const subPack = DEFAULT_SUBJECT_PACKS.find((p) => p.code === subCode)
+      const tplTaskId = subCode === 'physics_high' ? 104 : subCode === 'cs_408' ? 105 : 101
+      const tplQs = DEMO_QUESTIONS[tplTaskId] || DEMO_QUESTIONS[101]
+      const wrongCnt = tplQs.filter((q) => q.markType === 'wrong' || q.markType === 'half').length
       const newTask: ParseTaskItem = {
         id: nextId,
         taskNo: `TSK-${nowStr.slice(0, 10).replace(/-/g, '')}-0${nextId}`,
         traceId: `tr-${Date.now().toString(16)}`,
         fileId: payload.fileId,
-        fileName: payload.fileName || '高中数学模拟测试卷.pdf',
-        subject: payload.subject || 'math_high',
-        subjectName: '高中数学',
+        fileName: payload.fileName || `${subPack?.name || '多学科'}模拟诊断测试卷.png`,
+        subject: subCode,
+        subjectName: subPack?.name || subCode,
         pageRange: payload.pageRange || '1-2',
         status: 'CREATED',
         stage: '任务初始化',
         progress: 8,
         retryCount: 0,
         createdAt: nowStr,
-        questionCount: 6,
-        wrongCount: 5,
+        questionCount: tplQs.length,
+        wrongCount: wrongCnt,
         avgMastery: 0.61,
         pages: [
           {
@@ -201,9 +227,9 @@ export const api = {
         ]
       }
       demoTasks.unshift(newTask)
-      demoQuestions[nextId] = structuredClone(DEMO_QUESTIONS[101]).map((q) => ({ ...q, taskId: nextId }))
-      demoAnalysis[nextId] = { ...structuredClone(DEMO_ANALYSIS[101]), taskId: nextId }
-      demoVariants[nextId] = structuredClone(DEMO_VARIANTS[101]).map((v) => ({ ...v }))
+      demoQuestions[nextId] = structuredClone(tplQs).map((q) => ({ ...q, taskId: nextId }))
+      demoAnalysis[nextId] = { ...structuredClone(DEMO_ANALYSIS[tplTaskId] || DEMO_ANALYSIS[101]), taskId: nextId }
+      demoVariants[nextId] = structuredClone(DEMO_VARIANTS[tplTaskId] || DEMO_VARIANTS[101]).map((v) => ({ ...v }))
 
       // 模拟真实 8 态异步推进（每 1.3s 推进一步，前端 2s 轮询自然可见）
       let stepIdx = 0
@@ -240,14 +266,21 @@ export const api = {
     return adaptLiveTask(raw, payload.fileName)
   },
 
-  async listTasks(status?: string): Promise<ParseTaskItem[]> {
+  async listTasks(status?: string, subject?: string): Promise<ParseTaskItem[]> {
+    const cleanSubject = subject && subject !== 'all' ? subject : undefined
     if (isDemo()) {
-      const list = status && status !== 'ALL' ? demoTasks.filter((t) => t.status === status) : demoTasks
+      let list = status && status !== 'ALL' ? demoTasks.filter((t) => t.status === status) : demoTasks
+      if (cleanSubject) {
+        list = list.filter((t) => t.subject === cleanSubject)
+      }
       return structuredClone(list)
     }
+    const params: Record<string, string> = {}
+    if (status && status !== 'ALL') params.status = status
+    if (cleanSubject) params.subject = cleanSubject
     const data = unwrap(
       await http.get<ApiResponse<Record<string, unknown>[] | { records: Record<string, unknown>[] }>>('/tasks', {
-        params: status && status !== 'ALL' ? { status } : undefined
+        params: Object.keys(params).length ? params : undefined
       })
     )
     const list = Array.isArray(data) ? data : data.records || []
@@ -459,29 +492,53 @@ export const api = {
   },
 
   // ---------------- F12 学情看板 & F14 FSRS 复习 ----------------
-  async getMasteryOverview(): Promise<MasteryOverview> {
+  async getMasteryOverview(subject?: string): Promise<MasteryOverview> {
+    const cleanSubject = subject && subject !== 'all' ? subject : undefined
     if (isDemo()) {
+      if (cleanSubject && SUBJECT_DEMO_OVERVIEWS[cleanSubject]) {
+        const subOv = structuredClone(SUBJECT_DEMO_OVERVIEWS[cleanSubject])
+        subOv.dueReviewCount = demoReviews.filter((r) => r.subject === cleanSubject).length
+        return subOv
+      }
       const ov = structuredClone(DEMO_MASTERY_OVERVIEW)
-      ov.dueReviewCount = demoReviews.length
+      ov.analyzedTasks = demoTasks.length
+      ov.dueReviewCount = cleanSubject
+        ? demoReviews.filter((r) => r.subject === cleanSubject).length
+        : demoReviews.length
       return ov
     }
-    const raw = unwrap(await http.get<ApiResponse<Record<string, unknown>>>('/mastery/overview'))
+    const raw = unwrap(
+      await http.get<ApiResponse<Record<string, unknown>>>('/mastery/overview', {
+        params: cleanSubject ? { subject: cleanSubject } : undefined
+      })
+    )
     return adaptLiveMasteryOverview(raw || {})
   },
 
-  async getMasteryTrend(): Promise<MasteryTrendPoint[]> {
+  async getMasteryTrend(subject?: string): Promise<MasteryTrendPoint[]> {
+    const cleanSubject = subject && subject !== 'all' ? subject : undefined
     if (isDemo()) {
       return structuredClone(DEMO_MASTERY_TREND)
     }
-    const raw = unwrap(await http.get<ApiResponse<Record<string, unknown>[]>>('/mastery/trend'))
+    const raw = unwrap(
+      await http.get<ApiResponse<Record<string, unknown>[]>>('/mastery/trend', {
+        params: cleanSubject ? { subject: cleanSubject } : undefined
+      })
+    )
     return adaptLiveTrend(raw || [])
   },
 
-  async getTodayReviews(): Promise<ReviewItem[]> {
+  async getTodayReviews(subject?: string): Promise<ReviewItem[]> {
+    const cleanSubject = subject && subject !== 'all' ? subject : undefined
     if (isDemo()) {
-      return structuredClone(demoReviews)
+      const list = cleanSubject ? demoReviews.filter((r) => r.subject === cleanSubject) : demoReviews
+      return structuredClone(list)
     }
-    const raw = unwrap(await http.get<ApiResponse<Record<string, unknown>[]>>('/review/today'))
+    const raw = unwrap(
+      await http.get<ApiResponse<Record<string, unknown>[]>>('/review/today', {
+        params: cleanSubject ? { subject: cleanSubject } : undefined
+      })
+    )
     return (raw || []).map(adaptLiveReviewItem)
   },
 

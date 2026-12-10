@@ -1,30 +1,36 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import {
   BarChart3,
   BookMarked,
   Clock3,
   FileUp,
+  Layers,
   LogOut,
   ShieldCheck,
   Sparkles,
   Wifi,
   WifiOff
 } from 'lucide-vue-next'
+import { api } from '@/api/client'
 import { useAuthStore } from '@/stores/auth'
+import { useSubjectStore } from '@/stores/subject'
 import EvalAuditDrawer from '@/components/EvalAuditDrawer.vue'
+import SubjectCatalogDrawer from '@/components/SubjectCatalogDrawer.vue'
 
 const route = useRoute()
 const router = useRouter()
 const auth = useAuthStore()
+const subjectStore = useSubjectStore()
 const auditOpen = ref(false)
+const catalogOpen = ref(false)
 
 const navItems = computed(() => [
   { path: '/dashboard', label: '学情诊断看板', sub: '掌握度与跨次趋势', icon: BarChart3 },
   { path: '/upload', label: '上传与解析', sub: '脱敏矫正 · 8 态队列', icon: FileUp },
   {
-    path: auth.demoMode ? '/task/101' : '/task/latest',
+    path: '/task/latest',
     matchPrefix: '/task/',
     label: '试卷归因台',
     sub: '框选校对 · 先修溯源',
@@ -49,6 +55,14 @@ function handleLogout() {
   auth.logout()
   router.push('/login')
 }
+
+async function syncSubjects() {
+  const list = await api.listSubjects()
+  subjectStore.setPacks(list)
+}
+
+onMounted(syncSubjects)
+watch(() => auth.demoMode, syncSubjects)
 </script>
 
 <template>
@@ -58,8 +72,31 @@ function handleLogout() {
         <div class="brand-seal">知阅</div>
         <div class="brand-text">
           <div class="brand-name">知阅启思</div>
-          <div class="brand-en">ZHIYUE · MATH LAB</div>
+          <div class="brand-en">ZHIYUE · STUDY LAB</div>
         </div>
+      </div>
+
+      <!-- 多学段 × 多学科切换器 -->
+      <div class="subject-switcher">
+        <div class="switcher-head">
+          <span class="switcher-label">当前学科视角</span>
+          <button type="button" class="catalog-link" @click="catalogOpen = true">
+            <Layers :size="11" />知识包 ({{ subjectStore.packs.length }})
+          </button>
+        </div>
+        <select
+          class="subject-select"
+          :value="subjectStore.activeSubject"
+          aria-label="切换学科视角"
+          @change="(e) => subjectStore.setActiveSubject((e.target as HTMLSelectElement).value)"
+        >
+          <option value="all">全学段 · 多学科聚合</option>
+          <optgroup v-for="[stage, items] in subjectStore.groupedPacks" :key="stage" :label="stage">
+            <option v-for="pack in items" :key="pack.code" :value="pack.code">
+              {{ pack.name }}（{{ pack.kpCount }}点）
+            </option>
+          </optgroup>
+        </select>
       </div>
 
       <nav class="nav-list">
@@ -95,7 +132,7 @@ function handleLogout() {
           <div class="user-avatar">{{ (auth.profile?.nickname || '学').slice(0, 1) }}</div>
           <div class="user-info">
             <div class="user-name">{{ auth.profile?.nickname || '演示学生' }}</div>
-            <div class="user-meta">高中数学 · user_id 隔离</div>
+            <div class="user-meta">{{ subjectStore.activeLabel }} · 隔离库</div>
           </div>
           <button type="button" class="logout-btn" title="退出登录" @click="handleLogout">
             <LogOut :size="15" />
@@ -105,10 +142,11 @@ function handleLogout() {
     </aside>
 
     <main class="main-canvas">
-      <router-view :key="auth.demoMode ? 'demo' : 'live'" />
+      <router-view :key="`${auth.demoMode ? 'demo' : 'live'}-${subjectStore.activeSubject}`" />
     </main>
 
     <EvalAuditDrawer v-model="auditOpen" />
+    <SubjectCatalogDrawer v-model="catalogOpen" />
   </div>
 </template>
 
@@ -120,13 +158,13 @@ function handleLogout() {
 }
 
 .sidebar {
-  width: 248px;
+  width: 256px;
   flex-shrink: 0;
   background: var(--bg-sidebar);
   color: var(--ink-inverse);
   display: flex;
   flex-direction: column;
-  padding: 22px 14px 18px;
+  padding: 20px 14px 16px;
   position: sticky;
   top: 0;
   height: 100vh;
@@ -137,10 +175,10 @@ function handleLogout() {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 4px 10px 20px;
+  padding: 2px 10px 16px;
   cursor: pointer;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .brand-seal {
@@ -174,6 +212,68 @@ function handleLogout() {
   letter-spacing: 0.14em;
   color: rgba(248, 247, 244, 0.5);
   margin-top: 2px;
+}
+
+.subject-switcher {
+  padding: 10px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.switcher-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 7px;
+}
+
+.switcher-label {
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: rgba(248, 247, 244, 0.52);
+}
+
+.catalog-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: transparent;
+  color: #93C5FD;
+  font-size: 11px;
+  cursor: pointer;
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
+.catalog-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+}
+
+.subject-select {
+  width: 100%;
+  padding: 7px 9px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #1F2B3C;
+  color: #F8F7F4;
+  font-size: 12px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  outline: none;
+}
+
+.subject-select:focus {
+  border-color: rgba(147, 197, 253, 0.7);
+}
+
+.subject-select option,
+.subject-select optgroup {
+  background: #161F2C;
+  color: #F8F7F4;
 }
 
 .nav-group-label {
@@ -238,8 +338,8 @@ function handleLogout() {
 .sidebar-bottom {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding-top: 14px;
+  gap: 8px;
+  padding-top: 12px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -329,6 +429,9 @@ function handleLogout() {
 .user-meta {
   font-size: 11px;
   color: rgba(248, 247, 244, 0.48);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .logout-btn {

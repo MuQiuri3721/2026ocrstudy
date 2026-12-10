@@ -10,8 +10,18 @@ import type {
   VariantQuestionItem
 } from '@/types/domain'
 import { DEMO_PAPER_PROCESSED_SVG, DEMO_PAPER_RAW_SVG } from './demoPaperSvg'
+import {
+  EXTRA_DEMO_ANALYSIS,
+  EXTRA_DEMO_CHUNKS,
+  EXTRA_DEMO_PREREQ_GRAPHS,
+  EXTRA_DEMO_QUESTIONS,
+  EXTRA_DEMO_REVIEWS,
+  EXTRA_DEMO_TASKS,
+  EXTRA_DEMO_VARIANTS
+} from './multiSubjectDemo'
 
 export const DEMO_CHUNKS: Record<string, KnowledgeChunkDetail> = {
+  ...EXTRA_DEMO_CHUNKS,
   'CHK-0104': {
     chunkCode: 'CHK-0104',
     kpCode: 'KP-DRV-03',
@@ -81,6 +91,7 @@ export const DEMO_CHUNKS: Record<string, KnowledgeChunkDetail> = {
 }
 
 export const DEMO_TASKS: ParseTaskItem[] = [
+  ...EXTRA_DEMO_TASKS,
   {
     id: 101,
     taskNo: 'TSK-20261210-0101',
@@ -182,6 +193,7 @@ export const DEMO_TASKS: ParseTaskItem[] = [
 ]
 
 export const DEMO_QUESTIONS: Record<number, QuestionItem[]> = {
+  ...EXTRA_DEMO_QUESTIONS,
   101: [
     {
       id: 201,
@@ -321,6 +333,7 @@ export const DEMO_QUESTIONS: Record<number, QuestionItem[]> = {
 }
 
 export const DEMO_ANALYSIS: Record<number, TaskAnalysisBundle> = {
+  ...EXTRA_DEMO_ANALYSIS,
   101: {
     taskId: 101,
     summary:
@@ -483,6 +496,7 @@ export const DEMO_ANALYSIS: Record<number, TaskAnalysisBundle> = {
 }
 
 export const DEMO_VARIANTS: Record<number, VariantQuestionItem[]> = {
+  ...EXTRA_DEMO_VARIANTS,
   101: [
     {
       id: 301,
@@ -610,6 +624,8 @@ export const DEMO_REVIEWS: ReviewItem[] = [
     questionId: 205,
     taskId: 101,
     taskTitle: '2026届高三数学阶段性诊断测试（一）',
+    subject: 'math_high',
+    subjectName: '高中数学',
     qid: '第 5 题 (2)',
     kpCode: 'KP-DRV-07',
     kpName: '含参导数极值点与正根约束',
@@ -630,6 +646,8 @@ export const DEMO_REVIEWS: ReviewItem[] = [
     questionId: 202,
     taskId: 101,
     taskTitle: '2026届高三数学阶段性诊断测试（一）',
+    subject: 'math_high',
+    subjectName: '高中数学',
     qid: '第 2 题',
     kpCode: 'KP-DRV-03',
     kpName: '乘积函数的求导法则',
@@ -650,6 +668,8 @@ export const DEMO_REVIEWS: ReviewItem[] = [
     questionId: 206,
     taskId: 101,
     taskTitle: '2026届高三数学阶段性诊断测试（一）',
+    subject: 'math_high',
+    subjectName: '高中数学',
     qid: '第 6 题',
     kpCode: 'KP-CON-05',
     kpName: '椭圆焦点弦长与斜率分类',
@@ -670,6 +690,8 @@ export const DEMO_REVIEWS: ReviewItem[] = [
     questionId: 204,
     taskId: 101,
     taskTitle: '2026届高三数学阶段性诊断测试（一）',
+    subject: 'math_high',
+    subjectName: '高中数学',
     qid: '第 4 题',
     kpCode: 'KP-TRG-06',
     kpName: '三角函数配角与恒等变换',
@@ -684,10 +706,12 @@ export const DEMO_REVIEWS: ReviewItem[] = [
     reps: 1,
     lapses: 0,
     citations: ['CHK-0315']
-  }
+  },
+  ...EXTRA_DEMO_REVIEWS
 ]
 
 export const DEMO_PREREQ_GRAPHS: Record<string, PrerequisiteGraph> = {
+  ...EXTRA_DEMO_PREREQ_GRAPHS,
   'KP-DRV-07': {
     targetCode: 'KP-DRV-07',
     nodes: [

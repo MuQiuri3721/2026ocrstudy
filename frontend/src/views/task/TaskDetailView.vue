@@ -17,6 +17,7 @@ import {
 import { api } from '@/api/client'
 import type { ParseTaskItem, QuestionItem, TaskAnalysisBundle, VariantQuestionItem } from '@/types/domain'
 import { triggerMarkdownDownload } from '@/utils/markdownExport'
+import { useSubjectStore } from '@/stores/subject'
 import ImageBboxViewer from '@/components/ImageBboxViewer.vue'
 import MathText from '@/components/MathText.vue'
 import PrerequisiteGraph from '@/components/PrerequisiteGraph.vue'
@@ -25,6 +26,7 @@ import QuestionReviewDrawer from '@/components/QuestionReviewDrawer.vue'
 
 const route = useRoute()
 const router = useRouter()
+const subjectStore = useSubjectStore()
 
 const loading = ref(true)
 const reanalyzing = ref(false)
@@ -142,6 +144,9 @@ const scoreSummary = computed(() => {
 
 async function resolveFallbackTaskId(): Promise<number | null> {
   try {
+    const scoped = await api.listTasks(undefined, subjectStore.activeSubject)
+    const preferredScoped = scoped.find((t) => t.status === 'SUCCEEDED') || scoped[0]
+    if (preferredScoped) return preferredScoped.id
     const list = await api.listTasks()
     const preferred = list.find((t) => t.status === 'SUCCEEDED') || list[0]
     return preferred ? preferred.id : null
@@ -271,7 +276,7 @@ onBeforeUnmount(() => {
     <header v-if="task" class="page-header">
       <div>
         <div class="page-header__eyebrow num-tabular">
-          {{ task.taskNo }} · TRACE {{ task.traceId }} · {{ analysis?.model || 'DeepSeek Guard' }}
+          {{ task.subjectName || subjectStore.getSubjectName(task.subject) }} · {{ task.taskNo }} · TRACE {{ task.traceId }} · {{ analysis?.model || 'DeepSeek Guard' }}
         </div>
         <h1 class="page-header__title">{{ task.fileName }}</h1>
         <p class="page-header__subtitle">{{ analysis?.summary }}</p>

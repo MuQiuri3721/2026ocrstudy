@@ -1,0 +1,6102 @@
+{
+  "subject": "science_primary",
+  "version": "cn-math-taxonomy-v2026.11.27",
+  "source": "cn-math",
+  "stage": "primary",
+  "category": "K12",
+  "sourceLicense": "CC BY-NC 4.0（cn-math-taxonomy，比赛阶段署名使用）",
+  "points": [
+    {
+      "code": "cns_p001",
+      "name": "我们知道的植物",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级上册 第1单元 周围的植物",
+      "curriculum_ref": "css-2022:1.SM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [],
+      "description": "说出身边见过的植物，知道植物是有生命的。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪一个是植物？",
+        "answer": "小草"
+      },
+      "root_reason": "一年级科学从观察身边的植物开始，前面没有更早的小学科学知识点。"
+    },
+    {
+      "code": "cns_p002",
+      "name": "观察植物",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级上册 第1单元 周围的植物",
+      "curriculum_ref": "css-2022:1.SM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p001"
+      ],
+      "description": "用眼看、用手摸、用鼻闻观察一棵植物，说出它的根、茎、叶等部分。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "植物长在土里的部分通常叫什么？",
+        "answer": "根"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p003",
+      "name": "植物长在哪里",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级上册 第1单元 周围的植物",
+      "curriculum_ref": "css-2022:1.SM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p002"
+      ],
+      "description": "知道植物生活在陆地、水中等不同地方，不同的地方有不同的植物。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "荷花通常长在哪里？",
+        "answer": "池塘里"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p004",
+      "name": "给植物画张「像」",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级上册 第1单元 周围的植物",
+      "curriculum_ref": "css-2022:1.SM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p003"
+      ],
+      "description": "按从下到上的顺序观察并画出植物的根、茎、叶、花。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "给植物画像时，先要做什么？",
+        "answer": "仔细观察植物"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p005",
+      "name": "植物的变化",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级上册 第1单元 周围的植物",
+      "curriculum_ref": "css-2022:1.SM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p004"
+      ],
+      "description": "知道植物会长高、长出新叶、开花结果，不同季节样子会变。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "一棵小树苗过了几年，通常会怎样？",
+        "answer": "长高长大"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p006",
+      "name": "校园里的植物",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级上册 第1单元 周围的植物",
+      "curriculum_ref": "css-2022:1.SM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p005"
+      ],
+      "description": "调查校园里的植物，说出它们的名称和特点，爱护花草。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "在校园里看到漂亮的花，应该怎么做？",
+        "answer": "只看不摘"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p008",
+      "name": "我们的身体",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级上册 第2单元 我们自己",
+      "curriculum_ref": "css-2022:1.SM.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p006"
+      ],
+      "description": "说出头、颈、躯干、四肢等身体部位。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "我们用什么走路？",
+        "answer": "腿和脚"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p009",
+      "name": "发现生长",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级上册 第2单元 我们自己",
+      "curriculum_ref": "css-2022:1.SM.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p008"
+      ],
+      "description": "通过比较身高、衣服、照片，知道自己在长大。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "和刚出生时比，我们现在怎么样？",
+        "answer": "长高长大了"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p010",
+      "name": "游戏中的观察",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级上册 第2单元 我们自己",
+      "curriculum_ref": "css-2022:1.SM.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p009"
+      ],
+      "description": "在游戏中用眼睛观察，知道眼睛能看颜色、形状和动作。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "我们用什么看东西？",
+        "answer": "眼睛"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p011",
+      "name": "气味告诉我们",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级上册 第2单元 我们自己",
+      "curriculum_ref": "css-2022:1.SM.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p010"
+      ],
+      "description": "用鼻子闻气味，学会安全闻气味的方法。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "我们用什么闻气味？",
+        "answer": "鼻子"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p012",
+      "name": "通过感官来发现",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级上册 第2单元 我们自己",
+      "curriculum_ref": "css-2022:1.SM.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p010",
+        "cns_p011"
+      ],
+      "description": "知道眼、耳、鼻、舌、皮肤五种感官，能综合使用感官认识物体。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "用舌头可以知道食物的什么？",
+        "answer": "味道"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p013",
+      "name": "观察与比较",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级上册 第2单元 我们自己",
+      "curriculum_ref": "css-2022:1.SM.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p012"
+      ],
+      "description": "用感官比较两个物体的相同和不同。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "比较两个苹果，下面哪一项是在比大小？",
+        "answer": "哪个苹果更大"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p014",
+      "name": "做个「时间胶囊」",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级上册 第2单元 我们自己",
+      "curriculum_ref": "css-2022:1.SM.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p013"
+      ],
+      "description": "把自己现在的记录装进时间胶囊，以后比较自己的变化。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "「时间胶囊」主要用来做什么？",
+        "answer": "留下现在的记录，以后比较变化"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p015",
+      "name": "保护我们的感官",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级上册 第2单元 我们自己",
+      "curriculum_ref": "css-2022:1.SM.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p012"
+      ],
+      "description": "知道感官的重要，学会保护眼睛、耳朵等感官。官方目录无同名独立课，作为单元内概念保留。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "看书时，眼睛和书本之间大约应保持多远？",
+        "answer": "约一尺（30 厘米左右）"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p016",
+      "name": "观察物体的特征",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级下册 第1单元 身边的物体",
+      "curriculum_ref": "css-2022:1.WZ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p014"
+      ],
+      "description": "用多种感官观察物体的颜色、形状、大小、软硬等特征。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪一项是物体的特征？",
+        "answer": "颜色是红的"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p017",
+      "name": "给物体分类",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级下册 第1单元 身边的物体",
+      "curriculum_ref": "css-2022:1.WZ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p016"
+      ],
+      "description": "按一个标准（颜色、形状、材料等）给物体分类。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "把积木按颜色分类，红色的应该放在一起，这是按什么分？",
+        "answer": "颜色"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p018",
+      "name": "比较物体的轻重",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级下册 第1单元 身边的物体",
+      "curriculum_ref": "css-2022:1.WZ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p017"
+      ],
+      "description": "用掂一掂、简易天平比较物体的轻重。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "如图，用天平比较两样东西的轻重，往下沉的一边物体怎样？",
+        "answer": "更重"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p019",
+      "name": "认识物体的形状",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级下册 第1单元 身边的物体",
+      "curriculum_ref": "css-2022:1.WZ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p018"
+      ],
+      "description": "认识球形、长方体、正方体、圆柱等物体的形状，知道形状与滚动、堆放的关系。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "足球是什么形状？",
+        "answer": "球形"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p020",
+      "name": "观察一杯水",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级下册 第1单元 身边的物体",
+      "curriculum_ref": "css-2022:1.WZ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p019"
+      ],
+      "description": "观察水是无色、透明、没有气味、会流动的液体。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "干净的水是什么颜色的？",
+        "answer": "无色"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p021",
+      "name": "哪个流动得快",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级下册 第1单元 身边的物体",
+      "curriculum_ref": "css-2022:1.WZ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p020"
+      ],
+      "description": "比较水、油、蜂蜜等液体流动的快慢。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "水、食用油、蜂蜜中，哪个流动得最快？",
+        "answer": "水"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p022",
+      "name": "它们去哪里了",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级下册 第1单元 身边的物体",
+      "curriculum_ref": "css-2022:1.WZ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p021",
+        "cns_p020"
+      ],
+      "description": "观察盐、糖等在水中消失（溶解），沙子不溶解。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "把一勺白糖放进水里搅一搅，过一会儿糖怎样了？",
+        "answer": "看不见了，溶解在水里"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p024",
+      "name": "我们周围的动物",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级下册 第2单元 常见的动物",
+      "curriculum_ref": "css-2022:1.SM.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p022"
+      ],
+      "description": "说出身边常见的动物，知道动物是有生命的。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪一个是动物？",
+        "answer": "蚂蚁"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p025",
+      "name": "观察一种动物",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级下册 第2单元 常见的动物",
+      "curriculum_ref": "css-2022:1.SM.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p024"
+      ],
+      "description": "用放大镜等方法观察蜗牛，说出它的身体特征。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "蜗牛背上硬硬的是什么？",
+        "answer": "壳"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p026",
+      "name": "给蜗牛建个「家」",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级下册 第2单元 常见的动物",
+      "curriculum_ref": "css-2022:1.SM.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p025"
+      ],
+      "description": "根据蜗牛的生活需要为它布置饲养盒。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "给蜗牛建家，盒子里应该放什么？",
+        "answer": "湿润的泥土和新鲜菜叶"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p027",
+      "name": "水中的动物",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级下册 第2单元 常见的动物",
+      "curriculum_ref": "css-2022:1.SM.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p026"
+      ],
+      "description": "认识鱼等水中动物，知道它们适应水中生活的特点。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "鱼在水里用什么呼吸？",
+        "answer": "鳃"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p028",
+      "name": "它们吃什么",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级下册 第2单元 常见的动物",
+      "curriculum_ref": "css-2022:1.SM.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p027",
+        "cns_p024"
+      ],
+      "description": "知道不同动物吃不同的食物：吃植物、吃动物或都吃。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "兔子最喜欢吃什么？",
+        "answer": "青草和萝卜"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p030",
+      "name": "动物联欢会",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级下册 第2单元 常见的动物",
+      "curriculum_ref": "css-2022:1.SM.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p028"
+      ],
+      "description": "班级开展模拟动物的联欢会，每名同学扮演一种动物参加。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "班级要开一次模拟动物的联欢会，每名同学的任务是什么？",
+        "answer": "扮演一种动物去参加"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p031",
+      "name": "动物的「家」",
+      "module": "技术与工程",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级上册 第1单元 造房子",
+      "curriculum_ref": "css-2022:1.JG.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p030"
+      ],
+      "description": "认识鸟巢、蜂巢、蚁穴等动物的家，知道家能遮风挡雨、保护后代。",
+      "mastery_criteria": [
+        "能说出工具、结构或作品要解决的问题",
+        "能按设计、制作、测试、改进的顺序完成任务"
+      ],
+      "diagnostic_question": {
+        "question": "小鸟的家通常叫什么？",
+        "answer": "鸟巢"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p032",
+      "name": "我们的家",
+      "module": "技术与工程",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级上册 第1单元 造房子",
+      "curriculum_ref": "css-2022:1.JG.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p031"
+      ],
+      "description": "观察家里房子的结构和功能，知道房子有屋顶、墙、门窗等。",
+      "mastery_criteria": [
+        "能说出工具、结构或作品要解决的问题",
+        "能按设计、制作、测试、改进的顺序完成任务"
+      ],
+      "diagnostic_question": {
+        "question": "房子上能挡雨的部分是哪里？",
+        "answer": "屋顶"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p033",
+      "name": "家里的物品",
+      "module": "技术与工程",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级上册 第1单元 造房子",
+      "curriculum_ref": "css-2022:1.JG.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p032"
+      ],
+      "description": "说出家里物品的材料与用途，知道材料要适合用途。",
+      "mastery_criteria": [
+        "能说出工具、结构或作品要解决的问题",
+        "能按设计、制作、测试、改进的顺序完成任务"
+      ],
+      "diagnostic_question": {
+        "question": "菜刀的刀刃通常用什么材料做？",
+        "answer": "钢铁"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p034",
+      "name": "设计小房子",
+      "module": "技术与工程",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级上册 第1单元 造房子",
+      "curriculum_ref": "css-2022:1.JG.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p033"
+      ],
+      "description": "明确小房子要满足的要求，画设计图并选择材料。",
+      "mastery_criteria": [
+        "能说出工具、结构或作品要解决的问题",
+        "能按设计、制作、测试、改进的顺序完成任务"
+      ],
+      "diagnostic_question": {
+        "question": "设计小房子时，第一步应该做什么？",
+        "answer": "想清楚房子要满足哪些要求"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p035",
+      "name": "建造小房子",
+      "module": "技术与工程",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级上册 第1单元 造房子",
+      "curriculum_ref": "css-2022:1.JG.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p034"
+      ],
+      "description": "按设计图选择材料、分工合作建造小房子；墙站不稳时，知道用三角形支撑让结构更牢固。",
+      "mastery_criteria": [
+        "能说出工具、结构或作品要解决的问题",
+        "能按设计、制作、测试、改进的顺序完成任务"
+      ],
+      "diagnostic_question": {
+        "question": "建造小房子时，使用剪刀要注意什么？",
+        "answer": "刀口不对着人"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p036",
+      "name": "「小房子」展示会",
+      "module": "技术与工程",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级上册 第1单元 造房子",
+      "curriculum_ref": "css-2022:1.JG.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p035"
+      ],
+      "description": "介绍并评价小房子，提出改进意见。",
+      "mastery_criteria": [
+        "能说出工具、结构或作品要解决的问题",
+        "能按设计、制作、测试、改进的顺序完成任务"
+      ],
+      "diagnostic_question": {
+        "question": "展示小房子时，应该介绍什么？",
+        "answer": "设计想法、材料和特点"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p038",
+      "name": "地球家园有什么",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级上册 第2单元 地球家园",
+      "curriculum_ref": "css-2022:1.DQ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p036"
+      ],
+      "description": "知道地球上有水、空气、土壤、岩石、植物和动物。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪一样不是地球上自然就有的？",
+        "answer": "电视机"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p039",
+      "name": "我们的校园",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级上册 第2单元 地球家园",
+      "curriculum_ref": "css-2022:1.DQ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p038"
+      ],
+      "description": "观察校园里的自然物和人造物，绘制简单的校园地图。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "校园里的下面哪一样是自然物？",
+        "answer": "大树"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p040",
+      "name": "我们周围的空气",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级上册 第2单元 地球家园",
+      "curriculum_ref": "css-2022:1.DQ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p039"
+      ],
+      "description": "知道空气看不见、摸不着，但到处都有，流动形成风。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "空气是什么颜色的？",
+        "answer": "无色透明"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p041",
+      "name": "不同的天气",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级上册 第2单元 地球家园",
+      "curriculum_ref": "css-2022:1.DQ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p040"
+      ],
+      "description": "认识晴、阴、雨、雪、风等天气，用符号记录天气。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "天空中没有云或云很少，阳光明亮，这是什么天气？",
+        "answer": "晴天"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p042",
+      "name": "不同的季节",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级上册 第2单元 地球家园",
+      "curriculum_ref": "css-2022:1.DQ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p041"
+      ],
+      "description": "知道一年有春、夏、秋、冬四季，说出各季节的特点。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "一年有几个季节？",
+        "answer": "四个"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p043",
+      "name": "太阳与白天",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级上册 第2单元 地球家园",
+      "curriculum_ref": "css-2022:1.DQ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p042",
+        "cns_p038"
+      ],
+      "description": "知道太阳东升西落，太阳给我们带来光和热。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "早上，太阳从哪个方向升起？",
+        "answer": "东方"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p044",
+      "name": "夜晚的月亮",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级上册 第2单元 地球家园",
+      "curriculum_ref": "css-2022:1.DQ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p043"
+      ],
+      "description": "观察月亮的形状会变化，知道月亮本身不发光。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "我们常在什么时候看到月亮？",
+        "answer": "夜晚"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p045",
+      "name": "记录天气日历",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级上册 第2单元 地球家园",
+      "curriculum_ref": "css-2022:1.DQ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p041"
+      ],
+      "description": "用符号连续记录天气，从记录中发现天气变化。官方目录无同名独立课，作为单元内概念保留。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "记录天气时，太阳符号表示什么天气？",
+        "answer": "晴天"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p046",
+      "name": "恐龙的故事",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级下册 第1单元 探秘恐龙",
+      "curriculum_ref": "css-2022:1.SM.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p044"
+      ],
+      "description": "知道恐龙曾生活在很久以前的地球上，现在已经灭绝。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "恐龙现在还生活在地球上吗？",
+        "answer": "没有，早已灭绝"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p047",
+      "name": "挖掘恐龙「化石」",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级下册 第1单元 探秘恐龙",
+      "curriculum_ref": "css-2022:1.SM.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p046"
+      ],
+      "description": "模拟挖掘化石，知道挖掘时要小心、按顺序、做记录；知道化石是古代生物的遗体被泥沙掩埋，在岩石里经过很长时间保存下来形成的。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "古代生物的遗体被泥沙掩埋，在岩石里经过非常漫长的时间，可能变成什么？",
+        "answer": "化石"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p048",
+      "name": "测量恐龙「化石」",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级下册 第1单元 探秘恐龙",
+      "curriculum_ref": "css-2022:1.SM.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p047"
+      ],
+      "description": "用尺子测量化石的长度，正确读数并记录单位。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "测量化石的长度，用什么工具？",
+        "answer": "尺子"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p049",
+      "name": "拼接恐龙「化石」",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级下册 第1单元 探秘恐龙",
+      "curriculum_ref": "css-2022:1.SM.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p048"
+      ],
+      "description": "根据骨骼形状和位置拼出恐龙骨架。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "拼接恐龙骨架时，最大的头骨应该放在哪里？",
+        "answer": "身体的最前端"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p050",
+      "name": "复原恐龙",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级下册 第1单元 探秘恐龙",
+      "curriculum_ref": "css-2022:1.SM.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p049"
+      ],
+      "description": "根据化石推测恐龙的样子、食物和生活。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "恐龙的牙齿又尖又像刀，它最可能吃什么？",
+        "answer": "肉"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p051",
+      "name": "制作恐龙模型",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级下册 第1单元 探秘恐龙",
+      "curriculum_ref": "css-2022:1.SM.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p050"
+      ],
+      "description": "用黏土等材料按复原想法制作恐龙模型。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "制作恐龙模型，下面哪种材料最方便捏出形状？",
+        "answer": "黏土"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p052",
+      "name": "我们的恐龙公园",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级下册 第1单元 探秘恐龙",
+      "curriculum_ref": "css-2022:1.SM.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p051"
+      ],
+      "description": "布置恐龙公园，介绍恐龙生活的环境。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "布置恐龙公园，吃植物的恐龙旁边应该摆放什么？",
+        "answer": "高大的蕨类和树木"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p054",
+      "name": "磁铁能吸引什么",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级下册 第2单元 玩磁铁",
+      "curriculum_ref": "css-2022:1.WZ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p052"
+      ],
+      "description": "知道磁铁能吸引铁制物品，不能吸引木头、塑料、纸等。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "磁铁能吸起下面哪个物品？",
+        "answer": "铁回形针"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p055",
+      "name": "比较力量的大小",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级下册 第2单元 玩磁铁",
+      "curriculum_ref": "css-2022:1.WZ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p054"
+      ],
+      "description": "比较磁铁不同部位的磁力，知道两端磁力最强。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "条形磁铁哪里吸住的回形针最多？",
+        "answer": "两端"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p059",
+      "name": "让小车动起来",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级下册 第2单元 玩磁铁",
+      "curriculum_ref": "css-2022:1.WZ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p055"
+      ],
+      "description": "想出多种方法让铁架四轮小车运动起来，认识拉力和推力；再用磁铁隔着一段距离、不接触小车就让它动起来，知道磁铁离得越近吸引力越大。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "让一辆铁架四轮小车运动起来，方法是怎样的？",
+        "answer": "有很多种"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p056",
+      "name": "隔物吸铁",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级下册 第2单元 玩磁铁",
+      "curriculum_ref": "css-2022:1.WZ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p059"
+      ],
+      "description": "知道磁力能隔着纸、塑料、水等物体吸引铁。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "隔着一张纸，磁铁还能吸住回形针吗？",
+        "answer": "能"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p057",
+      "name": "设计钓鱼玩具",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级下册 第2单元 玩磁铁",
+      "curriculum_ref": "css-2022:1.WZ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p056"
+      ],
+      "description": "利用磁铁吸铁设计并制作钓鱼玩具，比一比谁钓得多。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "磁铁钓鱼玩具里，「小鱼」上要装什么？",
+        "answer": "回形针"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p223",
+      "name": "我们来钓鱼",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级下册 第2单元 玩磁铁",
+      "curriculum_ref": "css-2022:1.WZ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p057"
+      ],
+      "description": "用设计好的钓鱼玩具来钓鱼。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "「我们来钓鱼」这项活动，用的玩具主要靠什么把「鱼」钓起来？",
+        "answer": "磁铁吸住鱼身上的铁"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p061",
+      "name": "我们关心天气",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级上册 第1单元 天气",
+      "curriculum_ref": "css-2022:2.DQ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p223",
+        "cns_p041"
+      ],
+      "description": "知道描述天气要看气温、降水、风、云量等，天气与生活密切相关。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪一项是在描述天气？",
+        "answer": "今天多云，有小雨"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p062",
+      "name": "认识气温计",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级上册 第1单元 天气",
+      "curriculum_ref": "css-2022:2.DQ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p061"
+      ],
+      "description": "认识气温计的结构和刻度，会正确读数。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "气温计的单位「℃」读作什么？",
+        "answer": "摄氏度"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p063",
+      "name": "测量气温",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级上册 第1单元 天气",
+      "curriculum_ref": "css-2022:2.DQ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p062"
+      ],
+      "description": "知道在室外阴凉通风处、离地约 1.5 米测量气温。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "测量气温时，气温计应放在哪里？",
+        "answer": "室外阴凉通风的地方"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p064",
+      "name": "测量降水量",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级上册 第1单元 天气",
+      "curriculum_ref": "css-2022:2.DQ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p063"
+      ],
+      "description": "用雨量器测量降水量，单位是毫米。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "测量降水量用什么工具？",
+        "answer": "雨量器"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p065",
+      "name": "观测风",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级上册 第1单元 天气",
+      "curriculum_ref": "css-2022:2.DQ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p064",
+        "cns_p040"
+      ],
+      "description": "用风向标测风向，根据现象判断风力大小。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "风向标的箭头指向哪里？",
+        "answer": "风吹来的方向"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p069",
+      "name": "观察云",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级上册 第1单元 天气",
+      "curriculum_ref": "css-2022:2.DQ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p065"
+      ],
+      "description": "观察、记录云量，根据云量了解天气；观察云时不能直视太阳。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "天空中云量很少，一般是什么天气？",
+        "answer": "晴天"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p066",
+      "name": "天气预报",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级上册 第1单元 天气",
+      "curriculum_ref": "css-2022:2.DQ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p069",
+        "cns_p063"
+      ],
+      "description": "看懂天气预报里的天气符号，会读最高气温、最低气温和温差。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "天气预报里，一朵云下面画着雨点的符号表示什么？",
+        "answer": "雨"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p261",
+      "name": "天气的影响",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级上册 第1单元 天气",
+      "curriculum_ref": "css-2022:2.DQ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p066"
+      ],
+      "description": "知道天气会影响出行和动植物，例如危险天气让出行更不安全，干旱会让农作物缺水。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪种天气对出行最危险？",
+        "answer": "大雾、暴雨或冰冻"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p067",
+      "name": "水到哪里去了",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级上册 第2单元 水",
+      "curriculum_ref": "css-2022:2.WZ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p261"
+      ],
+      "description": "知道水会蒸发成水蒸气，温度高、通风、面积大时蒸发更快。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "湿衣服晾干后，水到哪里去了？",
+        "answer": "变成水蒸气跑到空气中"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p068",
+      "name": "水珠从哪里来",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级上册 第2单元 水",
+      "curriculum_ref": "css-2022:2.WZ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p067"
+      ],
+      "description": "知道水蒸气遇冷凝结成小水珠。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "从冰箱拿出的冷饮瓶外壁出现小水珠，水珠从哪里来？",
+        "answer": "空气中的水蒸气遇冷凝结"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p070",
+      "name": "水沸腾了",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级上册 第2单元 水",
+      "curriculum_ref": "css-2022:2.WZ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p068",
+        "cns_p062"
+      ],
+      "description": "观察水加热到沸腾的现象，知道标准气压下水的沸点约 100℃。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "在通常情况下，水沸腾时的温度约是多少？",
+        "answer": "100℃"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p071",
+      "name": "水结冰了",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级上册 第2单元 水",
+      "curriculum_ref": "css-2022:2.WZ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p070"
+      ],
+      "description": "知道水在 0℃ 时开始结冰，结冰后体积变大。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "水在多少摄氏度开始结冰？",
+        "answer": "0℃"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p072",
+      "name": "冰熔化了",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级上册 第2单元 水",
+      "curriculum_ref": "css-2022:2.WZ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p071"
+      ],
+      "description": "知道冰吸热后熔化成水，温度越高熔化越快。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "冰变成水的过程叫什么？",
+        "answer": "熔化"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p073",
+      "name": "水能溶解多少物质",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级上册 第2单元 水",
+      "curriculum_ref": "css-2022:2.WZ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p072",
+        "cns_p022"
+      ],
+      "description": "知道一定量的水溶解物质的量是有限的，不同物质溶解能力不同。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "在一杯水里不停加盐并搅拌，最后会怎样？",
+        "answer": "盐溶解不了，沉在杯底"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p074",
+      "name": "加快溶解",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级上册 第2单元 水",
+      "curriculum_ref": "css-2022:2.WZ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p073"
+      ],
+      "description": "知道搅拌、加热、把颗粒弄碎能加快溶解。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪种方法能让糖溶解得更快？",
+        "answer": "用勺子搅拌"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p075",
+      "name": "用水分离",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级上册 第2单元 水",
+      "curriculum_ref": "css-2022:2.WZ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p074",
+        "cns_p073",
+        "cns_p067"
+      ],
+      "description": "用溶解、过滤、蒸发等方法分离混合物。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "把沙子和盐的混合物分开，第一步应该做什么？",
+        "answer": "倒入水中让盐溶解"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p076",
+      "name": "运动和位置",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级上册 第3单元 物体的运动",
+      "curriculum_ref": "css-2022:2.WZ.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p075"
+      ],
+      "description": "知道用参照物、方向和距离描述物体的位置和运动。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "描述一个物体的位置，需要先选定什么？",
+        "answer": "参照物"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p077",
+      "name": "各种各样的运动",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级上册 第3单元 物体的运动",
+      "curriculum_ref": "css-2022:2.WZ.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p076"
+      ],
+      "description": "认识移动、转动、摆动、振动、滚动等运动形式。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "电风扇叶片的运动方式是什么？",
+        "answer": "转动"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p078",
+      "name": "直线运动和曲线运动",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级上册 第3单元 物体的运动",
+      "curriculum_ref": "css-2022:2.WZ.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p077"
+      ],
+      "description": "按运动路线区分直线运动和曲线运动。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "从高处自由落下的苹果，运动路线是怎样的？",
+        "answer": "直线"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p079",
+      "name": "相同距离比快慢",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级上册 第3单元 物体的运动",
+      "curriculum_ref": "css-2022:2.WZ.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p078",
+        "cns_p076"
+      ],
+      "description": "在距离相同的情况下，用所用时间比较运动的快慢，用时少的更快。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "跑 50 米，小明用 9 秒，小红用 10 秒，谁跑得快？",
+        "answer": "小明"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p262",
+      "name": "相同时间比快慢",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级上册 第3单元 物体的运动",
+      "curriculum_ref": "css-2022:2.WZ.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p079"
+      ],
+      "description": "在时间相同的情况下，用通过的距离比较运动的快慢，距离远的更快。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "都跑 1 分钟，甲跑了 200 米，乙跑了 180 米，谁快？",
+        "answer": "甲"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p080",
+      "name": "运动和能量",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级上册 第3单元 物体的运动",
+      "curriculum_ref": "css-2022:2.WZ.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p262"
+      ],
+      "description": "知道运动的物体具有能量，能量可以转化。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪个物体具有运动的能量？",
+        "answer": "滚动的皮球"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p081",
+      "name": "设计和制作“过山车”",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级上册 第3单元 物体的运动",
+      "curriculum_ref": "css-2022:2.WZ.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p080"
+      ],
+      "description": "设计并制作纸槽等材料的过山车轨道，让小球从足够高的起点跑完全程。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "纸过山车里的小钢珠，开始时要放在哪里才能跑完全程？",
+        "answer": "轨道最高处"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p263",
+      "name": "测试“过山车”",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级上册 第3单元 物体的运动",
+      "curriculum_ref": "css-2022:2.WZ.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p081"
+      ],
+      "description": "测试做好的过山车：相同条件下多测几次，并根据小球停下或飞出的情况改进轨道。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "测试过山车时，为什么要每次从同一位置放小球、测几次？",
+        "answer": "让测试结果更可靠"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p082",
+      "name": "根据太阳辨别方向",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级下册 第1单元 辨别方向",
+      "curriculum_ref": "css-2022:2.WZ.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p263",
+        "cns_p043"
+      ],
+      "description": "知道早上太阳在东、傍晚在西、中午在南，能借太阳和影子辨别方向。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "早上面对太阳，你的前面是哪个方向？",
+        "answer": "东"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p083",
+      "name": "利用自然物辨别方向",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级下册 第1单元 辨别方向",
+      "curriculum_ref": "css-2022:2.WZ.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p082"
+      ],
+      "description": "能借助树木、积雪、北极星等自然物辨别方向。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "夜晚可以借助哪颗星找到北方？",
+        "answer": "北极星"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p084",
+      "name": "利用磁铁辨别方向",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级下册 第1单元 辨别方向",
+      "curriculum_ref": "css-2022:2.WZ.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p083",
+        "cns_p055"
+      ],
+      "description": "知道自由转动的磁铁静止时 N 极指北、S 极指南。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "把磁铁悬挂起来自由转动，静止时 N 极指向哪里？",
+        "answer": "北方"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p085",
+      "name": "磁极与方向",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级下册 第1单元 辨别方向",
+      "curriculum_ref": "css-2022:2.WZ.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p084"
+      ],
+      "description": "知道每块磁铁都有 N 极和 S 极两个磁极，认识磁极的相互作用，知道 N 极指北的原理。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "每块磁铁都有 N 极和 S 极两个磁极。两块磁铁的两个 S 极互相靠近，会怎样？",
+        "answer": "互相排斥"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p264",
+      "name": "制作小磁针",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级下册 第1单元 辨别方向",
+      "curriculum_ref": "css-2022:2.WZ.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p085"
+      ],
+      "description": "用磁铁沿同一方向摩擦钢针，使钢针有磁性，并能自由转动来指示方向。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "用磁铁的一端沿同一方向摩擦钢针多次，钢针会怎样？",
+        "answer": "被磁化，有了磁性"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p265",
+      "name": "设计指南针",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级下册 第1单元 辨别方向",
+      "curriculum_ref": "css-2022:2.WZ.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p264"
+      ],
+      "description": "设计一只能指示南北的指南针：磁针要能自由转动，盘上要标出方向。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "设计指南针，要解决的问题是什么？",
+        "answer": "怎样做出能指示南北方向的工具"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p086",
+      "name": "制作指南针",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级下册 第1单元 辨别方向",
+      "curriculum_ref": "css-2022:2.WZ.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p265",
+        "cns_p085"
+      ],
+      "description": "把有磁性的磁针装进指南针，让它能自由转动，并配上标有方向的底盘。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "制作指南针时，用来指示方向的磁针要怎样安装？",
+        "answer": "让它能水平自由转动"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p266",
+      "name": "用指南针“寻宝”",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级下册 第1单元 辨别方向",
+      "curriculum_ref": "css-2022:2.WZ.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p086"
+      ],
+      "description": "放平指南针，让磁针对准北方后再找指定方向；使用时避开铁制品和磁铁。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "用指南针辨认方向时，指南针不能靠近什么？",
+        "answer": "铁制品或磁铁"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p087",
+      "name": "不同种类的动物",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级下册 第2单元 动物的一生",
+      "curriculum_ref": "css-2022:2.SM.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p266",
+        "cns_p025"
+      ],
+      "description": "按有无脊椎、身体特征等给动物分类。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪种动物身体里有脊椎骨？",
+        "answer": "鲫鱼"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p088",
+      "name": "动物的繁殖",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级下册 第2单元 动物的一生",
+      "curriculum_ref": "css-2022:2.SM.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p087"
+      ],
+      "description": "知道动物有卵生、胎生等繁殖方式。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "鸡的繁殖方式是什么？",
+        "answer": "卵生"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p089",
+      "name": "迎接蚕宝宝的到来",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级下册 第2单元 动物的一生",
+      "curriculum_ref": "css-2022:2.SM.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p088"
+      ],
+      "description": "知道蚕宝宝从蚕卵里孵出，并开始用桑叶饲养。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "蚕宝宝是从什么里孵出来的？",
+        "answer": "蚕卵"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p090",
+      "name": "幼蚕在生长",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级下册 第2单元 动物的一生",
+      "curriculum_ref": "css-2022:2.SM.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p089"
+      ],
+      "description": "观察并记录幼蚕蜕皮、长大的过程。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "幼蚕长大要经过什么过程？",
+        "answer": "蜕皮"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p267",
+      "name": "蚕变了新模样",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级下册 第2单元 动物的一生",
+      "curriculum_ref": "css-2022:2.SM.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p090"
+      ],
+      "description": "知道幼蚕吐丝结茧，并在茧里变成蛹。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "幼蚕长大以后，会吐丝做成什么？",
+        "answer": "茧"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p268",
+      "name": "茧中钻出了蚕蛾",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级下册 第2单元 动物的一生",
+      "curriculum_ref": "css-2022:2.SM.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p267"
+      ],
+      "description": "知道茧里的蛹变成蚕蛾后从茧中钻出，蚕蛾有翅和足。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "从茧里钻出来的是什么？",
+        "answer": "蚕蛾"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p091",
+      "name": "昆虫的一生",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级下册 第2单元 动物的一生",
+      "curriculum_ref": "css-2022:2.SM.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p268"
+      ],
+      "description": "认识昆虫的完全变态和不完全变态，知道有的昆虫一生有蛹期，有的没有。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "昆虫一生经过卵、幼虫、蛹、成虫四个阶段，这种发育叫什么？",
+        "answer": "完全变态"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p092",
+      "name": "动物的生命周期",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级下册 第2单元 动物的一生",
+      "curriculum_ref": "css-2022:2.SM.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p091"
+      ],
+      "description": "知道动物都要经历出生、生长、繁殖、死亡的生命周期，寿命长短不同。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "动物的生命周期一般包括哪些阶段？",
+        "answer": "出生、生长发育、繁殖、死亡"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p093",
+      "name": "地球是我们的家园",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级下册 第3单元 只有一个地球",
+      "curriculum_ref": "css-2022:2.DQ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p092"
+      ],
+      "description": "知道地球是一个球体，有适合生命的条件。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "地球是什么形状的？",
+        "answer": "近似球体"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p094",
+      "name": "水的星球",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级下册 第3单元 只有一个地球",
+      "curriculum_ref": "css-2022:2.DQ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p093"
+      ],
+      "description": "知道地球表面约 71% 是海洋，淡水很少。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "从太空看地球，主要是什么颜色？",
+        "answer": "蓝色"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p095",
+      "name": "地球的卫星",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级下册 第3单元 只有一个地球",
+      "curriculum_ref": "css-2022:2.DQ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p094",
+        "cns_p044"
+      ],
+      "description": "知道月球是地球的卫星，绕地球转动，几乎没有空气，表面有环形山。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "月球是地球的什么？",
+        "answer": "卫星"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p269",
+      "name": "我们来造“环形山”",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级下册 第3单元 只有一个地球",
+      "curriculum_ref": "css-2022:2.DQ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p095"
+      ],
+      "description": "用面粉盘和小石子模拟撞击，理解月球上的环形山可以由撞击形成。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "用小石子从高处丢进面粉盘里，模拟的是什么？",
+        "answer": "陨石撞击形成环形山"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p096",
+      "name": "发光发热的太阳",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级下册 第3单元 只有一个地球",
+      "curriculum_ref": "css-2022:2.DQ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p269"
+      ],
+      "description": "知道太阳是一颗恒星，给地球带来光和热。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "太阳是一颗什么星？",
+        "answer": "恒星"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p097",
+      "name": "一天中影子的变化",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级下册 第3单元 只有一个地球",
+      "curriculum_ref": "css-2022:2.DQ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p096",
+        "cns_p082"
+      ],
+      "description": "观察一天中影子方向和长短的变化，知道与太阳位置的关系。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "早上太阳在东方，物体的影子朝向哪里？",
+        "answer": "西方"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p098",
+      "name": "地球的「兄弟姐妹」",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级下册 第3单元 只有一个地球",
+      "curriculum_ref": "css-2022:2.DQ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p097",
+        "cns_p096"
+      ],
+      "description": "知道地球是太阳系的八颗行星之一。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "太阳系有几颗行星？",
+        "answer": "8 颗"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p099",
+      "name": "制作地球科普海报",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级下册 第3单元 只有一个地球",
+      "curriculum_ref": "css-2022:2.DQ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p098"
+      ],
+      "description": "整理关于地球的资料，用海报向别人介绍地球。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "制作科普海报，首先要做什么？",
+        "answer": "收集准确的资料"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p100",
+      "name": "感受空气",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级上册 第1单元 空气",
+      "curriculum_ref": "css-2022:2.WZ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p099"
+      ],
+      "description": "知道空气无色、无味、透明，会流动，没有固定形状。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "空气有颜色和气味吗？",
+        "answer": "通常无色无味"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p101",
+      "name": "空气能占据空间吗",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级上册 第1单元 空气",
+      "curriculum_ref": "css-2022:2.WZ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p100",
+        "cns_p040"
+      ],
+      "description": "通过纸团实验等，知道空气占据空间。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "如图，把塞着纸团的杯子竖直倒扣压入水中，纸团会湿吗？",
+        "answer": "不会湿"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p102",
+      "name": "空气占据的空间会改变吗",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级上册 第1单元 空气",
+      "curriculum_ref": "css-2022:2.WZ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p101"
+      ],
+      "description": "知道空气可以被压缩，压缩空气有弹性。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "用手指堵住注射器口，向里推活塞，会怎样？",
+        "answer": "能推进一些，松手后活塞弹回"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p103",
+      "name": "空气有质量吗",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级上册 第1单元 空气",
+      "curriculum_ref": "css-2022:2.WZ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p102"
+      ],
+      "description": "用天平比较气球充气前后的质量，知道空气有质量。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "在平衡的木棍两端各挂一个瘪气球，把一个气球吹大后再挂回，木棍会怎样？",
+        "answer": "吹大的一端下沉"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p104",
+      "name": "空气流动有力量",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级上册 第1单元 空气",
+      "curriculum_ref": "css-2022:2.WZ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p103"
+      ],
+      "description": "知道流动的空气能推动物体，利用空气的力量做事。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "流动的空气叫什么？",
+        "answer": "风"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p105",
+      "name": "我们来做「热气球」",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级上册 第1单元 空气",
+      "curriculum_ref": "css-2022:2.WZ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p104",
+        "cns_p100"
+      ],
+      "description": "知道空气受热上升、受冷下降，热气球利用了热空气上升。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "热气球能升空，是因为里面的空气怎样？",
+        "answer": "被加热，变轻上升"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p106",
+      "name": "风的成因",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级上册 第1单元 空气",
+      "curriculum_ref": "css-2022:2.WZ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p105"
+      ],
+      "description": "知道冷热不均使空气流动，形成风。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "风是怎样形成的？",
+        "answer": "冷热不均使空气流动"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p224",
+      "name": "自制打气筒",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级上册 第1单元 空气",
+      "curriculum_ref": "css-2022:2.WZ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p106"
+      ],
+      "description": "自己制作打气筒，体会它和压缩空气有关。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "自己做一个打气筒，主要是为了什么？",
+        "answer": "把空气打进需要充气的东西里"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p107",
+      "name": "我们的呼吸与消化",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级上册 第2单元 呼吸与消化",
+      "curriculum_ref": "css-2022:2.SM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p224"
+      ],
+      "description": "知道呼吸和消化是维持生命的重要活动。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "人吸入的气体中，身体需要的是什么？",
+        "answer": "氧气"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p108",
+      "name": "认识呼吸器官",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级上册 第2单元 呼吸与消化",
+      "curriculum_ref": "css-2022:2.SM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p107"
+      ],
+      "description": "知道鼻、咽、喉、气管、支气管和肺组成呼吸系统。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "人体进行气体交换的主要器官是什么？",
+        "answer": "肺"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p109",
+      "name": "呼吸的变化",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级上册 第2单元 呼吸与消化",
+      "curriculum_ref": "css-2022:2.SM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p108"
+      ],
+      "description": "比较运动前后呼吸次数，认识呼吸快慢和深浅的变化。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "跑步后，呼吸会怎样？",
+        "answer": "加快加深"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p225",
+      "name": "测量肺活量",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级上册 第2单元 呼吸与消化",
+      "curriculum_ref": "css-2022:2.SM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p109"
+      ],
+      "description": "知道肺活量是什么，并会记录测量结果。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "肺活量是指什么？",
+        "answer": "尽力吸气后，再尽力呼出的气体量"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p110",
+      "name": "口腔里的消化",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级上册 第2单元 呼吸与消化",
+      "curriculum_ref": "css-2022:2.SM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p225",
+        "cns_p107"
+      ],
+      "description": "知道牙齿咀嚼和唾液能初步消化食物。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "口腔里帮助磨碎食物的是什么？",
+        "answer": "牙齿"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p111",
+      "name": "胃和小肠里的消化",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级上册 第2单元 呼吸与消化",
+      "curriculum_ref": "css-2022:2.SM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p110"
+      ],
+      "description": "知道胃和小肠的消化作用，小肠是吸收营养的主要器官。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "食物离开口腔后，经过什么进入胃？",
+        "answer": "食道"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p112",
+      "name": "食物在身体里的旅行",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级上册 第2单元 呼吸与消化",
+      "curriculum_ref": "css-2022:2.SM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p111"
+      ],
+      "description": "用模型或图示说出消化道的顺序。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "食物在消化道里的顺序是哪一种？",
+        "answer": "口腔→食道→胃→小肠→大肠"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p113",
+      "name": "呵护我们的器官",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级上册 第2单元 呼吸与消化",
+      "curriculum_ref": "css-2022:2.SM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p112"
+      ],
+      "description": "养成保护呼吸、消化器官的好习惯。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪种习惯有利于保护呼吸器官？",
+        "answer": "不吸烟，远离二手烟"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p114",
+      "name": "声音是怎样产生的",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级上册 第3单元 声音",
+      "curriculum_ref": "css-2022:2.WZ.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p113"
+      ],
+      "description": "知道声音是由物体振动产生的。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "声音是怎样产生的？",
+        "answer": "物体振动产生的"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p115",
+      "name": "声音的强弱",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级上册 第3单元 声音",
+      "curriculum_ref": "css-2022:2.WZ.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p114"
+      ],
+      "description": "知道振动幅度越大声音越强。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "轻轻敲鼓和用力敲鼓，哪种声音更响？",
+        "answer": "用力敲"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p116",
+      "name": "声音的高低",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级上册 第3单元 声音",
+      "curriculum_ref": "css-2022:2.WZ.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p115",
+        "cns_p114"
+      ],
+      "description": "知道物体振动越快声音越高。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "声音的高低与什么有关？",
+        "answer": "振动的快慢"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p226",
+      "name": "乐器的声音变化",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级上册 第3单元 声音",
+      "curriculum_ref": "css-2022:2.WZ.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p116"
+      ],
+      "description": "知道乐器的音高、强弱会随长短、粗细、松紧和用力大小而变化。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "吸管排箫里，哪根吸管吹出的音最高？",
+        "answer": "最短的"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p117",
+      "name": "设计我们的乐器",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级上册 第3单元 声音",
+      "curriculum_ref": "css-2022:2.WZ.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p226",
+        "cns_p116"
+      ],
+      "description": "利用声音高低强弱的规律，设计并制作一件简易乐器。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "想让自制的橡皮筋琴发出高低不同的音，可以怎么做？",
+        "answer": "用粗细或松紧不同的橡皮筋"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p227",
+      "name": "改进我们的乐器",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级上册 第3单元 声音",
+      "curriculum_ref": "css-2022:2.WZ.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p117",
+        "cns_p115"
+      ],
+      "description": "试奏自制乐器，针对声音太小或音不够清楚作出改进，并评价效果。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "自制乐器声音太小，可以怎样改进？",
+        "answer": "加一个能共鸣的空盒子"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p118",
+      "name": "声音的传播",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级上册 第3单元 声音",
+      "curriculum_ref": "css-2022:2.WZ.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p227"
+      ],
+      "description": "知道声音能在气体、液体、固体中传播，真空不能传声。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "我们平时听到的声音主要通过什么传到耳朵？",
+        "answer": "空气"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p119",
+      "name": "保护听力",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级上册 第3单元 声音",
+      "curriculum_ref": "css-2022:2.WZ.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p118"
+      ],
+      "description": "知道噪声的危害，学会保护听力和减少噪声。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪种做法会损害听力？",
+        "answer": "长时间大音量戴耳机"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p120",
+      "name": "种子里孕育着新生命",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级下册 第1单元 植物的生长变化",
+      "curriculum_ref": "css-2022:2.SM.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p119",
+        "cns_p005"
+      ],
+      "description": "解剖种子，知道种子由种皮和胚组成，胚能发育成新植物。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "一粒蚕豆种子最外面那层叫什么？",
+        "answer": "种皮"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p228",
+      "name": "种植凤仙花",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级下册 第1单元 植物的生长变化",
+      "curriculum_ref": "css-2022:2.SM.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p120"
+      ],
+      "description": "种植凤仙花，知道为什么要种，以及浇水、光照和日常照顾要注意什么。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "科学课里种植凤仙花，主要是为了什么？",
+        "answer": "观察植物怎样生长变化"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p121",
+      "name": "种子长出了根",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级下册 第1单元 植物的生长变化",
+      "curriculum_ref": "css-2022:2.SM.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p228"
+      ],
+      "description": "观察种子萌发先长根，知道根向下生长、吸收水分。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "种子萌发时，最先长出来的是什么？",
+        "answer": "根"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p122",
+      "name": "茎和叶",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级下册 第1单元 植物的生长变化",
+      "curriculum_ref": "css-2022:2.SM.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p121",
+        "cns_p002"
+      ],
+      "description": "知道茎能运输水分，叶能进行光合作用制造养料。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "把芹菜插入红墨水中，一段时间后茎会怎样？",
+        "answer": "茎里变红"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p123",
+      "name": "凤仙花开花了",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级下册 第1单元 植物的生长变化",
+      "curriculum_ref": "css-2022:2.SM.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p122"
+      ],
+      "description": "观察凤仙花开花，认识花的结构，知道花是植物的繁殖器官。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "一朵完全花一般由哪几部分组成？",
+        "answer": "萼片、花瓣、雄蕊、雌蕊"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p124",
+      "name": "果实和种子",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级下册 第1单元 植物的生长变化",
+      "curriculum_ref": "css-2022:2.SM.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p123"
+      ],
+      "description": "知道花凋谢后子房发育成果实，胚珠发育成种子。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "如图是一朵花的结构，将来发育成果实的是哪一部分？",
+        "answer": "④ 子房"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p125",
+      "name": "种子的传播",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级下册 第1单元 植物的生长变化",
+      "curriculum_ref": "css-2022:2.SM.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p124"
+      ],
+      "description": "知道种子可以靠风、水、动物、弹射等方式传播。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "蒲公英的种子靠什么传播？",
+        "answer": "风"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p126",
+      "name": "凤仙花的一生",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级下册 第1单元 植物的生长变化",
+      "curriculum_ref": "css-2022:2.SM.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p125",
+        "cns_p124"
+      ],
+      "description": "通过凤仙花认识植物一生：种子萌发、生长、开花、结果、死亡。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "凤仙花一生的正确顺序是？",
+        "answer": "种子→幼苗→开花→结果→死亡"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p127",
+      "name": "电和我们的生活",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级下册 第2单元 电路",
+      "curriculum_ref": "css-2022:2.WZ.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p126"
+      ],
+      "description": "知道电的用途和安全用电常识。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪个电器把电能主要转化为光？",
+        "answer": "电灯"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p128",
+      "name": "点亮小灯泡",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级下册 第2单元 电路",
+      "curriculum_ref": "css-2022:2.WZ.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p127"
+      ],
+      "description": "用一节电池、一根导线点亮小灯泡，认识电路需要闭合回路。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "点亮小灯泡需要什么？",
+        "answer": "电池、导线和灯泡连成闭合回路"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p129",
+      "name": "简易电路",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级下册 第2单元 电路",
+      "curriculum_ref": "css-2022:2.WZ.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p128"
+      ],
+      "description": "用电池盒、灯座等组装简易电路，使小灯泡在闭合回路中发光。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "组装简易电路时，电池盒、灯座和导线要怎样连接，小灯泡才会亮？",
+        "answer": "连成闭合回路"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p130",
+      "name": "电路出故障了",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级下册 第2单元 电路",
+      "curriculum_ref": "css-2022:2.WZ.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p129"
+      ],
+      "description": "会用电路检测器查找电路故障。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "组装好的电路灯泡不亮，可能的原因是？",
+        "answer": "导线松脱或灯泡坏了"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p132",
+      "name": "里面是怎样连接的",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级下册 第2单元 电路",
+      "curriculum_ref": "css-2022:2.WZ.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p130"
+      ],
+      "description": "推测盒子里的电路是怎样连接的。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "一个盒子外有接线柱，用检测器连接 A、B 时灯亮，说明什么？",
+        "answer": "A、B 之间在盒内是连通的"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p131",
+      "name": "导体和绝缘体",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级下册 第2单元 电路",
+      "curriculum_ref": "css-2022:2.WZ.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p132"
+      ],
+      "description": "知道容易导电的是导体，不容易导电的是绝缘体。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪种材料是导体？",
+        "answer": "铜丝"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p229",
+      "name": "电路中的开关",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级下册 第2单元 电路",
+      "curriculum_ref": "css-2022:2.WZ.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p131",
+        "cns_p129"
+      ],
+      "description": "知道开关用来控制电路的接通和断开。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "开关在电路中的作用是什么？",
+        "answer": "控制电路的接通和断开"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p230",
+      "name": "模拟安装照明电路",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级下册 第2单元 电路",
+      "curriculum_ref": "css-2022:2.WZ.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p229",
+        "cns_p131"
+      ],
+      "description": "模拟安装照明电路，知道开关要接在所控制的灯那条电路上。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "要让两个灯泡各由一个开关单独控制，应该怎样连接？（右图是一种连法）",
+        "answer": "并联，每条支路上各装一个开关"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p231",
+      "name": "岩石与土壤的故事",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级下册 第3单元 岩石与土壤",
+      "curriculum_ref": "css-2022:2.DQ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p230"
+      ],
+      "description": "了解岩石、土壤和我们的生活有怎样的联系。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "「岩石与土壤的故事」主要想让我们了解什么？",
+        "answer": "岩石、土壤和我们的生活有怎样的联系"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p133",
+      "name": "认识几种常见的岩石",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级下册 第3单元 岩石与土壤",
+      "curriculum_ref": "css-2022:2.DQ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p231"
+      ],
+      "description": "观察花岗岩、砂岩、页岩、大理岩等几种常见岩石的特征。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "花岗岩上常能看到什么？",
+        "answer": "大小不同的颗粒（晶体）"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p134",
+      "name": "岩石的组成",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级下册 第3单元 岩石与土壤",
+      "curriculum_ref": "css-2022:2.DQ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p133"
+      ],
+      "description": "知道岩石由矿物组成，会用条痕、硬度等方法观察矿物。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "岩石是由什么组成的？",
+        "answer": "一种或几种矿物"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p232",
+      "name": "制作岩石和矿物标本",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级下册 第3单元 岩石与土壤",
+      "curriculum_ref": "css-2022:2.DQ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p134"
+      ],
+      "description": "分类收集岩石和矿物，贴上标签，做成便于观察和比较的标本。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "制作岩石和矿物标本，主要是为了什么？",
+        "answer": "把收集到的岩石和矿物整理好，方便以后观察和比较"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p135",
+      "name": "岩石、沙和黏土",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级下册 第3单元 岩石与土壤",
+      "curriculum_ref": "css-2022:2.DQ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p232",
+        "cns_p133"
+      ],
+      "description": "知道岩石风化形成沙和黏土，比较它们的特点。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "沙和黏土主要是怎样形成的？",
+        "answer": "岩石经过长期风化破碎形成"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p136",
+      "name": "观察土壤",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级下册 第3单元 岩石与土壤",
+      "curriculum_ref": "css-2022:2.DQ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p135"
+      ],
+      "description": "观察土壤的组成，知道土壤里有沙、黏土、腐殖质、水和空气。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "把土壤放进水中搅拌，静置后最下层是什么？",
+        "answer": "较大的沙石颗粒"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p137",
+      "name": "比较不同的土壤",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级下册 第3单元 岩石与土壤",
+      "curriculum_ref": "css-2022:2.DQ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p136"
+      ],
+      "description": "比较沙质土、黏质土、壤土等不同土壤的颗粒、渗水和保水等特点。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "哪种土壤最适合大多数植物生长？",
+        "answer": "壤土"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p233",
+      "name": "岩石、土壤和我们",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级下册 第3单元 岩石与土壤",
+      "curriculum_ref": "css-2022:2.DQ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p137"
+      ],
+      "description": "知道岩石、土壤和人类生活的关系，并了解保护土壤的做法。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪种做法能保护土壤？",
+        "answer": "植树种草，回收废电池"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p138",
+      "name": "研究放大镜",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第1单元 微小世界",
+      "curriculum_ref": "css-2022:3.SM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p233"
+      ],
+      "description": "知道放大镜是凸透镜，中间厚边缘薄，会正确使用放大镜。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "放大镜的镜片有什么特点？",
+        "answer": "中间厚、边缘薄、透明"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p139",
+      "name": "怎样放得更大",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第1单元 微小世界",
+      "curriculum_ref": "css-2022:3.SM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p138"
+      ],
+      "description": "知道凸透镜越凸放大倍数越大，两个凸透镜组合能放得更大。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "凸透镜越凸，放大倍数怎样？",
+        "answer": "越大"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p234",
+      "name": "用简易显微镜观察",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第1单元 微小世界",
+      "curriculum_ref": "css-2022:3.SM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p139"
+      ],
+      "description": "知道简易显微镜用来观察微小物体，并会用它进行观察。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "简易显微镜主要用来观察什么？",
+        "answer": "肉眼看不清的微小物体"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p140",
+      "name": "用光学显微镜观察",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第1单元 微小世界",
+      "curriculum_ref": "css-2022:3.SM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p234"
+      ],
+      "description": "认识光学显微镜的结构，学会规范使用。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "显微镜里，眼睛靠近观察的镜头叫什么？",
+        "answer": "目镜"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p141",
+      "name": "观察细胞",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第1单元 微小世界",
+      "curriculum_ref": "css-2022:3.SM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p140"
+      ],
+      "description": "用显微镜观察洋葱表皮等细胞，知道生物由细胞构成。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "生物体基本的结构单位是什么？",
+        "answer": "细胞"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p142",
+      "name": "观察水中的微小生物",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第1单元 微小世界",
+      "curriculum_ref": "css-2022:3.SM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p141",
+        "cns_p140"
+      ],
+      "description": "用显微镜观察池塘水中的草履虫、眼虫等微小生物。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "池塘水里用显微镜能看到下面哪种生物？",
+        "answer": "草履虫"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p143",
+      "name": "微生物与人类",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第1单元 微小世界",
+      "curriculum_ref": "css-2022:3.SM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p142"
+      ],
+      "description": "知道细菌、真菌等微生物有的有益、有的有害。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "做面包、蒸馒头要用到哪种微生物？",
+        "answer": "酵母菌"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p144",
+      "name": "各种各样的工具",
+      "module": "技术与工程",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第2单元 工具与技术",
+      "curriculum_ref": "css-2022:3.JG.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p143"
+      ],
+      "description": "知道工具能让工作更方便、更省力，不同工具解决不同问题。",
+      "mastery_criteria": [
+        "能说出工具、结构或作品要解决的问题",
+        "能按设计、制作、测试、改进的顺序完成任务"
+      ],
+      "diagnostic_question": {
+        "question": "拧螺丝最适合用哪种工具？",
+        "answer": "螺丝刀"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p145",
+      "name": "独轮车省力的秘密",
+      "module": "技术与工程",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第2单元 工具与技术",
+      "curriculum_ref": "css-2022:3.JG.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p144"
+      ],
+      "description": "认识杠杆的支点、用力点、阻力点，知道什么时候省力。",
+      "mastery_criteria": [
+        "能说出工具、结构或作品要解决的问题",
+        "能按设计、制作、测试、改进的顺序完成任务"
+      ],
+      "diagnostic_question": {
+        "question": "杠杆上起支撑作用、固定不动的点叫什么？",
+        "answer": "支点"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p235",
+      "name": "制作独轮车",
+      "module": "技术与工程",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第2单元 工具与技术",
+      "curriculum_ref": "css-2022:3.JG.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p145"
+      ],
+      "description": "按省力的道理制作一辆独轮车，做完后试一试是否省力。",
+      "mastery_criteria": [
+        "能说出工具、结构或作品要解决的问题",
+        "能按设计、制作、测试、改进的顺序完成任务"
+      ],
+      "diagnostic_question": {
+        "question": "制作独轮车时，主要应依据什么来做？",
+        "answer": "省力的道理"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p146",
+      "name": "巧用斜面",
+      "module": "技术与工程",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第2单元 工具与技术",
+      "curriculum_ref": "css-2022:3.JG.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p235"
+      ],
+      "description": "知道斜面能省力，坡度越小越省力。",
+      "mastery_criteria": [
+        "能说出工具、结构或作品要解决的问题",
+        "能按设计、制作、测试、改进的顺序完成任务"
+      ],
+      "diagnostic_question": {
+        "question": "把重物推上车，用木板搭成斜坡，这利用了什么？",
+        "answer": "斜面"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p147",
+      "name": "妙用滑轮",
+      "module": "技术与工程",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第2单元 工具与技术",
+      "curriculum_ref": "css-2022:3.JG.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p146"
+      ],
+      "description": "认识定滑轮和动滑轮的作用。",
+      "mastery_criteria": [
+        "能说出工具、结构或作品要解决的问题",
+        "能按设计、制作、测试、改进的顺序完成任务"
+      ],
+      "diagnostic_question": {
+        "question": "旗杆顶上的滑轮是什么滑轮？",
+        "answer": "定滑轮"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p148",
+      "name": "给小车安装方向盘",
+      "module": "技术与工程",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第2单元 工具与技术",
+      "curriculum_ref": "css-2022:3.JG.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p147"
+      ],
+      "description": "认识轮轴，知道轮越大越省力。",
+      "mastery_criteria": [
+        "能说出工具、结构或作品要解决的问题",
+        "能按设计、制作、测试、改进的顺序完成任务"
+      ],
+      "diagnostic_question": {
+        "question": "方向盘属于哪种简单机械？",
+        "answer": "轮轴"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p149",
+      "name": "社会发展与工具和技术",
+      "module": "技术与工程",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第2单元 工具与技术",
+      "curriculum_ref": "css-2022:3.JG.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p148"
+      ],
+      "description": "了解工具和技术的发展推动社会进步。",
+      "mastery_criteria": [
+        "能说出工具、结构或作品要解决的问题",
+        "能按设计、制作、测试、改进的顺序完成任务"
+      ],
+      "diagnostic_question": {
+        "question": "我国古代的四大发明不包括下面哪一项？",
+        "answer": "电灯"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p150",
+      "name": "拆解我的小车模型",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第3单元 运动和力",
+      "curriculum_ref": "css-2022:3.WZ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p149"
+      ],
+      "description": "认识小车的车架、车轮、车轴等结构和功能。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "小车的车轮通常装在什么上转动？",
+        "answer": "车轴"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p151",
+      "name": "用重物驱动小车",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第3单元 运动和力",
+      "curriculum_ref": "css-2022:3.WZ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p150"
+      ],
+      "description": "知道重力的方向竖直向下，用重物拉动小车。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "地球对物体的吸引力叫什么？",
+        "answer": "重力"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p152",
+      "name": "用弹力驱动小车",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第3单元 运动和力",
+      "curriculum_ref": "css-2022:3.WZ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p151",
+        "cns_p150"
+      ],
+      "description": "知道物体形变后产生弹力，弹力可以驱动小车。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "橡皮筋被拉长后想恢复原状，产生的力叫什么？",
+        "answer": "弹力"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p153",
+      "name": "测量力的大小",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第3单元 运动和力",
+      "curriculum_ref": "css-2022:3.WZ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p152"
+      ],
+      "description": "认识弹簧测力计，用牛顿作单位测量力。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "力的单位是什么？",
+        "answer": "牛顿（牛）"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p154",
+      "name": "摩擦力的比较",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第3单元 运动和力",
+      "curriculum_ref": "css-2022:3.WZ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p153"
+      ],
+      "description": "知道摩擦力的大小与接触面粗糙程度、压力大小有关。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "在冰面上走路容易滑倒，是因为什么？",
+        "answer": "冰面光滑，摩擦力小"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p155",
+      "name": "制作「月球小车」",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第3单元 运动和力",
+      "curriculum_ref": "css-2022:3.WZ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p154"
+      ],
+      "description": "根据要求制作能在月面模拟场地行驶的小车。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "设计「月球小车」时，最先要做的是什么？",
+        "answer": "明确小车要完成的任务和限制条件"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p236",
+      "name": "评价「月球小车」",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第3单元 运动和力",
+      "curriculum_ref": "css-2022:3.WZ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p155"
+      ],
+      "description": "按事先确定的标准评价「月球小车」，并根据测试结果提出改进。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "测试小车时，小车总在斜坡上打滑，可以怎样改进？",
+        "answer": "增大车轮的摩擦，如加花纹或换材料"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p156",
+      "name": "地球的表面",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第4单元 地球表面的变化",
+      "curriculum_ref": "css-2022:3.DQ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p236"
+      ],
+      "description": "认识平原、高原、山地、丘陵、盆地等地形。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "地面平坦、面积广阔、海拔较低的地形叫什么？",
+        "answer": "平原"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p157",
+      "name": "火山喷发对地表的作用",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第4单元 地球表面的变化",
+      "curriculum_ref": "css-2022:3.DQ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p156"
+      ],
+      "description": "知道火山喷发是地球内部力量造成的，会改变地表形态。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "火山喷发出来的炽热液体叫什么？",
+        "answer": "岩浆（熔岩）"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p158",
+      "name": "地震对地表的作用",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第4单元 地球表面的变化",
+      "curriculum_ref": "css-2022:3.DQ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p157",
+        "cns_p156"
+      ],
+      "description": "知道地震会改变地表，学会地震时的避险方法。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "地震是由什么引起的？",
+        "answer": "地球内部岩层断裂、运动"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p159",
+      "name": "地球表面的岩石",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第4单元 地球表面的变化",
+      "curriculum_ref": "css-2022:3.DQ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p158",
+        "cns_p133"
+      ],
+      "description": "知道地球表面覆盖着岩石，认识常见岩石的用途。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "建造纪念碑、台阶常用哪种坚硬的岩石？",
+        "answer": "花岗岩"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p160",
+      "name": "岩石的类别与变化",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第4单元 地球表面的变化",
+      "curriculum_ref": "css-2022:3.DQ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p159"
+      ],
+      "description": "知道岩石分为岩浆岩、沉积岩、变质岩，岩石会风化变化。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "岩浆冷却凝固形成的岩石叫什么？",
+        "answer": "岩浆岩"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p161",
+      "name": "水对地表的作用",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第4单元 地球表面的变化",
+      "curriculum_ref": "css-2022:3.DQ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p160",
+        "cns_p156",
+        "cns_p135"
+      ],
+      "description": "知道流水会侵蚀、搬运、沉积，改变地表。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "河流入海口常形成三角洲，主要是什么作用？",
+        "answer": "流水沉积"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p237",
+      "name": "风对地表的作用",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第4单元 地球表面的变化",
+      "curriculum_ref": "css-2022:3.DQ.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p161",
+        "cns_p156",
+        "cns_p135"
+      ],
+      "description": "知道风会侵蚀、搬运、沉积，改变地表。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "沙漠里的蘑菇石主要是怎样形成的？",
+        "answer": "风沙侵蚀"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p162",
+      "name": "种子发芽实验",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第1单元 生物与环境",
+      "curriculum_ref": "css-2022:3.SM.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p237",
+        "cns_p120"
+      ],
+      "description": "用对比实验研究水分等条件对种子发芽的影响。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "研究「水对种子发芽的影响」，两组实验中唯一不同的应该是什么？",
+        "answer": "有没有水"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p163",
+      "name": "比较种子发芽实验",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第1单元 生物与环境",
+      "curriculum_ref": "css-2022:3.SM.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p162"
+      ],
+      "description": "比较不同条件下种子发芽的情况，知道阳光不是绿豆发芽的必要条件。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "把绿豆种子分别放在明亮处和黑暗处（水分、温度相同），结果都发芽了，说明什么？",
+        "answer": "绿豆发芽不需要阳光"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p164",
+      "name": "绿豆苗的生长",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第1单元 生物与环境",
+      "curriculum_ref": "css-2022:3.SM.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p163",
+        "cns_p122"
+      ],
+      "description": "研究阳光对植物生长的影响，知道绿色植物生长需要阳光。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "放在黑暗处的绿豆苗长期生长，叶子会怎样？",
+        "answer": "发黄"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p165",
+      "name": "蚯蚓的选择",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第1单元 生物与环境",
+      "curriculum_ref": "css-2022:3.SM.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p164"
+      ],
+      "description": "通过实验知道蚯蚓喜欢阴暗潮湿的环境。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "蚯蚓喜欢什么样的环境？",
+        "answer": "阴暗、潮湿"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p166",
+      "name": "当环境改变了",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第1单元 生物与环境",
+      "curriculum_ref": "css-2022:3.SM.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p165"
+      ],
+      "description": "知道环境改变会影响生物，生物会适应环境。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "北极熊有厚厚的皮毛和脂肪，这适应了什么环境？",
+        "answer": "寒冷"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p167",
+      "name": "食物链和食物网",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第1单元 生物与环境",
+      "curriculum_ref": "css-2022:3.SM.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p166",
+        "cns_p028"
+      ],
+      "description": "知道生物之间的食物关系，会写食物链。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "食物链一般从什么开始？",
+        "answer": "绿色植物"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p168",
+      "name": "设计和制作生态瓶",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第1单元 生物与环境",
+      "curriculum_ref": "css-2022:3.SM.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p167"
+      ],
+      "description": "根据生物与环境的关系设计并制作生态瓶。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "生态瓶里必须有什么才能为小鱼提供氧气？",
+        "answer": "水草等绿色植物"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p169",
+      "name": "船的历史",
+      "module": "技术与工程",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第2单元 船的研究",
+      "curriculum_ref": "css-2022:3.JG.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p168"
+      ],
+      "description": "了解从独木舟到现代轮船的发展。",
+      "mastery_criteria": [
+        "能说出工具、结构或作品要解决的问题",
+        "能按设计、制作、测试、改进的顺序完成任务"
+      ],
+      "diagnostic_question": {
+        "question": "人类最早使用的船之一是什么？",
+        "answer": "独木舟或竹筏"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p170",
+      "name": "用浮的材料造船",
+      "module": "技术与工程",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第2单元 船的研究",
+      "curriculum_ref": "css-2022:3.JG.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p169"
+      ],
+      "description": "知道用浮的材料造船，增大体积能增加载重。",
+      "mastery_criteria": [
+        "能说出工具、结构或作品要解决的问题",
+        "能按设计、制作、测试、改进的顺序完成任务"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪种材料在水中会浮？",
+        "answer": "泡沫塑料"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p171",
+      "name": "用沉的材料造船",
+      "module": "技术与工程",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第2单元 船的研究",
+      "curriculum_ref": "css-2022:3.JG.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p170"
+      ],
+      "description": "知道把沉的材料做成空心的船形能浮起来。",
+      "mastery_criteria": [
+        "能说出工具、结构或作品要解决的问题",
+        "能按设计、制作、测试、改进的顺序完成任务"
+      ],
+      "diagnostic_question": {
+        "question": "一块橡皮泥放进水中会沉，把它捏成什么形状就能浮起来？",
+        "answer": "空心的小船形"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p172",
+      "name": "增加船的载重量",
+      "module": "技术与工程",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第2单元 船的研究",
+      "curriculum_ref": "css-2022:3.JG.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p171"
+      ],
+      "description": "知道船排开水的体积越大、船越稳，载重量越大。",
+      "mastery_criteria": [
+        "能说出工具、结构或作品要解决的问题",
+        "能按设计、制作、测试、改进的顺序完成任务"
+      ],
+      "diagnostic_question": {
+        "question": "船的载重量与什么关系最大？",
+        "answer": "船排开水的体积"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p173",
+      "name": "给船装上动力",
+      "module": "技术与工程",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第2单元 船的研究",
+      "curriculum_ref": "css-2022:3.JG.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p172"
+      ],
+      "description": "利用风帆、橡皮筋等为小船提供动力。",
+      "mastery_criteria": [
+        "能说出工具、结构或作品要解决的问题",
+        "能按设计、制作、测试、改进的顺序完成任务"
+      ],
+      "diagnostic_question": {
+        "question": "帆船靠什么向前行驶？",
+        "answer": "风对帆的推力"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p174",
+      "name": "设计我们的小船",
+      "module": "技术与工程",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第2单元 船的研究",
+      "curriculum_ref": "css-2022:3.JG.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p172",
+        "cns_p173"
+      ],
+      "description": "按要求设计小船，先明确任务并形成设计方案。",
+      "mastery_criteria": [
+        "能说出工具、结构或作品要解决的问题",
+        "能按设计、制作、测试、改进的顺序完成任务"
+      ],
+      "diagnostic_question": {
+        "question": "设计小船之前，最先要明确什么？",
+        "answer": "小船要达到的要求（载重、速度、稳定等）"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p238",
+      "name": "制作与测试我们的小船",
+      "module": "技术与工程",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第2单元 船的研究",
+      "curriculum_ref": "css-2022:3.JG.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p174"
+      ],
+      "description": "按设计方案制作小船，在相同条件下测试并改进。",
+      "mastery_criteria": [
+        "能说出工具、结构或作品要解决的问题",
+        "能按设计、制作、测试、改进的顺序完成任务"
+      ],
+      "diagnostic_question": {
+        "question": "制作小船时，主要依据什么？",
+        "answer": "事先确定的设计方案"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p175",
+      "name": "地球——宇宙的奇迹",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第3单元 环境与我们",
+      "curriculum_ref": "css-2022:3.DQ.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p238",
+        "cns_p093"
+      ],
+      "description": "知道地球是目前已知唯一有生命的星球，具备生命存在的条件。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "目前已知唯一存在生命的星球是哪一颗？",
+        "answer": "地球"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p176",
+      "name": "我们面临的环境问题",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第3单元 环境与我们",
+      "curriculum_ref": "css-2022:3.DQ.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p175"
+      ],
+      "description": "知道水污染、空气污染、垃圾等环境问题及其原因。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "工厂向河流排放未处理的废水，会造成什么问题？",
+        "answer": "水污染"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p177",
+      "name": "珍惜水资源",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第3单元 环境与我们",
+      "curriculum_ref": "css-2022:3.DQ.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p176",
+        "cns_p094"
+      ],
+      "description": "知道淡水资源有限，学会节约用水、保护水源。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪种做法是节约用水？",
+        "answer": "用淘米水浇花"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p178",
+      "name": "解决垃圾问题",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第3单元 环境与我们",
+      "curriculum_ref": "css-2022:3.DQ.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p177"
+      ],
+      "description": "知道垃圾分类、减少垃圾的方法。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "废旧电池应该投放到哪类垃圾桶？",
+        "answer": "有害垃圾"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p179",
+      "name": "合理利用能源",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第3单元 环境与我们",
+      "curriculum_ref": "css-2022:3.DQ.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p178"
+      ],
+      "description": "区分可再生与不可再生能源，知道怎样节约能源。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪种是可再生能源？",
+        "answer": "太阳能"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p239",
+      "name": "让资源再生",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第3单元 环境与我们",
+      "curriculum_ref": "css-2022:3.DQ.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p179"
+      ],
+      "description": "知道回收利用，让废物变成可以再用的资源。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "废纸回收后可以做成什么？",
+        "answer": "再生纸"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p240",
+      "name": "分析一个实际的环境问题",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第3单元 环境与我们",
+      "curriculum_ref": "css-2022:3.DQ.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p239"
+      ],
+      "description": "知道分析实际环境问题要先弄清问题、查找原因，再提出办法。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "分析一个实际的环境问题，第一步通常要做什么？",
+        "answer": "弄清问题是什么、发生在哪里"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p180",
+      "name": "温度与水的变化",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第4单元 热",
+      "curriculum_ref": "css-2022:3.WZ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p240",
+        "cns_p072"
+      ],
+      "description": "知道温度变化使水在三态之间转化。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "冰在常温下变成水，是因为它怎样？",
+        "answer": "吸收了热量"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p181",
+      "name": "水的蒸发和凝结",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第4单元 热",
+      "curriculum_ref": "css-2022:3.WZ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p180",
+        "cns_p068"
+      ],
+      "description": "知道蒸发吸热、凝结放热，了解自然界水的循环。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "游泳上岸后，风一吹觉得冷，原因是什么？",
+        "answer": "身上的水蒸发时吸收热量"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p182",
+      "name": "温度不同的物体相互接触",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第4单元 热",
+      "curriculum_ref": "css-2022:3.WZ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p181"
+      ],
+      "description": "知道热总是从温度高的物体传到温度低的物体。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "把热水杯放进冷水盆里，热会怎样传递？",
+        "answer": "从热水杯传到冷水中"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p183",
+      "name": "热在金属中的传递",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第4单元 热",
+      "curriculum_ref": "css-2022:3.WZ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p182"
+      ],
+      "description": "知道热在金属中从温度高处传向温度低处，这种方式叫热传导。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "用酒精灯加热金属条的一端，涂在上面的蜡会怎样熔化？",
+        "answer": "从加热处向远处依次熔化"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p184",
+      "name": "热在水中的传递",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第4单元 热",
+      "curriculum_ref": "css-2022:3.WZ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p183",
+        "cns_p182",
+        "cns_p105"
+      ],
+      "description": "知道热在水中主要通过热对流传递。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "加热试管底部的水，水的温度怎样变化？",
+        "answer": "热水上升，冷水下降，整管水都变热"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p185",
+      "name": "哪个传热快",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第4单元 热",
+      "curriculum_ref": "css-2022:3.WZ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p184",
+        "cns_p183"
+      ],
+      "description": "比较不同材料的导热性能，判断哪种材料传热更快。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "金属、塑料、木头中，传热最快的是哪个？",
+        "answer": "金属"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p241",
+      "name": "做个保温杯",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第4单元 热",
+      "curriculum_ref": "css-2022:3.WZ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p185"
+      ],
+      "description": "做一个保温杯，用来减慢热量散失，并比较保温效果。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "做保温杯时，杯子外面包一层棉布或泡沫，目的是什么？",
+        "answer": "减慢热量散失"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p186",
+      "name": "生长发育的信息",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第1单元 健康生活",
+      "curriculum_ref": "css-2022:3.SM.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p241"
+      ],
+      "description": "知道青春期身体的变化，正确看待生长发育。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "人的一生中，身高增长特别快的两个时期是？",
+        "answer": "婴幼儿期和青春期"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p187",
+      "name": "食物中的营养",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第1单元 健康生活",
+      "curriculum_ref": "css-2022:3.SM.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p186",
+        "cns_p111"
+      ],
+      "description": "知道食物中含有淀粉、蛋白质、脂肪和维生素等营养素。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "米饭、馒头主要提供哪种营养？",
+        "answer": "淀粉（糖类）"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p242",
+      "name": "营养要均衡",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第1单元 健康生活",
+      "curriculum_ref": "css-2022:3.SM.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p187"
+      ],
+      "description": "知道营养要均衡，各类食物都要适量吃，不要偏食。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "按「平衡膳食宝塔」，每天吃得最多的应该是哪类食物？",
+        "answer": "谷薯类"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p188",
+      "name": "身体的「总指挥」",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第1单元 健康生活",
+      "curriculum_ref": "css-2022:3.SM.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p242"
+      ],
+      "description": "知道脑和神经指挥身体的各种活动。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "人体的「总指挥」是哪个器官？",
+        "answer": "脑"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p189",
+      "name": "睡眠要充足",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第1单元 健康生活",
+      "curriculum_ref": "css-2022:3.SM.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p188"
+      ],
+      "description": "知道充足睡眠对身体健康的重要性。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "小学生每天的睡眠时间建议大约是多少？",
+        "answer": "约 10 小时"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p243",
+      "name": "管理我们的情绪",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第1单元 健康生活",
+      "curriculum_ref": "css-2022:3.SM.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p189"
+      ],
+      "description": "知道要用合适的方式觉察和调节自己的情绪。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "生气时，下面哪种做法比较合适？",
+        "answer": "深呼吸、暂时离开，冷静后再说"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p190",
+      "name": "制订健康生活计划",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第1单元 健康生活",
+      "curriculum_ref": "css-2022:3.SM.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p243"
+      ],
+      "description": "综合营养、运动、睡眠，制订健康生活计划。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "一份合理的健康生活计划应该包括哪些方面？",
+        "answer": "饮食、运动、睡眠和情绪"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p191",
+      "name": "怎样能看到物体",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第2单元 光",
+      "curriculum_ref": "css-2022:3.WZ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p190"
+      ],
+      "description": "知道光源，知道物体发出或反射的光进入眼睛才能看到物体。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪一个是光源？",
+        "answer": "太阳"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p192",
+      "name": "光是怎样传播的",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第2单元 光",
+      "curriculum_ref": "css-2022:3.WZ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p191"
+      ],
+      "description": "知道光在同一种均匀物质中沿直线传播。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "光在空气中是怎样传播的？",
+        "answer": "沿直线"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p193",
+      "name": "光能穿透物体吗",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第2单元 光",
+      "curriculum_ref": "css-2022:3.WZ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p192"
+      ],
+      "description": "区分透明、半透明、不透明物体。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪样物体是透明的？",
+        "answer": "干净的玻璃"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p194",
+      "name": "光的反射现象",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第2单元 光",
+      "curriculum_ref": "css-2022:3.WZ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p193",
+        "cns_p192"
+      ],
+      "description": "知道光遇到物体表面会反射，平面镜能改变光的传播方向。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "光照到镜子上会怎样？",
+        "answer": "被反射回来"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p195",
+      "name": "设计潜望镜",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第2单元 光",
+      "curriculum_ref": "css-2022:3.WZ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p194"
+      ],
+      "description": "利用平面镜反射原理设计潜望镜。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "潜望镜里用到了几面平面镜？",
+        "answer": "两面"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p244",
+      "name": "制作潜望镜",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第2单元 光",
+      "curriculum_ref": "css-2022:3.WZ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p195"
+      ],
+      "description": "按设计制作潜望镜，并调整到能看清景物。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "自制潜望镜里只能看到一片模糊的亮光，最可能的原因是？",
+        "answer": "镜子的角度没调好"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p196",
+      "name": "制造彩虹",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第2单元 光",
+      "curriculum_ref": "css-2022:3.WZ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p244"
+      ],
+      "description": "知道太阳光是由多种色光组成的。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "雨后天空出现彩虹，说明阳光怎样？",
+        "answer": "由多种颜色的光组成"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p197",
+      "name": "利用地球模型来研究",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第3单元 地球的运动",
+      "curriculum_ref": "css-2022:3.DQ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p196"
+      ],
+      "description": "知道可以用地球仪、手电筒等模型研究地球的运动。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "研究昼夜现象时，常用什么代表地球？",
+        "answer": "地球仪或乒乓球"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p198",
+      "name": "昼夜交替的解释",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第3单元 地球的运动",
+      "curriculum_ref": "css-2022:3.DQ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p197",
+        "cns_p097"
+      ],
+      "description": "知道昼夜交替可以用地球自转来解释。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "昼夜交替是由什么形成的？",
+        "answer": "地球的自转"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p245",
+      "name": "地球如何自转",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第3单元 地球的运动",
+      "curriculum_ref": "css-2022:3.DQ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p198"
+      ],
+      "description": "知道地球自西向东自转，大约一天自转一周。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "地球自转的方向是怎样的？",
+        "answer": "自西向东"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p199",
+      "name": "哪里先迎来黎明",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第3单元 地球的运动",
+      "curriculum_ref": "css-2022:3.DQ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p245"
+      ],
+      "description": "知道地球自西向东转，东边的地方先看到日出。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "北京和乌鲁木齐，哪里先看到日出？",
+        "answer": "北京"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p200",
+      "name": "影长的四季变化",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第3单元 地球的运动",
+      "curriculum_ref": "css-2022:3.DQ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p199",
+        "cns_p097"
+      ],
+      "description": "知道一年中正午影长的变化：夏至最短、冬至最长（我国北回归线以北地区）。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "在我国北方，一年中哪一天正午的影子最短？",
+        "answer": "夏至"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p201",
+      "name": "地球的公转",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第3单元 地球的运动",
+      "curriculum_ref": "css-2022:3.DQ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p200"
+      ],
+      "description": "知道地球绕太阳公转，公转一周大约是一年。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "地球绕太阳公转一周大约需要多长时间？",
+        "answer": "约一年（365 天）"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p246",
+      "name": "四季变化",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第3单元 地球的运动",
+      "curriculum_ref": "css-2022:3.DQ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p201"
+      ],
+      "description": "知道一年中有四季变化，南北半球的季节可以相反。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "四季的形成和什么有关？",
+        "answer": "地球公转以及地轴倾斜"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p202",
+      "name": "时间在流逝",
+      "module": "技术与工程",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第4单元 计量时间",
+      "curriculum_ref": "css-2022:3.JG.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p246",
+        "cns_p198"
+      ],
+      "description": "知道时间是均匀流逝的，可以用有规律的现象来计时。",
+      "mastery_criteria": [
+        "能说出工具、结构或作品要解决的问题",
+        "能按设计、制作、测试、改进的顺序完成任务"
+      ],
+      "diagnostic_question": {
+        "question": "古人用什么现象计量一天？",
+        "answer": "太阳的东升西落"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p203",
+      "name": "用水计量时间",
+      "module": "技术与工程",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第4单元 计量时间",
+      "curriculum_ref": "css-2022:3.JG.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p202"
+      ],
+      "description": "知道可以用比较均匀的水流（滴漏）来计量时间。",
+      "mastery_criteria": [
+        "能说出工具、结构或作品要解决的问题",
+        "能按设计、制作、测试、改进的顺序完成任务"
+      ],
+      "diagnostic_question": {
+        "question": "滴漏（水钟）利用了什么来计时？",
+        "answer": "水均匀地流动"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p247",
+      "name": "做个水钟",
+      "module": "技术与工程",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第4单元 计量时间",
+      "curriculum_ref": "css-2022:3.JG.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p203"
+      ],
+      "description": "做一个水钟，用流出的水量来估计经过的时间。",
+      "mastery_criteria": [
+        "能说出工具、结构或作品要解决的问题",
+        "能按设计、制作、测试、改进的顺序完成任务"
+      ],
+      "diagnostic_question": {
+        "question": "自制水钟 1 分钟收集到 30 毫升水，那么 10 分钟大约能收集多少？",
+        "answer": "300 毫升"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p248",
+      "name": "改进水钟",
+      "module": "技术与工程",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第4单元 计量时间",
+      "curriculum_ref": "css-2022:3.JG.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p247"
+      ],
+      "description": "改进水钟，让水流更稳定，计时更准确。",
+      "mastery_criteria": [
+        "能说出工具、结构或作品要解决的问题",
+        "能按设计、制作、测试、改进的顺序完成任务"
+      ],
+      "diagnostic_question": {
+        "question": "要让水钟滴水速度保持稳定，可以怎么做？",
+        "answer": "让上方容器的水位保持不变"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p204",
+      "name": "机械摆钟",
+      "module": "技术与工程",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第4单元 计量时间",
+      "curriculum_ref": "css-2022:3.JG.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p248"
+      ],
+      "description": "知道摆的等时性：摆幅不太大时，摆一次的时间基本不变；摆长越长，摆得越慢。",
+      "mastery_criteria": [
+        "能说出工具、结构或作品要解决的问题",
+        "能按设计、制作、测试、改进的顺序完成任务"
+      ],
+      "diagnostic_question": {
+        "question": "一个摆，摆动一次所用的时间与摆幅大小有关吗？",
+        "answer": "基本无关（摆幅不太大时）"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p249",
+      "name": "制作钟摆",
+      "module": "技术与工程",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第4单元 计量时间",
+      "curriculum_ref": "css-2022:3.JG.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p204"
+      ],
+      "description": "制作一个钟摆，比较不同摆长的快慢，并记录摆动次数。",
+      "mastery_criteria": [
+        "能说出工具、结构或作品要解决的问题",
+        "能按设计、制作、测试、改进的顺序完成任务"
+      ],
+      "diagnostic_question": {
+        "question": "一个摆 15 秒内摆动 30 次，那么 1 分钟大约摆动多少次？",
+        "answer": "120 次"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p205",
+      "name": "时间与变化",
+      "module": "技术与工程",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第4单元 计量时间",
+      "curriculum_ref": "css-2022:3.JG.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p249"
+      ],
+      "description": "了解计时工具的发展，知道万物随时间变化。",
+      "mastery_criteria": [
+        "能说出工具、结构或作品要解决的问题",
+        "能按设计、制作、测试、改进的顺序完成任务"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪种计时工具最精确？",
+        "answer": "原子钟"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p206",
+      "name": "了解我们的住房",
+      "module": "技术与工程",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第1单元 小小工程师",
+      "curriculum_ref": "css-2022:3.JG.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p205"
+      ],
+      "description": "了解住房的发展和住房的结构、材料。",
+      "mastery_criteria": [
+        "能说出工具、结构或作品要解决的问题",
+        "能按设计、制作、测试、改进的顺序完成任务"
+      ],
+      "diagnostic_question": {
+        "question": "古代人最早住在哪里？",
+        "answer": "天然洞穴"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p207",
+      "name": "认识工程",
+      "module": "技术与工程",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第1单元 小小工程师",
+      "curriculum_ref": "css-2022:3.JG.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p206"
+      ],
+      "description": "知道工程是人们为了解决问题而设计、建造的过程。",
+      "mastery_criteria": [
+        "能说出工具、结构或作品要解决的问题",
+        "能按设计、制作、测试、改进的顺序完成任务"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪个是工程？",
+        "answer": "修建一座大桥"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p208",
+      "name": "建造塔台",
+      "module": "技术与工程",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第1单元 小小工程师",
+      "curriculum_ref": "css-2022:3.JG.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p207",
+        "cns_p035"
+      ],
+      "description": "知道塔台要稳固，下大上小、三角形结构更稳定。",
+      "mastery_criteria": [
+        "能说出工具、结构或作品要解决的问题",
+        "能按设计、制作、测试、改进的顺序完成任务"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪种塔台结构最稳定？",
+        "answer": "底部宽、顶部窄"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p209",
+      "name": "设计塔台模型",
+      "module": "技术与工程",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第1单元 小小工程师",
+      "curriculum_ref": "css-2022:3.JG.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p208",
+        "cns_p174"
+      ],
+      "description": "按要求设计塔台模型。",
+      "mastery_criteria": [
+        "能说出工具、结构或作品要解决的问题",
+        "能按设计、制作、测试、改进的顺序完成任务"
+      ],
+      "diagnostic_question": {
+        "question": "设计塔台模型时，首先要明确什么？",
+        "answer": "高度、承重、材料等要求"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p250",
+      "name": "制作塔台模型",
+      "module": "技术与工程",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第1单元 小小工程师",
+      "curriculum_ref": "css-2022:3.JG.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p209"
+      ],
+      "description": "按设计制作塔台模型。",
+      "mastery_criteria": [
+        "能说出工具、结构或作品要解决的问题",
+        "能按设计、制作、测试、改进的顺序完成任务"
+      ],
+      "diagnostic_question": {
+        "question": "制作塔台模型时，主要应当怎样做？",
+        "answer": "按已经确定的设计来做"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p251",
+      "name": "测试塔台模型",
+      "module": "技术与工程",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第1单元 小小工程师",
+      "curriculum_ref": "css-2022:3.JG.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p250"
+      ],
+      "description": "对做好的塔台模型进行测试。",
+      "mastery_criteria": [
+        "能说出工具、结构或作品要解决的问题",
+        "能按设计、制作、测试、改进的顺序完成任务"
+      ],
+      "diagnostic_question": {
+        "question": "测试塔台时，用风扇吹塔台是测试它的什么？",
+        "answer": "抗风能力（稳定性）"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p252",
+      "name": "评估改进塔台模型",
+      "module": "技术与工程",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第1单元 小小工程师",
+      "curriculum_ref": "css-2022:3.JG.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p251"
+      ],
+      "description": "评估塔台模型，并按不足加以改进。",
+      "mastery_criteria": [
+        "能说出工具、结构或作品要解决的问题",
+        "能按设计、制作、测试、改进的顺序完成任务"
+      ],
+      "diagnostic_question": {
+        "question": "测试中塔台摇晃得很厉害，可以怎样改进？",
+        "answer": "加宽底座，增加斜撑"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p210",
+      "name": "校园生物大搜索",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第2单元 生物的多样性",
+      "curriculum_ref": "css-2022:3.SM.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p252"
+      ],
+      "description": "在校园里寻找并调查生物。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "调查校园生物时，下面哪种做法正确？",
+        "answer": "观察记录，不伤害生物"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p253",
+      "name": "制作校园生物分布图",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第2单元 生物的多样性",
+      "curriculum_ref": "css-2022:3.SM.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p210"
+      ],
+      "description": "把调查到的生物按所在位置做成校园分布图。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "校园生物分布图主要用来表示什么？",
+        "answer": "各种生物在校园里的分布位置"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p211",
+      "name": "形形色色的植物",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第2单元 生物的多样性",
+      "curriculum_ref": "css-2022:3.SM.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p253",
+        "cns_p123"
+      ],
+      "description": "按特征给植物分类，知道有的植物开花有的不开花。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪种植物不开花？",
+        "answer": "蕨类植物（如肾蕨）"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p212",
+      "name": "多种多样的动物",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第2单元 生物的多样性",
+      "curriculum_ref": "css-2022:3.SM.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p211",
+        "cns_p087"
+      ],
+      "description": "按有无脊椎等特征给动物分类。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪种动物是无脊椎动物？",
+        "answer": "蜗牛"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p213",
+      "name": "相貌各异的我们",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第2单元 生物的多样性",
+      "curriculum_ref": "css-2022:3.SM.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p212"
+      ],
+      "description": "知道遗传和变异，每个人的相貌都不同。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "孩子长得像父母，这种现象叫什么？",
+        "answer": "遗传"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p214",
+      "name": "古代生物的多样性",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第2单元 生物的多样性",
+      "curriculum_ref": "css-2022:3.SM.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p213",
+        "cns_p047"
+      ],
+      "description": "知道化石反映古代生物的多样性。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "研究古代生物最重要的证据是什么？",
+        "answer": "化石"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p254",
+      "name": "保护生物多样性",
+      "module": "生命科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第2单元 生物的多样性",
+      "curriculum_ref": "css-2022:3.SM.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p214"
+      ],
+      "description": "知道要保护多种多样的生物，防止物种灭绝。",
+      "mastery_criteria": [
+        "能说出生物的主要特征或生命活动",
+        "能把特征和生活环境、功能联系起来"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪种动物是我国特有的珍稀动物？",
+        "answer": "大熊猫"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p215",
+      "name": "太阳系大家庭",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第3单元 宇宙",
+      "curriculum_ref": "css-2022:3.DQ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p254",
+        "cns_p098"
+      ],
+      "description": "知道太阳系由太阳、行星、卫星和小行星等组成。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "太阳系的中心天体是什么？",
+        "answer": "太阳"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p255",
+      "name": "八颗行星",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第3单元 宇宙",
+      "curriculum_ref": "css-2022:3.DQ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p215"
+      ],
+      "description": "认识太阳系的八颗行星。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "太阳系八大行星中，有美丽光环、最容易看到环的是哪颗？",
+        "answer": "土星"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p216",
+      "name": "日食",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第3单元 宇宙",
+      "curriculum_ref": "css-2022:3.DQ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p255",
+        "cns_p192",
+        "cns_p095"
+      ],
+      "description": "知道日食的成因，日食时月球在太阳和地球之间。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "如图，发生日食时，运行到太阳和地球之间、挡住太阳光的天体 X 是什么？",
+        "answer": "月球"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p217",
+      "name": "认识星座",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第3单元 宇宙",
+      "curriculum_ref": "css-2022:3.DQ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p216",
+        "cns_p083"
+      ],
+      "description": "认识北斗七星、北极星等星座。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "北斗七星属于哪个星座？",
+        "answer": "大熊座"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p256",
+      "name": "夏季星空",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第3单元 宇宙",
+      "curriculum_ref": "css-2022:3.DQ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p217"
+      ],
+      "description": "认识夏季夜空中常见的星座和亮星。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "夏季夜空中，织女星、牛郎星、天津四组成的是什么？",
+        "answer": "夏季大三角"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p218",
+      "name": "浩瀚的宇宙",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第3单元 宇宙",
+      "curriculum_ref": "css-2022:3.DQ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p256",
+        "cns_p215"
+      ],
+      "description": "知道宇宙非常广阔。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "太阳系所在的星系叫什么？",
+        "answer": "银河系"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p257",
+      "name": "探索宇宙",
+      "module": "地球与宇宙科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第3单元 宇宙",
+      "curriculum_ref": "css-2022:3.DQ.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p218"
+      ],
+      "description": "知道人类在不断探索宇宙。",
+      "mastery_criteria": [
+        "能描述地球或天体的基本特征和变化",
+        "能用模型或观测记录解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "我国第一位进入太空的航天员是谁？",
+        "answer": "杨利伟"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p219",
+      "name": "厨房里的物质与变化",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第4单元 物质的变化",
+      "curriculum_ref": "css-2022:3.WZ.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p257"
+      ],
+      "description": "区分物理变化和化学变化。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "把纸撕成碎片，这是什么变化？",
+        "answer": "物理变化"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p220",
+      "name": "产生气体的变化",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第4单元 物质的变化",
+      "curriculum_ref": "css-2022:3.WZ.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p219"
+      ],
+      "description": "观察小苏打和白醋反应产生二氧化碳。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "小苏打和白醋混合时会看到什么？",
+        "answer": "产生大量气泡"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p221",
+      "name": "发现变化中的新物质",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第4单元 物质的变化",
+      "curriculum_ref": "css-2022:3.WZ.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p220",
+        "cns_p219"
+      ],
+      "description": "通过比较变化前后的物质，发现是否生成了新物质。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "蜡烛燃烧时，下面哪个现象说明有新物质生成？",
+        "answer": "罩在火焰上方的干冷玻璃片上出现小水珠"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p258",
+      "name": "变化中伴随的现象",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第4单元 物质的变化",
+      "curriculum_ref": "css-2022:3.WZ.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p221"
+      ],
+      "description": "认识变化中可能伴随的现象，知道发光发热不一定说明产生了新物质。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "化学变化常伴随哪些现象？",
+        "answer": "发光发热、变色、产生气体"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p222",
+      "name": "地球家园的化学变化",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第4单元 物质的变化",
+      "curriculum_ref": "css-2022:3.WZ.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p258",
+        "cns_p221"
+      ],
+      "description": "认识地球家园和自然环境中的化学变化，以及它们对生活环境的影响。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "铁制品在潮湿空气中生锈，属于什么变化？",
+        "answer": "化学变化"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p259",
+      "name": "生命体中的化学变化",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第4单元 物质的变化",
+      "curriculum_ref": "css-2022:3.WZ.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p222",
+        "cns_p122"
+      ],
+      "description": "认识消化、呼吸和光合作用等生命活动中的化学变化。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪个是生命体中的化学变化？",
+        "answer": "食物在体内被消化分解"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cns_p260",
+      "name": "美丽的化学变化",
+      "module": "物质科学",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第4单元 物质的变化",
+      "curriculum_ref": "css-2022:3.WZ.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cns_p259"
+      ],
+      "description": "知道有些化学变化会发光、变色，看起来很美丽。",
+      "mastery_criteria": [
+        "能说出物体或现象的主要特征",
+        "能用观察或实验的结果解释简单现象"
+      ],
+      "diagnostic_question": {
+        "question": "节日夜空中的烟花绽放，发出彩色的光，这主要是什么变化？",
+        "answer": "化学变化"
+      },
+      "root_reason": ""
+    }
+  ]
+}

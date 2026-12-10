@@ -1,0 +1,10 @@
+{
+  "subject": "math_high",
+  "chunks": 1626,
+  "dim": 2048,
+  "rounds": 200,
+  "p50Ms": 0.3859,
+  "p95Ms": 0.5494,
+  "indexBytes": 13320237,
+  "faiss": true
+}

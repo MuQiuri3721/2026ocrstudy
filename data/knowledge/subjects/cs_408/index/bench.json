@@ -1,0 +1,10 @@
+{
+  "subject": "cs_408",
+  "chunks": 576,
+  "dim": 2048,
+  "rounds": 200,
+  "p50Ms": 0.361,
+  "p95Ms": 0.5569,
+  "indexBytes": 4718637,
+  "faiss": true
+}

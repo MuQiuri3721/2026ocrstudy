@@ -1,0 +1,3674 @@
+[
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0001",
+    "kp_code": "cnk_h001",
+    "type": "definition",
+    "content": "绪言：化学在原子、分子层次上研究物质的组成、结构、性质、转化和应用。高中化学从这里接着往下学。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0002",
+    "kp_code": "cnk_h001",
+    "type": "criteria",
+    "content": "绪言的掌握标准：能说出化学研究的对象和层次；能把生成新物质的变化和只改变位置、状态的变化区分开"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0003",
+    "kp_code": "cnk_h001",
+    "type": "context",
+    "content": "绪言属于科学探究与化学实验模块，位于「必修一 绪言」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0004",
+    "kp_code": "cnk_h001",
+    "type": "method",
+    "content": "绪言的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0005",
+    "kp_code": "cnk_h001",
+    "type": "pitfall",
+    "content": "绪言的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0006",
+    "kp_code": "cnk_h001",
+    "type": "example",
+    "content": "绪言例题：化学主要研究的是哪一类问题？ 参考答案：物质的组成、结构、性质、转化及其应用"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0007",
+    "kp_code": "cnk_h002",
+    "type": "definition",
+    "content": "物质的分类及转化：按组成把物质分成混合物与纯净物、单质与化合物、氧化物，并区分物理变化和化学变化。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0008",
+    "kp_code": "cnk_h002",
+    "type": "criteria",
+    "content": "物质的分类及转化的掌握标准：能按组成对常见物质分类；能判断一个变化有没有新物质生成"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0009",
+    "kp_code": "cnk_h002",
+    "type": "context",
+    "content": "物质的分类及转化属于物质的组成与结构模块，位于「必修一 第一章 物质及其变化 1.1」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0010",
+    "kp_code": "cnk_h002",
+    "type": "method",
+    "content": "物质的分类及转化的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0011",
+    "kp_code": "cnk_h002",
+    "type": "pitfall",
+    "content": "物质的分类及转化的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0012",
+    "kp_code": "cnk_h002",
+    "type": "example",
+    "content": "物质的分类及转化例题：下列物质属于纯净物的是？ 参考答案：蒸馏水"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0013",
+    "kp_code": "cnk_h003",
+    "type": "definition",
+    "content": "离子反应：电解质在水溶液中电离出离子。离子方程式表示同一类型离子反应的实质。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0014",
+    "kp_code": "cnk_h003",
+    "type": "criteria",
+    "content": "离子反应的掌握标准：能判断常见物质是不是电解质；能判断简单离子方程式是否符合客观事实和守恒"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0015",
+    "kp_code": "cnk_h003",
+    "type": "context",
+    "content": "离子反应属于物质的化学变化模块，位于「必修一 第一章 物质及其变化 1.2」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0016",
+    "kp_code": "cnk_h003",
+    "type": "method",
+    "content": "离子反应的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0017",
+    "kp_code": "cnk_h003",
+    "type": "pitfall",
+    "content": "离子反应的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0018",
+    "kp_code": "cnk_h003",
+    "type": "example",
+    "content": "离子反应例题：下列物质属于电解质的是？ 参考答案：氯化钠"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0019",
+    "kp_code": "cnk_h004",
+    "type": "definition",
+    "content": "氧化还原反应：氧化还原反应的特征是有元素化合价变化。化合价降低的物质是氧化剂，化合价升高的物质是还原剂。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0020",
+    "kp_code": "cnk_h004",
+    "type": "criteria",
+    "content": "氧化还原反应的掌握标准：能用化合价变化判断氧化还原反应；能指出氧化剂和还原剂"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0021",
+    "kp_code": "cnk_h004",
+    "type": "context",
+    "content": "氧化还原反应属于物质的化学变化模块，位于「必修一 第一章 物质及其变化 1.3」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0022",
+    "kp_code": "cnk_h004",
+    "type": "method",
+    "content": "氧化还原反应的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0023",
+    "kp_code": "cnk_h004",
+    "type": "pitfall",
+    "content": "氧化还原反应的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0024",
+    "kp_code": "cnk_h004",
+    "type": "example",
+    "content": "氧化还原反应例题：氧化还原反应最明显的特征是？ 参考答案：反应前后有元素的化合价发生变化"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0025",
+    "kp_code": "cnk_h005",
+    "type": "definition",
+    "content": "整理与提升：综合第一章：物质分类与转化、离子反应、氧化还原反应。不提前使用钠、氯、物质的量或元素周期律。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0026",
+    "kp_code": "cnk_h005",
+    "type": "criteria",
+    "content": "整理与提升的掌握标准：能把分类、离子反应和氧化还原放到一起判断；能指出哪一类反应有化合价变化"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0027",
+    "kp_code": "cnk_h005",
+    "type": "context",
+    "content": "整理与提升属于物质的化学变化模块，位于「必修一 第一章 物质及其变化 整理与提升」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0028",
+    "kp_code": "cnk_h005",
+    "type": "method",
+    "content": "整理与提升的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0029",
+    "kp_code": "cnk_h005",
+    "type": "pitfall",
+    "content": "整理与提升的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0030",
+    "kp_code": "cnk_h005",
+    "type": "example",
+    "content": "整理与提升例题：下列变化既是化学变化，又是氧化还原反应的是？ 参考答案：碳在氧气中燃烧生成二氧化碳"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0031",
+    "kp_code": "cnk_h006",
+    "type": "definition",
+    "content": "钠及其化合物：钠是活泼金属。钠与氧气、与水反应，碳酸钠和碳酸氢钠是两种常见的钠的化合物。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0032",
+    "kp_code": "cnk_h006",
+    "type": "criteria",
+    "content": "钠及其化合物的掌握标准：能说出钠与氧气、与水反应的主要现象和产物；能用性质区分碳酸钠和碳酸氢钠"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0033",
+    "kp_code": "cnk_h006",
+    "type": "context",
+    "content": "钠及其化合物属于物质的性质与应用模块，位于「必修一 第二章 海水中的重要元素——钠和氯 2.1」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0034",
+    "kp_code": "cnk_h006",
+    "type": "method",
+    "content": "钠及其化合物的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0035",
+    "kp_code": "cnk_h006",
+    "type": "pitfall",
+    "content": "钠及其化合物的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0036",
+    "kp_code": "cnk_h006",
+    "type": "example",
+    "content": "钠及其化合物例题：钠在空气中燃烧，生成的淡黄色固体主要是？ 参考答案：过氧化钠"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0037",
+    "kp_code": "cnk_h007",
+    "type": "definition",
+    "content": "氯及其化合物：氯气是黄绿色、有刺激性气味的气体。氯水的漂白与次氯酸有关，氯气与碱反应可得到次氯酸盐。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0038",
+    "kp_code": "cnk_h007",
+    "type": "criteria",
+    "content": "氯及其化合物的掌握标准：能说出氯气和次氯酸的主要性质；能说明氯水漂白与久置失效的原因"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0039",
+    "kp_code": "cnk_h007",
+    "type": "context",
+    "content": "氯及其化合物属于物质的性质与应用模块，位于「必修一 第二章 海水中的重要元素——钠和氯 2.2」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0040",
+    "kp_code": "cnk_h007",
+    "type": "method",
+    "content": "氯及其化合物的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0041",
+    "kp_code": "cnk_h007",
+    "type": "pitfall",
+    "content": "氯及其化合物的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0042",
+    "kp_code": "cnk_h007",
+    "type": "example",
+    "content": "氯及其化合物例题：氯气通常是怎样的气体？ 参考答案：黄绿色、有刺激性气味"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0043",
+    "kp_code": "cnk_h008",
+    "type": "definition",
+    "content": "物质的量：物质的量把宏观质量、微粒数目和溶液组成联系起来。n＝m/M，溶液中 c＝n/V。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0044",
+    "kp_code": "cnk_h008",
+    "type": "criteria",
+    "content": "物质的量的掌握标准：能说出物质的量的符号和单位；能用整数相对原子质量完成 n＝m/M 或 c＝n/V 的简单计算"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0045",
+    "kp_code": "cnk_h008",
+    "type": "context",
+    "content": "物质的量属于物质的组成与结构模块，位于「必修一 第二章 海水中的重要元素——钠和氯 2.3」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0046",
+    "kp_code": "cnk_h008",
+    "type": "method",
+    "content": "物质的量的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0047",
+    "kp_code": "cnk_h008",
+    "type": "pitfall",
+    "content": "物质的量的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0048",
+    "kp_code": "cnk_h008",
+    "type": "example",
+    "content": "物质的量例题：物质的量的符号和常用单位，正确的是？ 参考答案：符号是 n，单位是摩尔"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0049",
+    "kp_code": "cnk_h009",
+    "type": "definition",
+    "content": "整理与提升：综合第二章：钠及其化合物、氯及其化合物、物质的量。不提前使用铁的价态或元素周期律。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0050",
+    "kp_code": "cnk_h009",
+    "type": "criteria",
+    "content": "整理与提升的掌握标准：能把钠、氯的典型性质和物质的量放在一起判断；能完成与本章有关的简单物质的量计算"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0051",
+    "kp_code": "cnk_h009",
+    "type": "context",
+    "content": "整理与提升属于物质的性质与应用模块，位于「必修一 第二章 海水中的重要元素——钠和氯 整理与提升」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0052",
+    "kp_code": "cnk_h009",
+    "type": "method",
+    "content": "整理与提升的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0053",
+    "kp_code": "cnk_h009",
+    "type": "pitfall",
+    "content": "整理与提升的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0054",
+    "kp_code": "cnk_h009",
+    "type": "example",
+    "content": "整理与提升例题：下列关于钠和氯的说法，正确的是？ 参考答案：钠与水反应生成氢氧化钠和氢气，氯水的漂白主要靠次氯酸"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0055",
+    "kp_code": "cnk_h010",
+    "type": "definition",
+    "content": "实验活动1 配制一定物质的量浓度的溶液：实验活动 1 要配出指定体积、指定物质的量浓度的溶液。固体先在烧杯中溶解，再转入容量瓶定容。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0056",
+    "kp_code": "cnk_h010",
+    "type": "criteria",
+    "content": "实验活动1 配制一定物质的量浓度的溶液的掌握标准：能说出这个实验的目的和容量瓶的作用；能判断定容时俯视或仰视对浓度的影响"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0057",
+    "kp_code": "cnk_h010",
+    "type": "context",
+    "content": "实验活动1 配制一定物质的量浓度的溶液属于科学探究与化学实验模块，位于「必修一 第二章 海水中的重要元素——钠和氯 实验活动1」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0058",
+    "kp_code": "cnk_h010",
+    "type": "method",
+    "content": "实验活动1 配制一定物质的量浓度的溶液的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0059",
+    "kp_code": "cnk_h010",
+    "type": "pitfall",
+    "content": "实验活动1 配制一定物质的量浓度的溶液的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0060",
+    "kp_code": "cnk_h010",
+    "type": "example",
+    "content": "实验活动1 配制一定物质的量浓度的溶液例题：实验活动「配制一定物质的量浓度的溶液」主要要完成的是？ 参考答案：配出体积和物质的量浓度都符合要求的溶液"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0061",
+    "kp_code": "cnk_h011",
+    "type": "definition",
+    "content": "铁及其化合物：铁是常见金属。铁能置换活动性比它弱的金属，铁的化合物里要区分 +2 价和 +3 价。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0062",
+    "kp_code": "cnk_h011",
+    "type": "criteria",
+    "content": "铁及其化合物的掌握标准：能说出铁与铜盐溶液反应的产物；能用硫氰化钾检验三价铁"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0063",
+    "kp_code": "cnk_h011",
+    "type": "context",
+    "content": "铁及其化合物属于物质的性质与应用模块，位于「必修一 第三章 铁 金属材料 3.1」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0064",
+    "kp_code": "cnk_h011",
+    "type": "method",
+    "content": "铁及其化合物的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0065",
+    "kp_code": "cnk_h011",
+    "type": "pitfall",
+    "content": "铁及其化合物的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0066",
+    "kp_code": "cnk_h011",
+    "type": "example",
+    "content": "铁及其化合物例题：把铁钉放入硫酸铜溶液，能观察到的主要变化是？ 参考答案：铁钉表面出现红色固体，溶液由蓝变浅"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0067",
+    "kp_code": "cnk_h012",
+    "type": "definition",
+    "content": "金属材料：金属材料包括纯金属和合金。合金的硬度、熔点等性能往往与成分金属不同。生铁和钢都是铁的合金。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0068",
+    "kp_code": "cnk_h012",
+    "type": "criteria",
+    "content": "金属材料的掌握标准：能说出合金与纯金属的差别；能举出铁的合金在生活中的一类用途"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0069",
+    "kp_code": "cnk_h012",
+    "type": "context",
+    "content": "金属材料属于物质的性质与应用模块，位于「必修一 第三章 铁 金属材料 3.2」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0070",
+    "kp_code": "cnk_h012",
+    "type": "method",
+    "content": "金属材料的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0071",
+    "kp_code": "cnk_h012",
+    "type": "pitfall",
+    "content": "金属材料的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0072",
+    "kp_code": "cnk_h012",
+    "type": "example",
+    "content": "金属材料例题：合金是？ 参考答案：一种金属与其他金属或非金属熔合而成的具有金属特性的物质"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0073",
+    "kp_code": "cnk_h013",
+    "type": "definition",
+    "content": "整理与提升：综合第三章：铁及其化合物、金属材料。不提前使用元素周期律或化学键。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0074",
+    "kp_code": "cnk_h013",
+    "type": "criteria",
+    "content": "整理与提升的掌握标准：能综合判断铁的价态变化和金属材料的用途；能把铁的化学性质与合金的用途区分开"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0075",
+    "kp_code": "cnk_h013",
+    "type": "context",
+    "content": "整理与提升属于物质的性质与应用模块，位于「必修一 第三章 铁 金属材料 整理与提升」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0076",
+    "kp_code": "cnk_h013",
+    "type": "method",
+    "content": "整理与提升的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0077",
+    "kp_code": "cnk_h013",
+    "type": "pitfall",
+    "content": "整理与提升的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0078",
+    "kp_code": "cnk_h013",
+    "type": "example",
+    "content": "整理与提升例题：下列说法正确的是？ 参考答案：铁能从硫酸铜溶液中置换出铜，钢是铁的合金"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0079",
+    "kp_code": "cnk_h014",
+    "type": "definition",
+    "content": "实验活动2 铁及其化合物的性质：实验活动 2 通过铁与盐溶液、酸的反应以及离子检验，认识铁及其化合物的性质。取用药品要少量，废液按实验室要求处理。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0080",
+    "kp_code": "cnk_h014",
+    "type": "criteria",
+    "content": "实验活动2 铁及其化合物的性质的掌握标准：能说出这个实验要认识的性质；能根据现象判断铁的价态或活动性"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0081",
+    "kp_code": "cnk_h014",
+    "type": "context",
+    "content": "实验活动2 铁及其化合物的性质属于科学探究与化学实验模块，位于「必修一 第三章 铁 金属材料 实验活动2」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0082",
+    "kp_code": "cnk_h014",
+    "type": "method",
+    "content": "实验活动2 铁及其化合物的性质的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0083",
+    "kp_code": "cnk_h014",
+    "type": "pitfall",
+    "content": "实验活动2 铁及其化合物的性质的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0084",
+    "kp_code": "cnk_h014",
+    "type": "example",
+    "content": "实验活动2 铁及其化合物的性质例题：实验活动「铁及其化合物的性质」主要要认识的是？ 参考答案：铁单质和铁的化合物有哪些典型反应"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0085",
+    "kp_code": "cnk_h015",
+    "type": "definition",
+    "content": "原子结构与元素周期表：原子由原子核和核外电子构成。原子序数等于质子数。元素周期表按原子序数排列，横行是周期，纵列是族。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0086",
+    "kp_code": "cnk_h015",
+    "type": "criteria",
+    "content": "原子结构与元素周期表的掌握标准：能说出原子序数与质子数、核外电子数的关系；能在周期表里区分周期和族"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0087",
+    "kp_code": "cnk_h015",
+    "type": "context",
+    "content": "原子结构与元素周期表属于物质的组成与结构模块，位于「必修一 第四章 物质结构 元素周期律 4.1」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0088",
+    "kp_code": "cnk_h015",
+    "type": "method",
+    "content": "原子结构与元素周期表的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0089",
+    "kp_code": "cnk_h015",
+    "type": "pitfall",
+    "content": "原子结构与元素周期表的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0090",
+    "kp_code": "cnk_h015",
+    "type": "example",
+    "content": "原子结构与元素周期表例题：决定元素种类的是原子中的？ 参考答案：质子数"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0091",
+    "kp_code": "cnk_h016",
+    "type": "definition",
+    "content": "元素周期律：元素性质随原子序数递增呈周期性变化。同周期从左到右金属性减弱，同主族从上到下金属性增强。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0092",
+    "kp_code": "cnk_h016",
+    "type": "criteria",
+    "content": "元素周期律的掌握标准：能说出同周期、同主族元素性质的递变方向；能用最外层电子数解释碱金属和卤素的相似性"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0093",
+    "kp_code": "cnk_h016",
+    "type": "context",
+    "content": "元素周期律属于物质的组成与结构模块，位于「必修一 第四章 物质结构 元素周期律 4.2」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0094",
+    "kp_code": "cnk_h016",
+    "type": "method",
+    "content": "元素周期律的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0095",
+    "kp_code": "cnk_h016",
+    "type": "pitfall",
+    "content": "元素周期律的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0096",
+    "kp_code": "cnk_h016",
+    "type": "example",
+    "content": "元素周期律例题：元素周期律说的是？ 参考答案：元素性质随原子序数递增而呈周期性变化"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0097",
+    "kp_code": "cnk_h017",
+    "type": "definition",
+    "content": "化学键：离子键是阴阳离子通过静电作用形成的，例如氯化钠。共价键是原子间通过共用电子对形成的，例如氢气、氯化氢。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0098",
+    "kp_code": "cnk_h017",
+    "type": "criteria",
+    "content": "化学键的掌握标准：能区分离子键和共价键；能判断氯化钠和氯化氢里的化学键类型"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0099",
+    "kp_code": "cnk_h017",
+    "type": "context",
+    "content": "化学键属于物质的组成与结构模块，位于「必修一 第四章 物质结构 元素周期律 4.3」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0100",
+    "kp_code": "cnk_h017",
+    "type": "method",
+    "content": "化学键的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0101",
+    "kp_code": "cnk_h017",
+    "type": "pitfall",
+    "content": "化学键的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0102",
+    "kp_code": "cnk_h017",
+    "type": "example",
+    "content": "化学键例题：离子键通常存在于？ 参考答案：阴阳离子之间，例如氯化钠"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0103",
+    "kp_code": "cnk_h018",
+    "type": "definition",
+    "content": "整理与提升：综合第四章：原子结构与元素周期表、元素周期律、化学键。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0104",
+    "kp_code": "cnk_h018",
+    "type": "criteria",
+    "content": "整理与提升的掌握标准：能把原子结构、周期律和化学键放到一起判断；能根据位置比较同周期或同主族元素的金属性"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0105",
+    "kp_code": "cnk_h018",
+    "type": "context",
+    "content": "整理与提升属于物质的组成与结构模块，位于「必修一 第四章 物质结构 元素周期律 整理与提升」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0106",
+    "kp_code": "cnk_h018",
+    "type": "method",
+    "content": "整理与提升的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0107",
+    "kp_code": "cnk_h018",
+    "type": "pitfall",
+    "content": "整理与提升的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0108",
+    "kp_code": "cnk_h018",
+    "type": "example",
+    "content": "整理与提升例题：原子序数增大时，元素性质的变化特点是？ 参考答案：呈周期性变化，而不是一直朝同一个方向变"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0109",
+    "kp_code": "cnk_h019",
+    "type": "definition",
+    "content": "实验活动3 同周期、同主族元素性质的递变：实验活动 3 比较同周期、同主族元素性质的递变，例如钠、镁、铝与水或酸反应的剧烈程度。钠只用一小块，用镊子取用。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0110",
+    "kp_code": "cnk_h019",
+    "type": "criteria",
+    "content": "实验活动3 同周期、同主族元素性质的递变的掌握标准：能说出这个实验要比较的递变；能根据反应剧烈程度判断金属性强弱，并注意取用钠的安全"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0111",
+    "kp_code": "cnk_h019",
+    "type": "context",
+    "content": "实验活动3 同周期、同主族元素性质的递变属于科学探究与化学实验模块，位于「必修一 第四章 物质结构 元素周期律 实验活动3」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0112",
+    "kp_code": "cnk_h019",
+    "type": "method",
+    "content": "实验活动3 同周期、同主族元素性质的递变的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0113",
+    "kp_code": "cnk_h019",
+    "type": "pitfall",
+    "content": "实验活动3 同周期、同主族元素性质的递变的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0114",
+    "kp_code": "cnk_h019",
+    "type": "example",
+    "content": "实验活动3 同周期、同主族元素性质的递变例题：实验活动「同周期、同主族元素性质的递变」要观察的是？ 参考答案：同一周期或同一主族里，元素性质怎样依次变化"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0115",
+    "kp_code": "cnk_h020",
+    "type": "definition",
+    "content": "硫及其化合物：硫及其氧化物、硫酸是化工生产里常见的含硫物质。二氧化硫能使品红褪色，浓硫酸有吸水性和脱水性。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0116",
+    "kp_code": "cnk_h020",
+    "type": "criteria",
+    "content": "硫及其化合物的掌握标准：能说出硫、二氧化硫和硫酸的主要性质；能判断含硫物质之间的常见转化是不是氧化还原"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0117",
+    "kp_code": "cnk_h020",
+    "type": "context",
+    "content": "硫及其化合物属于物质的性质与应用模块，位于「必修二 第五章 化工生产中的重要非金属元素 5.1」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0118",
+    "kp_code": "cnk_h020",
+    "type": "method",
+    "content": "硫及其化合物的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0119",
+    "kp_code": "cnk_h020",
+    "type": "pitfall",
+    "content": "硫及其化合物的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0120",
+    "kp_code": "cnk_h020",
+    "type": "example",
+    "content": "硫及其化合物例题：硫在空气中燃烧，主要产物是？ 参考答案：二氧化硫"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0121",
+    "kp_code": "cnk_h021",
+    "type": "definition",
+    "content": "氮及其化合物：氮气化学性质不活泼。氨易溶于水显碱性，硝酸有酸性和氧化性，氮氧化物与酸雨、氮循环有关。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0122",
+    "kp_code": "cnk_h021",
+    "type": "criteria",
+    "content": "氮及其化合物的掌握标准：能说出氮气、氨和硝酸的主要性质；能说明氮在自然界循环中的常见转化"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0123",
+    "kp_code": "cnk_h021",
+    "type": "context",
+    "content": "氮及其化合物属于物质的性质与应用模块，位于「必修二 第五章 化工生产中的重要非金属元素 5.2」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0124",
+    "kp_code": "cnk_h021",
+    "type": "method",
+    "content": "氮及其化合物的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0125",
+    "kp_code": "cnk_h021",
+    "type": "pitfall",
+    "content": "氮及其化合物的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0126",
+    "kp_code": "cnk_h021",
+    "type": "example",
+    "content": "氮及其化合物例题：空气中含量最多、常温下很难直接参加反应的气体是？ 参考答案：氮气"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0127",
+    "kp_code": "cnk_h022",
+    "type": "definition",
+    "content": "无机非金属材料：硅是地壳中含量很高的元素。二氧化硅、硅酸盐是玻璃、陶瓷、水泥等无机非金属材料的主要成分。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0128",
+    "kp_code": "cnk_h022",
+    "type": "criteria",
+    "content": "无机非金属材料的掌握标准：能说出二氧化硅和硅酸盐的主要用途；能把玻璃、陶瓷、水泥与硅及其化合物对应起来"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0129",
+    "kp_code": "cnk_h022",
+    "type": "context",
+    "content": "无机非金属材料属于物质的性质与应用模块，位于「必修二 第五章 化工生产中的重要非金属元素 5.3」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0130",
+    "kp_code": "cnk_h022",
+    "type": "method",
+    "content": "无机非金属材料的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0131",
+    "kp_code": "cnk_h022",
+    "type": "pitfall",
+    "content": "无机非金属材料的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0132",
+    "kp_code": "cnk_h022",
+    "type": "example",
+    "content": "无机非金属材料例题：普通玻璃、水泥、陶瓷都属于？ 参考答案：无机非金属材料"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0133",
+    "kp_code": "cnk_h023",
+    "type": "definition",
+    "content": "整理与提升：综合第五章：硫及其化合物、氮及其化合物、无机非金属材料。不提前使用反应热、有机物或绿色化学的新概念。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0134",
+    "kp_code": "cnk_h023",
+    "type": "criteria",
+    "content": "整理与提升的掌握标准：能把硫、氮的典型性质和硅酸盐材料放在一起判断；能指出本章哪些转化有化合价变化"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0135",
+    "kp_code": "cnk_h023",
+    "type": "context",
+    "content": "整理与提升属于物质的性质与应用模块，位于「必修二 第五章 化工生产中的重要非金属元素 整理与提升」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0136",
+    "kp_code": "cnk_h023",
+    "type": "method",
+    "content": "整理与提升的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0137",
+    "kp_code": "cnk_h023",
+    "type": "pitfall",
+    "content": "整理与提升的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0138",
+    "kp_code": "cnk_h023",
+    "type": "example",
+    "content": "整理与提升例题：下列物质属于无机非金属材料的是？ 参考答案：普通玻璃"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0139",
+    "kp_code": "cnk_h024",
+    "type": "definition",
+    "content": "实验活动4 用化学沉淀法去除粗盐中的杂质离子：实验活动 4 用沉淀法除去粗盐溶液中的钙离子、镁离子和硫酸根离子。试剂加入顺序要保证过量钡离子也能被后面的碳酸根除去。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0140",
+    "kp_code": "cnk_h024",
+    "type": "criteria",
+    "content": "实验活动4 用化学沉淀法去除粗盐中的杂质离子的掌握标准：能说出要除去的主要杂质离子和常用试剂；能说明碳酸钠要在氯化钡之后加入的原因"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0141",
+    "kp_code": "cnk_h024",
+    "type": "context",
+    "content": "实验活动4 用化学沉淀法去除粗盐中的杂质离子属于科学探究与化学实验模块，位于「必修二 第五章 化工生产中的重要非金属元素 实验活动4」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0142",
+    "kp_code": "cnk_h024",
+    "type": "method",
+    "content": "实验活动4 用化学沉淀法去除粗盐中的杂质离子的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0143",
+    "kp_code": "cnk_h024",
+    "type": "pitfall",
+    "content": "实验活动4 用化学沉淀法去除粗盐中的杂质离子的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0144",
+    "kp_code": "cnk_h024",
+    "type": "example",
+    "content": "实验活动4 用化学沉淀法去除粗盐中的杂质离子例题：用化学沉淀法处理粗盐溶液，主要想除去的杂质离子通常包括？ 参考答案：钙离子、镁离子和硫酸根离子"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0145",
+    "kp_code": "cnk_h025",
+    "type": "definition",
+    "content": "实验活动5 不同价态含硫物质的转化：实验活动 5 通过氧化还原把不同价态的含硫物质互相转化，例如硫、硫化氢、二氧化硫、硫酸根之间的变化。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0146",
+    "kp_code": "cnk_h025",
+    "type": "criteria",
+    "content": "实验活动5 不同价态含硫物质的转化的掌握标准：能说出这个实验要观察的是不同价态含硫物质的转化；能根据化合价升降判断氧化剂和还原剂"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0147",
+    "kp_code": "cnk_h025",
+    "type": "context",
+    "content": "实验活动5 不同价态含硫物质的转化属于科学探究与化学实验模块，位于「必修二 第五章 化工生产中的重要非金属元素 实验活动5」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0148",
+    "kp_code": "cnk_h025",
+    "type": "method",
+    "content": "实验活动5 不同价态含硫物质的转化的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0149",
+    "kp_code": "cnk_h025",
+    "type": "pitfall",
+    "content": "实验活动5 不同价态含硫物质的转化的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0150",
+    "kp_code": "cnk_h025",
+    "type": "example",
+    "content": "实验活动5 不同价态含硫物质的转化例题：实验活动「不同价态含硫物质的转化」关注的是？ 参考答案：含硫物质怎样由一种化合价变成另一种化合价"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0151",
+    "kp_code": "cnk_h026",
+    "type": "definition",
+    "content": "化学反应与能量变化：化学反应伴随着能量变化。放出热量的是放热反应，吸收热量的是吸热反应。原电池把化学能转化成电能。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0152",
+    "kp_code": "cnk_h026",
+    "type": "criteria",
+    "content": "化学反应与能量变化的掌握标准：能区分放热反应和吸热反应；能说明原电池是把化学能转化成电能的装置"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0153",
+    "kp_code": "cnk_h026",
+    "type": "context",
+    "content": "化学反应与能量变化属于物质的化学变化模块，位于「必修二 第六章 化学反应与能量 6.1」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0154",
+    "kp_code": "cnk_h026",
+    "type": "method",
+    "content": "化学反应与能量变化的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0155",
+    "kp_code": "cnk_h026",
+    "type": "pitfall",
+    "content": "化学反应与能量变化的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0156",
+    "kp_code": "cnk_h026",
+    "type": "example",
+    "content": "化学反应与能量变化例题：木炭在空气中燃烧时，周围温度升高。这个反应属于？ 参考答案：放热反应"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0157",
+    "kp_code": "cnk_h027",
+    "type": "definition",
+    "content": "化学反应的速率与限度：化学反应有快有慢，也有一定限度。浓度、温度、催化剂和固体接触面积都会影响速率。可逆反应达到平衡时正逆反应仍在进行。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0158",
+    "kp_code": "cnk_h027",
+    "type": "criteria",
+    "content": "化学反应的速率与限度的掌握标准：能指出影响化学反应速率的常见因素；能说明可逆反应有限度、平衡是动态的"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0159",
+    "kp_code": "cnk_h027",
+    "type": "context",
+    "content": "化学反应的速率与限度属于物质的化学变化模块，位于「必修二 第六章 化学反应与能量 6.2」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0160",
+    "kp_code": "cnk_h027",
+    "type": "method",
+    "content": "化学反应的速率与限度的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0161",
+    "kp_code": "cnk_h027",
+    "type": "pitfall",
+    "content": "化学反应的速率与限度的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0162",
+    "kp_code": "cnk_h027",
+    "type": "example",
+    "content": "化学反应的速率与限度例题：把块状大理石改成粉末再与稀盐酸反应，反应通常会？ 参考答案：变快，因为接触面积增大"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0163",
+    "kp_code": "cnk_h028",
+    "type": "definition",
+    "content": "整理与提升：综合第六章：化学反应与能量变化、化学反应的速率与限度。不提前使用有机物或绿色化学的新概念。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0164",
+    "kp_code": "cnk_h028",
+    "type": "criteria",
+    "content": "整理与提升的掌握标准：能把放热吸热、原电池和速率限度放在一起判断；能指出改变条件怎样影响速率"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0165",
+    "kp_code": "cnk_h028",
+    "type": "context",
+    "content": "整理与提升属于物质的化学变化模块，位于「必修二 第六章 化学反应与能量 整理与提升」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0166",
+    "kp_code": "cnk_h028",
+    "type": "method",
+    "content": "整理与提升的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0167",
+    "kp_code": "cnk_h028",
+    "type": "pitfall",
+    "content": "整理与提升的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0168",
+    "kp_code": "cnk_h028",
+    "type": "example",
+    "content": "整理与提升例题：下列变化主要把化学能转化成电能的是？ 参考答案：原电池放电"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0169",
+    "kp_code": "cnk_h029",
+    "type": "definition",
+    "content": "实验活动6 化学能转化成电能：实验活动 6 用金属、电解质溶液和导线组成原电池，观察电流或灯泡，认识化学能向电能的转化。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0170",
+    "kp_code": "cnk_h029",
+    "type": "criteria",
+    "content": "实验活动6 化学能转化成电能的掌握标准：能说出这个实验要把化学能转化成电能；能指出原电池需要活泼性不同的电极和电解质溶液"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0171",
+    "kp_code": "cnk_h029",
+    "type": "context",
+    "content": "实验活动6 化学能转化成电能属于科学探究与化学实验模块，位于「必修二 第六章 化学反应与能量 实验活动6」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0172",
+    "kp_code": "cnk_h029",
+    "type": "method",
+    "content": "实验活动6 化学能转化成电能的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0173",
+    "kp_code": "cnk_h029",
+    "type": "pitfall",
+    "content": "实验活动6 化学能转化成电能的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0174",
+    "kp_code": "cnk_h029",
+    "type": "example",
+    "content": "实验活动6 化学能转化成电能例题：实验活动「化学能转化成电能」要做成的装置是？ 参考答案：原电池"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0175",
+    "kp_code": "cnk_h030",
+    "type": "definition",
+    "content": "实验活动7 化学反应速率的影响因素：实验活动 7 通过对照实验观察浓度、温度、催化剂或接触面积对反应快慢的影响。每次最好只改变一个条件。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0176",
+    "kp_code": "cnk_h030",
+    "type": "criteria",
+    "content": "实验活动7 化学反应速率的影响因素的掌握标准：能说出这个实验要探究的是影响速率的因素；能说明对照实验要控制变量"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0177",
+    "kp_code": "cnk_h030",
+    "type": "context",
+    "content": "实验活动7 化学反应速率的影响因素属于科学探究与化学实验模块，位于「必修二 第六章 化学反应与能量 实验活动7」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0178",
+    "kp_code": "cnk_h030",
+    "type": "method",
+    "content": "实验活动7 化学反应速率的影响因素的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0179",
+    "kp_code": "cnk_h030",
+    "type": "pitfall",
+    "content": "实验活动7 化学反应速率的影响因素的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0180",
+    "kp_code": "cnk_h030",
+    "type": "example",
+    "content": "实验活动7 化学反应速率的影响因素例题：实验活动「化学反应速率的影响因素」主要观察的是？ 参考答案：改变某个条件后，反应变快还是变慢"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0181",
+    "kp_code": "cnk_h031",
+    "type": "definition",
+    "content": "认识有机化合物：有机化合物主要含碳，并以碳骨架和官能团决定性质。同系物组成相差若干个 CH2，同分异构体分子式相同结构不同。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0182",
+    "kp_code": "cnk_h031",
+    "type": "criteria",
+    "content": "认识有机化合物的掌握标准：能指出有机化合物以碳骨架和官能团为认识线索；能区分同系物和同分异构体"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0183",
+    "kp_code": "cnk_h031",
+    "type": "context",
+    "content": "认识有机化合物属于物质的组成与结构模块，位于「必修二 第七章 有机化合物 7.1」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0184",
+    "kp_code": "cnk_h031",
+    "type": "method",
+    "content": "认识有机化合物的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0185",
+    "kp_code": "cnk_h031",
+    "type": "pitfall",
+    "content": "认识有机化合物的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0186",
+    "kp_code": "cnk_h031",
+    "type": "example",
+    "content": "认识有机化合物例题：有机化合物在组成上最突出的特点是？ 参考答案：一定含有碳元素"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0187",
+    "kp_code": "cnk_h032",
+    "type": "definition",
+    "content": "乙烯与有机高分子材料：乙烯分子含碳碳双键，能发生加成反应，也能加聚成聚乙烯。聚乙烯是常见的有机高分子材料。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0188",
+    "kp_code": "cnk_h032",
+    "type": "criteria",
+    "content": "乙烯与有机高分子材料的掌握标准：能说出乙烯含有碳碳双键、能加成和加聚；能说明聚乙烯由乙烯加聚得到"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0189",
+    "kp_code": "cnk_h032",
+    "type": "context",
+    "content": "乙烯与有机高分子材料属于物质的性质与应用模块，位于「必修二 第七章 有机化合物 7.2」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0190",
+    "kp_code": "cnk_h032",
+    "type": "method",
+    "content": "乙烯与有机高分子材料的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0191",
+    "kp_code": "cnk_h032",
+    "type": "pitfall",
+    "content": "乙烯与有机高分子材料的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0192",
+    "kp_code": "cnk_h032",
+    "type": "example",
+    "content": "乙烯与有机高分子材料例题：乙烯分子中的特征结构是？ 参考答案：碳碳双键"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0193",
+    "kp_code": "cnk_h033",
+    "type": "definition",
+    "content": "乙醇与乙酸：乙醇含羟基，能燃烧，能被氧化成乙醛或乙酸，也能与钠反应放出氢气。乙酸含羧基，有酸性，能与乙醇发生酯化。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0194",
+    "kp_code": "cnk_h033",
+    "type": "criteria",
+    "content": "乙醇与乙酸的掌握标准：能说出乙醇和乙酸的主要官能团和典型性质；能说明乙醇氧化、乙酸酸性以及酯化的基本事实"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0195",
+    "kp_code": "cnk_h033",
+    "type": "context",
+    "content": "乙醇与乙酸属于物质的性质与应用模块，位于「必修二 第七章 有机化合物 7.3」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0196",
+    "kp_code": "cnk_h033",
+    "type": "method",
+    "content": "乙醇与乙酸的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0197",
+    "kp_code": "cnk_h033",
+    "type": "pitfall",
+    "content": "乙醇与乙酸的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0198",
+    "kp_code": "cnk_h033",
+    "type": "example",
+    "content": "乙醇与乙酸例题：乙醇分子中决定其主要化学性质的官能团是？ 参考答案：羟基"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0199",
+    "kp_code": "cnk_h034",
+    "type": "definition",
+    "content": "基本营养物质：糖类、油脂和蛋白质是基本营养物质。淀粉、葡萄糖属于糖类，油脂水解得到脂肪酸和甘油，蛋白质水解得到氨基酸。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0200",
+    "kp_code": "cnk_h034",
+    "type": "criteria",
+    "content": "基本营养物质的掌握标准：能指出糖类、油脂、蛋白质三类基本营养物质；能说明它们水解或特征反应的基本事实"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0201",
+    "kp_code": "cnk_h034",
+    "type": "context",
+    "content": "基本营养物质属于物质的性质与应用模块，位于「必修二 第七章 有机化合物 7.4」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0202",
+    "kp_code": "cnk_h034",
+    "type": "method",
+    "content": "基本营养物质的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0203",
+    "kp_code": "cnk_h034",
+    "type": "pitfall",
+    "content": "基本营养物质的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0204",
+    "kp_code": "cnk_h034",
+    "type": "example",
+    "content": "基本营养物质例题：淀粉、葡萄糖都属于？ 参考答案：糖类"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0205",
+    "kp_code": "cnk_h035",
+    "type": "definition",
+    "content": "整理与提升：综合第七章：认识有机化合物、乙烯与有机高分子材料、乙醇与乙酸、基本营养物质。不提前使用选择性必修才出现的反应历程。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0206",
+    "kp_code": "cnk_h035",
+    "type": "criteria",
+    "content": "整理与提升的掌握标准：能用碳骨架和官能团判断本章典型有机物；能把加成、加聚、氧化、酯化和营养物质水解对应起来"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0207",
+    "kp_code": "cnk_h035",
+    "type": "context",
+    "content": "整理与提升属于物质的组成与结构模块，位于「必修二 第七章 有机化合物 整理与提升」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0208",
+    "kp_code": "cnk_h035",
+    "type": "method",
+    "content": "整理与提升的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0209",
+    "kp_code": "cnk_h035",
+    "type": "pitfall",
+    "content": "整理与提升的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0210",
+    "kp_code": "cnk_h035",
+    "type": "example",
+    "content": "整理与提升例题：下列物质属于有机高分子的是？ 参考答案：聚乙烯"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0211",
+    "kp_code": "cnk_h036",
+    "type": "definition",
+    "content": "实验活动8 搭建球棍模型认识有机化合物分子结构的特点：实验活动 8 用球棍模型搭建甲烷、乙烯等分子，观察碳的四条键、双键的连接方式和分子的空间形状。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0212",
+    "kp_code": "cnk_h036",
+    "type": "criteria",
+    "content": "实验活动8 搭建球棍模型认识有机化合物分子结构的特点的掌握标准：能说出球棍模型用来表示原子和化学键；能根据模型指出甲烷是四面体、乙烯含双键"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0213",
+    "kp_code": "cnk_h036",
+    "type": "context",
+    "content": "实验活动8 搭建球棍模型认识有机化合物分子结构的特点属于科学探究与化学实验模块，位于「必修二 第七章 有机化合物 实验活动8」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0214",
+    "kp_code": "cnk_h036",
+    "type": "method",
+    "content": "实验活动8 搭建球棍模型认识有机化合物分子结构的特点的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0215",
+    "kp_code": "cnk_h036",
+    "type": "pitfall",
+    "content": "实验活动8 搭建球棍模型认识有机化合物分子结构的特点的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0216",
+    "kp_code": "cnk_h036",
+    "type": "example",
+    "content": "实验活动8 搭建球棍模型认识有机化合物分子结构的特点例题：球棍模型里，球通常表示？ 参考答案：原子"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0217",
+    "kp_code": "cnk_h037",
+    "type": "definition",
+    "content": "实验活动9 乙醇、乙酸的主要性质：实验活动 9 观察乙醇和乙酸的主要性质，例如乙醇燃烧、与钠反应，乙酸的酸性以及二者在浓硫酸加热下的酯化。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0218",
+    "kp_code": "cnk_h037",
+    "type": "criteria",
+    "content": "实验活动9 乙醇、乙酸的主要性质的掌握标准：能说出这个实验要验证乙醇和乙酸的主要性质；能指出酯化需要浓硫酸并注意加热安全"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0219",
+    "kp_code": "cnk_h037",
+    "type": "context",
+    "content": "实验活动9 乙醇、乙酸的主要性质属于科学探究与化学实验模块，位于「必修二 第七章 有机化合物 实验活动9」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0220",
+    "kp_code": "cnk_h037",
+    "type": "method",
+    "content": "实验活动9 乙醇、乙酸的主要性质的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0221",
+    "kp_code": "cnk_h037",
+    "type": "pitfall",
+    "content": "实验活动9 乙醇、乙酸的主要性质的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0222",
+    "kp_code": "cnk_h037",
+    "type": "example",
+    "content": "实验活动9 乙醇、乙酸的主要性质例题：实验活动「乙醇、乙酸的主要性质」要观察的对象是？ 参考答案：乙醇和乙酸各自的特征反应"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0223",
+    "kp_code": "cnk_h038",
+    "type": "definition",
+    "content": "自然资源的开发利用：煤、石油、天然气是重要化石能源，海水中有氯化钠等资源，金属矿物经冶炼得到金属。开发利用要节约并减少污染。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0224",
+    "kp_code": "cnk_h038",
+    "type": "criteria",
+    "content": "自然资源的开发利用的掌握标准：能举例说明化石能源、海水和矿物的化学利用；能说明合理开发、节约使用的必要性"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0225",
+    "kp_code": "cnk_h038",
+    "type": "context",
+    "content": "自然资源的开发利用属于化学与社会·跨学科实践模块，位于「必修二 第八章 化学与可持续发展 8.1」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0226",
+    "kp_code": "cnk_h038",
+    "type": "method",
+    "content": "自然资源的开发利用的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0227",
+    "kp_code": "cnk_h038",
+    "type": "pitfall",
+    "content": "自然资源的开发利用的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0228",
+    "kp_code": "cnk_h038",
+    "type": "example",
+    "content": "自然资源的开发利用例题：煤、石油、天然气都属于？ 参考答案：化石能源"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0229",
+    "kp_code": "cnk_h039",
+    "type": "definition",
+    "content": "化学品的合理使用：药品、肥料、农药等化学品能服务生产和生活，但要按量、按说明使用，避免滥用和残留危害。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0230",
+    "kp_code": "cnk_h039",
+    "type": "criteria",
+    "content": "化学品的合理使用的掌握标准：能举例说明药品和肥料的合理使用；能指出过量使用化学品可能带来的问题"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0231",
+    "kp_code": "cnk_h039",
+    "type": "context",
+    "content": "化学品的合理使用属于化学与社会·跨学科实践模块，位于「必修二 第八章 化学与可持续发展 8.2」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0232",
+    "kp_code": "cnk_h039",
+    "type": "method",
+    "content": "化学品的合理使用的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0233",
+    "kp_code": "cnk_h039",
+    "type": "pitfall",
+    "content": "化学品的合理使用的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0234",
+    "kp_code": "cnk_h039",
+    "type": "example",
+    "content": "化学品的合理使用例题：生病时按医嘱服用对症药物，这种做法属于？ 参考答案：化学品的合理使用"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0235",
+    "kp_code": "cnk_h040",
+    "type": "definition",
+    "content": "环境保护与绿色化学：环境保护要求减少污染物排放。绿色化学强调从源头减少污染、提高原子利用率，而不是先污染再治理。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0236",
+    "kp_code": "cnk_h040",
+    "type": "criteria",
+    "content": "环境保护与绿色化学的掌握标准：能说出绿色化学的基本思想；能把环境保护与减少排放、合理利用资源联系起来"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0237",
+    "kp_code": "cnk_h040",
+    "type": "context",
+    "content": "环境保护与绿色化学属于化学与社会·跨学科实践模块，位于「必修二 第八章 化学与可持续发展 8.3」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0238",
+    "kp_code": "cnk_h040",
+    "type": "method",
+    "content": "环境保护与绿色化学的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0239",
+    "kp_code": "cnk_h040",
+    "type": "pitfall",
+    "content": "环境保护与绿色化学的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0240",
+    "kp_code": "cnk_h040",
+    "type": "example",
+    "content": "环境保护与绿色化学例题：绿色化学更强调的是？ 参考答案：从源头减少污染，让反应尽量把原子都用到产物里"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0241",
+    "kp_code": "cnk_h041",
+    "type": "definition",
+    "content": "整理与提升：综合第八章：自然资源的开发利用、化学品的合理使用、环境保护与绿色化学。不引入未建的选择性必修概念。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0242",
+    "kp_code": "cnk_h041",
+    "type": "criteria",
+    "content": "整理与提升的掌握标准：能把资源利用、化学品使用和绿色化学放在一起判断；能指出不符合可持续发展的做法"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0243",
+    "kp_code": "cnk_h041",
+    "type": "context",
+    "content": "整理与提升属于化学与社会·跨学科实践模块，位于「必修二 第八章 化学与可持续发展 整理与提升」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0244",
+    "kp_code": "cnk_h041",
+    "type": "method",
+    "content": "整理与提升的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0245",
+    "kp_code": "cnk_h041",
+    "type": "pitfall",
+    "content": "整理与提升的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0246",
+    "kp_code": "cnk_h041",
+    "type": "example",
+    "content": "整理与提升例题：石油既是能源，也是有机化工的原料。这种认识属于？ 参考答案：自然资源的开发利用"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0247",
+    "kp_code": "cnk_h042",
+    "type": "definition",
+    "content": "引言：本册从能量、速率与平衡、水溶液中的离子平衡和电能四个角度，继续研究化学反应。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0248",
+    "kp_code": "cnk_h042",
+    "type": "criteria",
+    "content": "引言的掌握标准：能说出本册要研究的是化学反应本身的原理；能把能量变化和反应是否发生区分开"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0249",
+    "kp_code": "cnk_h042",
+    "type": "context",
+    "content": "引言属于物质的化学变化模块，位于「选必一 引言」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0250",
+    "kp_code": "cnk_h042",
+    "type": "method",
+    "content": "引言的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0251",
+    "kp_code": "cnk_h042",
+    "type": "pitfall",
+    "content": "引言的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0252",
+    "kp_code": "cnk_h042",
+    "type": "example",
+    "content": "引言例题：选择性必修第一册《化学反应原理》主要研究的是？ 参考答案：化学反应的能量、速率、平衡和电能转化"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0253",
+    "kp_code": "cnk_h043",
+    "type": "definition",
+    "content": "反应热：反应热表示恒温下反应放出或吸收的热量。放热反应焓变小于零，吸热反应焓变大于零。热化学方程式要注明状态。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0254",
+    "kp_code": "cnk_h043",
+    "type": "criteria",
+    "content": "反应热的掌握标准：能根据焓变的正负判断放热或吸热；能指出热化学方程式必须写聚集状态"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0255",
+    "kp_code": "cnk_h043",
+    "type": "context",
+    "content": "反应热属于物质的化学变化模块，位于「选必一 第一章 化学反应的热效应 1.1」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0256",
+    "kp_code": "cnk_h043",
+    "type": "method",
+    "content": "反应热的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0257",
+    "kp_code": "cnk_h043",
+    "type": "pitfall",
+    "content": "反应热的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0258",
+    "kp_code": "cnk_h043",
+    "type": "example",
+    "content": "反应热例题：一个反应的焓变小于零，这个反应是？ 参考答案：放热反应"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0259",
+    "kp_code": "cnk_h044",
+    "type": "definition",
+    "content": "反应热的计算：反应热只与始态和终态有关。可以用盖斯定律把已知反应的焓变相加减，也可以按热化学方程式的物质的量换算热量。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0260",
+    "kp_code": "cnk_h044",
+    "type": "criteria",
+    "content": "反应热的计算的掌握标准：能用盖斯定律由已知焓变求未知焓变；能按热化学方程式把物质的量换算成热量"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0261",
+    "kp_code": "cnk_h044",
+    "type": "context",
+    "content": "反应热的计算属于物质的化学变化模块，位于「选必一 第一章 化学反应的热效应 1.2」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0262",
+    "kp_code": "cnk_h044",
+    "type": "method",
+    "content": "反应热的计算的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0263",
+    "kp_code": "cnk_h044",
+    "type": "pitfall",
+    "content": "反应热的计算的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0264",
+    "kp_code": "cnk_h044",
+    "type": "example",
+    "content": "反应热的计算例题：盖斯定律说的是？ 参考答案：反应热只取决于始态和终态，与途径无关"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0265",
+    "kp_code": "cnk_h045",
+    "type": "definition",
+    "content": "整理与提升：综合第一章：反应热的符号、热化学方程式和盖斯定律。不提前使用化学平衡常数或电解的新概念。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0266",
+    "kp_code": "cnk_h045",
+    "type": "criteria",
+    "content": "整理与提升的掌握标准：能把放热吸热和焓变符号放在一起判断；能说明反应热与途径无关"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0267",
+    "kp_code": "cnk_h045",
+    "type": "context",
+    "content": "整理与提升属于物质的化学变化模块，位于「选必一 第一章 化学反应的热效应 整理与提升」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0268",
+    "kp_code": "cnk_h045",
+    "type": "method",
+    "content": "整理与提升的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0269",
+    "kp_code": "cnk_h045",
+    "type": "pitfall",
+    "content": "整理与提升的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0270",
+    "kp_code": "cnk_h045",
+    "type": "example",
+    "content": "整理与提升例题：焓变大于零的反应是？ 参考答案：吸热反应"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0271",
+    "kp_code": "cnk_h046",
+    "type": "definition",
+    "content": "化学反应速率：化学反应速率常用单位时间内浓度的变化来表示。浓度、压强、温度、催化剂和固体接触面积都会影响速率。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0272",
+    "kp_code": "cnk_h046",
+    "type": "criteria",
+    "content": "化学反应速率的掌握标准：能用浓度变化除以时间表示平均速率；能指出升高温度、加入催化剂通常使反应加快"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0273",
+    "kp_code": "cnk_h046",
+    "type": "context",
+    "content": "化学反应速率属于物质的化学变化模块，位于「选必一 第二章 化学反应速率与化学平衡 2.1」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0274",
+    "kp_code": "cnk_h046",
+    "type": "method",
+    "content": "化学反应速率的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0275",
+    "kp_code": "cnk_h046",
+    "type": "pitfall",
+    "content": "化学反应速率的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0276",
+    "kp_code": "cnk_h046",
+    "type": "example",
+    "content": "化学反应速率例题：其他条件不变，升高温度时，化学反应速率通常会？ 参考答案：加快"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0277",
+    "kp_code": "cnk_h047",
+    "type": "definition",
+    "content": "化学平衡：可逆反应达到化学平衡时，正逆反应速率相等，各组分浓度不再改变，反应仍在进行。浓度商小于平衡常数时反应正向进行。平衡常数主要随温度改变。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0278",
+    "kp_code": "cnk_h047",
+    "type": "criteria",
+    "content": "化学平衡的掌握标准：能说明化学平衡是动态的；能用浓度商与平衡常数比较反应进行的方向"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0279",
+    "kp_code": "cnk_h047",
+    "type": "context",
+    "content": "化学平衡属于物质的化学变化模块，位于「选必一 第二章 化学反应速率与化学平衡 2.2」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0280",
+    "kp_code": "cnk_h047",
+    "type": "method",
+    "content": "化学平衡的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0281",
+    "kp_code": "cnk_h047",
+    "type": "pitfall",
+    "content": "化学平衡的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0282",
+    "kp_code": "cnk_h047",
+    "type": "example",
+    "content": "化学平衡例题：可逆反应达到化学平衡时，正确的是？ 参考答案：正反应速率等于逆反应速率，各组分浓度不再随时间改变"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0283",
+    "kp_code": "cnk_h048",
+    "type": "definition",
+    "content": "化学反应的方向：反应能否自发进行，要同时看焓变和熵变。焓减且熵增的反应，自发趋势更明显。这里只做定性判断，不计算具体的自由能数值。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0284",
+    "kp_code": "cnk_h048",
+    "type": "criteria",
+    "content": "化学反应的方向的掌握标准：能说明自发趋势要同时看焓变和熵变；能判断焓减且熵增的反应更倾向于自发"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0285",
+    "kp_code": "cnk_h048",
+    "type": "context",
+    "content": "化学反应的方向属于物质的化学变化模块，位于「选必一 第二章 化学反应速率与化学平衡 2.3」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0286",
+    "kp_code": "cnk_h048",
+    "type": "method",
+    "content": "化学反应的方向的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0287",
+    "kp_code": "cnk_h048",
+    "type": "pitfall",
+    "content": "化学反应的方向的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0288",
+    "kp_code": "cnk_h048",
+    "type": "example",
+    "content": "化学反应的方向例题：判断化学反应的方向，不能只看？ 参考答案：反应是不是看起来很快"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0289",
+    "kp_code": "cnk_h049",
+    "type": "definition",
+    "content": "化学反应的调控：可以通过浓度、压强、温度和催化剂调控速率与平衡。加压使气体分子数减少的方向占优势；升温使吸热方向占优势；催化剂加快反应但不移动平衡。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0290",
+    "kp_code": "cnk_h049",
+    "type": "criteria",
+    "content": "化学反应的调控的掌握标准：能根据条件变化说明平衡移动方向；能说明催化剂加快反应但不改变平衡限度"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0291",
+    "kp_code": "cnk_h049",
+    "type": "context",
+    "content": "化学反应的调控属于物质的化学变化模块，位于「选必一 第二章 化学反应速率与化学平衡 2.4」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0292",
+    "kp_code": "cnk_h049",
+    "type": "method",
+    "content": "化学反应的调控的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0293",
+    "kp_code": "cnk_h049",
+    "type": "pitfall",
+    "content": "化学反应的调控的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0294",
+    "kp_code": "cnk_h049",
+    "type": "example",
+    "content": "化学反应的调控例题：可逆反应已达平衡。增大反应物浓度，在其他条件不变时，平衡通常？ 参考答案：向正反应方向移动"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0295",
+    "kp_code": "cnk_h050",
+    "type": "definition",
+    "content": "整理与提升：综合第二章：反应速率、化学平衡、反应方向和调控。不引入水溶液电离常数或电解池的新概念。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0296",
+    "kp_code": "cnk_h050",
+    "type": "criteria",
+    "content": "整理与提升的掌握标准：能区分速率、平衡和方向；能判断改变条件后速率和平衡分别怎样变"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0297",
+    "kp_code": "cnk_h050",
+    "type": "context",
+    "content": "整理与提升属于物质的化学变化模块，位于「选必一 第二章 化学反应速率与化学平衡 整理与提升」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0298",
+    "kp_code": "cnk_h050",
+    "type": "method",
+    "content": "整理与提升的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0299",
+    "kp_code": "cnk_h050",
+    "type": "pitfall",
+    "content": "整理与提升的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0300",
+    "kp_code": "cnk_h050",
+    "type": "example",
+    "content": "整理与提升例题：反应很快，是否等于一定进行到底？ 参考答案：不等于。快慢和限度是两回事"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0301",
+    "kp_code": "cnk_h051",
+    "type": "definition",
+    "content": "实验活动1 探究影响化学平衡移动的因素：实验活动 1 通过改变浓度、温度或压强，观察可逆体系的现象变化，判断平衡是否移动。每次尽量只改变一个条件。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0302",
+    "kp_code": "cnk_h051",
+    "type": "criteria",
+    "content": "实验活动1 探究影响化学平衡移动的因素的掌握标准：能说出这个实验要探究的是影响平衡移动的因素；能说明对照时要控制变量，并记录现象"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0303",
+    "kp_code": "cnk_h051",
+    "type": "context",
+    "content": "实验活动1 探究影响化学平衡移动的因素属于科学探究与化学实验模块，位于「选必一 第二章 化学反应速率与化学平衡 实验活动1」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0304",
+    "kp_code": "cnk_h051",
+    "type": "method",
+    "content": "实验活动1 探究影响化学平衡移动的因素的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0305",
+    "kp_code": "cnk_h051",
+    "type": "pitfall",
+    "content": "实验活动1 探究影响化学平衡移动的因素的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0306",
+    "kp_code": "cnk_h051",
+    "type": "example",
+    "content": "实验活动1 探究影响化学平衡移动的因素例题：实验活动「探究影响化学平衡移动的因素」主要要弄清的是？ 参考答案：改变条件后，平衡向哪个方向移动"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0307",
+    "kp_code": "cnk_h052",
+    "type": "definition",
+    "content": "电离平衡：强电解质在水中完全电离。弱电解质只部分电离，存在电离平衡。稀释弱酸时，电离程度通常增大。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0308",
+    "kp_code": "cnk_h052",
+    "type": "criteria",
+    "content": "电离平衡的掌握标准：能区分强电解质和弱电解质；能说明弱电解质存在电离平衡"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0309",
+    "kp_code": "cnk_h052",
+    "type": "context",
+    "content": "电离平衡属于物质的化学变化模块，位于「选必一 第三章 水溶液中的离子反应与平衡 3.1」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0310",
+    "kp_code": "cnk_h052",
+    "type": "method",
+    "content": "电离平衡的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0311",
+    "kp_code": "cnk_h052",
+    "type": "pitfall",
+    "content": "电离平衡的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0312",
+    "kp_code": "cnk_h052",
+    "type": "example",
+    "content": "电离平衡例题：盐酸在水中几乎完全电离，它属于？ 参考答案：强电解质"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0313",
+    "kp_code": "cnk_h053",
+    "type": "definition",
+    "content": "水的电离和溶液的pH：水能微弱电离。常温下中性溶液 pH 等于 7，酸性小于 7，碱性大于 7。稀强酸可按完全电离由氢离子浓度估计 pH。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0314",
+    "kp_code": "cnk_h053",
+    "type": "criteria",
+    "content": "水的电离和溶液的pH的掌握标准：能根据 pH 判断常温下溶液的酸碱性；能由稀强酸的氢离子浓度说出 pH"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0315",
+    "kp_code": "cnk_h053",
+    "type": "context",
+    "content": "水的电离和溶液的pH属于物质的化学变化模块，位于「选必一 第三章 水溶液中的离子反应与平衡 3.2」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0316",
+    "kp_code": "cnk_h053",
+    "type": "method",
+    "content": "水的电离和溶液的pH的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0317",
+    "kp_code": "cnk_h053",
+    "type": "pitfall",
+    "content": "水的电离和溶液的pH的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0318",
+    "kp_code": "cnk_h053",
+    "type": "example",
+    "content": "水的电离和溶液的pH例题：常温下，pH 小于 7 的溶液呈？ 参考答案：酸性"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0319",
+    "kp_code": "cnk_h054",
+    "type": "definition",
+    "content": "盐类的水解：盐类水解是弱离子与水结合，生成弱电解质。强酸弱碱盐溶液常显酸性，强碱弱酸盐溶液常显碱性，强酸强碱盐一般不水解。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0320",
+    "kp_code": "cnk_h054",
+    "type": "criteria",
+    "content": "盐类的水解的掌握标准：能判断常见盐溶液的酸碱性；能说明水解是弱离子与水的作用"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0321",
+    "kp_code": "cnk_h054",
+    "type": "context",
+    "content": "盐类的水解属于物质的化学变化模块，位于「选必一 第三章 水溶液中的离子反应与平衡 3.3」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0322",
+    "kp_code": "cnk_h054",
+    "type": "method",
+    "content": "盐类的水解的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0323",
+    "kp_code": "cnk_h054",
+    "type": "pitfall",
+    "content": "盐类的水解的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0324",
+    "kp_code": "cnk_h054",
+    "type": "example",
+    "content": "盐类的水解例题：氯化铵溶液常显酸性，主要是因为？ 参考答案：铵根离子水解，使溶液中氢离子多于氢氧根"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0325",
+    "kp_code": "cnk_h055",
+    "type": "definition",
+    "content": "沉淀溶解平衡：难溶电解质在水中存在沉淀溶解平衡。离子浓度增大到超过限度时会析出沉淀；把构成沉淀的离子消耗掉，沉淀会溶解。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0326",
+    "kp_code": "cnk_h055",
+    "type": "criteria",
+    "content": "沉淀溶解平衡的掌握标准：能说明沉淀溶解是动态平衡；能定性判断离子浓度变化对沉淀生成或溶解的影响"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0327",
+    "kp_code": "cnk_h055",
+    "type": "context",
+    "content": "沉淀溶解平衡属于物质的化学变化模块，位于「选必一 第三章 水溶液中的离子反应与平衡 3.4」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0328",
+    "kp_code": "cnk_h055",
+    "type": "method",
+    "content": "沉淀溶解平衡的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0329",
+    "kp_code": "cnk_h055",
+    "type": "pitfall",
+    "content": "沉淀溶解平衡的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0330",
+    "kp_code": "cnk_h055",
+    "type": "example",
+    "content": "沉淀溶解平衡例题：难溶电解质放在水中，达到沉淀溶解平衡时？ 参考答案：溶解和沉淀仍在进行，只是速率相等"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0331",
+    "kp_code": "cnk_h056",
+    "type": "definition",
+    "content": "整理与提升：综合第三章：电离平衡、水的电离和 pH、盐类水解、沉淀溶解平衡。不引入原电池和电解池。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0332",
+    "kp_code": "cnk_h056",
+    "type": "criteria",
+    "content": "整理与提升的掌握标准：能把弱电解质、pH、水解和沉淀放在一起判断；能说明这些平衡都会因浓度变化而移动"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0333",
+    "kp_code": "cnk_h056",
+    "type": "context",
+    "content": "整理与提升属于物质的化学变化模块，位于「选必一 第三章 水溶液中的离子反应与平衡 整理与提升」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0334",
+    "kp_code": "cnk_h056",
+    "type": "method",
+    "content": "整理与提升的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0335",
+    "kp_code": "cnk_h056",
+    "type": "pitfall",
+    "content": "整理与提升的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0336",
+    "kp_code": "cnk_h056",
+    "type": "example",
+    "content": "整理与提升例题：常温下 pH 大于 7，说明溶液？ 参考答案：显碱性"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0337",
+    "kp_code": "cnk_h057",
+    "type": "definition",
+    "content": "实验活动2 强酸与强碱的中和滴定：实验活动 2 用已知浓度的强酸或强碱滴定未知浓度的另一方，靠指示剂判断终点，并用物质的量关系计算浓度。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0338",
+    "kp_code": "cnk_h057",
+    "type": "criteria",
+    "content": "实验活动2 强酸与强碱的中和滴定的掌握标准：能说出中和滴定是为了测定浓度；能指出滴定要控制滴速并平视读数"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0339",
+    "kp_code": "cnk_h057",
+    "type": "context",
+    "content": "实验活动2 强酸与强碱的中和滴定属于科学探究与化学实验模块，位于「选必一 第三章 水溶液中的离子反应与平衡 实验活动2」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0340",
+    "kp_code": "cnk_h057",
+    "type": "method",
+    "content": "实验活动2 强酸与强碱的中和滴定的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0341",
+    "kp_code": "cnk_h057",
+    "type": "pitfall",
+    "content": "实验活动2 强酸与强碱的中和滴定的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0342",
+    "kp_code": "cnk_h057",
+    "type": "example",
+    "content": "实验活动2 强酸与强碱的中和滴定例题：强酸与强碱的中和滴定，主要目的是？ 参考答案：测定未知酸或碱的浓度"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0343",
+    "kp_code": "cnk_h058",
+    "type": "definition",
+    "content": "实验活动3 盐类水解的应用：实验活动 3 利用盐类水解，例如观察盐溶液的酸碱性，或用加热促进水解来制备胶体、除去杂质。操作上要控制温度，不把溶液蒸干硬烤。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0344",
+    "kp_code": "cnk_h058",
+    "type": "criteria",
+    "content": "实验活动3 盐类水解的应用的掌握标准：能说出这个实验要用盐类水解解决问题；能指出加热常能促进水解，并注意安全"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0345",
+    "kp_code": "cnk_h058",
+    "type": "context",
+    "content": "实验活动3 盐类水解的应用属于科学探究与化学实验模块，位于「选必一 第三章 水溶液中的离子反应与平衡 实验活动3」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0346",
+    "kp_code": "cnk_h058",
+    "type": "method",
+    "content": "实验活动3 盐类水解的应用的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0347",
+    "kp_code": "cnk_h058",
+    "type": "pitfall",
+    "content": "实验活动3 盐类水解的应用的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0348",
+    "kp_code": "cnk_h058",
+    "type": "example",
+    "content": "实验活动3 盐类水解的应用例题：实验活动「盐类水解的应用」主要依据的原理是？ 参考答案：盐电离出的弱离子与水作用，使平衡发生移动"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0349",
+    "kp_code": "cnk_h059",
+    "type": "definition",
+    "content": "原电池：原电池把化学能转化为电能。较活泼的电极作负极，发生氧化反应；正极发生还原反应。电子经导线由负极流向正极。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0350",
+    "kp_code": "cnk_h059",
+    "type": "criteria",
+    "content": "原电池的掌握标准：能判断原电池的正负极；能说明电子在导线中的流向"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0351",
+    "kp_code": "cnk_h059",
+    "type": "context",
+    "content": "原电池属于物质的化学变化模块，位于「选必一 第四章 化学反应与电能 4.1」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0352",
+    "kp_code": "cnk_h059",
+    "type": "method",
+    "content": "原电池的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0353",
+    "kp_code": "cnk_h059",
+    "type": "pitfall",
+    "content": "原电池的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0354",
+    "kp_code": "cnk_h059",
+    "type": "example",
+    "content": "原电池例题：原电池工作时，能量转化主要是？ 参考答案：化学能转化为电能"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0355",
+    "kp_code": "cnk_h060",
+    "type": "definition",
+    "content": "电解池：电解池把电能转化为化学能。与电源正极相连的是阳极，发生氧化反应；阴极发生还原反应。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0356",
+    "kp_code": "cnk_h060",
+    "type": "criteria",
+    "content": "电解池的掌握标准：能区分电解池的阴阳极；能说明电解是电能转化为化学能"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0357",
+    "kp_code": "cnk_h060",
+    "type": "context",
+    "content": "电解池属于物质的化学变化模块，位于「选必一 第四章 化学反应与电能 4.2」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0358",
+    "kp_code": "cnk_h060",
+    "type": "method",
+    "content": "电解池的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0359",
+    "kp_code": "cnk_h060",
+    "type": "pitfall",
+    "content": "电解池的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0360",
+    "kp_code": "cnk_h060",
+    "type": "example",
+    "content": "电解池例题：电解池工作时，能量转化主要是？ 参考答案：电能转化为化学能"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0361",
+    "kp_code": "cnk_h061",
+    "type": "definition",
+    "content": "金属的腐蚀与防护：钢铁在潮湿空气中会发生电化学腐蚀。防护可以用涂覆、改变成分，或连接更活泼的金属作牺牲阳极。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0362",
+    "kp_code": "cnk_h061",
+    "type": "criteria",
+    "content": "金属的腐蚀与防护的掌握标准：能说出电化学腐蚀需要水和氧气等条件；能举例说明牺牲阳极和覆盖层怎样保护金属"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0363",
+    "kp_code": "cnk_h061",
+    "type": "context",
+    "content": "金属的腐蚀与防护属于物质的化学变化模块，位于「选必一 第四章 化学反应与电能 4.3」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0364",
+    "kp_code": "cnk_h061",
+    "type": "method",
+    "content": "金属的腐蚀与防护的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0365",
+    "kp_code": "cnk_h061",
+    "type": "pitfall",
+    "content": "金属的腐蚀与防护的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0366",
+    "kp_code": "cnk_h061",
+    "type": "example",
+    "content": "金属的腐蚀与防护例题：铁在中性潮湿空气中腐蚀，通常需要？ 参考答案：水和氧气"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0367",
+    "kp_code": "cnk_h062",
+    "type": "definition",
+    "content": "整理与提升：综合第四章：原电池、电解池、金属的腐蚀与防护。不引入未建的选择性必修其他模块。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0368",
+    "kp_code": "cnk_h062",
+    "type": "criteria",
+    "content": "整理与提升的掌握标准：能区分原电池和电解池的能量转化；能把电极反应和金属防护联系起来"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0369",
+    "kp_code": "cnk_h062",
+    "type": "context",
+    "content": "整理与提升属于物质的化学变化模块，位于「选必一 第四章 化学反应与电能 整理与提升」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0370",
+    "kp_code": "cnk_h062",
+    "type": "method",
+    "content": "整理与提升的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0371",
+    "kp_code": "cnk_h062",
+    "type": "pitfall",
+    "content": "整理与提升的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0372",
+    "kp_code": "cnk_h062",
+    "type": "example",
+    "content": "整理与提升例题：不接外加电源、靠自发反应产生电流的装置是？ 参考答案：原电池"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0373",
+    "kp_code": "cnk_h063",
+    "type": "definition",
+    "content": "实验活动4 简单的电镀实验：实验活动 4 用直流电源把金属镀到工件表面。待镀件作阴极，镀层金属作阳极，电解液中含有该金属的离子。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0374",
+    "kp_code": "cnk_h063",
+    "type": "criteria",
+    "content": "实验活动4 简单的电镀实验的掌握标准：能说出电镀实验里工件应接阴极；能指出电极接反会得不到预期镀层"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0375",
+    "kp_code": "cnk_h063",
+    "type": "context",
+    "content": "实验活动4 简单的电镀实验属于科学探究与化学实验模块，位于「选必一 第四章 化学反应与电能 实验活动4」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0376",
+    "kp_code": "cnk_h063",
+    "type": "method",
+    "content": "实验活动4 简单的电镀实验的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0377",
+    "kp_code": "cnk_h063",
+    "type": "pitfall",
+    "content": "实验活动4 简单的电镀实验的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0378",
+    "kp_code": "cnk_h063",
+    "type": "example",
+    "content": "实验活动4 简单的电镀实验例题：简单电镀实验中，待镀工件应当连接？ 参考答案：电源负极，作阴极"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0379",
+    "kp_code": "cnk_h064",
+    "type": "definition",
+    "content": "实验活动5 制作简单的燃料电池：实验活动 5 用燃料和氧化剂在两个电极上反应，把化学能转化成电能。氢氧燃料电池中，氢气在负极被氧化。氢气易燃，要远离明火。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0380",
+    "kp_code": "cnk_h064",
+    "type": "criteria",
+    "content": "实验活动5 制作简单的燃料电池的掌握标准：能说出燃料电池是在持续供给燃料时把化学能变成电能；能指出氢气易燃，实验要远离明火"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0381",
+    "kp_code": "cnk_h064",
+    "type": "context",
+    "content": "实验活动5 制作简单的燃料电池属于科学探究与化学实验模块，位于「选必一 第四章 化学反应与电能 实验活动5」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0382",
+    "kp_code": "cnk_h064",
+    "type": "method",
+    "content": "实验活动5 制作简单的燃料电池的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0383",
+    "kp_code": "cnk_h064",
+    "type": "pitfall",
+    "content": "实验活动5 制作简单的燃料电池的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0384",
+    "kp_code": "cnk_h064",
+    "type": "example",
+    "content": "实验活动5 制作简单的燃料电池例题：制作简单的燃料电池，能量转化主要是？ 参考答案：化学能转化为电能"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0385",
+    "kp_code": "cnk_h065",
+    "type": "definition",
+    "content": "引言：本册从原子、分子和晶体三个层次继续研究物质的结构，并用结构解释性质。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0386",
+    "kp_code": "cnk_h065",
+    "type": "criteria",
+    "content": "引言的掌握标准：能说出本册要研究的是物质结构与性质的关系；能把组成、结构和宏观性质对应起来"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0387",
+    "kp_code": "cnk_h065",
+    "type": "context",
+    "content": "引言属于物质的组成与结构模块，位于「选必二 引言」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0388",
+    "kp_code": "cnk_h065",
+    "type": "method",
+    "content": "引言的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0389",
+    "kp_code": "cnk_h065",
+    "type": "pitfall",
+    "content": "引言的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0390",
+    "kp_code": "cnk_h065",
+    "type": "example",
+    "content": "引言例题：选择性必修第二册《物质结构与性质》主要研究的是？ 参考答案：原子、分子和晶体的结构及其与性质的关系"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0391",
+    "kp_code": "cnk_h066",
+    "type": "definition",
+    "content": "原子结构：原子核外电子按能层、能级排布。能层常用 K、L、M 表示，能级有 s、p、d、f。基态原子的电子排布遵循能量最低等规则。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0392",
+    "kp_code": "cnk_h066",
+    "type": "criteria",
+    "content": "原子结构的掌握标准：能说出能层和能级的基本记号；能判断常见主族元素基态原子的核外电子排布"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0393",
+    "kp_code": "cnk_h066",
+    "type": "context",
+    "content": "原子结构属于物质的组成与结构模块，位于「选必二 第一章 原子结构与性质 1.1」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0394",
+    "kp_code": "cnk_h066",
+    "type": "method",
+    "content": "原子结构的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0395",
+    "kp_code": "cnk_h066",
+    "type": "pitfall",
+    "content": "原子结构的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0396",
+    "kp_code": "cnk_h066",
+    "type": "example",
+    "content": "原子结构例题：原子核外电子按能层排布时，第一、二、三能层通常记作？ 参考答案：K、L、M"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0397",
+    "kp_code": "cnk_h067",
+    "type": "definition",
+    "content": "原子结构与元素的性质：电离能和电负性与原子结构有关。同周期从左到右，第一电离能和电负性总趋势增大；同主族从上到下，金属性增强。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0398",
+    "kp_code": "cnk_h067",
+    "type": "criteria",
+    "content": "原子结构与元素的性质的掌握标准：能说明第一电离能和电负性的含义；能用原子结构解释元素性质的递变"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0399",
+    "kp_code": "cnk_h067",
+    "type": "context",
+    "content": "原子结构与元素的性质属于物质的组成与结构模块，位于「选必二 第一章 原子结构与性质 1.2」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0400",
+    "kp_code": "cnk_h067",
+    "type": "method",
+    "content": "原子结构与元素的性质的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0401",
+    "kp_code": "cnk_h067",
+    "type": "pitfall",
+    "content": "原子结构与元素的性质的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0402",
+    "kp_code": "cnk_h067",
+    "type": "example",
+    "content": "原子结构与元素的性质例题：第一电离能指的是？ 参考答案：气态基态原子失去一个电子变成气态正离子所需的最低能量"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0403",
+    "kp_code": "cnk_h068",
+    "type": "definition",
+    "content": "整理与提升：综合第一章：核外电子排布、电离能和电负性。不提前使用分子构型或晶体类型的新概念。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0404",
+    "kp_code": "cnk_h068",
+    "type": "criteria",
+    "content": "整理与提升的掌握标准：能把电子排布和元素性质放在一起判断；能说明电离能、电负性与原子结构的关系"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0405",
+    "kp_code": "cnk_h068",
+    "type": "context",
+    "content": "整理与提升属于物质的组成与结构模块，位于「选必二 第一章 原子结构与性质 整理与提升」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0406",
+    "kp_code": "cnk_h068",
+    "type": "method",
+    "content": "整理与提升的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0407",
+    "kp_code": "cnk_h068",
+    "type": "pitfall",
+    "content": "整理与提升的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0408",
+    "kp_code": "cnk_h068",
+    "type": "example",
+    "content": "整理与提升例题：基态原子的核外电子优先占据的是？ 参考答案：能量较低的轨道"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0409",
+    "kp_code": "cnk_h069",
+    "type": "definition",
+    "content": "共价键：共价键由原子共用电子对形成。键长、键能、键角是常见键参数。σ 键沿键轴重叠，π 键侧面重叠。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0410",
+    "kp_code": "cnk_h069",
+    "type": "criteria",
+    "content": "共价键的掌握标准：能说明共价键是共用电子对形成的；能比较键长、键能与键的牢固程度"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0411",
+    "kp_code": "cnk_h069",
+    "type": "context",
+    "content": "共价键属于物质的组成与结构模块，位于「选必二 第二章 分子结构与性质 2.1」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0412",
+    "kp_code": "cnk_h069",
+    "type": "method",
+    "content": "共价键的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0413",
+    "kp_code": "cnk_h069",
+    "type": "pitfall",
+    "content": "共价键的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0414",
+    "kp_code": "cnk_h069",
+    "type": "example",
+    "content": "共价键例题：共价键是？ 参考答案：原子之间通过共用电子对形成的化学键"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0415",
+    "kp_code": "cnk_h070",
+    "type": "definition",
+    "content": "分子的空间结构：价层电子对互斥模型用中心原子周围的成键电子对和孤对电子判断分子构型。常见构型有直线形、平面三角形、四面体形、三角锥形和 V 形。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0416",
+    "kp_code": "cnk_h070",
+    "type": "criteria",
+    "content": "分子的空间结构的掌握标准：能判断甲烷、二氧化碳、水、氨等常见分子的空间构型；能说明孤对电子会使构型偏离只有成键电子对时的形状"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0417",
+    "kp_code": "cnk_h070",
+    "type": "context",
+    "content": "分子的空间结构属于物质的组成与结构模块，位于「选必二 第二章 分子结构与性质 2.2」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0418",
+    "kp_code": "cnk_h070",
+    "type": "method",
+    "content": "分子的空间结构的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0419",
+    "kp_code": "cnk_h070",
+    "type": "pitfall",
+    "content": "分子的空间结构的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0420",
+    "kp_code": "cnk_h070",
+    "type": "example",
+    "content": "分子的空间结构例题：甲烷分子的空间构型是？ 参考答案：正四面体"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0421",
+    "kp_code": "cnk_h071",
+    "type": "definition",
+    "content": "分子结构与物质的性质：分子极性取决于键的极性和空间构型。极性分子较易溶于极性溶剂。氢键使水的熔沸点明显高于相对分子质量相近的甲烷。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0422",
+    "kp_code": "cnk_h071",
+    "type": "criteria",
+    "content": "分子结构与物质的性质的掌握标准：能根据构型判断分子是否有极性；能用相似相溶和氢键说明简单的性质差异"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0423",
+    "kp_code": "cnk_h071",
+    "type": "context",
+    "content": "分子结构与物质的性质属于物质的组成与结构模块，位于「选必二 第二章 分子结构与性质 2.3」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0424",
+    "kp_code": "cnk_h071",
+    "type": "method",
+    "content": "分子结构与物质的性质的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0425",
+    "kp_code": "cnk_h071",
+    "type": "pitfall",
+    "content": "分子结构与物质的性质的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0426",
+    "kp_code": "cnk_h071",
+    "type": "example",
+    "content": "分子结构与物质的性质例题：极性分子的特点是？ 参考答案：正、负电荷中心不重合"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0427",
+    "kp_code": "cnk_h072",
+    "type": "definition",
+    "content": "整理与提升：综合第二章：共价键、分子的空间结构和结构对性质的影响。不提前使用晶体类型的新分类。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0428",
+    "kp_code": "cnk_h072",
+    "type": "criteria",
+    "content": "整理与提升的掌握标准：能把键参数、分子构型和极性放到一起判断；能用结构说明溶解性和熔沸点的简单差异"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0429",
+    "kp_code": "cnk_h072",
+    "type": "context",
+    "content": "整理与提升属于物质的组成与结构模块，位于「选必二 第二章 分子结构与性质 整理与提升」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0430",
+    "kp_code": "cnk_h072",
+    "type": "method",
+    "content": "整理与提升的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0431",
+    "kp_code": "cnk_h072",
+    "type": "pitfall",
+    "content": "整理与提升的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0432",
+    "kp_code": "cnk_h072",
+    "type": "example",
+    "content": "整理与提升例题：拆开一条共价键需要吸收能量。键能越大，表示这条键？ 参考答案：越牢固"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0433",
+    "kp_code": "cnk_h073",
+    "type": "definition",
+    "content": "物质的聚集状态与晶体的常识：晶体内部微粒在三维空间做周期性有序排列，非晶体没有这种长程有序。晶胞是晶体结构的基本重复单位。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0434",
+    "kp_code": "cnk_h073",
+    "type": "criteria",
+    "content": "物质的聚集状态与晶体的常识的掌握标准：能区分晶体与非晶体；能说明晶胞是重复单位，并做简单的顶点原子分摊"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0435",
+    "kp_code": "cnk_h073",
+    "type": "context",
+    "content": "物质的聚集状态与晶体的常识属于物质的组成与结构模块，位于「选必二 第三章 晶体结构与性质 3.1」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0436",
+    "kp_code": "cnk_h073",
+    "type": "method",
+    "content": "物质的聚集状态与晶体的常识的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0437",
+    "kp_code": "cnk_h073",
+    "type": "pitfall",
+    "content": "物质的聚集状态与晶体的常识的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0438",
+    "kp_code": "cnk_h073",
+    "type": "example",
+    "content": "物质的聚集状态与晶体的常识例题：晶体与非晶体的一个重要差别是？ 参考答案：晶体内部微粒在三维空间做周期性有序排列"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0439",
+    "kp_code": "cnk_h074",
+    "type": "definition",
+    "content": "分子晶体与共价晶体：分子晶体靠分子间作用力结合，例如干冰。共价晶体靠共价键形成空间网状结构，例如金刚石。前者熔点通常较低，后者硬度大、熔点高。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0440",
+    "kp_code": "cnk_h074",
+    "type": "criteria",
+    "content": "分子晶体与共价晶体的掌握标准：能判断干冰属于分子晶体、金刚石属于共价晶体；能用作用力类型说明两者熔点和硬度的差别"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0441",
+    "kp_code": "cnk_h074",
+    "type": "context",
+    "content": "分子晶体与共价晶体属于物质的组成与结构模块，位于「选必二 第三章 晶体结构与性质 3.2」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0442",
+    "kp_code": "cnk_h074",
+    "type": "method",
+    "content": "分子晶体与共价晶体的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0443",
+    "kp_code": "cnk_h074",
+    "type": "pitfall",
+    "content": "分子晶体与共价晶体的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0444",
+    "kp_code": "cnk_h074",
+    "type": "example",
+    "content": "分子晶体与共价晶体例题：干冰（固态二氧化碳）属于？ 参考答案：分子晶体"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0445",
+    "kp_code": "cnk_h075",
+    "type": "definition",
+    "content": "金属晶体与离子晶体：金属晶体靠金属键结合，电子可以流动，因而导电、有延展性。离子晶体由阴阳离子通过离子键结合，熔融或溶于水时能导电。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0446",
+    "kp_code": "cnk_h075",
+    "type": "criteria",
+    "content": "金属晶体与离子晶体的掌握标准：能判断金属单质属于金属晶体、氯化钠属于离子晶体；能说明金属导电、延展和离子晶体导电的结构原因"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0447",
+    "kp_code": "cnk_h075",
+    "type": "context",
+    "content": "金属晶体与离子晶体属于物质的组成与结构模块，位于「选必二 第三章 晶体结构与性质 3.3」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0448",
+    "kp_code": "cnk_h075",
+    "type": "method",
+    "content": "金属晶体与离子晶体的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0449",
+    "kp_code": "cnk_h075",
+    "type": "pitfall",
+    "content": "金属晶体与离子晶体的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0450",
+    "kp_code": "cnk_h075",
+    "type": "example",
+    "content": "金属晶体与离子晶体例题：金属晶体中，金属原子（或离子）靠什么结合？ 参考答案：金属键"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0451",
+    "kp_code": "cnk_h076",
+    "type": "definition",
+    "content": "配合物与超分子：配合物由中心原子（或离子）与配体通过配位键结合。配体提供孤对电子。超分子靠分子间作用力等较弱相互作用组装。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0452",
+    "kp_code": "cnk_h076",
+    "type": "criteria",
+    "content": "配合物与超分子的掌握标准：能指出配合物中的中心原子和配体；能把配位键和超分子的较弱相互作用区分开"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0453",
+    "kp_code": "cnk_h076",
+    "type": "context",
+    "content": "配合物与超分子属于物质的组成与结构模块，位于「选必二 第三章 晶体结构与性质 3.4」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0454",
+    "kp_code": "cnk_h076",
+    "type": "method",
+    "content": "配合物与超分子的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0455",
+    "kp_code": "cnk_h076",
+    "type": "pitfall",
+    "content": "配合物与超分子的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0456",
+    "kp_code": "cnk_h076",
+    "type": "example",
+    "content": "配合物与超分子例题：配合物中，中心原子（或离子）与配体之间主要通过？ 参考答案：配位键结合"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0457",
+    "kp_code": "cnk_h077",
+    "type": "definition",
+    "content": "整理与提升：综合第三章：晶体常识、分子晶体与共价晶体、金属晶体与离子晶体、配合物与超分子。不引入未建的有机化学新模块。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0458",
+    "kp_code": "cnk_h077",
+    "type": "criteria",
+    "content": "整理与提升的掌握标准：能按作用力类型区分四类常见晶体；能把配合物和晶体类型放到一起判断"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0459",
+    "kp_code": "cnk_h077",
+    "type": "context",
+    "content": "整理与提升属于物质的组成与结构模块，位于「选必二 第三章 晶体结构与性质 整理与提升」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0460",
+    "kp_code": "cnk_h077",
+    "type": "method",
+    "content": "整理与提升的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0461",
+    "kp_code": "cnk_h077",
+    "type": "pitfall",
+    "content": "整理与提升的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0462",
+    "kp_code": "cnk_h077",
+    "type": "example",
+    "content": "整理与提升例题：下列物质属于离子晶体的是？ 参考答案：氯化钠"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0463",
+    "kp_code": "cnk_h078",
+    "type": "definition",
+    "content": "实验活动 简单配合物的形成：实验活动观察简单配合物的形成。硫酸铜溶液与氨水作用，常先出现沉淀，随后溶解得到深蓝色的铜氨配离子溶液。氨水有刺激性，要在通风条件下取用。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0464",
+    "kp_code": "cnk_h078",
+    "type": "criteria",
+    "content": "实验活动 简单配合物的形成的掌握标准：能说出本实验是为了观察简单配合物的形成；能把深蓝色溶液与铜氨配离子对应起来，并注意氨水的刺激性"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0465",
+    "kp_code": "cnk_h078",
+    "type": "context",
+    "content": "实验活动 简单配合物的形成属于科学探究与化学实验模块，位于「选必二 第三章 晶体结构与性质 实验活动」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0466",
+    "kp_code": "cnk_h078",
+    "type": "method",
+    "content": "实验活动 简单配合物的形成的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0467",
+    "kp_code": "cnk_h078",
+    "type": "pitfall",
+    "content": "实验活动 简单配合物的形成的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0468",
+    "kp_code": "cnk_h078",
+    "type": "example",
+    "content": "实验活动 简单配合物的形成例题：实验活动「简单配合物的形成」的主要目的是？ 参考答案：观察简单配合物的形成，并认识它与普通盐溶液的差别"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0469",
+    "kp_code": "cnk_h079",
+    "type": "definition",
+    "content": "引言：本册在必修有机化合物的基础上，继续研究有机物的结构、性质和转化。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0470",
+    "kp_code": "cnk_h079",
+    "type": "criteria",
+    "content": "引言的掌握标准：能说出本册研究的是有机化合物的结构与性质；能把碳骨架、官能团和性质对应起来"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0471",
+    "kp_code": "cnk_h079",
+    "type": "context",
+    "content": "引言属于物质的组成与结构模块，位于「选必三 引言」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0472",
+    "kp_code": "cnk_h079",
+    "type": "method",
+    "content": "引言的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0473",
+    "kp_code": "cnk_h079",
+    "type": "pitfall",
+    "content": "引言的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0474",
+    "kp_code": "cnk_h079",
+    "type": "example",
+    "content": "引言例题：选择性必修第三册《有机化学基础》主要研究的是？ 参考答案：有机化合物的结构、性质、转化及其应用"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0475",
+    "kp_code": "cnk_h080",
+    "type": "definition",
+    "content": "有机化合物的结构特点：碳原子通常形成四个共价键。甲烷是正四面体。同分异构体分子式相同、结构不同；同系物组成相差若干个 CH2。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0476",
+    "kp_code": "cnk_h080",
+    "type": "criteria",
+    "content": "有机化合物的结构特点的掌握标准：能说明碳的成键特点和甲烷的空间构型；能区分同分异构体和同系物"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0477",
+    "kp_code": "cnk_h080",
+    "type": "context",
+    "content": "有机化合物的结构特点属于物质的组成与结构模块，位于「选必三 第一章 有机化合物的结构特点与研究方法 1.1」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0478",
+    "kp_code": "cnk_h080",
+    "type": "method",
+    "content": "有机化合物的结构特点的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0479",
+    "kp_code": "cnk_h080",
+    "type": "pitfall",
+    "content": "有机化合物的结构特点的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0480",
+    "kp_code": "cnk_h080",
+    "type": "example",
+    "content": "有机化合物的结构特点例题：有机物分子中，碳原子最常见的成键特点是？ 参考答案：形成 4 个共价键"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0481",
+    "kp_code": "cnk_h081",
+    "type": "definition",
+    "content": "研究有机化合物的一般方法：研究有机物通常先分离提纯，再测元素组成和相对分子质量，从而确定分子式，并用谱学信息帮助判断官能团。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0482",
+    "kp_code": "cnk_h081",
+    "type": "criteria",
+    "content": "研究有机化合物的一般方法的掌握标准：能说出研究有机物要先得到较纯的样品；能由燃烧产物推算分子中的碳、氢原子数"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0483",
+    "kp_code": "cnk_h081",
+    "type": "context",
+    "content": "研究有机化合物的一般方法属于科学探究与化学实验模块，位于「选必三 第一章 有机化合物的结构特点与研究方法 1.2」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0484",
+    "kp_code": "cnk_h081",
+    "type": "method",
+    "content": "研究有机化合物的一般方法的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0485",
+    "kp_code": "cnk_h081",
+    "type": "pitfall",
+    "content": "研究有机化合物的一般方法的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0486",
+    "kp_code": "cnk_h081",
+    "type": "example",
+    "content": "研究有机化合物的一般方法例题：研究一种未知有机化合物，通常首先要做的是？ 参考答案：分离提纯，得到较纯的样品"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0487",
+    "kp_code": "cnk_h082",
+    "type": "definition",
+    "content": "整理与提升：综合第一章：碳的成键、同分异构与同系物、研究有机物的一般方法。不提前使用烷烃取代或烯烃加成的新反应。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0488",
+    "kp_code": "cnk_h082",
+    "type": "criteria",
+    "content": "整理与提升的掌握标准：能把碳骨架、官能团和同分异构放在一起判断；能选择合适的分离思路"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0489",
+    "kp_code": "cnk_h082",
+    "type": "context",
+    "content": "整理与提升属于物质的组成与结构模块，位于「选必三 第一章 有机化合物的结构特点与研究方法 整理与提升」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0490",
+    "kp_code": "cnk_h082",
+    "type": "method",
+    "content": "整理与提升的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0491",
+    "kp_code": "cnk_h082",
+    "type": "pitfall",
+    "content": "整理与提升的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0492",
+    "kp_code": "cnk_h082",
+    "type": "example",
+    "content": "整理与提升例题：有机物分子中，碳原子之间可以形成的共价键包括？ 参考答案：单键、双键或三键"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0493",
+    "kp_code": "cnk_h083",
+    "type": "definition",
+    "content": "烷烃：烷烃是饱和烃，碳原子之间只有单键，通式为 CnH2n+2。甲烷与氯气在光照下发生取代反应，不能发生加成。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0494",
+    "kp_code": "cnk_h083",
+    "type": "criteria",
+    "content": "烷烃的掌握标准：能写出烷烃的通式并判断饱和性；能说明光照下甲烷与氯气发生取代"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0495",
+    "kp_code": "cnk_h083",
+    "type": "context",
+    "content": "烷烃属于物质的性质与应用模块，位于「选必三 第二章 烃 2.1」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0496",
+    "kp_code": "cnk_h083",
+    "type": "method",
+    "content": "烷烃的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0497",
+    "kp_code": "cnk_h083",
+    "type": "pitfall",
+    "content": "烷烃的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0498",
+    "kp_code": "cnk_h083",
+    "type": "example",
+    "content": "烷烃例题：烷烃分子中，碳原子之间只含有？ 参考答案：碳碳单键"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0499",
+    "kp_code": "cnk_h084",
+    "type": "definition",
+    "content": "烯烃、炔烃：烯烃含碳碳双键，通式常写作 CnH2n；炔烃含碳碳三键，通式常写作 CnH2n-2。它们能与溴发生加成，也能被酸性高锰酸钾氧化。乙烯还可以加聚。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0500",
+    "kp_code": "cnk_h084",
+    "type": "criteria",
+    "content": "烯烃、炔烃的掌握标准：能指出烯烃、炔烃的官能团和通式；能说明加成与烷烃取代的差别"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0501",
+    "kp_code": "cnk_h084",
+    "type": "context",
+    "content": "烯烃、炔烃属于物质的性质与应用模块，位于「选必三 第二章 烃 2.2」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0502",
+    "kp_code": "cnk_h084",
+    "type": "method",
+    "content": "烯烃、炔烃的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0503",
+    "kp_code": "cnk_h084",
+    "type": "pitfall",
+    "content": "烯烃、炔烃的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0504",
+    "kp_code": "cnk_h084",
+    "type": "example",
+    "content": "烯烃、炔烃例题：乙烯分子中的官能团是？ 参考答案：碳碳双键"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0505",
+    "kp_code": "cnk_h085",
+    "type": "definition",
+    "content": "芳香烃：苯的分子式是 C6H6。六个碳碳键等同，苯环比较稳定，通常发生取代而不是像烯烃那样加成。甲苯的侧链甲基可被酸性高锰酸钾氧化，苯本身通常不能。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0506",
+    "kp_code": "cnk_h085",
+    "type": "criteria",
+    "content": "芳香烃的掌握标准：能写出苯的分子式并说明苯环的特殊性；能区分苯和甲苯对酸性高锰酸钾的表现"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0507",
+    "kp_code": "cnk_h085",
+    "type": "context",
+    "content": "芳香烃属于物质的性质与应用模块，位于「选必三 第二章 烃 2.3」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0508",
+    "kp_code": "cnk_h085",
+    "type": "method",
+    "content": "芳香烃的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0509",
+    "kp_code": "cnk_h085",
+    "type": "pitfall",
+    "content": "芳香烃的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0510",
+    "kp_code": "cnk_h085",
+    "type": "example",
+    "content": "芳香烃例题：苯的分子式是？ 参考答案：C6H6"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0511",
+    "kp_code": "cnk_h086",
+    "type": "definition",
+    "content": "整理与提升：综合第二章：烷烃、烯烃、炔烃和芳香烃。不提前使用卤代烃水解或醇的氧化。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0512",
+    "kp_code": "cnk_h086",
+    "type": "criteria",
+    "content": "整理与提升的掌握标准：能按饱和性和官能团区分三类烃；能把取代、加成和苯环的稳定性对应起来"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0513",
+    "kp_code": "cnk_h086",
+    "type": "context",
+    "content": "整理与提升属于物质的性质与应用模块，位于「选必三 第二章 烃 整理与提升」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0514",
+    "kp_code": "cnk_h086",
+    "type": "method",
+    "content": "整理与提升的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0515",
+    "kp_code": "cnk_h086",
+    "type": "pitfall",
+    "content": "整理与提升的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0516",
+    "kp_code": "cnk_h086",
+    "type": "example",
+    "content": "整理与提升例题：下列物质属于饱和烃的是？ 参考答案：乙烷"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0517",
+    "kp_code": "cnk_h087",
+    "type": "definition",
+    "content": "卤代烃：卤代烃含碳卤键。在氢氧化钠水溶液中加热主要发生取代，生成醇；在氢氧化钠醇溶液中加热主要发生消去，生成烯烃。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0518",
+    "kp_code": "cnk_h087",
+    "type": "criteria",
+    "content": "卤代烃的掌握标准：能指出卤代烃的官能团；能按水溶液或醇溶液区分水解和消去"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0519",
+    "kp_code": "cnk_h087",
+    "type": "context",
+    "content": "卤代烃属于物质的性质与应用模块，位于「选必三 第三章 烃的衍生物 3.1」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0520",
+    "kp_code": "cnk_h087",
+    "type": "method",
+    "content": "卤代烃的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0521",
+    "kp_code": "cnk_h087",
+    "type": "pitfall",
+    "content": "卤代烃的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0522",
+    "kp_code": "cnk_h087",
+    "type": "example",
+    "content": "卤代烃例题：卤代烃分子中的官能团是？ 参考答案：碳卤键"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0523",
+    "kp_code": "cnk_h088",
+    "type": "definition",
+    "content": "醇、酚：醇的羟基连在饱和碳上，酚的羟基直接连在苯环上。乙醇可被催化氧化成乙醛，也能与羧酸酯化。苯酚遇三氯化铁显紫色，酸性弱于碳酸、强于乙醇。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0524",
+    "kp_code": "cnk_h088",
+    "type": "criteria",
+    "content": "醇、酚的掌握标准：能区分醇羟基和酚羟基的典型现象；能说明乙醇催化氧化和酸性顺序"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0525",
+    "kp_code": "cnk_h088",
+    "type": "context",
+    "content": "醇、酚属于物质的性质与应用模块，位于「选必三 第三章 烃的衍生物 3.2」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0526",
+    "kp_code": "cnk_h088",
+    "type": "method",
+    "content": "醇、酚的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0527",
+    "kp_code": "cnk_h088",
+    "type": "pitfall",
+    "content": "醇、酚的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0528",
+    "kp_code": "cnk_h088",
+    "type": "example",
+    "content": "醇、酚例题：乙醇分子中的官能团是？ 参考答案：羟基"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0529",
+    "kp_code": "cnk_h089",
+    "type": "definition",
+    "content": "醛、酮：醛含醛基，能发生银镜反应，也能与新制氢氧化铜共热生成砖红色氧化亚铜。一般的酮不能发生银镜反应。醛加氢得到伯醇。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0530",
+    "kp_code": "cnk_h089",
+    "type": "criteria",
+    "content": "醛、酮的掌握标准：能指出醛基并能描述银镜或氢氧化铜试验；能说明一般的酮不能发生银镜反应"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0531",
+    "kp_code": "cnk_h089",
+    "type": "context",
+    "content": "醛、酮属于物质的性质与应用模块，位于「选必三 第三章 烃的衍生物 3.3」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0532",
+    "kp_code": "cnk_h089",
+    "type": "method",
+    "content": "醛、酮的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0533",
+    "kp_code": "cnk_h089",
+    "type": "pitfall",
+    "content": "醛、酮的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0534",
+    "kp_code": "cnk_h089",
+    "type": "example",
+    "content": "醛、酮例题：乙醛分子中的官能团是？ 参考答案：醛基"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0535",
+    "kp_code": "cnk_h090",
+    "type": "definition",
+    "content": "羧酸、羧酸衍生物：羧酸含羧基，有酸性。乙酸与乙醇在浓硫酸加热下发生酯化，生成乙酸乙酯和水。酯在碱溶液中水解，生成羧酸盐和醇。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0536",
+    "kp_code": "cnk_h090",
+    "type": "criteria",
+    "content": "羧酸、羧酸衍生物的掌握标准：能指出羧基和酯化反应；能区分酸催化酯化与碱性水解的产物"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0537",
+    "kp_code": "cnk_h090",
+    "type": "context",
+    "content": "羧酸、羧酸衍生物属于物质的性质与应用模块，位于「选必三 第三章 烃的衍生物 3.4」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0538",
+    "kp_code": "cnk_h090",
+    "type": "method",
+    "content": "羧酸、羧酸衍生物的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0539",
+    "kp_code": "cnk_h090",
+    "type": "pitfall",
+    "content": "羧酸、羧酸衍生物的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0540",
+    "kp_code": "cnk_h090",
+    "type": "example",
+    "content": "羧酸、羧酸衍生物例题：乙酸分子中的官能团是？ 参考答案：羧基"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0541",
+    "kp_code": "cnk_h091",
+    "type": "definition",
+    "content": "有机合成：有机合成要同时安排碳骨架和官能团转化。卤代烃水解得醇，醇氧化得醛或羧酸，羧酸与醇酯化得酯。消去和水解的条件不能混用。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0542",
+    "kp_code": "cnk_h091",
+    "type": "criteria",
+    "content": "有机合成的掌握标准：能按官能团转化选择合理路线；能区分水解与消去的条件"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0543",
+    "kp_code": "cnk_h091",
+    "type": "context",
+    "content": "有机合成属于物质的性质与应用模块，位于「选必三 第三章 烃的衍生物 3.5」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0544",
+    "kp_code": "cnk_h091",
+    "type": "method",
+    "content": "有机合成的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0545",
+    "kp_code": "cnk_h091",
+    "type": "pitfall",
+    "content": "有机合成的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0546",
+    "kp_code": "cnk_h091",
+    "type": "example",
+    "content": "有机合成例题：设计有机合成路线时，要同时考虑的是？ 参考答案：碳骨架的构建和官能团的转化"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0547",
+    "kp_code": "cnk_h092",
+    "type": "definition",
+    "content": "整理与提升：综合第三章：卤代烃、醇、酚、醛、酮、羧酸、羧酸衍生物和有机合成。不提前使用糖类或高分子。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0548",
+    "kp_code": "cnk_h092",
+    "type": "criteria",
+    "content": "整理与提升的掌握标准：能按官能团和条件判断反应类型；能把一条简单的官能团转化路线串起来"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0549",
+    "kp_code": "cnk_h092",
+    "type": "context",
+    "content": "整理与提升属于物质的性质与应用模块，位于「选必三 第三章 烃的衍生物 整理与提升」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0550",
+    "kp_code": "cnk_h092",
+    "type": "method",
+    "content": "整理与提升的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0551",
+    "kp_code": "cnk_h092",
+    "type": "pitfall",
+    "content": "整理与提升的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0552",
+    "kp_code": "cnk_h092",
+    "type": "example",
+    "content": "整理与提升例题：下列官能团与名称对应正确的是？ 参考答案：—CHO 是醛基"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0553",
+    "kp_code": "cnk_h093",
+    "type": "definition",
+    "content": "实验活动1 乙酸乙酯的制备与性质：实验活动制备乙酸乙酯并观察其性质。乙酸与乙醇在浓硫酸催化下加热，用饱和碳酸钠溶液吸收乙酸、溶解乙醇，并降低酯的溶解度。浓硫酸有强腐蚀性。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0554",
+    "kp_code": "cnk_h093",
+    "type": "criteria",
+    "content": "实验活动1 乙酸乙酯的制备与性质的掌握标准：能说出本实验是为了制备并认识乙酸乙酯；能说明浓硫酸和饱和碳酸钠溶液的作用及安全要点"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0555",
+    "kp_code": "cnk_h093",
+    "type": "context",
+    "content": "实验活动1 乙酸乙酯的制备与性质属于科学探究与化学实验模块，位于「选必三 第三章 烃的衍生物 实验活动1」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0556",
+    "kp_code": "cnk_h093",
+    "type": "method",
+    "content": "实验活动1 乙酸乙酯的制备与性质的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0557",
+    "kp_code": "cnk_h093",
+    "type": "pitfall",
+    "content": "实验活动1 乙酸乙酯的制备与性质的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0558",
+    "kp_code": "cnk_h093",
+    "type": "example",
+    "content": "实验活动1 乙酸乙酯的制备与性质例题：实验活动「乙酸乙酯的制备与性质」的主要目的是？ 参考答案：制备乙酸乙酯，并观察它的主要性质"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0559",
+    "kp_code": "cnk_h094",
+    "type": "definition",
+    "content": "实验活动2 有机化合物中常见官能团的检验：官能团检验要看适用范围和干扰。银镜和新制氢氧化铜针对醛基等还原性基团；三氯化铁针对酚；溴水和酸性高锰酸钾都能与多种有机物作用，不能单独证明一定是碳碳双键。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0560",
+    "kp_code": "cnk_h094",
+    "type": "criteria",
+    "content": "实验活动2 有机化合物中常见官能团的检验的掌握标准：能根据现象推测可能的官能团；能说出常见检验的干扰，不把局部现象写成普遍结论"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0561",
+    "kp_code": "cnk_h094",
+    "type": "context",
+    "content": "实验活动2 有机化合物中常见官能团的检验属于科学探究与化学实验模块，位于「选必三 第三章 烃的衍生物 实验活动2」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0562",
+    "kp_code": "cnk_h094",
+    "type": "method",
+    "content": "实验活动2 有机化合物中常见官能团的检验的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0563",
+    "kp_code": "cnk_h094",
+    "type": "pitfall",
+    "content": "实验活动2 有机化合物中常见官能团的检验的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0564",
+    "kp_code": "cnk_h094",
+    "type": "example",
+    "content": "实验活动2 有机化合物中常见官能团的检验例题：实验活动「有机化合物中常见官能团的检验」主要目的是？ 参考答案：用特征现象判断样品中可能含有的官能团"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0565",
+    "kp_code": "cnk_h095",
+    "type": "definition",
+    "content": "糖类：葡萄糖是单糖，分子式 C6H12O6，属于还原糖。蔗糖是二糖，本身不是还原糖，水解后生成的单糖才有还原性。淀粉遇碘变蓝。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0566",
+    "kp_code": "cnk_h095",
+    "type": "criteria",
+    "content": "糖类的掌握标准：能区分还原糖和非还原糖的常见例子；能写出葡萄糖的分子式并说明淀粉与碘的现象"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0567",
+    "kp_code": "cnk_h095",
+    "type": "context",
+    "content": "糖类属于物质的性质与应用模块，位于「选必三 第四章 生物大分子 4.1」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0568",
+    "kp_code": "cnk_h095",
+    "type": "method",
+    "content": "糖类的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0569",
+    "kp_code": "cnk_h095",
+    "type": "pitfall",
+    "content": "糖类的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0570",
+    "kp_code": "cnk_h095",
+    "type": "example",
+    "content": "糖类例题：葡萄糖的分子式是？ 参考答案：C6H12O6"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0571",
+    "kp_code": "cnk_h096",
+    "type": "definition",
+    "content": "蛋白质：氨基酸同时含氨基和羧基。氨基酸脱水形成肽键，蛋白质水解得到氨基酸。加热、强酸、强碱或重金属盐可使蛋白质变性，变性通常难以复原。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0572",
+    "kp_code": "cnk_h096",
+    "type": "criteria",
+    "content": "蛋白质的掌握标准：能说出蛋白质的基本单位和肽键；能区分水解产物和变性"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0573",
+    "kp_code": "cnk_h096",
+    "type": "context",
+    "content": "蛋白质属于物质的性质与应用模块，位于「选必三 第四章 生物大分子 4.2」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0574",
+    "kp_code": "cnk_h096",
+    "type": "method",
+    "content": "蛋白质的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0575",
+    "kp_code": "cnk_h096",
+    "type": "pitfall",
+    "content": "蛋白质的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0576",
+    "kp_code": "cnk_h096",
+    "type": "example",
+    "content": "蛋白质例题：蛋白质水解的最终产物主要是？ 参考答案：氨基酸"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0577",
+    "kp_code": "cnk_h097",
+    "type": "definition",
+    "content": "核酸：核酸的基本单位是核苷酸，由磷酸、戊糖和碱基组成。DNA 含脱氧核糖和胸腺嘧啶，RNA 含核糖和尿嘧啶。核酸携带的信息与蛋白质的合成有关。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0578",
+    "kp_code": "cnk_h097",
+    "type": "criteria",
+    "content": "核酸的掌握标准：能说出核苷酸的三个组成部分；能区分 DNA 与 RNA 的常见差别，且不和蛋白质混淆"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0579",
+    "kp_code": "cnk_h097",
+    "type": "context",
+    "content": "核酸属于物质的组成与结构模块，位于「选必三 第四章 生物大分子 4.3」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0580",
+    "kp_code": "cnk_h097",
+    "type": "method",
+    "content": "核酸的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0581",
+    "kp_code": "cnk_h097",
+    "type": "pitfall",
+    "content": "核酸的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0582",
+    "kp_code": "cnk_h097",
+    "type": "example",
+    "content": "核酸例题：核酸的基本组成单位是？ 参考答案：核苷酸"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0583",
+    "kp_code": "cnk_h098",
+    "type": "definition",
+    "content": "整理与提升：综合第四章：糖类、蛋白质和核酸。不提前使用加聚、缩聚或塑料的分类。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0584",
+    "kp_code": "cnk_h098",
+    "type": "criteria",
+    "content": "整理与提升的掌握标准：能区分三类生物大分子的基本单位；能判断还原糖、肽键和核苷酸"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0585",
+    "kp_code": "cnk_h098",
+    "type": "context",
+    "content": "整理与提升属于物质的性质与应用模块，位于「选必三 第四章 生物大分子 整理与提升」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0586",
+    "kp_code": "cnk_h098",
+    "type": "method",
+    "content": "整理与提升的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0587",
+    "kp_code": "cnk_h098",
+    "type": "pitfall",
+    "content": "整理与提升的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0588",
+    "kp_code": "cnk_h098",
+    "type": "example",
+    "content": "整理与提升例题：下列物质属于糖类的是？ 参考答案：葡萄糖"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0589",
+    "kp_code": "cnk_h099",
+    "type": "definition",
+    "content": "实验活动3 糖类的性质：实验活动观察糖类的性质。葡萄糖能与新制氢氧化铜生成砖红色沉淀。蔗糖本身通常不能发生银镜反应，酸催化水解后要先中和过量的酸，再做银镜。淀粉遇碘变蓝，水解后蓝色消失。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0590",
+    "kp_code": "cnk_h099",
+    "type": "criteria",
+    "content": "实验活动3 糖类的性质的掌握标准：能说出本实验要观察的糖类现象；能说明水解后做银镜前要先中和酸"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0591",
+    "kp_code": "cnk_h099",
+    "type": "context",
+    "content": "实验活动3 糖类的性质属于科学探究与化学实验模块，位于「选必三 第四章 生物大分子 实验活动3」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0592",
+    "kp_code": "cnk_h099",
+    "type": "method",
+    "content": "实验活动3 糖类的性质的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0593",
+    "kp_code": "cnk_h099",
+    "type": "pitfall",
+    "content": "实验活动3 糖类的性质的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0594",
+    "kp_code": "cnk_h099",
+    "type": "example",
+    "content": "实验活动3 糖类的性质例题：实验活动「糖类的性质」的主要目的是？ 参考答案：观察葡萄糖、蔗糖、淀粉等糖类的特征性质"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0595",
+    "kp_code": "cnk_h100",
+    "type": "definition",
+    "content": "合成高分子的基本方法：加聚反应由含不饱和键的单体相互加成，不生成小分子。缩聚反应的单体通常有两个或多个可反应的官能团，同时生成水等小分子。聚合度表示链节重复的次数。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0596",
+    "kp_code": "cnk_h100",
+    "type": "criteria",
+    "content": "合成高分子的基本方法的掌握标准：能区分加聚和缩聚；能由聚合度估算高分子的相对分子质量"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0597",
+    "kp_code": "cnk_h100",
+    "type": "context",
+    "content": "合成高分子的基本方法属于物质的性质与应用模块，位于「选必三 第五章 合成高分子 5.1」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0598",
+    "kp_code": "cnk_h100",
+    "type": "method",
+    "content": "合成高分子的基本方法的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0599",
+    "kp_code": "cnk_h100",
+    "type": "pitfall",
+    "content": "合成高分子的基本方法的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0600",
+    "kp_code": "cnk_h100",
+    "type": "example",
+    "content": "合成高分子的基本方法例题：乙烯生成聚乙烯的反应类型是？ 参考答案：加聚反应"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0601",
+    "kp_code": "cnk_h101",
+    "type": "definition",
+    "content": "高分子材料：塑料、合成纤维和合成橡胶都是高分子材料。线型高分子常可反复加热软化，属于热塑性；交联后则不易反复成型。天然橡胶硫化是分子链之间发生交联。涤纶是聚酯，由缩聚得到。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0602",
+    "kp_code": "cnk_h101",
+    "type": "criteria",
+    "content": "高分子材料的掌握标准：能举出三类合成高分子材料；能说明热塑性和硫化交联的差别"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0603",
+    "kp_code": "cnk_h101",
+    "type": "context",
+    "content": "高分子材料属于物质的性质与应用模块，位于「选必三 第五章 合成高分子 5.2」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0604",
+    "kp_code": "cnk_h101",
+    "type": "method",
+    "content": "高分子材料的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0605",
+    "kp_code": "cnk_h101",
+    "type": "pitfall",
+    "content": "高分子材料的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0606",
+    "kp_code": "cnk_h101",
+    "type": "example",
+    "content": "高分子材料例题：聚乙烯属于？ 参考答案：塑料类高分子材料"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0607",
+    "kp_code": "cnk_h102",
+    "type": "definition",
+    "content": "整理与提升：综合第五章：加聚、缩聚和高分子材料。不把生物大分子的水解产物说成合成高分子的单体。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0608",
+    "kp_code": "cnk_h102",
+    "type": "criteria",
+    "content": "整理与提升的掌握标准：能区分加聚和缩聚的单体特点；能把塑料、纤维、橡胶和热塑性放在一起判断"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0609",
+    "kp_code": "cnk_h102",
+    "type": "context",
+    "content": "整理与提升属于物质的性质与应用模块，位于「选必三 第五章 合成高分子 整理与提升」。学习时先确认前置知识，再进入本知识点的典型题型。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0610",
+    "kp_code": "cnk_h102",
+    "type": "method",
+    "content": "整理与提升的解题通法：先识别题型与已知条件，再选择对应公式或定理，分步推导并检验结果是否符合题意。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0611",
+    "kp_code": "cnk_h102",
+    "type": "pitfall",
+    "content": "整理与提升的易错点：注意定义域、符号与等号成立条件，变形前先确认前提。"
+  },
+  {
+    "chunk_code": "CHEMISTRY_HIGH-0612",
+    "kp_code": "cnk_h102",
+    "type": "example",
+    "content": "整理与提升例题：由乙烯得到聚乙烯，反应类型是？ 参考答案：加聚反应"
+  }
+]

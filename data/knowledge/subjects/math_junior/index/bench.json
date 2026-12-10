@@ -1,0 +1,10 @@
+{
+  "subject": "math_junior",
+  "chunks": 1890,
+  "dim": 2048,
+  "rounds": 200,
+  "p50Ms": 0.4765,
+  "p95Ms": 0.6701,
+  "indexBytes": 15482925,
+  "faiss": true
+}

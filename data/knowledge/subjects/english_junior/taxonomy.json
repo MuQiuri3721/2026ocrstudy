@@ -1,0 +1,5995 @@
+{
+  "subject": "english_junior",
+  "version": "cn-math-taxonomy-v2026.11.27",
+  "source": "cn-math",
+  "stage": "junior",
+  "category": "K12",
+  "sourceLicense": "CC BY-NC 4.0（cn-math-taxonomy，比赛阶段署名使用）",
+  "points": [
+    {
+      "code": "cne_j001",
+      "name": "单词重音",
+      "module": "语音",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第2单元 We're Family!",
+      "curriculum_ref": "ces-2022:3.PH.01",
+      "exam_weight": 1.1,
+      "prerequisites": [],
+      "description": "能判断常见单词的重音在第几个音节。 2026-11-11 已在智慧教育平台核人教版2022课标修订《英语 七年级上册》（ISBN 978-7-107-38254-3）官方阅读器：Unit 2 书页29 Word stress (1)，Unit 3 书页37 Word stress (2)，附录书页93「单词重音」。",
+      "mastery_criteria": [
+        "能根据字母或读音选出正确的一项",
+        "能把字母、发音和例词对上"
+      ],
+      "diagnostic_question": {
+        "question": "teacher 的重音在第几个音节？",
+        "answer": "第一个音节"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j002",
+      "name": "句末升降调",
+      "module": "语音",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第7单元 Happy Birthday!",
+      "curriculum_ref": "ces-2022:3.PH.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j001"
+      ],
+      "description": "能区分陈述句、特殊疑问句的降调和一般疑问句的升调。 2026-11-11 已在智慧教育平台核人教版2022课标修订《英语 七年级上册》（ISBN 978-7-107-38254-3）官方阅读器：Unit 7 书页69 有句末升调、降调记号练习，附录书页94「语调」写明主要表现在语句末尾的降与升。",
+      "mastery_criteria": [
+        "能根据字母或读音选出正确的一项",
+        "能把字母、发音和例词对上"
+      ],
+      "diagnostic_question": {
+        "question": "一般疑问句 Are you a student? 句末通常用什么语调？",
+        "answer": "升调"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j003",
+      "name": "姓名与称呼",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 预备单元1 Hello!",
+      "curriculum_ref": "ces-2022:3.VO.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j002"
+      ],
+      "description": "认读 name、friend、girl 和 boy。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「名字」？",
+        "answer": "name"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j005",
+      "name": "问候与自我介绍",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 预备单元1 Hello!",
+      "curriculum_ref": "ces-2022:3.FU.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j003"
+      ],
+      "description": "能问候别人，并说出自己的名字。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "初次见面，对方说 Nice to meet you. 你应回答什么？",
+        "answer": "Nice to meet you, too."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j013",
+      "name": "学习用品",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 预备单元2 Keep Tidy!",
+      "curriculum_ref": "ces-2022:3.VO.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j005"
+      ],
+      "description": "认读书包里的 key、cap、pencil 和 ruler。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「钥匙」？",
+        "answer": "key"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j016",
+      "name": "确认物品是谁的",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 预备单元2 Keep Tidy!",
+      "curriculum_ref": "ces-2022:3.FU.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j013"
+      ],
+      "description": "能询问帽子、钥匙是不是对方的，并说明是谁的。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想问这顶帽子是不是对方的，哪一句合适？",
+        "answer": "Is this your cap?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j017",
+      "name": "读物品归属",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 预备单元2 Keep Tidy!",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j016"
+      ],
+      "description": "读一段课桌说明，找出物品是谁的、在哪里。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "This is my desk. The pencil is mine. The cap is his. The key is in the bag. 铅笔是谁的？",
+        "answer": "说话人自己"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j018",
+      "name": "房间与家具",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 预备单元2 Keep Tidy!",
+      "curriculum_ref": "ces-2022:3.VO.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j017"
+      ],
+      "description": "认读 room、bed、table 和 chair。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「房间」？",
+        "answer": "room"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j020",
+      "name": "询问位置",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 预备单元2 Keep Tidy!",
+      "curriculum_ref": "ces-2022:3.FU.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j018"
+      ],
+      "description": "能询问东西在哪里，并说明位置。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "找不到书包，哪一句用来询问？",
+        "answer": "Where is my schoolbag?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j021",
+      "name": "读房间描述",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 预备单元2 Keep Tidy!",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j020"
+      ],
+      "description": "读一段房间描述，找出物品位置。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "This is my room. The book is on the table. The bag is under the chair. 书在哪里？",
+        "answer": "在桌子上"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j008",
+      "name": "指示代词 this、that、these、those",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 预备单元3 Welcome!",
+      "curriculum_ref": "ces-2022:3.GR.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j021"
+      ],
+      "description": "能用 this、that 指单数，用 these、those 指复数，并回答 What's this 和 What are these。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "近处一只兔子，哪一句正确？",
+        "answer": "This is a rabbit."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j009",
+      "name": "名词复数",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 预备单元3 Welcome!",
+      "curriculum_ref": "ces-2022:3.GR.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j008"
+      ],
+      "description": "能把院子、农场里的常见名词变成复数，包括 sheep 和 goose。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "tomato 的复数是哪一个？",
+        "answer": "tomatoes"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j010",
+      "name": "词尾 s 的读音",
+      "module": "语音",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第1单元 Animal Friends",
+      "curriculum_ref": "ces-2022:3.PH.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j009"
+      ],
+      "description": "能分辨词尾 -s、-es 读 /s/、/z/ 还是 /ɪz/。 2026-11-11 已在智慧教育平台核人教版2022课标修订《英语 七年级下册》（ISBN 978-7-107-38255-0）官方阅读器：语法附录书页88「名词复数」给出名词复数词尾 -s/-es 读 /s/、/z/、/ɪz/ 的规则及读音表。本册第1单元官方语法含 Plurals，Unit 1 另有 “Listen and repeat. Notice the pronunciation of – (e) s.” 的练习提示。据此改挂第1单元 Animal Friends。同日核《英语 七年级上册》（ISBN 978-7-107-38254-3）语法附录书页95–105：书页95只写可数名词有复数形式（如 eight rabbits、some trees），没有词尾读音规则。书页96「名词所有格」和书页103第三人称单数动词有同类 /s/、/z/、/ɪz/ 读音，但都不是名词复数词尾规则，不据此改挂七上。七上附录发音页（书页92–94）和七下附录发音页（书页83–87）也没有这条复数词尾规则。",
+      "mastery_criteria": [
+        "能根据字母或读音选出正确的一项",
+        "能把字母、发音和例词对上"
+      ],
+      "diagnostic_question": {
+        "question": "books 词尾 s 的读音和哪一个同类？",
+        "answer": "maps"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j004",
+      "name": "be 动词 am、is、are",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第1单元 You and Me",
+      "curriculum_ref": "ces-2022:3.GR.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j003"
+      ],
+      "description": "能按主语选用 am、is 或 are。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "I ___ Gina. 横线处填哪一个？",
+        "answer": "am"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j014",
+      "name": "形容词性物主代词",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第1单元 You and Me",
+      "curriculum_ref": "ces-2022:3.GR.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j013"
+      ],
+      "description": "能选用 my、your、his、her 修饰名词，用来谈论你和我。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "这是她的名字。哪一句正确？",
+        "answer": "This is her name."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j015",
+      "name": "be 动词一般疑问句",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第1单元 You and Me",
+      "curriculum_ref": "ces-2022:3.GR.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j014",
+        "cne_j004"
+      ],
+      "description": "能把含 be 动词的句子改成一般疑问句，并用来确认同学是谁。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "She is your classmate. 改成一般疑问句，哪一句正确？",
+        "answer": "Is she your classmate?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j006",
+      "name": "读自我介绍",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第1单元 You and Me",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j005"
+      ],
+      "description": "读一段自我介绍，找出姓名和身份。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "Hello. My name is Gina. I am 12. I am a student. 她叫什么？",
+        "answer": "Gina"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j007",
+      "name": "家庭成员",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第2单元 We're Family!",
+      "curriculum_ref": "ces-2022:3.VO.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j006"
+      ],
+      "description": "认读 family、parent、sister 和 brother。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「家庭」？",
+        "answer": "family"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j024",
+      "name": "do 与 does",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第2单元 We're Family!",
+      "curriculum_ref": "ces-2022:3.GR.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j007"
+      ],
+      "description": "能用 do 或 does 构成一般现在时的疑问句和否定句，用来谈家人的活动。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "___ you play chess? 横线处填哪一个？",
+        "answer": "Do"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j246",
+      "name": "名词所有格 's",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第2单元 We're Family!",
+      "curriculum_ref": "ces-2022:3.GR.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j007",
+        "cne_j014"
+      ],
+      "description": "用 's 表示某人的，如 Tom's mother、my parents' room。",
+      "mastery_criteria": [
+        "能在选择题中选出正确的一项",
+        "能在新版教材单元语境中运用"
+      ],
+      "diagnostic_question": {
+        "question": "This is ____ bike. 这是 Lucy 的自行车。",
+        "answer": "Lucy's"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j011",
+      "name": "介绍家人",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第2单元 We're Family!",
+      "curriculum_ref": "ces-2022:3.FU.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j009"
+      ],
+      "description": "能向别人介绍自己的家人。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想把姐姐介绍给同学，哪一句合适？",
+        "answer": "This is my sister."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j012",
+      "name": "读家庭介绍",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第2单元 We're Family!",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j011"
+      ],
+      "description": "读一段家庭介绍，找出人物关系。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "This is my family. These are my parents. This is my sister, Gina. 说话人的姐姐是谁？",
+        "answer": "Gina"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j079",
+      "name": "外貌",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第2单元 We're Family!",
+      "curriculum_ref": "ces-2022:3.VO.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j012"
+      ],
+      "description": "认读描述家人外貌时用到的 handsome、tall、short 和 hair。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「英俊的」？",
+        "answer": "handsome"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j080",
+      "name": "描述外貌",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第2单元 We're Family!",
+      "curriculum_ref": "ces-2022:3.GR.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j079",
+        "cne_j004"
+      ],
+      "description": "能用 be 和 have 描述家人的高矮和头发。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "他很英俊。哪一句正确？",
+        "answer": "He is handsome."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j081",
+      "name": "询问长什么样",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第2单元 We're Family!",
+      "curriculum_ref": "ces-2022:3.FU.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j080"
+      ],
+      "description": "能询问和描述家人的外貌。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想问你哥哥长什么样，哪一句合适？",
+        "answer": "What does your brother look like?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j082",
+      "name": "读人物外貌",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第2单元 We're Family!",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j081"
+      ],
+      "description": "读一段家人外貌描述，找出人物特征。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "This is my family. My grandfather is tall and handsome. He has short grey hair. My sister is short. She has long brown hair. 爷爷高吗？",
+        "answer": "高"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j075",
+      "name": "学校场所",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第3单元 My School",
+      "curriculum_ref": "ces-2022:3.VO.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j082"
+      ],
+      "description": "认读 hall、building、dining hall 和 reading corner。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「礼堂」？",
+        "answer": "hall"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j076",
+      "name": "There be 句型",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第3单元 My School",
+      "curriculum_ref": "ces-2022:3.GR.19",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j075"
+      ],
+      "description": "能用 There is 和 There are 描述学校里有什么。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "学校里有一座礼堂。哪一句正确？",
+        "answer": "There is a hall in the school."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j019",
+      "name": "方位介词",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第3单元 My School",
+      "curriculum_ref": "ces-2022:3.GR.19",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j018"
+      ],
+      "description": "能用 in front of、behind、across from 和 next to 表示学校里场所的位置。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "礼堂在教学楼前面。哪一句正确？",
+        "answer": "The hall is in front of the building."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j077",
+      "name": "询问学校场所",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第3单元 My School",
+      "curriculum_ref": "ces-2022:3.FU.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j076"
+      ],
+      "description": "能询问学校里有没有某处，并用 across from、next to 说明位置。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想问学校里有没有餐厅，哪一句合适？",
+        "answer": "Is there a dining hall in your school?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j078",
+      "name": "读学校位置",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第3单元 My School",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j077"
+      ],
+      "description": "读一段学校位置说明，找出场所在哪里。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "Our hall is in front of the building. The dining hall is across from the hall. The reading corner is next to the library. 礼堂在哪里？",
+        "answer": "在教学楼前面"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j098",
+      "name": "辅音与元音连读",
+      "module": "语音",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第4单元 My Favourite Subject",
+      "curriculum_ref": "ces-2022:3.PH.05",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j078"
+      ],
+      "description": "能判断辅音结尾的词和元音开头的词能否连读。 2026-11-11 已在智慧教育平台核人教版2022课标修订《英语 七年级上册》（ISBN 978-7-107-38254-3）官方阅读器：Unit 4 书页45 Linking，附录书页93「连读」包括辅音加元音、以及 r/re 加元音。",
+      "mastery_criteria": [
+        "能根据字母或读音选出正确的一项",
+        "能把字母、发音和例词对上"
+      ],
+      "diagnostic_question": {
+        "question": "an apple 里，哪个音可以和后面的元音连读？",
+        "answer": "n 和 a"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j040",
+      "name": "学科词汇",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第4单元 My Favourite Subject",
+      "curriculum_ref": "ces-2022:3.VO.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j098"
+      ],
+      "description": "认读 subject、science、history 和 geography。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「学科」？",
+        "answer": "subject"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j029",
+      "name": "like 的句型",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第4单元 My Favourite Subject",
+      "curriculum_ref": "ces-2022:3.GR.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j040"
+      ],
+      "description": "能用 like 的肯定句、否定句和疑问句谈论对学科的喜好。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "她喜欢历史。哪一句正确？",
+        "answer": "She likes history."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j041",
+      "name": "because 说明原因",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第4单元 My Favourite Subject",
+      "curriculum_ref": "ces-2022:3.GR.17",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j040",
+        "cne_j029"
+      ],
+      "description": "能用 because 回答 why，说明原因。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "Why do you like science? 哪一句适合作为回答？",
+        "answer": "Because it is interesting."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j042",
+      "name": "谈论最喜欢的学科",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第4单元 My Favourite Subject",
+      "curriculum_ref": "ces-2022:3.FU.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j041"
+      ],
+      "description": "能说出最喜欢的学科并说明原因。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想问对方最喜欢的学科，哪一句合适？",
+        "answer": "What's your favorite subject?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j043",
+      "name": "读课程介绍",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第4单元 My Favourite Subject",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j042"
+      ],
+      "description": "读一段课程介绍，找出喜欢的学科和原因。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "My favorite subject is science. I have it on Monday. I like it because it is interesting. 最喜欢的学科是什么？",
+        "answer": "科学"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j107",
+      "name": "不完全爆破",
+      "module": "语音",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第5单元 Fun Clubs",
+      "curriculum_ref": "ces-2022:3.PH.06",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j043",
+        "cne_j098"
+      ],
+      "description": "能识别两个爆破音相邻时，前一个音不完全爆破。 2026-11-11 已在智慧教育平台核人教版2022课标修订《英语 七年级上册》（ISBN 978-7-107-38254-3）官方阅读器：Unit 5 书页53 用括号标出发音练习，附录书页94 明确讲解「不完全爆破」。",
+      "mastery_criteria": [
+        "能根据字母或读音选出正确的一项",
+        "能把字母、发音和例词对上"
+      ],
+      "diagnostic_question": {
+        "question": "sit down 里，哪一个音常常不完全发出来？",
+        "answer": "sit 里的 t"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j044",
+      "name": "才艺与俱乐部",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第5单元 Fun Clubs",
+      "curriculum_ref": "ces-2022:3.VO.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j043"
+      ],
+      "description": "认读 guitar、chess、club 和 dance。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「吉他」？",
+        "answer": "guitar"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j045",
+      "name": "情态动词 can",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第5单元 Fun Clubs",
+      "curriculum_ref": "ces-2022:3.GR.10",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j044"
+      ],
+      "description": "能用 can 和 can't 谈论能力。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "我会弹吉他。哪一句正确？",
+        "answer": "I can play the guitar."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j046",
+      "name": "谈论才能与俱乐部",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第5单元 Fun Clubs",
+      "curriculum_ref": "ces-2022:3.FU.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j045"
+      ],
+      "description": "能询问才能，并说明想加入哪个俱乐部。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想问对方会不会画画，哪一句合适？",
+        "answer": "Can you draw?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j047",
+      "name": "读俱乐部广告",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第5单元 Fun Clubs",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j046"
+      ],
+      "description": "读一则俱乐部广告，找出需要的才能。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "Music Club. Can you sing or dance? Come and join us. Call Mr. Brown. 这个俱乐部需要什么才能？",
+        "answer": "唱歌或跳舞"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j022",
+      "name": "球类运动",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第5单元 Fun Clubs",
+      "curriculum_ref": "ces-2022:3.VO.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j021"
+      ],
+      "description": "认读社团活动里的 basketball、soccer、tennis 和 volleyball。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「篮球」？",
+        "answer": "basketball"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j023",
+      "name": "have 与 has",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第2单元 We're Family!",
+      "curriculum_ref": "ces-2022:3.GR.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j022"
+      ],
+      "description": "能按主语选用 have 或 has，用来说明家人有什么。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "I ___ a brother. 横线处填哪一个？",
+        "answer": "have"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j025",
+      "name": "谈论社团运动",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第5单元 Fun Clubs",
+      "curriculum_ref": "ces-2022:3.FU.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j024"
+      ],
+      "description": "能询问会不会某项运动，并说想加入体育社团。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想问对方会不会打篮球，哪一句合适？",
+        "answer": "Can you play basketball?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j026",
+      "name": "读体育社团短文",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第5单元 Fun Clubs",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j025"
+      ],
+      "description": "读一段体育社团短文，找出谁会什么、哪天活动。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "The sports club meets on Friday. Tom can play basketball. He cannot play tennis. His sister can play tennis. Tom 会打网球吗？",
+        "answer": "不会"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j048",
+      "name": "日常作息",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第6单元 A Day in the Life",
+      "curriculum_ref": "ces-2022:3.VO.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j047"
+      ],
+      "description": "认读 shower、exercise、quarter 和 homework。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「淋浴」？",
+        "answer": "shower"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j049",
+      "name": "时刻表达",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第6单元 A Day in the Life",
+      "curriculum_ref": "ces-2022:3.GR.13",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j048"
+      ],
+      "description": "能用 past、to 和数字读出时刻。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "6:15 用哪一种说法？",
+        "answer": "a quarter past six"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j051",
+      "name": "谈论作息时间",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第6单元 A Day in the Life",
+      "curriculum_ref": "ces-2022:3.FU.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j049"
+      ],
+      "description": "能询问和说明每天几点做什么。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想问对方几点上学，哪一句合适？",
+        "answer": "What time do you go to school?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j052",
+      "name": "读一天的安排",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第6单元 A Day in the Life",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j051"
+      ],
+      "description": "读一段作息短文，找出时间。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "Scott gets up at 6:00. He exercises at 6:30. He goes to school at 7:15. 他几点锻炼？",
+        "answer": "6:30"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j053",
+      "name": "交通方式",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 待核",
+      "curriculum_ref": "ces-2022:3.VO.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j052"
+      ],
+      "description": "认读 train、subway、bike 和 bus。 2026-11-11 已在智慧教育平台核人教版2022课标修订《英语 七年级上册》（ISBN 978-7-107-38254-3）和《英语 七年级下册》（ISBN 978-7-107-38255-0）官方目录和正文：两册均无交通方式或怎么上学的同名课。不按旧版七下 How do you get to school 改挂。七下正文未见独立的交通方式或怎么上学课。七上 Reading Plus Unit 3 书页77「My Floating School」是关于孟加拉浮动学校的补充阅读，文中有 “So how do I go to school? It’s easy! The school comes to me!”，并写船既是校车又是教室，但不是交通方式词汇课，也不是谈论自己怎么上学的口语课；讨论题问的是浮动学校对学生的重要性和可能困难。不足以把交通四点改挂到第3单元或其它单元。七上第6单元书页64 “After breakfast, I walk to school. It’s only a 10-minute walk”只是作息短文里的偶发句。语法附录中的 at the bus stop、on the way to 也只是介词例句。暂不挂到具体单元，待核。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「火车」？",
+        "answer": "train"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j054",
+      "name": "How 问交通",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 待核",
+      "curriculum_ref": "ces-2022:3.GR.13",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j053",
+        "cne_j024"
+      ],
+      "description": "能用 how、how long 和 how far 询问出行方式、时间和距离。 2026-11-11 已在智慧教育平台核人教版2022课标修订《英语 七年级上册》（ISBN 978-7-107-38254-3）和《英语 七年级下册》（ISBN 978-7-107-38255-0）官方目录和正文：两册均无交通方式或怎么上学的同名课。不按旧版七下 How do you get to school 改挂。七下正文未见独立的交通方式或怎么上学课。七上 Reading Plus Unit 3 书页77「My Floating School」是关于孟加拉浮动学校的补充阅读，文中有 “So how do I go to school? It’s easy! The school comes to me!”，并写船既是校车又是教室，但不是交通方式词汇课，也不是谈论自己怎么上学的口语课；讨论题问的是浮动学校对学生的重要性和可能困难。不足以把交通四点改挂到第3单元或其它单元。七上第6单元书页64 “After breakfast, I walk to school. It’s only a 10-minute walk”只是作息短文里的偶发句。语法附录中的 at the bus stop、on the way to 也只是介词例句。暂不挂到具体单元，待核。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "询问对方怎么去学校，哪一句正确？",
+        "answer": "How do you get to school?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j055",
+      "name": "谈论怎么上学",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 待核",
+      "curriculum_ref": "ces-2022:3.FU.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j054"
+      ],
+      "description": "能说明自己怎么上学、花多长时间。 2026-11-11 已在智慧教育平台核人教版2022课标修订《英语 七年级上册》（ISBN 978-7-107-38254-3）和《英语 七年级下册》（ISBN 978-7-107-38255-0）官方目录和正文：两册均无交通方式或怎么上学的同名课。不按旧版七下 How do you get to school 改挂。七下正文未见独立的交通方式或怎么上学课。七上 Reading Plus Unit 3 书页77「My Floating School」是关于孟加拉浮动学校的补充阅读，文中有 “So how do I go to school? It’s easy! The school comes to me!”，并写船既是校车又是教室，但不是交通方式词汇课，也不是谈论自己怎么上学的口语课；讨论题问的是浮动学校对学生的重要性和可能困难。不足以把交通四点改挂到第3单元或其它单元。七上第6单元书页64 “After breakfast, I walk to school. It’s only a 10-minute walk”只是作息短文里的偶发句。语法附录中的 at the bus stop、on the way to 也只是介词例句。暂不挂到具体单元，待核。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想说你乘地铁上学，哪一句合适？",
+        "answer": "I take the subway to school."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j056",
+      "name": "读上学方式",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 待核",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j055"
+      ],
+      "description": "读一段出行短文，找出方式和时间。 2026-11-11 已在智慧教育平台核人教版2022课标修订《英语 七年级上册》（ISBN 978-7-107-38254-3）和《英语 七年级下册》（ISBN 978-7-107-38255-0）官方目录和正文：两册均无交通方式或怎么上学的同名课。不按旧版七下 How do you get to school 改挂。七下正文未见独立的交通方式或怎么上学课。七上 Reading Plus Unit 3 书页77「My Floating School」是关于孟加拉浮动学校的补充阅读，文中有 “So how do I go to school? It’s easy! The school comes to me!”，并写船既是校车又是教室，但不是交通方式词汇课，也不是谈论自己怎么上学的口语课；讨论题问的是浮动学校对学生的重要性和可能困难。不足以把交通四点改挂到第3单元或其它单元。七上第6单元书页64 “After breakfast, I walk to school. It’s only a 10-minute walk”只是作息短文里的偶发句。语法附录中的 at the bus stop、on the way to 也只是介词例句。暂不挂到具体单元，待核。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "Lisa lives 5 kilometers from school. She rides her bike. It takes her 15 minutes. 她怎么上学？",
+        "answer": "骑自行车"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j036",
+      "name": "月份与序数词",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第7单元 Happy Birthday!",
+      "curriculum_ref": "ces-2022:3.VO.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j056"
+      ],
+      "description": "认读 January、February、March 和 April。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「一月」？",
+        "answer": "January"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j037",
+      "name": "When 问日期",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第7单元 Happy Birthday!",
+      "curriculum_ref": "ces-2022:3.GR.13",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j036"
+      ],
+      "description": "能用 When 询问日期，并用月份加序数词回答。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "询问生日是哪一天，哪一句正确？",
+        "answer": "When is your birthday?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j038",
+      "name": "谈论生日",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第7单元 Happy Birthday!",
+      "curriculum_ref": "ces-2022:3.FU.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j037"
+      ],
+      "description": "能询问和说明生日、年龄。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想问对方的生日，哪一句合适？",
+        "answer": "When is your birthday?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j039",
+      "name": "读生日安排",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第7单元 Happy Birthday!",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j038"
+      ],
+      "description": "读一则生日安排，找出日期和活动。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "Tom's birthday is on September 21st. His party is on that day. The family dinner is on October 2nd. Tom 的生日是哪一天？",
+        "answer": "9 月 21 日"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j032",
+      "name": "生日聚会",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第7单元 Happy Birthday!",
+      "curriculum_ref": "ces-2022:3.VO.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j039"
+      ],
+      "description": "认读 birthday、party、cake 和 balloon。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「生日」？",
+        "answer": "birthday"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j033",
+      "name": "How much 问价格",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第7单元 Happy Birthday!",
+      "curriculum_ref": "ces-2022:3.GR.13",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j032"
+      ],
+      "description": "能用 How much 询问生日蛋糕、气球的价格。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "询问这个生日蛋糕多少钱，哪一句正确？",
+        "answer": "How much is this cake?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j034",
+      "name": "为聚会询价",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第7单元 Happy Birthday!",
+      "curriculum_ref": "ces-2022:3.FU.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j033"
+      ],
+      "description": "能为生日聚会询问价格，并决定买或不买。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "在商店想问蛋糕的价格，哪一句合适？",
+        "answer": "How much is the cake?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j035",
+      "name": "读聚会购物",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级上册 第7单元 Happy Birthday!",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j034"
+      ],
+      "description": "读一段为聚会买东西的对话，找出价格和决定。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "Girl: How much is this cake? Clerk: It is 20 dollars. Girl: I'll take it. 蛋糕多少钱？",
+        "answer": "20 美元"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j062",
+      "name": "动物",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第1单元 Animal Friends",
+      "curriculum_ref": "ces-2022:3.VO.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j035",
+        "cne_j010"
+      ],
+      "description": "认读 tiger、elephant、panda 和 koala。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「老虎」？",
+        "answer": "tiger"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j063",
+      "name": "Why 与 because",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第1单元 Animal Friends",
+      "curriculum_ref": "ces-2022:3.GR.17",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j062",
+        "cne_j041"
+      ],
+      "description": "能用 Why 提问，并用 because 回答。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "为什么你喜欢熊猫？哪一句正确？",
+        "answer": "Why do you like pandas?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j064",
+      "name": "描述性形容词",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第1单元 Animal Friends",
+      "curriculum_ref": "ces-2022:3.GR.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j063"
+      ],
+      "description": "能用形容词描述动物，并注意 be 动词。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "熊猫是黑白相间的。哪一句正确？",
+        "answer": "Pandas are black and white."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j065",
+      "name": "谈论动物",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第1单元 Animal Friends",
+      "curriculum_ref": "ces-2022:3.FU.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j064"
+      ],
+      "description": "能询问来自哪里、喜欢什么动物并说明原因。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想问对方为什么喜欢大象，哪一句合适？",
+        "answer": "Why do you like elephants?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j066",
+      "name": "读动物介绍",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第1单元 Animal Friends",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j065"
+      ],
+      "description": "读一段动物介绍，找出产地和特点。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "Pandas are from China. They are black and white. They are kind of shy. 熊猫来自哪里？",
+        "answer": "中国"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j057",
+      "name": "校规词汇",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第2单元 No Rules, No Order",
+      "curriculum_ref": "ces-2022:3.VO.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j056"
+      ],
+      "description": "认读 rule、hallway、fight 和 uniform。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「规则」？",
+        "answer": "rule"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j058",
+      "name": "祈使句",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第2单元 No Rules, No Order",
+      "curriculum_ref": "ces-2022:3.GR.12",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j057"
+      ],
+      "description": "能用肯定和否定祈使句表达命令。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "不要在课堂上吃东西。哪一句正确？",
+        "answer": "Don't eat in class."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j059",
+      "name": "must 与 have to",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第2单元 No Rules, No Order",
+      "curriculum_ref": "ces-2022:3.GR.10",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j058"
+      ],
+      "description": "能用 must 和 have to 表示必须，用 can't 表示不准。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "我们在图书馆必须保持安静。哪一句正确？",
+        "answer": "We must be quiet in the library."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j060",
+      "name": "说明规则",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第2单元 No Rules, No Order",
+      "curriculum_ref": "ces-2022:3.FU.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j059"
+      ],
+      "description": "能说出学校里必须做和不能做的事。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想告诉新生不能在走廊打架，哪一句合适？",
+        "answer": "Don't fight in the hallways."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j061",
+      "name": "读校规",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第2单元 No Rules, No Order",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j060"
+      ],
+      "description": "读几条校规，判断能做和不能做的事。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "Rules: Don't arrive late. Don't run in the hallways. We must wear uniforms. 可以迟到吗？",
+        "answer": "不可以"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j103",
+      "name": "运动习惯",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第3单元 Keep Fit",
+      "curriculum_ref": "ces-2022:3.VO.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j061"
+      ],
+      "description": "认读 exercise、hardly、twice 和 Internet。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「锻炼」？",
+        "answer": "exercise"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j247",
+      "name": "名词性物主代词",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第3单元 Keep Fit",
+      "curriculum_ref": "ces-2022:3.GR.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j014"
+      ],
+      "description": "用 mine、yours、his、hers、ours、theirs 代替「形容词性物主代词+名词」。",
+      "mastery_criteria": [
+        "能在选择题中选出正确的一项",
+        "能在新版教材单元语境中运用"
+      ],
+      "diagnostic_question": {
+        "question": "— Is this your ball? — Yes, it's ____.",
+        "answer": "mine"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j050",
+      "name": "频度副词",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第3单元 Keep Fit",
+      "curriculum_ref": "ces-2022:3.GR.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j049"
+      ],
+      "description": "能按频率选用 always、usually、sometimes 和 never。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "他每天都锻炼。哪一个词最合适？",
+        "answer": "always"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j104",
+      "name": "How often 问频率",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第3单元 Keep Fit",
+      "curriculum_ref": "ces-2022:3.GR.13",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j103",
+        "cne_j050"
+      ],
+      "description": "能用 How often 提问，并用 once、twice 或 hardly ever 回答。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "想问对方多久锻炼一次，哪一句正确？",
+        "answer": "How often do you exercise?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j105",
+      "name": "谈论锻炼频率",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第3单元 Keep Fit",
+      "curriculum_ref": "ces-2022:3.FU.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j104"
+      ],
+      "description": "能询问别人的习惯，并说出自己的频率。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "医生问你多久运动一次，哪一句是这个问题？",
+        "answer": "How often do you exercise?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j106",
+      "name": "读锻炼调查",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第3单元 Keep Fit",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j105"
+      ],
+      "description": "读一段调查，找出谁运动得多。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "Jack exercises every day. Mary exercises twice a week. Peter hardly ever exercises. 谁每天锻炼？",
+        "answer": "Jack"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j027",
+      "name": "食物",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第4单元 Eat Well",
+      "curriculum_ref": "ces-2022:3.VO.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j026"
+      ],
+      "description": "认读 banana、hamburger、salad 和 ice-cream。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「香蕉」？",
+        "answer": "banana"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j028",
+      "name": "可数与不可数名词",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第4单元 Eat Well",
+      "curriculum_ref": "ces-2022:3.GR.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j027",
+        "cne_j009"
+      ],
+      "description": "能区分可数名词和不可数名词，并选用 a、an 或 some。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "banana 是可数名词。哪一句正确？",
+        "answer": "I like bananas."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j248",
+      "name": "选择疑问句",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第4单元 Eat Well",
+      "curriculum_ref": "ces-2022:3.GR.13",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j015",
+        "cne_j028"
+      ],
+      "description": "用 or 连接两个选项提问，回答时直接选一项。",
+      "mastery_criteria": [
+        "能在选择题中选出正确的一项",
+        "能在新版教材单元语境中运用"
+      ],
+      "diagnostic_question": {
+        "question": "— Do you like apples or bananas? — ____",
+        "answer": "I like bananas."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j030",
+      "name": "谈论食物",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第4单元 Eat Well",
+      "curriculum_ref": "ces-2022:3.FU.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j029"
+      ],
+      "description": "能询问和表达对食物的喜好。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想问对方喜不喜欢沙拉，哪一句合适？",
+        "answer": "Do you like salad?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j031",
+      "name": "读饮食短文",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第4单元 Eat Well",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j030"
+      ],
+      "description": "读一段饮食短文，找出人物的喜好。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "Gina likes bananas and milk. She doesn't like hamburgers. Gina 喜欢汉堡吗？",
+        "answer": "不喜欢"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j083",
+      "name": "点餐食物",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第4单元 Eat Well",
+      "curriculum_ref": "ces-2022:3.VO.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j082"
+      ],
+      "description": "认读 noodle、mutton、cabbage 和 dumpling。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「面条」？",
+        "answer": "noodle"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j084",
+      "name": "would like",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第4单元 Eat Well",
+      "curriculum_ref": "ces-2022:3.GR.10",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j083"
+      ],
+      "description": "能用 would like 点餐，并区分 some 和 any。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "我想要一碗牛肉面。哪一句正确？",
+        "answer": "I would like a bowl of beef noodles."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j085",
+      "name": "点餐用语",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第4单元 Eat Well",
+      "curriculum_ref": "ces-2022:3.FU.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j084"
+      ],
+      "description": "能在餐馆点餐并询问种类。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "服务员问 May I take your order? 你想要面条，哪一句合适？",
+        "answer": "I'd like beef noodles, please."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j086",
+      "name": "读点餐对话",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第4单元 Eat Well",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j085"
+      ],
+      "description": "读一段点餐对话，找出食物和碗的大小。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "Waiter: What would you like? Tom: I'd like a large bowl of mutton noodles. Tom 要什么面？",
+        "answer": "羊肉面"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j067",
+      "name": "正在进行的活动",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第5单元 Here and Now",
+      "curriculum_ref": "ces-2022:3.VO.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j066"
+      ],
+      "description": "认读 newspaper、soup、movie 和 just。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「报纸」？",
+        "answer": "newspaper"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j068",
+      "name": "现在进行时的构成",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第5单元 Here and Now",
+      "curriculum_ref": "ces-2022:3.GR.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j067"
+      ],
+      "description": "能用 am、is、are 加动词 -ing 描述正在做的事。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "他正在看电视。哪一句正确？",
+        "answer": "He is watching TV."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j069",
+      "name": "询问正在做什么",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第5单元 Here and Now",
+      "curriculum_ref": "ces-2022:3.FU.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j068"
+      ],
+      "description": "能打电话询问对方正在做什么。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想问对方正在做什么，哪一句合适？",
+        "answer": "What are you doing?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j070",
+      "name": "读正在发生的事",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第5单元 Here and Now",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j069",
+        "cne_j068"
+      ],
+      "description": "读一段现在进行时短文，找出每个人正在做什么。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "It is Sunday morning. Tom is reading a newspaper. His mother is making soup. Tom 正在做什么？",
+        "answer": "读报纸"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j071",
+      "name": "天气",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第6单元 Rain or Shine",
+      "curriculum_ref": "ces-2022:3.VO.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j070"
+      ],
+      "description": "认读 rain、windy、cloudy 和 sunny。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「雨；下雨」？",
+        "answer": "rain"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j073",
+      "name": "谈论天气",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第6单元 Rain or Shine",
+      "curriculum_ref": "ces-2022:3.FU.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j071"
+      ],
+      "description": "能询问天气，并描述正在下雨或出太阳。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想问北京的天气，哪一句合适？",
+        "answer": "How is the weather in Beijing?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j074",
+      "name": "读天气消息",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第6单元 Rain or Shine",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j073"
+      ],
+      "description": "读一段天气短文，找出各地天气。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "It is sunny in Shanghai. It is raining in Beijing. It is windy in Guangzhou. 北京的天气怎样？",
+        "answer": "正在下雨"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j087",
+      "name": "旅行活动",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第7单元 A Day to Remember",
+      "curriculum_ref": "ces-2022:3.VO.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j086"
+      ],
+      "description": "认读 museum、farm、fire 和 flower。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「博物馆」？",
+        "answer": "museum"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j088",
+      "name": "was 与 were",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第7单元 A Day to Remember",
+      "curriculum_ref": "ces-2022:3.GR.05",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j087"
+      ],
+      "description": "能用 was 和 were 谈论过去。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "昨天的郊游很棒。哪一句正确？",
+        "answer": "The school trip was great."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j089",
+      "name": "规则动词过去式",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第7单元 A Day to Remember",
+      "curriculum_ref": "ces-2022:3.GR.05",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j088"
+      ],
+      "description": "能写出规则动词的过去式。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "play 的过去式是哪一个？",
+        "answer": "played"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j090",
+      "name": "过去式 ed 的读音",
+      "module": "语音",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第7单元 A Day to Remember",
+      "curriculum_ref": "ces-2022:3.PH.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j089"
+      ],
+      "description": "能分辨 -ed 读 /t/、/d/ 还是 /ɪd/。",
+      "mastery_criteria": [
+        "能根据字母或读音选出正确的一项",
+        "能把字母、发音和例词对上"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的 -ed 读 /ɪd/？",
+        "answer": "visited"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j091",
+      "name": "谈论一次旅行",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第7单元 A Day to Remember",
+      "curriculum_ref": "ces-2022:3.FU.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j090"
+      ],
+      "description": "能询问旅行怎么样，并说出做了什么。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想问对方的郊游怎么样，哪一句合适？",
+        "answer": "How was your school trip?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j092",
+      "name": "读旅行日记",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第7单元 A Day to Remember",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j091",
+        "cne_j089"
+      ],
+      "description": "读一篇旅行日记，找出活动和感受。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "June 5th. The trip was great. We visited a farm. We milked a cow and saw many flowers. 他们去了哪里？",
+        "answer": "农场"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j093",
+      "name": "周末活动",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第7单元 A Day to Remember",
+      "curriculum_ref": "ces-2022:3.VO.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j092"
+      ],
+      "description": "认读 lake、beach、badminton 和 visitor。 2026-11-11 已在智慧教育平台核人教版2022课标修订《英语 七年级下册》（ISBN 978-7-107-38255-0）官方阅读器正文：第7单元 A Day to Remember Section A 书页50 有 “Did you do any of these activities last weekend?” 以及 “How was Peter’s weekend?” / “How was Teng Fei’s weekend?” 的上周末活动听说练习。据此改挂第7单元。第8单元 Once upon a Time 仍是讲故事，不按旧版 What did you do last weekend 挂第8单元。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「湖」？",
+        "answer": "lake"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j094",
+      "name": "Did 提问",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第8单元 Once upon a Time",
+      "curriculum_ref": "ces-2022:3.GR.05",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j093",
+        "cne_j089"
+      ],
+      "description": "能用 Did 询问过去的事，动词用原形。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "你上周打羽毛球了吗？哪一句正确？",
+        "answer": "Did you play badminton last weekend?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j095",
+      "name": "不规则动词过去式",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第8单元 Once upon a Time",
+      "curriculum_ref": "ces-2022:3.GR.05",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j094"
+      ],
+      "description": "能写出 go、see、have、do 和 read 的过去式。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "go 的过去式是哪一个？",
+        "answer": "went"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j096",
+      "name": "谈论上周末",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第7单元 A Day to Remember",
+      "curriculum_ref": "ces-2022:3.FU.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j095"
+      ],
+      "description": "能询问和叙述上周末做的事。 2026-11-11 已在智慧教育平台核人教版2022课标修订《英语 七年级下册》（ISBN 978-7-107-38255-0）官方阅读器正文：第7单元 A Day to Remember Section A 书页50 有 “Did you do any of these activities last weekend?” 以及 “How was Peter’s weekend?” / “How was Teng Fei’s weekend?” 的上周末活动听说练习。据此改挂第7单元。第8单元 Once upon a Time 仍是讲故事，不按旧版 What did you do last weekend 挂第8单元。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想问对方上周末做了什么，哪一句合适？",
+        "answer": "What did you do last weekend?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j097",
+      "name": "读周末日记",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 待核",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j096",
+        "cne_j094"
+      ],
+      "description": "读一篇周末日记，找出活动和同伴。 2026-11-11 已在智慧教育平台核人教版2022课标修订《英语 七年级下册》（ISBN 978-7-107-38255-0）官方阅读器正文：第7单元 Section B 书页54 日记日期是 Friday 30 May，内容是学校农场秋游，不是周末日记。Reading Plus 第7单元是日食日记，也不是周末日记。官方目录无「上周末」同名课，也不按旧版挂第8单元。暂不挂到具体单元，待核。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "On Saturday morning I went to the lake with my father. We went fishing. 星期六上午他和谁去的？",
+        "answer": "他的爸爸"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j163",
+      "name": "故事用词",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第8单元 Once upon a Time",
+      "curriculum_ref": "ces-2022:3.VO.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j097"
+      ],
+      "description": "认读 emperor、stupid、stone 和 weak。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「皇帝」？",
+        "answer": "emperor"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j166",
+      "name": "复述故事",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第8单元 Once upon a Time",
+      "curriculum_ref": "ces-2022:3.FU.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j163"
+      ],
+      "description": "能用简单过去时讲出故事里的人物和结果。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "故事开头，哪一句合适？",
+        "answer": "Once upon a time, there was an old man."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j167",
+      "name": "读神话故事",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 7,
+      "chapter": "七年级下册 第8单元 Once upon a Time",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j166"
+      ],
+      "description": "读一段故事，找出人物做了什么。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "An old man tried to move the mountains. His family kept working every day. 老人想做什么？",
+        "answer": "移走大山"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j099",
+      "name": "假期地点",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 第1单元 Happy Holiday",
+      "curriculum_ref": "ces-2022:3.VO.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j098"
+      ],
+      "description": "认读 vacation、beach、museum 和 mountain。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「假期」？",
+        "answer": "vacation"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j100",
+      "name": "一般过去时叙述假期",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 第1单元 Happy Holiday",
+      "curriculum_ref": "ces-2022:3.GR.05",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j099",
+        "cne_j094"
+      ],
+      "description": "能用一般过去时说出假期去了哪里、做了什么。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "假期去了北京。哪一句正确？",
+        "answer": "I went to Beijing on vacation."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j249",
+      "name": "不定代词 something 与 anything",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 第1单元 Happy Holiday",
+      "curriculum_ref": "ces-2022:3.GR.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j009",
+        "cne_j100"
+      ],
+      "description": "用 someone、something、anything、nothing 等不定代词谈论假期。",
+      "mastery_criteria": [
+        "能在选择题中选出正确的一项",
+        "能在新版教材单元语境中运用"
+      ],
+      "diagnostic_question": {
+        "question": "I bought ____ for my parents. 我给父母买了点东西。",
+        "answer": "something"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j101",
+      "name": "谈论假期去向",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 第1单元 Happy Holiday",
+      "curriculum_ref": "ces-2022:3.FU.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j100"
+      ],
+      "description": "能询问和回答假期去了哪里。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想问同学假期去了哪里，哪一句合适？",
+        "answer": "Where did you go on vacation?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j102",
+      "name": "读假期短文",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 第1单元 Happy Holiday",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j101"
+      ],
+      "description": "读一篇假期短文，找出地点和活动。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "Gina went to the beach on vacation. She swam and took photos. The food was great. 她去了哪里？",
+        "answer": "海滩"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j137",
+      "name": "意群停顿",
+      "module": "语音",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 第2单元 Home Sweet Home",
+      "curriculum_ref": "ces-2022:3.PH.07",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j102",
+        "cne_j002"
+      ],
+      "description": "能按意群停顿，不把一个意思从中间拆开。",
+      "mastery_criteria": [
+        "能根据字母或读音选出正确的一项",
+        "能把字母、发音和例词对上"
+      ],
+      "diagnostic_question": {
+        "question": "I went to the park with my father. 哪一种停顿更好？",
+        "answer": "I went to the park / with my father."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j150",
+      "name": "家务",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 第2单元 Home Sweet Home",
+      "curriculum_ref": "ces-2022:3.VO.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j137"
+      ],
+      "description": "认读 chore、rubbish、fold 和 sweep。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「家务」？",
+        "answer": "chore"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j151",
+      "name": "could 表示请求",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 第2单元 Home Sweet Home",
+      "curriculum_ref": "ces-2022:3.GR.10",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j150",
+        "cne_j045"
+      ],
+      "description": "能用 Could you please 礼貌地提出请求。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "请你打扫房间，好吗？哪一句正确？",
+        "answer": "Could you please clean your room?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j152",
+      "name": "礼貌提出请求",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 第2单元 Home Sweet Home",
+      "curriculum_ref": "ces-2022:3.FU.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j151"
+      ],
+      "description": "能请求别人做家务，并礼貌应答。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想请弟弟叠衣服，哪一句合适？",
+        "answer": "Could you please fold the clothes?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j153",
+      "name": "读家务对话",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 第2单元 Home Sweet Home",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j152"
+      ],
+      "description": "读一段对话，找出谁要做什么。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "Mom: Could you please sweep the floor? Peter: Sure. 妈妈请 Peter 做什么？",
+        "answer": "扫地"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j108",
+      "name": "性格形容词",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 第3单元 Same or Different?",
+      "curriculum_ref": "ces-2022:3.VO.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j107"
+      ],
+      "description": "认读 outgoing、serious、loud 和 quiet。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「外向的」？",
+        "answer": "outgoing"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j109",
+      "name": "形容词比较级",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 第3单元 Same or Different?",
+      "curriculum_ref": "ces-2022:3.GR.11",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j108"
+      ],
+      "description": "能把形容词变成比较级，包括 -er 和 more。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "tall 的比较级是哪一个？",
+        "answer": "taller"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j110",
+      "name": "用 than 比较",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 第3单元 Same or Different?",
+      "curriculum_ref": "ces-2022:3.GR.11",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j109"
+      ],
+      "description": "能用 than 比较两个人或两件事。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "她比她姐姐外向。哪一句正确？",
+        "answer": "She is more outgoing than her sister."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j250",
+      "name": "as ... as 同级比较",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 第3单元 Same or Different?",
+      "curriculum_ref": "ces-2022:3.GR.11",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j109"
+      ],
+      "description": "用 as + 形容词原级 + as 表示「和……一样」，用 not as ... as 表示「不如」。",
+      "mastery_criteria": [
+        "能在选择题中选出正确的一项",
+        "能在新版教材单元语境中运用"
+      ],
+      "diagnostic_question": {
+        "question": "Tom is as ____ as his brother.",
+        "answer": "tall"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j111",
+      "name": "比较两人",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 第3单元 Same or Different?",
+      "curriculum_ref": "ces-2022:3.FU.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j110"
+      ],
+      "description": "能说出两个人的不同性格或外貌。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想说朋友比你更严肃，哪一句合适？",
+        "answer": "My friend is more serious than me."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j112",
+      "name": "读人物比较",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 第3单元 Same or Different?",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j111",
+        "cne_j110"
+      ],
+      "description": "读一段比较，判断谁更高、谁更外向。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "Tara is taller than Tina. Tina is more outgoing than Tara. 谁更高？",
+        "answer": "Tara"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j113",
+      "name": "城镇设施",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 待核",
+      "curriculum_ref": "ces-2022:3.VO.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j112"
+      ],
+      "description": "认读 theater、screen、seat 和 service。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「剧院」？",
+        "answer": "theater"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j114",
+      "name": "形容词最高级",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 第4单元 Amazing Plants and Animals",
+      "curriculum_ref": "ces-2022:3.GR.11",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j113",
+        "cne_j109"
+      ],
+      "description": "能用最高级比较三个或三个以上的人或物。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "三个男孩中 Tom 最高。哪一句正确？",
+        "answer": "Tom is the tallest of the three boys."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j115",
+      "name": "谈论最好的地方",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 待核",
+      "curriculum_ref": "ces-2022:3.FU.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j114"
+      ],
+      "description": "能询问和回答某个地方是不是最好的。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想问哪家影院最舒服，哪一句合适？",
+        "answer": "Which theater has the most comfortable seats?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j116",
+      "name": "读影院介绍",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 待核",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j115"
+      ],
+      "description": "读一段城镇介绍，找出最好的设施。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "Town Cinema has the biggest screen. It has the most comfortable seats. 最大的屏幕在哪里？",
+        "answer": "Town Cinema"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j072",
+      "name": "感叹句",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 第5单元 What a Delicious Meal!",
+      "curriculum_ref": "ces-2022:3.GR.12",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j071",
+        "cne_j004"
+      ],
+      "description": "能用 What 和 How 构成感叹句。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "多么冷的一天。哪一句正确？",
+        "answer": "What a cold day it is!"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j129",
+      "name": "烹饪用词",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 第5单元 What a Delicious Meal!",
+      "curriculum_ref": "ces-2022:3.VO.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j072"
+      ],
+      "description": "认读 yogurt、honey、spoon 和 blender。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「酸奶」？",
+        "answer": "yogurt"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j130",
+      "name": "顺序词 first、next、then",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 第5单元 What a Delicious Meal!",
+      "curriculum_ref": "ces-2022:3.GR.12",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j129",
+        "cne_j058"
+      ],
+      "description": "能用顺序词和祈使句说明步骤。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "先把香蕉剥开。哪一句正确？",
+        "answer": "First, peel the bananas."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j131",
+      "name": "说明做法",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 第5单元 What a Delicious Meal!",
+      "curriculum_ref": "ces-2022:3.FU.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j130"
+      ],
+      "description": "能询问食物怎么做，并按顺序回答。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想问香蕉奶昔怎么做，哪一句合适？",
+        "answer": "How do you make a banana milk shake?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j132",
+      "name": "读食谱",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 第5单元 What a Delicious Meal!",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j131"
+      ],
+      "description": "读一份食谱，找出材料和顺序。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "First, peel two bananas. Next, put them into the blender. Then add honey. 第一步做什么？",
+        "answer": "剥香蕉"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j121",
+      "name": "职业打算",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 第6单元 Plan for Yourself",
+      "curriculum_ref": "ces-2022:3.VO.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j132"
+      ],
+      "description": "认读 scientist、engineer、pilot 和 college。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「科学家」？",
+        "answer": "scientist"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j122",
+      "name": "be going to 表示打算",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 第6单元 Plan for Yourself",
+      "curriculum_ref": "ces-2022:3.GR.06",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j121"
+      ],
+      "description": "能用 be going to 说出已经决定的打算。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "我打算学计算机。哪一句正确？",
+        "answer": "I am going to study computer science."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j118",
+      "name": "不定式作宾语",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 第6单元 Plan for Yourself",
+      "curriculum_ref": "ces-2022:3.GR.14",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j122",
+        "cne_j029"
+      ],
+      "description": "能在 want、plan、hope 和 expect 后面使用 to 加动词原形。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "我想看新闻。哪一句正确？",
+        "answer": "I want to watch the news."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j123",
+      "name": "谈论将来打算",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 第6单元 Plan for Yourself",
+      "curriculum_ref": "ces-2022:3.FU.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j122"
+      ],
+      "description": "能询问别人长大后想做什么，并说出自己的打算。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想问对方长大后打算做什么，哪一句合适？",
+        "answer": "What are you going to be when you grow up?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j124",
+      "name": "读计划短文",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 第6单元 Plan for Yourself",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j123"
+      ],
+      "description": "读一段计划，找出职业和行动。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "Ken is going to be a scientist. He is going to study hard. 他打算成为什么？",
+        "answer": "科学家"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j125",
+      "name": "未来生活",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 第7单元 When Tomorrow Comes",
+      "curriculum_ref": "ces-2022:3.VO.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j124"
+      ],
+      "description": "认读 robot、pollution、prediction 和 future。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「机器人」？",
+        "answer": "robot"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j126",
+      "name": "will 表示将来",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 第7单元 When Tomorrow Comes",
+      "curriculum_ref": "ces-2022:3.GR.06",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j125",
+        "cne_j122"
+      ],
+      "description": "能用 will 预测将来或表达临时决定。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "人们将会有机器人。哪一句正确？",
+        "answer": "People will have robots."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j127",
+      "name": "预测未来",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 第7单元 When Tomorrow Comes",
+      "curriculum_ref": "ces-2022:3.FU.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j126"
+      ],
+      "description": "能询问别人对未来的看法，并作出预测。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想问一百年后会有什么，哪一句合适？",
+        "answer": "What will the world be like in 100 years?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j128",
+      "name": "读未来预测",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 第7单元 When Tomorrow Comes",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j127"
+      ],
+      "description": "读一段预测，判断将会发生什么。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "In 50 years, people will have robots at home. There will be less pollution. 家里将会有什么？",
+        "answer": "机器人"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j138",
+      "name": "建议用词",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 待核",
+      "curriculum_ref": "ces-2022:3.VO.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j137"
+      ],
+      "description": "认读 advice、organize、upset 和 careless。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「建议」？",
+        "answer": "advice"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j139",
+      "name": "if 条件状语从句",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 第8单元 Let's Communicate!",
+      "curriculum_ref": "ces-2022:3.GR.17",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j138",
+        "cne_j126"
+      ],
+      "description": "能用 if 引导条件从句，主句用 will，if 从句用一般现在时。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "如果明天下雨，我就待在家里。哪一句正确？",
+        "answer": "If it rains tomorrow, I will stay at home."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j140",
+      "name": "用条件句给建议",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 第8单元 Let's Communicate!",
+      "curriculum_ref": "ces-2022:3.FU.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j139"
+      ],
+      "description": "能用 if 提醒对方某种做法会带来什么结果。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想劝对方别吃太多，否则会不舒服，哪一句合适？",
+        "answer": "If you eat too much, you will feel sick."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j141",
+      "name": "读聚会建议",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 待核",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j140",
+        "cne_j139"
+      ],
+      "description": "读一段建议，找出条件和结果。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "If you wear jeans, the teacher will not let you in. If you take a bus, you will be late. 穿牛仔裤会怎样？",
+        "answer": "老师不让进"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j133",
+      "name": "聚会活动",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 待核",
+      "curriculum_ref": "ces-2022:3.VO.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j132"
+      ],
+      "description": "认读 invitation、preparation、concert 和 available。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「邀请」？",
+        "answer": "invitation"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j134",
+      "name": "用 can 发出邀请",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 待核",
+      "curriculum_ref": "ces-2022:3.GR.10",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j133",
+        "cne_j045"
+      ],
+      "description": "能用 Can you 邀请别人，并用情态动词回答。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "邀请对方来聚会，哪一句正确？",
+        "answer": "Can you come to my party?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j135",
+      "name": "接受或拒绝邀请",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 待核",
+      "curriculum_ref": "ces-2022:3.FU.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j134"
+      ],
+      "description": "能接受邀请，或说明为什么不能去。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "对方邀请你星期六来，你能来，应怎么说？",
+        "answer": "Sure. I am available on Saturday."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j136",
+      "name": "读邀请函",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 待核",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j135"
+      ],
+      "description": "读一封邀请，找出时间、地点和谁不能来。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "Please come to my party on Sunday at 7. It is at my house. 聚会在星期几？",
+        "answer": "星期日"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j117",
+      "name": "电视节目",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 待核",
+      "curriculum_ref": "ces-2022:3.VO.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j116"
+      ],
+      "description": "认读 sitcom、news、educational 和 cartoon。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「情景喜剧」？",
+        "answer": "sitcom"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j147",
+      "name": "不定式表示目的",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 第1单元 Time to Relax",
+      "curriculum_ref": "ces-2022:3.GR.14",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j117",
+        "cne_j118"
+      ],
+      "description": "能用 to 加动词原形说明做某事的目的。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "我去公园是为了做志愿者。哪一句正确？",
+        "answer": "I went to the park to volunteer."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j119",
+      "name": "谈论想看的节目",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 待核",
+      "curriculum_ref": "ces-2022:3.FU.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j118"
+      ],
+      "description": "能说出想看什么节目，并询问对方的看法。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想约对方看情景喜剧，哪一句合适？",
+        "answer": "Do you want to watch a sitcom?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j120",
+      "name": "读节目选择",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级上册 待核",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j119"
+      ],
+      "description": "读一段对话，找出谁想看什么。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "Lisa wants to watch a cartoon. Tom plans to watch the news. 谁想看动画片？",
+        "answer": "Lisa"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j142",
+      "name": "身体不适",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 第2单元 Stay Healthy",
+      "curriculum_ref": "ces-2022:3.VO.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j141"
+      ],
+      "description": "认读 headache、stomachache、fever 和 cough。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「头痛」？",
+        "answer": "headache"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j143",
+      "name": "should 表示建议",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 第2单元 Stay Healthy",
+      "curriculum_ref": "ces-2022:3.GR.10",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j142"
+      ],
+      "description": "能用 should 或 shouldn't 提出建议。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "你应该去看医生。哪一句正确？",
+        "answer": "You should see a doctor."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j251",
+      "name": "反身代词",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 第2单元 Stay Healthy",
+      "curriculum_ref": "ces-2022:3.GR.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j014",
+        "cne_j143"
+      ],
+      "description": "用 myself、yourself、himself、herself 等表示「自己」。",
+      "mastery_criteria": [
+        "能在选择题中选出正确的一项",
+        "能在新版教材单元语境中运用"
+      ],
+      "diagnostic_question": {
+        "question": "She cut ____ when she was cooking.",
+        "answer": "herself"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j144",
+      "name": "关心身体",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 第2单元 Stay Healthy",
+      "curriculum_ref": "ces-2022:3.FU.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j143"
+      ],
+      "description": "能询问别人怎么了，并给出简单建议。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "看到同学不舒服，哪一句合适？",
+        "answer": "What's the matter?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j145",
+      "name": "读健康建议",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 第2单元 Stay Healthy",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j144"
+      ],
+      "description": "读一段对话，找出症状和建议。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "Ben has a stomachache. The doctor says he should not eat cold food. 他怎么了？",
+        "answer": "胃痛"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j154",
+      "name": "情绪与压力",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 第3单元 Growing Up",
+      "curriculum_ref": "ces-2022:3.VO.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j153"
+      ],
+      "description": "认读 pressure、argue、nervous 和 proper。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「压力」？",
+        "answer": "pressure"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j155",
+      "name": "although 引导让步",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 第3单元 Growing Up",
+      "curriculum_ref": "ces-2022:3.GR.17",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j154",
+        "cne_j041"
+      ],
+      "description": "能用 although 连接相反的两层意思，并且不和 but 同时使用。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "虽然他很累，但是他做完了作业。哪一句正确？",
+        "answer": "Although he was tired, he finished his homework."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j165",
+      "name": "so that 表示目的",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 第3单元 Growing Up",
+      "curriculum_ref": "ces-2022:3.GR.17",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j155",
+        "cne_j147"
+      ],
+      "description": "能用 so that 说明目的，从句里常用 can 或 could。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "他早起是为了赶上公共汽车。哪一句正确？",
+        "answer": "He got up early so that he could catch the bus."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j156",
+      "name": "用 Why don't you 提建议",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 待核",
+      "curriculum_ref": "ces-2022:3.FU.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j155"
+      ],
+      "description": "能用 Why don't you 或 Why not 建议别人怎么做。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "建议对方和父母谈谈，哪一句合适？",
+        "answer": "Why don't you talk to your parents?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j157",
+      "name": "读建议信",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 待核",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j156"
+      ],
+      "description": "读一封短信，找出问题和建议。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "Dear Linda, I argued with my parents. I feel nervous. What should I do? 写信人怎么了？",
+        "answer": "和父母吵了架，感到紧张"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j168",
+      "name": "地理名称",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 第4单元 The Wonders of Nature",
+      "curriculum_ref": "ces-2022:3.VO.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j167"
+      ],
+      "description": "认读 desert、ocean、ancient 和 protect。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「沙漠」？",
+        "answer": "desert"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j169",
+      "name": "比较级与最高级的选用",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 第4单元 The Wonders of Nature",
+      "curriculum_ref": "ces-2022:3.GR.11",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j168",
+        "cne_j114"
+      ],
+      "description": "能根据是两者还是三者以上，选用比较级或最高级。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "珠穆朗玛峰是世界上最高的山。哪一句正确？",
+        "answer": "Qomolangma is the highest mountain in the world."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j170",
+      "name": "陈述地理事实",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 第4单元 The Wonders of Nature",
+      "curriculum_ref": "ces-2022:3.FU.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j169"
+      ],
+      "description": "能用事实句说出地理事物有多大、多高。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想说这片沙漠很大，哪一句合适？",
+        "answer": "This desert is very large."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j171",
+      "name": "读地理短文",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 第4单元 The Wonders of Nature",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j170"
+      ],
+      "description": "读一段地理短文，找出最高或最长的事物。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "Qomolangma is the highest mountain in the world. It is higher than any other mountain. 它是什么？",
+        "answer": "世界上最高的山"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j172",
+      "name": "选词补全短文",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 待核",
+      "curriculum_ref": "ces-2022:3.RW.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j171",
+        "cne_j169"
+      ],
+      "description": "能根据上下文选择意思和语法都通顺的词。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "Tom ___ to the library yesterday. He read an old book about the ocean. 横线处选哪一个？",
+        "answer": "went"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j158",
+      "name": "暴风雨",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 第5单元 Nature's Temper",
+      "curriculum_ref": "ces-2022:3.VO.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j157"
+      ],
+      "description": "认读 rainstorm、alarm、flashlight 和 wind。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「暴风雨」？",
+        "answer": "rainstorm"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j159",
+      "name": "过去进行时",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 第5单元 Nature's Temper",
+      "curriculum_ref": "ces-2022:3.GR.07",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j158",
+        "cne_j068",
+        "cne_j088"
+      ],
+      "description": "能用 was 或 were 加动词的 -ing 形式，描述过去某时正在做的事。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "昨晚八点我正在读书。哪一句正确？",
+        "answer": "I was reading at eight last night."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j160",
+      "name": "when 与 while",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 第5单元 Nature's Temper",
+      "curriculum_ref": "ces-2022:3.GR.07",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j159"
+      ],
+      "description": "能用 when 连接一个短暂动作，用 while 连接一段正在进行的动作。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "暴风雨来的时候，我正在读。哪一句正确？",
+        "answer": "I was reading when the rainstorm came."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j161",
+      "name": "描述当时的动作",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 第5单元 Nature's Temper",
+      "curriculum_ref": "ces-2022:3.FU.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j160"
+      ],
+      "description": "能询问过去某一时刻正在做什么。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想问暴风雨来时对方在做什么，哪一句合适？",
+        "answer": "What were you doing when the rainstorm came?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j162",
+      "name": "读暴风雨故事",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 第5单元 Nature's Temper",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j161",
+        "cne_j159"
+      ],
+      "description": "读一段故事，找出暴风雨来时人们正在做什么。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "When the rainstorm came, Ben was reading. His sister was sleeping. 暴风雨来时 Ben 在做什么？",
+        "answer": "在读书"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j224",
+      "name": "社交习俗",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 第6单元 Crossing Cultures",
+      "curriculum_ref": "ces-2022:3.VO.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j162"
+      ],
+      "description": "认读 bow、kiss、greet 和 manner。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「鞠躬」？",
+        "answer": "bow"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j164",
+      "name": "unless 表示除非",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 第6单元 Crossing Cultures",
+      "curriculum_ref": "ces-2022:3.GR.17",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j163",
+        "cne_j139"
+      ],
+      "description": "能用 unless 表示如果不，从句用一般现在时。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "除非你赶快，否则会迟到。哪一句正确？",
+        "answer": "You will be late unless you hurry."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j225",
+      "name": "be supposed to",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 待核",
+      "curriculum_ref": "ces-2022:3.GR.10",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j224",
+        "cne_j118"
+      ],
+      "description": "能用 be supposed to 表示按习俗或规则应该做的事。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "你应该握手。哪一句正确？",
+        "answer": "You are supposed to shake hands."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j226",
+      "name": "说明该怎么做",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 第6单元 Crossing Cultures",
+      "curriculum_ref": "ces-2022:3.FU.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j225"
+      ],
+      "description": "能介绍一个地方见面时该怎么打招呼。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "在中国，朋友见面常常握手。哪一句合适？",
+        "answer": "In China, people are supposed to shake hands."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j227",
+      "name": "读习俗说明",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 第6单元 Crossing Cultures",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j226"
+      ],
+      "description": "读一段习俗说明，找出该做和不该做的事。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "In this country, you are supposed to bow when you meet someone. You are not supposed to kiss. 见面应该做什么？",
+        "answer": "鞠躬"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j173",
+      "name": "书籍与阅读",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 第7单元 A Good Read",
+      "curriculum_ref": "ces-2022:3.VO.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j172"
+      ],
+      "description": "认读 treasure、island、classic 和 page。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「宝藏」？",
+        "answer": "treasure"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j174",
+      "name": "现在完成时",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 第7单元 A Good Read",
+      "curriculum_ref": "ces-2022:3.GR.08",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j173",
+        "cne_j089",
+        "cne_j095"
+      ],
+      "description": "能用 have 或 has 加过去分词，表示到现在为止已经发生的事。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "我已经读完了这本书。哪一句正确？",
+        "answer": "I have already read this book."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j175",
+      "name": "already 与 yet",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 第7单元 A Good Read",
+      "curriculum_ref": "ces-2022:3.GR.08",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j174"
+      ],
+      "description": "能在肯定句中用 already，在疑问句和否定句中用 yet。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "我已经做完作业了。哪一句正确？",
+        "answer": "I have already finished my homework."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j176",
+      "name": "谈论读过的书",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 第7单元 A Good Read",
+      "curriculum_ref": "ces-2022:3.FU.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j175"
+      ],
+      "description": "能询问别人是否已经读过某本书。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想问对方是否已经读过这本名著，哪一句合适？",
+        "answer": "Have you read this classic yet?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j177",
+      "name": "读阅读记录",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 第7单元 A Good Read",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j176",
+        "cne_j174"
+      ],
+      "description": "读一段阅读记录，判断谁已经读完。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "Amy has already read Treasure Island. Pete has not finished it yet. 谁已经读完了？",
+        "answer": "Amy"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j178",
+      "name": "场馆经历",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 待核",
+      "curriculum_ref": "ces-2022:3.VO.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j177"
+      ],
+      "description": "认读 camera、progress、unusual 和 collect。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「照相机」？",
+        "answer": "camera"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j179",
+      "name": "ever 与 never",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 第7单元 A Good Read",
+      "curriculum_ref": "ces-2022:3.GR.08",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j178",
+        "cne_j174"
+      ],
+      "description": "能用 ever 询问是否曾经做过，用 never 表示从未做过。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "你曾经去过博物馆吗？哪一句正确？",
+        "answer": "Have you ever been to a museum?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j180",
+      "name": "been 与 gone",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 待核",
+      "curriculum_ref": "ces-2022:3.GR.08",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j179"
+      ],
+      "description": "能区分 has been to（去过并已回来）和 has gone to（去了尚未回来）。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "她现在不在这里，去了图书馆。哪一句正确？",
+        "answer": "She has gone to the library."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j181",
+      "name": "询问去过哪里",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 待核",
+      "curriculum_ref": "ces-2022:3.FU.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j180"
+      ],
+      "description": "能询问别人的经历，并说出自己去过哪里。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想问对方是否去过游乐园，哪一句合适？",
+        "answer": "Have you ever been to an amusement park?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j182",
+      "name": "读场馆经历",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 待核",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j181"
+      ],
+      "description": "读一段经历，区分去过和正在那里。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "Kate has been to the science museum. She took photos there last month. 她现在还在馆里吗？",
+        "answer": "不在，她已经回来了"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j146",
+      "name": "志愿服务",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 第8单元 Making a Difference",
+      "curriculum_ref": "ces-2022:3.VO.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j145"
+      ],
+      "description": "认读 volunteer、lonely、sign 和 notice。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「志愿者」？",
+        "answer": "volunteer"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j148",
+      "name": "主动提供帮助",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 第8单元 Making a Difference",
+      "curriculum_ref": "ces-2022:3.FU.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j147"
+      ],
+      "description": "能提出帮忙，并说明能做什么。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想说自己可以发食物，哪一句合适？",
+        "answer": "I could give out food."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j149",
+      "name": "读志愿活动",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 第8单元 Making a Difference",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j148"
+      ],
+      "description": "读一则通知，找出时间和需要做的事。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "We need volunteers to clean up the city park on Saturday. Please call Mr. Li. 需要志愿者做什么？",
+        "answer": "打扫城市公园"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j183",
+      "name": "旧物与回忆",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 待核",
+      "curriculum_ref": "ces-2022:3.VO.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j182"
+      ],
+      "description": "认读 scarf、soft、yard 和 honest。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「围巾」？",
+        "answer": "scarf"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j184",
+      "name": "for 与 since",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 第8单元 Making a Difference",
+      "curriculum_ref": "ces-2022:3.GR.08",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j183",
+        "cne_j174"
+      ],
+      "description": "能用 for 加一段时间，用 since 加过去的起点。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "这辆自行车我买了三年了。哪一句正确？",
+        "answer": "I have had this bike for three years."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j185",
+      "name": "谈论拥有多久",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 待核",
+      "curriculum_ref": "ces-2022:3.FU.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j184"
+      ],
+      "description": "能询问一件物品拥有了多久，并回答。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想问对方拥有这条围巾多久了，哪一句合适？",
+        "answer": "How long have you had this scarf?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j186",
+      "name": "读旧物故事",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 8,
+      "chapter": "八年级下册 待核",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j185",
+        "cne_j184"
+      ],
+      "description": "读一段回忆，找出拥有的时间和原因。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "I have had this scarf for three years. My grandma made it. 围巾是谁做的？",
+        "answer": "奶奶"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j200",
+      "name": "今昔变化",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 第1单元 The Changing World",
+      "curriculum_ref": "ces-2022:3.VO.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j186"
+      ],
+      "description": "认读 humorous、silent、score 和 background。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「幽默的」？",
+        "answer": "humorous"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j252",
+      "name": "一般过去时与现在完成时",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 第1单元 The Changing World",
+      "curriculum_ref": "ces-2022:3.GR.20",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j174",
+        "cne_j089"
+      ],
+      "description": "区分一般过去时（过去某时）和现在完成时（到现在的变化或经历）。",
+      "mastery_criteria": [
+        "能在选择题中选出正确的一项",
+        "能在新版教材单元语境中运用"
+      ],
+      "diagnostic_question": {
+        "question": "I ____ to Beijing in 2019.",
+        "answer": "went"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j201",
+      "name": "used to 表示过去习惯",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 待核",
+      "curriculum_ref": "ces-2022:3.GR.05",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j200",
+        "cne_j088"
+      ],
+      "description": "能用 used to 加动词原形表示过去常常、现在不再如此。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "我以前怕黑。哪一句正确？",
+        "answer": "I used to be afraid of the dark."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j202",
+      "name": "比较过去和现在",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 第1单元 The Changing World",
+      "curriculum_ref": "ces-2022:3.FU.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j201"
+      ],
+      "description": "能说出自己或别人过去什么样、现在什么样。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想说以前怕黑，现在不怕了，哪一句合适？",
+        "answer": "I used to be afraid of the dark, but I am not now."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j203",
+      "name": "读变化短文",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 第1单元 The Changing World",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j202"
+      ],
+      "description": "读一段变化，对比过去和现在。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "Andy used to be silent. Now he is humorous and talks a lot. 他以前怎么样？",
+        "answer": "很沉默"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j253",
+      "name": "It is ... (for sb) to do",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 第2单元 Inspiring People",
+      "curriculum_ref": "ces-2022:3.GR.14",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j118"
+      ],
+      "description": "用形式主语 it 加 (for/of sb) to do 评价做某事。",
+      "mastery_criteria": [
+        "能在选择题中选出正确的一项",
+        "能在新版教材单元语境中运用"
+      ],
+      "diagnostic_question": {
+        "question": "It is kind ____ you to help me.",
+        "answer": "of"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j187",
+      "name": "学习方法",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 第3单元 Smart Learning",
+      "curriculum_ref": "ces-2022:3.VO.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j186"
+      ],
+      "description": "认读 pronunciation、expression、repeat 和 patient。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「发音」？",
+        "answer": "pronunciation"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j188",
+      "name": "by 加动名词",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 待核",
+      "curriculum_ref": "ces-2022:3.GR.14",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j187",
+        "cne_j118"
+      ],
+      "description": "能用 by 加动词的 -ing 形式说明做事方式。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "我靠读课文学英语。哪一句正确？",
+        "answer": "I study English by reading the text."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j189",
+      "name": "交流学习方法",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 第3单元 Smart Learning",
+      "curriculum_ref": "ces-2022:3.FU.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j188"
+      ],
+      "description": "能询问别人怎么学，并介绍自己的方法。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想问对方怎样学英语，哪一句合适？",
+        "answer": "How do you study English?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j190",
+      "name": "读学习建议",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 第3单元 Smart Learning",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j189"
+      ],
+      "description": "读一段学习建议，找出方法和结果。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "Wei Fen studies English by reading aloud. She also learns new words by making word cards. 她怎样学英语？",
+        "answer": "大声朗读"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j192",
+      "name": "that 引导宾语从句",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 第3单元 Smart Learning",
+      "curriculum_ref": "ces-2022:3.GR.15",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j190",
+        "cne_j004"
+      ],
+      "description": "能用 that 连接看法和后面的陈述句，that 可以省略。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "我认为月饼很好吃。哪一句正确？",
+        "answer": "I think that mooncakes are delicious."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j193",
+      "name": "if 与 whether 宾语从句",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 第3单元 Smart Learning",
+      "curriculum_ref": "ces-2022:3.GR.15",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j192"
+      ],
+      "description": "能用 if 或 whether 引导宾语从句，从句用陈述语序。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "我不知道他会不会来。哪一句正确？",
+        "answer": "I don't know if he will come."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j196",
+      "name": "公共场所",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 待核",
+      "curriculum_ref": "ces-2022:3.VO.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j193"
+      ],
+      "description": "认读 restroom、stamp、postcard 和 politely。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「洗手间」？",
+        "answer": "restroom"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j197",
+      "name": "疑问词宾语从句",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 第4单元 Our Memory",
+      "curriculum_ref": "ces-2022:3.GR.15",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j196",
+        "cne_j193"
+      ],
+      "description": "能把特殊疑问句改成陈述语序，放进宾语从句。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "请问洗手间在哪里。哪一句正确？",
+        "answer": "Could you tell me where the restroom is?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j198",
+      "name": "礼貌问路",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 待核",
+      "curriculum_ref": "ces-2022:3.FU.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j197"
+      ],
+      "description": "能礼貌地问路，并听懂直接问句和间接问句。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想礼貌地问邮局在哪里，哪一句合适？",
+        "answer": "Could you please tell me where the post office is?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j199",
+      "name": "读问路对话",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 待核",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j198"
+      ],
+      "description": "读一段问路对话，找出地点。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "A: Could you tell me where the restroom is? B: Go along the hall and turn left. 问路人要去哪里？",
+        "answer": "洗手间"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j204",
+      "name": "材料",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 待核",
+      "curriculum_ref": "ces-2022:3.VO.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j203"
+      ],
+      "description": "认读 cotton、steel、produce 和 widely。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「棉」？",
+        "answer": "cotton"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j205",
+      "name": "一般现在时被动语态",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 第5单元 Power of Ideas",
+      "curriculum_ref": "ces-2022:3.GR.18",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j204",
+        "cne_j004",
+        "cne_j089"
+      ],
+      "description": "能用 am、is、are 加过去分词表示现在的被动。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "这件衬衫是棉做的。哪一句正确？",
+        "answer": "This shirt is made of cotton."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j206",
+      "name": "询问由什么制成",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 待核",
+      "curriculum_ref": "ces-2022:3.FU.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j205"
+      ],
+      "description": "能询问物品的材料和产地。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想问衬衫是什么做的，哪一句合适？",
+        "answer": "What is the shirt made of?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j207",
+      "name": "读产品介绍",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 待核",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j206",
+        "cne_j205"
+      ],
+      "description": "读一段介绍，找出材料和产地。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "The shirt is made of cotton. It is produced in China. 衬衫是什么做的？",
+        "answer": "棉"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j208",
+      "name": "发明物",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 第5单元 Power of Ideas",
+      "curriculum_ref": "ces-2022:3.VO.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j207"
+      ],
+      "description": "认读 inventor、mention、website 和 daily。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「发明家」？",
+        "answer": "inventor"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j209",
+      "name": "一般过去时被动语态",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 第5单元 Power of Ideas",
+      "curriculum_ref": "ces-2022:3.GR.18",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j208",
+        "cne_j205",
+        "cne_j088"
+      ],
+      "description": "能用 was 或 were 加过去分词表示过去的被动。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "电话是贝尔发明的。哪一句正确？",
+        "answer": "The telephone was invented by Bell."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j210",
+      "name": "询问发明时间",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 第5单元 Power of Ideas",
+      "curriculum_ref": "ces-2022:3.FU.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j209"
+      ],
+      "description": "能询问某物是何时、被谁发明的。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想问拉链是何时发明的，哪一句合适？",
+        "answer": "When was the zipper invented?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j211",
+      "name": "读发明介绍",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 第5单元 Power of Ideas",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j210",
+        "cne_j209"
+      ],
+      "description": "读一段发明介绍，找出发明者和用途。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "The telephone was invented by Bell. It is used for talking to people far away. 谁发明了电话？",
+        "answer": "贝尔"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j255",
+      "name": "太空探索词汇",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 第6单元 Beyond Earth",
+      "curriculum_ref": "ces-2022:3.VO.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j125"
+      ],
+      "description": "认读 astronaut、spaceship、universe、explore、launch。",
+      "mastery_criteria": [
+        "能在选择题中选出正确的一项",
+        "能在新版教材单元语境中运用"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「宇宙」？",
+        "answer": "universe"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j254",
+      "name": "一般将来时的被动语态",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 第6单元 Beyond Earth",
+      "curriculum_ref": "ces-2022:3.GR.18",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j205",
+        "cne_j126"
+      ],
+      "description": "用 will be + 过去分词表示将来被做的事。",
+      "mastery_criteria": [
+        "能在选择题中选出正确的一项",
+        "能在新版教材单元语境中运用"
+      ],
+      "diagnostic_question": {
+        "question": "The rocket ____ next year.",
+        "answer": "will be launched"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j220",
+      "name": "音乐类型",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 第7单元 Feel the Rhythm",
+      "curriculum_ref": "ces-2022:3.VO.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j254"
+      ],
+      "description": "认读 prefer、lyrics、Australian 和 electronic。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「更喜欢」？",
+        "answer": "prefer"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j221",
+      "name": "定语从句",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 第7单元 Feel the Rhythm",
+      "curriculum_ref": "ces-2022:3.GR.16",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j220",
+        "cne_j192"
+      ],
+      "description": "能用 that、who 或 which 修饰前面的人或物。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "我喜欢能跟着跳舞的音乐。哪一句正确？",
+        "answer": "I like music that I can dance to."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j222",
+      "name": "说明喜欢的音乐",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 第7单元 Feel the Rhythm",
+      "curriculum_ref": "ces-2022:3.FU.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j221"
+      ],
+      "description": "能说出自己喜欢什么音乐，并说明原因。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想说你更喜欢歌词清楚的歌，哪一句合适？",
+        "answer": "I prefer songs that have clear lyrics."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j223",
+      "name": "读音乐偏好",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 第7单元 Feel the Rhythm",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j222",
+        "cne_j221"
+      ],
+      "description": "读一段偏好，找出谁喜欢什么音乐。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "Cindy likes music that she can dance to. She prefers songs with clear lyrics. 她喜欢什么样的音乐？",
+        "answer": "可以跟着跳舞、歌词清楚的"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j257",
+      "name": "体育赛事词汇",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 第8单元 More than a Game",
+      "curriculum_ref": "ces-2022:3.VO.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j022"
+      ],
+      "description": "认读 Olympics、medal、champion、athlete、competition。",
+      "mastery_criteria": [
+        "能在选择题中选出正确的一项",
+        "能在新版教材单元语境中运用"
+      ],
+      "diagnostic_question": {
+        "question": "champion 的意思是？",
+        "answer": "冠军"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j256",
+      "name": "主谓一致",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 第8单元 More than a Game",
+      "curriculum_ref": "ces-2022:3.GR.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j024",
+        "cne_j004"
+      ],
+      "description": "根据主语的单复数和意义决定谓语动词形式。",
+      "mastery_criteria": [
+        "能在选择题中选出正确的一项",
+        "能在新版教材单元语境中运用"
+      ],
+      "diagnostic_question": {
+        "question": "Tom and Jim ____ on the school team.",
+        "answer": "are"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j191",
+      "name": "节日食物",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 待核",
+      "curriculum_ref": "ces-2022:3.VO.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j190"
+      ],
+      "description": "认读 mooncake、lantern、stranger 和 relative。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「月饼」？",
+        "answer": "mooncake"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j194",
+      "name": "谈论节日",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 待核",
+      "curriculum_ref": "ces-2022:3.FU.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j193"
+      ],
+      "description": "能说出节日吃什么、做什么。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想说中秋节人们赏月，哪一句合适？",
+        "answer": "People admire the moon on Mid-Autumn Festival."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j195",
+      "name": "读中秋短文",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 待核",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j194",
+        "cne_j192"
+      ],
+      "description": "读一段节日短文，找出食物和活动。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "Li Mei thinks that mooncakes are delicious. Her family admires the moon at night. 她觉得月饼怎么样？",
+        "answer": "很好吃"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j212",
+      "name": "青少年规则",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 待核",
+      "curriculum_ref": "ces-2022:3.VO.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j211"
+      ],
+      "description": "认读 license、safety、society 和 choice。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「执照」？",
+        "answer": "license"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j213",
+      "name": "be allowed to",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 待核",
+      "curriculum_ref": "ces-2022:3.GR.18",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j212",
+        "cne_j205",
+        "cne_j118"
+      ],
+      "description": "能用 be allowed to 表示被允许做某事。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "青少年应该被允许选择自己的衣服。哪一句正确？",
+        "answer": "Teenagers should be allowed to choose their own clothes."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j214",
+      "name": "讨论是否允许",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 待核",
+      "curriculum_ref": "ces-2022:3.FU.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j213"
+      ],
+      "description": "能对校规发表同意或不同意的看法。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "你不同意十六岁开车，哪一句合适？",
+        "answer": "I don't think sixteen-year-olds should be allowed to drive."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j215",
+      "name": "读规则意见",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 待核",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j214"
+      ],
+      "description": "读一段讨论，找出谁被允许做什么。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "Students are not allowed to use phones in class. They are allowed to use them after school. 课上可以用手机吗？",
+        "answer": "不可以"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j216",
+      "name": "物品主人",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 待核",
+      "curriculum_ref": "ces-2022:3.VO.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j215"
+      ],
+      "description": "认读 whose、attend、valuable 和 picnic。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「谁的」？",
+        "answer": "whose"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j217",
+      "name": "must 表示推测",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 待核",
+      "curriculum_ref": "ces-2022:3.GR.10",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j216",
+        "cne_j059"
+      ],
+      "description": "能用 must 表示很有把握的肯定推测，用 can't 表示否定推测。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "吉他上面有 Carla 的名字，一定是她的。哪一句正确？",
+        "answer": "The guitar must be Carla's."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j218",
+      "name": "推测物品归属",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 待核",
+      "curriculum_ref": "ces-2022:3.FU.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j217"
+      ],
+      "description": "能根据线索推测东西是谁的。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想问这是谁的书包，哪一句合适？",
+        "answer": "Whose backpack is this?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j219",
+      "name": "读推测短文",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 待核",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j218"
+      ],
+      "description": "读一段推理，找出物品的主人。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "The notebook has Anna's name on it. It must be hers. 笔记本是谁的？",
+        "answer": "Anna 的"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j228",
+      "name": "情绪反应",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 待核",
+      "curriculum_ref": "ces-2022:3.VO.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j227"
+      ],
+      "description": "认读 friendship、king、pale 和 queen。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「友谊」？",
+        "answer": "friendship"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j229",
+      "name": "make 加宾语加动词原形",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 待核",
+      "curriculum_ref": "ces-2022:3.GR.14",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j228",
+        "cne_j118"
+      ],
+      "description": "能用 make somebody do 或 make somebody 加形容词。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "悲伤的电影让我哭。哪一句正确？",
+        "answer": "Sad movies make me cry."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j230",
+      "name": "表达电影感受",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 待核",
+      "curriculum_ref": "ces-2022:3.FU.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j229"
+      ],
+      "description": "能说出一部电影让自己有什么感受。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想说这部电影让你想哭，哪一句合适？",
+        "answer": "The movie makes me want to cry."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j231",
+      "name": "读观后感",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 待核",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j230"
+      ],
+      "description": "读一段观后感，找出电影给人的感受。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "The sad movie made Amy cry. It also made her think about friendship. 电影让 Amy 怎样了？",
+        "answer": "哭了，并想到友谊"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j232",
+      "name": "意外事件",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 待核",
+      "curriculum_ref": "ces-2022:3.VO.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j231"
+      ],
+      "description": "认读 unexpected、backpack、block 和 burn。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「出乎意料的」？",
+        "answer": "unexpected"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j233",
+      "name": "过去完成时",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 待核",
+      "curriculum_ref": "ces-2022:3.GR.09",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j232",
+        "cne_j174",
+        "cne_j088"
+      ],
+      "description": "能用 had 加过去分词，表示在过去某一动作之前已经发生的事。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "我到达之前，火车已经离开了。哪一句正确？",
+        "answer": "The train had left when I arrived."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j234",
+      "name": "叙述意外经过",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 待核",
+      "curriculum_ref": "ces-2022:3.FU.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j233"
+      ],
+      "description": "能按先后顺序说出一件意外。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想说你迟到是因为闹钟没响，哪一句合适？",
+        "answer": "I was late because my alarm had not gone off."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j235",
+      "name": "读意外故事",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 待核",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j234",
+        "cne_j233"
+      ],
+      "description": "读一段意外，判断哪件事发生得更早。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "By the time Carl woke up, the bus had already left. He had forgotten to set the alarm. 哪件事更早？",
+        "answer": "他忘记设闹钟，公共汽车也先离开了"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j236",
+      "name": "环境保护",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 待核",
+      "curriculum_ref": "ces-2022:3.VO.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j235"
+      ],
+      "description": "认读 litter、bottom、coal 和 plastic。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「垃圾」？",
+        "answer": "litter"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j237",
+      "name": "时态选择",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 待核",
+      "curriculum_ref": "ces-2022:3.GR.20",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j236",
+        "cne_j233",
+        "cne_j126"
+      ],
+      "description": "能根据时间状语在现在、过去、将来、进行和完成时之间选择。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "我通常步行上学。哪一句正确？",
+        "answer": "I usually walk to school."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j238",
+      "name": "谈论环保做法",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 待核",
+      "curriculum_ref": "ces-2022:3.FU.04",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j237"
+      ],
+      "description": "能说出为保护环境可以做的事。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想说不该乱扔垃圾，哪一句合适？",
+        "answer": "We should not throw litter on the ground."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j239",
+      "name": "读环保倡议",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 待核",
+      "curriculum_ref": "ces-2022:3.RW.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j238"
+      ],
+      "description": "读一段倡议，找出问题和做法。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "Last year the river was clean. Now people throw plastic into it. 现在人们把什么扔进河里？",
+        "answer": "塑料"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j240",
+      "name": "完形填空",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 待核",
+      "curriculum_ref": "ces-2022:3.RW.02",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j239",
+        "cne_j237"
+      ],
+      "description": "能根据上下文补全短文中的词。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "The city ___ dirty ten years ago. People have planted trees since then. 横线处选哪一个？",
+        "answer": "was"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j241",
+      "name": "毕业回忆",
+      "module": "词汇",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 待核",
+      "curriculum_ref": "ces-2022:3.VO.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j240"
+      ],
+      "description": "认读 survey、standard、graduate 和 ceremony。",
+      "mastery_criteria": [
+        "能选出单词的中文意思",
+        "能根据中文选出英文单词"
+      ],
+      "diagnostic_question": {
+        "question": "哪个单词的意思是「调查」？",
+        "answer": "survey"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j242",
+      "name": "动名词与不定式",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 待核",
+      "curriculum_ref": "ces-2022:3.GR.14",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j241",
+        "cne_j188"
+      ],
+      "description": "能区分动词后面接 to do 还是 doing。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "我记得见过你们。哪一句正确？",
+        "answer": "I remember meeting all of you."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j243",
+      "name": "反意疑问句",
+      "module": "语法",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 待核",
+      "curriculum_ref": "ces-2022:3.GR.12",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j242",
+        "cne_j004",
+        "cne_j024"
+      ],
+      "description": "能在陈述句后加上意思相反的简短问句。",
+      "mastery_criteria": [
+        "能选出语法正确的词或句子",
+        "能在句子里用对这个句型"
+      ],
+      "diagnostic_question": {
+        "question": "她是学生，不是吗？哪一句正确？",
+        "answer": "She is a student, isn't she?"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j244",
+      "name": "回忆学校生活",
+      "module": "日常表达",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 待核",
+      "curriculum_ref": "ces-2022:3.FU.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j243"
+      ],
+      "description": "能在毕业时回顾学校生活。",
+      "mastery_criteria": [
+        "能选出符合情境的英文句子",
+        "能读懂这个功能句在问什么或在说什么"
+      ],
+      "diagnostic_question": {
+        "question": "想说你记得第一次见面，哪一句合适？",
+        "answer": "I remember meeting you on the first day."
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cne_j245",
+      "name": "书面表达要点",
+      "module": "读写",
+      "stage": "初中",
+      "grade": 9,
+      "chapter": "九年级上册 待核",
+      "curriculum_ref": "ces-2022:3.RW.03",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cne_j244",
+        "cne_j237",
+        "cne_j243"
+      ],
+      "description": "能选出涵盖全部要点、人称和时态都正确的句子。",
+      "mastery_criteria": [
+        "能根据短文选出与文字一致的信息",
+        "能选出和短文意思一致的句子"
+      ],
+      "diagnostic_question": {
+        "question": "要点：你上周末去了公园，和同学放了风筝，天气晴朗。哪一句符合全部要点？",
+        "answer": "Last weekend I went to the park with my classmates and flew a kite. It was sunny."
+      },
+      "root_reason": ""
+    }
+  ]
+}

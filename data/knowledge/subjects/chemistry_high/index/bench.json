@@ -1,0 +1,10 @@
+{
+  "subject": "chemistry_high",
+  "chunks": 612,
+  "dim": 2048,
+  "rounds": 200,
+  "p50Ms": 0.4479,
+  "p95Ms": 0.6292,
+  "indexBytes": 5013549,
+  "faiss": true
+}

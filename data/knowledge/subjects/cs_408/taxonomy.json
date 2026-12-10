@@ -1,0 +1,2423 @@
+{
+  "subject": "cs_408",
+  "version": "cs408-original-v1",
+  "source": "self-authored",
+  "sourceLicense": "Apache-2.0",
+  "stage": "大学",
+  "category": "University",
+  "points": [
+    {
+      "code": "CS408-DS-001",
+      "name": "线性表",
+      "module": "数据结构",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "数据结构",
+      "curriculum_ref": "CS408-DS",
+      "exam_weight": 1.3,
+      "prerequisites": [],
+      "description": "线性表是数据结构课程的核心考点，需掌握逻辑结构、存储实现、基本操作复杂度与典型应用。",
+      "mastery_criteria": [
+        "能准确解释线性表的定义、组成与适用边界。",
+        "能完成与线性表相关的典型计算、推导或协议过程分析。",
+        "能识别线性表的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明线性表的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕数据结构的基本原理说明线性表的关键步骤与适用条件。"
+      },
+      "root_reason": "线性表的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-DS-002",
+      "name": "顺序表",
+      "module": "数据结构",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "数据结构",
+      "curriculum_ref": "CS408-DS",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "CS408-DS-001"
+      ],
+      "description": "顺序表是数据结构课程的核心考点，需掌握逻辑结构、存储实现、基本操作复杂度与典型应用。",
+      "mastery_criteria": [
+        "能准确解释顺序表的定义、组成与适用边界。",
+        "能完成与顺序表相关的典型计算、推导或协议过程分析。",
+        "能识别顺序表的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明顺序表的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕数据结构的基本原理说明顺序表的关键步骤与适用条件。"
+      },
+      "root_reason": "顺序表的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-DS-003",
+      "name": "链表",
+      "module": "数据结构",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "数据结构",
+      "curriculum_ref": "CS408-DS",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "CS408-DS-001"
+      ],
+      "description": "链表是数据结构课程的核心考点，需掌握逻辑结构、存储实现、基本操作复杂度与典型应用。",
+      "mastery_criteria": [
+        "能准确解释链表的定义、组成与适用边界。",
+        "能完成与链表相关的典型计算、推导或协议过程分析。",
+        "能识别链表的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明链表的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕数据结构的基本原理说明链表的关键步骤与适用条件。"
+      },
+      "root_reason": "链表的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-DS-004",
+      "name": "栈",
+      "module": "数据结构",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "数据结构",
+      "curriculum_ref": "CS408-DS",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "CS408-DS-001"
+      ],
+      "description": "栈是数据结构课程的核心考点，需掌握逻辑结构、存储实现、基本操作复杂度与典型应用。",
+      "mastery_criteria": [
+        "能准确解释栈的定义、组成与适用边界。",
+        "能完成与栈相关的典型计算、推导或协议过程分析。",
+        "能识别栈的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明栈的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕数据结构的基本原理说明栈的关键步骤与适用条件。"
+      },
+      "root_reason": "栈的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-DS-005",
+      "name": "队列",
+      "module": "数据结构",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "数据结构",
+      "curriculum_ref": "CS408-DS",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "CS408-DS-001"
+      ],
+      "description": "队列是数据结构课程的核心考点，需掌握逻辑结构、存储实现、基本操作复杂度与典型应用。",
+      "mastery_criteria": [
+        "能准确解释队列的定义、组成与适用边界。",
+        "能完成与队列相关的典型计算、推导或协议过程分析。",
+        "能识别队列的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明队列的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕数据结构的基本原理说明队列的关键步骤与适用条件。"
+      },
+      "root_reason": "队列的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-DS-006",
+      "name": "双端队列",
+      "module": "数据结构",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "数据结构",
+      "curriculum_ref": "CS408-DS",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "CS408-DS-005"
+      ],
+      "description": "双端队列是数据结构课程的核心考点，需掌握逻辑结构、存储实现、基本操作复杂度与典型应用。",
+      "mastery_criteria": [
+        "能准确解释双端队列的定义、组成与适用边界。",
+        "能完成与双端队列相关的典型计算、推导或协议过程分析。",
+        "能识别双端队列的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明双端队列的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕数据结构的基本原理说明双端队列的关键步骤与适用条件。"
+      },
+      "root_reason": "双端队列的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-DS-007",
+      "name": "串",
+      "module": "数据结构",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "数据结构",
+      "curriculum_ref": "CS408-DS",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "CS408-DS-001"
+      ],
+      "description": "串是数据结构课程的核心考点，需掌握逻辑结构、存储实现、基本操作复杂度与典型应用。",
+      "mastery_criteria": [
+        "能准确解释串的定义、组成与适用边界。",
+        "能完成与串相关的典型计算、推导或协议过程分析。",
+        "能识别串的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明串的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕数据结构的基本原理说明串的关键步骤与适用条件。"
+      },
+      "root_reason": "串的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-DS-008",
+      "name": "树",
+      "module": "数据结构",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "数据结构",
+      "curriculum_ref": "CS408-DS",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "CS408-DS-001"
+      ],
+      "description": "树是数据结构课程的核心考点，需掌握逻辑结构、存储实现、基本操作复杂度与典型应用。",
+      "mastery_criteria": [
+        "能准确解释树的定义、组成与适用边界。",
+        "能完成与树相关的典型计算、推导或协议过程分析。",
+        "能识别树的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明树的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕数据结构的基本原理说明树的关键步骤与适用条件。"
+      },
+      "root_reason": "树的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-DS-009",
+      "name": "二叉树",
+      "module": "数据结构",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "数据结构",
+      "curriculum_ref": "CS408-DS",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-DS-008"
+      ],
+      "description": "二叉树是数据结构课程的核心考点，需掌握逻辑结构、存储实现、基本操作复杂度与典型应用。",
+      "mastery_criteria": [
+        "能准确解释二叉树的定义、组成与适用边界。",
+        "能完成与二叉树相关的典型计算、推导或协议过程分析。",
+        "能识别二叉树的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明二叉树的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕数据结构的基本原理说明二叉树的关键步骤与适用条件。"
+      },
+      "root_reason": "二叉树的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-DS-010",
+      "name": "二叉搜索树",
+      "module": "数据结构",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "数据结构",
+      "curriculum_ref": "CS408-DS",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-DS-009"
+      ],
+      "description": "二叉搜索树是数据结构课程的核心考点，需掌握逻辑结构、存储实现、基本操作复杂度与典型应用。",
+      "mastery_criteria": [
+        "能准确解释二叉搜索树的定义、组成与适用边界。",
+        "能完成与二叉搜索树相关的典型计算、推导或协议过程分析。",
+        "能识别二叉搜索树的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明二叉搜索树的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕数据结构的基本原理说明二叉搜索树的关键步骤与适用条件。"
+      },
+      "root_reason": "二叉搜索树的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-DS-011",
+      "name": "平衡二叉树",
+      "module": "数据结构",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "数据结构",
+      "curriculum_ref": "CS408-DS",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-DS-010"
+      ],
+      "description": "平衡二叉树是数据结构课程的核心考点，需掌握逻辑结构、存储实现、基本操作复杂度与典型应用。",
+      "mastery_criteria": [
+        "能准确解释平衡二叉树的定义、组成与适用边界。",
+        "能完成与平衡二叉树相关的典型计算、推导或协议过程分析。",
+        "能识别平衡二叉树的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明平衡二叉树的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕数据结构的基本原理说明平衡二叉树的关键步骤与适用条件。"
+      },
+      "root_reason": "平衡二叉树的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-DS-012",
+      "name": "堆",
+      "module": "数据结构",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "数据结构",
+      "curriculum_ref": "CS408-DS",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-DS-009"
+      ],
+      "description": "堆是数据结构课程的核心考点，需掌握逻辑结构、存储实现、基本操作复杂度与典型应用。",
+      "mastery_criteria": [
+        "能准确解释堆的定义、组成与适用边界。",
+        "能完成与堆相关的典型计算、推导或协议过程分析。",
+        "能识别堆的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明堆的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕数据结构的基本原理说明堆的关键步骤与适用条件。"
+      },
+      "root_reason": "堆的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-DS-013",
+      "name": "哈夫曼树",
+      "module": "数据结构",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "数据结构",
+      "curriculum_ref": "CS408-DS",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-DS-009"
+      ],
+      "description": "哈夫曼树是数据结构课程的核心考点，需掌握逻辑结构、存储实现、基本操作复杂度与典型应用。",
+      "mastery_criteria": [
+        "能准确解释哈夫曼树的定义、组成与适用边界。",
+        "能完成与哈夫曼树相关的典型计算、推导或协议过程分析。",
+        "能识别哈夫曼树的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明哈夫曼树的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕数据结构的基本原理说明哈夫曼树的关键步骤与适用条件。"
+      },
+      "root_reason": "哈夫曼树的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-DS-014",
+      "name": "图",
+      "module": "数据结构",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "数据结构",
+      "curriculum_ref": "CS408-DS",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-DS-008"
+      ],
+      "description": "图是数据结构课程的核心考点，需掌握逻辑结构、存储实现、基本操作复杂度与典型应用。",
+      "mastery_criteria": [
+        "能准确解释图的定义、组成与适用边界。",
+        "能完成与图相关的典型计算、推导或协议过程分析。",
+        "能识别图的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明图的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕数据结构的基本原理说明图的关键步骤与适用条件。"
+      },
+      "root_reason": "图的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-DS-015",
+      "name": "图的遍历",
+      "module": "数据结构",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "数据结构",
+      "curriculum_ref": "CS408-DS",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-DS-014"
+      ],
+      "description": "图的遍历是数据结构课程的核心考点，需掌握逻辑结构、存储实现、基本操作复杂度与典型应用。",
+      "mastery_criteria": [
+        "能准确解释图的遍历的定义、组成与适用边界。",
+        "能完成与图的遍历相关的典型计算、推导或协议过程分析。",
+        "能识别图的遍历的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明图的遍历的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕数据结构的基本原理说明图的遍历的关键步骤与适用条件。"
+      },
+      "root_reason": "图的遍历的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-DS-016",
+      "name": "最小生成树",
+      "module": "数据结构",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "数据结构",
+      "curriculum_ref": "CS408-DS",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-DS-014",
+        "CS408-DS-015"
+      ],
+      "description": "最小生成树是数据结构课程的核心考点，需掌握逻辑结构、存储实现、基本操作复杂度与典型应用。",
+      "mastery_criteria": [
+        "能准确解释最小生成树的定义、组成与适用边界。",
+        "能完成与最小生成树相关的典型计算、推导或协议过程分析。",
+        "能识别最小生成树的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明最小生成树的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕数据结构的基本原理说明最小生成树的关键步骤与适用条件。"
+      },
+      "root_reason": "最小生成树的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-DS-017",
+      "name": "最短路径",
+      "module": "数据结构",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "数据结构",
+      "curriculum_ref": "CS408-DS",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-DS-014",
+        "CS408-DS-015"
+      ],
+      "description": "最短路径是数据结构课程的核心考点，需掌握逻辑结构、存储实现、基本操作复杂度与典型应用。",
+      "mastery_criteria": [
+        "能准确解释最短路径的定义、组成与适用边界。",
+        "能完成与最短路径相关的典型计算、推导或协议过程分析。",
+        "能识别最短路径的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明最短路径的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕数据结构的基本原理说明最短路径的关键步骤与适用条件。"
+      },
+      "root_reason": "最短路径的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-DS-018",
+      "name": "拓扑排序",
+      "module": "数据结构",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "数据结构",
+      "curriculum_ref": "CS408-DS",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-DS-014",
+        "CS408-DS-015"
+      ],
+      "description": "拓扑排序是数据结构课程的核心考点，需掌握逻辑结构、存储实现、基本操作复杂度与典型应用。",
+      "mastery_criteria": [
+        "能准确解释拓扑排序的定义、组成与适用边界。",
+        "能完成与拓扑排序相关的典型计算、推导或协议过程分析。",
+        "能识别拓扑排序的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明拓扑排序的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕数据结构的基本原理说明拓扑排序的关键步骤与适用条件。"
+      },
+      "root_reason": "拓扑排序的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-DS-019",
+      "name": "关键路径",
+      "module": "数据结构",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "数据结构",
+      "curriculum_ref": "CS408-DS",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-DS-018"
+      ],
+      "description": "关键路径是数据结构课程的核心考点，需掌握逻辑结构、存储实现、基本操作复杂度与典型应用。",
+      "mastery_criteria": [
+        "能准确解释关键路径的定义、组成与适用边界。",
+        "能完成与关键路径相关的典型计算、推导或协议过程分析。",
+        "能识别关键路径的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明关键路径的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕数据结构的基本原理说明关键路径的关键步骤与适用条件。"
+      },
+      "root_reason": "关键路径的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-DS-020",
+      "name": "查找",
+      "module": "数据结构",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "数据结构",
+      "curriculum_ref": "CS408-DS",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-DS-002",
+        "CS408-DS-003"
+      ],
+      "description": "查找是数据结构课程的核心考点，需掌握逻辑结构、存储实现、基本操作复杂度与典型应用。",
+      "mastery_criteria": [
+        "能准确解释查找的定义、组成与适用边界。",
+        "能完成与查找相关的典型计算、推导或协议过程分析。",
+        "能识别查找的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明查找的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕数据结构的基本原理说明查找的关键步骤与适用条件。"
+      },
+      "root_reason": "查找的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-DS-021",
+      "name": "散列表",
+      "module": "数据结构",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "数据结构",
+      "curriculum_ref": "CS408-DS",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-DS-020"
+      ],
+      "description": "散列表是数据结构课程的核心考点，需掌握逻辑结构、存储实现、基本操作复杂度与典型应用。",
+      "mastery_criteria": [
+        "能准确解释散列表的定义、组成与适用边界。",
+        "能完成与散列表相关的典型计算、推导或协议过程分析。",
+        "能识别散列表的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明散列表的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕数据结构的基本原理说明散列表的关键步骤与适用条件。"
+      },
+      "root_reason": "散列表的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-DS-022",
+      "name": "排序",
+      "module": "数据结构",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "数据结构",
+      "curriculum_ref": "CS408-DS",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-DS-002"
+      ],
+      "description": "排序是数据结构课程的核心考点，需掌握逻辑结构、存储实现、基本操作复杂度与典型应用。",
+      "mastery_criteria": [
+        "能准确解释排序的定义、组成与适用边界。",
+        "能完成与排序相关的典型计算、推导或协议过程分析。",
+        "能识别排序的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明排序的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕数据结构的基本原理说明排序的关键步骤与适用条件。"
+      },
+      "root_reason": "排序的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-DS-023",
+      "name": "归并排序",
+      "module": "数据结构",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "数据结构",
+      "curriculum_ref": "CS408-DS",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-DS-022"
+      ],
+      "description": "归并排序是数据结构课程的核心考点，需掌握逻辑结构、存储实现、基本操作复杂度与典型应用。",
+      "mastery_criteria": [
+        "能准确解释归并排序的定义、组成与适用边界。",
+        "能完成与归并排序相关的典型计算、推导或协议过程分析。",
+        "能识别归并排序的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明归并排序的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕数据结构的基本原理说明归并排序的关键步骤与适用条件。"
+      },
+      "root_reason": "归并排序的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-DS-024",
+      "name": "快速排序",
+      "module": "数据结构",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "数据结构",
+      "curriculum_ref": "CS408-DS",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-DS-022"
+      ],
+      "description": "快速排序是数据结构课程的核心考点，需掌握逻辑结构、存储实现、基本操作复杂度与典型应用。",
+      "mastery_criteria": [
+        "能准确解释快速排序的定义、组成与适用边界。",
+        "能完成与快速排序相关的典型计算、推导或协议过程分析。",
+        "能识别快速排序的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明快速排序的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕数据结构的基本原理说明快速排序的关键步骤与适用条件。"
+      },
+      "root_reason": "快速排序的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-CO-001",
+      "name": "冯诺依曼结构",
+      "module": "计算机组成原理",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机组成原理",
+      "curriculum_ref": "CS408-CO",
+      "exam_weight": 1.3,
+      "prerequisites": [],
+      "description": "冯诺依曼结构是计算机组成原理的核心考点，需掌握硬件组成、数据表示、时序与性能分析方法。",
+      "mastery_criteria": [
+        "能准确解释冯诺依曼结构的定义、组成与适用边界。",
+        "能完成与冯诺依曼结构相关的典型计算、推导或协议过程分析。",
+        "能识别冯诺依曼结构的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明冯诺依曼结构的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机组成原理的基本原理说明冯诺依曼结构的关键步骤与适用条件。"
+      },
+      "root_reason": "冯诺依曼结构的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-CO-002",
+      "name": "二进制编码",
+      "module": "计算机组成原理",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机组成原理",
+      "curriculum_ref": "CS408-CO",
+      "exam_weight": 1.3,
+      "prerequisites": [],
+      "description": "二进制编码是计算机组成原理的核心考点，需掌握硬件组成、数据表示、时序与性能分析方法。",
+      "mastery_criteria": [
+        "能准确解释二进制编码的定义、组成与适用边界。",
+        "能完成与二进制编码相关的典型计算、推导或协议过程分析。",
+        "能识别二进制编码的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明二进制编码的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机组成原理的基本原理说明二进制编码的关键步骤与适用条件。"
+      },
+      "root_reason": "二进制编码的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-CO-003",
+      "name": "定点数",
+      "module": "计算机组成原理",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机组成原理",
+      "curriculum_ref": "CS408-CO",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "CS408-CO-002"
+      ],
+      "description": "定点数是计算机组成原理的核心考点，需掌握硬件组成、数据表示、时序与性能分析方法。",
+      "mastery_criteria": [
+        "能准确解释定点数的定义、组成与适用边界。",
+        "能完成与定点数相关的典型计算、推导或协议过程分析。",
+        "能识别定点数的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明定点数的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机组成原理的基本原理说明定点数的关键步骤与适用条件。"
+      },
+      "root_reason": "定点数的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-CO-004",
+      "name": "浮点数",
+      "module": "计算机组成原理",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机组成原理",
+      "curriculum_ref": "CS408-CO",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "CS408-CO-003"
+      ],
+      "description": "浮点数是计算机组成原理的核心考点，需掌握硬件组成、数据表示、时序与性能分析方法。",
+      "mastery_criteria": [
+        "能准确解释浮点数的定义、组成与适用边界。",
+        "能完成与浮点数相关的典型计算、推导或协议过程分析。",
+        "能识别浮点数的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明浮点数的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机组成原理的基本原理说明浮点数的关键步骤与适用条件。"
+      },
+      "root_reason": "浮点数的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-CO-005",
+      "name": "指令格式",
+      "module": "计算机组成原理",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机组成原理",
+      "curriculum_ref": "CS408-CO",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "CS408-CO-002"
+      ],
+      "description": "指令格式是计算机组成原理的核心考点，需掌握硬件组成、数据表示、时序与性能分析方法。",
+      "mastery_criteria": [
+        "能准确解释指令格式的定义、组成与适用边界。",
+        "能完成与指令格式相关的典型计算、推导或协议过程分析。",
+        "能识别指令格式的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明指令格式的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机组成原理的基本原理说明指令格式的关键步骤与适用条件。"
+      },
+      "root_reason": "指令格式的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-CO-006",
+      "name": "寻址方式",
+      "module": "计算机组成原理",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机组成原理",
+      "curriculum_ref": "CS408-CO",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "CS408-CO-005"
+      ],
+      "description": "寻址方式是计算机组成原理的核心考点，需掌握硬件组成、数据表示、时序与性能分析方法。",
+      "mastery_criteria": [
+        "能准确解释寻址方式的定义、组成与适用边界。",
+        "能完成与寻址方式相关的典型计算、推导或协议过程分析。",
+        "能识别寻址方式的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明寻址方式的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机组成原理的基本原理说明寻址方式的关键步骤与适用条件。"
+      },
+      "root_reason": "寻址方式的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-CO-007",
+      "name": "CPU",
+      "module": "计算机组成原理",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机组成原理",
+      "curriculum_ref": "CS408-CO",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "CS408-CO-001",
+        "CS408-CO-005"
+      ],
+      "description": "CPU是计算机组成原理的核心考点，需掌握硬件组成、数据表示、时序与性能分析方法。",
+      "mastery_criteria": [
+        "能准确解释CPU的定义、组成与适用边界。",
+        "能完成与CPU相关的典型计算、推导或协议过程分析。",
+        "能识别CPU的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明CPU的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机组成原理的基本原理说明CPU的关键步骤与适用条件。"
+      },
+      "root_reason": "CPU的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-CO-008",
+      "name": "控制器",
+      "module": "计算机组成原理",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机组成原理",
+      "curriculum_ref": "CS408-CO",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "CS408-CO-007"
+      ],
+      "description": "控制器是计算机组成原理的核心考点，需掌握硬件组成、数据表示、时序与性能分析方法。",
+      "mastery_criteria": [
+        "能准确解释控制器的定义、组成与适用边界。",
+        "能完成与控制器相关的典型计算、推导或协议过程分析。",
+        "能识别控制器的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明控制器的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机组成原理的基本原理说明控制器的关键步骤与适用条件。"
+      },
+      "root_reason": "控制器的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-CO-009",
+      "name": "运算器",
+      "module": "计算机组成原理",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机组成原理",
+      "curriculum_ref": "CS408-CO",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-CO-007",
+        "CS408-CO-003"
+      ],
+      "description": "运算器是计算机组成原理的核心考点，需掌握硬件组成、数据表示、时序与性能分析方法。",
+      "mastery_criteria": [
+        "能准确解释运算器的定义、组成与适用边界。",
+        "能完成与运算器相关的典型计算、推导或协议过程分析。",
+        "能识别运算器的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明运算器的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机组成原理的基本原理说明运算器的关键步骤与适用条件。"
+      },
+      "root_reason": "运算器的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-CO-010",
+      "name": "寄存器",
+      "module": "计算机组成原理",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机组成原理",
+      "curriculum_ref": "CS408-CO",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-CO-007"
+      ],
+      "description": "寄存器是计算机组成原理的核心考点，需掌握硬件组成、数据表示、时序与性能分析方法。",
+      "mastery_criteria": [
+        "能准确解释寄存器的定义、组成与适用边界。",
+        "能完成与寄存器相关的典型计算、推导或协议过程分析。",
+        "能识别寄存器的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明寄存器的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机组成原理的基本原理说明寄存器的关键步骤与适用条件。"
+      },
+      "root_reason": "寄存器的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-CO-011",
+      "name": "总线",
+      "module": "计算机组成原理",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机组成原理",
+      "curriculum_ref": "CS408-CO",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-CO-001"
+      ],
+      "description": "总线是计算机组成原理的核心考点，需掌握硬件组成、数据表示、时序与性能分析方法。",
+      "mastery_criteria": [
+        "能准确解释总线的定义、组成与适用边界。",
+        "能完成与总线相关的典型计算、推导或协议过程分析。",
+        "能识别总线的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明总线的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机组成原理的基本原理说明总线的关键步骤与适用条件。"
+      },
+      "root_reason": "总线的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-CO-012",
+      "name": "存储器层次",
+      "module": "计算机组成原理",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机组成原理",
+      "curriculum_ref": "CS408-CO",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-CO-007"
+      ],
+      "description": "存储器层次是计算机组成原理的核心考点，需掌握硬件组成、数据表示、时序与性能分析方法。",
+      "mastery_criteria": [
+        "能准确解释存储器层次的定义、组成与适用边界。",
+        "能完成与存储器层次相关的典型计算、推导或协议过程分析。",
+        "能识别存储器层次的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明存储器层次的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机组成原理的基本原理说明存储器层次的关键步骤与适用条件。"
+      },
+      "root_reason": "存储器层次的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-CO-013",
+      "name": "主存",
+      "module": "计算机组成原理",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机组成原理",
+      "curriculum_ref": "CS408-CO",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-CO-012"
+      ],
+      "description": "主存是计算机组成原理的核心考点，需掌握硬件组成、数据表示、时序与性能分析方法。",
+      "mastery_criteria": [
+        "能准确解释主存的定义、组成与适用边界。",
+        "能完成与主存相关的典型计算、推导或协议过程分析。",
+        "能识别主存的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明主存的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机组成原理的基本原理说明主存的关键步骤与适用条件。"
+      },
+      "root_reason": "主存的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-CO-014",
+      "name": "Cache",
+      "module": "计算机组成原理",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机组成原理",
+      "curriculum_ref": "CS408-CO",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-CO-012",
+        "CS408-CO-002"
+      ],
+      "description": "Cache是计算机组成原理的核心考点，需掌握硬件组成、数据表示、时序与性能分析方法。",
+      "mastery_criteria": [
+        "能准确解释Cache的定义、组成与适用边界。",
+        "能完成与Cache相关的典型计算、推导或协议过程分析。",
+        "能识别Cache的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明Cache的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机组成原理的基本原理说明Cache的关键步骤与适用条件。"
+      },
+      "root_reason": "Cache的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-CO-015",
+      "name": "页表",
+      "module": "计算机组成原理",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机组成原理",
+      "curriculum_ref": "CS408-CO",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-CO-013"
+      ],
+      "description": "页表是计算机组成原理的核心考点，需掌握硬件组成、数据表示、时序与性能分析方法。",
+      "mastery_criteria": [
+        "能准确解释页表的定义、组成与适用边界。",
+        "能完成与页表相关的典型计算、推导或协议过程分析。",
+        "能识别页表的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明页表的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机组成原理的基本原理说明页表的关键步骤与适用条件。"
+      },
+      "root_reason": "页表的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-CO-016",
+      "name": "虚拟存储器",
+      "module": "计算机组成原理",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机组成原理",
+      "curriculum_ref": "CS408-CO",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-CO-015",
+        "CS408-CO-014"
+      ],
+      "description": "虚拟存储器是计算机组成原理的核心考点，需掌握硬件组成、数据表示、时序与性能分析方法。",
+      "mastery_criteria": [
+        "能准确解释虚拟存储器的定义、组成与适用边界。",
+        "能完成与虚拟存储器相关的典型计算、推导或协议过程分析。",
+        "能识别虚拟存储器的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明虚拟存储器的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机组成原理的基本原理说明虚拟存储器的关键步骤与适用条件。"
+      },
+      "root_reason": "虚拟存储器的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-CO-017",
+      "name": "中断",
+      "module": "计算机组成原理",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机组成原理",
+      "curriculum_ref": "CS408-CO",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-CO-007"
+      ],
+      "description": "中断是计算机组成原理的核心考点，需掌握硬件组成、数据表示、时序与性能分析方法。",
+      "mastery_criteria": [
+        "能准确解释中断的定义、组成与适用边界。",
+        "能完成与中断相关的典型计算、推导或协议过程分析。",
+        "能识别中断的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明中断的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机组成原理的基本原理说明中断的关键步骤与适用条件。"
+      },
+      "root_reason": "中断的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-CO-018",
+      "name": "DMA",
+      "module": "计算机组成原理",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机组成原理",
+      "curriculum_ref": "CS408-CO",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-CO-007"
+      ],
+      "description": "DMA是计算机组成原理的核心考点，需掌握硬件组成、数据表示、时序与性能分析方法。",
+      "mastery_criteria": [
+        "能准确解释DMA的定义、组成与适用边界。",
+        "能完成与DMA相关的典型计算、推导或协议过程分析。",
+        "能识别DMA的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明DMA的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机组成原理的基本原理说明DMA的关键步骤与适用条件。"
+      },
+      "root_reason": "DMA的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-CO-019",
+      "name": "输入输出",
+      "module": "计算机组成原理",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机组成原理",
+      "curriculum_ref": "CS408-CO",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-CO-017",
+        "CS408-CO-018"
+      ],
+      "description": "输入输出是计算机组成原理的核心考点，需掌握硬件组成、数据表示、时序与性能分析方法。",
+      "mastery_criteria": [
+        "能准确解释输入输出的定义、组成与适用边界。",
+        "能完成与输入输出相关的典型计算、推导或协议过程分析。",
+        "能识别输入输出的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明输入输出的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机组成原理的基本原理说明输入输出的关键步骤与适用条件。"
+      },
+      "root_reason": "输入输出的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-CO-020",
+      "name": "磁盘",
+      "module": "计算机组成原理",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机组成原理",
+      "curriculum_ref": "CS408-CO",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-CO-019"
+      ],
+      "description": "磁盘是计算机组成原理的核心考点，需掌握硬件组成、数据表示、时序与性能分析方法。",
+      "mastery_criteria": [
+        "能准确解释磁盘的定义、组成与适用边界。",
+        "能完成与磁盘相关的典型计算、推导或协议过程分析。",
+        "能识别磁盘的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明磁盘的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机组成原理的基本原理说明磁盘的关键步骤与适用条件。"
+      },
+      "root_reason": "磁盘的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-CO-021",
+      "name": "流水线",
+      "module": "计算机组成原理",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机组成原理",
+      "curriculum_ref": "CS408-CO",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-CO-022"
+      ],
+      "description": "流水线是计算机组成原理的核心考点，需掌握硬件组成、数据表示、时序与性能分析方法。",
+      "mastery_criteria": [
+        "能准确解释流水线的定义、组成与适用边界。",
+        "能完成与流水线相关的典型计算、推导或协议过程分析。",
+        "能识别流水线的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明流水线的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机组成原理的基本原理说明流水线的关键步骤与适用条件。"
+      },
+      "root_reason": "流水线的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-CO-022",
+      "name": "指令周期",
+      "module": "计算机组成原理",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机组成原理",
+      "curriculum_ref": "CS408-CO",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-CO-005",
+        "CS408-CO-007"
+      ],
+      "description": "指令周期是计算机组成原理的核心考点，需掌握硬件组成、数据表示、时序与性能分析方法。",
+      "mastery_criteria": [
+        "能准确解释指令周期的定义、组成与适用边界。",
+        "能完成与指令周期相关的典型计算、推导或协议过程分析。",
+        "能识别指令周期的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明指令周期的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机组成原理的基本原理说明指令周期的关键步骤与适用条件。"
+      },
+      "root_reason": "指令周期的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-CO-023",
+      "name": "校验码",
+      "module": "计算机组成原理",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机组成原理",
+      "curriculum_ref": "CS408-CO",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-CO-002"
+      ],
+      "description": "校验码是计算机组成原理的核心考点，需掌握硬件组成、数据表示、时序与性能分析方法。",
+      "mastery_criteria": [
+        "能准确解释校验码的定义、组成与适用边界。",
+        "能完成与校验码相关的典型计算、推导或协议过程分析。",
+        "能识别校验码的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明校验码的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机组成原理的基本原理说明校验码的关键步骤与适用条件。"
+      },
+      "root_reason": "校验码的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-CO-024",
+      "name": "RISC与CISC",
+      "module": "计算机组成原理",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机组成原理",
+      "curriculum_ref": "CS408-CO",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-CO-005"
+      ],
+      "description": "RISC与CISC是计算机组成原理的核心考点，需掌握硬件组成、数据表示、时序与性能分析方法。",
+      "mastery_criteria": [
+        "能准确解释RISC与CISC的定义、组成与适用边界。",
+        "能完成与RISC与CISC相关的典型计算、推导或协议过程分析。",
+        "能识别RISC与CISC的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明RISC与CISC的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机组成原理的基本原理说明RISC与CISC的关键步骤与适用条件。"
+      },
+      "root_reason": "RISC与CISC的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": true
+    },
+    {
+      "code": "CS408-OS-001",
+      "name": "操作系统概述",
+      "module": "操作系统",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "操作系统",
+      "curriculum_ref": "CS408-OS",
+      "exam_weight": 1.3,
+      "prerequisites": [],
+      "description": "操作系统概述是操作系统的核心考点，需掌握资源管理机制、并发控制与典型系统调用行为。",
+      "mastery_criteria": [
+        "能准确解释操作系统概述的定义、组成与适用边界。",
+        "能完成与操作系统概述相关的典型计算、推导或协议过程分析。",
+        "能识别操作系统概述的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明操作系统概述的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕操作系统的基本原理说明操作系统概述的关键步骤与适用条件。"
+      },
+      "root_reason": "操作系统概述的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-OS-002",
+      "name": "进程",
+      "module": "操作系统",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "操作系统",
+      "curriculum_ref": "CS408-OS",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "CS408-OS-001"
+      ],
+      "description": "进程是操作系统的核心考点，需掌握资源管理机制、并发控制与典型系统调用行为。",
+      "mastery_criteria": [
+        "能准确解释进程的定义、组成与适用边界。",
+        "能完成与进程相关的典型计算、推导或协议过程分析。",
+        "能识别进程的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明进程的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕操作系统的基本原理说明进程的关键步骤与适用条件。"
+      },
+      "root_reason": "进程的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-OS-003",
+      "name": "线程",
+      "module": "操作系统",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "操作系统",
+      "curriculum_ref": "CS408-OS",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "CS408-OS-002"
+      ],
+      "description": "线程是操作系统的核心考点，需掌握资源管理机制、并发控制与典型系统调用行为。",
+      "mastery_criteria": [
+        "能准确解释线程的定义、组成与适用边界。",
+        "能完成与线程相关的典型计算、推导或协议过程分析。",
+        "能识别线程的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明线程的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕操作系统的基本原理说明线程的关键步骤与适用条件。"
+      },
+      "root_reason": "线程的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-OS-004",
+      "name": "进程状态",
+      "module": "操作系统",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "操作系统",
+      "curriculum_ref": "CS408-OS",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "CS408-OS-002",
+        "CS408-DS-005",
+        "CS408-DS-012"
+      ],
+      "description": "进程状态是操作系统的核心考点，需掌握资源管理机制、并发控制与典型系统调用行为。",
+      "mastery_criteria": [
+        "能准确解释进程状态的定义、组成与适用边界。",
+        "能完成与进程状态相关的典型计算、推导或协议过程分析。",
+        "能识别进程状态的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明进程状态的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕操作系统的基本原理说明进程状态的关键步骤与适用条件。"
+      },
+      "root_reason": "进程状态的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-OS-005",
+      "name": "进程调度",
+      "module": "操作系统",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "操作系统",
+      "curriculum_ref": "CS408-OS",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "CS408-OS-004"
+      ],
+      "description": "进程调度是操作系统的核心考点，需掌握资源管理机制、并发控制与典型系统调用行为。",
+      "mastery_criteria": [
+        "能准确解释进程调度的定义、组成与适用边界。",
+        "能完成与进程调度相关的典型计算、推导或协议过程分析。",
+        "能识别进程调度的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明进程调度的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕操作系统的基本原理说明进程调度的关键步骤与适用条件。"
+      },
+      "root_reason": "进程调度的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-OS-006",
+      "name": "同步与互斥",
+      "module": "操作系统",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "操作系统",
+      "curriculum_ref": "CS408-OS",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "CS408-OS-002"
+      ],
+      "description": "同步与互斥是操作系统的核心考点，需掌握资源管理机制、并发控制与典型系统调用行为。",
+      "mastery_criteria": [
+        "能准确解释同步与互斥的定义、组成与适用边界。",
+        "能完成与同步与互斥相关的典型计算、推导或协议过程分析。",
+        "能识别同步与互斥的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明同步与互斥的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕操作系统的基本原理说明同步与互斥的关键步骤与适用条件。"
+      },
+      "root_reason": "同步与互斥的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-OS-007",
+      "name": "信号量",
+      "module": "操作系统",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "操作系统",
+      "curriculum_ref": "CS408-OS",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "CS408-OS-006"
+      ],
+      "description": "信号量是操作系统的核心考点，需掌握资源管理机制、并发控制与典型系统调用行为。",
+      "mastery_criteria": [
+        "能准确解释信号量的定义、组成与适用边界。",
+        "能完成与信号量相关的典型计算、推导或协议过程分析。",
+        "能识别信号量的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明信号量的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕操作系统的基本原理说明信号量的关键步骤与适用条件。"
+      },
+      "root_reason": "信号量的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-OS-008",
+      "name": "死锁",
+      "module": "操作系统",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "操作系统",
+      "curriculum_ref": "CS408-OS",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "CS408-OS-007"
+      ],
+      "description": "死锁是操作系统的核心考点，需掌握资源管理机制、并发控制与典型系统调用行为。",
+      "mastery_criteria": [
+        "能准确解释死锁的定义、组成与适用边界。",
+        "能完成与死锁相关的典型计算、推导或协议过程分析。",
+        "能识别死锁的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明死锁的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕操作系统的基本原理说明死锁的关键步骤与适用条件。"
+      },
+      "root_reason": "死锁的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-OS-009",
+      "name": "内存管理",
+      "module": "操作系统",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "操作系统",
+      "curriculum_ref": "CS408-OS",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-OS-001"
+      ],
+      "description": "内存管理是操作系统的核心考点，需掌握资源管理机制、并发控制与典型系统调用行为。",
+      "mastery_criteria": [
+        "能准确解释内存管理的定义、组成与适用边界。",
+        "能完成与内存管理相关的典型计算、推导或协议过程分析。",
+        "能识别内存管理的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明内存管理的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕操作系统的基本原理说明内存管理的关键步骤与适用条件。"
+      },
+      "root_reason": "内存管理的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-OS-010",
+      "name": "分页",
+      "module": "操作系统",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "操作系统",
+      "curriculum_ref": "CS408-OS",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-OS-009"
+      ],
+      "description": "分页是操作系统的核心考点，需掌握资源管理机制、并发控制与典型系统调用行为。",
+      "mastery_criteria": [
+        "能准确解释分页的定义、组成与适用边界。",
+        "能完成与分页相关的典型计算、推导或协议过程分析。",
+        "能识别分页的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明分页的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕操作系统的基本原理说明分页的关键步骤与适用条件。"
+      },
+      "root_reason": "分页的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-OS-011",
+      "name": "分段",
+      "module": "操作系统",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "操作系统",
+      "curriculum_ref": "CS408-OS",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-OS-009",
+        "CS408-CO-014"
+      ],
+      "description": "分段是操作系统的核心考点，需掌握资源管理机制、并发控制与典型系统调用行为。",
+      "mastery_criteria": [
+        "能准确解释分段的定义、组成与适用边界。",
+        "能完成与分段相关的典型计算、推导或协议过程分析。",
+        "能识别分段的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明分段的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕操作系统的基本原理说明分段的关键步骤与适用条件。"
+      },
+      "root_reason": "分段的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-OS-012",
+      "name": "虚拟内存",
+      "module": "操作系统",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "操作系统",
+      "curriculum_ref": "CS408-OS",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-OS-010",
+        "CS408-OS-011",
+        "CS408-CO-014"
+      ],
+      "description": "虚拟内存是操作系统的核心考点，需掌握资源管理机制、并发控制与典型系统调用行为。",
+      "mastery_criteria": [
+        "能准确解释虚拟内存的定义、组成与适用边界。",
+        "能完成与虚拟内存相关的典型计算、推导或协议过程分析。",
+        "能识别虚拟内存的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明虚拟内存的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕操作系统的基本原理说明虚拟内存的关键步骤与适用条件。"
+      },
+      "root_reason": "虚拟内存的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-OS-013",
+      "name": "页面置换",
+      "module": "操作系统",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "操作系统",
+      "curriculum_ref": "CS408-OS",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-OS-012"
+      ],
+      "description": "页面置换是操作系统的核心考点，需掌握资源管理机制、并发控制与典型系统调用行为。",
+      "mastery_criteria": [
+        "能准确解释页面置换的定义、组成与适用边界。",
+        "能完成与页面置换相关的典型计算、推导或协议过程分析。",
+        "能识别页面置换的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明页面置换的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕操作系统的基本原理说明页面置换的关键步骤与适用条件。"
+      },
+      "root_reason": "页面置换的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-OS-014",
+      "name": "文件系统",
+      "module": "操作系统",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "操作系统",
+      "curriculum_ref": "CS408-OS",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-OS-001"
+      ],
+      "description": "文件系统是操作系统的核心考点，需掌握资源管理机制、并发控制与典型系统调用行为。",
+      "mastery_criteria": [
+        "能准确解释文件系统的定义、组成与适用边界。",
+        "能完成与文件系统相关的典型计算、推导或协议过程分析。",
+        "能识别文件系统的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明文件系统的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕操作系统的基本原理说明文件系统的关键步骤与适用条件。"
+      },
+      "root_reason": "文件系统的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-OS-015",
+      "name": "目录",
+      "module": "操作系统",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "操作系统",
+      "curriculum_ref": "CS408-OS",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-OS-014"
+      ],
+      "description": "目录是操作系统的核心考点，需掌握资源管理机制、并发控制与典型系统调用行为。",
+      "mastery_criteria": [
+        "能准确解释目录的定义、组成与适用边界。",
+        "能完成与目录相关的典型计算、推导或协议过程分析。",
+        "能识别目录的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明目录的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕操作系统的基本原理说明目录的关键步骤与适用条件。"
+      },
+      "root_reason": "目录的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-OS-016",
+      "name": "磁盘调度",
+      "module": "操作系统",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "操作系统",
+      "curriculum_ref": "CS408-OS",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-OS-014"
+      ],
+      "description": "磁盘调度是操作系统的核心考点，需掌握资源管理机制、并发控制与典型系统调用行为。",
+      "mastery_criteria": [
+        "能准确解释磁盘调度的定义、组成与适用边界。",
+        "能完成与磁盘调度相关的典型计算、推导或协议过程分析。",
+        "能识别磁盘调度的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明磁盘调度的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕操作系统的基本原理说明磁盘调度的关键步骤与适用条件。"
+      },
+      "root_reason": "磁盘调度的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-OS-017",
+      "name": "IO管理",
+      "module": "操作系统",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "操作系统",
+      "curriculum_ref": "CS408-OS",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-OS-001"
+      ],
+      "description": "IO管理是操作系统的核心考点，需掌握资源管理机制、并发控制与典型系统调用行为。",
+      "mastery_criteria": [
+        "能准确解释IO管理的定义、组成与适用边界。",
+        "能完成与IO管理相关的典型计算、推导或协议过程分析。",
+        "能识别IO管理的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明IO管理的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕操作系统的基本原理说明IO管理的关键步骤与适用条件。"
+      },
+      "root_reason": "IO管理的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-OS-018",
+      "name": "中断处理",
+      "module": "操作系统",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "操作系统",
+      "curriculum_ref": "CS408-OS",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-OS-017"
+      ],
+      "description": "中断处理是操作系统的核心考点，需掌握资源管理机制、并发控制与典型系统调用行为。",
+      "mastery_criteria": [
+        "能准确解释中断处理的定义、组成与适用边界。",
+        "能完成与中断处理相关的典型计算、推导或协议过程分析。",
+        "能识别中断处理的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明中断处理的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕操作系统的基本原理说明中断处理的关键步骤与适用条件。"
+      },
+      "root_reason": "中断处理的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-OS-019",
+      "name": "系统调用",
+      "module": "操作系统",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "操作系统",
+      "curriculum_ref": "CS408-OS",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-OS-001"
+      ],
+      "description": "系统调用是操作系统的核心考点，需掌握资源管理机制、并发控制与典型系统调用行为。",
+      "mastery_criteria": [
+        "能准确解释系统调用的定义、组成与适用边界。",
+        "能完成与系统调用相关的典型计算、推导或协议过程分析。",
+        "能识别系统调用的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明系统调用的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕操作系统的基本原理说明系统调用的关键步骤与适用条件。"
+      },
+      "root_reason": "系统调用的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-OS-020",
+      "name": "并发控制",
+      "module": "操作系统",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "操作系统",
+      "curriculum_ref": "CS408-OS",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-OS-006"
+      ],
+      "description": "并发控制是操作系统的核心考点，需掌握资源管理机制、并发控制与典型系统调用行为。",
+      "mastery_criteria": [
+        "能准确解释并发控制的定义、组成与适用边界。",
+        "能完成与并发控制相关的典型计算、推导或协议过程分析。",
+        "能识别并发控制的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明并发控制的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕操作系统的基本原理说明并发控制的关键步骤与适用条件。"
+      },
+      "root_reason": "并发控制的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-OS-021",
+      "name": "银行家算法",
+      "module": "操作系统",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "操作系统",
+      "curriculum_ref": "CS408-OS",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-OS-008"
+      ],
+      "description": "银行家算法是操作系统的核心考点，需掌握资源管理机制、并发控制与典型系统调用行为。",
+      "mastery_criteria": [
+        "能准确解释银行家算法的定义、组成与适用边界。",
+        "能完成与银行家算法相关的典型计算、推导或协议过程分析。",
+        "能识别银行家算法的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明银行家算法的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕操作系统的基本原理说明银行家算法的关键步骤与适用条件。"
+      },
+      "root_reason": "银行家算法的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-OS-022",
+      "name": "生产者消费者",
+      "module": "操作系统",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "操作系统",
+      "curriculum_ref": "CS408-OS",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-OS-007"
+      ],
+      "description": "生产者消费者是操作系统的核心考点，需掌握资源管理机制、并发控制与典型系统调用行为。",
+      "mastery_criteria": [
+        "能准确解释生产者消费者的定义、组成与适用边界。",
+        "能完成与生产者消费者相关的典型计算、推导或协议过程分析。",
+        "能识别生产者消费者的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明生产者消费者的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕操作系统的基本原理说明生产者消费者的关键步骤与适用条件。"
+      },
+      "root_reason": "生产者消费者的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-OS-023",
+      "name": "读者写者",
+      "module": "操作系统",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "操作系统",
+      "curriculum_ref": "CS408-OS",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-OS-007"
+      ],
+      "description": "读者写者是操作系统的核心考点，需掌握资源管理机制、并发控制与典型系统调用行为。",
+      "mastery_criteria": [
+        "能准确解释读者写者的定义、组成与适用边界。",
+        "能完成与读者写者相关的典型计算、推导或协议过程分析。",
+        "能识别读者写者的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明读者写者的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕操作系统的基本原理说明读者写者的关键步骤与适用条件。"
+      },
+      "root_reason": "读者写者的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-OS-024",
+      "name": "缓冲管理",
+      "module": "操作系统",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "操作系统",
+      "curriculum_ref": "CS408-OS",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-OS-017"
+      ],
+      "description": "缓冲管理是操作系统的核心考点，需掌握资源管理机制、并发控制与典型系统调用行为。",
+      "mastery_criteria": [
+        "能准确解释缓冲管理的定义、组成与适用边界。",
+        "能完成与缓冲管理相关的典型计算、推导或协议过程分析。",
+        "能识别缓冲管理的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明缓冲管理的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕操作系统的基本原理说明缓冲管理的关键步骤与适用条件。"
+      },
+      "root_reason": "缓冲管理的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-NET-001",
+      "name": "网络体系结构",
+      "module": "计算机网络",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机网络",
+      "curriculum_ref": "CS408-NET",
+      "exam_weight": 1.3,
+      "prerequisites": [],
+      "description": "网络体系结构是计算机网络的核心考点，需掌握协议分层、报文交互与可靠性/性能分析。",
+      "mastery_criteria": [
+        "能准确解释网络体系结构的定义、组成与适用边界。",
+        "能完成与网络体系结构相关的典型计算、推导或协议过程分析。",
+        "能识别网络体系结构的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明网络体系结构的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机网络的基本原理说明网络体系结构的关键步骤与适用条件。"
+      },
+      "root_reason": "网络体系结构的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-NET-002",
+      "name": "OSI模型",
+      "module": "计算机网络",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机网络",
+      "curriculum_ref": "CS408-NET",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "CS408-NET-001"
+      ],
+      "description": "OSI模型是计算机网络的核心考点，需掌握协议分层、报文交互与可靠性/性能分析。",
+      "mastery_criteria": [
+        "能准确解释OSI模型的定义、组成与适用边界。",
+        "能完成与OSI模型相关的典型计算、推导或协议过程分析。",
+        "能识别OSI模型的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明OSI模型的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机网络的基本原理说明OSI模型的关键步骤与适用条件。"
+      },
+      "root_reason": "OSI模型的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-NET-003",
+      "name": "TCP/IP模型",
+      "module": "计算机网络",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机网络",
+      "curriculum_ref": "CS408-NET",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "CS408-NET-001"
+      ],
+      "description": "TCP/IP模型是计算机网络的核心考点，需掌握协议分层、报文交互与可靠性/性能分析。",
+      "mastery_criteria": [
+        "能准确解释TCP/IP模型的定义、组成与适用边界。",
+        "能完成与TCP/IP模型相关的典型计算、推导或协议过程分析。",
+        "能识别TCP/IP模型的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明TCP/IP模型的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机网络的基本原理说明TCP/IP模型的关键步骤与适用条件。"
+      },
+      "root_reason": "TCP/IP模型的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-NET-004",
+      "name": "物理层",
+      "module": "计算机网络",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机网络",
+      "curriculum_ref": "CS408-NET",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "CS408-NET-001"
+      ],
+      "description": "物理层是计算机网络的核心考点，需掌握协议分层、报文交互与可靠性/性能分析。",
+      "mastery_criteria": [
+        "能准确解释物理层的定义、组成与适用边界。",
+        "能完成与物理层相关的典型计算、推导或协议过程分析。",
+        "能识别物理层的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明物理层的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机网络的基本原理说明物理层的关键步骤与适用条件。"
+      },
+      "root_reason": "物理层的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-NET-005",
+      "name": "数据链路层",
+      "module": "计算机网络",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机网络",
+      "curriculum_ref": "CS408-NET",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "CS408-NET-004"
+      ],
+      "description": "数据链路层是计算机网络的核心考点，需掌握协议分层、报文交互与可靠性/性能分析。",
+      "mastery_criteria": [
+        "能准确解释数据链路层的定义、组成与适用边界。",
+        "能完成与数据链路层相关的典型计算、推导或协议过程分析。",
+        "能识别数据链路层的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明数据链路层的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机网络的基本原理说明数据链路层的关键步骤与适用条件。"
+      },
+      "root_reason": "数据链路层的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-NET-006",
+      "name": "以太网",
+      "module": "计算机网络",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机网络",
+      "curriculum_ref": "CS408-NET",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "CS408-NET-005"
+      ],
+      "description": "以太网是计算机网络的核心考点，需掌握协议分层、报文交互与可靠性/性能分析。",
+      "mastery_criteria": [
+        "能准确解释以太网的定义、组成与适用边界。",
+        "能完成与以太网相关的典型计算、推导或协议过程分析。",
+        "能识别以太网的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明以太网的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机网络的基本原理说明以太网的关键步骤与适用条件。"
+      },
+      "root_reason": "以太网的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-NET-007",
+      "name": "网络层",
+      "module": "计算机网络",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机网络",
+      "curriculum_ref": "CS408-NET",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "CS408-NET-003"
+      ],
+      "description": "网络层是计算机网络的核心考点，需掌握协议分层、报文交互与可靠性/性能分析。",
+      "mastery_criteria": [
+        "能准确解释网络层的定义、组成与适用边界。",
+        "能完成与网络层相关的典型计算、推导或协议过程分析。",
+        "能识别网络层的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明网络层的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机网络的基本原理说明网络层的关键步骤与适用条件。"
+      },
+      "root_reason": "网络层的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-NET-008",
+      "name": "IP协议",
+      "module": "计算机网络",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机网络",
+      "curriculum_ref": "CS408-NET",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "CS408-NET-007",
+        "CS408-DS-014",
+        "CS408-DS-017"
+      ],
+      "description": "IP协议是计算机网络的核心考点，需掌握协议分层、报文交互与可靠性/性能分析。",
+      "mastery_criteria": [
+        "能准确解释IP协议的定义、组成与适用边界。",
+        "能完成与IP协议相关的典型计算、推导或协议过程分析。",
+        "能识别IP协议的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明IP协议的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机网络的基本原理说明IP协议的关键步骤与适用条件。"
+      },
+      "root_reason": "IP协议的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-NET-009",
+      "name": "路由",
+      "module": "计算机网络",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机网络",
+      "curriculum_ref": "CS408-NET",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-NET-008"
+      ],
+      "description": "路由是计算机网络的核心考点，需掌握协议分层、报文交互与可靠性/性能分析。",
+      "mastery_criteria": [
+        "能准确解释路由的定义、组成与适用边界。",
+        "能完成与路由相关的典型计算、推导或协议过程分析。",
+        "能识别路由的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明路由的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机网络的基本原理说明路由的关键步骤与适用条件。"
+      },
+      "root_reason": "路由的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-NET-010",
+      "name": "传输层",
+      "module": "计算机网络",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机网络",
+      "curriculum_ref": "CS408-NET",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-NET-003"
+      ],
+      "description": "传输层是计算机网络的核心考点，需掌握协议分层、报文交互与可靠性/性能分析。",
+      "mastery_criteria": [
+        "能准确解释传输层的定义、组成与适用边界。",
+        "能完成与传输层相关的典型计算、推导或协议过程分析。",
+        "能识别传输层的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明传输层的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机网络的基本原理说明传输层的关键步骤与适用条件。"
+      },
+      "root_reason": "传输层的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-NET-011",
+      "name": "TCP",
+      "module": "计算机网络",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机网络",
+      "curriculum_ref": "CS408-NET",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-NET-010"
+      ],
+      "description": "TCP是计算机网络的核心考点，需掌握协议分层、报文交互与可靠性/性能分析。",
+      "mastery_criteria": [
+        "能准确解释TCP的定义、组成与适用边界。",
+        "能完成与TCP相关的典型计算、推导或协议过程分析。",
+        "能识别TCP的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明TCP的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机网络的基本原理说明TCP的关键步骤与适用条件。"
+      },
+      "root_reason": "TCP的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-NET-012",
+      "name": "UDP",
+      "module": "计算机网络",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机网络",
+      "curriculum_ref": "CS408-NET",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-NET-010",
+        "CS408-NET-024",
+        "CS408-DS-005"
+      ],
+      "description": "UDP是计算机网络的核心考点，需掌握协议分层、报文交互与可靠性/性能分析。",
+      "mastery_criteria": [
+        "能准确解释UDP的定义、组成与适用边界。",
+        "能完成与UDP相关的典型计算、推导或协议过程分析。",
+        "能识别UDP的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明UDP的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机网络的基本原理说明UDP的关键步骤与适用条件。"
+      },
+      "root_reason": "UDP的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-NET-013",
+      "name": "可靠传输",
+      "module": "计算机网络",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机网络",
+      "curriculum_ref": "CS408-NET",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-NET-011"
+      ],
+      "description": "可靠传输是计算机网络的核心考点，需掌握协议分层、报文交互与可靠性/性能分析。",
+      "mastery_criteria": [
+        "能准确解释可靠传输的定义、组成与适用边界。",
+        "能完成与可靠传输相关的典型计算、推导或协议过程分析。",
+        "能识别可靠传输的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明可靠传输的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机网络的基本原理说明可靠传输的关键步骤与适用条件。"
+      },
+      "root_reason": "可靠传输的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-NET-014",
+      "name": "流量控制",
+      "module": "计算机网络",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机网络",
+      "curriculum_ref": "CS408-NET",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-NET-011"
+      ],
+      "description": "流量控制是计算机网络的核心考点，需掌握协议分层、报文交互与可靠性/性能分析。",
+      "mastery_criteria": [
+        "能准确解释流量控制的定义、组成与适用边界。",
+        "能完成与流量控制相关的典型计算、推导或协议过程分析。",
+        "能识别流量控制的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明流量控制的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机网络的基本原理说明流量控制的关键步骤与适用条件。"
+      },
+      "root_reason": "流量控制的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-NET-015",
+      "name": "拥塞控制",
+      "module": "计算机网络",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机网络",
+      "curriculum_ref": "CS408-NET",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-NET-011"
+      ],
+      "description": "拥塞控制是计算机网络的核心考点，需掌握协议分层、报文交互与可靠性/性能分析。",
+      "mastery_criteria": [
+        "能准确解释拥塞控制的定义、组成与适用边界。",
+        "能完成与拥塞控制相关的典型计算、推导或协议过程分析。",
+        "能识别拥塞控制的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明拥塞控制的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机网络的基本原理说明拥塞控制的关键步骤与适用条件。"
+      },
+      "root_reason": "拥塞控制的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-NET-016",
+      "name": "应用层",
+      "module": "计算机网络",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机网络",
+      "curriculum_ref": "CS408-NET",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-NET-003"
+      ],
+      "description": "应用层是计算机网络的核心考点，需掌握协议分层、报文交互与可靠性/性能分析。",
+      "mastery_criteria": [
+        "能准确解释应用层的定义、组成与适用边界。",
+        "能完成与应用层相关的典型计算、推导或协议过程分析。",
+        "能识别应用层的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明应用层的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机网络的基本原理说明应用层的关键步骤与适用条件。"
+      },
+      "root_reason": "应用层的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-NET-017",
+      "name": "HTTP",
+      "module": "计算机网络",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机网络",
+      "curriculum_ref": "CS408-NET",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-NET-016",
+        "CS408-NET-011"
+      ],
+      "description": "HTTP是计算机网络的核心考点，需掌握协议分层、报文交互与可靠性/性能分析。",
+      "mastery_criteria": [
+        "能准确解释HTTP的定义、组成与适用边界。",
+        "能完成与HTTP相关的典型计算、推导或协议过程分析。",
+        "能识别HTTP的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明HTTP的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机网络的基本原理说明HTTP的关键步骤与适用条件。"
+      },
+      "root_reason": "HTTP的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-NET-018",
+      "name": "DNS",
+      "module": "计算机网络",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机网络",
+      "curriculum_ref": "CS408-NET",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-NET-016",
+        "CS408-NET-012"
+      ],
+      "description": "DNS是计算机网络的核心考点，需掌握协议分层、报文交互与可靠性/性能分析。",
+      "mastery_criteria": [
+        "能准确解释DNS的定义、组成与适用边界。",
+        "能完成与DNS相关的典型计算、推导或协议过程分析。",
+        "能识别DNS的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明DNS的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机网络的基本原理说明DNS的关键步骤与适用条件。"
+      },
+      "root_reason": "DNS的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-NET-019",
+      "name": "网络安全",
+      "module": "计算机网络",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机网络",
+      "curriculum_ref": "CS408-NET",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-NET-016"
+      ],
+      "description": "网络安全是计算机网络的核心考点，需掌握协议分层、报文交互与可靠性/性能分析。",
+      "mastery_criteria": [
+        "能准确解释网络安全的定义、组成与适用边界。",
+        "能完成与网络安全相关的典型计算、推导或协议过程分析。",
+        "能识别网络安全的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明网络安全的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机网络的基本原理说明网络安全的关键步骤与适用条件。"
+      },
+      "root_reason": "网络安全的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-NET-020",
+      "name": "加密",
+      "module": "计算机网络",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机网络",
+      "curriculum_ref": "CS408-NET",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-NET-019"
+      ],
+      "description": "加密是计算机网络的核心考点，需掌握协议分层、报文交互与可靠性/性能分析。",
+      "mastery_criteria": [
+        "能准确解释加密的定义、组成与适用边界。",
+        "能完成与加密相关的典型计算、推导或协议过程分析。",
+        "能识别加密的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明加密的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机网络的基本原理说明加密的关键步骤与适用条件。"
+      },
+      "root_reason": "加密的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-NET-021",
+      "name": "数字签名",
+      "module": "计算机网络",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机网络",
+      "curriculum_ref": "CS408-NET",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-NET-020"
+      ],
+      "description": "数字签名是计算机网络的核心考点，需掌握协议分层、报文交互与可靠性/性能分析。",
+      "mastery_criteria": [
+        "能准确解释数字签名的定义、组成与适用边界。",
+        "能完成与数字签名相关的典型计算、推导或协议过程分析。",
+        "能识别数字签名的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明数字签名的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机网络的基本原理说明数字签名的关键步骤与适用条件。"
+      },
+      "root_reason": "数字签名的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-NET-022",
+      "name": "无线网络",
+      "module": "计算机网络",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机网络",
+      "curriculum_ref": "CS408-NET",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-NET-004",
+        "CS408-NET-005"
+      ],
+      "description": "无线网络是计算机网络的核心考点，需掌握协议分层、报文交互与可靠性/性能分析。",
+      "mastery_criteria": [
+        "能准确解释无线网络的定义、组成与适用边界。",
+        "能完成与无线网络相关的典型计算、推导或协议过程分析。",
+        "能识别无线网络的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明无线网络的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机网络的基本原理说明无线网络的关键步骤与适用条件。"
+      },
+      "root_reason": "无线网络的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-NET-023",
+      "name": "套接字",
+      "module": "计算机网络",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机网络",
+      "curriculum_ref": "CS408-NET",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-NET-010",
+        "CS408-NET-011"
+      ],
+      "description": "套接字是计算机网络的核心考点，需掌握协议分层、报文交互与可靠性/性能分析。",
+      "mastery_criteria": [
+        "能准确解释套接字的定义、组成与适用边界。",
+        "能完成与套接字相关的典型计算、推导或协议过程分析。",
+        "能识别套接字的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明套接字的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机网络的基本原理说明套接字的关键步骤与适用条件。"
+      },
+      "root_reason": "套接字的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    },
+    {
+      "code": "CS408-NET-024",
+      "name": "有限状态机",
+      "module": "计算机网络",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "计算机网络",
+      "curriculum_ref": "CS408-NET",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "CS408-NET-001"
+      ],
+      "description": "有限状态机是计算机网络的核心考点，需掌握协议分层、报文交互与可靠性/性能分析。",
+      "mastery_criteria": [
+        "能准确解释有限状态机的定义、组成与适用边界。",
+        "能完成与有限状态机相关的典型计算、推导或协议过程分析。",
+        "能识别有限状态机的常见错误并给出排查思路。"
+      ],
+      "diagnostic_question": {
+        "question": "请说明有限状态机的核心机制，并给出一个典型应用场景。",
+        "answer": "围绕计算机网络的基本原理说明有限状态机的关键步骤与适用条件。"
+      },
+      "root_reason": "有限状态机的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。",
+      "has_math_formula": false
+    }
+  ]
+}

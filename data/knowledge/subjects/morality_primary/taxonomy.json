@@ -1,0 +1,3734 @@
+{
+  "subject": "morality_primary",
+  "version": "cn-math-taxonomy-v2026.11.27",
+  "source": "cn-math",
+  "stage": "primary",
+  "category": "K12",
+  "sourceLicense": "CC BY-NC 4.0（cn-math-taxonomy，比赛阶段署名使用）",
+  "points": [
+    {
+      "code": "cnd_p001",
+      "name": "开开心心上学去",
+      "module": "学校生活",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级上册 第1单元 我是小学生啦",
+      "curriculum_ref": "cds-2022:1.XX.01",
+      "exam_weight": 1.1,
+      "prerequisites": [],
+      "description": "理解并践行「开开心心上学去」一课的基本要求，落实学校生活方面的正确做法。",
+      "mastery_criteria": [
+        "能说出校园或班级中的正确做法",
+        "能说明为什么要这样做"
+      ],
+      "diagnostic_question": {
+        "question": "第一天去上学，最合适的做法是？",
+        "answer": "按时到校，认识老师和同学"
+      },
+      "root_reason": "一年级道德与法治从认识小学生活开始，前面没有更早的小学道德与法治知识点。"
+    },
+    {
+      "code": "cnd_p002",
+      "name": "我向国旗敬个礼",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级上册 第1单元 我是小学生啦",
+      "curriculum_ref": "cds-2022:1.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p001"
+      ],
+      "description": "理解并践行「我向国旗敬个礼」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "升国旗时，正确的做法是？",
+        "answer": "立正敬礼，安静注视国旗"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p003",
+      "name": "这是我们的校园",
+      "module": "学校生活",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级上册 第1单元 我是小学生啦",
+      "curriculum_ref": "cds-2022:1.XX.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p002"
+      ],
+      "description": "理解并践行「这是我们的校园」一课的基本要求，落实学校生活方面的正确做法。",
+      "mastery_criteria": [
+        "能说出校园或班级中的正确做法",
+        "能说明为什么要这样做"
+      ],
+      "diagnostic_question": {
+        "question": "校园里常见的地方有？",
+        "answer": "教室、操场、图书馆等"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p004",
+      "name": "平平安安回家来",
+      "module": "生活与安全",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级上册 第1单元 我是小学生啦",
+      "curriculum_ref": "cds-2022:1.LS.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p003",
+        "cnd_p001"
+      ],
+      "description": "理解并践行「平平安安回家来」一课的基本要求，落实生活与安全方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的安全或健康做法",
+        "能在情境中选择正确行为"
+      ],
+      "diagnostic_question": {
+        "question": "放学过马路时，应该怎么做？",
+        "answer": "走人行横道，红灯停绿灯行"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p005",
+      "name": "老师，您好！",
+      "module": "学校生活",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级上册 第2单元 过好校园生活",
+      "curriculum_ref": "cds-2022:1.XX.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p004"
+      ],
+      "description": "理解并践行「老师，您好！」一课的基本要求，落实学校生活方面的正确做法。",
+      "mastery_criteria": [
+        "能说出校园或班级中的正确做法",
+        "能说明为什么要这样做"
+      ],
+      "diagnostic_question": {
+        "question": "见到老师，有礼貌的做法是？",
+        "answer": "主动说“老师好”"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p006",
+      "name": "拉拉手，交朋友",
+      "module": "学校生活",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级上册 第2单元 过好校园生活",
+      "curriculum_ref": "cds-2022:1.XX.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p005"
+      ],
+      "description": "理解并践行「拉拉手，交朋友」一课的基本要求，落实学校生活方面的正确做法。",
+      "mastery_criteria": [
+        "能说出校园或班级中的正确做法",
+        "能说明为什么要这样做"
+      ],
+      "diagnostic_question": {
+        "question": "交新朋友时，比较好的做法是？",
+        "answer": "微笑、自我介绍、一起玩"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p007",
+      "name": "上课了，好好学",
+      "module": "学校生活",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级上册 第2单元 过好校园生活",
+      "curriculum_ref": "cds-2022:1.XX.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p006",
+        "cnd_p005"
+      ],
+      "description": "理解并践行「上课了，好好学」一课的基本要求，落实学校生活方面的正确做法。",
+      "mastery_criteria": [
+        "能说出校园或班级中的正确做法",
+        "能说明为什么要这样做"
+      ],
+      "diagnostic_question": {
+        "question": "上课铃响了，应该？",
+        "answer": "迅速回教室坐好准备上课"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p008",
+      "name": "课余生活真丰富",
+      "module": "学校生活",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级上册 第2单元 过好校园生活",
+      "curriculum_ref": "cds-2022:1.XX.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p007"
+      ],
+      "description": "理解并践行「课余生活真丰富」一课的基本要求，落实学校生活方面的正确做法。",
+      "mastery_criteria": [
+        "能说出校园或班级中的正确做法",
+        "能说明为什么要这样做"
+      ],
+      "diagnostic_question": {
+        "question": "课余时间适合做什么？",
+        "answer": "阅读、运动或参加兴趣活动"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p009",
+      "name": "作息有规律",
+      "module": "生活与安全",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级上册 第3单元 养成良好习惯",
+      "curriculum_ref": "cds-2022:1.LS.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p008"
+      ],
+      "description": "理解并践行「作息有规律」一课的基本要求，落实生活与安全方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的安全或健康做法",
+        "能在情境中选择正确行为"
+      ],
+      "diagnostic_question": {
+        "question": "比较合理的作息是？",
+        "answer": "按时睡觉起床，保证充足睡眠"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p010",
+      "name": "吃饭有讲究",
+      "module": "生活与安全",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级上册 第3单元 养成良好习惯",
+      "curriculum_ref": "cds-2022:1.LS.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p009"
+      ],
+      "description": "理解并践行「吃饭有讲究」一课的基本要求，落实生活与安全方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的安全或健康做法",
+        "能在情境中选择正确行为"
+      ],
+      "diagnostic_question": {
+        "question": "吃饭时较好的习惯是？",
+        "answer": "细嚼慢咽，不挑食，不浪费"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p011",
+      "name": "对人有礼貌",
+      "module": "社会规则",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级上册 第3单元 养成良好习惯",
+      "curriculum_ref": "cds-2022:1.SH.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p010"
+      ],
+      "description": "理解并践行「对人有礼貌」一课的基本要求，落实社会规则方面的正确做法。",
+      "mastery_criteria": [
+        "能说出公共场合应遵守的规则",
+        "能判断违反规则的行为并改正"
+      ],
+      "diagnostic_question": {
+        "question": "见到长辈，有礼貌的做法是？",
+        "answer": "主动问好"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p012",
+      "name": "玩也有学问",
+      "module": "生活与安全",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级上册 第3单元 养成良好习惯",
+      "curriculum_ref": "cds-2022:1.LS.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p011"
+      ],
+      "description": "理解并践行「玩也有学问」一课的基本要求，落实生活与安全方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的安全或健康做法",
+        "能在情境中选择正确行为"
+      ],
+      "diagnostic_question": {
+        "question": "一起玩时正确做法是？",
+        "answer": "遵守规则，轮流分享"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p013",
+      "name": "我们小点儿声",
+      "module": "社会规则",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级上册 第4单元 我们讲文明",
+      "curriculum_ref": "cds-2022:1.SH.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p012"
+      ],
+      "description": "理解并践行「我们小点儿声」一课的基本要求，落实社会规则方面的正确做法。",
+      "mastery_criteria": [
+        "能说出公共场合应遵守的规则",
+        "能判断违反规则的行为并改正"
+      ],
+      "diagnostic_question": {
+        "question": "在图书馆应怎么做？",
+        "answer": "轻声说话或保持安静"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p014",
+      "name": "人人爱护公物",
+      "module": "社会规则",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级上册 第4单元 我们讲文明",
+      "curriculum_ref": "cds-2022:1.SH.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p013"
+      ],
+      "description": "理解并践行「人人爱护公物」一课的基本要求，落实社会规则方面的正确做法。",
+      "mastery_criteria": [
+        "能说出公共场合应遵守的规则",
+        "能判断违反规则的行为并改正"
+      ],
+      "diagnostic_question": {
+        "question": "学校课桌椅属于？",
+        "answer": "公物，大家共同使用"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p015",
+      "name": "我们不乱扔",
+      "module": "社会规则",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级上册 第4单元 我们讲文明",
+      "curriculum_ref": "cds-2022:1.SH.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p014"
+      ],
+      "description": "理解并践行「我们不乱扔」一课的基本要求，落实社会规则方面的正确做法。",
+      "mastery_criteria": [
+        "能说出公共场合应遵守的规则",
+        "能判断违反规则的行为并改正"
+      ],
+      "diagnostic_question": {
+        "question": "零食包装袋应怎么处理？",
+        "answer": "扔进垃圾桶"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p016",
+      "name": "大家排好队",
+      "module": "社会规则",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级上册 第4单元 我们讲文明",
+      "curriculum_ref": "cds-2022:1.SH.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p015",
+        "cnd_p013"
+      ],
+      "description": "理解并践行「大家排好队」一课的基本要求，落实社会规则方面的正确做法。",
+      "mastery_criteria": [
+        "能说出公共场合应遵守的规则",
+        "能判断违反规则的行为并改正"
+      ],
+      "diagnostic_question": {
+        "question": "打饭时人多，正确做法是？",
+        "answer": "自觉排队，不插队"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p017",
+      "name": "有个新目标",
+      "module": "生活与安全",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级下册 第1单元 我有新面貌",
+      "curriculum_ref": "cds-2022:1.LS.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p016"
+      ],
+      "description": "理解并践行「有个新目标」一课的基本要求，落实生活与安全方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的安全或健康做法",
+        "能在情境中选择正确行为"
+      ],
+      "diagnostic_question": {
+        "question": "新学期开始了，我们可以怎么做？",
+        "answer": "为自己定一个努力能做到的新目标"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p018",
+      "name": "做事要仔细",
+      "module": "生活与安全",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级下册 第1单元 我有新面貌",
+      "curriculum_ref": "cds-2022:1.LS.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p017"
+      ],
+      "description": "理解并践行「做事要仔细」一课的基本要求，落实生活与安全方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的安全或健康做法",
+        "能在情境中选择正确行为"
+      ],
+      "diagnostic_question": {
+        "question": "做事仔细是指什么？",
+        "answer": "做事认真，不马虎，做完后再检查"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p019",
+      "name": "错了就要改",
+      "module": "生活与安全",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级下册 第1单元 我有新面貌",
+      "curriculum_ref": "cds-2022:1.LS.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p018"
+      ],
+      "description": "理解并践行「错了就要改」一课的基本要求，落实生活与安全方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的安全或健康做法",
+        "能在情境中选择正确行为"
+      ],
+      "diagnostic_question": {
+        "question": "做错了事，应该怎么做？",
+        "answer": "承认错误，并及时改正"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p020",
+      "name": "我们有精神",
+      "module": "生活与安全",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级下册 第1单元 我有新面貌",
+      "curriculum_ref": "cds-2022:1.LS.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p019"
+      ],
+      "description": "理解并践行「我们有精神」一课的基本要求，落实生活与安全方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的安全或健康做法",
+        "能在情境中选择正确行为"
+      ],
+      "diagnostic_question": {
+        "question": "想让自己更有精神，下面哪种做法是对的？",
+        "answer": "早睡早起，按时锻炼，姿势端正"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p021",
+      "name": "和大家在一起",
+      "module": "学校生活",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级下册 第2单元 我们一起长大",
+      "curriculum_ref": "cds-2022:1.XX.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p020"
+      ],
+      "description": "理解并践行「和大家在一起」一课的基本要求，落实学校生活方面的正确做法。",
+      "mastery_criteria": [
+        "能说出校园或班级中的正确做法",
+        "能说明为什么要这样做"
+      ],
+      "diagnostic_question": {
+        "question": "和同学一起玩游戏，比一个人玩多了什么好处？",
+        "answer": "更热闹，还能交到新朋友"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p022",
+      "name": "请帮我一下",
+      "module": "学校生活",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级下册 第2单元 我们一起长大",
+      "curriculum_ref": "cds-2022:1.XX.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p021"
+      ],
+      "description": "理解并践行「请帮我一下」一课的基本要求，落实学校生活方面的正确做法。",
+      "mastery_criteria": [
+        "能说出校园或班级中的正确做法",
+        "能说明为什么要这样做"
+      ],
+      "diagnostic_question": {
+        "question": "同学搬不动椅子，你可以？",
+        "answer": "主动过去帮忙"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p023",
+      "name": "我们爱分享",
+      "module": "学校生活",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级下册 第2单元 我们一起长大",
+      "curriculum_ref": "cds-2022:1.XX.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p022"
+      ],
+      "description": "理解并践行「我们爱分享」一课的基本要求，落实学校生活方面的正确做法。",
+      "mastery_criteria": [
+        "能说出校园或班级中的正确做法",
+        "能说明为什么要这样做"
+      ],
+      "diagnostic_question": {
+        "question": "有好吃的点心，较好的做法是？",
+        "answer": "和同伴一起分享"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p024",
+      "name": "大家来合作",
+      "module": "学校生活",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级下册 第2单元 我们一起长大",
+      "curriculum_ref": "cds-2022:1.XX.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p023"
+      ],
+      "description": "理解并践行「大家来合作」一课的基本要求，落实学校生活方面的正确做法。",
+      "mastery_criteria": [
+        "能说出校园或班级中的正确做法",
+        "能说明为什么要这样做"
+      ],
+      "diagnostic_question": {
+        "question": "小组完成任务，正确做法是？",
+        "answer": "分工合作，互相配合"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p025",
+      "name": "这是我的家",
+      "module": "家庭与亲情",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级下册 第3单元 幸福一家人",
+      "curriculum_ref": "cds-2022:1.JT.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p024"
+      ],
+      "description": "理解并践行「这是我的家」一课的基本要求，落实家庭与亲情方面的正确做法。",
+      "mastery_criteria": [
+        "能说出关爱家人、分担家务的做法",
+        "能在情境中选择体贴家人的行为"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪一句话最能说明“家”是什么？",
+        "answer": "家是家人生活在一起、互相关爱的地方"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p026",
+      "name": "相亲相爱一家人",
+      "module": "家庭与亲情",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级下册 第3单元 幸福一家人",
+      "curriculum_ref": "cds-2022:1.JT.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p025"
+      ],
+      "description": "理解并践行「相亲相爱一家人」一课的基本要求，落实家庭与亲情方面的正确做法。",
+      "mastery_criteria": [
+        "能说出关爱家人、分担家务的做法",
+        "能在情境中选择体贴家人的行为"
+      ],
+      "diagnostic_question": {
+        "question": "爸爸妈妈每天辛苦工作、照顾我们，主要是因为什么？",
+        "answer": "他们爱我们，希望我们健康快乐地成长"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p027",
+      "name": "让我自己来整理",
+      "module": "家庭与亲情",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级下册 第3单元 幸福一家人",
+      "curriculum_ref": "cds-2022:1.JT.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p026"
+      ],
+      "description": "理解并践行「让我自己来整理」一课的基本要求，落实家庭与亲情方面的正确做法。",
+      "mastery_criteria": [
+        "能说出关爱家人、分担家务的做法",
+        "能在情境中选择体贴家人的行为"
+      ],
+      "diagnostic_question": {
+        "question": "整理书包时，哪种做法比较好？",
+        "answer": "按课表把书本、文具分类放整齐"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p028",
+      "name": "学做家务活",
+      "module": "家庭与亲情",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级下册 第3单元 幸福一家人",
+      "curriculum_ref": "cds-2022:1.JT.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p027"
+      ],
+      "description": "理解并践行「学做家务活」一课的基本要求，落实家庭与亲情方面的正确做法。",
+      "mastery_criteria": [
+        "能说出关爱家人、分担家务的做法",
+        "能在情境中选择体贴家人的行为"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪件家务是一年级小朋友可以做的？",
+        "answer": "摆碗筷、擦桌子"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p029",
+      "name": "快乐儿童节",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级下册 第4单元 争做中国好儿童",
+      "curriculum_ref": "cds-2022:1.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p028"
+      ],
+      "description": "理解并践行「快乐儿童节」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "国际儿童节是每年的几月几日？",
+        "answer": "6月1日"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p030",
+      "name": "光荣的少先队",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级下册 第4单元 争做中国好儿童",
+      "curriculum_ref": "cds-2022:1.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p029"
+      ],
+      "description": "理解并践行「光荣的少先队」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "中国少年先锋队的队礼是怎样的？",
+        "answer": "右手五指并拢，高举过头"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p031",
+      "name": "戴上红领巾",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级下册 第4单元 争做中国好儿童",
+      "curriculum_ref": "cds-2022:1.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p030"
+      ],
+      "description": "理解并践行「戴上红领巾」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "红领巾象征着什么？",
+        "answer": "红旗的一角，是用革命先烈的鲜血染成的"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p032",
+      "name": "学先锋 做先锋",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 1,
+      "chapter": "一年级下册 第4单元 争做中国好儿童",
+      "curriculum_ref": "cds-2022:1.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p031"
+      ],
+      "description": "理解并践行「学先锋 做先锋」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "每年的哪一天是“学雷锋纪念日”？",
+        "answer": "3月5日"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p033",
+      "name": "假期有收获",
+      "module": "生活与安全",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级上册 第1单元 过好节假日",
+      "curriculum_ref": "cds-2022:1.LS.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p032"
+      ],
+      "description": "理解并践行「假期有收获」一课的基本要求，落实生活与安全方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的安全或健康做法",
+        "能在情境中选择正确行为"
+      ],
+      "diagnostic_question": {
+        "question": "过节假日较好的安排是？",
+        "answer": "劳逸结合，做有意义的事"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p034",
+      "name": "教师节快乐",
+      "module": "学校生活",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级上册 第1单元 过好节假日",
+      "curriculum_ref": "cds-2022:1.XX.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p033"
+      ],
+      "description": "理解并践行「教师节快乐」一课的基本要求，落实学校生活方面的正确做法。",
+      "mastery_criteria": [
+        "能说出校园或班级中的正确做法",
+        "能说明为什么要这样做"
+      ],
+      "diagnostic_question": {
+        "question": "教师节是为了？",
+        "answer": "感谢老师的辛勤教导"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p035",
+      "name": "团团圆圆过中秋",
+      "module": "家庭与亲情",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级上册 第1单元 过好节假日",
+      "curriculum_ref": "cds-2022:1.JT.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p034"
+      ],
+      "description": "理解并践行「团团圆圆过中秋」一课的基本要求，落实家庭与亲情方面的正确做法。",
+      "mastery_criteria": [
+        "能说出关爱家人、分担家务的做法",
+        "能在情境中选择体贴家人的行为"
+      ],
+      "diagnostic_question": {
+        "question": "中秋节人们常做的事情是？",
+        "answer": "家人团圆，赏月吃月饼"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p036",
+      "name": "欢欢喜喜庆国庆",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级上册 第1单元 过好节假日",
+      "curriculum_ref": "cds-2022:1.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p035"
+      ],
+      "description": "理解并践行「欢欢喜喜庆国庆」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "国庆节是纪念什么？",
+        "answer": "中华人民共和国成立"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p037",
+      "name": "这是我们班",
+      "module": "学校生活",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级上册 第2单元 我爱我们班",
+      "curriculum_ref": "cds-2022:1.XX.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p036"
+      ],
+      "description": "理解并践行「这是我们班」一课的基本要求，落实学校生活方面的正确做法。",
+      "mastery_criteria": [
+        "能说出校园或班级中的正确做法",
+        "能说明为什么要这样做"
+      ],
+      "diagnostic_question": {
+        "question": "班级是什么？",
+        "answer": "老师和同学一起学习生活的大集体"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p038",
+      "name": "班级生活有规则",
+      "module": "学校生活",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级上册 第2单元 我爱我们班",
+      "curriculum_ref": "cds-2022:1.XX.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p037"
+      ],
+      "description": "理解并践行「班级生活有规则」一课的基本要求，落实学校生活方面的正确做法。",
+      "mastery_criteria": [
+        "能说出校园或班级中的正确做法",
+        "能说明为什么要这样做"
+      ],
+      "diagnostic_question": {
+        "question": "班级里为什么要有规则？",
+        "answer": "让大家的学习和生活有序、安全"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p039",
+      "name": "我是班级值日生",
+      "module": "学校生活",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级上册 第2单元 我爱我们班",
+      "curriculum_ref": "cds-2022:1.XX.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p038"
+      ],
+      "description": "理解并践行「我是班级值日生」一课的基本要求，落实学校生活方面的正确做法。",
+      "mastery_criteria": [
+        "能说出校园或班级中的正确做法",
+        "能说明为什么要这样做"
+      ],
+      "diagnostic_question": {
+        "question": "值日生的任务通常是什么？",
+        "answer": "擦黑板、扫地、整理教室"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p040",
+      "name": "我为班级作贡献",
+      "module": "学校生活",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级上册 第2单元 我爱我们班",
+      "curriculum_ref": "cds-2022:1.XX.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p039"
+      ],
+      "description": "理解并践行「我为班级作贡献」一课的基本要求，落实学校生活方面的正确做法。",
+      "mastery_criteria": [
+        "能说出校园或班级中的正确做法",
+        "能说明为什么要这样做"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪件事是为班级作贡献？",
+        "answer": "主动管理图书角，把书摆放整齐"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p041",
+      "name": "我爱家乡山和水",
+      "module": "自然与环境",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级上册 第3单元 我的家乡美",
+      "curriculum_ref": "cds-2022:1.ZR.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p040"
+      ],
+      "description": "理解并践行「我爱家乡山和水」一课的基本要求，落实自然与环境方面的正确做法。",
+      "mastery_criteria": [
+        "能说出爱护自然或节约资源的做法",
+        "能在生活中选择环保行为"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪一项属于家乡的自然风光？",
+        "answer": "家乡的河流和山峦"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p042",
+      "name": "家乡物产养育我",
+      "module": "自然与环境",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级上册 第3单元 我的家乡美",
+      "curriculum_ref": "cds-2022:1.ZR.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p041"
+      ],
+      "description": "理解并践行「家乡物产养育我」一课的基本要求，落实自然与环境方面的正确做法。",
+      "mastery_criteria": [
+        "能说出爱护自然或节约资源的做法",
+        "能在生活中选择环保行为"
+      ],
+      "diagnostic_question": {
+        "question": "家乡的物产是指什么？",
+        "answer": "家乡出产的粮食、水果、手工艺品等东西"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p043",
+      "name": "可亲可敬的家乡人",
+      "module": "社会规则",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级上册 第3单元 我的家乡美",
+      "curriculum_ref": "cds-2022:1.SH.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p042"
+      ],
+      "description": "理解并践行「可亲可敬的家乡人」一课的基本要求，落实社会规则方面的正确做法。",
+      "mastery_criteria": [
+        "能说出公共场合应遵守的规则",
+        "能判断违反规则的行为并改正"
+      ],
+      "diagnostic_question": {
+        "question": "环卫工人、医生、快递员等家乡人，用自己的工作能为大家做什么？",
+        "answer": "给大家的生活带来方便和帮助"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p044",
+      "name": "家乡新变化",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级上册 第3单元 我的家乡美",
+      "curriculum_ref": "cds-2022:1.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p043"
+      ],
+      "description": "理解并践行「家乡新变化」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪一项是家乡人希望看到的新变化？",
+        "answer": "新建了公园，道路更宽更平整"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p045",
+      "name": "美丽中国我们的家",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级上册 第4单元 我爱我们的祖国",
+      "curriculum_ref": "cds-2022:1.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p044"
+      ],
+      "description": "理解并践行「美丽中国我们的家」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪一处是我国的著名景点？",
+        "answer": "万里长城"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p046",
+      "name": "我们都是中国人",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级上册 第4单元 我爱我们的祖国",
+      "curriculum_ref": "cds-2022:1.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p045"
+      ],
+      "description": "理解并践行「我们都是中国人」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "我国一共有多少个民族？",
+        "answer": "56个"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p047",
+      "name": "红红火火中国年",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级上册 第4单元 我爱我们的祖国",
+      "curriculum_ref": "cds-2022:1.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p046"
+      ],
+      "description": "理解并践行「红红火火中国年」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "中国年（春节）的传统习俗有？",
+        "answer": "贴春联、吃年夜饭、拜年等"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p048",
+      "name": "祖国，我为您自豪",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级上册 第4单元 我爱我们的祖国",
+      "curriculum_ref": "cds-2022:1.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p047",
+        "cnd_p045"
+      ],
+      "description": "理解并践行「祖国，我为您自豪」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "我国古代的四大发明是？",
+        "answer": "造纸术、印刷术、指南针、火药"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p049",
+      "name": "身心健康很重要",
+      "module": "生活与安全",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级下册 第1单元 我乐观我向上",
+      "curriculum_ref": "cds-2022:1.LS.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p048",
+        "cnd_p009"
+      ],
+      "description": "理解并践行「身心健康很重要」一课的基本要求，落实生活与安全方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的安全或健康做法",
+        "能在情境中选择正确行为"
+      ],
+      "diagnostic_question": {
+        "question": "身心健康包括哪两个方面？",
+        "answer": "身体健康和心理健康"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p050",
+      "name": "学做“快乐鸟”",
+      "module": "生活与安全",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级下册 第1单元 我乐观我向上",
+      "curriculum_ref": "cds-2022:1.LS.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p049"
+      ],
+      "description": "理解并践行「学做“快乐鸟”」一课的基本要求，落实生活与安全方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的安全或健康做法",
+        "能在情境中选择正确行为"
+      ],
+      "diagnostic_question": {
+        "question": "“快乐鸟”形象地比喻怎样的人？",
+        "answer": "心态乐观开心，也能给周围人带来快乐的人"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p051",
+      "name": "做个“开心果”",
+      "module": "生活与安全",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级下册 第1单元 我乐观我向上",
+      "curriculum_ref": "cds-2022:1.LS.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p050"
+      ],
+      "description": "理解并践行「做个“开心果”」一课的基本要求，落实生活与安全方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的安全或健康做法",
+        "能在情境中选择正确行为"
+      ],
+      "diagnostic_question": {
+        "question": "“开心果”指的是怎样的人？",
+        "answer": "能给身边的人带来快乐的人"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p052",
+      "name": "坚持才会有收获",
+      "module": "生活与安全",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级下册 第1单元 我乐观我向上",
+      "curriculum_ref": "cds-2022:1.LS.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p051",
+        "cnd_p050"
+      ],
+      "description": "理解并践行「坚持才会有收获」一课的基本要求，落实生活与安全方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的安全或健康做法",
+        "能在情境中选择正确行为"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪个成语最能说明坚持的重要？",
+        "answer": "水滴石穿"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p053",
+      "name": "亲近大自然",
+      "module": "自然与环境",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级下册 第2单元 大自然，谢谢您",
+      "curriculum_ref": "cds-2022:1.ZR.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p052",
+        "cnd_p041"
+      ],
+      "description": "理解并践行「亲近大自然」一课的基本要求，落实自然与环境方面的正确做法。",
+      "mastery_criteria": [
+        "能说出爱护自然或节约资源的做法",
+        "能在生活中选择环保行为"
+      ],
+      "diagnostic_question": {
+        "question": "亲近大自然时，我们可以怎样感受它？",
+        "answer": "用眼睛看、耳朵听、鼻子闻、手轻轻摸"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p054",
+      "name": "爱护动植物",
+      "module": "自然与环境",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级下册 第2单元 大自然，谢谢您",
+      "curriculum_ref": "cds-2022:1.ZR.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p053"
+      ],
+      "description": "理解并践行「爱护动植物」一课的基本要求，落实自然与环境方面的正确做法。",
+      "mastery_criteria": [
+        "能说出爱护自然或节约资源的做法",
+        "能在生活中选择环保行为"
+      ],
+      "diagnostic_question": {
+        "question": "小鸟、青蛙等动物是人类的朋友，是因为什么？",
+        "answer": "它们能捉害虫，保护庄稼和树木"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p055",
+      "name": "小水滴的诉说",
+      "module": "自然与环境",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级下册 第2单元 大自然，谢谢您",
+      "curriculum_ref": "cds-2022:1.ZR.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p054"
+      ],
+      "description": "理解并践行「小水滴的诉说」一课的基本要求，落实自然与环境方面的正确做法。",
+      "mastery_criteria": [
+        "能说出爱护自然或节约资源的做法",
+        "能在生活中选择环保行为"
+      ],
+      "diagnostic_question": {
+        "question": "小水滴告诉我们：水对生命来说怎么样？",
+        "answer": "人、动物、植物都离不开水"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p056",
+      "name": "我是一张纸",
+      "module": "自然与环境",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级下册 第2单元 大自然，谢谢您",
+      "curriculum_ref": "cds-2022:1.ZR.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p055"
+      ],
+      "description": "理解并践行「我是一张纸」一课的基本要求，落实自然与环境方面的正确做法。",
+      "mastery_criteria": [
+        "能说出爱护自然或节约资源的做法",
+        "能在生活中选择环保行为"
+      ],
+      "diagnostic_question": {
+        "question": "纸主要是用什么做成的？",
+        "answer": "木头等植物原料"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p057",
+      "name": "勤俭传家好",
+      "module": "社会规则",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级下册 第3单元 传统美德我弘扬",
+      "curriculum_ref": "cds-2022:1.SH.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p056"
+      ],
+      "description": "理解并践行「勤俭传家好」一课的基本要求，落实社会规则方面的正确做法。",
+      "mastery_criteria": [
+        "能说出公共场合应遵守的规则",
+        "能判断违反规则的行为并改正"
+      ],
+      "diagnostic_question": {
+        "question": "“勤俭”是什么意思？",
+        "answer": "勤劳而节俭，不浪费"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p058",
+      "name": "诚信贵如金",
+      "module": "社会规则",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级下册 第3单元 传统美德我弘扬",
+      "curriculum_ref": "cds-2022:1.SH.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p057"
+      ],
+      "description": "理解并践行「诚信贵如金」一课的基本要求，落实社会规则方面的正确做法。",
+      "mastery_criteria": [
+        "能说出公共场合应遵守的规则",
+        "能判断违反规则的行为并改正"
+      ],
+      "diagnostic_question": {
+        "question": "“诚信”是指什么？",
+        "answer": "说老实话，办老实事，答应的事要做到"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p059",
+      "name": "少年当自强",
+      "module": "生活与安全",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级下册 第3单元 传统美德我弘扬",
+      "curriculum_ref": "cds-2022:1.LS.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p058"
+      ],
+      "description": "理解并践行「少年当自强」一课的基本要求，落实生活与安全方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的安全或健康做法",
+        "能在情境中选择正确行为"
+      ],
+      "diagnostic_question": {
+        "question": "“少年当自强”的意思是什么？",
+        "answer": "少年人要自己努力，不断进步"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p060",
+      "name": "见贤要思齐",
+      "module": "社会规则",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级下册 第3单元 传统美德我弘扬",
+      "curriculum_ref": "cds-2022:1.SH.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p059",
+        "cnd_p032"
+      ],
+      "description": "理解并践行「见贤要思齐」一课的基本要求，落实社会规则方面的正确做法。",
+      "mastery_criteria": [
+        "能说出公共场合应遵守的规则",
+        "能判断违反规则的行为并改正"
+      ],
+      "diagnostic_question": {
+        "question": "“见贤思齐”的意思是什么？",
+        "answer": "看见品德或本领好的人，就想向他学习，努力赶上"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p061",
+      "name": "每个人都有梦想",
+      "module": "生活与安全",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级下册 第4单元 播下梦想的种子",
+      "curriculum_ref": "cds-2022:1.LS.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p060"
+      ],
+      "description": "理解并践行「每个人都有梦想」一课的基本要求，落实生活与安全方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的安全或健康做法",
+        "能在情境中选择正确行为"
+      ],
+      "diagnostic_question": {
+        "question": "关于梦想，下面说法正确的是？",
+        "answer": "梦想是对未来美好生活的向往和愿望"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p062",
+      "name": "我们共同的梦想",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级下册 第4单元 播下梦想的种子",
+      "curriculum_ref": "cds-2022:1.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p061"
+      ],
+      "description": "理解并践行「我们共同的梦想」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪一项是许多中国人共同的梦想？",
+        "answer": "让祖国更加繁荣富强，人民生活幸福"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p063",
+      "name": "梦想接力棒",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级下册 第4单元 播下梦想的种子",
+      "curriculum_ref": "cds-2022:1.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p062"
+      ],
+      "description": "理解并践行「梦想接力棒」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "“梦想接力棒”告诉我们什么？",
+        "answer": "前人的梦想需要一代一代人接着努力去实现"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p064",
+      "name": "实现梦想从现在做起",
+      "module": "生活与安全",
+      "stage": "小学",
+      "grade": 2,
+      "chapter": "二年级下册 第4单元 播下梦想的种子",
+      "curriculum_ref": "cds-2022:1.LS.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p063",
+        "cnd_p061"
+      ],
+      "description": "理解并践行「实现梦想从现在做起」一课的基本要求，落实生活与安全方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的安全或健康做法",
+        "能在情境中选择正确行为"
+      ],
+      "diagnostic_question": {
+        "question": "要让梦想变成现实，最关键的是什么？",
+        "answer": "从现在开始，一点一点踏实努力"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p065",
+      "name": "学习伴我成长",
+      "module": "学校生活",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级上册 第1单元 做学习的主人",
+      "curriculum_ref": "cds-2022:2.XX.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p064",
+        "cnd_p007"
+      ],
+      "description": "理解并践行「学习伴我成长」一课的基本要求，落实学校生活方面的正确做法。",
+      "mastery_criteria": [
+        "能说出校园或班级中的正确做法",
+        "能说明为什么要这样做"
+      ],
+      "diagnostic_question": {
+        "question": "关于学习，下面说法正确的是？",
+        "answer": "生活中学骑车、学做饭、学做人，也都是学习"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p066",
+      "name": "我学习，我快乐",
+      "module": "学校生活",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级上册 第1单元 做学习的主人",
+      "curriculum_ref": "cds-2022:2.XX.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p065"
+      ],
+      "description": "理解并践行「我学习，我快乐」一课的基本要求，落实学校生活方面的正确做法。",
+      "mastery_criteria": [
+        "能说出校园或班级中的正确做法",
+        "能说明为什么要这样做"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪种情况最能让我们体会到学习的快乐？",
+        "answer": "解开一道难题，发现了新知识"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p067",
+      "name": "学习有方法",
+      "module": "学校生活",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级上册 第1单元 做学习的主人",
+      "curriculum_ref": "cds-2022:2.XX.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p066"
+      ],
+      "description": "理解并践行「学习有方法」一课的基本要求，落实学校生活方面的正确做法。",
+      "mastery_criteria": [
+        "能说出校园或班级中的正确做法",
+        "能说明为什么要这样做"
+      ],
+      "diagnostic_question": {
+        "question": "上课前先把要学的内容看一看，这种学习方法叫什么？",
+        "answer": "预习"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p068",
+      "name": "科技力量大",
+      "module": "生活与安全",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级上册 第2单元 爱科学 学科学",
+      "curriculum_ref": "cds-2022:2.LS.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p067"
+      ],
+      "description": "理解并践行「科技力量大」一课的基本要求，落实生活与安全方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的安全或健康做法",
+        "能在情境中选择正确行为"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪一项是科技给生活带来的变化？",
+        "answer": "手机视频通话让远方的亲人像面对面一样交流"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p069",
+      "name": "走近科学家",
+      "module": "生活与安全",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级上册 第2单元 爱科学 学科学",
+      "curriculum_ref": "cds-2022:2.LS.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p068"
+      ],
+      "description": "理解并践行「走近科学家」一课的基本要求，落实生活与安全方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的安全或健康做法",
+        "能在情境中选择正确行为"
+      ],
+      "diagnostic_question": {
+        "question": "被称为“杂交水稻之父”的科学家是谁？",
+        "answer": "袁隆平"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p070",
+      "name": "从小爱科学",
+      "module": "生活与安全",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级上册 第2单元 爱科学 学科学",
+      "curriculum_ref": "cds-2022:2.LS.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p069"
+      ],
+      "description": "理解并践行「从小爱科学」一课的基本要求，落实生活与安全方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的安全或健康做法",
+        "能在情境中选择正确行为"
+      ],
+      "diagnostic_question": {
+        "question": "科学探究常常从哪里开始？",
+        "answer": "从观察身边现象、提出问题开始"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p071",
+      "name": "走近我们的老师",
+      "module": "学校生活",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级上册 第3单元 在集体中成长",
+      "curriculum_ref": "cds-2022:2.XX.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p070",
+        "cnd_p034",
+        "cnd_p005"
+      ],
+      "description": "理解并践行「走近我们的老师」一课的基本要求，落实学校生活方面的正确做法。",
+      "mastery_criteria": [
+        "能说出校园或班级中的正确做法",
+        "能说明为什么要这样做"
+      ],
+      "diagnostic_question": {
+        "question": "老师为我们付出了很多辛劳。我国的教师节是每年的哪一天？",
+        "answer": "9月10日"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p072",
+      "name": "同学相伴",
+      "module": "学校生活",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级上册 第3单元 在集体中成长",
+      "curriculum_ref": "cds-2022:2.XX.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p071",
+        "cnd_p021"
+      ],
+      "description": "理解并践行「同学相伴」一课的基本要求，落实学校生活方面的正确做法。",
+      "mastery_criteria": [
+        "能说出校园或班级中的正确做法",
+        "能说明为什么要这样做"
+      ],
+      "diagnostic_question": {
+        "question": "同学之间相处，下面哪种做法是友好的？",
+        "answer": "同学有困难时主动帮助"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p073",
+      "name": "让我们的学校更美好",
+      "module": "学校生活",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级上册 第3单元 在集体中成长",
+      "curriculum_ref": "cds-2022:2.XX.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p072"
+      ],
+      "description": "理解并践行「让我们的学校更美好」一课的基本要求，落实学校生活方面的正确做法。",
+      "mastery_criteria": [
+        "能说出校园或班级中的正确做法",
+        "能说明为什么要这样做"
+      ],
+      "diagnostic_question": {
+        "question": "要让学校变得更美好，我们应该怎样做？",
+        "answer": "爱护校园环境和设施，积极为学校出力"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p074",
+      "name": "公共场所的文明素养",
+      "module": "社会规则",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级上册 第4单元 公共生活靠大家",
+      "curriculum_ref": "cds-2022:2.SH.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p073",
+        "cnd_p013"
+      ],
+      "description": "理解并践行「公共场所的文明素养」一课的基本要求，落实社会规则方面的正确做法。",
+      "mastery_criteria": [
+        "能说出公共场合应遵守的规则",
+        "能判断违反规则的行为并改正"
+      ],
+      "diagnostic_question": {
+        "question": "在图书馆里，下面哪种行为是文明的？",
+        "answer": "轻声说话，轻拿轻放书籍"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p075",
+      "name": "我们都是热心人",
+      "module": "社会规则",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级上册 第4单元 公共生活靠大家",
+      "curriculum_ref": "cds-2022:2.SH.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p074"
+      ],
+      "description": "理解并践行「我们都是热心人」一课的基本要求，落实社会规则方面的正确做法。",
+      "mastery_criteria": [
+        "能说出公共场合应遵守的规则",
+        "能判断违反规则的行为并改正"
+      ],
+      "diagnostic_question": {
+        "question": "在公共生活中，做一个热心人是指什么？",
+        "answer": "愿意在别人需要时伸出援手，为大家做好事"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p076",
+      "name": "生活离不开规则",
+      "module": "社会规则",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级上册 第4单元 公共生活靠大家",
+      "curriculum_ref": "cds-2022:2.SH.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p075",
+        "cnd_p074",
+        "cnd_p038"
+      ],
+      "description": "理解并践行「生活离不开规则」一课的基本要求，落实社会规则方面的正确做法。",
+      "mastery_criteria": [
+        "能说出公共场合应遵守的规则",
+        "能判断违反规则的行为并改正"
+      ],
+      "diagnostic_question": {
+        "question": "为什么公共生活离不开规则？",
+        "answer": "规则让生活有序、安全，保护大家的权益"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p077",
+      "name": "安全记心上",
+      "module": "生活与安全",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级上册 第4单元 公共生活靠大家",
+      "curriculum_ref": "cds-2022:2.LS.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p076",
+        "cnd_p004"
+      ],
+      "description": "理解并践行「安全记心上」一课的基本要求，落实生活与安全方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的安全或健康做法",
+        "能在情境中选择正确行为"
+      ],
+      "diagnostic_question": {
+        "question": "遇到火灾，应该拨打哪个电话报警？",
+        "answer": "119"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p078",
+      "name": "我们的生活越来越幸福",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级下册 第1单元 共建美好生活",
+      "curriculum_ref": "cds-2022:2.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p077"
+      ],
+      "description": "理解并践行「我们的生活越来越幸福」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "与几十年前相比，我们的生活发生了哪些变化？",
+        "answer": "吃穿住行等条件明显改善"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p079",
+      "name": "幸福生活是奋斗出来的",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级下册 第1单元 共建美好生活",
+      "curriculum_ref": "cds-2022:2.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p078"
+      ],
+      "description": "理解并践行「幸福生活是奋斗出来的」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "我们的幸福生活是怎么来的？",
+        "answer": "靠一代代人辛勤劳动、不懈奋斗创造出来"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p080",
+      "name": "一切靠劳动",
+      "module": "生活与安全",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级下册 第2单元 劳动最光荣",
+      "curriculum_ref": "cds-2022:2.LS.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p079"
+      ],
+      "description": "理解并践行「一切靠劳动」一课的基本要求，落实生活与安全方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的安全或健康做法",
+        "能在情境中选择正确行为"
+      ],
+      "diagnostic_question": {
+        "question": "我们吃的粮食、穿的衣服、用的物品，是从哪里来的？",
+        "answer": "许多劳动者辛勤劳动创造出来的"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p081",
+      "name": "致敬劳动者",
+      "module": "社会规则",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级下册 第2单元 劳动最光荣",
+      "curriculum_ref": "cds-2022:2.SH.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p080"
+      ],
+      "description": "理解并践行「致敬劳动者」一课的基本要求，落实社会规则方面的正确做法。",
+      "mastery_criteria": [
+        "能说出公共场合应遵守的规则",
+        "能判断违反规则的行为并改正"
+      ],
+      "diagnostic_question": {
+        "question": "我们每天吃的饭菜、穿的衣服、走的路，主要靠谁的劳动得来？",
+        "answer": "各行各业劳动者的辛勤付出"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p082",
+      "name": "从小爱劳动",
+      "module": "生活与安全",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级下册 第2单元 劳动最光荣",
+      "curriculum_ref": "cds-2022:2.LS.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p081",
+        "cnd_p080",
+        "cnd_p028"
+      ],
+      "description": "理解并践行「从小爱劳动」一课的基本要求，落实生活与安全方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的安全或健康做法",
+        "能在情境中选择正确行为"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪件事属于为自己服务的劳动？",
+        "answer": "自己穿衣服、整理书包"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p083",
+      "name": "少让父母操心",
+      "module": "家庭与亲情",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级下册 第3单元 我是家庭一员",
+      "curriculum_ref": "cds-2022:2.JT.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p082",
+        "cnd_p028"
+      ],
+      "description": "理解并践行「少让父母操心」一课的基本要求，落实家庭与亲情方面的正确做法。",
+      "mastery_criteria": [
+        "能说出关爱家人、分担家务的做法",
+        "能在情境中选择体贴家人的行为"
+      ],
+      "diagnostic_question": {
+        "question": "爸爸妈妈常常为我们操心，主要是因为？",
+        "answer": "他们关心我们的安全、健康和成长"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p084",
+      "name": "我的家庭贡献与责任",
+      "module": "家庭与亲情",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级下册 第3单元 我是家庭一员",
+      "curriculum_ref": "cds-2022:2.JT.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p083",
+        "cnd_p028"
+      ],
+      "description": "理解并践行「我的家庭贡献与责任」一课的基本要求，落实家庭与亲情方面的正确做法。",
+      "mastery_criteria": [
+        "能说出关爱家人、分担家务的做法",
+        "能在情境中选择体贴家人的行为"
+      ],
+      "diagnostic_question": {
+        "question": "作为家庭的一员，我们应该怎样做？",
+        "answer": "承担力所能及的责任，为家庭做贡献"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p085",
+      "name": "弘扬家庭美德",
+      "module": "家庭与亲情",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级下册 第3单元 我是家庭一员",
+      "curriculum_ref": "cds-2022:2.JT.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p084",
+        "cnd_p026"
+      ],
+      "description": "理解并践行「弘扬家庭美德」一课的基本要求，落实家庭与亲情方面的正确做法。",
+      "mastery_criteria": [
+        "能说出关爱家人、分担家务的做法",
+        "能在情境中选择体贴家人的行为"
+      ],
+      "diagnostic_question": {
+        "question": "下列属于中华民族传统家庭美德的是？",
+        "answer": "尊老爱幼，勤俭持家"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p086",
+      "name": "学会倾听",
+      "module": "社会规则",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级下册 第4单元 我们来交往",
+      "curriculum_ref": "cds-2022:2.SH.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p085"
+      ],
+      "description": "理解并践行「学会倾听」一课的基本要求，落实社会规则方面的正确做法。",
+      "mastery_criteria": [
+        "能说出公共场合应遵守的规则",
+        "能判断违反规则的行为并改正"
+      ],
+      "diagnostic_question": {
+        "question": "倾听别人说话时，正确的做法是？",
+        "answer": "注视对方，认真听，听完再发表意见"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p087",
+      "name": "学会表达",
+      "module": "社会规则",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级下册 第4单元 我们来交往",
+      "curriculum_ref": "cds-2022:2.SH.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p086"
+      ],
+      "description": "理解并践行「学会表达」一课的基本要求，落实社会规则方面的正确做法。",
+      "mastery_criteria": [
+        "能说出公共场合应遵守的规则",
+        "能判断违反规则的行为并改正"
+      ],
+      "diagnostic_question": {
+        "question": "想让别人听明白，说话时应做到？",
+        "answer": "声音适中，条理清楚，态度有礼貌"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p088",
+      "name": "同学要互助",
+      "module": "学校生活",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级下册 第4单元 我们来交往",
+      "curriculum_ref": "cds-2022:2.XX.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p087",
+        "cnd_p022"
+      ],
+      "description": "理解并践行「同学要互助」一课的基本要求，落实学校生活方面的正确做法。",
+      "mastery_criteria": [
+        "能说出校园或班级中的正确做法",
+        "能说明为什么要这样做"
+      ],
+      "diagnostic_question": {
+        "question": "同学之间互相帮助，最主要体现了什么？",
+        "answer": "关心他人，一起解决困难，共同进步"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p089",
+      "name": "待人要诚信",
+      "module": "社会规则",
+      "stage": "小学",
+      "grade": 3,
+      "chapter": "三年级下册 第4单元 我们来交往",
+      "curriculum_ref": "cds-2022:2.SH.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p088",
+        "cnd_p087",
+        "cnd_p058"
+      ],
+      "description": "理解并践行「待人要诚信」一课的基本要求，落实社会规则方面的正确做法。",
+      "mastery_criteria": [
+        "能说出公共场合应遵守的规则",
+        "能判断违反规则的行为并改正"
+      ],
+      "diagnostic_question": {
+        "question": "“诚信”的意思是？",
+        "answer": "诚实守信，说话算数，答应的事努力做到"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p090",
+      "name": "热爱班集体",
+      "module": "学校生活",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级上册 第1单元 我们的班集体",
+      "curriculum_ref": "cds-2022:2.XX.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p089",
+        "cnd_p037"
+      ],
+      "description": "理解并践行「热爱班集体」一课的基本要求，落实学校生活方面的正确做法。",
+      "mastery_criteria": [
+        "能说出校园或班级中的正确做法",
+        "能说明为什么要这样做"
+      ],
+      "diagnostic_question": {
+        "question": "班级荣誉是怎样得来的？",
+        "answer": "靠全班同学共同努力"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p091",
+      "name": "选举班委会",
+      "module": "学校生活",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级上册 第1单元 我们的班集体",
+      "curriculum_ref": "cds-2022:3.XX.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p090"
+      ],
+      "description": "理解并践行「选举班委会」一课的基本要求，落实学校生活方面的正确做法。",
+      "mastery_criteria": [
+        "能说出校园或班级中的正确做法",
+        "能说明为什么要这样做"
+      ],
+      "diagnostic_question": {
+        "question": "班委会的班干部，应该通过什么方式产生？",
+        "answer": "民主选举，由同学们投票"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p092",
+      "name": "协商决定班级事务",
+      "module": "学校生活",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级上册 第1单元 我们的班集体",
+      "curriculum_ref": "cds-2022:3.XX.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p091",
+        "cnd_p038"
+      ],
+      "description": "理解并践行「协商决定班级事务」一课的基本要求，落实学校生活方面的正确做法。",
+      "mastery_criteria": [
+        "能说出校园或班级中的正确做法",
+        "能说明为什么要这样做"
+      ],
+      "diagnostic_question": {
+        "question": "班里要决定春游去哪儿，最合适的方式是？",
+        "answer": "大家商量，充分发表意见后再决定"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p093",
+      "name": "我是独特的",
+      "module": "生活与安全",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级上册 第2单元 少年在成长",
+      "curriculum_ref": "cds-2022:2.LS.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p092"
+      ],
+      "description": "理解并践行「我是独特的」一课的基本要求，落实生活与安全方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的安全或健康做法",
+        "能在情境中选择正确行为"
+      ],
+      "diagnostic_question": {
+        "question": "每个人都是独一无二的，主要是因为？",
+        "answer": "我们的长相、性格、爱好和优点各不相同"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p094",
+      "name": "生命最宝贵",
+      "module": "生活与安全",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级上册 第2单元 少年在成长",
+      "curriculum_ref": "cds-2022:2.LS.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p093",
+        "cnd_p049"
+      ],
+      "description": "理解并践行「生命最宝贵」一课的基本要求，落实生活与安全方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的安全或健康做法",
+        "能在情境中选择正确行为"
+      ],
+      "diagnostic_question": {
+        "question": "为什么说生命最宝贵？",
+        "answer": "每个人的生命只有一次，失去了不能重来"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p095",
+      "name": "自我保护，免受伤害",
+      "module": "生活与安全",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级上册 第2单元 少年在成长",
+      "curriculum_ref": "cds-2022:2.LS.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p094",
+        "cnd_p077"
+      ],
+      "description": "理解并践行「自我保护，免受伤害」一课的基本要求，落实生活与安全方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的安全或健康做法",
+        "能在情境中选择正确行为"
+      ],
+      "diagnostic_question": {
+        "question": "发生火灾时，应该拨打的报警电话是？",
+        "answer": "119"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p096",
+      "name": "神奇的世界",
+      "module": "生活与安全",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级上册 第3单元 生活在信息社会",
+      "curriculum_ref": "cds-2022:2.LS.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p095"
+      ],
+      "description": "理解并践行「神奇的世界」一课的基本要求，落实生活与安全方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的安全或健康做法",
+        "能在情境中选择正确行为"
+      ],
+      "diagnostic_question": {
+        "question": "下列属于网络给我们生活带来的便利的是？",
+        "answer": "可以在线查资料、视频通话和学习"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p097",
+      "name": "别让它抢走太多",
+      "module": "生活与安全",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级上册 第3单元 生活在信息社会",
+      "curriculum_ref": "cds-2022:2.LS.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p096",
+        "cnd_p012"
+      ],
+      "description": "理解并践行「别让它抢走太多」一课的基本要求，落实生活与安全方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的安全或健康做法",
+        "能在情境中选择正确行为"
+      ],
+      "diagnostic_question": {
+        "question": "长时间玩手机、玩游戏，对小学生的主要危害是？",
+        "answer": "伤害视力，影响睡眠和学习，占用其他活动时间"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p098",
+      "name": "安全文明上网",
+      "module": "生活与安全",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级上册 第3单元 生活在信息社会",
+      "curriculum_ref": "cds-2022:2.LS.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p097"
+      ],
+      "description": "理解并践行「安全文明上网」一课的基本要求，落实生活与安全方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的安全或健康做法",
+        "能在情境中选择正确行为"
+      ],
+      "diagnostic_question": {
+        "question": "在网上，下列哪类信息不应随便告诉陌生人？",
+        "answer": "真实姓名、家庭住址、电话号码"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p099",
+      "name": "购物有学问",
+      "module": "社会规则",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级上册 第4单元 做文明的消费者",
+      "curriculum_ref": "cds-2022:2.SH.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p098"
+      ],
+      "description": "理解并践行「购物有学问」一课的基本要求，落实社会规则方面的正确做法。",
+      "mastery_criteria": [
+        "能说出公共场合应遵守的规则",
+        "能判断违反规则的行为并改正"
+      ],
+      "diagnostic_question": {
+        "question": "购买袋装食品时，应该先看什么？",
+        "answer": "生产日期和保质期"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p100",
+      "name": "学会合理消费",
+      "module": "社会规则",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级上册 第4单元 做文明的消费者",
+      "curriculum_ref": "cds-2022:2.SH.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p099"
+      ],
+      "description": "理解并践行「学会合理消费」一课的基本要求，落实社会规则方面的正确做法。",
+      "mastery_criteria": [
+        "能说出公共场合应遵守的规则",
+        "能判断违反规则的行为并改正"
+      ],
+      "diagnostic_question": {
+        "question": "合理消费的意思是？",
+        "answer": "根据实际需要和家庭条件，有计划地花钱"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p101",
+      "name": "反对浪费",
+      "module": "社会规则",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级上册 第4单元 做文明的消费者",
+      "curriculum_ref": "cds-2022:2.SH.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p100",
+        "cnd_p057"
+      ],
+      "description": "理解并践行「反对浪费」一课的基本要求，落实社会规则方面的正确做法。",
+      "mastery_criteria": [
+        "能说出公共场合应遵守的规则",
+        "能判断违反规则的行为并改正"
+      ],
+      "diagnostic_question": {
+        "question": "「谁知盘中餐，粒粒皆辛苦」这句诗提醒我们要？",
+        "answer": "珍惜粮食，不浪费"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p102",
+      "name": "我们的好朋友",
+      "module": "学校生活",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级下册 第1单元 同伴与交往",
+      "curriculum_ref": "cds-2022:2.XX.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p101",
+        "cnd_p006"
+      ],
+      "description": "理解并践行「我们的好朋友」一课的基本要求，落实学校生活方面的正确做法。",
+      "mastery_criteria": [
+        "能说出校园或班级中的正确做法",
+        "能说明为什么要这样做"
+      ],
+      "diagnostic_question": {
+        "question": "下列关于交朋友的说法，正确的是？",
+        "answer": "好朋友性格爱好可以不同，能取长补短"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p103",
+      "name": "说话要算数",
+      "module": "社会规则",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级下册 第1单元 同伴与交往",
+      "curriculum_ref": "cds-2022:2.SH.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p102",
+        "cnd_p089"
+      ],
+      "description": "理解并践行「说话要算数」一课的基本要求，落实社会规则方面的正确做法。",
+      "mastery_criteria": [
+        "能说出公共场合应遵守的规则",
+        "能判断违反规则的行为并改正"
+      ],
+      "diagnostic_question": {
+        "question": "说话算数是指什么？",
+        "answer": "答应别人的事，就要尽力做到"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p104",
+      "name": "当冲突发生",
+      "module": "社会规则",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级下册 第1单元 同伴与交往",
+      "curriculum_ref": "cds-2022:2.SH.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p103",
+        "cnd_p102"
+      ],
+      "description": "理解并践行「当冲突发生」一课的基本要求，落实社会规则方面的正确做法。",
+      "mastery_criteria": [
+        "能说出公共场合应遵守的规则",
+        "能判断违反规则的行为并改正"
+      ],
+      "diagnostic_question": {
+        "question": "同学之间发生矛盾冲突，下面说法正确的是？",
+        "answer": "冲突难免，关键是用合适的方式化解"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p105",
+      "name": "买东西的学问",
+      "module": "社会规则",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级下册 第2单元 做聪明的消费者",
+      "curriculum_ref": "cds-2022:2.SH.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p104",
+        "cnd_p099"
+      ],
+      "description": "理解并践行「买东西的学问」一课的基本要求，落实社会规则方面的正确做法。",
+      "mastery_criteria": [
+        "能说出公共场合应遵守的规则",
+        "能判断违反规则的行为并改正"
+      ],
+      "diagnostic_question": {
+        "question": "买袋装零食时，想知道它是否还能放心吃，应首先看包装上的？",
+        "answer": "生产日期和保质期"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p106",
+      "name": "合理消费",
+      "module": "社会规则",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级下册 第2单元 做聪明的消费者",
+      "curriculum_ref": "cds-2022:2.SH.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p105",
+        "cnd_p100"
+      ],
+      "description": "理解并践行「合理消费」一课的基本要求，落实社会规则方面的正确做法。",
+      "mastery_criteria": [
+        "能说出公共场合应遵守的规则",
+        "能判断违反规则的行为并改正"
+      ],
+      "diagnostic_question": {
+        "question": "合理消费首先要考虑的是什么？",
+        "answer": "自己的实际需要和家庭经济能力"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p107",
+      "name": "有多少浪费本可以避免",
+      "module": "社会规则",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级下册 第2单元 做聪明的消费者",
+      "curriculum_ref": "cds-2022:2.SH.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p106",
+        "cnd_p101"
+      ],
+      "description": "理解并践行「有多少浪费本可以避免」一课的基本要求，落实社会规则方面的正确做法。",
+      "mastery_criteria": [
+        "能说出公共场合应遵守的规则",
+        "能判断违反规则的行为并改正"
+      ],
+      "diagnostic_question": {
+        "question": "下列属于可以避免的浪费的是？",
+        "answer": "离开教室时忘记关灯和风扇"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p108",
+      "name": "我们的衣食之源",
+      "module": "自然与环境",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级下册 第3单元 美好生活哪里来",
+      "curriculum_ref": "cds-2022:2.ZR.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p107",
+        "cnd_p042"
+      ],
+      "description": "理解并践行「我们的衣食之源」一课的基本要求，落实自然与环境方面的正确做法。",
+      "mastery_criteria": [
+        "能说出爱护自然或节约资源的做法",
+        "能在生活中选择环保行为"
+      ],
+      "diagnostic_question": {
+        "question": "我们每天吃的粮食和棉布做的衣服，最初主要来自哪里？",
+        "answer": "农民在土地上的辛勤种植"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p109",
+      "name": "这些东西哪里来",
+      "module": "社会规则",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级下册 第3单元 美好生活哪里来",
+      "curriculum_ref": "cds-2022:2.SH.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p108",
+        "cnd_p056"
+      ],
+      "description": "理解并践行「这些东西哪里来」一课的基本要求，落实社会规则方面的正确做法。",
+      "mastery_criteria": [
+        "能说出公共场合应遵守的规则",
+        "能判断违反规则的行为并改正"
+      ],
+      "diagnostic_question": {
+        "question": "一支铅笔从原料到送到我们手中，需要经过什么？",
+        "answer": "许多人分工合作的劳动"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p110",
+      "name": "生活离不开他们",
+      "module": "社会规则",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级下册 第3单元 美好生活哪里来",
+      "curriculum_ref": "cds-2022:2.SH.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p109",
+        "cnd_p081"
+      ],
+      "description": "理解并践行「生活离不开他们」一课的基本要求，落实社会规则方面的正确做法。",
+      "mastery_criteria": [
+        "能说出公共场合应遵守的规则",
+        "能判断违反规则的行为并改正"
+      ],
+      "diagnostic_question": {
+        "question": "我们的生活离不开各行各业的劳动者，是因为？",
+        "answer": "他们的劳动为大家提供各种服务和便利"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p111",
+      "name": "我们当地的风俗",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级下册 第4单元 感受家乡文化 关心家乡发展",
+      "curriculum_ref": "cds-2022:2.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p110",
+        "cnd_p047"
+      ],
+      "description": "理解并践行「我们当地的风俗」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "各地的风俗习惯是怎样形成的？",
+        "answer": "人们在长期生活中逐渐形成，并代代相传"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p112",
+      "name": "多姿多彩的民间艺术",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级下册 第4单元 感受家乡文化 关心家乡发展",
+      "curriculum_ref": "cds-2022:2.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p111"
+      ],
+      "description": "理解并践行「多姿多彩的民间艺术」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "我国的民间艺术主要是由谁创造并流传下来的？",
+        "answer": "劳动人民在生活中创造，代代相传"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p113",
+      "name": "家乡的喜与忧",
+      "module": "自然与环境",
+      "stage": "小学",
+      "grade": 4,
+      "chapter": "四年级下册 第4单元 感受家乡文化 关心家乡发展",
+      "curriculum_ref": "cds-2022:2.ZR.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p112",
+        "cnd_p041"
+      ],
+      "description": "理解并践行「家乡的喜与忧」一课的基本要求，落实自然与环境方面的正确做法。",
+      "mastery_criteria": [
+        "能说出爱护自然或节约资源的做法",
+        "能在生活中选择环保行为"
+      ],
+      "diagnostic_question": {
+        "question": "我们对待家乡的发展，比较正确的态度是？",
+        "answer": "为变化高兴，也关心还存在的问题"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p114",
+      "name": "开天辟地的大事变",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第1单元 没有共产党就没有新中国",
+      "curriculum_ref": "cds-2022:3.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p113"
+      ],
+      "description": "理解并践行「开天辟地的大事变」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "1921年，中国发生的开天辟地的大事是？",
+        "answer": "中国共产党成立"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p115",
+      "name": "探索中国革命道路",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第1单元 没有共产党就没有新中国",
+      "curriculum_ref": "cds-2022:3.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p114"
+      ],
+      "description": "理解并践行「探索中国革命道路」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "1927年8月1日，在中国共产党领导下，打响武装反抗国民党反动派第一枪的是？",
+        "answer": "南昌起义"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p116",
+      "name": "抗日战争的中流砥柱",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第1单元 没有共产党就没有新中国",
+      "curriculum_ref": "cds-2022:3.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p115"
+      ],
+      "description": "理解并践行「抗日战争的中流砥柱」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "标志着全国性抗日战争开始的事件是？",
+        "answer": "1937年七七事变"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p117",
+      "name": "夺取胜利的解放战争",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第1单元 没有共产党就没有新中国",
+      "curriculum_ref": "cds-2022:3.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p116"
+      ],
+      "description": "理解并践行「夺取胜利的解放战争」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "解放战争是中国共产党领导的人民解放军同谁进行的战争？",
+        "answer": "国民党反动派"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p118",
+      "name": "中国人民站起来了",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第2单元 建设社会主义新中国",
+      "curriculum_ref": "cds-2022:3.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p117",
+        "cnd_p036"
+      ],
+      "description": "理解并践行「中国人民站起来了」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "开国大典上，毛泽东在天安门城楼庄严宣告了什么？",
+        "answer": "中华人民共和国中央人民政府成立了"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p119",
+      "name": "人民当家作主",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第2单元 建设社会主义新中国",
+      "curriculum_ref": "cds-2022:3.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p118"
+      ],
+      "description": "理解并践行「人民当家作主」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "我国的一切权力属于谁？",
+        "answer": "人民"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p120",
+      "name": "社会主义好",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第2单元 建设社会主义新中国",
+      "curriculum_ref": "cds-2022:3.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p119"
+      ],
+      "description": "理解并践行「社会主义好」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "新中国成立后建成的第一座长江大桥是？",
+        "answer": "武汉长江大桥"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p121",
+      "name": "改革开放展宏图",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第3单元 进行改革开放",
+      "curriculum_ref": "cds-2022:3.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p120"
+      ],
+      "description": "理解并践行「改革开放展宏图」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "党的十一届三中全会作出实行改革开放重大决策，是在哪一年？",
+        "answer": "1978年"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p122",
+      "name": "综合国力日益提升",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第3单元 进行改革开放",
+      "curriculum_ref": "cds-2022:3.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p121"
+      ],
+      "description": "理解并践行「综合国力日益提升」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "2003年，乘神舟五号飞船进入太空的中国航天员是？",
+        "answer": "杨利伟"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p123",
+      "name": "祖国统一大业不断推进",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第3单元 进行改革开放",
+      "curriculum_ref": "cds-2022:3.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p122"
+      ],
+      "description": "理解并践行「祖国统一大业不断推进」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "香港回归祖国的时间是？",
+        "answer": "1997年7月1日"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p124",
+      "name": "走进新时代",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第4单元 开创新时代",
+      "curriculum_ref": "cds-2022:3.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p123",
+        "cnd_p121"
+      ],
+      "description": "理解并践行「走进新时代」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "宣布「中国特色社会主义进入了新时代」的是党的哪次全国代表大会？",
+        "answer": "党的十九大"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p125",
+      "name": "历史性成就",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第4单元 开创新时代",
+      "curriculum_ref": "cds-2022:3.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p124"
+      ],
+      "description": "理解并践行「历史性成就」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "2020年底，我国现行标准下的脱贫攻坚目标任务如期完成，2021年宣告脱贫攻坚战取得全面胜利。这说明现行标准下的农村贫困人口怎样了？",
+        "answer": "全部实现脱贫"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p126",
+      "name": "开启新征程",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级上册 第4单元 开创新时代",
+      "curriculum_ref": "cds-2022:3.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p125",
+        "cnd_p124",
+        "cnd_p063"
+      ],
+      "description": "理解并践行「开启新征程」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "我国提出，到本世纪中叶要实现的奋斗目标是？",
+        "answer": "建成社会主义现代化强国"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p127",
+      "name": "读懂彼此的心",
+      "module": "家庭与亲情",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第1单元 我们一家人",
+      "curriculum_ref": "cds-2022:3.JT.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p126",
+        "cnd_p083"
+      ],
+      "description": "理解并践行「读懂彼此的心」一课的基本要求，落实家庭与亲情方面的正确做法。",
+      "mastery_criteria": [
+        "能说出关爱家人、分担家务的做法",
+        "能在情境中选择体贴家人的行为"
+      ],
+      "diagnostic_question": {
+        "question": "和家人沟通时，「换位思考」的意思是？",
+        "answer": "站在对方的角度想一想他为什么这样做"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p128",
+      "name": "让我们的家更美好",
+      "module": "家庭与亲情",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第1单元 我们一家人",
+      "curriculum_ref": "cds-2022:3.JT.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p127",
+        "cnd_p084"
+      ],
+      "description": "理解并践行「让我们的家更美好」一课的基本要求，落实家庭与亲情方面的正确做法。",
+      "mastery_criteria": [
+        "能说出关爱家人、分担家务的做法",
+        "能在情境中选择体贴家人的行为"
+      ],
+      "diagnostic_question": {
+        "question": "要让家更美好，家庭成员应该怎样做？",
+        "answer": "互相关爱，共同努力营造温暖的家"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p129",
+      "name": "弘扬优秀家风",
+      "module": "家庭与亲情",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第1单元 我们一家人",
+      "curriculum_ref": "cds-2022:3.JT.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p128",
+        "cnd_p085"
+      ],
+      "description": "理解并践行「弘扬优秀家风」一课的基本要求，落实家庭与亲情方面的正确做法。",
+      "mastery_criteria": [
+        "能说出关爱家人、分担家务的做法",
+        "能在情境中选择体贴家人的行为"
+      ],
+      "diagnostic_question": {
+        "question": "家风是指什么？",
+        "answer": "一个家庭世代相传的生活作风和价值追求"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p130",
+      "name": "我们的公共生活",
+      "module": "社会规则",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第2单元 公共生活靠大家",
+      "curriculum_ref": "cds-2022:3.SH.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p129",
+        "cnd_p014"
+      ],
+      "description": "理解并践行「我们的公共生活」一课的基本要求，落实社会规则方面的正确做法。",
+      "mastery_criteria": [
+        "能说出公共场合应遵守的规则",
+        "能判断违反规则的行为并改正"
+      ],
+      "diagnostic_question": {
+        "question": "下面哪项最能说明「公共生活」？",
+        "answer": "人们在公共场所与他人共同活动、相互交往的生活"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p131",
+      "name": "建立良好的公共秩序",
+      "module": "社会规则",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第2单元 公共生活靠大家",
+      "curriculum_ref": "cds-2022:3.SH.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p130",
+        "cnd_p076"
+      ],
+      "description": "理解并践行「建立良好的公共秩序」一课的基本要求，落实社会规则方面的正确做法。",
+      "mastery_criteria": [
+        "能说出公共场合应遵守的规则",
+        "能判断违反规则的行为并改正"
+      ],
+      "diagnostic_question": {
+        "question": "公共秩序是指什么？",
+        "answer": "人们在公共生活中共同遵守规则所形成的有序状态"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p132",
+      "name": "我参与 我奉献",
+      "module": "社会规则",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第2单元 公共生活靠大家",
+      "curriculum_ref": "cds-2022:3.SH.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p131",
+        "cnd_p075"
+      ],
+      "description": "理解并践行「我参与 我奉献」一课的基本要求，落实社会规则方面的正确做法。",
+      "mastery_criteria": [
+        "能说出公共场合应遵守的规则",
+        "能判断违反规则的行为并改正"
+      ],
+      "diagnostic_question": {
+        "question": "志愿者是指什么样的人？",
+        "answer": "自愿、不求报酬地为社会和他人提供服务的人"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p133",
+      "name": "不甘屈辱 奋勇抗争",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第3单元 百年追梦 复兴中华",
+      "curriculum_ref": "cds-2022:3.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p132"
+      ],
+      "description": "理解并践行「不甘屈辱 奋勇抗争」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "1839年，在虎门销毁鸦片的是谁？",
+        "answer": "林则徐"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p134",
+      "name": "推翻帝制 民族觉醒",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第3单元 百年追梦 复兴中华",
+      "curriculum_ref": "cds-2022:3.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p133"
+      ],
+      "description": "理解并践行「推翻帝制 民族觉醒」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "领导辛亥革命、推翻清王朝统治的革命先行者是谁？",
+        "answer": "孙中山"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p135",
+      "name": "中国有了共产党",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第3单元 百年追梦 复兴中华",
+      "curriculum_ref": "cds-2022:3.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p134",
+        "cnd_p114"
+      ],
+      "description": "理解并践行「中国有了共产党」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "中国共产党成立于哪一年？",
+        "answer": "1921年"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p136",
+      "name": "夺取抗日战争和人民解放战争的胜利",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第3单元 百年追梦 复兴中华",
+      "curriculum_ref": "cds-2022:3.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p135",
+        "cnd_p116",
+        "cnd_p117"
+      ],
+      "description": "理解并践行「夺取抗日战争和人民解放战争的胜利」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "日本宣布无条件投降、中国人民抗日战争取得完全胜利，是在哪一年？",
+        "answer": "1945年"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p137",
+      "name": "屹立在世界的东方",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第3单元 百年追梦 复兴中华",
+      "curriculum_ref": "cds-2022:3.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p136",
+        "cnd_p118"
+      ],
+      "description": "理解并践行「屹立在世界的东方」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "1949年10月1日，在天安门城楼上宣告中华人民共和国成立的是谁？",
+        "answer": "毛泽东"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p138",
+      "name": "富起来到强起来",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 5,
+      "chapter": "五年级下册 第3单元 百年追梦 复兴中华",
+      "curriculum_ref": "cds-2022:3.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p137",
+        "cnd_p121",
+        "cnd_p125"
+      ],
+      "description": "理解并践行「富起来到强起来」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "在「站起来、富起来、强起来」的发展历程中，标志着中国人民「站起来」的是？",
+        "answer": "中华人民共和国成立"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p139",
+      "name": "法律是什么",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第1单元 生活中的法律",
+      "curriculum_ref": "cds-2022:3.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p138",
+        "cnd_p076"
+      ],
+      "description": "理解并践行「法律是什么」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "关于法律，下列说法正确的是？",
+        "answer": "法律由国家制定或认可，人人都必须遵守"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p140",
+      "name": "法律作用大",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第1单元 生活中的法律",
+      "curriculum_ref": "cds-2022:3.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p139"
+      ],
+      "description": "理解并践行「法律作用大」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "在我国，具有最高法律效力的是哪部法律？",
+        "answer": "宪法"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p141",
+      "name": "宪法是根本法",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第1单元 生活中的法律",
+      "curriculum_ref": "cds-2022:3.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p140",
+        "cnd_p139"
+      ],
+      "description": "理解并践行「宪法是根本法」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "我国宪法在国家法律体系中的地位是？",
+        "answer": "国家的根本法，法律效力最高"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p142",
+      "name": "我是中国公民",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第2单元 公民与国家",
+      "curriculum_ref": "cds-2022:3.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p141",
+        "cnd_p046"
+      ],
+      "description": "理解并践行「我是中国公民」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "判断一个人是不是中华人民共和国公民，依据是什么？",
+        "answer": "是否具有中华人民共和国国籍"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p143",
+      "name": "公民的基本权利和义务",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第2单元 公民与国家",
+      "curriculum_ref": "cds-2022:3.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p142"
+      ],
+      "description": "理解并践行「公民的基本权利和义务」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "下列属于我国公民基本义务的是？",
+        "answer": "依法纳税"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p144",
+      "name": "了解国家机构",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第2单元 公民与国家",
+      "curriculum_ref": "cds-2022:3.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p143"
+      ],
+      "description": "理解并践行「了解国家机构」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "我国的最高国家权力机关是？",
+        "answer": "全国人民代表大会"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p145",
+      "name": "未成年人需特殊保护",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第3单元 我们受特殊保护",
+      "curriculum_ref": "cds-2022:3.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p144",
+        "cnd_p095"
+      ],
+      "description": "理解并践行「未成年人需特殊保护」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "在我国法律中，未成年人是指？",
+        "answer": "未满十八周岁的公民"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p146",
+      "name": "专门法律来保护",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第3单元 我们受特殊保护",
+      "curriculum_ref": "cds-2022:3.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p145"
+      ],
+      "description": "理解并践行「专门法律来保护」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "专门保护未成年人合法权益的法律是？",
+        "answer": "《中华人民共和国未成年人保护法》"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p147",
+      "name": "特殊关爱 助我成长",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第3单元 我们受特殊保护",
+      "curriculum_ref": "cds-2022:3.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p146"
+      ],
+      "description": "理解并践行「特殊关爱 助我成长」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "法院设立少年法庭，对涉及未成年人的案件特殊审理，这属于哪方面的保护？",
+        "answer": "司法保护"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p148",
+      "name": "用好法律 维护权利",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第4单元 知法守法 依法维权",
+      "curriculum_ref": "cds-2022:3.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p147",
+        "cnd_p140"
+      ],
+      "description": "理解并践行「用好法律 维护权利」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "消费者买到有质量问题的商品，可以拨打哪个电话投诉？",
+        "answer": "12315"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p149",
+      "name": "做守法公民",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级上册 第4单元 知法守法 依法维权",
+      "curriculum_ref": "cds-2022:3.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p148",
+        "cnd_p131"
+      ],
+      "description": "理解并践行「做守法公民」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "在各类违法行为中，社会危害最严重、要受刑罚处罚的是？",
+        "answer": "犯罪"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p150",
+      "name": "学会尊重",
+      "module": "社会规则",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第1单元 完善自我 健康成长",
+      "curriculum_ref": "cds-2022:3.SH.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p149"
+      ],
+      "description": "理解并践行「学会尊重」一课的基本要求，落实社会规则方面的正确做法。",
+      "mastery_criteria": [
+        "能说出公共场合应遵守的规则",
+        "能判断违反规则的行为并改正"
+      ],
+      "diagnostic_question": {
+        "question": "尊重他人首先要做到什么？",
+        "answer": "平等待人，不因外貌家境轻视别人"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p151",
+      "name": "学会宽容",
+      "module": "社会规则",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第1单元 完善自我 健康成长",
+      "curriculum_ref": "cds-2022:3.SH.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p150",
+        "cnd_p104"
+      ],
+      "description": "理解并践行「学会宽容」一课的基本要求，落实社会规则方面的正确做法。",
+      "mastery_criteria": [
+        "能说出公共场合应遵守的规则",
+        "能判断违反规则的行为并改正"
+      ],
+      "diagnostic_question": {
+        "question": "宽容的意思是？",
+        "answer": "能容忍别人的过失，不斤斤计较"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p152",
+      "name": "学会反思",
+      "module": "生活与安全",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第1单元 完善自我 健康成长",
+      "curriculum_ref": "cds-2022:3.LS.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p151",
+        "cnd_p019"
+      ],
+      "description": "理解并践行「学会反思」一课的基本要求，落实生活与安全方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的安全或健康做法",
+        "能在情境中选择正确行为"
+      ],
+      "diagnostic_question": {
+        "question": "“吾日三省吾身”提倡的是？",
+        "answer": "每天多次反省自己的言行"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p153",
+      "name": "地球——我们的家园",
+      "module": "自然与环境",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第2单元 爱护地球 共同责任",
+      "curriculum_ref": "cds-2022:3.ZR.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p152",
+        "cnd_p054",
+        "cnd_p113"
+      ],
+      "description": "理解并践行「地球——我们的家园」一课的基本要求，落实自然与环境方面的正确做法。",
+      "mastery_criteria": [
+        "能说出爱护自然或节约资源的做法",
+        "能在生活中选择环保行为"
+      ],
+      "diagnostic_question": {
+        "question": "全球气候变暖主要与下面哪种现象有关？",
+        "answer": "大量排放二氧化碳等温室气体"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p154",
+      "name": "应对自然灾害",
+      "module": "自然与环境",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第2单元 爱护地球 共同责任",
+      "curriculum_ref": "cds-2022:3.ZR.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p153"
+      ],
+      "description": "理解并践行「应对自然灾害」一课的基本要求，落实自然与环境方面的正确做法。",
+      "mastery_criteria": [
+        "能说出爱护自然或节约资源的做法",
+        "能在生活中选择环保行为"
+      ],
+      "diagnostic_question": {
+        "question": "我国的“全国防灾减灾日”是每年的哪一天？",
+        "answer": "5月12日"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p155",
+      "name": "探访古代文明",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第3单元 多样文明 多彩生活",
+      "curriculum_ref": "cds-2022:3.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p154"
+      ],
+      "description": "理解并践行「探访古代文明」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "世界四大文明古国是？",
+        "answer": "中国、古埃及、古巴比伦、古印度"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p156",
+      "name": "多元文化 多样魅力",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第3单元 多样文明 多彩生活",
+      "curriculum_ref": "cds-2022:3.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p155"
+      ],
+      "description": "理解并践行「多元文化 多样魅力」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "各国各民族有不同的语言、服饰、节日和艺术，这说明世界文化具有什么特点？",
+        "answer": "多样性"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p157",
+      "name": "科技发展 造福人类",
+      "module": "生活与安全",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第4单元 让世界更美好",
+      "curriculum_ref": "cds-2022:3.LS.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p156",
+        "cnd_p068"
+      ],
+      "description": "理解并践行「科技发展 造福人类」一课的基本要求，落实生活与安全方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的安全或健康做法",
+        "能在情境中选择正确行为"
+      ],
+      "diagnostic_question": {
+        "question": "我国科学家袁隆平的杰出贡献是？",
+        "answer": "成功培育出杂交水稻"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p158",
+      "name": "日益重要的国际组织",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第4单元 让世界更美好",
+      "curriculum_ref": "cds-2022:3.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p157"
+      ],
+      "description": "理解并践行「日益重要的国际组织」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "联合国成立的主要目的是？",
+        "answer": "维护世界和平，促进国际合作"
+      },
+      "root_reason": ""
+    },
+    {
+      "code": "cnd_p159",
+      "name": "我们爱和平",
+      "module": "公民与国家",
+      "stage": "小学",
+      "grade": 6,
+      "chapter": "六年级下册 第4单元 让世界更美好",
+      "curriculum_ref": "cds-2022:3.GM.01",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "cnd_p158"
+      ],
+      "description": "理解并践行「我们爱和平」一课的基本要求，落实公民与国家方面的正确做法。",
+      "mastery_criteria": [
+        "能说出与本课相关的基本常识",
+        "能说明自己可以怎样做一名好学生或小公民"
+      ],
+      "diagnostic_question": {
+        "question": "联合国确定的国际和平日是每年的哪一天？",
+        "answer": "9月21日"
+      },
+      "root_reason": ""
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 """跨语言闭环联调：临时拉起 Python(INLINE 模式) 与 SpringBoot(demo)，真跑双向 HMAC 全链路。"""
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import subprocess
@@ -11,7 +12,7 @@ from io import BytesIO
 from pathlib import Path
 
 import httpx
-from PIL import Image
+from PIL import Image, ImageDraw
 
 AI_PORT = 18000
 JAVA_PORT = 18080
@@ -24,6 +25,7 @@ REPORT = ROOT / "docs" / "E2E_CROSS_SERVICE_REPORT.md"
 CACHE = ROOT.parent / ".cache"
 LOG_AI = CACHE / "e2e-ai.log"
 LOG_JAVA = CACHE / "e2e-java.log"
+LOG_WORKER = CACHE / "e2e-celery.log"
 
 
 def wait_http(url: str, timeout: int = 120) -> None:
@@ -39,10 +41,10 @@ def wait_http(url: str, timeout: int = 120) -> None:
     raise RuntimeError(f"服务未就绪: {url}")
 
 
-def start_ai() -> subprocess.Popen:
+def start_ai(mode: str) -> subprocess.Popen:
     env = dict(os.environ)
     env.update({
-        "INLINE_EXEC_MODE": "true",
+        "INLINE_EXEC_MODE": "true" if mode == "inline" else "false",
         "INTERNAL_SIGN_SECRET": SIGN_SECRET,
         "JAVA_CALLBACK_URL": f"http://127.0.0.1:{JAVA_PORT}/internal/callback",
         "DATA_DIR": str(BACKEND_DIR / "data" / "demo"),
@@ -52,6 +54,22 @@ def start_ai() -> subprocess.Popen:
     return subprocess.Popen(
         [sys.executable, "-m", "uvicorn", "app.api.main:app",
          "--host", "127.0.0.1", "--port", str(AI_PORT)],
+        cwd=str(AI_DIR), env=env, stdout=log, stderr=subprocess.STDOUT,
+    )
+
+
+def start_worker() -> subprocess.Popen:
+    env = dict(os.environ)
+    env.update({
+        "INTERNAL_SIGN_SECRET": SIGN_SECRET,
+        "JAVA_CALLBACK_URL": f"http://127.0.0.1:{JAVA_PORT}/internal/callback",
+        "DATA_DIR": str(BACKEND_DIR / "data" / "demo"),
+        "PYTHONIOENCODING": "utf-8",
+    })
+    log = LOG_WORKER.open("w", encoding="utf-8")
+    return subprocess.Popen(
+        [sys.executable, "-m", "celery", "-A", "app.workers.celery_app.celery_app",
+         "worker", "-Q", "vision,agent", "-c", "1", "--pool=solo", "-l", "info"],
         cwd=str(AI_DIR), env=env, stdout=log, stderr=subprocess.STDOUT,
     )
 
@@ -81,6 +99,11 @@ def stop(process: subprocess.Popen | None) -> None:
 
 def make_png() -> bytes:
     image = Image.new("RGB", (800, 1000), "white")
+    draw = ImageDraw.Draw(image)
+    draw.line((760, 128, 804, 172), fill="red", width=6)
+    draw.line((804, 128, 760, 172), fill="red", width=6)
+    draw.line([(756, 350), (776, 370), (806, 322)], fill="red", width=6)
+    draw.ellipse((762, 528, 806, 572), outline="red", width=4)
     buffer = BytesIO()
     image.save(buffer, format="PNG")
     return buffer.getvalue() + b"EXIF_FAKE_MARKER"
@@ -96,15 +119,30 @@ def newest_upload() -> Path:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="跨语言双向 HMAC 闭环联调")
+    parser.add_argument("--mode", choices=("inline", "celery"), default="inline")
+    parser.add_argument("--report", type=Path, default=None)
+    args = parser.parse_args()
+    mode = args.mode
+    report_path = args.report or (
+        REPORT if mode == "inline" else ROOT / "docs" / "E2E_CELERY_MODE_REPORT.md"
+    )
+
     CACHE.mkdir(parents=True, exist_ok=True)
     started = datetime.now()
-    ai = java = None
+    ai = java = worker = None
     steps: list[tuple[str, bool, str]] = []
     try:
-        ai = start_ai()
+        worker = start_worker() if mode == "celery" else None
+        ai = start_ai(mode)
         java = start_java()
         wait_http(f"http://127.0.0.1:{AI_PORT}/health")
-        steps.append(("Python FastAPI 启动（INLINE_EXEC_MODE）", True, f"port={AI_PORT}"))
+        if worker is not None:
+            time.sleep(4)
+            steps.append(("Python FastAPI + Celery Worker 启动（Redis 队列）", True,
+                          f"api={AI_PORT} queue=vision,agent"))
+        else:
+            steps.append(("Python FastAPI 启动（INLINE_EXEC_MODE）", True, f"port={AI_PORT}"))
         wait_http(f"http://127.0.0.1:{JAVA_PORT}/api/health", timeout=180)
         steps.append(("SpringBoot demo 启动", True, f"port={JAVA_PORT}"))
 
@@ -113,6 +151,7 @@ def main() -> None:
         login.raise_for_status()
         token = login.json()["data"]["token"]
         headers = {"Authorization": f"Bearer {token}"}
+        review_before = len(client.get("/api/review/today", headers=headers).json()["data"])
         steps.append(("登录 demo 获取 JWT", True, "username=demo"))
 
         original = make_png()
@@ -149,17 +188,50 @@ def main() -> None:
         steps.append(("FastAPI 侧任务状态一致", inline.status_code == 200,
                       f"status={inline.json().get('status')}"))
 
+        questions_resp = client.get(f"/api/tasks/{task_id}/questions", headers=headers)
+        questions = questions_resp.json().get("data") if questions_resp.status_code == 200 else []
+        steps.append(("终态回调题目落库", questions_resp.status_code == 200 and len(questions) >= 1,
+                      f"count={len(questions)}"))
+        marks = {question.get("qid"): question.get("markType") for question in questions}
+        steps.append(("红笔批改回传 wrong/correct/half",
+                      {"wrong", "correct", "half"}.issubset(set(marks.values())),
+                      f"marks={marks}"))
+
+        review_after = len(client.get("/api/review/today", headers=headers).json()["data"])
+        steps.append(("错题自动入复习队列", review_after >= review_before + 2,
+                      f"before={review_before} after={review_after}"))
+
+        target = next(
+            (question for question in questions if question.get("markType") not in {"wrong", "half"}),
+            None,
+        )
+        if target is None:
+            steps.append(("手动一键入队幂等", False, "no unqueued question"))
+        else:
+            first = client.post("/api/review/enqueue", headers=headers,
+                                json={"questionId": target["id"]}).json().get("data", {})
+            second = client.post("/api/review/enqueue", headers=headers,
+                                 json={"questionId": target["id"]}).json().get("data", {})
+            steps.append(("手动一键入队幂等", first.get("added") is True and second.get("added") is False,
+                          f"questionId={target['id']} totalDue={second.get('totalDue')}"))
+
         analysis = client.get(f"/api/tasks/{task_id}/analysis", headers=headers)
-        steps.append(("拉取整卷分析", analysis.status_code == 200,
-                      f"http={analysis.status_code}"))
+        items = analysis.json().get("data", {}).get("items") or [] if analysis.status_code == 200 else []
+        cited = sum(1 for item in items
+                    if item.get("claimsJson") and "CHK-" in str(item.get("citationsJson", "")))
+        steps.append(("归因与真实 chunk_code 引用落库", bool(items) and cited >= 1,
+                      f"items={len(items)} cited={cited}"))
+
         markdown = client.get(f"/api/tasks/{task_id}/export/markdown", headers=headers)
-        steps.append(("导出 Markdown", markdown.status_code == 200 and len(markdown.content) > 0,
+        steps.append(("导出 Markdown 研学报告 >= 500 字节",
+                      markdown.status_code == 200 and len(markdown.content) >= 500,
                       f"bytes={len(markdown.content)}"))
     except Exception as exc:
         steps.append(("执行异常", False, str(exc)))
     finally:
         stop(java)
         stop(ai)
+        stop(worker)
 
     passed = all(item[1] for item in steps)
     lines = [
@@ -167,7 +239,8 @@ def main() -> None:
         "",
         f"- 执行时间：{started.isoformat(timespec='seconds')}",
         f"- 结论：{'PASS' if passed else 'FAIL'}",
-        f"- Python：`INLINE_EXEC_MODE=true`，无 Redis 依赖",
+        f"- 模式：{'INLINE_EXEC_MODE（无 Redis）' if mode == 'inline' else 'Celery Worker（Redis 队列）'}",
+        f"- Python：{'FastAPI 后台线程编排' if mode == 'inline' else 'FastAPI + Celery Worker'}，任务经 HMAC 投递",
         f"- Java：`demo` profile，H2 内存库 + 种子数据",
         f"- 签名算法：HMAC-SHA256(timestamp + `\\n` + raw_body)",
         "",
@@ -181,12 +254,13 @@ def main() -> None:
         "## 复现命令",
         "",
         "```powershell",
-        "python ai-service/scripts/e2e_cross_service.py",
+        f"python ai-service/scripts/e2e_cross_service.py --mode {mode}",
         "```",
     ])
     REPORT.parent.mkdir(parents=True, exist_ok=True)
-    REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"E2E {'PASS' if passed else 'FAIL'} steps={len(steps)} report={REPORT}")
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"E2E {'PASS' if passed else 'FAIL'} steps={len(steps)} report={report_path}")
     for name, ok, detail in steps:
         print(f"  [{'PASS' if ok else 'FAIL'}] {name} - {detail}")
     if not passed:

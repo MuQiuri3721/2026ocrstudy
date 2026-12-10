@@ -517,6 +517,33 @@ paths:
       responses:
         '200': { description: 到期复习条目 }
 
+  /api/review/enqueue:
+    post:
+      tags: [review]
+      summary: 错题一键入队（按用户+题目幂等）
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [questionId]
+              properties:
+                questionId:
+                  type: integer
+                  format: int64
+                  description: 当前用户已校对题目的 ID
+      responses:
+        '200':
+          description: added=true 首次入队，false 表示已存在；totalDue 为当前到期总数
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReviewEnqueueResponse'
+        '404':
+          description: 题目不存在或不属于当前用户
+
   /api/review/{id}/rate:
     post:
       tags: [review]
@@ -693,6 +720,14 @@ components:
         citations:
           type: array
           items: { type: string }
+
+    ReviewEnqueueResponse:
+      type: object
+      properties:
+        added: { type: boolean }
+        totalDue: { type: integer }
+        reviewItem:
+          $ref: '#/components/schemas/ReviewItemView'
 
     WeakPoint:
       type: object

@@ -3,6 +3,7 @@ package com.zhiyue.controller;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.zhiyue.service.AiClient;
+import com.zhiyue.service.CallbackPersistenceService;
 import com.zhiyue.service.TaskStatusMachine;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 @RestController
@@ -26,11 +28,14 @@ public class InternalCallbackController {
     private final AiClient aiClient;
     private final ObjectMapper objectMapper;
     private final JdbcTemplate jdbcTemplate;
+    private final CallbackPersistenceService persistenceService;
 
-    public InternalCallbackController(AiClient aiClient, ObjectMapper objectMapper, JdbcTemplate jdbcTemplate) {
+    public InternalCallbackController(AiClient aiClient, ObjectMapper objectMapper, JdbcTemplate jdbcTemplate,
+                                      CallbackPersistenceService persistenceService) {
         this.aiClient = aiClient;
         this.objectMapper = objectMapper;
         this.jdbcTemplate = jdbcTemplate;
+        this.persistenceService = persistenceService;
     }
 
     @PostMapping("/callback")
@@ -63,7 +68,7 @@ public class InternalCallbackController {
             Map<String, Object> current;
             try {
                 current = jdbcTemplate.queryForMap(
-                        "SELECT id, status, retry_count, trace_id FROM parse_task WHERE task_no=? AND deleted=0", taskNo);
+                        "SELECT id, user_id, status, retry_count, trace_id FROM parse_task WHERE task_no=? AND deleted=0", taskNo);
             } catch (Exception notFound) {
                 return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("ok", false, "reason", "task not found"));
             }
@@ -81,7 +86,14 @@ public class InternalCallbackController {
             }
 
             boolean terminal = TaskStatusMachine.SUCCEEDED.equals(status)
-                    || TaskStatusMachine.FAILED.equals(status);
+                    || TaskStatusMachine.FAILED.equals(status)
+                    || TaskStatusMachine.PARTIAL.equals(status);
+            Map<String, Object> persisted = null;
+            if ((TaskStatusMachine.SUCCEEDED.equals(status) || TaskStatusMachine.PARTIAL.equals(status))
+                    && node.hasNonNull("result")) {
+                long userId = ((Number) current.get("user_id")).longValue();
+                persisted = persistenceService.persist(((Number) current.get("id")).longValue(), userId, node.get("result"));
+            }
             String sql = terminal
                     ? "UPDATE parse_task SET status=?, stage=?, progress=?, error_msg=?, updated_at=NOW(), finished_at=NOW() "
                       + "WHERE task_no=? AND deleted=0"
@@ -99,8 +111,16 @@ public class InternalCallbackController {
                         """, current.get("id"), effectiveTrace, stage, errorMsg, payloadRetry);
             }
 
-            log.info("callback applied: task={} status={} retry={} rows={}", taskNo, status, payloadRetry, rows);
-            return ResponseEntity.ok(Map.of("ok", true, "applied", true, "rows", rows));
+            log.info("callback applied: task={} status={} retry={} rows={} persisted={}",
+                    taskNo, status, payloadRetry, rows, persisted);
+            Map<String, Object> response = new LinkedHashMap<>();
+            response.put("ok", true);
+            response.put("applied", true);
+            response.put("rows", rows);
+            if (persisted != null) {
+                response.put("persisted", persisted);
+            }
+            return ResponseEntity.ok(response);
         } catch (Exception ex) {
             log.error("callback failed", ex);
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("ok", false, "reason", ex.getMessage()));

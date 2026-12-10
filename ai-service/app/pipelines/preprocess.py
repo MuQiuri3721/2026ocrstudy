@@ -27,6 +27,21 @@ class PreprocessResult:
     processed_size: tuple[int, int]
 
 
+def _as_bgr(image: np.ndarray | None) -> np.ndarray:
+    """把空图/灰度/四通道图归一为三通道 BGR，空图降级为 10x10 白图。"""
+    if image is None or not isinstance(image, np.ndarray) or image.size == 0:
+        return np.full((10, 10, 3), 255, dtype=np.uint8)
+    if image.ndim == 2:
+        return cv2.cvtColor(image, cv2.COLOR_GRAY2BGR)
+    if image.ndim == 3 and image.shape[2] == 1:
+        return cv2.cvtColor(image[:, :, 0], cv2.COLOR_GRAY2BGR)
+    if image.ndim == 3 and image.shape[2] == 4:
+        return cv2.cvtColor(image, cv2.COLOR_BGRA2BGR)
+    if image.ndim == 3 and image.shape[2] == 3:
+        return image
+    return np.full((10, 10, 3), 255, dtype=np.uint8)
+
+
 def order_points(points: np.ndarray) -> np.ndarray:
     """把任意顺序的四个点整理为 左上、右上、右下、左下。"""
     rect = np.zeros((4, 2), dtype=np.float32)
@@ -41,6 +56,9 @@ def order_points(points: np.ndarray) -> np.ndarray:
 
 def detect_document_quad(image: np.ndarray, min_area_ratio: float = 0.3) -> np.ndarray | None:
     """检测画面中的纸张四边形；失败返回 None，由调用方决定是否跳过矫正。"""
+    if image is None or not isinstance(image, np.ndarray) or image.size == 0:
+        return None
+    image = _as_bgr(image)
     gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
     blurred = cv2.GaussianBlur(gray, (5, 5), 0)
     edges = cv2.Canny(blurred, 50, 150)
@@ -122,6 +140,7 @@ def preprocess(image: np.ndarray, do_warp: bool = True) -> PreprocessResult:
 
     processed 供本地分析（不含遮盖），masked 供外呼 API（含遮盖）。
     """
+    image = _as_bgr(image)
     raw_height, raw_width = image.shape[:2]
     quad = detect_document_quad(image) if do_warp else None
     warped = quad is not None

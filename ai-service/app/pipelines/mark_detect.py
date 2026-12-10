@@ -66,10 +66,6 @@ def _classify(component_pixels: np.ndarray, contour: np.ndarray) -> str:
         return MARK_NONE
     fill_ratio = pixel_count / float(w * h)
 
-    # 红圈：轮廓接近圆且实际红色像素填充率低（空心）
-    if circularity >= 0.55 and fill_ratio < 0.35:
-        return MARK_HALF
-
     # 按 2x2 象限统计红色像素分布：红叉四象限均衡，红勾偏向左下与右上
     half_h, half_w = component_pixels.shape[0] // 2, component_pixels.shape[1] // 2
     quadrants = [
@@ -82,6 +78,17 @@ def _classify(component_pixels: np.ndarray, contour: np.ndarray) -> str:
     if total == 0:
         return MARK_NONE
     shares = [q / total for q in quadrants]
+
+    # 红圈：中心空心、四象限均衡、外框近方形；兼容预处理后细环断裂的场景
+    center_empty = component_pixels[half_h, half_w] == 0
+    if (fill_ratio < 0.35 and center_empty and min(shares) >= 0.12
+            and 0.7 <= w / h <= 1.4):
+        return MARK_HALF
+
+    # 光滑圆环：轮廓接近圆且实际红色像素填充率低（空心）
+    if circularity >= 0.55 and fill_ratio < 0.35:
+        return MARK_HALF
+
     if min(shares) >= 0.10:
         return MARK_WRONG
     return MARK_CORRECT
@@ -99,6 +106,12 @@ def detect_red_marks(
     """
     if not boxes:
         return []
+
+    if image is None or not isinstance(image, np.ndarray) or image.size == 0:
+        return [MarkResult(q.qid, MARK_NONE, 0) for q in boxes]
+
+    if image.ndim == 2:
+        image = cv2.cvtColor(image, cv2.COLOR_GRAY2BGR)
 
     if not is_color_image(image):
         return [MarkResult(q.qid, MARK_NONE, 0) for q in boxes]

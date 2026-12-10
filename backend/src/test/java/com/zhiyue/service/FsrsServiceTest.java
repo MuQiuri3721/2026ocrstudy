@@ -13,6 +13,7 @@ import org.springframework.test.context.ActiveProfiles;
 import java.time.LocalDateTime;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @SpringBootTest
@@ -73,6 +74,40 @@ class FsrsServiceTest {
         assertEquals("RELEARNING", result.state());
         assertEquals(1, result.lapses());
         assertEquals(2, result.reps());
+    }
+
+    @Test
+    void twentyEasyRatingsStayBounded() {
+        ReviewItemView last = null;
+        for (int index = 0; index < 20; index++) {
+            last = fsrsService.rate(itemId, 4);
+        }
+
+        assertNotNull(last);
+        assertEquals(20, last.reps());
+        assertTrue(Double.isFinite(last.stability()));
+        assertTrue(last.stability() >= 0.5 && last.stability() <= 36500.0);
+        assertTrue(Double.isFinite(last.difficulty()));
+        assertTrue(last.difficulty() >= 1 && last.difficulty() <= 10);
+        assertTrue(last.dueAt().isAfter(LocalDateTime.now().plusDays(30000)));
+    }
+
+    @Test
+    void twentyAgainRatingsStayBounded() {
+        ReviewItemView last = null;
+        for (int index = 0; index < 20; index++) {
+            last = fsrsService.rate(itemId, 1);
+        }
+
+        assertNotNull(last);
+        assertEquals(20, last.reps());
+        assertEquals(19, last.lapses());
+        assertEquals("RELEARNING", last.state());
+        assertTrue(Double.isFinite(last.stability()));
+        assertTrue(last.stability() >= 0.5 && last.stability() <= 36500.0);
+        assertTrue(Double.isFinite(last.difficulty()));
+        assertTrue(last.difficulty() >= 1 && last.difficulty() <= 10);
+        assertTrue(last.dueAt().isAfter(LocalDateTime.now()));
     }
 
     @Test

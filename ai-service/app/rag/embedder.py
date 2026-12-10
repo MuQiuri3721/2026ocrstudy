@@ -8,6 +8,7 @@ import numpy as np
 
 DEFAULT_DIM = 2048
 ONNX_DIM = 384
+ONNX_MAX_TOKENS = 512
 
 
 class Embedder(Protocol):
@@ -55,6 +56,7 @@ class OnnxEmbedder:
         self.dim = dim
         self._session = ort.InferenceSession(str(model_path), providers=["CPUExecutionProvider"])
         self._tokenizer = Tokenizer.from_file(str(tokenizer_path))
+        self._tokenizer.enable_truncation(max_length=ONNX_MAX_TOKENS)
         self._input_names = {item.name for item in self._session.get_inputs()}
 
     def encode(self, texts: list[str]) -> np.ndarray:

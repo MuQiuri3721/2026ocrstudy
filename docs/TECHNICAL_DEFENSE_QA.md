@@ -1,0 +1,142 @@
+# 知阅启思 · 答辩技术问答白皮书
+
+> 面向软件创新大赛专家评委的 15 个深度问答。
+> 数据截止：2026-12-10 03:05（所有数字均来自本仓库脚本实跑，可复现）。
+> 当前自动化基线：后端 57 项、AI 服务 70 项，合计 127 项测试全绿。
+
+## Q1. 为什么采用 Java SpringBoot + Python FastAPI 跨进程 HTTP + HMAC，而不是同进程或 JNI？
+
+**结论：** 让两套生态各自做擅长的事，再用最小契约边界耦合。
+
+- Java 侧承担鉴权、事务、租户隔离与 8 态任务编排，入口见 `zhiyue-qisi/backend/src/main/java/com/zhiyue/controller/TaskController.java`；Python 侧承担 OpenCV、PDF 渲染、FAISS 与 LLM 调用，入口见 `zhiyue-qisi/ai-service/app/api/internal.py`。
+- 跨语言只保留 HTTP 一条通道：Java 投递任务在 `backend/src/main/java/com/zhiyue/service/AiClient.java`，Python 回调同一套 HMAC 契约，算法在 `ai-service/app/core/security.py`：`X-Sign = HMAC-SHA256(timestamp + "\n" + raw_body, INTERNAL_SIGN_SECRET)`，时间窗 ±300 秒，并透传 `X-Trace-Id`。
+- Java 使用 `SimpleClientHttpRequestFactory`（HTTP/1.1）与 `ByteArrayResource` 保留原始字节，避免 JDK HttpClient 的 h2c 升级导致 FastAPI 拒收请求体；该问题已在 T014 实跑中暴露并修复。
+- 实测：`python ai-service/scripts/e2e_cross_service.py` 14/14 PASS，任务 `T20261210034808969` 从登录、上传、HMAC 投递、回调到 SUCCEEDED 全程打通，终态落库 3 道题、红笔回传 wrong/correct/half、错题自动入复习队列（2→4）、手动一键入队幂等（totalDue=5）、3 条真实 `CHK-` 引用、Markdown 2996 字节（报告 `zhiyue-qisi/docs/E2E_CROSS_SERVICE_REPORT.md`）。
+- Celery 真实队列验证：`--mode celery` 14/14 PASS，Redis worker 实收 `run_vision` 任务并在 19.41s 内回调 SUCCEEDED（任务 `T20261210034843162`，报告 `docs/E2E_CELERY_MODE_REPORT.md`）。
+- 代价边界：多一次本机 HTTP 跳转（毫秒级），因此任务链设计为异步状态机，前端不阻塞等待 Python。
+
+## Q2. 为什么选用 MariaDB Connector/J 与 pypdfium2，而不是 MySQL Connector/J 与 PyMuPDF？
+
+**结论：** 规避 GPL / AGPL 传染性许可，保证商业交付可控。
+
+- MySQL Connector/J 为 GPLv2；项目改用 MariaDB Connector/J（LGPL-2.1），依赖声明在 `zhiyue-qisi/backend/pom.xml`，驱动与 URL 配置在 `backend/src/main/resources/application.yml`。
+- PyMuPDF 为 AGPL-3.0；PDF 渲染改用 pypdfium2（Apache-2.0 / BSD-3-Clause），文本层用 pypdf，实现在 `ai-service/app/pipelines/pdf_loader.py`。
+- 合规证据：`python ai-service/scripts/collect_licenses.py` 归档 17 个组件到 `zhiyue-qisi/docs/licenses/`，`INDEX.md` 明确登记 MariaDB、PDFBox、pypdfium2 等许可证；未引入 GPL-3.0 与 AGPL-3.0。
+- 唯一需要署名的是 CC BY-NC 4.0 的 `cn-math-taxonomy` 知识点体系（比赛阶段合规使用，商业交付前替换自建语料），已在许可证索引中登记。
+
+## Q3. 8 GB 单机 Lite 部署如何控制内存？
+
+**结论：** 每个组件都设置硬上限，且不把大模型搬进本机。
+
+- MySQL：`--innodb-buffer-pool-size=128M`、`--performance-schema=OFF`；Redis：`--maxmemory 256mb --maxmemory-policy allkeys-lru`；Celery worker：`-c 1 --pool=solo`，单任务串行，避免多进程复制模型内存。配置见 `zhiyue-qisi/deploy/docker-compose.lite.yml`。
+- 检索侧使用 FAISS `IndexFlatIP`，1626 张卡片 × 2048 维 float32，`data/knowledge/index/vectors.npy` 实测 13,320,320 字节（约 12.7 MiB），常驻内存很小。
+- OCR 与 LLM 通过外部 API 或离线 mock 接入（`ai-service/app/pipelines/ocr_adapter.py`、`ai-service/app/llm/client.py`），不在 8 GB 机器上加载 7B 级本地模型；ONNX bge-small 仅在显式提供模型文件时启用，并已将 tokenizer 截断到 512 token。
+- 演示模式进一步退化为 H2 内存库 + 单进程 FastAPI（`INLINE_EXEC_MODE=true`），无需 Redis 与 MySQL，见 `zhiyue-qisi/docs/DEMO_SCRIPT.md` 方式 A。
+
+## Q4. 三层防幻觉引用校验如何把引用越界率从 4.55% 降到 0%？
+
+**结论：** 规则闭合、语义支撑、失败拒答，三层缺一不可。
+
+- 第一层 `ai-service/app/llm/citation_guard.py`：校验每条 claim 引用的 `chunk_code` 必须属于本次真实召回集合，伪造 ID 直接判违规。
+- 第二层 `ai-service/app/llm/guard.py::semantic_support`：用本地 embedding 计算 claim 与所引原文余弦相似度，低于 0.45 判定弱支撑。
+- 第三层 `analyze_with_guard`：失败重试一次，二次仍失败则拒答，不向学生输出不可信结论。
+- 实测（`zhiyue-qisi/docs/EVAL_REPORT.md` 第二、三章，60 题基准集）：基线引用违规率 4.55%，开启双校验后 0.00%；拒答率 9.09%，与对抗样本占比一致；Top-3 知识点召回 97.73%，Top-5 100%。
+- 交叉验证：跨语言 E2E 中 3 道题全部落库 `claimsJson` 与真实 `CHK-` 引用（cited=3/3），说明链路不是只写了状态。
+
+## Q5. 为什么掌握度与先修回溯用确定性公式 / BFS，而不是让 LLM 直接给分？
+
+**结论：** 分数必须可复现、可解释、可审计，LLM 只负责解释不负责算分。
+
+- 联想侧公式在 `ai-service/app/rag/mastery.py`：单次得分按难度权重 `d∈{0.8,1.0,1.2}` 加权；首次用贝叶斯先验平滑 `(score·Δe + 1.0×0.5)/(Δe+1.0)`，之后用 `0.3×score + 0.7×previous` 指数融合；证据量 ≥2 才标记 `sufficient`。
+- 后端人工校对后的重算在 `backend/src/main/java/com/zhiyue/service/QuestionService.java::recalculateMastery`，与上述公式同源，并写入 `mastery_snapshot`（before/after/exam_score/task_id）。
+- 先修回溯在 `ai-service/app/rag/prerequisite.py::trace_root_causes`：按先修图 BFS，阈值 0.65、最大深度 3，结果稳定可复现。
+- 测试证据：`MasteryOverviewTest`、`ReviewEnqueueAndRecalcTest`；后者实测 wrong 0/6 被人工改为 correct 后，原掌握度 0.800 → 0.860，证据 5.00 → 6.00，并新增一条快照。
+
+## Q6. 学生页眉 PII 脱敏与 EXIF 剥离的边界在哪里？
+
+**结论：** 进入外部 OCR/VLM 前必须脱敏；原图仅本地留档用于复核。
+
+- 页眉/密封线遮盖在 `ai-service/app/pipelines/preprocess.py::mask_pii`：默认遮盖顶部 8% 与右侧 3%，返回 `processed`（本地分析用）与 `masked`（外呼 API 用）两份图。
+- 实测：T015 的 10 份合成试卷中，页眉与密封线区域 72,140 个暗色像素 100% 被遮盖（`docs/EVAL_REPORT.md` 第四章）。
+- EXIF 剥离在 `backend/src/main/java/com/zhiyue/service/StorageService.java`：所有图片经 ImageIO 重编码；同时按 Orientation 旋正，避免手机竖拍图变横。E2E 上传带伪造 `EXIF_FAKE_MARKER` 的 PNG，落盘后标记消失且仍为合法 PNG（5473 字节）。
+- 边界说明：上传原图仍保存在本地上传目录，供教师复核与重新解析；生产交付需按学校数据保留策略配置定期清理与访问审计，这是当前演示版的已知边界，不对外宣称“全链路匿名化”。
+
+## Q7. MyBatis-Plus 11 表白名单租户隔离是怎么做的？
+
+**结论：** SQL 层强制注入 `user_id`，不依赖每个开发者手写 where 条件。
+
+- 11 张用户业务表在 `backend/src/main/java/com/zhiyue/config/MybatisPlusConfig.java` 的 `TENANT_TABLES` 中显式登记：file_record、parse_task、doc_page、question、question_kp、analysis_result、question_analysis、variant_question、mastery、mastery_snapshot、review_item。
+- `TenantLineInnerInterceptor` 从 `UserContext` 取当前 userId，自动追加 `user_id = ?`；`sys_user`、`knowledge_point` 等公共表通过 `ignoreTable` 排除。
+- 内部回调、定时任务等无用户上下文场景通过 `UserContext.ignoreTenant(...)` 显式逃生，调用点必须自行保证条件正确；本次回调落库使用 JdbcTemplate 并显式传入任务归属 userId。
+- 测试证据：`TenantIsolationTest`、`SecurityAndResilienceTest`；跨用户读取/修改题目、任务、复习条目均返回 404，不泄露“存在但无权”的信息。
+
+## Q8. FSRS 复习算法如何保证长周期数值稳定？
+
+**结论：** 上下界 + 非有限值防御 + 到期时间封顶。
+
+- `backend/src/main/java/com/zhiyue/service/FsrsService.java` 定义 `MIN_STABILITY=0.5`、`MAX_STABILITY_DAYS=36500`（100 年）、difficulty 限制在 [1,10]，并对 `Double.isFinite` 做兜底。
+- 若不做上限，连续 Easy 会使 stability 按 3 倍指数增长，20 次即约 8×10^9 天，`due_at` 会超出 MySQL DATETIME 的 9999 年上限；封顶后最长 100 年，既符合学习科学预期，也保证数据库可写。
+- 测试证据：`FsrsServiceTest` 新增连续 20 次 Easy 与 20 次 Again 用例，断言 stability 有界、difficulty∈[1,10]、dueAt 合法、无 NaN/溢出；`review_item` 列类型 DECIMAL(8,3)/DECIMAL(6,3) 与之匹配。
+- 产品边界：当前是 FSRS 思想的轻量确定性实现，不是完整 FSRS-5 参数拟合；优势是可解释、可测试，后续可在不改变接口的前提下替换参数模型。
+
+## Q9. 人工校对如何留存 original_* 并触发掌握度重算？
+
+**结论：** 首改即冻结原始 OCR 结果，之后只更新当前值；分数或批改变化触发同事务重算。
+
+- `QuestionService.update`：首次 PATCH 时若 `original_stem` / `original_answer` 为空，先写入原始 OCR 文本，再更新 `stem` / `answer_text`，后续编辑不再覆盖原值。
+- 只改 `markType` 未传 score 时，按 correct=满分、half=半分、wrong=0 推导当前得分，避免“改正了批改但分数没动”的不一致。
+- 任一变化都会重算该题关联知识点：更新 `mastery` 并插入一条 `mastery_snapshot`，供 `/api/mastery/trend` 实时反映校对结果。
+- 测试证据：`ReviewEnqueueAndRecalcTest.markTypeCorrectionRecalculatesMasteryAndWritesSnapshot` 实测 0.800→0.860、快照 before/after/exam_score 全部正确；契约同步在 `zhiyue-qisi/docs/openapi.yaml` 的 `PATCH /api/questions/{id}`。
+
+## Q10. 现场断网答辩的兜底方案是什么？
+
+**结论：** 一条命令退回全本地 H2 + mock 适配器，不依赖任何外部 API。
+
+- `zhiyue-qisi/docs/DEMO_SCRIPT.md` 方式 A：`SPRING_PROFILES_ACTIVE=demo` 启动，H2 内存库自动加载 `schema-demo-h2.sql` 与 `deploy/seed_demo.sql`，账号 `demo/demo1234`。
+- `OCR_PROVIDER=mock_demo` 时 `MockDemoAdapter` 返回 3 道演示题；`LLM_API_KEY` 为空时 `LlmClient` 自动走离线 mock；`INLINE_EXEC_MODE=true` 时 FastAPI 不依赖 Redis，直接后台线程跑编排并回调 Java。
+- 实测：T014/T018 的 `e2e_cross_service.py` 在 18000/18080 临时端口完整跑通，无外网访问；终态 3 题、红笔 wrong/correct/half、复习队列 2→4、Markdown 2996 字节。
+- 运维兜底：提前准备演示录屏与接口截图；Docker 镜像需联网拉取，若现场无网则使用方式 A，不依赖容器。该边界已写入 `docs/RELEASE_CHECKLIST.md`。
+
+## Q11. 8 态任务状态机与幂等回调如何防止重复与乱序？
+
+**结论：** 状态秩比较 + retryCount + 数据库唯一键 + 事务内幂等 upsert，四道闸门。
+
+- `backend/src/main/java/com/zhiyue/service/TaskStatusMachine.java` 定义 CREATED/QUEUED/PARSING/RETRIEVING/GENERATING/SUCCEEDED/FAILED/PARTIAL 与秩；回调在 `InternalCallbackController` 中先比较 `retryCount`，同轮次只允许状态秩前进，重复或回退返回 `applied=false`。
+- FAILED 会写 `task_dead_letter` 并保留 `X-Trace-Id`；成功/部分成功回调携带 `result` 时，`CallbackPersistenceService` 在 `@Transactional` 内对 `doc_page`、`question`、`question_kp`、`analysis_result`、`question_analysis`、`variant_question` 做“先查后插/更新”，错题按 `(user_id, question_id)` 幂等入 `review_item`。
+- 持久化在状态更新之前执行：若落库失败，回调返回 400 且任务状态尚未推进，Python 重试不会被“已完成”去重误伤。
+- 测试证据：`CallbackIdempotencyTest`（重复/前进/死信/坏签名）+ `CallbackResultPersistenceTest`（PARTIAL→SUCCEEDED→重复终态，题目/引用/变式/复习条目计数始终不变）。
+
+## Q12. 50 页 PDF 上限与多页切片如何验证？
+
+**结论：** 上传层硬限制 + 渲染层页码范围 + 端到端切片回归三处同时验证。
+
+- 上传层 `StorageService`：`MAX_PAGES=50`，PDFBox 读取页数，超限删除临时文件并返回 HTTP 400；`PdfMultiPageUploadTest` 实测 3 页 PDF 返回 `pageCount=3` 且 `mime=application/pdf`，51 页 PDF 被 400 拒绝且不落 `file_record`。
+- 渲染层 `ai-service/app/pipelines/pdf_loader.py`：pypdfium2 渲染、pypdf 提取文本层，`parse_page_range` 支持 `1-3,5` 形式。
+- 批量回归 `ai-service/scripts/eval_multipage_pdf.py`：3 份 PDF（2/3/4 页）共 9 页，pypdf 与 pypdfium2 页数解析 100%，`1-2`/`2-3` 共 6 次切片页码序列 100% 正确，逐页双栏切分与红笔识别均 100%，含解码与预处理的单页平均耗时 165.11 ms（`docs/EVAL_REPORT.md` 第五章）。
+
+## Q13. FAISS 亚毫秒召回是如何实现的，实测多少？
+
+**结论：** 小规模知识库用精确内积索引，稳定且无需调参。
+
+- `ai-service/scripts/build_index.py` 将 1626 张卡片编码为 2048 维归一化向量，写入 `data/knowledge/index/faiss.index` 与 `vectors.npy`；检索用 `IndexFlatIP`，余弦相似度即内积，无近似误差。
+- 实测 `python ai-service/scripts/bench_faiss.py --rounds 200`：INDEX_P50=0.2989 ms，INDEX_P95=0.7697 ms，索引文件约 12.7 MiB。
+- 降级策略：无 ONNX 模型时使用确定性字符 n-gram 哈希向量（2048 维），保证离线测试与演示可复现；ONNX bge-small 提供时自动切换，tokenizer 截断 512。
+- 扩展边界：`IndexFlatIP` 适合万级以内知识点；若扩展到百万级题库需换 IVF/HNSW，但当前 271 个知识点、1626 张卡片不构成瓶颈。
+
+## Q14. 任务幂等键为什么必须包含 page_range 与 pipeline_version？
+
+**结论：** 同一文件的不同页码范围、不同解析管线版本是不同业务请求，不能互相复用。
+
+- `TaskService.create` 的幂等键为 `sha256(file.sha256 : userId : subject : pageRange : pipelineVersion)`，并对同一键做分段锁 + 查重，见 `backend/src/main/java/com/zhiyue/service/TaskService.java`。
+- 只含文件哈希会导致“先解析 1-3 页、再想解析 4-6 页”被误判为重复任务；只含文件+页码则管线升级后无法重建结果。
+- 失败任务不参与幂等复用（查询时排除 FAILED），允许用户重试；重试/重分析走独立入口并沿用同一状态机。
+- 测试证据：`TaskFlowMockMvcTest` 覆盖创建、上传魔数校验、重试守卫与越权读取；幂等键本身由 `TaskService.create` 的分段锁 + 查重实现，回调侧幂等由 `CallbackIdempotencyTest` 与 `CallbackResultPersistenceTest` 覆盖。
+
+## Q15. 开源合规与代码卫生如何持续保障？
+
+**结论：** 脚本化审计 + 测试门禁 + 文档登记，三项都在仓库里可复跑。
+
+- 许可证：`python ai-service/scripts/collect_licenses.py` 归档 17 个组件到 `docs/licenses/`；`INDEX.md` 逐项登记版本与协议；明确未引入 GPL-3.0 / AGPL-3.0。
+- 卫生：`python ai-service/scripts/audit_hygiene.py` 当前扫描 187 个文件，待办标记 0、修复标记 0、硬编码密钥 0；敏感配置全部走环境变量，`.env.example` 只有占位符。
+- 回归：`mvn -f zhiyue-qisi/backend/pom.xml test` 20 个测试类 57 项全绿；`python -m pytest ai-service/tests/ -q` 70 项全绿；合计 127 项，无失败。
+- 部署：`docker compose -f deploy/docker-compose.yml config --quiet` 与 lite 版均通过。已知边界：本机 Docker 守护进程未启动，镜像构建与容器运行未实测；前端由总指挥独立验收，不在本白皮书范围。

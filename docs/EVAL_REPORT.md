@@ -33,7 +33,7 @@
 
 ## 四、多形态合成试卷批量视觉回归
 
-> 生成时间：2026-12-10T02:33:09
+> 生成时间：2026-12-10T03:46:24
 > 样本包：`data/samples/papers/`（10 份合成试卷，含 manifest 真值标注）
 > 复现命令：`python ai-service/scripts/generate_sample_papers.py && python ai-service/scripts/run_vision_batch_eval.py`
 
@@ -45,26 +45,54 @@
 | 单双栏分类准确率 | 100.00% | 12 页 |
 | 红笔批改识别准确率 | 100.00% | 50 题 |
 | 黑白卷降级率 | 100.00% | 4 题 |
-| 单页平均耗时 | 165.71 ms | 12 页 |
+| 单页平均耗时 | 195.33 ms | 12 页 |
 
 ### 分样本明细
 
 | 样本 | 文件 | 页数 | 版式判定 | 红笔命中 | 单页耗时 |
 |---|---|---|---|---|---|
-| P01 | `P01_single_clear.png` | 1 | single_column | 4/4 | 277.27 ms |
-| P02 | `P02_double_standard.png` | 1 | double_column | 6/6 | 142.8 ms |
-| P03 | `P03_perspective_tilt.png` | 1 | single_column | 4/4 | 175.71 ms |
-| P04 | `P04_vignette_lighting.png` | 1 | single_column | 4/4 | 146.54 ms |
-| P05 | `P05_header_seal_line.png` | 1 | single_column | 4/4 | 121.89 ms |
-| P06 | `P06_red_stamp.png` | 1 | single_column | 4/4 | 140.33 ms |
-| P07 | `P07_bw_scan.png` | 1 | single_column | - | 146.78 ms |
-| P08 | `P08_red_marks_mix.png` | 1 | single_column | 4/4 | 158.21 ms |
-| P09 | `P09_multipage.pdf` | 3 | single_column | 14/14 | 159.47 ms |
-| P10 | `P10_stress_combo.png` | 1 | double_column | 6/6 | 200.63 ms |
+| P01 | `P01_single_clear.png` | 1 | single_column | 4/4 | 317.64 ms |
+| P02 | `P02_double_standard.png` | 1 | double_column | 6/6 | 177.14 ms |
+| P03 | `P03_perspective_tilt.png` | 1 | single_column | 4/4 | 210.36 ms |
+| P04 | `P04_vignette_lighting.png` | 1 | single_column | 4/4 | 152.37 ms |
+| P05 | `P05_header_seal_line.png` | 1 | single_column | 4/4 | 181.97 ms |
+| P06 | `P06_red_stamp.png` | 1 | single_column | 4/4 | 208.49 ms |
+| P07 | `P07_bw_scan.png` | 1 | single_column | - | 187.39 ms |
+| P08 | `P08_red_marks_mix.png` | 1 | single_column | 4/4 | 251.83 ms |
+| P09 | `P09_multipage.pdf` | 3 | single_column | 14/14 | 151.22 ms |
+| P10 | `P10_stress_combo.png` | 1 | double_column | 6/6 | 203.15 ms |
 
 ### 结论
 
-- 10 份样本共 12 页全部完成预处理、版式切分与红笔检测，单页平均耗时 165.71 ms。
+- 10 份样本共 12 页全部完成预处理、版式切分与红笔检测，单页平均耗时 195.33 ms。
 - 单双栏分类准确率 100.00%，黑白扫描卷红笔降级率 100.00%。
 - 透视样本矫正稳定率 100.00%；暗角样本光照块均值标准差由 29.92 降至 6.8。
 - 页眉与密封线区域 72140 个暗色像素全部被遮盖，覆盖率 100.00%。
+
+## 五、多页 PDF 切片与渲染回归
+
+> 生成时间：2026-12-10T03:46:27
+> 样本包：`data/samples/pdfs/`（3 份多页 PDF，含 manifest 真值标注）
+> 复现命令：`python ai-service/scripts/eval_multipage_pdf.py`
+
+| 指标 | 实测值 | 样本量 |
+|---|---|---|
+| PDF 页数解析准确率（pypdf + pypdfium2） | 100.00% | 3 份 |
+| pageRange 切片准确率 | 100.00% | 6 次切片 |
+| 逐页双栏切分准确率 | 100.00% | 9 页 |
+| 逐页红笔识别准确率 | 100.00% | 46 题 |
+| 单页平均耗时（120 dpi 渲染 + 预处理） | 165.11 ms | 9 页 |
+
+### 分文档明细
+
+| 文档 | 页数 | 页数解析 | pageRange | 版式命中 | 红笔命中 | 单页耗时 |
+|---|---|---|---|---|---|---|
+| `M01_two_page_single.pdf` | 2 | PASS | 2/2 | 2/2 | 8/8 | 199.86 ms |
+| `M02_three_page_double.pdf` | 3 | PASS | 2/2 | 3/3 | 18/18 | 140.0 ms |
+| `M03_four_page_mixed.pdf` | 4 | PASS | 2/2 | 4/4 | 20/20 | 166.57 ms |
+
+### 结论
+
+- pypdf 与 pypdfium2 对 3 份 PDF 的页数解析全部一致，pageRange `1-2`/`2-3` 切片页码序列全部正确。
+- 9 页逐页渲染后双栏切分准确率 100.00%，红笔识别准确率 100.00%。
+- 包含 PDF 解码与预处理的单页平均耗时 165.11 ms，满足 50 页上限内的演示处理需求。

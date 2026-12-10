@@ -33,18 +33,19 @@ def _write_status(task_no: str, **fields) -> None:
     client.set(key, json.dumps(data, ensure_ascii=False), ex=7 * 24 * 3600)
 
 
-def _notify(payload: dict, status: str, stage: str, progress: int, error_msg: str | None = None) -> None:
-    post_callback(
-        {
-            "taskNo": payload.get("taskNo"),
-            "status": status,
-            "stage": stage,
-            "progress": progress,
-            "retryCount": payload.get("retryCount", 0),
-            "errorMsg": error_msg,
-        },
-        trace_id=payload.get("traceId"),
-    )
+def _notify(payload: dict, status: str, stage: str, progress: int,
+            error_msg: str | None = None, result: dict | None = None) -> None:
+    body = {
+        "taskNo": payload.get("taskNo"),
+        "status": status,
+        "stage": stage,
+        "progress": progress,
+        "retryCount": payload.get("retryCount", 0),
+        "errorMsg": error_msg,
+    }
+    if result is not None:
+        body["result"] = result
+    post_callback(body, trace_id=payload.get("traceId"))
 
 
 def _emit(payload: dict):
@@ -67,7 +68,7 @@ def run_vision(self, payload: dict) -> dict:
         progress = 100 if final == "SUCCEEDED" else 90
         _write_status(task_no, status=final, stage=final, progress=progress,
                       layout=result.get("layout"), questions=result.get("questions"))
-        _notify(payload, final, final, progress)
+        _notify(payload, final, final, progress, result=result.get("result"))
         logger.info("vision pipeline done: %s status=%s", task_no, final)
         return {"taskNo": task_no, "status": final, "refused": result.get("refused", 0)}
     except Exception as exc:  # pragma: no cover - 运行期兜底
@@ -85,7 +86,7 @@ def run_agent(self, payload: dict) -> dict:
         final = "SUCCEEDED" if result.get("refused", 0) == 0 else "PARTIAL"
         _write_status(task_no, status=final, stage=final, progress=100,
                       layout=result.get("layout"), questions=result.get("questions"))
-        _notify(payload, final, final, 100)
+        _notify(payload, final, final, 100, result=result.get("result"))
         logger.info("agent pipeline done: %s status=%s", task_no, final)
         return {"taskNo": task_no, "status": final, "refused": result.get("refused", 0)}
     except Exception as exc:  # pragma: no cover

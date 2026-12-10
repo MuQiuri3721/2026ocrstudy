@@ -38,7 +38,8 @@ def _run_inline(payload: dict, trace_id: str) -> None:
         _INLINE_STATUS[task_no] = {"taskNo": task_no, "status": final, "stage": final, "progress": 100}
         post_callback(
             {"taskNo": task_no, "status": final, "stage": final, "progress": 100,
-             "retryCount": payload.get("retryCount", 0), "errorMsg": None},
+             "retryCount": payload.get("retryCount", 0), "errorMsg": None,
+             "result": result.get("result")},
             trace_id=trace_id,
         )
     except Exception as exc:

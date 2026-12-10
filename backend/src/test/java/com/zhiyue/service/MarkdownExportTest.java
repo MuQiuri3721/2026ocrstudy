@@ -67,6 +67,26 @@ class MarkdownExportTest {
     }
 
     @Test
+    void emptyTaskExportsWithoutNullPointer() {
+        jdbcTemplate.update("""
+                INSERT INTO parse_task
+                (task_no, trace_id, user_id, file_id, subject, page_range, status, stage,
+                 progress, retry_count, idempotent_key, pipeline_version, deleted)
+                VALUES ('T-MD-EMPTY', 'tr-md-empty', 1, 2, 'math_high', '1', 'SUCCEEDED', 'SUCCEEDED',
+                        100, 0, 'key-md-empty', 'v1', 0)
+                """);
+        long taskId = jdbcTemplate.queryForObject(
+                "SELECT id FROM parse_task WHERE task_no='T-MD-EMPTY'", Long.class);
+
+        String markdown = resultService.exportMarkdown(taskId);
+
+        assertTrue(markdown.contains("# 知阅启思 · 研学报告"));
+        assertTrue(markdown.contains("## 一、题目与批改"));
+        assertTrue(markdown.contains("## 二、变式练习"));
+        assertTrue(markdown.contains("## 三、关联知识卡片"));
+    }
+
+    @Test
     void markdownContainsAllSections() {
         long taskId = jdbcTemplate.queryForObject("SELECT id FROM parse_task WHERE task_no='T-MD-1'", Long.class);
         String markdown = resultService.exportMarkdown(taskId);

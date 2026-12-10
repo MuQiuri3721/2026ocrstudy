@@ -12,6 +12,13 @@ import numpy as np
 from app.core.config import settings
 from app.llm.client import LlmClient
 from app.llm.guard import analyze_with_guard
+from app.pipelines.mark_detect import (
+    MARK_CORRECT,
+    MARK_HALF,
+    MARK_WRONG,
+    QuestionBox,
+    detect_red_marks,
+)
 from app.pipelines.ocr_adapter import PaperParserAdapter, get_adapter
 from app.pipelines.preprocess import preprocess
 from app.pipelines.structure import TextLine, analyze_page
@@ -36,7 +43,7 @@ class OfflinePipeline:
 
         notify("PARSING", 20)
         image = self._load_image(payload.get("filePath", ""))
-        preprocess(image, do_warp=False)
+        pre = preprocess(image, do_warp=False)
 
         parsed = self.adapter.parse(payload.get("filePath", ""))
         lines = [
@@ -44,9 +51,19 @@ class OfflinePipeline:
             for block in parsed.blocks
         ]
         page = analyze_page(lines, page_width=image.shape[1])
+        boxes = [
+            QuestionBox(question["qid"], *[int(value) for value in question["bbox"]])
+            for question in page["questions"]
+        ]
+        detections = {item.qid: item.mark for item in detect_red_marks(pre.processed, boxes)}
 
         notify("RETRIEVING", 55)
         analyses = []
+        questions_out = []
+        analyses_out = []
+        variants_out = []
+        covered_kps: set[str] = set()
+        weak_points: list[str] = []
         refused = 0
         for question in page["questions"]:
             retrievals = self.index.search(question["text"], top_k=5)
@@ -65,14 +82,86 @@ class OfflinePipeline:
                     "payload": outcome.payload,
                 }
             )
+            questions_out.append(
+                {
+                    "qid": question["qid"],
+                    "pageNo": 1,
+                    "bbox": question["bbox"],
+                    "bboxCoord": "processed",
+                    "stem": question["text"],
+                    "answerText": None,
+                    "markType": _mark_type(detections.get(question["qid"])),
+                    "score": _mark_score(detections.get(question["qid"])),
+                    "fullScore": 6,
+                    "ocrConfidence": question["confidence"],
+                    "kpCodes": [kp_code] if kp_code else [],
+                }
+            )
+            result_payload = outcome.payload or {}
+            analyses_out.append(
+                {
+                    "qid": question["qid"],
+                    "errorType": result_payload.get("error_type"),
+                    "claims": result_payload.get("analysis") or [],
+                    "citations": result_payload.get("citations") or [],
+                    "rootCauseChain": [],
+                    "minSupportSim": round(outcome.min_support_sim, 4),
+                    "isRefused": outcome.is_refused,
+                }
+            )
+            if kp_code:
+                covered_kps.add(kp_code)
+                if (outcome.is_refused or outcome.min_support_sim < 0.45) and kp_code not in weak_points:
+                    weak_points.append(kp_code)
+            for variant in result_payload.get("variants") or []:
+                variants_out.append(
+                    {
+                        "qid": question["qid"],
+                        "kpCode": kp_code,
+                        "difficulty": variant.get("difficulty", 1.0),
+                        "stem": variant.get("stem", ""),
+                        "answer": variant.get("answer", ""),
+                        "explanation": variant.get("explanation", ""),
+                    }
+                )
 
         notify("GENERATING", 80)
+        page_width, page_height = pre.raw_size
+        processed_width, processed_height = pre.processed_size
+        confidences = [q["confidence"] for q in page["questions"]]
+        summary = (
+            f"本次识别 {len(questions_out)} 道题，拒答 {refused} 道，"
+            f"覆盖知识点 {len(covered_kps)} 个。"
+        )
+        result_payload = {
+            "pages": [
+                {
+                    "pageNo": 1,
+                    "rawImagePath": payload.get("filePath", ""),
+                    "processedImagePath": None,
+                    "layout": page["layout"],
+                    "rawWidth": page_width,
+                    "rawHeight": page_height,
+                    "processedWidth": processed_width,
+                    "processedHeight": processed_height,
+                    "avgConfidence": round(sum(confidences) / len(confidences), 3) if confidences else None,
+                }
+            ],
+            "questions": questions_out,
+            "analyses": analyses_out,
+            "variants": variants_out,
+            "summary": summary,
+            "weakPoints": weak_points,
+            "model": "mock" if getattr(self.llm, "mock", True) else getattr(self.llm, "model", "unknown"),
+            "promptVer": "v1",
+        }
         return {
             "layout": page["layout"],
             "questions": page["questions"],
             "analyses": analyses,
             "refused": refused,
             "status": "SUCCEEDED" if refused < max(1, len(analyses)) else "PARTIAL",
+            "result": result_payload,
         }
 
     def _load_image(self, file_path: str) -> np.ndarray:
@@ -80,10 +169,25 @@ class OfflinePipeline:
         if candidate and not candidate.is_absolute():
             candidate = self.data_dir / file_path
         if candidate and candidate.exists():
-            image = cv2.imread(str(candidate))
+            data = np.fromfile(str(candidate), dtype=np.uint8)
+            image = cv2.imdecode(data, cv2.IMREAD_COLOR)
             if image is not None:
                 return image
         return np.full((1400, 1000, 3), 255, dtype=np.uint8)
+
+
+def _mark_type(mark: str | None) -> str:
+    return {MARK_WRONG: "wrong", MARK_CORRECT: "correct", MARK_HALF: "half"}.get(mark, "none")
+
+
+def _mark_score(mark: str | None, full_score: int = 6) -> int:
+    if mark == MARK_WRONG:
+        return 0
+    if mark == MARK_HALF:
+        return full_score // 2
+    if mark == MARK_CORRECT:
+        return full_score
+    return 0
 
 
 def _build_default() -> OfflinePipeline:

@@ -1,9 +1,12 @@
 package com.zhiyue.controller;
 
 import com.zhiyue.common.ApiResponse;
+import com.zhiyue.dto.EnqueueReviewRequest;
 import com.zhiyue.dto.RateRequest;
+import com.zhiyue.dto.ReviewEnqueueResponse;
 import com.zhiyue.dto.ReviewItemView;
 import com.zhiyue.service.FsrsService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -26,6 +29,11 @@ public class ReviewController {
     @GetMapping("/today")
     public ApiResponse<List<ReviewItemView>> today() {
         return ApiResponse.ok(fsrsService.today());
+    }
+
+    @PostMapping("/enqueue")
+    public ApiResponse<ReviewEnqueueResponse> enqueue(@Valid @RequestBody EnqueueReviewRequest request) {
+        return ApiResponse.ok(fsrsService.enqueue(request.questionId()));
     }
 
     @PostMapping("/{id}/rate")

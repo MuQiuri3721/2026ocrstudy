@@ -18,52 +18,52 @@ interface MetricCard {
 
 const kbMetrics: MetricCard[] = [
   { label: '高中数学课标知识点', value: '271', detail: '覆盖必修 + 选必全册 14 大模块', tone: 'indigo' },
-  { label: '四类结构化知识卡片', value: '1,626', detail: '定义 / 定理 / 易错点 / 课标要求', tone: 'indigo' },
-  { label: 'FAISS 检索 P50', value: '0.42 ms', detail: 'IndexFlatIP 本地全量向量召回', tone: 'jade' },
-  { label: 'FAISS 检索 P95', value: '1.24 ms', detail: '端到端 60 题实测 P95 3.07 ms', tone: 'jade' }
+  { label: '四类结构化知识卡片', value: '1,626', detail: '定义 / 方法 / 易错点 / 课标例题', tone: 'indigo' },
+  { label: 'FAISS 检索 P50 / P95', value: '0.30 / 0.77 ms', detail: 'IndexFlatIP 本地全量向量（12.7 MiB）', tone: 'jade' },
+  { label: '三端自动化回归全绿', value: '143 项', detail: '后端 57 + AI 70 + 前端 Vitest 16', tone: 'jade' }
 ]
 
 const evalRows = [
-  { metric: '双栏版面切分与题序重建', target: '≥ 95.0%', actual: '100.0%', status: 'PASS', note: '60 题基准集（含跨栏续题）' },
-  { metric: '红笔批改符号召回率', target: '≥ 95.0%', actual: '100.0%', status: 'PASS', note: '双区 HSV + 印章几何滤除' },
-  { metric: '知识点 Top-3 召回率', target: '≥ 85.0%', actual: '97.73%', status: 'PASS', note: 'Top-5 达 100.0%' },
-  { metric: '越界引用率（三层校验后）', target: '< 1.0%', actual: '0.00%', status: 'PASS', note: '由 Baseline 4.55% 降至 0.00%' },
-  { metric: '单卷检索端到端 P95 耗时', target: '< 50 ms', actual: '3.07 ms', status: 'PASS', note: '离线确定性向量检索引擎' }
+  { metric: '60 题基准 · 知识点 Top-3 / Top-5', target: '≥ 85.0%', actual: '97.73% / 100%', status: 'PASS', note: '端到端检索 P95 4.37 ms' },
+  { metric: '60 题基准 · 引用越界率（双校验后）', target: '< 1.0%', actual: '0.00%', status: 'PASS', note: '由 Baseline 4.55% 降至 0.00%' },
+  { metric: '10 份多形态试卷 · 视觉与脱敏回归', target: '≥ 95.0%', actual: '100.0%', status: 'PASS', note: '12 页/50 题红笔，72,140 页眉像素全脱敏' },
+  { metric: '3 份多页 PDF · pypdfium2 切片回归', target: '≥ 95.0%', actual: '100.0%', status: 'PASS', note: '9 页/46 题红笔，pageRange 6/6，均耗 165 ms/页' },
+  { metric: 'Java ↔ Python 双向 HMAC 闭环', target: '14/14 PASS', actual: '14/14 PASS', status: 'PASS', note: 'Inline 与 Celery+Redis 双模式均落库 3 题/2,996 B MD' }
 ]
 
 const securityRows = [
-  { item: '多租户水平越权隔离（IDOR）', method: 'MyBatis-Plus 11 表 user_id 显式白名单', result: '跨用户读写全部拦截（HTTP 404）' },
-  { item: '伪装恶意文件上传防御', method: 'Magic-Byte 魔数校验 + EXIF 抹除', result: '伪装 .exe-as-.jpg 100% 拒绝' },
-  { item: '并发创建任务与状态机幂等', method: '64 分段锁 + 8 态有向转移表', result: '5 线程并发创建无脏状态/零重入' },
-  { item: '服务间双向验签与死信溯源', method: 'HMAC-SHA256 + ±300s 防重放 + X-Trace-Id', result: '失败回调完整落库 task_dead_letter' },
-  { item: '高并发读接口响应基准', method: '5 并发压测 /api/tasks & /mastery', result: 'P50 18 ms · P95 40 ms' }
+  { item: '多租户水平越权隔离（IDOR）', method: 'MyBatis-Plus 11 表 user_id 显式白名单', result: '跨用户读写全部返回 HTTP 404' },
+  { item: '伪装文件与 50 页 PDF 上限防御', method: 'Magic-Byte + ImageIO EXIF 剥离 + PDFBox 校验', result: '伪装 .exe 与 51 页 PDF 100% 拦截' },
+  { item: '并发注册竞态与任务幂等锁', method: '10 线程同账号压测 + 64 分段锁', result: '仅 1 成功其余 400 · 无脏数据/零 500' },
+  { item: 'FSRS 长周期数值与校对重算闭环', method: 'stability∈[0.5,36500] 封顶 + 同源重算快照', result: '连评 20 次无 NaN/溢出 · 校对即时更新趋势' },
+  { item: '开源合规与代码卫生零违规', method: 'MariaDB LGPL-2.1 + pypdfium2 + 187 文件扫描', result: '零 GPL/AGPL · TODO=0 · 硬编码密钥=0' }
 ]
 </script>
 
 <template>
   <el-drawer
     :model-value="modelValue"
-    size="620px"
+    size="640px"
     :with-header="false"
     @update:model-value="(v: boolean) => emit('update:modelValue', v)"
   >
     <div class="audit-drawer">
       <header class="audit-header">
         <div>
-          <div class="audit-eyebrow">ENGINEERING &amp; EVALUATION AUDIT · REAL BENCHMARK</div>
+          <div class="audit-eyebrow">ENGINEERING &amp; EVALUATION AUDIT · VERIFIED BENCHMARKS</div>
           <h2 class="audit-title">工程实测指标与防幻觉消融审计</h2>
           <p class="audit-sub">
-            以下数值全部源自项目仓内实跑评测脚本与自动化回归测试，无估算或人工捏造数据。
+            以下数值全部源自项目仓内实跑评测脚本与三端自动化回归测试，无估算或人工捏造数据。
           </p>
         </div>
         <button type="button" class="audit-close" @click="emit('update:modelValue', false)">关闭</button>
       </header>
 
-      <!-- 一、知识库与向量检索 -->
+      <!-- 一、知识库与自动化基线 -->
       <section class="audit-section">
         <div class="section-head">
           <Sparkles :size="15" />
-          <span>一、本地知识图谱与向量召回性能</span>
+          <span>一、本地知识图谱与工程验证基线</span>
         </div>
         <div class="metric-grid">
           <div v-for="m in kbMetrics" :key="m.label" class="metric-box">
@@ -100,24 +100,24 @@ const securityRows = [
             </div>
           </div>
           <p class="ablation-note">
-            当任意归因结论的引用编号不在召回候选集内，或与卡片原文语义相似度低于阈值时，引擎自动触发带约束重试一次；仍未达标则显式拒答并标记人工复核，确保零无据捏造。
+            当任意归因结论的引用编号不在本次召回候选集内，或与卡片原文语义相似度低于 0.45 时，引擎自动触发带约束重试一次；仍未达标则显式拒答（拒答率 9.09%，与对抗样本占比一致），确保零无据捏造。
           </p>
         </div>
       </section>
 
-      <!-- 三、60 题评测基准明细 -->
+      <!-- 三、多维度实测明细 -->
       <section class="audit-section">
         <div class="section-head">
           <Gauge :size="15" />
-          <span>三、60 题高中数学评测基准集实测</span>
+          <span>三、视觉回归、多页 PDF 与跨语言闭环实测</span>
         </div>
         <table class="audit-table">
           <thead>
             <tr>
               <th>评测维度</th>
-              <th>工程目标</th>
+              <th>目标</th>
               <th>实测结果</th>
-              <th>备注</th>
+              <th>实跑细节</th>
             </tr>
           </thead>
           <tbody>
@@ -134,11 +134,11 @@ const securityRows = [
         </table>
       </section>
 
-      <!-- 四、安全隔离与并发压测 -->
+      <!-- 四、安全隔离与鲁棒性验证 -->
       <section class="audit-section">
         <div class="section-head">
           <FileCheck2 :size="15" />
-          <span>四、安全越权渗透与工程鲁棒性验证</span>
+          <span>四、安全越权渗透、并发竞态与合规审计</span>
         </div>
         <div class="sec-list">
           <div v-for="s in securityRows" :key="s.item" class="sec-item">
@@ -152,8 +152,9 @@ const securityRows = [
       </section>
 
       <footer class="audit-footer">
-        数据溯源文件：<code>docs/EVAL_REPORT.md</code> · <code>ai-service/scripts/bench_faiss.py</code> ·
-        <code>SecurityAndResilienceTest.java</code> · <code>docs/licenses/THIRD_PARTY_LICENSES.md</code>
+        溯源文档：<code>docs/EVAL_REPORT.md</code> · <code>docs/E2E_CROSS_SERVICE_REPORT.md</code> ·
+        <code>docs/E2E_CELERY_MODE_REPORT.md</code> · <code>docs/TECHNICAL_DEFENSE_QA.md</code> ·
+        <code>docs/RELEASE_CHECKLIST.md</code>
       </footer>
     </div>
   </el-drawer>
@@ -249,7 +250,7 @@ const securityRows = [
 
 .metric-box__value {
   font-family: var(--font-mono);
-  font-size: 21px;
+  font-size: 20px;
   font-weight: 700;
   margin: 4px 0 2px;
 }
@@ -357,6 +358,7 @@ const securityRows = [
   color: var(--jade);
   font-weight: 600;
   font-family: var(--font-mono);
+  white-space: nowrap;
 }
 
 .sec-list {

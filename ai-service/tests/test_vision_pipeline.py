@@ -125,6 +125,26 @@ class TestMarkDetect:
 
         assert results[0].mark == MARK_NONE
 
+    def test_preprocessed_thin_circle_is_half(self):
+        image = np.full((1000, 800, 3), 255, dtype=np.uint8)
+        cv2.line(image, (760, 128), (804, 172), (0, 0, 255), 6)
+        cv2.line(image, (804, 128), (760, 172), (0, 0, 255), 6)
+        cv2.polylines(image, [np.array([[756, 350], [776, 370], [806, 322]], np.int32)],
+                      False, (0, 0, 255), 6)
+        cv2.circle(image, (784, 550), 24, (0, 0, 255), 4)
+        processed = preprocess(image).processed
+        boxes = [
+            QuestionBox("Q1", 80, 120, 900, 180),
+            QuestionBox("Q2", 80, 320, 900, 380),
+            QuestionBox("Q3", 80, 520, 900, 580),
+        ]
+
+        results = {item.qid: item.mark for item in detect_red_marks(processed, boxes)}
+
+        assert results["Q1"] == MARK_WRONG
+        assert results["Q2"] == MARK_CORRECT
+        assert results["Q3"] == MARK_HALF
+
 
 class TestOcrAdapter:
     def test_confidence_routing_thresholds(self):

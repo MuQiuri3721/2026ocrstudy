@@ -1,12 +1,17 @@
 package com.zhiyue.service;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.zhiyue.common.BizException;
 import com.zhiyue.common.UserContext;
+import com.zhiyue.dto.ReviewEnqueueResponse;
 import com.zhiyue.dto.ReviewItemView;
+import com.zhiyue.entity.Question;
 import com.zhiyue.entity.ReviewItem;
+import com.zhiyue.mapper.QuestionMapper;
 import com.zhiyue.mapper.ReviewItemMapper;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
@@ -20,13 +25,20 @@ public class FsrsService {
 
     private static final int MIN_DIFFICULTY = 1;
     private static final int MAX_DIFFICULTY = 10;
+    private static final double MIN_STABILITY = 0.5;
+    private static final double MAX_STABILITY_DAYS = 36500.0;
 
     private final ReviewItemMapper reviewItemMapper;
+    private final QuestionMapper questionMapper;
     private final JdbcTemplate jdbcTemplate;
     private final ObjectMapper objectMapper;
 
-    public FsrsService(ReviewItemMapper reviewItemMapper, JdbcTemplate jdbcTemplate, ObjectMapper objectMapper) {
+    public FsrsService(ReviewItemMapper reviewItemMapper,
+                       QuestionMapper questionMapper,
+                       JdbcTemplate jdbcTemplate,
+                       ObjectMapper objectMapper) {
         this.reviewItemMapper = reviewItemMapper;
+        this.questionMapper = questionMapper;
         this.jdbcTemplate = jdbcTemplate;
         this.objectMapper = objectMapper;
     }
@@ -59,6 +71,45 @@ public class FsrsService {
                 row.get("claims_json") == null ? null : String.valueOf(row.get("claims_json")),
                 parseCitations(row.get("citations_json") == null ? null : String.valueOf(row.get("citations_json")))
         )).toList();
+    }
+
+    public ReviewEnqueueResponse enqueue(Long questionId) {
+        if (questionId == null) {
+            throw new BizException("questionId 不能为空");
+        }
+        Question question = questionMapper.selectById(questionId);
+        if (question == null) {
+            throw new BizException(404, "题目不存在");
+        }
+
+        ReviewItem item = reviewItemMapper.selectOne(new LambdaQueryWrapper<ReviewItem>()
+                .eq(ReviewItem::getQuestionId, questionId));
+        boolean added = false;
+        if (item == null) {
+            item = new ReviewItem();
+            item.setUserId(UserContext.getUserId());
+            item.setQuestionId(questionId);
+            item.setState("NEW");
+            item.setStability(java.math.BigDecimal.valueOf(1.0));
+            item.setDifficulty(java.math.BigDecimal.valueOf(5.0));
+            item.setDueAt(LocalDateTime.now());
+            item.setReps(0);
+            item.setLapses(0);
+            try {
+                reviewItemMapper.insert(item);
+                added = true;
+            } catch (DataIntegrityViolationException ex) {
+                item = reviewItemMapper.selectOne(new LambdaQueryWrapper<ReviewItem>()
+                        .eq(ReviewItem::getQuestionId, questionId));
+                if (item == null) {
+                    throw ex;
+                }
+            }
+        }
+
+        Long totalDue = reviewItemMapper.selectCount(new LambdaQueryWrapper<ReviewItem>()
+                .le(ReviewItem::getDueAt, LocalDateTime.now()));
+        return new ReviewEnqueueResponse(added, totalDue == null ? 0 : totalDue.intValue(), toView(item));
     }
 
     public ReviewItemView rate(Long itemId, Integer rating) {
@@ -111,6 +162,10 @@ public class FsrsService {
         }
 
         difficulty = Math.min(MAX_DIFFICULTY, Math.max(MIN_DIFFICULTY, difficulty));
+        if (!Double.isFinite(stability)) {
+            stability = MIN_STABILITY;
+        }
+        stability = Math.min(MAX_STABILITY_DAYS, Math.max(MIN_STABILITY, stability));
         LocalDateTime now = LocalDateTime.now();
         LocalDateTime dueAt = now.plusDays(Math.max(1L, Math.round(stability)));
 
@@ -124,14 +179,17 @@ public class FsrsService {
         item.setLapses(lapses);
         reviewItemMapper.updateById(item);
 
-        Long userId = UserContext.getUserId();
+        return toView(item);
+    }
+
+    private ReviewItemView toView(ReviewItem item) {
         List<Map<String, Object>> questions = jdbcTemplate.queryForList("""
                 SELECT qid, stem, answer_text FROM question WHERE id = ?
                 """, item.getQuestionId());
         List<Map<String, Object>> analysis = jdbcTemplate.queryForList("""
                 SELECT error_type, claims_json, citations_json FROM question_analysis
                 WHERE question_id = ? AND user_id = ? LIMIT 1
-                """, item.getQuestionId(), userId);
+                """, item.getQuestionId(), item.getUserId());
 
         String qid = questions.isEmpty() || questions.get(0).get("qid") == null
                 ? null : String.valueOf(questions.get(0).get("qid"));
@@ -147,7 +205,13 @@ public class FsrsService {
                 ? List.of() : parseCitations(String.valueOf(analysis.get(0).get("citations_json")));
 
         return new ReviewItemView(item.getId(), item.getQuestionId(), qid, stem, studentAnswer,
-                state, stability, difficulty, dueAt, reps, lapses, errorType, explanation, citations);
+                item.getState(),
+                item.getStability() == null ? null : item.getStability().doubleValue(),
+                item.getDifficulty() == null ? null : item.getDifficulty().doubleValue(),
+                item.getDueAt(),
+                item.getReps() == null ? 0 : item.getReps(),
+                item.getLapses() == null ? 0 : item.getLapses(),
+                errorType, explanation, citations);
     }
 
     private List<String> parseCitations(String json) {

@@ -10,6 +10,7 @@ import com.zhiyue.dto.UserProfile;
 import com.zhiyue.entity.SysUser;
 import com.zhiyue.mapper.SysUserMapper;
 import com.zhiyue.security.JwtService;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -77,7 +78,11 @@ public class AuthService {
         user.setEmail(request.email());
         user.setNickname(request.username());
         user.setStatus(1);
-        userMapper.insert(user);
+        try {
+            userMapper.insert(user);
+        } catch (DataIntegrityViolationException ex) {
+            throw duplicateAccount(request.username(), request.email());
+        }
 
         String token = jwtService.issue(user.getId(), user.getUsername());
         return new AuthResponse(token, user.getId(), user.getUsername(), user.getNickname());
@@ -126,5 +131,19 @@ public class AuthService {
             throw new BizException("邮箱验证码错误");
         }
         codeStore.delete(key);
+    }
+
+    private BizException duplicateAccount(String username, String email) {
+        Long nameCount = userMapper.selectCount(new LambdaQueryWrapper<SysUser>()
+                .eq(SysUser::getUsername, username));
+        if (nameCount != null && nameCount > 0) {
+            return new BizException("用户名已存在");
+        }
+        Long emailCount = userMapper.selectCount(new LambdaQueryWrapper<SysUser>()
+                .eq(SysUser::getEmail, email));
+        if (emailCount != null && emailCount > 0) {
+            return new BizException("邮箱已被注册");
+        }
+        return new BizException("账号已存在");
     }
 }

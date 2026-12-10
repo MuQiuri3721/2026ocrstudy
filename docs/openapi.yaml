@@ -280,6 +280,52 @@ paths:
         '404':
           description: 任务不存在
 
+  /internal/chat:
+    post:
+      tags: [internal]
+      summary: Java → Python 学科对话（HMAC）
+      parameters:
+        - in: header
+          name: X-Timestamp
+          required: true
+          schema: { type: string }
+        - in: header
+          name: X-Sign
+          required: true
+          schema: { type: string }
+        - in: header
+          name: X-Trace-Id
+          required: false
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [messages]
+              properties:
+                mode: { type: string, enum: [socratic, direct] }
+                subject: { type: string }
+                messages:
+                  type: array
+                  items:
+                    type: object
+                    required: [role, content]
+                    properties:
+                      role: { type: string, enum: [user, assistant] }
+                      content: { type: string }
+      responses:
+        '200':
+          description: 对话回复原始结构（检索 4 张知识卡并校验引用编号）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatReply'
+        '400': { description: messages 缺失 }
+        '401':
+          description: 签名不合法
+
   /internal/callback:
     post:
       tags: [internal]
@@ -944,6 +990,46 @@ paths:
                 $ref: '#/components/schemas/SocraticResponse'
         '404':
           description: 题目不存在或不属于当前用户
+
+  /api/chat:
+    post:
+      tags: [interactive]
+      summary: 学科 AI 对话（苏格拉底引导 / 直接讲解，无状态转发）
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [messages]
+              properties:
+                mode:
+                  type: string
+                  enum: [socratic, direct]
+                  default: direct
+                subject:
+                  type: string
+                  default: math_high
+                messages:
+                  type: array
+                  maxItems: 12
+                  items:
+                    type: object
+                    required: [role, content]
+                    properties:
+                      role: { type: string, enum: [user, assistant] }
+                      content: { type: string, maxLength: 2000 }
+      responses:
+        '200':
+          description: 一轮对话回复，含可回跳的知识卡编号
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatResponse'
+        '400': { description: messages 为空或没有有效对话内容 }
+        '401': { description: 未登录 }
+        '503': { description: AI 对话服务暂不可用 }
 
   /api/variants/{id}/practice:
     post:
@@ -1635,6 +1721,25 @@ components:
                         type: array
                         items: { type: string }
                       content: { type: string }
+
+    ChatReply:
+      type: object
+      properties:
+        reply: { type: string }
+        mode: { type: string, enum: [socratic, direct] }
+        citations:
+          type: array
+          items: { type: string }
+        model: { type: string }
+        grounded: { type: boolean }
+
+    ChatResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/ChatReply'
 
     SocraticResponse:
       allOf:

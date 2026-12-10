@@ -1,6 +1,6 @@
 # 知阅启思 · 最终全链路验收报告
 
-- 执行时间：2026-12-11T01:08:55
+- 执行时间：2026-12-11T02:50:55
 - 结论：PASS
 - 环境：SpringBoot `demo`（H2）+ FastAPI `INLINE_EXEC_MODE`
 - 复现命令：`python ai-service/scripts/final_acceptance.py`
@@ -21,17 +21,18 @@
 | Vault 五类目录与 Wikilink | PASS | files=15 links=66 |
 | Obsidian 批注反向导入与查询 | PASS | noteKeys=['02-错题原子卡/T-DEMO-004-Q1-虚拟内存.md'] |
 | 重新导出自动回填用户批注 | PASS | path=02-错题原子卡/T-DEMO-004-Q1-虚拟内存.md |
-| 本地增量同步首次落盘 | PASS | vault=E:\kaifa\软件创新大赛\zhiyue-qisi\backend\data\demo\obsidian-vaults\user-1\final-010926 created=15 |
+| 本地增量同步首次落盘 | PASS | vault=E:\kaifa\软件创新大赛\zhiyue-qisi\backend\data\demo\obsidian-vaults\user-1\final-025112 created=15 |
 | 二次同步保留用户批注 | PASS | preserved=12 |
 | 非法 vaultDirName 被拒绝 | PASS | http=400 |
 | 多轮苏格拉底持久化与轮次感知 | PASS | round=2 messages=4 |
 | 苏格拉底历史可重置 | PASS | deleted=4 |
+| 学科对话双模式与引用闭合 | PASS | direct=237字 socratic=134字 cites=1 model=offline-direct |
 | AI/本地变式真批改 | PASS | score=0 verdict=wrong |
-| 自适应薄弱攻坚组卷 | PASS | quizId=QUIZ-BB4B550B count=3 |
-| 完整试卷流水线终态落库 | PASS | taskNo=T20261211010928608 status=SUCCEEDED questions=3 cited=3 |
-| Markdown 研学报告导出 | PASS | bytes=6519 |
-| Anki .apkg ZIP + 真实 SQLite collection.anki2 | PASS | bytes=10974 notes=68 cards=68 |
-| 错题 PDF 复习卷可下载 | PASS | bytes=47424 |
+| 自适应薄弱攻坚组卷 | PASS | quizId=QUIZ-814A6EF9 count=3 |
+| 完整试卷流水线终态落库 | PASS | taskNo=T20261211025114146 status=SUCCEEDED questions=3 cited=3 |
+| Markdown 研学报告导出 | PASS | bytes=8623 |
+| Anki .apkg ZIP + 真实 SQLite collection.anki2 | PASS | bytes=12147 notes=77 cards=77 |
+| 错题 PDF 复习卷可下载 | PASS | bytes=48035 |
 | 多卷成长对比 + AI 考前冲刺教练 | PASS | exams=5 coachModel=deterministic_rule |
 | 90 天学习活跃度热力图 | PASS | cells=90 events=23 active=3 |
 
@@ -39,4 +40,5 @@
 
 - Wave 7 Anki 真实 SQLite 记忆卡包、A4 错题 PDF 复习卷、多卷成长对比、90 天热力图与 AI 考前冲刺教练均通过真实跨进程验收。
 - Wave 6 个人画像、Obsidian 双向同步、多轮苏格拉底、AI 变式真批改与自适应组卷均通过真实跨进程验收。
+- AI 学科对话「苏格拉底引导 / 直接讲解」双模式经 Java → Python HMAC 跨进程调用，回复与引用卡片均可回跳。
 - 多学科配置、五维画像、打卡、星图、Vault 导出、批注回流、自适应组卷与完整试卷流水线全部 PASS。

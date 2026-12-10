@@ -31,14 +31,14 @@
 | Wave 7 Anki / PDF | `StudyExportControllerTest` | 6/6 PASS：真实 SQLite `collection.anki2` 可 JDBC 查询、PDF 可 PDFBox 解析、含答案页数 ≥ 不含答案、跨用户隔离 |
 | Wave 7 成长对比 / 热力图 | `GrowthAnalyticsControllerTest` | 7/7 PASS：多卷时间排序、accuracyRate/已攻克/顽固盲点、90 天 cells、AI coach 命中与降级、跨用户隔离 |
 | Wave 7 AI 冲刺教练 | `test_growth_coach.py` | 6/6 PASS：HMAC 401、缺 exams 400、离线多情形、空历史、MockTransport、坏 JSON 降级 |
-| 最终全链路验收 | `python ai-service/scripts/final_acceptance.py` | **27/27 PASS**：24 学科配置、全量卡片回跳、知识点与先修图、Wave 6 全链路、Anki 68 notes/68 cards、PDF 47,424 bytes、5 份试卷成长对比、90 天热力图 23 events；报告 `docs/FINAL_ACCEPTANCE_REPORT.md` |
+| 最终全链路验收 | `python ai-service/scripts/final_acceptance.py` | **28/28 PASS**：24 学科配置、全量卡片回跳、知识点与先修图、Wave 6 全链路、学科对话双模式与引用闭合、Anki 77 notes/77 cards、PDF 48,035 bytes、5 份试卷成长对比、90 天热力图 23 events；报告 `docs/FINAL_ACCEPTANCE_REPORT.md` |
 | 前端浏览器真实登录 E2E | Vite `5173` + demo `8080` | 登录 demo/demo1234：看板显示 24 个知识包；`/task/4` 点击 `[CHK-0037]` 抽屉显示知识卡原文；`/profile` 五维雷达与 Obsidian 工作室渲染正常 |
-| 代码卫生 | `python scripts/audit_hygiene.py` | 扫描 243 文件，待办标记=0，修复标记=0，硬编码密钥=0 |
+| 代码卫生 | `python scripts/audit_hygiene.py` | 扫描 257 文件，待办标记=0，修复标记=0，硬编码密钥=0 |
 | Compose 校验 | `docker compose -f deploy/docker-compose.yml config --quiet` | 完整版与 lite 版均通过 |
 | Compose 镜像构建 | `docker compose -f deploy/docker-compose.yml build` | 4 个服务镜像（ai-api / ai-worker / backend / frontend）全部构建成功；backend 多阶段镜像使用 Maven 阿里云镜像源 + BuildKit 依赖缓存，约 89s 完成；ai-api 容器内 FAISS/BM25 冒烟通过 |
 | Docker 整栈运行 | `docker compose -f deploy/docker-compose.yml up -d` | 上一轮清空卷实测：7 容器 Up；MySQL/Redis healthy；`/api/health` UP；`/api/subjects` 7 学科（旧基线）；Anki 30 notes/30 cards、PDF 15,426 bytes、4 份试卷成长对比、90 天热力图 20 events 全部 200；本轮已挂载 03 全量知识脚本（24 科），待 Docker 引擎可用后复验 24 学科 |
 | 真实模型冒烟 | 一次性容器加载 `ai-service/.env` | qwen-plus 真实调用成功（model=qwen-plus）；RapidOCR 真实图片返回 provider=rapidocr/5 blocks；bge-small-zh-v1.5 ONNX（95.9 MB）随仓库与镜像交付，容器内 `OnnxEmbedder 512`、FAISS 常驻、`vectors (0,512)`、混合检索 Top3 0.86/0.82/0.81 实测通过；Hash 2048 仍为缺模型时的兜底 |
-| OpenAPI 契约 | YAML 解析统计 | 49 条路径 / 52 个操作 / 26 个 Schema（含 T031/T032/T033 全部 Wave 7 端点） |
+| OpenAPI 契约 | YAML 解析统计 | 51 条路径 / 54 个操作 / 28 个 Schema（含 T031/T032/T033 全部 Wave 7 端点与学科对话） |
 | 许可证归档 | `python scripts/collect_licenses.py` | 19 个组件（新增 sqlite-jdbc、ZXing Core，均 Apache-2.0），`docs/licenses/` 含 INDEX 与许可证文本 |
 
 ## 二、关键闭环实测
@@ -98,4 +98,4 @@
 
 ## 七、封版结论
 
-后端 97 项、AI 服务 127 项，合计 **224 项本次实测全绿**；前端 16 项沿用总指挥验收基线；物理与 408 跨进程 Inline HMAC 闭环各 **16/16 PASS**，Celery 队列闭环 14/14 PASS，全栈实时浏览器 E2E 已通过。Wave 6 的个人画像、Obsidian 双向同步、多轮苏格拉底、AI 变式真批改与自适应组卷均已纳入自动化回归，24 学科分片知识库、14 表租户隔离、零硬编码密钥与零告警卫生审计均已核验，具备演示录制与答辩条件。
+后端 97 项、AI 服务 134 项，合计 **231 项本次实测全绿**；前端 16 项沿用总指挥验收基线；物理与 408 跨进程 Inline HMAC 闭环各 **16/16 PASS**，Celery 队列闭环 14/14 PASS，全栈实时浏览器 E2E 已通过。Wave 6 的个人画像、Obsidian 双向同步、多轮苏格拉底、AI 变式真批改与自适应组卷均已纳入自动化回归，学科 AI 对话双模式与引用闭合纳入最终验收，24 学科分片知识库、14 表租户隔离、零硬编码密钥与零告警卫生审计均已核验，具备演示录制与答辩条件。

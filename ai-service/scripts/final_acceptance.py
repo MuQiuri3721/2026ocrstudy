@@ -167,6 +167,30 @@ def main() -> None:
               reset.status_code == 200 and len(history_after.get("messages", [])) == 0,
               f"deleted={reset.json()['data']['deleted']}")
 
+        chat_direct = post_data(client, "/api/chat", headers, {
+            "subject": "physics_high",
+            "mode": "direct",
+            "messages": [{"role": "user", "content": "带电粒子垂直进入匀强磁场后为什么做圆周运动？"}],
+        })
+        chat_socratic = post_data(client, "/api/chat", headers, {
+            "subject": "physics_high",
+            "mode": "socratic",
+            "messages": [{"role": "user", "content": "怎么判断洛伦兹力的方向？"}],
+        })
+        chat_cites = chat_direct.get("citations") or []
+        cite_ok = True
+        if chat_cites:
+            chunk = get_data(client, f"/api/chunks/{chat_cites[0]}", headers)
+            cite_ok = bool(chunk and chunk.get("content"))
+        check("学科对话双模式与引用闭合",
+              chat_direct.get("mode") == "direct"
+              and chat_socratic.get("mode") == "socratic"
+              and len(chat_direct.get("reply", "")) >= 20
+              and len(chat_socratic.get("reply", "")) >= 20 and cite_ok,
+              f"direct={len(chat_direct.get('reply', ''))}字 "
+              f"socratic={len(chat_socratic.get('reply', ''))}字 "
+              f"cites={len(chat_cites)} model={chat_direct.get('model')}")
+
         grading = post_data(client, "/api/variants/10/practice", headers,
                             {"userAnswer": "不会"})
         check("AI/本地变式真批改",
@@ -276,6 +300,7 @@ def main() -> None:
         "",
         "- Wave 7 Anki 真实 SQLite 记忆卡包、A4 错题 PDF 复习卷、多卷成长对比、90 天热力图与 AI 考前冲刺教练均通过真实跨进程验收。",
         "- Wave 6 个人画像、Obsidian 双向同步、多轮苏格拉底、AI 变式真批改与自适应组卷均通过真实跨进程验收。",
+        "- AI 学科对话「苏格拉底引导 / 直接讲解」双模式经 Java → Python HMAC 跨进程调用，回复与引用卡片均可回跳。",
         "- 多学科配置、五维画像、打卡、星图、Vault 导出、批注回流、自适应组卷与完整试卷流水线全部 PASS。",
         "",
     ])

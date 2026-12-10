@@ -270,6 +270,9 @@ onMounted(() => {
                   [{{ c }}] 查看知识卡
                 </button>
               </div>
+              <div v-else-if="m.role === 'assistant'" class="msg-nocite">
+                未命中知识卡 · 本条为通用引导
+              </div>
             </div>
 
             <div v-if="thinking" class="msg msg--assistant thinking">
@@ -321,9 +324,9 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   height: 100vh;
-  max-width: 1320px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 22px 30px 18px;
+  padding: 30px 34px 22px;
 }
 
 .chat-head {
@@ -332,7 +335,7 @@ onMounted(() => {
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
-  padding-bottom: 14px;
+  padding-bottom: 18px;
   border-bottom: 1px solid var(--border-hairline);
 }
 
@@ -577,6 +580,12 @@ onMounted(() => {
   flex-wrap: wrap;
   gap: 6px;
   margin-top: 8px;
+}
+
+.msg-nocite {
+  margin-top: 7px;
+  font-size: 10.5px;
+  color: var(--ink-subtle);
 }
 
 .cite-btn {

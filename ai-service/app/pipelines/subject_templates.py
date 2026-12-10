@@ -1,6 +1,10 @@
 """各学科离线演示题目模板（mock OCR 模式使用）。"""
 from __future__ import annotations
 
+import json
+from functools import lru_cache
+from pathlib import Path
+
 DEMO_QUESTIONS: dict[str, list[str]] = {
     "math_high": [
         "1. 已知函数 f(x)=x^2-4x+3，求单调递减区间。",
@@ -74,7 +78,32 @@ DEMO_BBOXES = (
 
 
 def demo_questions(subject: str | None) -> list[str]:
-    return DEMO_QUESTIONS.get(subject or "math_high", DEMO_QUESTIONS["math_high"])
+    code = subject or "math_high"
+    if code in DEMO_QUESTIONS:
+        return DEMO_QUESTIONS[code]
+    return _taxonomy_demo_questions(code)
+
+
+@lru_cache(maxsize=32)
+def _taxonomy_demo_questions(subject: str) -> list[str]:
+    """未内置模板的学科：直接取该学科前 3 个诊断题，避免回退成数学题。"""
+    taxonomy_path = (
+        Path(__file__).resolve().parents[3]
+        / "data" / "knowledge" / "subjects" / subject / "taxonomy.json"
+    )
+    try:
+        points = json.loads(taxonomy_path.read_text(encoding="utf-8")).get("points", [])
+    except (OSError, ValueError):
+        return ["1. 请按试卷题号作答，系统将自动识别并归因。"]
+    questions = []
+    for point in points:
+        diagnostic = point.get("diagnostic_question") or {}
+        question = str(diagnostic.get("question") or "").strip()
+        if question:
+            questions.append(f"{len(questions) + 1}. {question}")
+        if len(questions) >= 3:
+            break
+    return questions or ["1. 请按试卷题号作答，系统将自动识别并归因。"]
 
 
 def subject_label(subject: str | None) -> str:

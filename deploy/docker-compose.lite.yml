@@ -21,6 +21,7 @@ services:
       - mysql-data:/var/lib/mysql
       - ./init.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
       - ./seed_demo.sql:/docker-entrypoint-initdb.d/02-seed-demo.sql:ro
+      - ./seed_knowledge_full.sql:/docker-entrypoint-initdb.d/03-knowledge.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
       interval: 10s

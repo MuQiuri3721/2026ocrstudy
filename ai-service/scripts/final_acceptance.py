@@ -49,8 +49,20 @@ def main() -> None:
         check("demo 登录", login.status_code == 200 and bool(token), "username=demo")
 
         subjects = get_data(client, "/api/subjects", headers)
-        check("7 学科配置公开可用", len(subjects) == 7,
+        check("24 学科配置公开可用", len(subjects) == 24,
               f"codes={[item['code'] for item in subjects]}")
+
+        chunk = get_data(client, "/api/chunks/MATH_HIGH-1345", headers)
+        chunk_new = get_data(client, "/api/chunks/SCIENCE_PRIMARY-0001", headers)
+        check("全量知识卡片可回跳原文",
+              bool((chunk or {}).get("content")) and bool((chunk_new or {}).get("content")),
+              f"math={chunk.get('chunkCode')} science={chunk_new.get('chunkCode')}")
+        kp = get_data(client, "/api/kp/cnm_h252", headers)
+        graph = get_data(client, "/api/kp/cnm_h252/prerequisites", headers)
+        nodes = (graph or {}).get("nodes") or (graph or {}).get("points") or graph or []
+        check("全量知识点详情与先修图可查",
+              bool((kp or {}).get("name")) and len(nodes) > 0,
+              f"kp={kp.get('name')} nodes={len(nodes)}")
 
         profile = get_data(client, "/api/profile/overview?subject=cs_408", headers)
         insight = profile.get("insight") or {}

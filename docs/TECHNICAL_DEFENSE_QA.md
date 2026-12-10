@@ -2,8 +2,8 @@
 
 > 面向软件创新大赛专家评委的 24 个深度问答。
 > 数据截止：2026-12-10 18:58（所有数字均来自本仓库脚本实跑，可复现）。
-> 当前自动化基线：后端 95 项、AI 服务 124 项，合计 219 项测试全绿；覆盖率门禁 Java LINE 86.43% / BRANCH 35.45%、AI 87.94%；OpenAPI 49 条路径 / 52 个操作。
-> 平台定位：全学段·多学科通用课程文档智能研学平台（内置小学 / 初中 / 高中 / 大学 24 个学科包，4,327 知识点；演示库默认启用 7 科）。
+> 当前自动化基线：后端 95 项、AI 服务 127 项，合计 222 项测试全绿；覆盖率门禁 Java LINE 86.43% / BRANCH 35.45%、AI 87.97%；OpenAPI 49 条路径 / 52 个操作。
+> 平台定位：全学段·多学科通用课程文档智能研学平台（内置小学 / 初中 / 高中 / 大学 24 个学科包，4,327 知识点，演示库与知识图谱全量入库）。
 
 ## Q1. 为什么采用 Java SpringBoot + Python FastAPI 跨进程 HTTP + HMAC，而不是同进程或 JNI？
 
@@ -95,7 +95,7 @@
 **结论：** 一条命令退回全本地 H2 + mock 适配器，不依赖任何外部 API。
 
 - `zhiyue-qisi/docs/DEMO_SCRIPT.md` 方式 A：`SPRING_PROFILES_ACTIVE=demo` 启动，H2 内存库自动加载 `schema-demo-h2.sql` 与 `deploy/seed_demo.sql`，账号 `demo/demo1234`。
-- `OCR_PROVIDER=mock_demo` 时 Mock 适配器按 `payload.subject` 返回 7 学科各自的 3 道演示题；`LLM_API_KEY` 为空时 `LlmClient` 自动走离线 mock；`INLINE_EXEC_MODE=true` 时 FastAPI 不依赖 Redis，直接后台线程跑编排并回调 Java。
+- `OCR_PROVIDER=mock_demo` 时 Mock 适配器按 `payload.subject` 返回各学科各自的 3 道演示题（内置 7 科模板 + 其余 17 科从 taxonomy 诊断题自动提取）；`LLM_API_KEY` 为空时 `LlmClient` 自动走离线 mock；`INLINE_EXEC_MODE=true` 时 FastAPI 不依赖 Redis，直接后台线程跑编排并回调 Java。
 - 实测：T024 的 `e2e_cross_service.py --subject physics_high` 与 `--subject cs_408` 在 18000/18080 临时端口各 16/16 PASS，无外网访问；终态 3 题、红笔 wrong/correct/half、复习队列 2→4、Markdown 5,060 / 4,673 字节。
 - 运维兜底：提前准备演示录屏与接口截图；Docker 镜像需联网拉取，若现场无网则使用方式 A，不依赖容器。该边界已写入 `docs/RELEASE_CHECKLIST.md`。
 
@@ -140,8 +140,8 @@
 **结论：** 脚本化审计 + 测试门禁 + 文档登记，三项都在仓库里可复跑。
 
 - 许可证：`python ai-service/scripts/collect_licenses.py` 归档 17 个组件到 `docs/licenses/`；`INDEX.md` 逐项登记版本与协议；明确未引入 GPL-3.0 / AGPL-3.0。
-- 卫生：`python ai-service/scripts/audit_hygiene.py` 当前扫描 240 个文件，待办标记 0、修复标记 0、硬编码密钥 0；敏感配置全部走环境变量，`.env.example` 只有占位符。
-- 回归：`mvn -f zhiyue-qisi/backend/pom.xml test` 95 项全绿，JaCoCo LINE 86.43% / BRANCH 35.45% 通过 80% / 28% 门禁；`cd ai-service; python -m pytest -q` 124 项全绿，pytest-cov 87.94% 通过 85% 门禁；合计 219 项，无失败。
+- 卫生：`python ai-service/scripts/audit_hygiene.py` 当前扫描 241 个文件，待办标记 0、修复标记 0、硬编码密钥 0；敏感配置全部走环境变量，`.env.example` 只有占位符。
+- 回归：`mvn -f zhiyue-qisi/backend/pom.xml test` 95 项全绿，JaCoCo LINE 86.43% / BRANCH 35.45% 通过 80% / 28% 门禁；`cd ai-service; python -m pytest -q` 127 项全绿，pytest-cov 87.97% 通过 85% 门禁；合计 222 项，无失败。
 - 跨进程：物理与 408 的 Inline HMAC 闭环各 16/16 PASS，报告见 `docs/E2E_CROSS_SERVICE_REPORT.md`。
 - 部署：`docker compose -f deploy/docker-compose.yml config --quiet` 与 lite 版均通过；4 个镜像构建成功、7 容器整栈实测通过，AI 容器内 OnnxEmbedder 512 + FAISS 冒烟通过；前端由总指挥独立验收，不在本白皮书范围。
 
@@ -154,7 +154,7 @@
 - 编排层 `ai-service/app/pipelines/orchestrator.py`：读取 `payload.subject` 选择分片与学科演示题模板，提示词注入学科标签；三层引用校验、先修 BFS 与回调结构对所有学科完全复用，回调新增 `subject/subjectLabel`。
 - 配置层：`subject_config` 表与公开接口 `GET /api/subjects?stage=` 提供学科元数据；任务、掌握度、复习接口均支持 `?subject=` 过滤，创建任务时校验学科已启用。
 - 实测：24 包合计 4,327 知识点 / 25,962 卡片 / 6,200 先修边；单科 FAISS P95 最大 1.4601 ms；LRU 上限 3 时最坏常驻索引约 12.93 MB（`docs/EVAL_REPORT.md` 第六章）。测试覆盖 4 学科端到端编排与「加载 4 科后仅缓存 3 科」的 LRU 淘汰。
-- 扩展方式：`import_taxonomy.py --all-k12` 导入 K-12 全 11 科（24 包共 4,327 点），`generate_cards.py --multi-subject` 与 `build_index.py --multi-subject` 重建卡片与索引，无需改业务代码；演示库默认启用 7 科，执行 `deploy/seed_k12_subjects.sql` 可启用全量。
+- 扩展方式：`import_taxonomy.py --all-k12` 导入 K-12 全 11 科（24 包共 4,327 点），`generate_cards.py --multi-subject` 与 `build_index.py --multi-subject` 重建卡片与索引，无需改业务代码；`deploy/seed_knowledge_full.sql` 会把全部知识点、先修边与卡片同步入库。
 
 ## Q17. 跨学段 / 跨科目先修回溯如何实现？为什么不跨学科混检？
 
@@ -235,4 +235,4 @@
 - 真实 LLM 使用 JSON 模式与容错解析；提示词要求引用试卷数、正确率变化、已攻克考点名与掌握度、盲点错误次数，而不是泛泛鼓励。
 - 离线 `deterministic_rule` 会引用真实数据：如「3 份试卷正确率 0.0% → 50.0%，已攻克 2 个考点」「函数 40% → 78%（+38%）」「概率累计错 2 次」；并根据 `avgMasteryDelta` 给出提分区间与考前动作清单。
 - Java 侧 `AiClient.growthReport` 调用内部接口，`GrowthAnalyticsService` 在 `exam-comparison` 响应注入 `coachReport`；AI 不可用时 Java 本地确定性策略无缝接管，不影响接口可用性。
-- 测试证据：`test_growth_coach.py` 6/6（401、缺 exams 400、离线多情形、空历史、MockTransport、坏 JSON）；`GrowthAnalyticsControllerTest` 覆盖 AI 命中与降级两条路径；AI **124 项 / 87.94%**、后端 **95 项 / 86.43% 与 35.45%**，OpenAPI **49 路径 / 52 操作**。
+- 测试证据：`test_growth_coach.py` 6/6（401、缺 exams 400、离线多情形、空历史、MockTransport、坏 JSON）；`GrowthAnalyticsControllerTest` 覆盖 AI 命中与降级两条路径；AI **127 项 / 87.97%**、后端 **95 项 / 86.43% 与 35.45%**，OpenAPI **49 路径 / 52 操作**。

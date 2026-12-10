@@ -28,15 +28,8 @@ LOG_AI = CACHE / "e2e-ai.log"
 LOG_JAVA = CACHE / "e2e-java.log"
 LOG_WORKER = CACHE / "e2e-celery.log"
 
-SUBJECT_LABELS = {
-    "math_high": "高中数学",
-    "math_junior": "初中数学",
-    "physics_high": "高中物理",
-    "chemistry_high": "高中化学",
-    "english_high": "高中英语",
-    "chinese_high": "高中语文",
-    "cs_408": "计算机专业基础 408",
-}
+sys.path.insert(0, str(AI_DIR))
+from app.pipelines.subject_templates import SUBJECT_LABELS  # noqa: E402
 
 
 def subject_chunk_codes(subject: str) -> set[str]:

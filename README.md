@@ -13,8 +13,8 @@ zhiyue-qisi/
 ├─ frontend/            Vue 3 + Vite + TypeScript + Element Plus + ECharts + KaTeX + Vitest
 ├─ backend/             SpringBoot 3.2 + Spring Security + MyBatis-Plus（14 表 user_id 租户隔离）
 ├─ ai-service/          FastAPI + Celery（vision / agent 双队列，OpenCV + FAISS + 三层引用校验）
-├─ data/                7 学科分片（subjects/<code>/{taxonomy,chunks,index}）与 K-12 一键导入源
-├─ deploy/              MySQL 20 表 DDL（init.sql）、seed_demo.sql、Docker Compose（完整版 / 8GB Lite）、Nginx
+├─ data/                24 学科分片（subjects/<code>/{taxonomy,chunks,index}）与 K-12 全量导入源
+├─ deploy/              MySQL 20 表 DDL（init.sql）、seed_demo.sql、seed_knowledge_full.sql（全量知识图谱）、Docker Compose（完整版 / 8GB Lite）、Nginx
 └─ docs/                OpenAPI 3.0 契约、评测报告、3 分钟演示脚本、代码卫生审计与开源协议归档
 ```
 
@@ -106,6 +106,8 @@ $env:REDIS_HOST='localhost'
 # 手动初始化 MySQL 表结构（若非 Docker 首次挂载）
 # 必须指定 utf8mb4，否则中文会被客户端按 latin1 双重编码
 mysql --default-character-set=utf8mb4 -uroot -p < deploy/init.sql
+mysql --default-character-set=utf8mb4 -uroot -p zhiyue_qisi < deploy/seed_demo.sql
+mysql --default-character-set=utf8mb4 -uroot -p zhiyue_qisi < deploy/seed_knowledge_full.sql
 
 # Docker Compose 一键部署（完整版）
 # .env 必须放在仓库根目录（compose 通过 env_file: ../.env 读取）
@@ -176,9 +178,9 @@ docker compose -f docker-compose.lite.yml config --quiet
 - **防幻觉消融实验**：启用三层引用校验（检索阈值 + ID 闭合 + 语义支撑度校验，超限拒答）后，越界引用率由 Baseline `4.55%` 降至 `0.00%`。
 - **多学科跨进程闭环**：`physics_high` 与 `cs_408` 真实拉起 Java + Python，16/16 步 PASS；题目知识点与引用 chunk_code 全部归属对应学科分片，Markdown 导出 5,060 / 4,673 字节。
 - **安全与性能压测**：MyBatis-Plus 14 表 `user_id` 白名单隔离跨用户越权全部返回 `404`；伪装 `.exe` 改后缀 `.jpg` 文件 100% 拦截；5 线程并发创建严格幂等；并发读接口实测 `P50 11 ms` / `P95 19–24 ms`。
-- **最终全链路验收**：`scripts/final_acceptance.py` 真实拉起 Java demo + FastAPI，**25/25 项 PASS**（画像、打卡、星图、Vault 同步、批注回流、多轮苏格拉底、真批改、自适应组卷、完整试卷流水线、Anki `.apkg`、PDF 复习卷、多卷成长对比、90 天热力图、AI 冲刺教练），报告见 [docs/FINAL_ACCEPTANCE_REPORT.md](docs/FINAL_ACCEPTANCE_REPORT.md)；现有前端浏览器只读验收通过工作台 `/dashboard`、画像 `/profile`、复习 `/review`。
-- **测试基线**：后端 95 项、AI 服务 124 项，合计 **219 项全绿**；覆盖率门禁 Java JaCoCo **LINE 86.43% / BRANCH 35.45%**、AI pytest-cov **87.94%** 全部达标；代码卫生审计 **240 个文件**，待办标记、修复标记、硬编码密钥均为 0。
-- **Docker 整栈实测**：清空卷后 `docker compose up -d` 从零启动，7 容器 Up，MySQL/Redis healthy，`/api/health` UP，`/api/subjects` 7 学科；init + seed 自动创建 demo 账号并导入 4 份演示试卷；Anki 30 notes/30 cards、PDF 15,426 bytes、成长对比 1 已攻克/1 顽固盲点、90 天热力图 20 events 全部 200；真实 qwen-plus、qwen-vl-ocr 与 RapidOCR 冒烟通过（bge-small-zh-v1.5 ONNX 随镜像交付，容器内实测 OnnxEmbedder 512 维 + FAISS + 混合检索）。数据目录已含 24 个学科包，演示库默认启用 7 科；执行 `deploy/seed_k12_subjects.sql` 可一键启用全量 24 科。
+- **最终全链路验收**：`scripts/final_acceptance.py` 真实拉起 Java demo + FastAPI，**27/27 项 PASS**（24 学科配置、全量卡片回跳、知识点与先修图、画像、打卡、星图、Vault 同步、批注回流、多轮苏格拉底、真批改、自适应组卷、完整试卷流水线、Anki `.apkg`、PDF 复习卷、多卷成长对比、90 天热力图、AI 冲刺教练），报告见 [docs/FINAL_ACCEPTANCE_REPORT.md](docs/FINAL_ACCEPTANCE_REPORT.md)；现有前端浏览器只读验收通过工作台 `/dashboard`、画像 `/profile`、复习 `/review`。
+- **测试基线**：后端 95 项、AI 服务 127 项，合计 **222 项全绿**；覆盖率门禁 Java JaCoCo **LINE 86.43% / BRANCH 35.45%**、AI pytest-cov **87.97%** 全部达标；代码卫生审计 **241 个文件**，待办标记、修复标记、硬编码密钥均为 0。
+- **Docker 整栈**：上一轮清空卷实测 7 容器 Up、MySQL/Redis healthy、demo 账号与 4 份演示试卷、Anki/PDF/热力图全部 200；本轮已把 24 科 subject_config、4,327 知识点、6,269 先修边、25,962 卡片接入 `init + 02/03` 初始化脚本，并配置真实 qwen-plus / qwen-vl-ocr / rapidocr（Docker 引擎当前未启动，整栈 24 科复验待补）。
 
 ### Wave 6 深度创新闭环
 

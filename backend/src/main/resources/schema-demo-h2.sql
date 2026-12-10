@@ -118,7 +118,8 @@ CREATE TABLE IF NOT EXISTS kp_dependency (
   id BIGINT AUTO_INCREMENT PRIMARY KEY,
   prerequisite_id VARCHAR(32),
   topic_id VARCHAR(32),
-  edge_type VARCHAR(10)
+  edge_type VARCHAR(10),
+  UNIQUE (prerequisite_id, topic_id, edge_type)
 );
 
 CREATE TABLE IF NOT EXISTS question_kp (

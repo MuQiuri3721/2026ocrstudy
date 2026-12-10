@@ -9,11 +9,12 @@
 | 项目 | 命令 | 实测结果 |
 |---|---|---|
 | 后端单元与集成测试 | `mvn -f zhiyue-qisi/backend/pom.xml test` | 95 项，Failures 0，Errors 0；JaCoCo LINE 86.43% / BRANCH 35.45%（门禁 80% / 28%）；BUILD SUCCESS |
-| AI 服务测试 | `cd ai-service; python -m pytest tests/ -q` | 124 passed；pytest-cov 总覆盖率 87.94%（门禁 85%） |
+| AI 服务测试 | `cd ai-service; python -m pytest tests/ -q` | 127 passed；pytest-cov 总覆盖率 87.97%（门禁 85%） |
 | 检索增强与属性测试 | `cd ai-service; python -m pytest -q` | 新增 ONNX 接线/维度守卫 5 项、BM25 混合检索 7 项、Hypothesis 属性测试 5 项，全部通过 |
 | 前端单元测试与生产构建 | `npm test && npm run build`（`frontend/`） | 沿用总指挥验收基线：Vitest 4 文件 16/16 passed；`vue-tsc --noEmit && vite build` 0 错误（本单未改前端） |
 | 24 学科包知识点 | `python scripts/import_taxonomy.py --all-k12` | 24 包合计 4,327 知识点（K-12 全 11 科 × 学段 + 大学 408） |
 | 知识卡片规模 | `python scripts/generate_cards.py --multi-subject` | 25,962 条卡片，definition/criteria/context/method/pitfall/example 全覆盖 |
+| 全量知识入库 | `python scripts/export_knowledge_sql.py` | 4,327 知识点 / 6,269 先修边 / 25,962 卡片写入 6.65MB SQL，Docker 01/02/03 与 H2 demo 自动加载 |
 | 分片 FAISS 索引 | `python scripts/build_index.py --multi-subject` | 24 包全部 faiss=True，bge-small-zh-v1.5 ONNX 512 维，索引文件合计 50.71 MB |
 | 多学科召回延迟 | `python scripts/bench_faiss.py --multi-subject --report docs/EVAL_REPORT.md` | 每科 200 轮：FAISS P95 0.2053–1.4601 ms；混合检索 P95 11.57–18.70 ms（含在线编码），Recall@5 100%；LRU≤3 最坏常驻 12.93 MB |
 | 多学科语义改写 | `python scripts/eval_semantic_paraphrase.py --per-subject 10` | 千问生成 90 条无原词改写提问，覆盖 9 学科：Recall@5 78.89%，稳态 P95 13.08 ms；报告 `docs/SEMANTIC_EVAL_REPORT.md` |
@@ -29,12 +30,12 @@
 | Wave 7 Anki / PDF | `StudyExportControllerTest` | 6/6 PASS：真实 SQLite `collection.anki2` 可 JDBC 查询、PDF 可 PDFBox 解析、含答案页数 ≥ 不含答案、跨用户隔离 |
 | Wave 7 成长对比 / 热力图 | `GrowthAnalyticsControllerTest` | 7/7 PASS：多卷时间排序、accuracyRate/已攻克/顽固盲点、90 天 cells、AI coach 命中与降级、跨用户隔离 |
 | Wave 7 AI 冲刺教练 | `test_growth_coach.py` | 6/6 PASS：HMAC 401、缺 exams 400、离线多情形、空历史、MockTransport、坏 JSON 降级 |
-| 最终全链路验收 | `python ai-service/scripts/final_acceptance.py` | **25/25 PASS**：Wave 6 全链路 + Anki 38 notes/38 cards、PDF 47,426 bytes、5 份试卷成长对比、90 天热力图 23 events；报告 `docs/FINAL_ACCEPTANCE_REPORT.md` |
+| 最终全链路验收 | `python ai-service/scripts/final_acceptance.py` | **27/27 PASS**：24 学科配置、全量卡片回跳、知识点与先修图、Wave 6 全链路、Anki 68 notes/68 cards、PDF 47,424 bytes、5 份试卷成长对比、90 天热力图 23 events；报告 `docs/FINAL_ACCEPTANCE_REPORT.md` |
 | 前端浏览器只读 E2E | 现有 Vite `5173` + demo `8080` | `/dashboard` 工作台、`/profile` 个人画像与 Obsidian、`/review` FSRS 复习均 PASS，无崩溃 |
-| 代码卫生 | `python scripts/audit_hygiene.py` | 扫描 238 文件，待办标记=0，修复标记=0，硬编码密钥=0 |
+| 代码卫生 | `python scripts/audit_hygiene.py` | 扫描 241 文件，待办标记=0，修复标记=0，硬编码密钥=0 |
 | Compose 校验 | `docker compose -f deploy/docker-compose.yml config --quiet` | 完整版与 lite 版均通过 |
 | Compose 镜像构建 | `docker compose -f deploy/docker-compose.yml build` | 4 个服务镜像（ai-api / ai-worker / backend / frontend）全部构建成功；backend 多阶段镜像使用 Maven 阿里云镜像源 + BuildKit 依赖缓存，约 89s 完成；ai-api 容器内 FAISS/BM25 冒烟通过 |
-| Docker 整栈运行 | `docker compose -f deploy/docker-compose.yml up -d` | 清空卷后从零启动：7 容器 Up；MySQL/Redis healthy；`/api/health` UP；`/api/subjects` 7 学科；init + seed 自动创建 demo 账号；Anki 30 notes/30 cards、PDF 15,426 bytes、4 份试卷成长对比、90 天热力图 20 events 全部 200 |
+| Docker 整栈运行 | `docker compose -f deploy/docker-compose.yml up -d` | 上一轮清空卷实测：7 容器 Up；MySQL/Redis healthy；`/api/health` UP；`/api/subjects` 7 学科（旧基线）；Anki 30 notes/30 cards、PDF 15,426 bytes、4 份试卷成长对比、90 天热力图 20 events 全部 200；本轮已挂载 03 全量知识脚本（24 科），待 Docker 引擎可用后复验 24 学科 |
 | 真实模型冒烟 | 一次性容器加载 `ai-service/.env` | qwen-plus 真实调用成功（model=qwen-plus）；RapidOCR 真实图片返回 provider=rapidocr/5 blocks；bge-small-zh-v1.5 ONNX（95.9 MB）随仓库与镜像交付，容器内 `OnnxEmbedder 512`、FAISS 常驻、`vectors (0,512)`、混合检索 Top3 0.86/0.82/0.81 实测通过；Hash 2048 仍为缺模型时的兜底 |
 | OpenAPI 契约 | YAML 解析统计 | 49 条路径 / 52 个操作 / 26 个 Schema（含 T031/T032/T033 全部 Wave 7 端点） |
 | 许可证归档 | `python scripts/collect_licenses.py` | 19 个组件（新增 sqlite-jdbc、ZXing Core，均 Apache-2.0），`docs/licenses/` 含 INDEX 与许可证文本 |
@@ -88,7 +89,7 @@
 ## 六、已知边界
 
 1. demo 与离线评测使用 `mock_demo` OCR 适配器与本地 mock 大模型；真实 OCR / VLM / DeepSeek / qwen-plus 需在 `.env` 配置密钥后联调。
-2. 24 个学科包已全部预构建分片索引；演示库默认启用 7 科，执行 `deploy/seed_k12_subjects.sql` 可一键启用全量 24 科。
+2. 24 个学科包的分片索引、subject_config、知识点、先修边与引用卡片均已全量就绪。
 3. Docker 守护进程在本机未启动，镜像构建与容器运行未实测；Compose 配置已通过语法与依赖校验。
 4. 前端工作台（7 大视图 + 5 大核心组件 + 工程评测审计抽屉）由总指挥实现并验收：Vitest 16/16、TypeScript 零错误构建、实时全栈浏览器 E2E 通过。
 5. 手写潦草字迹仍依赖人工校对，不承诺全自动识别。
@@ -96,4 +97,4 @@
 
 ## 七、封版结论
 
-后端 26 个测试类 82 项、AI 服务 101 项，合计 **183 项本次实测全绿**；前端 16 项沿用总指挥验收基线；物理与 408 跨进程 Inline HMAC 闭环各 **16/16 PASS**，Celery 队列闭环 14/14 PASS，全栈实时浏览器 E2E 已通过。Wave 6 的个人画像、Obsidian 双向同步、多轮苏格拉底、AI 变式真批改与自适应组卷均已纳入自动化回归，7 学科分片知识库、14 表租户隔离、零硬编码密钥与零告警卫生审计均已核验，具备演示录制与答辩条件。
+后端 95 项、AI 服务 127 项，合计 **222 项本次实测全绿**；前端 16 项沿用总指挥验收基线；物理与 408 跨进程 Inline HMAC 闭环各 **16/16 PASS**，Celery 队列闭环 14/14 PASS，全栈实时浏览器 E2E 已通过。Wave 6 的个人画像、Obsidian 双向同步、多轮苏格拉底、AI 变式真批改与自适应组卷均已纳入自动化回归，24 学科分片知识库、14 表租户隔离、零硬编码密钥与零告警卫生审计均已核验，具备演示录制与答辩条件。

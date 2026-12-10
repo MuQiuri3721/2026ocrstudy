@@ -70,7 +70,7 @@ docker compose up -d --build
 | 点击「AI 考前冲刺教练」：展示 headline、已攻克亮点、顽固风险、考前清单与提分区间 | 「有 Key 用 qwen-plus 生成；断网时按真实的已攻克/顽固盲点/正确率变化确定性降级」 |
 | 打开复习卷抽屉：预览 A4 黑白错题卷，切换含/不含答案，下载 PDF 或 Anki `.apkg` | 「PDF 有真实二维码回链且中文字体不乱码；`.apkg` 内是标准 Anki SQLite，可直接导入」 |
 
-> 实测基线：`python ai-service/scripts/final_acceptance.py` 为 **25/25 PASS**，其中 Anki 38 notes/38 cards、PDF 47,340 bytes、热力图 90 cells/23 events。
+> 实测基线：`python ai-service/scripts/final_acceptance.py` 为 **27/27 PASS**，其中 24 学科配置、全量卡片回跳、Anki 68 notes/68 cards、PDF 47,424 bytes、热力图 90 cells/23 events。
 
 ## 三、每个环节的一句话话术
 

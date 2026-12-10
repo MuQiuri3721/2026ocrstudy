@@ -8,6 +8,7 @@ from app.llm.client import LlmClient
 from app.llm.prompts import build_user_prompt
 from app.pipelines.ocr_adapter import MockDemoAdapter
 from app.pipelines.orchestrator import OfflinePipeline
+from app.pipelines.subject_templates import SUBJECT_LABELS, demo_questions, subject_label
 from app.rag.embedder import Embedder, HashingEmbedder, OnnxEmbedder
 from app.rag.retriever import MultiSubjectRetriever
 
@@ -100,3 +101,34 @@ class TestMultiSubjectPipeline:
         assert retriever.cached_subjects() == ["physics_high", "cs_408", "english_high"]
         assert retriever.load_count == 4
         assert retriever.limit == 3
+
+
+class TestSubjectRegistryIntegration:
+    def test_every_pack_has_label(self):
+        registry = json.loads((SUBJECTS / "registry.json").read_text(encoding="utf-8"))
+        codes = {entry["code"] for entry in registry["subjects"]}
+        assert codes <= set(SUBJECT_LABELS)
+        assert subject_label("science_primary") == "小学科学"
+
+    def test_unknown_subject_uses_its_own_taxonomy_questions(self):
+        questions = demo_questions("science_primary")
+        assert len(questions) == 3
+        assert questions[0].startswith("1.")
+        assert "植物" in "".join(questions) or "科学" in "".join(questions)
+        assert demo_questions("math_high")[0].startswith("1. 已知函数")
+
+    def test_offline_pipeline_supports_new_k12_subject(self, tmp_path):
+        result = _pipeline(tmp_path, _retriever()).run(
+            {"taskNo": "T-science-primary", "filePath": "missing.jpg",
+             "subject": "science_primary"}
+        )
+        payload = result["result"]
+        assert result["status"] == "SUCCEEDED"
+        assert payload["subject"] == "science_primary"
+        assert payload["subjectLabel"] == "小学科学"
+        assert len(payload["questions"]) == 3
+        kp_codes = {point["code"] for point in json.loads(
+            (SUBJECTS / "science_primary" / "taxonomy.json").read_text(encoding="utf-8")
+        )["points"]}
+        for analysis in payload["analyses"]:
+            assert analysis["kpCode"] in kp_codes

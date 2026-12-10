@@ -10,13 +10,30 @@ INSERT IGNORE INTO subject_config(id, subject_code, subject_name, stage, categor
                            edge_count, has_math_formula, description, source_license, index_path,
                            prompt_version, question_regex, enabled)
 VALUES
-(1, 'math_high', '高中数学', 'high', 'K12', 271, 1626, 389, 1, '高中数学示范包', 'CC BY-NC 4.0', '/app/data/knowledge/subjects/math_high/index/faiss.index', 'v1', '^[0-9]{1,2}[.、．]', 1),
-(2, 'math_junior', '初中数学', 'junior', 'K12', 315, 1890, 563, 1, '初中数学示范包', 'CC BY-NC 4.0', '/app/data/knowledge/subjects/math_junior/index/faiss.index', 'v1', '^[0-9]{1,2}[.、．]', 1),
-(3, 'physics_high', '高中物理', 'high', 'K12', 177, 1062, 409, 1, '高中物理示范包', 'CC BY-NC 4.0', '/app/data/knowledge/subjects/physics_high/index/faiss.index', 'v1', '^[0-9]{1,2}[.、．]', 1),
-(4, 'chemistry_high', '高中化学', 'high', 'K12', 102, 612, 180, 1, '高中化学示范包', 'CC BY-NC 4.0', '/app/data/knowledge/subjects/chemistry_high/index/faiss.index', 'v1', '^[0-9]{1,2}[.、．]', 1),
-(5, 'english_high', '高中英语', 'high', 'K12', 259, 1554, 277, 0, '高中英语示范包', 'CC BY-NC 4.0', '/app/data/knowledge/subjects/english_high/index/faiss.index', 'v1', '^[0-9]{1,2}[.、．]', 1),
-(6, 'chinese_high', '高中语文', 'high', 'K12', 144, 864, 183, 0, '高中语文示范包', 'CC BY-NC 4.0', '/app/data/knowledge/subjects/chinese_high/index/faiss.index', 'v1', '^[0-9]{1,2}[.、．]', 1),
-(7, 'cs_408', '计算机专业基础 408', 'university', 'University', 96, 576, 114, 1, '计算机 408 原创考点包', 'Apache-2.0', '/app/data/knowledge/subjects/cs_408/index/faiss.index', 'v1', '^[0-9]{1,2}[.、．]', 1);
+(1,'biology_high','高中生物','high','K12',135,810,222,0,'高中生物 · 全量知识包（135 知识点 / 810 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/biology_high/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
+(2,'biology_junior','初中生物','junior','K12',66,396,89,0,'初中生物 · 全量知识包（66 知识点 / 396 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/biology_junior/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
+(3,'chemistry_high','高中化学','high','K12',102,612,180,1,'高中化学 · 全量知识包（102 知识点 / 612 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/chemistry_high/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
+(4,'chemistry_junior','初中化学','junior','K12',45,270,80,1,'初中化学 · 全量知识包（45 知识点 / 270 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/chemistry_junior/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
+(5,'chinese_high','高中语文','high','K12',144,864,183,0,'高中语文 · 全量知识包（144 知识点 / 864 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/chinese_high/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
+(6,'chinese_junior','初中语文','junior','K12',189,1134,224,0,'初中语文 · 全量知识包（189 知识点 / 1134 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/chinese_junior/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
+(7,'chinese_primary','小学语文','primary','K12',494,2964,656,0,'小学语文 · 全量知识包（494 知识点 / 2964 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/chinese_primary/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
+(8,'cs_408','计算机专业基础 408','university','University',96,576,114,1,'计算机专业基础 408 · 全量知识包（96 知识点 / 576 卡片）','Apache-2.0（自建原创）','/app/data/knowledge/subjects/cs_408/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
+(9,'english_high','高中英语','high','K12',259,1554,277,0,'高中英语 · 全量知识包（259 知识点 / 1554 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/english_high/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
+(10,'english_junior','初中英语','junior','K12',257,1542,332,0,'初中英语 · 全量知识包（257 知识点 / 1542 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/english_junior/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
+(11,'english_primary','小学英语','primary','K12',275,1650,368,0,'小学英语 · 全量知识包（275 知识点 / 1650 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/english_primary/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
+(12,'geography_high','高中地理','high','K12',119,714,190,0,'高中地理 · 全量知识包（119 知识点 / 714 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/geography_high/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
+(13,'geography_junior','初中地理','junior','K12',59,354,76,0,'初中地理 · 全量知识包（59 知识点 / 354 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/geography_junior/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
+(14,'history_high','高中历史','high','K12',120,720,204,0,'高中历史 · 全量知识包（120 知识点 / 720 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/history_high/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
+(15,'history_junior','初中历史','junior','K12',134,804,213,0,'初中历史 · 全量知识包（134 知识点 / 804 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/history_junior/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
+(16,'math_high','高中数学','high','K12',271,1626,389,1,'高中数学 · 全量知识包（271 知识点 / 1626 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/math_high/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
+(17,'math_junior','初中数学','junior','K12',315,1890,563,1,'初中数学 · 全量知识包（315 知识点 / 1890 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/math_junior/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
+(18,'math_primary','小学数学','primary','K12',294,1764,478,1,'小学数学 · 全量知识包（294 知识点 / 1764 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/math_primary/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
+(19,'morality_junior','初中道德与法治','junior','K12',110,660,101,0,'初中道德与法治 · 全量知识包（110 知识点 / 660 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/morality_junior/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
+(20,'morality_primary','小学道德与法治','primary','K12',159,954,227,0,'小学道德与法治 · 全量知识包（159 知识点 / 954 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/morality_primary/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
+(21,'physics_high','高中物理','high','K12',177,1062,409,1,'高中物理 · 全量知识包（177 知识点 / 1062 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/physics_high/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
+(22,'physics_junior','初中物理','junior','K12',92,552,123,1,'初中物理 · 全量知识包（92 知识点 / 552 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/physics_junior/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
+(23,'politics_high','高中思想政治','high','K12',153,918,242,0,'高中思想政治 · 全量知识包（153 知识点 / 918 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/politics_high/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
+(24,'science_primary','小学科学','primary','K12',262,1572,329,0,'小学科学 · 全量知识包（262 知识点 / 1572 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/science_primary/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1);
 
 INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VALUES
 ('HS-M-FUNC-001', 'math_high', '必修', '函数的概念与表示', '函数', 1.2),

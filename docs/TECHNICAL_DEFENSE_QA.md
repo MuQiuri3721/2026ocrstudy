@@ -1,8 +1,9 @@
 # 知阅启思 · 答辩技术问答白皮书
 
-> 面向软件创新大赛专家评委的 15 个深度问答。
-> 数据截止：2026-12-10 03:05（所有数字均来自本仓库脚本实跑，可复现）。
-> 当前自动化基线：后端 57 项、AI 服务 70 项，合计 127 项测试全绿。
+> 面向软件创新大赛专家评委的 17 个深度问答。
+> 数据截止：2026-12-10 10:50（所有数字均来自本仓库脚本实跑，可复现）。
+> 当前自动化基线：后端 62 项、AI 服务 82 项，合计 144 项测试全绿。
+> 平台定位：全学段·多学科通用课程文档智能研学平台（内置初中 / 高中 / 大学 7 大示范包，支持一键导入 K-12 全 11 科 4,234 知识点）。
 
 ## Q1. 为什么采用 Java SpringBoot + Python FastAPI 跨进程 HTTP + HMAC，而不是同进程或 JNI？
 
@@ -11,7 +12,7 @@
 - Java 侧承担鉴权、事务、租户隔离与 8 态任务编排，入口见 `zhiyue-qisi/backend/src/main/java/com/zhiyue/controller/TaskController.java`；Python 侧承担 OpenCV、PDF 渲染、FAISS 与 LLM 调用，入口见 `zhiyue-qisi/ai-service/app/api/internal.py`。
 - 跨语言只保留 HTTP 一条通道：Java 投递任务在 `backend/src/main/java/com/zhiyue/service/AiClient.java`，Python 回调同一套 HMAC 契约，算法在 `ai-service/app/core/security.py`：`X-Sign = HMAC-SHA256(timestamp + "\n" + raw_body, INTERNAL_SIGN_SECRET)`，时间窗 ±300 秒，并透传 `X-Trace-Id`。
 - Java 使用 `SimpleClientHttpRequestFactory`（HTTP/1.1）与 `ByteArrayResource` 保留原始字节，避免 JDK HttpClient 的 h2c 升级导致 FastAPI 拒收请求体；该问题已在 T014 实跑中暴露并修复。
-- 实测：`python ai-service/scripts/e2e_cross_service.py` 14/14 PASS，任务 `T20261210034808969` 从登录、上传、HMAC 投递、回调到 SUCCEEDED 全程打通，终态落库 3 道题、红笔回传 wrong/correct/half、错题自动入复习队列（2→4）、手动一键入队幂等（totalDue=5）、3 条真实 `CHK-` 引用、Markdown 2996 字节（报告 `zhiyue-qisi/docs/E2E_CROSS_SERVICE_REPORT.md`）。
+- 实测：`python ai-service/scripts/e2e_cross_service.py --mode inline --subject physics_high` 与 `--subject cs_408` 均 16/16 PASS，真实拉起 Java + Python；物理任务 `T20261210104726087`、408 任务 `T20261210104748905` 从登录、上传、HMAC 投递、分片检索、回调到 SUCCEEDED 全程打通，终态落库 3 道题、红笔 wrong/correct/half、错题自动入复习队列、引用 chunk_code 全部归属对应学科分片（`PHYSICS_HIGH-*` / `CS_408-*`）、Markdown 5,060 / 4,673 字节（报告 `zhiyue-qisi/docs/E2E_CROSS_SERVICE_REPORT.md`）。
 - Celery 真实队列验证：`--mode celery` 14/14 PASS，Redis worker 实收 `run_vision` 任务并在 19.41s 内回调 SUCCEEDED（任务 `T20261210034843162`，报告 `docs/E2E_CELERY_MODE_REPORT.md`）。
 - 代价边界：多一次本机 HTTP 跳转（毫秒级），因此任务链设计为异步状态机，前端不阻塞等待 Python。
 
@@ -29,7 +30,7 @@
 **结论：** 每个组件都设置硬上限，且不把大模型搬进本机。
 
 - MySQL：`--innodb-buffer-pool-size=128M`、`--performance-schema=OFF`；Redis：`--maxmemory 256mb --maxmemory-policy allkeys-lru`；Celery worker：`-c 1 --pool=solo`，单任务串行，避免多进程复制模型内存。配置见 `zhiyue-qisi/deploy/docker-compose.lite.yml`。
-- 检索侧使用 FAISS `IndexFlatIP`，1626 张卡片 × 2048 维 float32，`data/knowledge/index/vectors.npy` 实测 13,320,320 字节（约 12.7 MiB），常驻内存很小。
+- 检索侧使用 7 个学科分片包，共 8,184 张卡片 × 2048 维 float32；运行期 `MultiSubjectRetriever` 按 `subject` 懒加载并设 LRU 上限 3，最坏常驻 FAISS 索引约 39.61 MB（7 包索引合计 63.94 MB），见 `ai-service/app/rag/retriever.py` 与 `docs/EVAL_REPORT.md` 第六章。
 - OCR 与 LLM 通过外部 API 或离线 mock 接入（`ai-service/app/pipelines/ocr_adapter.py`、`ai-service/app/llm/client.py`），不在 8 GB 机器上加载 7B 级本地模型；ONNX bge-small 仅在显式提供模型文件时启用，并已将 tokenizer 截断到 512 token。
 - 演示模式进一步退化为 H2 内存库 + 单进程 FastAPI（`INLINE_EXEC_MODE=true`），无需 Redis 与 MySQL，见 `zhiyue-qisi/docs/DEMO_SCRIPT.md` 方式 A。
 
@@ -41,7 +42,7 @@
 - 第二层 `ai-service/app/llm/guard.py::semantic_support`：用本地 embedding 计算 claim 与所引原文余弦相似度，低于 0.45 判定弱支撑。
 - 第三层 `analyze_with_guard`：失败重试一次，二次仍失败则拒答，不向学生输出不可信结论。
 - 实测（`zhiyue-qisi/docs/EVAL_REPORT.md` 第二、三章，60 题基准集）：基线引用违规率 4.55%，开启双校验后 0.00%；拒答率 9.09%，与对抗样本占比一致；Top-3 知识点召回 97.73%，Top-5 100%。
-- 交叉验证：跨语言 E2E 中 3 道题全部落库 `claimsJson` 与真实 `CHK-` 引用（cited=3/3），说明链路不是只写了状态。
+- 交叉验证：多学科跨进程 E2E 中，物理与 408 各 3 道题全部落库 `claimsJson` 与真实分片引用（`PHYSICS_HIGH-*`、`CS_408-*`），且引用集合严格属于对应学科 chunks，说明链路不是只写了状态。
 
 ## Q5. 为什么掌握度与先修回溯用确定性公式 / BFS，而不是让 LLM 直接给分？
 
@@ -50,6 +51,7 @@
 - 联想侧公式在 `ai-service/app/rag/mastery.py`：单次得分按难度权重 `d∈{0.8,1.0,1.2}` 加权；首次用贝叶斯先验平滑 `(score·Δe + 1.0×0.5)/(Δe+1.0)`，之后用 `0.3×score + 0.7×previous` 指数融合；证据量 ≥2 才标记 `sufficient`。
 - 后端人工校对后的重算在 `backend/src/main/java/com/zhiyue/service/QuestionService.java::recalculateMastery`，与上述公式同源，并写入 `mastery_snapshot`（before/after/exam_score/task_id）。
 - 先修回溯在 `ai-service/app/rag/prerequisite.py::trace_root_causes`：按先修图 BFS，阈值 0.65、最大深度 3，结果稳定可复现。
+- 多学科：先修图随学科分片独立加载；`math_high` 含 60 个跨学段先修点（指向初中数学），`cs_408` 含 7 条跨科目先修边（如操作系统 → 数据结构 / 计算机组成）。BFS 只在先修图内回溯，不会把其他学科的 chunk 混入引用集合。
 - 测试证据：`MasteryOverviewTest`、`ReviewEnqueueAndRecalcTest`；后者实测 wrong 0/6 被人工改为 correct 后，原掌握度 0.800 → 0.860，证据 5.00 → 6.00，并新增一条快照。
 
 ## Q6. 学生页眉 PII 脱敏与 EXIF 剥离的边界在哪里？
@@ -93,8 +95,8 @@
 **结论：** 一条命令退回全本地 H2 + mock 适配器，不依赖任何外部 API。
 
 - `zhiyue-qisi/docs/DEMO_SCRIPT.md` 方式 A：`SPRING_PROFILES_ACTIVE=demo` 启动，H2 内存库自动加载 `schema-demo-h2.sql` 与 `deploy/seed_demo.sql`，账号 `demo/demo1234`。
-- `OCR_PROVIDER=mock_demo` 时 `MockDemoAdapter` 返回 3 道演示题；`LLM_API_KEY` 为空时 `LlmClient` 自动走离线 mock；`INLINE_EXEC_MODE=true` 时 FastAPI 不依赖 Redis，直接后台线程跑编排并回调 Java。
-- 实测：T014/T018 的 `e2e_cross_service.py` 在 18000/18080 临时端口完整跑通，无外网访问；终态 3 题、红笔 wrong/correct/half、复习队列 2→4、Markdown 2996 字节。
+- `OCR_PROVIDER=mock_demo` 时 Mock 适配器按 `payload.subject` 返回 7 学科各自的 3 道演示题；`LLM_API_KEY` 为空时 `LlmClient` 自动走离线 mock；`INLINE_EXEC_MODE=true` 时 FastAPI 不依赖 Redis，直接后台线程跑编排并回调 Java。
+- 实测：T024 的 `e2e_cross_service.py --subject physics_high` 与 `--subject cs_408` 在 18000/18080 临时端口各 16/16 PASS，无外网访问；终态 3 题、红笔 wrong/correct/half、复习队列 2→4、Markdown 5,060 / 4,673 字节。
 - 运维兜底：提前准备演示录屏与接口截图；Docker 镜像需联网拉取，若现场无网则使用方式 A，不依赖容器。该边界已写入 `docs/RELEASE_CHECKLIST.md`。
 
 ## Q11. 8 态任务状态机与幂等回调如何防止重复与乱序？
@@ -118,10 +120,10 @@
 
 **结论：** 小规模知识库用精确内积索引，稳定且无需调参。
 
-- `ai-service/scripts/build_index.py` 将 1626 张卡片编码为 2048 维归一化向量，写入 `data/knowledge/index/faiss.index` 与 `vectors.npy`；检索用 `IndexFlatIP`，余弦相似度即内积，无近似误差。
-- 实测 `python ai-service/scripts/bench_faiss.py --rounds 200`：INDEX_P50=0.2989 ms，INDEX_P95=0.7697 ms，索引文件约 12.7 MiB。
+- `ai-service/scripts/build_index.py --multi-subject` 将 7 包共 8,184 张卡片编码为 2048 维归一化向量，逐科写入 `data/knowledge/subjects/<code>/index/{faiss.index,vectors.npy}`；检索用 `IndexFlatIP`，余弦相似度即内积，无近似误差。
+- 实测 `python ai-service/scripts/bench_faiss.py --multi-subject --report docs/EVAL_REPORT.md`：7 科各跑 200 轮，单科 FAISS P50 0.0580–0.3083 ms、P95 0.0934–0.5851 ms，最大 P95 仍低于 1 ms；端到端（含向量编码）P95 0.5622–1.1250 ms。
 - 降级策略：无 ONNX 模型时使用确定性字符 n-gram 哈希向量（2048 维），保证离线测试与演示可复现；ONNX bge-small 提供时自动切换，tokenizer 截断 512。
-- 扩展边界：`IndexFlatIP` 适合万级以内知识点；若扩展到百万级题库需换 IVF/HNSW，但当前 271 个知识点、1626 张卡片不构成瓶颈。
+- 扩展边界：`IndexFlatIP` 适合万级以内知识点；7 包分片与 LRU ≤ 3 已把常驻索引压到 39.61 MB。若扩展到百万级题库需换 IVF/HNSW，但当前 1,364 个示范知识点、8,184 张卡片不构成瓶颈。
 
 ## Q14. 任务幂等键为什么必须包含 page_range 与 pipeline_version？
 
@@ -137,6 +139,27 @@
 **结论：** 脚本化审计 + 测试门禁 + 文档登记，三项都在仓库里可复跑。
 
 - 许可证：`python ai-service/scripts/collect_licenses.py` 归档 17 个组件到 `docs/licenses/`；`INDEX.md` 逐项登记版本与协议；明确未引入 GPL-3.0 / AGPL-3.0。
-- 卫生：`python ai-service/scripts/audit_hygiene.py` 当前扫描 187 个文件，待办标记 0、修复标记 0、硬编码密钥 0；敏感配置全部走环境变量，`.env.example` 只有占位符。
-- 回归：`mvn -f zhiyue-qisi/backend/pom.xml test` 20 个测试类 57 项全绿；`python -m pytest ai-service/tests/ -q` 70 项全绿；合计 127 项，无失败。
+- 卫生：`python ai-service/scripts/audit_hygiene.py` 当前扫描 196 个文件，待办标记 0、修复标记 0、硬编码密钥 0；敏感配置全部走环境变量，`.env.example` 只有占位符。
+- 回归：`mvn -f zhiyue-qisi/backend/pom.xml test` 21 个测试类 62 项全绿；`cd ai-service; python -m pytest tests/ -v` 82 项全绿；合计 144 项，无失败。
+- 跨进程：物理与 408 的 Inline HMAC 闭环各 16/16 PASS，报告见 `docs/E2E_CROSS_SERVICE_REPORT.md`。
 - 部署：`docker compose -f deploy/docker-compose.yml config --quiet` 与 lite 版均通过。已知边界：本机 Docker 守护进程未启动，镜像构建与容器运行未实测；前端由总指挥独立验收，不在本白皮书范围。
+
+## Q16. 多学科分片知识库如何组织？LRU ≤ 3 的内存上限是怎么实现的？
+
+**结论：** 学科是数据分片与配置项，不是代码分支；按需加载 + 有界 LRU，控制常驻内存。
+
+- 目录结构：`data/knowledge/subjects/<code>/` 下放 `taxonomy.json`（知识点与先修边）、`chunks.json`（四类卡片）、`index/{vectors.npy,faiss.index,bench.json}`；`registry.json` 登记 7 个示范包的名称、学段、知识点数、卡片数、边数、索引体积与 P50/P95。
+- 检索层 `ai-service/app/rag/retriever.py`：`MultiSubjectRetriever` 用 `OrderedDict` 实现 LRU，上限 3；首次访问某学科时才加载 chunks + vectors + FAISS，淘汰最久未用分片；`RLock` 保证并发安全，默认 `subject=math_high` 保持旧调用兼容。
+- 编排层 `ai-service/app/pipelines/orchestrator.py`：读取 `payload.subject` 选择分片与学科演示题模板，提示词注入学科标签；三层引用校验、先修 BFS 与回调结构对所有学科完全复用，回调新增 `subject/subjectLabel`。
+- 配置层：`subject_config` 表与公开接口 `GET /api/subjects?stage=` 提供学科元数据；任务、掌握度、复习接口均支持 `?subject=` 过滤，创建任务时校验学科已启用。
+- 实测：7 包合计 1,364 知识点 / 8,184 卡片 / 2,115 先修边；单科 FAISS P95 最大 0.5851 ms；LRU 上限 3 时最坏常驻索引约 39.61 MB（`docs/EVAL_REPORT.md` 第六章）。测试覆盖 4 学科端到端编排与「加载 4 科后仅缓存 3 科」的 LRU 淘汰。
+- 扩展方式：`import_taxonomy.py --all-k12` 导入 K-12 全 11 科（4,234 点），`generate_cards.py --multi-subject` 与 `build_index.py --multi-subject` 重建卡片与索引，无需改业务代码。
+
+## Q17. 跨学段 / 跨科目先修回溯如何实现？为什么不跨学科混检？
+
+**结论：** 先修图随学科分片独立维护，BFS 只沿图回溯；检索与引用仍严格限定在当次学科分片内。
+
+- 知识点自带 `prerequisites` 列表：`math_high` 有 60 个跨学段先修点指向初中数学；原创 `cs_408` 在数据结构、计算机组成、操作系统、网络之间维护 7 条跨科目先修边（如操作系统页表 → 数据结构树 / 组成原理存储层次）。
+- 编排时对 wrong / half / 拒答题调用 `trace_root_causes`：阈值 0.65、最大深度 3，未观测知识点使用中性先验 0.5，结果写入 `rootCauseChain` 随回调落库并在 Markdown 导出中展示。
+- 不跨学科混检的原因：引用校验要求 chunk_code 必须闭合于本次召回集合，若把初中数学卡片混入高中物理召回池，会破坏「引用可追溯」的边界；正确做法是通过先修图的边表达跨学段关系，而不是放宽检索范围。
+- 测试证据：`test_multi_subject_kb.py` 断言 `math_high` 跨学段先修 60 点、`cs_408` 96 点 / 114 边 / 7 条跨科边；`test_multi_subject_pipeline.py` 断言四学科逐题 `kpCode` 与引用 chunk_code 均属于本学科，违规率 0%。

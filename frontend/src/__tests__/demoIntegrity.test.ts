@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { buildDemoMathPaperFile } from '@/utils/samplePaperFile'
+import { getDemoPaperSvgs } from '@/data/demoPaperSvg'
 import { DEFAULT_SUBJECT_PACKS } from '@/stores/subject'
 import {
   DEMO_ANALYSIS,
@@ -112,5 +113,12 @@ describe('demoData referential integrity', () => {
     expect(subjects.has('math_high')).toBe(true)
     expect(subjects.has('physics_high')).toBe(true)
     expect(subjects.has('cs_408')).toBe(true)
+
+    const csSvg = decodeURIComponent(getDemoPaperSvgs('cs_408').processed)
+    expect(csSvg).toContain('408')
+    expect(csSvg).not.toContain('高三数学')
+    const phySvg = decodeURIComponent(getDemoPaperSvgs('physics_high').processed)
+    expect(phySvg).toContain('物理')
+    expect(phySvg).not.toContain('高三数学')
   })
 })

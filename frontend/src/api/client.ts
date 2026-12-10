@@ -30,7 +30,7 @@ import {
   DEMO_TASKS,
   DEMO_VARIANTS
 } from '@/data/demoData'
-import { DEMO_PAPER_PROCESSED_SVG, DEMO_PAPER_RAW_SVG } from '@/data/demoPaperSvg'
+import { getDemoPaperSvgs } from '@/data/demoPaperSvg'
 import { buildTaskMarkdown } from '@/utils/markdownExport'
 import { useAuthStore } from '@/stores/auth'
 import {
@@ -217,8 +217,8 @@ export const api = {
           {
             id: nextId * 10 + 1,
             pageNo: 1,
-            rawImageUrl: DEMO_PAPER_RAW_SVG,
-            processedImageUrl: DEMO_PAPER_PROCESSED_SVG,
+            rawImageUrl: getDemoPaperSvgs(subCode).raw,
+            processedImageUrl: getDemoPaperSvgs(subCode).processed,
             layoutType: 'double_column',
             width: 960,
             height: 1280,

@@ -16,7 +16,7 @@ import type {
   TaskStatus,
   VariantQuestionItem
 } from '@/types/domain'
-import { DEMO_PAPER_PROCESSED_SVG, DEMO_PAPER_RAW_SVG } from '@/data/demoPaperSvg'
+import { getDemoPaperSvgs } from '@/data/demoPaperSvg'
 import { DEFAULT_SUBJECT_PACKS } from '@/stores/subject'
 
 const SUBJECT_NAME_MAP: Record<string, string> = Object.fromEntries(
@@ -122,13 +122,15 @@ function isFetchableServerImagePath(raw: unknown): string | undefined {
 }
 
 export function adaptLiveTask(raw: AnyRec, fallbackName?: string): ParseTaskItem {
+  const subjectCode = String(raw.subject || 'math_high')
+  const fallbackPaper = getDemoPaperSvgs(subjectCode)
   const pagesRaw = Array.isArray(raw.pages) ? (raw.pages as AnyRec[]) : []
   const pages = pagesRaw.length
     ? pagesRaw.map((p, idx) => ({
         id: Number(p.id ?? idx + 1),
         pageNo: Number(p.pageNo ?? idx + 1),
-        rawImageUrl: resolvePageImageUrl(p.rawImageUrl || p.rawImagePath, DEMO_PAPER_RAW_SVG),
-        processedImageUrl: resolvePageImageUrl(p.processedImageUrl || p.processedImagePath, DEMO_PAPER_PROCESSED_SVG),
+        rawImageUrl: resolvePageImageUrl(p.rawImageUrl || p.rawImagePath, fallbackPaper.raw),
+        processedImageUrl: resolvePageImageUrl(p.processedImageUrl || p.processedImagePath, fallbackPaper.processed),
         serverRawPath: isFetchableServerImagePath(p.rawImagePath),
         serverProcessedPath: isFetchableServerImagePath(p.processedImagePath),
         layoutType: (p.layoutType === 'single_column' ? 'single_column' : 'double_column') as 'single_column' | 'double_column',
@@ -140,8 +142,8 @@ export function adaptLiveTask(raw: AnyRec, fallbackName?: string): ParseTaskItem
         {
           id: Number(raw.id ?? 1) * 10 + 1,
           pageNo: 1,
-          rawImageUrl: DEMO_PAPER_RAW_SVG,
-          processedImageUrl: DEMO_PAPER_PROCESSED_SVG,
+          rawImageUrl: fallbackPaper.raw,
+          processedImageUrl: fallbackPaper.processed,
           layoutType: 'double_column' as const,
           width: 960,
           height: 1280,

@@ -8,7 +8,10 @@ import type {
   TaskAnalysisBundle,
   VariantQuestionItem
 } from '@/types/domain'
-import { DEMO_PAPER_PROCESSED_SVG, DEMO_PAPER_RAW_SVG } from './demoPaperSvg'
+import { getDemoPaperSvgs } from './demoPaperSvg'
+
+const PHYSICS_PAPER = getDemoPaperSvgs('physics_high')
+const CS408_PAPER = getDemoPaperSvgs('cs_408')
 
 /** 跨学科示范知识卡片（高中物理 + 大学/考研计算机 408） */
 export const EXTRA_DEMO_CHUNKS: Record<string, KnowledgeChunkDetail> = {
@@ -81,8 +84,8 @@ export const EXTRA_DEMO_TASKS: ParseTaskItem[] = [
       {
         id: 1041,
         pageNo: 1,
-        rawImageUrl: DEMO_PAPER_RAW_SVG,
-        processedImageUrl: DEMO_PAPER_PROCESSED_SVG,
+        rawImageUrl: PHYSICS_PAPER.raw,
+        processedImageUrl: PHYSICS_PAPER.processed,
         layoutType: 'double_column',
         width: 960,
         height: 1280,
@@ -112,8 +115,8 @@ export const EXTRA_DEMO_TASKS: ParseTaskItem[] = [
       {
         id: 1051,
         pageNo: 1,
-        rawImageUrl: DEMO_PAPER_RAW_SVG,
-        processedImageUrl: DEMO_PAPER_PROCESSED_SVG,
+        rawImageUrl: CS408_PAPER.raw,
+        processedImageUrl: CS408_PAPER.processed,
         layoutType: 'single_column',
         width: 960,
         height: 1280,

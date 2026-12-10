@@ -22,10 +22,50 @@ ROOT = Path(__file__).resolve().parents[2]
 AI_DIR = ROOT / "ai-service"
 BACKEND_DIR = ROOT / "backend"
 REPORT = ROOT / "docs" / "E2E_CROSS_SERVICE_REPORT.md"
+SUBJECTS_ROOT = ROOT / "data" / "knowledge" / "subjects"
 CACHE = ROOT.parent / ".cache"
 LOG_AI = CACHE / "e2e-ai.log"
 LOG_JAVA = CACHE / "e2e-java.log"
 LOG_WORKER = CACHE / "e2e-celery.log"
+
+SUBJECT_LABELS = {
+    "math_high": "高中数学",
+    "math_junior": "初中数学",
+    "physics_high": "高中物理",
+    "chemistry_high": "高中化学",
+    "english_high": "高中英语",
+    "chinese_high": "高中语文",
+    "cs_408": "计算机专业基础 408",
+}
+
+
+def subject_chunk_codes(subject: str) -> set[str]:
+    path = SUBJECTS_ROOT / subject / "chunks.json"
+    chunks = json.loads(path.read_text(encoding="utf-8"))
+    return {chunk["chunk_code"] for chunk in chunks}
+
+
+def subject_kp_codes(subject: str) -> set[str]:
+    path = SUBJECTS_ROOT / subject / "taxonomy.json"
+    taxonomy = json.loads(path.read_text(encoding="utf-8"))
+    return {point["code"] for point in taxonomy["points"]}
+
+
+def cited_chunk_codes(items: list[dict]) -> set[str]:
+    codes: set[str] = set()
+    for item in items:
+        raw = item.get("citationsJson")
+        if not raw:
+            continue
+        try:
+            citations = json.loads(raw)
+        except (TypeError, json.JSONDecodeError):
+            continue
+        for citation in citations if isinstance(citations, list) else []:
+            for code in citation.get("chunk_codes") or []:
+                codes.add(str(code))
+    return codes
+
 
 
 def wait_http(url: str, timeout: int = 120) -> None:
@@ -121,12 +161,17 @@ def newest_upload() -> Path:
 def main() -> None:
     parser = argparse.ArgumentParser(description="跨语言双向 HMAC 闭环联调")
     parser.add_argument("--mode", choices=("inline", "celery"), default="inline")
+    parser.add_argument("--subject", choices=sorted(SUBJECT_LABELS), default="math_high")
     parser.add_argument("--report", type=Path, default=None)
     args = parser.parse_args()
     mode = args.mode
+    subject = args.subject
+    label = SUBJECT_LABELS[subject]
     report_path = args.report or (
         REPORT if mode == "inline" else ROOT / "docs" / "E2E_CELERY_MODE_REPORT.md"
     )
+    expected_chunks = subject_chunk_codes(subject)
+    expected_kps = subject_kp_codes(subject)
 
     CACHE.mkdir(parents=True, exist_ok=True)
     started = datetime.now()
@@ -168,11 +213,12 @@ def main() -> None:
                       f"{stored.relative_to(ROOT)} size={len(stored_bytes)}"))
 
         created = client.post("/api/tasks", headers=headers,
-                              json={"fileId": file_id, "subject": "math_high", "pageRange": "1-1"})
+                              json={"fileId": file_id, "subject": subject, "pageRange": "1-1"})
         created.raise_for_status()
         task = created.json()["data"]
         task_id, task_no = task["id"], task["taskNo"]
-        steps.append(("Java 创建任务并 HMAC 投递 FastAPI", True, f"taskNo={task_no}"))
+        steps.append((f"Java 创建 {subject} 任务并 HMAC 投递 FastAPI", task.get("subject") == subject,
+                      f"taskNo={task_no} subject={task.get('subject')}"))
 
         final_status = "UNKNOWN"
         for _ in range(90):
@@ -196,6 +242,10 @@ def main() -> None:
         steps.append(("红笔批改回传 wrong/correct/half",
                       {"wrong", "correct", "half"}.issubset(set(marks.values())),
                       f"marks={marks}"))
+        question_kps = {code for question in questions for code in question.get("kpCodes") or []}
+        steps.append((f"题目知识点严格属于 {subject} 学科分片",
+                      bool(question_kps) and question_kps <= expected_kps,
+                      f"kps={sorted(question_kps)}"))
 
         review_after = len(client.get("/api/review/today", headers=headers).json()["data"])
         steps.append(("错题自动入复习队列", review_after >= review_before + 2,
@@ -217,15 +267,20 @@ def main() -> None:
 
         analysis = client.get(f"/api/tasks/{task_id}/analysis", headers=headers)
         items = analysis.json().get("data", {}).get("items") or [] if analysis.status_code == 200 else []
-        cited = sum(1 for item in items
-                    if item.get("claimsJson") and "CHK-" in str(item.get("citationsJson", "")))
+        cited_codes = cited_chunk_codes(items)
+        cited = sum(1 for item in items if item.get("claimsJson") and item.get("citationsJson"))
         steps.append(("归因与真实 chunk_code 引用落库", bool(items) and cited >= 1,
                       f"items={len(items)} cited={cited}"))
+        steps.append((f"引用 chunk_code 全部属于 {subject} 分片",
+                      bool(cited_codes) and cited_codes <= expected_chunks,
+                      f"codes={sorted(cited_codes)}"))
 
         markdown = client.get(f"/api/tasks/{task_id}/export/markdown", headers=headers)
+        markdown_text = markdown.text if markdown.status_code == 200 else ""
         steps.append(("导出 Markdown 研学报告 >= 500 字节",
-                      markdown.status_code == 200 and len(markdown.content) >= 500,
-                      f"bytes={len(markdown.content)}"))
+                      markdown.status_code == 200 and len(markdown.content) >= 500
+                      and subject in markdown_text,
+                      f"bytes={len(markdown.content)} subjectInReport={subject in markdown_text}"))
     except Exception as exc:
         steps.append(("执行异常", False, str(exc)))
     finally:
@@ -234,33 +289,39 @@ def main() -> None:
         stop(worker)
 
     passed = all(item[1] for item in steps)
-    lines = [
-        "# 跨语言双向 HMAC 闭环联调报告",
+    section = [
+        f"## 学科闭环：{subject}（{label}）",
         "",
         f"- 执行时间：{started.isoformat(timespec='seconds')}",
         f"- 结论：{'PASS' if passed else 'FAIL'}",
         f"- 模式：{'INLINE_EXEC_MODE（无 Redis）' if mode == 'inline' else 'Celery Worker（Redis 队列）'}",
         f"- Python：{'FastAPI 后台线程编排' if mode == 'inline' else 'FastAPI + Celery Worker'}，任务经 HMAC 投递",
         f"- Java：`demo` profile，H2 内存库 + 种子数据",
+        f"- 学科分片：`data/knowledge/subjects/{subject}/`"
+        f"（知识点 {len(expected_kps)}、卡片 {len(expected_chunks)}）",
         f"- 签名算法：HMAC-SHA256(timestamp + `\\n` + raw_body)",
         "",
         "| 步骤 | 结果 | 说明 |",
         "|---|---|---|",
     ]
     for name, ok, detail in steps:
-        lines.append(f"| {name} | {'PASS' if ok else 'FAIL'} | {detail} |")
-    lines.extend([
+        section.append(f"| {name} | {'PASS' if ok else 'FAIL'} | {detail} |")
+    section.extend([
         "",
-        "## 复现命令",
+        "### 复现命令",
         "",
         "```powershell",
-        f"python ai-service/scripts/e2e_cross_service.py --mode {mode}",
+        f"python ai-service/scripts/e2e_cross_service.py --mode {mode} --subject {subject}",
         "```",
     ])
-    REPORT.parent.mkdir(parents=True, exist_ok=True)
     report_path.parent.mkdir(parents=True, exist_ok=True)
-    report_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"E2E {'PASS' if passed else 'FAIL'} steps={len(steps)} report={report_path}")
+    existing = report_path.read_text(encoding="utf-8") if report_path.exists() else ""
+    if existing.strip():
+        content = existing.rstrip() + "\n\n" + "\n".join(section) + "\n"
+    else:
+        content = "# 跨语言双向 HMAC 闭环联调报告\n\n" + "\n".join(section) + "\n"
+    report_path.write_text(content, encoding="utf-8")
+    print(f"E2E {'PASS' if passed else 'FAIL'} subject={subject} steps={len(steps)} report={report_path}")
     for name, ok, detail in steps:
         print(f"  [{'PASS' if ok else 'FAIL'}] {name} - {detail}")
     if not passed:

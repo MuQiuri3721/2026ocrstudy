@@ -1,8 +1,8 @@
-# 知阅启思 · 多模态课程文档智能研学助手
+# 知阅启思 · 全学段多学科通用课程文档智能研学平台
 
-面向高中数学纸质试卷的智能研学系统：拍照上传 → 透视矫正与页眉 PII 脱敏 → 分级 OCR / VLM 识别 → 双栏切分与红笔批改结构化 → 271 知识点映射与 3 层先修链回溯 → 三层防幻觉引用双校验归因 → 学情诊断看板 → FSRS 间隔复习排程 → 打印级 PDF 与 Obsidian Markdown 导出。
+面向初中 / 高中 / 大学纸质试卷与课程文档的智能研学系统：拍照上传 → 透视矫正与页眉 PII 脱敏 → 分级 OCR / VLM 识别 → 双栏切分与红笔批改结构化 → 多学科知识点映射与 3 层先修链回溯 → 三层防幻觉引用双校验归因 → 学情诊断看板 → FSRS 间隔复习排程 → 打印级 PDF 与 Obsidian Markdown 导出。
 
-当前版本：`v1.0.0`（软件创新大赛完整交付版）。后端（SpringBoot 3.2）、AI 服务（FastAPI + Celery）、前端（Vue 3 + TypeScript 学术墨韵纸面工作台）、271 知识点 / 1,626 知识卡片 FAISS 向量库与 60 题评测基准均已全链路打通并通过自动化回归验收。
+当前版本：`v1.0.0`（软件创新大赛完整交付版）。后端（SpringBoot 3.2）、AI 服务（FastAPI + Celery）、前端（Vue 3 + TypeScript 学术墨韵纸面工作台）、**初中 / 高中 / 大学 7 大示范学科分片包（1,364 知识点 / 8,184 卡片 / 2,115 先修边）**与 60 题评测基准均已全链路打通并通过自动化回归验收；检索层按学科 LRU ≤ 3 懒加载分片索引，支持一键导入 K-12 全 11 科 4,234 知识点。
 
 ---
 
@@ -13,7 +13,7 @@ zhiyue-qisi/
 ├─ frontend/            Vue 3 + Vite + TypeScript + Element Plus + ECharts + KaTeX + Vitest
 ├─ backend/             SpringBoot 3.2 + Spring Security + MyBatis-Plus（11 表 user_id 租户隔离）
 ├─ ai-service/          FastAPI + Celery（vision / agent 双队列，OpenCV + FAISS + 三层引用校验）
-├─ data/                271 知识点体系、1,626 知识卡片与 FAISS 索引目录
+├─ data/                7 学科分片（subjects/<code>/{taxonomy,chunks,index}）与 K-12 一键导入源
 ├─ deploy/              MySQL 17 表 DDL（init.sql）、seed_demo.sql、Docker Compose（完整版 / 8GB Lite）、Nginx
 └─ docs/                OpenAPI 3.0 契约、评测报告、3 分钟演示脚本、代码卫生审计与开源协议归档
 ```
@@ -120,13 +120,24 @@ mvn test
 cd ai-service
 .\.venv\Scripts\python.exe -m pytest tests -v
 
-# 4. 知识库构建、FAISS 延迟压测、60 题评测与代码卫生审计
-.\.venv\Scripts\python.exe scripts/build_index.py
-.\.venv\Scripts\python.exe scripts/bench_faiss.py --rounds 200
+# 3.1 多学科分片知识库重建（首次或知识数据更新时执行）
+.\.venv\Scripts\python.exe scripts/import_taxonomy.py --multi-subject
+.\.venv\Scripts\python.exe scripts/generate_cards.py --multi-subject
+.\.venv\Scripts\python.exe scripts/build_index.py --multi-subject
+
+# 4. 评测报告重建：先跑七类指标（第一~三章），再按序追加视觉 / PDF / 多学科分片章节
 .\.venv\Scripts\python.exe scripts/run_eval.py --output ../docs/EVAL_REPORT.md
+.\.venv\Scripts\python.exe scripts/generate_sample_papers.py
+.\.venv\Scripts\python.exe scripts/run_vision_batch_eval.py
+.\.venv\Scripts\python.exe scripts/eval_multipage_pdf.py
+.\.venv\Scripts\python.exe scripts/bench_faiss.py --multi-subject --report ../docs/EVAL_REPORT.md
 .\.venv\Scripts\python.exe scripts/audit_hygiene.py
 
-# 5. Docker Compose 语法校验
+# 5. 多学科跨进程 HMAC 闭环（真实拉起 FastAPI + SpringBoot demo）
+.\.venv\Scripts\python.exe scripts/e2e_cross_service.py --mode inline --subject physics_high
+.\.venv\Scripts\python.exe scripts/e2e_cross_service.py --mode inline --subject cs_408
+
+# 6. Docker Compose 语法校验
 cd deploy
 docker compose -f docker-compose.yml config --quiet
 docker compose -f docker-compose.lite.yml config --quiet
@@ -138,17 +149,19 @@ docker compose -f docker-compose.lite.yml config --quiet
 
 详见 [docs/EVAL_REPORT.md](docs/EVAL_REPORT.md)、[docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) 与 [docs/CODE_HYGIENE.md](docs/CODE_HYGIENE.md)：
 
-- **知识图谱与检索**：271 个高中数学知识点、1,626 张四类知识卡片（定义 / 方法 / 易错点 / 课标例题），FAISS `IndexFlatIP` 实测 `P50 < 0.5 ms`、`P95 < 1.3 ms`。
+- **多学科知识图谱与检索**：初中数学 315、高中数学 271、高中物理 177、高中化学 102、高中英语 259、高中语文 144、大学/考研计算机 408 共 96 个知识点，合计 **1,364 知识点 / 8,184 张知识卡片 / 2,115 条先修边**；7 包 FAISS `IndexFlatIP` 实测单科 `P95 ≤ 0.5851 ms`，按学科 LRU ≤ 3 懒加载，最坏常驻索引约 39.61 MB。
 - **60 题评测基准**：双栏切分准确率 `100.0%`，红笔批改召回 `100.0%`，知识点 Top-3 `97.73%` / Top-5 `100.0%`，端到端检索 `P95 < 5 ms`。
 - **防幻觉消融实验**：启用三层引用校验（检索阈值 + ID 闭合 + 语义支撑度校验，超限拒答）后，越界引用率由 Baseline `4.55%` 降至 `0.00%`。
-- **安全与性能压测**：MyBatis-Plus 11 表 `user_id` 白名单隔离跨用户越权全部返回 `404`；伪装 `.exe` 改后缀 `.jpg` 文件 100% 拦截；5 线程并发创建严格幂等；5 并发读接口 `P50 18 ms` / `P95 40 ms`。
+- **多学科跨进程闭环**：`physics_high` 与 `cs_408` 真实拉起 Java + Python，16/16 步 PASS；题目知识点与引用 chunk_code 全部归属对应学科分片，Markdown 导出 5,060 / 4,673 字节。
+- **安全与性能压测**：MyBatis-Plus 11 表 `user_id` 白名单隔离跨用户越权全部返回 `404`；伪装 `.exe` 改后缀 `.jpg` 文件 100% 拦截；5 线程并发创建严格幂等；并发读接口实测 `P50 11 ms` / `P95 19–24 ms`。
 
 ---
 
 ## 六、关键接口与工程约定
 
-完整 24 个对外 REST API 与 3 个内部签名回调接口契约见 [docs/openapi.yaml](docs/openapi.yaml)：
+完整 28 条路径 / 30 个操作（27 个对外 REST API + 3 个内部签名回调接口）契约见 [docs/openapi.yaml](docs/openapi.yaml)：
 
+- **F0 学科配置**：`GET /api/subjects?stage=` 公开返回启用学科（学段、类别、知识点 / 卡片 / 先修边规模与数学公式标记）
 - **F1 认证鉴权**：`/api/auth/{captcha, code/email, register, login, me}`
 - **F2–F3 上传与 8 态任务**：`/api/files`、`/api/tasks`（含 `retry` / `reanalyze` / 逻辑删除）
 - **F5–F11 题目、人工校对与双校验归因**：`/api/tasks/{id}/{questions, analysis, variants, export/markdown}`、`/api/questions/{id}`（保留 `original_stem` / `original_answer`）、`/api/chunks/{chunkCode}`、`/api/kp/{kpCode}/prerequisites`

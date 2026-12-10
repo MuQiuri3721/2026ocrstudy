@@ -33,13 +33,14 @@ class LlmClient:
         stem: str,
         retrievals: list[RetrievedChunk],
         retry_errors: list[str] | None = None,
+        subject: str | None = None,
     ) -> dict:
         if self.mock:
             return self._mock_response(stem, retrievals)
         prompt = (
-            build_retry_prompt(stem, retrievals, retry_errors)
+            build_retry_prompt(stem, retrievals, retry_errors, subject)
             if retry_errors
-            else build_user_prompt(stem, retrievals)
+            else build_user_prompt(stem, retrievals, subject)
         )
         payload = {
             "model": self.model,

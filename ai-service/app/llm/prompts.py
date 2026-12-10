@@ -1,11 +1,12 @@
 from __future__ import annotations
 
+from app.pipelines.subject_templates import subject_label
 from app.rag.index_reader import RetrievedChunk
 
 PROMPT_VERSION = "v1"
 
 SYSTEM_PROMPT = (
-    "你是高中数学教研助手。只依据给定的知识卡片回答，不得编造未提供的知识点或引用。"
+    "你是{label}教研助手。只依据给定的知识卡片回答，不得编造未提供的知识点或引用。"
     "必须输出严格 JSON，不要输出 Markdown 代码块。"
 )
 
@@ -22,14 +23,17 @@ JSON_SCHEMA_HINT = """输出 JSON 结构：
 3. variants 恰好 3 道，且与题目同一知识点。"""
 
 
-def build_user_prompt(stem: str, retrievals: list[RetrievedChunk]) -> str:
+def build_user_prompt(stem: str, retrievals: list[RetrievedChunk],
+                      subject: str | None = None) -> str:
     cards = "\n".join(
         f"[{item.chunk_code}] ({item.kp_code}) {item.content}" for item in retrievals
     )
-    return f"{SYSTEM_PROMPT}\n\n题目：{stem}\n\n可用知识卡片：\n{cards}\n\n{JSON_SCHEMA_HINT}"
+    system = SYSTEM_PROMPT.format(label=subject_label(subject))
+    return f"{system}\n\n题目：{stem}\n\n可用知识卡片：\n{cards}\n\n{JSON_SCHEMA_HINT}"
 
 
-def build_retry_prompt(stem: str, retrievals: list[RetrievedChunk], errors: list[str]) -> str:
-    base = build_user_prompt(stem, retrievals)
+def build_retry_prompt(stem: str, retrievals: list[RetrievedChunk], errors: list[str],
+                       subject: str | None = None) -> str:
+    base = build_user_prompt(stem, retrievals, subject)
     detail = "\n".join(f"- {error}" for error in errors)
     return f"{base}\n\n上次输出存在以下问题，请严格修正后重新输出 JSON：\n{detail}"

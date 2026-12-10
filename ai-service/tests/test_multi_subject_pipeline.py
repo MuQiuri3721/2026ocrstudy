@@ -1,0 +1,90 @@
+import json
+from pathlib import Path
+
+import pytest
+
+from app.llm.client import LlmClient
+from app.llm.prompts import build_user_prompt
+from app.pipelines.ocr_adapter import MockDemoAdapter
+from app.pipelines.orchestrator import OfflinePipeline
+from app.rag.embedder import HashingEmbedder
+from app.rag.retriever import MultiSubjectRetriever
+
+DATA = Path(__file__).resolve().parents[2] / "data" / "knowledge"
+SUBJECTS = DATA / "subjects"
+SUBJECT_CODES = ["math_high", "physics_high", "cs_408", "english_high"]
+
+
+def _subject_assets(subject: str) -> tuple[set[str], set[str]]:
+    chunks = json.loads((SUBJECTS / subject / "chunks.json").read_text(encoding="utf-8"))
+    taxonomy = json.loads((SUBJECTS / subject / "taxonomy.json").read_text(encoding="utf-8"))
+    return {chunk["chunk_code"] for chunk in chunks}, {point["code"] for point in taxonomy["points"]}
+
+
+def _retriever(limit: int = 3) -> MultiSubjectRetriever:
+    return MultiSubjectRetriever(subjects_root=SUBJECTS, limit=limit, embedder=HashingEmbedder())
+
+
+def _pipeline(tmp_path, retriever: MultiSubjectRetriever) -> OfflinePipeline:
+    return OfflinePipeline(
+        index=None,
+        embedder=HashingEmbedder(),
+        llm=LlmClient(mock=True),
+        adapter=MockDemoAdapter(),
+        data_dir=tmp_path,
+        retriever=retriever,
+    )
+
+
+class TestMultiSubjectPipeline:
+    @pytest.mark.parametrize("subject", SUBJECT_CODES)
+    def test_offline_pipeline_stays_inside_subject(self, tmp_path, subject):
+        result = _pipeline(tmp_path, _retriever()).run(
+            {"taskNo": f"T-{subject}", "filePath": "missing.jpg", "subject": subject}
+        )
+        payload = result["result"]
+        chunk_codes, kp_codes = _subject_assets(subject)
+
+        assert payload["subject"] == subject
+        assert payload["subjectLabel"]
+        assert result["status"] == "SUCCEEDED"
+        assert result["refused"] == 0
+        assert len(payload["questions"]) == 3
+
+        citations = 0
+        violations = 0
+        for analysis in payload["analyses"]:
+            assert analysis["kpCode"] in kp_codes
+            assert isinstance(analysis["rootCauseChain"], list)
+            for citation in analysis["citations"]:
+                for code in citation["chunk_codes"]:
+                    citations += 1
+                    if code not in chunk_codes:
+                        violations += 1
+        assert citations > 0
+        assert violations == 0
+        assert violations / citations == 0.0
+
+        for question in payload["questions"]:
+            assert question["kpCodes"]
+            assert set(question["kpCodes"]) <= kp_codes
+
+    def test_default_subject_is_math_high(self, tmp_path):
+        payload = _pipeline(tmp_path, _retriever()).run({"filePath": "missing.jpg"})["result"]
+        assert payload["subject"] == "math_high"
+        assert payload["subjectLabel"] == "高中数学"
+
+    def test_prompt_uses_subject_label(self):
+        retrievals = _retriever().search("physics_high", "求加速度", top_k=3)
+        prompt = build_user_prompt("求加速度", retrievals, "physics_high")
+        assert "高中物理" in prompt
+        assert retrievals[0].chunk_code in prompt
+
+    def test_lru_keeps_three_shards(self):
+        retriever = _retriever(limit=3)
+        for subject in ["math_high", "physics_high", "cs_408", "english_high"]:
+            assert retriever.search(subject, "函数", top_k=1)
+
+        assert retriever.cached_subjects() == ["physics_high", "cs_408", "english_high"]
+        assert retriever.load_count == 4
+        assert retriever.limit == 3

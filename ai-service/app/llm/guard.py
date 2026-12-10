@@ -99,6 +99,7 @@ def analyze_with_guard(
     retrieve_threshold: float = DEFAULT_RETRIEVE_THRESHOLD,
     support_threshold: float = DEFAULT_SUPPORT_THRESHOLD,
     max_attempts: int = 2,
+    subject: str | None = None,
 ) -> GuardOutcome:
     """检索 → 生成 → 双校验 → 重试 1 次 → 仍失败则拒答。"""
     if not retrievals:
@@ -109,7 +110,10 @@ def analyze_with_guard(
     errors: list[str] = []
     last: GuardOutcome | None = None
     for attempt in range(1, max_attempts + 1):
-        payload = llm.analyze(stem, retrievals, errors if errors else None)
+        if subject:
+            payload = llm.analyze(stem, retrievals, errors if errors else None, subject=subject)
+        else:
+            payload = llm.analyze(stem, retrievals, errors if errors else None)
         outcome = run_guard(payload, retrievals, embedder, support_threshold)
         outcome.attempts = attempt
         if outcome.passed:

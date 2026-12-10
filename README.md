@@ -119,7 +119,7 @@ docker compose up -d --build
 docker compose -f docker-compose.lite.yml up -d --build
 ```
 
-启动完成后访问 `http://localhost:8088`（端口由 `.env` 的 `HTTP_PORT` 控制）。首次使用可在登录页直接注册账号；前端登录页也提供「离线演示体验」入口。停止服务用 `docker compose down`，清空数据库重来用 `docker compose down -v`。
+启动完成后：完整版访问 `http://localhost`（默认 80），Lite 版访问 `http://localhost:8088`；如需改端口，在执行 compose 前设置 `$env:HTTP_PORT=xxxx`。首次启动会自动执行 01 建表 → 02 demo 账号/24 学科配置 → 03 全量知识图谱；若沿用旧数据卷，03 不会重跑，需 `docker compose down -v` 或手工导入 `deploy/seed_knowledge_full.sql`。停止服务用 `docker compose down`，清空数据库重来用 `docker compose down -v`。注意：前端「离线演示」使用浏览器本地数据，要体验 24 学科、真实入库与千问链路，请用 `demo / demo1234` 真实登录或切到实时模式。
 
 ---
 

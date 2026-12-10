@@ -422,6 +422,27 @@ export interface UserStudyNoteItem {
   updatedAt: string
 }
 
+/** 学科 AI 对话 */
+export type ChatMode = 'socratic' | 'direct'
+
+export interface ChatTurn {
+  role: 'user' | 'assistant'
+  content: string
+  mode?: ChatMode
+  citations?: string[]
+  model?: string
+  grounded?: boolean
+  createdAt?: number
+}
+
+export interface ChatReply {
+  reply: string
+  mode: ChatMode
+  citations: string[]
+  model?: string
+  grounded?: boolean
+}
+
 /** 苏格拉底式多轮持久化启发消息 */
 export interface SocraticHintResponse {
   id?: number

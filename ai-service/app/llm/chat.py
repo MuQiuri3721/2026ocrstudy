@@ -1,0 +1,177 @@
+"""通用学科对话：支持「苏格拉底引导」与「直接讲解」两种模式。
+
+两种模式的差别只在系统提示与是否允许剧透答案；
+检索、引用编号校验与离线降级逻辑共用，保证没有 API Key 时也能给出可用回复。
+"""
+from __future__ import annotations
+
+import logging
+from typing import Any
+
+import httpx
+
+from app.llm.client import LlmClient
+from app.pipelines.subject_templates import subject_label
+from app.rag.index_reader import RetrievedChunk
+
+logger = logging.getLogger(__name__)
+
+MAX_HISTORY = 8
+MAX_REPLY_CHARS = 600
+SOCRATIC_LIMIT = 180
+
+SOCRATIC_SYSTEM = (
+    "你是「知阅启思」{subject}学科的苏格拉底式导师。\n"
+    "规则：\n"
+    "1) 不直接给出最终答案或完整解题步骤；\n"
+    "2) 每轮只推进一小步：先用一句话复述学生的卡点，再给 1 个聚焦追问或极小的提示；\n"
+    "3) 需要给公式骨架时，最多留一个空位让学生自己补全；\n"
+    "4) 只能引用下方知识卡片的编号，格式如 [PHY-MAG-04-0003]，没有依据就不要编号；\n"
+    "5) 中文，{limit} 字以内，公式用 $...$ 包裹；\n"
+    "6) 学生明确说“直接告诉我”时，也只给方法方向，仍留一步让他自己算。\n"
+    "可用知识卡片：\n{cards}"
+)
+
+DIRECT_SYSTEM = (
+    "你是「知阅启思」{subject}学科的讲解答疑助手。\n"
+    "要求：\n"
+    "1) 先给结论或核心公式，再给 2–4 步推导/要点，避免空话；\n"
+    "2) 引用下方知识卡片编号（如 [PHY-MAG-04-0003]），没有依据时说明“以下为通用讲解”；\n"
+    "3) 中文，{limit} 字以内，公式用 $...$ 包裹；\n"
+    "4) 结尾给 1 条自查建议（学生可以立刻做的一步）。\n"
+    "可用知识卡片：\n{cards}"
+)
+
+
+def _card_lines(chunks: list[RetrievedChunk]) -> str:
+    if not chunks:
+        return "（暂无知识卡片，请基于学科常识作答并说明没有引用依据）"
+    return "\n".join(f"[{c.chunk_code}] {c.content[:200]}" for c in chunks[:5])
+
+
+def _normalize_messages(messages: list[dict] | None) -> list[dict[str, str]]:
+    cleaned: list[dict[str, str]] = []
+    for item in messages or []:
+        role = str(item.get("role") or "user")
+        content = str(item.get("content") or "").strip()
+        if role not in ("user", "assistant") or not content:
+            continue
+        cleaned.append({"role": role, "content": content[:2000]})
+    return cleaned[-MAX_HISTORY:]
+
+
+def _extract_citations(text: str, allowed: list[str]) -> list[str]:
+    hits: list[str] = []
+    for code in allowed:
+        if f"[{code}]" in text or code in text:
+            hits.append(code)
+    return hits
+
+
+def _mock_reply(mode: str, question: str, chunks: list[RetrievedChunk]) -> dict[str, Any]:
+    """离线降级：用检索到的知识卡片拼一条结构化的确定性回复。"""
+    first = chunks[0] if chunks else None
+    code = first.chunk_code if first else ""
+    basis = (first.content if first else "").strip()
+    cite = f"[{code}]" if code else ""
+
+    if mode == "socratic":
+        if basis:
+            reply = (
+                f"先不急着套公式。你问的是「{question[:24]}」，可以先回到卡片里的这句话："
+                f"{basis[:80]}{'…' if len(basis) > 80 else ''}{cite}\n\n"
+                "那你能先说出题目里哪个量是保持不变的？"
+            )
+        else:
+            reply = (
+                f"先不急着套公式。针对「{question[:24]}」，你能先用一句话说清题目要你求什么、"
+                "已知条件里哪个是干扰项吗？"
+            )
+        return {
+            "reply": reply[:MAX_REPLY_CHARS],
+            "mode": mode,
+            "citations": [code] if code else [],
+            "model": "offline-socratic",
+            "grounded": bool(chunks),
+        }
+
+    if basis:
+        reply = (
+            f"结论要点：{basis[:120]}{'…' if len(basis) > 120 else ''}{cite}\n\n"
+            "怎么用：\n"
+            "1) 先判断题目是否满足该结论的适用条件；\n"
+            "2) 代入已知量前先统一单位、规定正方向；\n"
+            "3) 算完回代检验数量级与符号。\n\n"
+            "自查：把这道题的条件逐条对照上面的适用条件，有哪一条不满足？"
+        )
+    else:
+        reply = (
+            f"关于「{question[:24]}」：以下是通用讲解，未检索到可引用的课标卡片。\n"
+            "1) 先写清已知量与目标量；\n"
+            "2) 选择与该目标量直接相关的定义式或定理；\n"
+            "3) 代入并检验单位与符号。\n\n"
+            "自查：你能用一句话说出为什么选这个公式吗？"
+        )
+    return {
+        "reply": reply[:MAX_REPLY_CHARS],
+        "mode": mode,
+        "citations": [code] if code else [],
+        "model": "offline-direct",
+        "grounded": bool(chunks),
+    }
+
+
+def generate_chat_reply(
+    llm: LlmClient,
+    *,
+    mode: str,
+    messages: list[dict] | None,
+    subject: str = "math_high",
+    retrievals: list[RetrievedChunk] | None = None,
+) -> dict[str, Any]:
+    """生成一轮对话回复，返回统一结构给 Java 侧。"""
+    normalized_mode = "socratic" if str(mode).lower() == "socratic" else "direct"
+    history = _normalize_messages(messages)
+    question = next((m["content"] for m in reversed(history) if m["role"] == "user"), "").strip()
+    if not question:
+        question = "请帮我梳理当前学科的薄弱点。"
+    chunks = list(retrievals or [])
+    allowed = [c.chunk_code for c in chunks]
+    limit = SOCRATIC_LIMIT if normalized_mode == "socratic" else 320
+
+    if getattr(llm, "mock", True):
+        return _mock_reply(normalized_mode, question, chunks)
+
+    template = SOCRATIC_SYSTEM if normalized_mode == "socratic" else DIRECT_SYSTEM
+    system = template.format(subject=subject_label(subject), limit=limit, cards=_card_lines(chunks))
+    payload_messages: list[dict[str, str]] = [{"role": "system", "content": system}]
+    payload_messages += history[-MAX_HISTORY:]
+    payload = {
+        "model": llm.model,
+        "temperature": 0.35 if normalized_mode == "socratic" else 0.2,
+        "max_tokens": 700,
+        "messages": payload_messages,
+    }
+    headers = {"Authorization": f"Bearer {llm.api_key}"}
+    client_kwargs: dict[str, Any] = {"timeout": llm.timeout}
+    if getattr(llm, "_transport", None) is not None:
+        client_kwargs["transport"] = llm._transport
+    try:
+        with httpx.Client(**client_kwargs) as client:
+            resp = client.post(f"{llm.base_url}/chat/completions", json=payload, headers=headers)
+            resp.raise_for_status()
+            raw = resp.json()["choices"][0]["message"]["content"]
+        reply = str(raw or "").strip()[:MAX_REPLY_CHARS]
+        if not reply:
+            raise ValueError("empty reply")
+        citations = _extract_citations(reply, allowed)
+        return {
+            "reply": reply,
+            "mode": normalized_mode,
+            "citations": citations,
+            "model": llm.model,
+            "grounded": bool(citations),
+        }
+    except Exception as exc:  # noqa: BLE001 - 任何异常都降级到确定性回复
+        logger.warning("对话 LLM 调用降级: %s", exc)
+        return _mock_reply(normalized_mode, question, chunks)

@@ -10,6 +10,7 @@ import {
   FileUp,
   Layers,
   LogOut,
+  MessageSquare,
   Network,
   Search,
   ShieldCheck,
@@ -37,6 +38,7 @@ const navGroups = computed(() => [
     label: '研学',
     items: [
       { path: '/dashboard', label: '学情诊断看板', icon: BarChart3 },
+      { path: '/chat', label: 'AI 学科对话', icon: MessageSquare },
       { path: '/upload', label: '上传与解析', icon: FileUp },
       { path: '/task/latest', matchPrefix: '/task/', label: '试卷归因台', icon: Sparkles },
       { path: '/review', label: 'FSRS 今日复习', icon: Clock3 }

@@ -10,6 +10,7 @@ from app.core.callback import post_callback
 from app.core.config import settings
 from app.core.logging import set_trace_id
 from app.core.security import verify
+from app.llm.chat import generate_chat_reply
 from app.llm.client import LlmClient
 from app.llm.growth_coach import generate_growth_report
 from app.llm.profile_insight import generate_profile_insight
@@ -189,6 +190,47 @@ async def socratic_guide(
         retrievals=retrievals,
         prereqs=list(payload.get("prereqs") or []),
         history=list(payload.get("history") or []),
+    )
+
+
+@router.post("/chat")
+async def chat(
+    request: Request,
+    x_timestamp: str = Header(default="", alias="X-Timestamp"),
+    x_sign: str = Header(default="", alias="X-Sign"),
+    x_trace_id: str = Header(default="", alias="X-Trace-Id"),
+):
+    """学科对话：苏格拉底引导 / 直接讲解两种模式，带分片检索与引用编号校验。"""
+    raw = await request.body()
+    if not verify(x_timestamp, raw, x_sign):
+        raise HTTPException(status_code=401, detail="invalid signature")
+    set_trace_id(x_trace_id or "chat")
+
+    payload = json.loads(raw)
+    messages = payload.get("messages")
+    if not isinstance(messages, list) or not messages:
+        raise HTTPException(status_code=400, detail="messages required")
+
+    mode = str(payload.get("mode") or "direct").strip().lower()
+    subject = str(payload.get("subject") or "math_high").strip() or "math_high"
+    last_user = ""
+    for item in reversed(messages):
+        if isinstance(item, dict) and item.get("role") == "user" and item.get("content"):
+            last_user = str(item["content"])[:500]
+            break
+
+    pipeline = get_default_pipeline()
+    try:
+        retrievals = pipeline.search(subject, last_user or "学科知识", top_k=4)
+    except Exception:
+        retrievals = []
+
+    return generate_chat_reply(
+        pipeline.llm,
+        mode=mode,
+        messages=messages,
+        subject=subject,
+        retrievals=retrievals,
     )
 
 

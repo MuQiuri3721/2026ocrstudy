@@ -9,6 +9,7 @@ import {
   FileText,
   FileUp,
   Layers,
+  MessageSquare,
   Network,
   Search,
   ShieldCheck,
@@ -78,6 +79,7 @@ async function ensureSearchIndex() {
 const actions = computed<PaletteAction[]>(() => {
   const nav: PaletteAction[] = [
     { id: 'nav-dashboard', group: '页面跳转', label: '学情诊断看板', hint: '/dashboard', icon: BarChart3, run: () => router.push('/dashboard') },
+    { id: 'nav-chat', group: '页面跳转', label: 'AI 学科对话（苏格拉底 / 直接讲解）', hint: '/chat', icon: MessageSquare, run: () => router.push('/chat') },
     { id: 'nav-upload', group: '页面跳转', label: '上传试卷与 8 态解析', hint: '/upload', icon: FileUp, run: () => router.push('/upload') },
     { id: 'nav-task', group: '页面跳转', label: '试卷归因工作台', hint: '/task/latest', icon: Sparkles, run: () => router.push('/task/latest') },
     { id: 'nav-review', group: '页面跳转', label: 'FSRS 今日错题复习', hint: '/review', icon: Clock3, run: () => router.push('/review') },

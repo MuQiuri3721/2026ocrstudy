@@ -4,6 +4,8 @@ import type {
   ApiResponse,
   AuthResponse,
   CaptchaResponse,
+  ChatMode,
+  ChatReply,
   ExamComparisonResponse,
   KnowledgeChunkDetail,
   LearnerProfileOverview,
@@ -1125,6 +1127,63 @@ export const api = {
       return buildDemoStudyHeatmap(days)
     }
     return unwrap(await http.get<ApiResponse<StudyHeatmapResponse>>('/analytics/study-heatmap', { params: { days } }))
+  },
+
+  /** 学科 AI 对话：苏格拉底引导 / 直接讲解 */
+  async chat(payload: {
+    mode: ChatMode
+    subject?: string
+    messages: Array<{ role: 'user' | 'assistant'; content: string }>
+  }): Promise<ChatReply> {
+    if (isDemo()) {
+      const question = [...payload.messages].reverse().find((m) => m.role === 'user')?.content || ''
+      await new Promise((resolve) => setTimeout(resolve, 420))
+      return buildDemoChatReply(payload.mode, question)
+    }
+    return unwrap(await http.post<ApiResponse<ChatReply>>('/chat', payload))
+  }
+}
+
+/** 离线演示：按字面重合度挑一张演示知识卡，再按模式拼出结构化回复 */
+function buildDemoChatReply(mode: ChatMode, question: string): ChatReply {
+  const text = (question || '').replace(/\s+/g, '')
+  const chars = new Set(text.split(''))
+  const ranked = Object.values(DEMO_CHUNKS)
+    .map((chunk) => {
+      let score = 0
+      for (const ch of chars) {
+        if (chunk.content.includes(ch)) score += 1
+      }
+      return { chunk, score }
+    })
+    .sort((a, b) => b.score - a.score)
+  const best = ranked[0]?.score > 2 ? ranked[0].chunk : null
+  const basis = best?.content || ''
+  const cite = best ? `[${best.chunkCode}]` : ''
+  const topic = text.slice(0, 20) || '这个知识点'
+
+  if (mode === 'socratic') {
+    const reply = basis
+      ? `先别急着套公式。你问的是「${topic}」，可以先看卡片里的这句话：${basis.slice(0, 70)}${basis.length > 70 ? '…' : ''}${cite}\n\n那你能先说出：题目里哪个量在整个过程中保持不变？`
+      : `先别急着套公式。针对「${topic}」，你能先用一句话说清题目要你求什么、已知条件里哪个是干扰项吗？`
+    return {
+      reply,
+      mode,
+      citations: best ? [best.chunkCode] : [],
+      model: 'demo-socratic',
+      grounded: Boolean(best)
+    }
+  }
+
+  const reply = basis
+    ? `结论要点：${basis.slice(0, 110)}${basis.length > 110 ? '…' : ''}${cite}\n\n怎么用：\n1) 先确认题目满足该结论的适用条件；\n2) 统一单位、规定正方向后再代入；\n3) 算完回代检验数量级与符号。\n\n自查：把题目条件逐条对照上面的适用条件，有哪一条不满足？`
+    : `关于「${topic}」：以下是通用讲解（演示模式未检索到可引用卡片）。\n1) 先写清已知量与目标量；\n2) 选择与目标量直接相关的定义式或定理；\n3) 代入后检验单位与符号。\n\n自查：你能用一句话说出为什么选这个公式吗？`
+  return {
+    reply,
+    mode,
+    citations: best ? [best.chunkCode] : [],
+    model: 'demo-direct',
+    grounded: Boolean(best)
   }
 }
 

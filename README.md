@@ -188,6 +188,7 @@ docker compose -f docker-compose.lite.yml config --quiet
 - **AI 个性化导师评语**：`POST /internal/profile-insight`（HMAC）有 Key 时调用 qwen-plus 生成 3 条带数据证据评语，无 Key 自动确定性降级。
 - **Obsidian 双向知识库**：`/api/export/obsidian/{preview,vault,merge,graph,sync-local,import-notes}` 与 `GET /api/notes` 支持双链星图、受控本地直写（拒绝路径穿越）、手写批注无损合并与反向回流落库。
 - **持久化多轮苏格拉底**：`/api/questions/{id}/socratic` 自动携带历史对话并落库，`GET/DELETE .../history` 支持回放与重置；1/2 阶不剧透、3 阶完整溯源。
+- **AI 学科对话（新增）**：`POST /api/chat` 无状态转发到 Python `/internal/chat`，支持「苏格拉底引导 / 直接讲解」两种模式；每次回复先按当前学科分片检索 4 张知识卡，再校验引用编号；前端 `/chat` 页面提供会话栏、模式切换、ASCII 等待动效与知识卡回跳，对话仅保存在本机浏览器。
 - **AI 变式真批改 + 自适应组卷**：`/api/variants/{id}/practice` 支持 `userAnswer` 真批改并按 score/100 连续更新掌握度，wrong/partial 自动幂等入 FSRS；`POST /api/quiz/adaptive/generate` 按高杠杆薄弱点组装个性化微测验。
 
 ### Wave 7 学习资产与成长分析闭环
@@ -211,6 +212,7 @@ docker compose -f docker-compose.lite.yml config --quiet
 - **F15 画像与 7 日计划**：`GET /api/profile/overview`、`POST /api/profile/plan/checkin`
 - **F16 Obsidian 双向同步**：`/api/export/obsidian/{preview, vault, merge, graph, sync-local, import-notes}`、`GET /api/notes`
 - **F17 多轮苏格拉底**：`POST /api/questions/{id}/socratic`、`GET/DELETE /api/questions/{id}/socratic/history`
+- **F18 学科 AI 对话**：`POST /api/chat`（`mode=socratic|direct`，无状态；历史由前端本地保存）
 - **F18 AI 变式真批改**：`POST /api/variants/{id}/practice`（`userAnswer` 真批改 / `result` 兼容模式）
 - **F19 自适应组卷**：`POST /api/quiz/adaptive/generate`
 - **内部跨语言通信**：`POST /internal/tasks`、`GET /internal/tasks/{taskNo}`、`POST /internal/callback`、`POST /internal/profile-insight`、`POST /internal/grade-variant`，强制 `X-Sign = HMAC-SHA256(timestamp + "\n" + raw_body, secret)` 与 ±300 秒防重放，失败回调携带 `X-Trace-Id` 落库 `task_dead_letter`。

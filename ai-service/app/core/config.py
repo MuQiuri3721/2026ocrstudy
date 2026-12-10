@@ -22,14 +22,21 @@ class Settings(BaseSettings):
     inline_exec_mode: bool = False
 
     ocr_provider: str = "mock_demo"
+    baidu_ocr_api_key: str = ""
+    baidu_ocr_secret_key: str = ""
+    umi_ocr_base_url: str = ""
     ocr_timeout_sec: int = 10
-    vlm_timeout_sec: int = 8
-    llm_timeout_sec: int = 15
+
+    vlm_base_url: str = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    vlm_api_key: str = ""
+    vlm_model: str = "qwen-vl-plus"
+    vlm_timeout_sec: int = 12
     vlm_max_crops_per_task: int = 5
 
-    llm_base_url: str = ""
+    llm_base_url: str = "https://dashscope.aliyuncs.com/compatible-mode/v1"
     llm_api_key: str = ""
-    llm_model: str = "deepseek-chat"
+    llm_model: str = "qwen-plus"
+    llm_timeout_sec: int = 20
 
     @property
     def redis_url(self) -> str:

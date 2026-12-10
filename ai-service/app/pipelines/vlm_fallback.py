@@ -1,14 +1,25 @@
 from __future__ import annotations
 
 import asyncio
+import base64
+import logging
 from dataclasses import dataclass
-from typing import Awaitable, Callable
+from typing import Any, Awaitable, Callable
 
+import cv2
+import httpx
 import numpy as np
 
 from app.pipelines.ocr_adapter import OcrBlock, select_vlm_candidates
 
+logger = logging.getLogger(__name__)
 VLM_MAX_PER_TASK = 5
+
+VLM_TRANSCRIBE_PROMPT = (
+    "你是试卷局部文字与公式转录助手。请忠实转录图中出现的印刷体和手写体文字，"
+    "所有数学/物理/化学公式统一使用标准 LaTeX 行内格式（$...$）。"
+    "严禁解题、严禁补充图中不存在的内容，只直接输出转录后的纯文本。"
+)
 
 
 @dataclass(frozen=True)
@@ -94,3 +105,131 @@ async def refine_with_vlm(
         return VlmRefinement(candidate.block, vlm_text, False, True, ratio)
 
     return list(await asyncio.gather(*(run(candidate) for candidate in candidates)))
+
+
+def encode_crop_data_url(crop: np.ndarray) -> str:
+    """将 OpenCV BGR 裁剪图编码为 OpenAI Vision 兼容 JPEG base64 Data URI。"""
+    ok, buf = cv2.imencode(".jpg", crop, [int(cv2.IMWRITE_JPEG_QUALITY), 90])
+    if not ok:
+        raise ValueError("failed to encode VLM crop to JPEG")
+    b64 = base64.b64encode(buf.tobytes()).decode("ascii")
+    return f"data:image/jpeg;base64,{b64}"
+
+
+class OpenAIVisionVlmClient:
+    """OpenAI Vision 兼容视觉复核客户端（支持阿里云百炼 qwen-vl-plus / 智谱 glm-4v-flash / Ollama）。"""
+
+    def __init__(
+        self,
+        base_url: str = "https://dashscope.aliyuncs.com/compatible-mode/v1",
+        api_key: str = "",
+        model: str = "qwen-vl-plus",
+        timeout: float = 12.0,
+        max_crops: int = VLM_MAX_PER_TASK,
+        transport: httpx.AsyncBaseTransport | None = None,
+    ) -> None:
+        self.base_url = (base_url or "https://dashscope.aliyuncs.com/compatible-mode/v1").rstrip("/")
+        self.api_key = api_key.strip()
+        self.model = model or "qwen-vl-plus"
+        self.timeout = timeout
+        self.max_crops = max(1, min(VLM_MAX_PER_TASK, max_crops))
+        self._transport = transport
+
+    @property
+    def enabled(self) -> bool:
+        return bool(self.api_key)
+
+    async def transcribe_crop(self, crop: np.ndarray) -> str | None:
+        if not self.enabled:
+            return None
+        data_url = encode_crop_data_url(crop)
+        payload = {
+            "model": self.model,
+            "temperature": 0.0,
+            "max_tokens": 300,
+            "messages": [
+                {
+                    "role": "user",
+                    "content": [
+                        {"type": "text", "text": VLM_TRANSCRIBE_PROMPT},
+                        {"type": "image_url", "image_url": {"url": data_url}},
+                    ],
+                }
+            ],
+        }
+        headers = {"Authorization": f"Bearer {self.api_key}"}
+        client_kwargs: dict[str, Any] = {"timeout": self.timeout}
+        if self._transport is not None:
+            client_kwargs["transport"] = self._transport
+        async with httpx.AsyncClient(**client_kwargs) as client:
+            resp = await client.post(f"{self.base_url}/chat/completions", json=payload, headers=headers)
+            resp.raise_for_status()
+            data = resp.json()
+        choices = data.get("choices") or []
+        if not choices:
+            return None
+        content = (choices[0].get("message") or {}).get("content", "")
+        if isinstance(content, list):
+            parts = [str(p.get("text", "")) for p in content if isinstance(p, dict)]
+            content = "".join(parts)
+        text = str(content).strip()
+        return text or None
+
+    def refine_blocks_sync(
+        self,
+        image: np.ndarray,
+        blocks: list[OcrBlock],
+    ) -> tuple[list[OcrBlock], dict[str, Any]]:
+        """同步封装低置信裁剪复核：供编排主流程调用，未配密钥时原样透传。"""
+        if not self.enabled or not blocks:
+            return list(blocks), {"enabled": self.enabled, "checked": 0, "adopted": 0, "review_flagged": 0}
+
+        candidates = build_candidates(image, blocks)[: self.max_crops]
+        if not candidates:
+            return list(blocks), {"enabled": True, "checked": 0, "adopted": 0, "review_flagged": 0}
+
+        try:
+            refinements = asyncio.run(
+                refine_with_vlm(candidates, self.transcribe_crop, timeout=self.timeout)
+            )
+        except RuntimeError:
+            loop = asyncio.new_event_loop()
+            try:
+                refinements = loop.run_until_complete(
+                    refine_with_vlm(candidates, self.transcribe_crop, timeout=self.timeout)
+                )
+            finally:
+                loop.close()
+        except Exception as exc:
+            logger.warning("VLM 复核异常，保留原始 OCR 文本: %s", exc)
+            return list(blocks), {"enabled": True, "checked": len(candidates), "adopted": 0, "review_flagged": len(candidates)}
+
+        by_key = {(r.block.page_no, r.block.bbox, r.block.text): r for r in refinements}
+        updated: list[OcrBlock] = []
+        adopted = 0
+        flagged = 0
+        for blk in blocks:
+            ref = by_key.get((blk.page_no, blk.bbox, blk.text))
+            if ref and ref.adopted and ref.vlm_text:
+                adopted += 1
+                updated.append(
+                    OcrBlock(
+                        text=ref.vlm_text,
+                        bbox=blk.bbox,
+                        confidence=max(blk.confidence, 0.85),
+                        page_no=blk.page_no,
+                        latex=blk.latex,
+                    )
+                )
+            else:
+                if ref and ref.needs_review:
+                    flagged += 1
+                updated.append(blk)
+
+        return updated, {
+            "enabled": True,
+            "model": self.model,
+            "checked": len(refinements),
+            "adopted": adopted,
+            "review_flagged": flagged,
+        }

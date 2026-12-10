@@ -67,12 +67,21 @@ npm run dev
 
 访问 `http://localhost:5173`，支持**离线演示模式**与**实时后端 API（`/api`）**一键切换；实时演示账号：`demo` / `demo1234`。
 
-### 2. AI 服务本地启动
+### 2. AI 服务本地启动（支持离线 RapidOCR 真识卷 + 一键接真实 VLM/LLM）
 
 ```powershell
 cd ai-service
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+# 方式 2A：单进程 Inline 模式（零 Redis，推荐本地真卷实测）
+# 在 ai-service/.env 中配置 OCR_PROVIDER=rapidocr（离线免费真识别）
+# 并按需填入 VLM_API_KEY / LLM_API_KEY（推荐阿里云百炼 1 个 Key 同时跑 qwen-vl-plus + qwen-plus）
+$env:INLINE_EXEC_MODE='true'
+$env:OCR_PROVIDER='rapidocr'
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --port 8000
+
+# 方式 2B：标准 Redis + Celery 双队列模式
 $env:REDIS_HOST='localhost'
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --port 8000
 ```

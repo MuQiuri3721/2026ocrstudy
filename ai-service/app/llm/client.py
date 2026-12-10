@@ -12,21 +12,28 @@ logger = logging.getLogger(__name__)
 
 
 class LlmClient:
-    """OpenAI 兼容客户端：DeepSeek / Ollama / vLLM 均可；无 Key 时使用离线 mock。"""
+    """OpenAI 兼容客户端：阿里云百炼 Qwen / DeepSeek / 智谱 GLM / Ollama / vLLM 均可；无 Key 时使用离线 mock。"""
 
     def __init__(
         self,
         base_url: str = "",
         api_key: str = "",
-        model: str = "deepseek-chat",
-        mock: bool = True,
-        timeout: float = 15.0,
+        model: str = "qwen-plus",
+        mock: bool = False,
+        timeout: float = 20.0,
+        transport: httpx.BaseTransport | None = None,
     ) -> None:
-        self.base_url = base_url.rstrip("/")
-        self.api_key = api_key
-        self.model = model
-        self.mock = mock or not api_key
+        self.api_key = (api_key or "").strip()
+        self.model = model or "qwen-plus"
+        default_url = (
+            "https://api.deepseek.com/v1"
+            if "deepseek" in self.model.lower()
+            else "https://dashscope.aliyuncs.com/compatible-mode/v1"
+        )
+        self.base_url = (base_url or default_url).rstrip("/")
+        self.mock = bool(mock) or not self.api_key
         self.timeout = timeout
+        self._transport = transport
 
     def analyze(
         self,
@@ -45,16 +52,22 @@ class LlmClient:
         payload = {
             "model": self.model,
             "temperature": 0.2,
-            "max_tokens": 600,
+            "max_tokens": 800,
             "response_format": {"type": "json_object"},
             "messages": [{"role": "user", "content": prompt}],
         }
         headers = {"Authorization": f"Bearer {self.api_key}"}
-        with httpx.Client(timeout=self.timeout) as client:
+        client_kwargs: dict = {"timeout": self.timeout}
+        if self._transport is not None:
+            client_kwargs["transport"] = self._transport
+        with httpx.Client(**client_kwargs) as client:
             response = client.post(f"{self.base_url}/chat/completions", json=payload, headers=headers)
+            if response.status_code == 400 and "response_format" in response.text.lower():
+                fallback_payload = {k: v for k, v in payload.items() if k != "response_format"}
+                response = client.post(f"{self.base_url}/chat/completions", json=fallback_payload, headers=headers)
             response.raise_for_status()
             content = response.json()["choices"][0]["message"]["content"]
-        return json.loads(content)
+        return _parse_llm_json(content)
 
     def _mock_response(self, stem: str, retrievals: list[RetrievedChunk]) -> dict:
         first = retrievals[0] if retrievals else None
@@ -75,3 +88,23 @@ class LlmClient:
                 {"stem": f"变式三（同知识点）：{stem[:24]} 改为证明题。", "answer": "见解析", "explanation": basis[:60]},
             ],
         }
+
+
+def _parse_llm_json(content: str) -> dict:
+    """容错解析模型返回的 JSON，兼容 ```json ... ``` 代码块包裹。"""
+    text = (content or "").strip()
+    if text.startswith("```"):
+        lines = text.splitlines()
+        if lines and lines[0].startswith("```"):
+            lines = lines[1:]
+        if lines and lines[-1].strip().startswith("```"):
+            lines = lines[:-1]
+        text = "\n".join(lines).strip()
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        start = text.find("{")
+        end = text.rfind("}")
+        if start != -1 and end > start:
+            return json.loads(text[start : end + 1])
+        raise

@@ -1,7 +1,18 @@
 from __future__ import annotations
 
+import base64
+import logging
+import threading
+import time
 from dataclasses import dataclass, field
-from typing import Callable, Protocol
+from pathlib import Path
+from typing import Any, Callable, Protocol
+
+import cv2
+import httpx
+import numpy as np
+
+logger = logging.getLogger(__name__)
 
 ACCEPT_THRESHOLD = 0.92
 REVIEW_THRESHOLD = 0.70
@@ -165,14 +176,216 @@ class HttpAdapter:
         raise ValueError(f"unsupported provider: {self.name}")
 
 
-PROVIDERS = ("baidu_paper", "baidu_general", "umi_ocr", "mock_demo")
+_RAPID_OCR_LOCK = threading.Lock()
+_RAPID_OCR_ENGINE: Any = None
+
+
+def _get_rapidocr_engine() -> Any:
+    global _RAPID_OCR_ENGINE
+    if _RAPID_OCR_ENGINE is None:
+        with _RAPID_OCR_LOCK:
+            if _RAPID_OCR_ENGINE is None:
+                from rapidocr_onnxruntime import RapidOCR
+
+                _RAPID_OCR_ENGINE = RapidOCR()
+    return _RAPID_OCR_ENGINE
+
+
+def is_rapidocr_available() -> bool:
+    try:
+        import rapidocr_onnxruntime  # noqa: F401
+        return True
+    except Exception:
+        return False
+
+
+def parse_rapidocr_raw(raw_items: list | None, page_no: int = 1) -> OcrResult:
+    """把 RapidOCR 返回的 [[4点坐标, 文本, 置信度], ...] 转为统一 OcrResult。"""
+    blocks: list[OcrBlock] = []
+    for item in raw_items or []:
+        if not isinstance(item, (list, tuple)) or len(item) < 3:
+            continue
+        box, text, score = item[0], str(item[1]).strip(), float(item[2])
+        if not text or not box:
+            continue
+        xs = [float(pt[0]) for pt in box]
+        ys = [float(pt[1]) for pt in box]
+        blocks.append(
+            OcrBlock(
+                text=text,
+                bbox=(min(xs), min(ys), max(xs), max(ys)),
+                confidence=round(max(0.0, min(1.0, score)), 4),
+                page_no=page_no,
+            )
+        )
+    return OcrResult(provider="rapidocr", blocks=blocks)
+
+
+class RapidOcrAdapter:
+    """本地离线 RapidOCR（Apache-2.0 / PP-OCRv4 ONNX），零 API 费、断网可用。"""
+
+    name = "rapidocr"
+
+    def __init__(self, engine_factory: Callable[[], Any] | None = None) -> None:
+        self._engine_factory = engine_factory or _get_rapidocr_engine
+
+    def parse(self, image_path: str) -> OcrResult:
+        path = Path(image_path)
+        if not path.exists():
+            return OcrResult(provider=self.name, blocks=[])
+        data = np.fromfile(str(path), dtype=np.uint8)
+        image = cv2.imdecode(data, cv2.IMREAD_COLOR)
+        if image is None:
+            return OcrResult(provider=self.name, blocks=[])
+        return self.parse_image(image, page_no=1)
+
+    def parse_image(self, image: np.ndarray, page_no: int = 1) -> OcrResult:
+        engine = self._engine_factory()
+        raw_items, _ = engine(image)
+        return parse_rapidocr_raw(raw_items, page_no=page_no)
+
+
+def _read_image_b64(image_or_path: str | np.ndarray) -> str:
+    if isinstance(image_or_path, np.ndarray):
+        ok, buf = cv2.imencode(".png", image_or_path)
+        if not ok:
+            raise ValueError("failed to encode image array to PNG")
+        return base64.b64encode(buf.tobytes()).decode("ascii")
+    raw_bytes = Path(image_or_path).read_bytes()
+    return base64.b64encode(raw_bytes).decode("ascii")
+
+
+def make_baidu_requester(
+    provider: str,
+    api_key: str,
+    secret_key: str,
+    timeout: float = 10.0,
+    transport: httpx.BaseTransport | None = None,
+) -> Callable[[str], dict]:
+    """构建百度智能云 OCR（试卷分析 / 通用高精度）HTTP 请求器，带 token 内存缓存。"""
+    endpoint = (
+        "https://aip.baidubce.com/rest/2.0/ocr/v1/doc_analysis"
+        if provider == "baidu_paper"
+        else "https://aip.baidubce.com/rest/2.0/ocr/v1/accurate"
+    )
+    token_state: dict[str, Any] = {"token": "", "expires_at": 0.0}
+    lock = threading.Lock()
+
+    def _get_token(client: httpx.Client) -> str:
+        now = time.time()
+        with lock:
+            if token_state["token"] and now < token_state["expires_at"] - 60:
+                return token_state["token"]
+            resp = client.post(
+                "https://aip.baidubce.com/oauth/2.0/token",
+                params={
+                    "grant_type": "client_credentials",
+                    "client_id": api_key,
+                    "client_secret": secret_key,
+                },
+            )
+            resp.raise_for_status()
+            body = resp.json()
+            token = body.get("access_token", "")
+            if not token:
+                raise RuntimeError(f"baidu oauth failed: {body}")
+            token_state["token"] = token
+            token_state["expires_at"] = now + float(body.get("expires_in", 3600))
+            return token
+
+    def _request(image_path: str) -> dict:
+        img_b64 = _read_image_b64(image_path)
+        client_kwargs: dict[str, Any] = {"timeout": timeout}
+        if transport is not None:
+            client_kwargs["transport"] = transport
+        with httpx.Client(**client_kwargs) as client:
+            token = _get_token(client)
+            resp = client.post(
+                endpoint,
+                params={"access_token": token},
+                data={"image": img_b64, "probability": "true"},
+            )
+            resp.raise_for_status()
+            return resp.json()
+
+    return _request
+
+
+def make_umi_ocr_requester(
+    base_url: str,
+    timeout: float = 10.0,
+    transport: httpx.BaseTransport | None = None,
+) -> Callable[[str], dict]:
+    """构建本地 Umi-OCR HTTP 请求器。"""
+    url = f"{base_url.rstrip('/')}/api/ocr"
+
+    def _request(image_path: str) -> dict:
+        img_b64 = _read_image_b64(image_path)
+        client_kwargs: dict[str, Any] = {"timeout": timeout}
+        if transport is not None:
+            client_kwargs["transport"] = transport
+        with httpx.Client(**client_kwargs) as client:
+            resp = client.post(url, json={"base64": img_b64, "options": {"data.format": "dict"}})
+            resp.raise_for_status()
+            return resp.json()
+
+    return _request
+
+
+PROVIDERS = ("rapidocr", "baidu_paper", "baidu_general", "umi_ocr", "mock_demo", "auto")
 
 
 def get_adapter(name: str, request: Callable[[str], dict] | None = None) -> PaperParserAdapter:
     if name == "mock_demo":
         return MockDemoAdapter()
+    if name == "rapidocr":
+        return RapidOcrAdapter()
     if name in {"baidu_paper", "baidu_general", "umi_ocr"}:
         if request is None:
             raise ValueError(f"provider {name} requires a request callable")
         return HttpAdapter(name, request)
     raise ValueError(f"unknown provider: {name}")
+
+
+def build_configured_adapter(
+    provider: str = "mock_demo",
+    *,
+    baidu_api_key: str = "",
+    baidu_secret_key: str = "",
+    umi_base_url: str = "",
+    timeout: float = 10.0,
+) -> PaperParserAdapter:
+    """按运行期环境变量构建真实 OCR 适配器，缺少密钥时优雅回退。"""
+    name = (provider or "mock_demo").strip().lower()
+    if name == "mock":
+        name = "mock_demo"
+
+    if name == "auto":
+        if baidu_api_key and baidu_secret_key:
+            name = "baidu_paper"
+        elif umi_base_url:
+            name = "umi_ocr"
+        elif is_rapidocr_available():
+            name = "rapidocr"
+        else:
+            name = "mock_demo"
+
+    if name == "rapidocr":
+        if is_rapidocr_available():
+            return RapidOcrAdapter()
+        logger.warning("rapidocr-onnxruntime 未安装，自动降级至 mock_demo")
+        return MockDemoAdapter()
+
+    if name in {"baidu_paper", "baidu_general"}:
+        if baidu_api_key and baidu_secret_key:
+            return HttpAdapter(name, make_baidu_requester(name, baidu_api_key, baidu_secret_key, timeout=timeout))
+        logger.warning("%s 未配置 BAIDU_OCR_API_KEY / SECRET_KEY，回退本地可用引擎", name)
+        return RapidOcrAdapter() if is_rapidocr_available() else MockDemoAdapter()
+
+    if name == "umi_ocr":
+        if umi_base_url:
+            return HttpAdapter(name, make_umi_ocr_requester(umi_base_url, timeout=timeout))
+        logger.warning("umi_ocr 未配置 UMI_OCR_BASE_URL，回退本地可用引擎")
+        return RapidOcrAdapter() if is_rapidocr_available() else MockDemoAdapter()
+
+    return MockDemoAdapter()

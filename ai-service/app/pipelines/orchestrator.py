@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+import logging
+import tempfile
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -19,14 +21,22 @@ from app.pipelines.mark_detect import (
     QuestionBox,
     detect_red_marks,
 )
-from app.pipelines.ocr_adapter import PaperParserAdapter, get_adapter
+from app.pipelines.ocr_adapter import (
+    PaperParserAdapter,
+    build_configured_adapter,
+    get_adapter,
+)
+from app.pipelines.pdf_loader import load_pdf
 from app.pipelines.preprocess import preprocess
 from app.pipelines.structure import TextLine, analyze_page
 from app.pipelines.subject_templates import DEMO_BBOXES, demo_questions, subject_label
+from app.pipelines.vlm_fallback import OpenAIVisionVlmClient
 from app.rag.embedder import Embedder, get_embedder
 from app.rag.index_reader import ChunkIndex
 from app.rag.prerequisite import trace_root_causes
 from app.rag.retriever import MultiSubjectRetriever, default_subjects_root
+
+logger = logging.getLogger(__name__)
 
 Emit = Callable[[str, int], None]
 
@@ -42,6 +52,7 @@ class OfflinePipeline:
     adapter: PaperParserAdapter
     data_dir: Path
     retriever: MultiSubjectRetriever | None = None
+    vlm: OpenAIVisionVlmClient | None = None
 
     def run(self, payload: dict, emit: Emit | None = None) -> dict:
         def notify(stage: str, progress: int) -> None:
@@ -52,27 +63,55 @@ class OfflinePipeline:
         chunk_index = self._resolve_index(subject)
 
         notify("PARSING", 20)
-        image = self._load_image(payload.get("filePath", ""))
-        pre = preprocess(image, do_warp=False)
+        raw_path_str = payload.get("filePath", "")
+        raw_pages = self._load_pages(raw_path_str, payload.get("pageRange"))
 
-        parsed = self.adapter.parse(payload.get("filePath", ""))
-        if getattr(self.adapter, "name", "") == "mock_demo":
-            lines = [
-                TextLine(text, *DEMO_BBOXES[index % len(DEMO_BBOXES)],
-                         confidence=MOCK_CONFIDENCES[index % len(MOCK_CONFIDENCES)])
-                for index, text in enumerate(demo_questions(subject))
-            ]
-        else:
-            lines = [
-                TextLine(block.text, *block.bbox, confidence=block.confidence)
-                for block in parsed.blocks
-            ]
-        page = analyze_page(lines, page_width=image.shape[1])
-        boxes = [
-            QuestionBox(question["qid"], *[int(value) for value in question["bbox"]])
-            for question in page["questions"]
-        ]
-        detections = {item.qid: item.mark for item in detect_red_marks(pre.processed, boxes)}
+        pages_out = []
+        all_questions: list[dict] = []
+        detections: dict[str, str | None] = {}
+        vlm_summary = {"enabled": bool(self.vlm and self.vlm.enabled), "checked": 0, "adopted": 0, "review_flagged": 0}
+        first_layout = "single_column"
+
+        for idx, (page_no, raw_image) in enumerate(raw_pages):
+            pre = preprocess(raw_image, do_warp=False)
+            processed_path = self._save_processed_copy(raw_path_str, page_no, pre.processed)
+            page_questions_raw, page_layout, page_vlm = self._ocr_and_structure_page(
+                pre.processed, raw_path_str, page_no, subject
+            )
+            if idx == 0:
+                first_layout = page_layout
+            vlm_summary["checked"] += int(page_vlm.get("checked", 0))
+            vlm_summary["adopted"] += int(page_vlm.get("adopted", 0))
+            vlm_summary["review_flagged"] += int(page_vlm.get("review_flagged", 0))
+
+            page_boxes = []
+            for q in page_questions_raw:
+                global_qid = q["qid"] if len(raw_pages) == 1 else f"P{page_no}-{q['qid']}"
+                item = dict(q)
+                item["qid"] = global_qid
+                item["pageNo"] = page_no
+                all_questions.append(item)
+                page_boxes.append(QuestionBox(global_qid, *[int(v) for v in item["bbox"]]))
+
+            for det in detect_red_marks(pre.processed, page_boxes):
+                detections[det.qid] = det.mark
+
+            page_width, page_height = pre.raw_size
+            processed_width, processed_height = pre.processed_size
+            confs = [q["confidence"] for q in page_questions_raw]
+            pages_out.append(
+                {
+                    "pageNo": page_no,
+                    "rawImagePath": raw_path_str,
+                    "processedImagePath": processed_path,
+                    "layout": page_layout,
+                    "rawWidth": page_width,
+                    "rawHeight": page_height,
+                    "processedWidth": processed_width,
+                    "processedHeight": processed_height,
+                    "avgConfidence": round(sum(confs) / len(confs), 3) if confs else None,
+                }
+            )
 
         notify("RETRIEVING", 55)
         analyses = []
@@ -84,7 +123,7 @@ class OfflinePipeline:
         mastery_observed: dict[str, float] = {}
         root_cause_flags: list[bool] = []
         refused = 0
-        for question in page["questions"]:
+        for question in all_questions:
             retrievals = chunk_index.search(question["text"], top_k=5)
             kp_code = retrievals[0].kp_code if retrievals else None
             outcome = analyze_with_guard(
@@ -106,7 +145,7 @@ class OfflinePipeline:
             questions_out.append(
                 {
                     "qid": question["qid"],
-                    "pageNo": 1,
+                    "pageNo": question.get("pageNo", 1),
                     "bbox": question["bbox"],
                     "bboxCoord": "processed",
                     "stem": question["text"],
@@ -155,9 +194,6 @@ class OfflinePipeline:
                           self._load_prerequisites(subject))
 
         notify("GENERATING", 80)
-        page_width, page_height = pre.raw_size
-        processed_width, processed_height = pre.processed_size
-        confidences = [q["confidence"] for q in page["questions"]]
         summary = (
             f"本次识别 {len(questions_out)} 道题，拒答 {refused} 道，"
             f"覆盖知识点 {len(covered_kps)} 个。"
@@ -165,19 +201,9 @@ class OfflinePipeline:
         result_payload = {
             "subject": subject,
             "subjectLabel": subject_label(subject),
-            "pages": [
-                {
-                    "pageNo": 1,
-                    "rawImagePath": payload.get("filePath", ""),
-                    "processedImagePath": None,
-                    "layout": page["layout"],
-                    "rawWidth": page_width,
-                    "rawHeight": page_height,
-                    "processedWidth": processed_width,
-                    "processedHeight": processed_height,
-                    "avgConfidence": round(sum(confidences) / len(confidences), 3) if confidences else None,
-                }
-            ],
+            "ocrProvider": getattr(self.adapter, "name", "unknown"),
+            "vlmStats": vlm_summary,
+            "pages": pages_out,
             "questions": questions_out,
             "analyses": analyses_out,
             "variants": variants_out,
@@ -187,13 +213,98 @@ class OfflinePipeline:
             "promptVer": "v1",
         }
         return {
-            "layout": page["layout"],
-            "questions": page["questions"],
+            "layout": first_layout,
+            "questions": all_questions,
             "analyses": analyses,
             "refused": refused,
+            "ocr_provider": getattr(self.adapter, "name", "unknown"),
+            "vlm_stats": vlm_summary,
             "status": "SUCCEEDED" if refused < max(1, len(analyses)) else "PARTIAL",
             "result": result_payload,
         }
+
+    def _ocr_and_structure_page(
+        self,
+        processed_image: np.ndarray,
+        raw_path_str: str,
+        page_no: int,
+        subject: str,
+    ) -> tuple[list[dict], str, dict]:
+        if getattr(self.adapter, "name", "") == "mock_demo":
+            lines = [
+                TextLine(text, *DEMO_BBOXES[index % len(DEMO_BBOXES)],
+                         confidence=MOCK_CONFIDENCES[index % len(MOCK_CONFIDENCES)])
+                for index, text in enumerate(demo_questions(subject))
+            ]
+            page = analyze_page(lines, page_width=processed_image.shape[1])
+            return page["questions"], page["layout"], {"checked": 0, "adopted": 0, "review_flagged": 0}
+
+        if hasattr(self.adapter, "parse_image"):
+            parsed = self.adapter.parse_image(processed_image, page_no=page_no)
+        else:
+            with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as tmp:
+                tmp_path = Path(tmp.name)
+            try:
+                ok, encoded = cv2.imencode(".png", processed_image)
+                if ok:
+                    tmp_path.write_bytes(encoded.tobytes())
+                    parsed = self.adapter.parse(str(tmp_path))
+                else:
+                    parsed = self.adapter.parse(raw_path_str)
+            finally:
+                tmp_path.unlink(missing_ok=True)
+
+        blocks = list(parsed.blocks)
+        vlm_stats: dict = {"checked": 0, "adopted": 0, "review_flagged": 0}
+        if self.vlm is not None and self.vlm.enabled and blocks:
+            blocks, vlm_stats = self.vlm.refine_blocks_sync(processed_image, blocks)
+
+        lines = [
+            TextLine(block.text, *block.bbox, confidence=block.confidence)
+            for block in blocks
+        ]
+        page = analyze_page(lines, page_width=processed_image.shape[1])
+        return page["questions"], page["layout"], vlm_stats
+
+    def _resolve_file_path(self, file_path: str) -> Path | None:
+        if not file_path:
+            return None
+        candidate = Path(file_path)
+        if not candidate.is_absolute():
+            candidate = self.data_dir / file_path
+        return candidate if candidate.exists() else None
+
+    def _load_pages(self, file_path: str, page_range: str | None = None) -> list[tuple[int, np.ndarray]]:
+        resolved = self._resolve_file_path(file_path)
+        if resolved and resolved.suffix.lower() == ".pdf":
+            try:
+                pdf_pages = load_pdf(resolved, page_range=page_range)
+                if pdf_pages:
+                    return [(p.page_no, p.image) for p in pdf_pages]
+            except Exception as exc:
+                logger.warning("PDF 解析失败，回退空白占位页: %s", exc)
+        return [(1, self._load_image(file_path))]
+
+    def _save_processed_copy(self, file_path: str, page_no: int, processed: np.ndarray) -> str | None:
+        """为 data_dir 下的真实上传文件保存矫正脱敏副本（绝不覆写原文件，也不污染仓内样本）。"""
+        resolved = self._resolve_file_path(file_path)
+        if not resolved or resolved.suffix.lower() == ".pdf":
+            return None
+        try:
+            rel_parent = resolved.resolve().relative_to(self.data_dir.resolve())
+        except ValueError:
+            return None
+        try:
+            suffix = f"_p{page_no}_processed.png" if page_no > 1 else "_processed.png"
+            out_path = resolved.with_name(f"{resolved.stem}{suffix}")
+            ok, encoded = cv2.imencode(".png", processed)
+            if not ok:
+                return None
+            out_path.write_bytes(encoded.tobytes())
+            return str(rel_parent.with_name(out_path.name)).replace("\\", "/")
+        except Exception as exc:
+            logger.debug("保存预处理副本失败（不影响主流程）: %s", exc)
+            return None
 
     def _resolve_index(self, subject: str) -> ChunkIndex:
         if self.retriever is not None:
@@ -293,12 +404,25 @@ def _build_default() -> OfflinePipeline:
         base_url=settings.llm_base_url,
         api_key=settings.llm_api_key,
         model=settings.llm_model,
+        timeout=settings.llm_timeout_sec,
     )
-    adapter = get_adapter(settings.ocr_provider if settings.ocr_provider in
-                          ("baidu_paper", "baidu_general", "umi_ocr", "mock_demo") else "mock_demo")
+    adapter = build_configured_adapter(
+        settings.ocr_provider,
+        baidu_api_key=settings.baidu_ocr_api_key,
+        baidu_secret_key=settings.baidu_ocr_secret_key,
+        umi_base_url=settings.umi_ocr_base_url,
+        timeout=settings.ocr_timeout_sec,
+    )
+    vlm = OpenAIVisionVlmClient(
+        base_url=settings.vlm_base_url,
+        api_key=settings.vlm_api_key,
+        model=settings.vlm_model,
+        timeout=settings.vlm_timeout_sec,
+        max_crops=settings.vlm_max_crops_per_task,
+    )
     return OfflinePipeline(
         index=index, embedder=embedder, llm=llm, adapter=adapter,
-        data_dir=data_dir, retriever=retriever,
+        data_dir=data_dir, retriever=retriever, vlm=vlm,
     )
 
 

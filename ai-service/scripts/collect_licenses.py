@@ -10,7 +10,7 @@ OUT_DIR = ROOT / "docs" / "licenses"
 PACKAGES = [
     "fastapi", "uvicorn", "celery", "redis", "pydantic", "pydantic-settings",
     "httpx", "numpy", "opencv-python-headless", "pypdfium2", "pypdf", "pillow",
-    "onnxruntime", "faiss-cpu", "tokenizers", "pytest", "packaging",
+    "onnxruntime", "faiss-cpu", "tokenizers", "pytest", "packaging", "rapidocr-onnxruntime",
 ]
 
 MANUAL = [

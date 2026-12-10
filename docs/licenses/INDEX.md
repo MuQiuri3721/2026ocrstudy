@@ -12,16 +12,17 @@ Java 与前端依赖以官方仓库许可证为准，构建时未修改其许可
 | pydantic | 2.10.4 | 见归档文本 | pypi_pydantic.txt |
 | pydantic-settings | 2.7.0 | MIT | pypi_pydantic_settings.txt |
 | httpx | 0.28.1 | BSD-3-Clause | pypi_httpx.txt |
-| numpy | 1.26.4 | Copyright (c) 2005-2023, NumPy Developers. | pypi_numpy.txt |
+| numpy | 2.4.6 | 见归档文本 | pypi_numpy.txt |
 | opencv-python-headless | 4.10.0.84 | Apache 2.0 | pypi_opencv_python_headless.txt |
 | pypdfium2 | 4.30.0 | (Apache-2.0 OR BSD-3-Clause) AND LicenseRef-PdfiumThirdParty | pypi_pypdfium2.txt |
 | pypdf | 5.1.0 | 见归档文本 | pypi_pypdf.txt |
 | pillow | 10.4.0 | HPND | pypi_pillow.txt |
-| onnxruntime | - | 未安装 | 未归档 |
+| onnxruntime | 1.32.0 | MIT License | pypi_onnxruntime.txt |
 | faiss-cpu | 1.9.0.post1 | MIT License | pypi_faiss_cpu.txt |
 | tokenizers | - | 未安装 | 未归档 |
 | pytest | 8.3.4 | MIT | pypi_pytest.txt |
 | packaging | 24.2 | 见归档文本 | pypi_packaging.txt |
+| rapidocr-onnxruntime | 1.4.4 | Apache-2.0 | 未随包提供 |
 
 ## 手工登记（Java / 前端 / 数据集）
 

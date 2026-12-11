@@ -11,10 +11,10 @@
 ```text
 zhiyue-qisi/
 ├─ frontend/            Vue 3 + Vite + TypeScript + Element Plus + ECharts + KaTeX + Vitest
-├─ backend/             SpringBoot 3.2 + Spring Security + MyBatis-Plus（14 表 user_id 租户隔离）
+├─ backend/             SpringBoot 3.2 + Spring Security + MyBatis-Plus（16 表 user_id 租户隔离）
 ├─ ai-service/          FastAPI + Celery（vision / agent 双队列，OpenCV + FAISS + 三层引用校验）
 ├─ data/                24 学科分片（subjects/<code>/{taxonomy,chunks,index}）与 K-12 全量导入源
-├─ deploy/              MySQL 20 表 DDL（init.sql）、seed_demo.sql、seed_knowledge_full.sql（全量知识图谱）、Docker Compose（完整版 / 8GB Lite）、Nginx
+├─ deploy/              MySQL 22 表 DDL（init.sql）、seed_demo.sql、seed_knowledge_full.sql（全量知识图谱）、Docker Compose（完整版 / 8GB Lite）、Nginx
 └─ docs/                OpenAPI 3.0 契约、评测报告、3 分钟演示脚本、代码卫生审计、开源协议归档与规划文档（docs/planning）
 ```
 
@@ -129,7 +129,9 @@ docker compose up -d --build
 docker compose -f docker-compose.lite.yml up -d --build
 ```
 
-启动完成后：完整版访问 `http://localhost`（默认 80），Lite 版访问 `http://localhost:8088`；如需改端口，在执行 compose 前设置 `$env:HTTP_PORT=xxxx`。首次启动会自动执行 01 建表 → 02 demo 账号/24 学科配置 → 03 全量知识图谱；若沿用旧数据卷，03 不会重跑，需 `docker compose down -v` 或手工导入 `deploy/seed_knowledge_full.sql`。停止服务用 `docker compose down`，清空数据库重来用 `docker compose down -v`。注意：前端「离线演示」使用浏览器本地数据，要体验 24 学科、真实入库与千问链路，请用 `demo / demo1234` 真实登录或切到实时模式。
+启动完成后：完整版访问 `http://localhost`（默认 80），Lite 版访问 `http://localhost:18088`；如需改端口，在执行 compose 前设置 `$env:HTTP_PORT=xxxx`（`.env.example` 已默认 `18088`，避开 Windows 保留段）。首次启动会自动执行 01 建表 → 02 demo 账号/24 学科配置 → 03 全量知识图谱；若沿用旧数据卷，03 不会重跑，需 `docker compose down -v` 或手工导入 `deploy/seed_knowledge_full.sql`。停止服务用 `docker compose down`，清空数据库重来用 `docker compose down -v`。注意：前端「离线演示」使用浏览器本地数据，要体验 24 学科、真实入库与千问链路，请用 `demo / demo1234` 真实登录或切到实时模式。
+
+> **Windows 端口提示**：若启动报 `ports are not available ... forbidden by its access permissions`，通常是 Hyper-V/WinNAT 保留了 `7998–8097` 等端口段（旧默认 `8088` 正好落在其中）。用 `netsh interface ipv4 show excludedportrange protocol=tcp` 查看，改 `$env:HTTP_PORT=18089`（或其他非保留端口）即可；本轮 24 学科整栈即在 `18089` 上完成验收。
 
 ---
 
@@ -187,10 +189,11 @@ docker compose -f docker-compose.lite.yml config --quiet
 - **多学科语义改写评测**：千问生成 90 条不含知识点原词的同义提问，覆盖 9 个学科，混合检索 `Recall@5 78.89%`、稳态 `P95 13.08 ms`，报告见 [docs/SEMANTIC_EVAL_REPORT.md](docs/SEMANTIC_EVAL_REPORT.md)。
 - **防幻觉消融实验**：启用三层引用校验（检索阈值 + ID 闭合 + 语义支撑度校验，超限拒答）后，越界引用率由 Baseline `4.55%` 降至 `0.00%`。
 - **多学科跨进程闭环**：`physics_high` 与 `cs_408` 真实拉起 Java + Python，16/16 步 PASS；题目知识点与引用 chunk_code 全部归属对应学科分片，Markdown 导出 5,060 / 4,673 字节。
-- **安全与性能压测**：MyBatis-Plus 14 表 `user_id` 白名单隔离跨用户越权全部返回 `404`；伪装 `.exe` 改后缀 `.jpg` 文件 100% 拦截；5 线程并发创建严格幂等；并发读接口实测 `P50 11 ms` / `P95 19–24 ms`。
+- **安全与性能压测**：MyBatis-Plus 16 表 `user_id` 白名单隔离跨用户越权全部返回 `404`；伪装 `.exe` 改后缀 `.jpg` 文件 100% 拦截；5 线程并发创建严格幂等；并发读接口实测 `P50 11 ms` / `P95 19–24 ms`。
 - **最终全链路验收**：`scripts/final_acceptance.py` 真实拉起 Java demo + FastAPI，**28/28 项 PASS**（24 学科配置、全量卡片回跳、知识点与先修图、画像、打卡、星图、Vault 同步、批注回流、多轮苏格拉底、学科对话双模式与引用闭合、真批改、自适应组卷、完整试卷流水线、Anki `.apkg`、PDF 复习卷、多卷成长对比、90 天热力图、AI 冲刺教练），报告见 [docs/FINAL_ACCEPTANCE_REPORT.md](docs/FINAL_ACCEPTANCE_REPORT.md)；浏览器真实登录 E2E（demo 账号 + H2/8080 + Vite/5173）实测通过：24 个知识包、`/task/4` 引用抽屉回跳知识卡、`/profile` 五维画像与 Obsidian 均正常。
-- **测试基线**：后端 97 项、AI 服务 145 项，合计 **242 项全绿**；覆盖率门禁 Java JaCoCo **LINE 86.43% / BRANCH 35.45%**、AI pytest-cov **88.30%** 全部达标；代码卫生审计 **258 个文件**，待办标记、修复标记、硬编码密钥均为 0。
-- **Docker 整栈**：上一轮清空卷实测 7 容器 Up、MySQL/Redis healthy、demo 账号与 4 份演示试卷、Anki/PDF/热力图全部 200；本轮已把 24 科 subject_config、4,327 知识点、6,269 先修边、38,954 卡片接入 `init + 02/03` 初始化脚本，并配置真实 qwen-plus / qwen-vl-ocr / rapidocr（Docker 引擎当前未启动，整栈 24 科复验待补）。
+- **测试基线**：后端 100 项、AI 服务 145 项，合计 **245 项全绿**；覆盖率门禁 Java JaCoCo **LINE 86.43% / BRANCH 35.45%**、AI pytest-cov **88.30%** 全部达标；代码卫生审计 **258 个文件**，待办标记、修复标记、硬编码密钥均为 0。
+- **Docker 整栈**：本轮全新数据卷实测 7 容器 Up（MySQL/Redis healthy、Celery worker 已连 Redis 并监听 vision/agent 双队列）；fresh init 后 `subject_config` 24 科、DB 共 4,357 知识点 / 38,998 卡片 / 6,294 先修边（其中 +30/+44/+25 为 demo 演示数据，registry 仍为 4,327 / 38,954 / 6,269）；12/12 HTTP 验收 PASS（24 科、卡片回跳、五维画像、`qwen-plus` 学科对话、Anki/PDF/热力图/成长对比，以及 MySQL + Redis + Celery + 真实模型的完整试卷流水线，终态 PARTIAL + 4 题 4 引用，1 条拒答属三层引用校验预期）。Windows 的 `7998–8097` 被 Hyper-V 保留，`HTTP_PORT=8088` 会绑定失败，实测改用 `18089` 通过。
+- **真实公开试卷评测**：`data/samples/real/` 收入 3 份公开高考数学真题 PDF（CC BY 4.0，含署名说明），经 Docker 全栈跑通上传 → 脱敏 → OCR → 归因 → 引用落库，3 份全部 `SUCCEEDED`、每份 2 题 2 条带引用归因，耗时 27.4–45.6s，报告见 [docs/REAL_PAPER_EVAL.md](docs/REAL_PAPER_EVAL.md)。
 
 ### Wave 6 深度创新闭环
 
@@ -212,7 +215,7 @@ docker compose -f docker-compose.lite.yml config --quiet
 
 ## 六、关键接口与工程约定
 
-完整 **51 条路径 / 54 个操作**（含 Wave 7 的 Anki/PDF、成长对比、热力图与 AI 冲刺教练，学科 AI 对话，以及全部内部 HMAC 接口）契约见 [docs/openapi.yaml](docs/openapi.yaml)：
+完整 **54 条路径 / 59 个操作**（含 Wave 7 的 Anki/PDF、成长对比、热力图与 AI 冲刺教练，学科 AI 对话与会话持久化，以及全部内部 HMAC 接口）契约见 [docs/openapi.yaml](docs/openapi.yaml)：
 
 - **F0 学科配置**：`GET /api/subjects?stage=` 公开返回启用学科（学段、类别、知识点 / 卡片 / 先修边规模与数学公式标记）
 - **F1 认证鉴权**：`/api/auth/{captcha, code/email, register, login, me}`

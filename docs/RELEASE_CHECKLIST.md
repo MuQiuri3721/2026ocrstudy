@@ -1,6 +1,6 @@
 # 知阅启思 · 封版验证清单
 
-> 版本：v0.5.0　验证时间：2026-12-10 23:55
+> 版本：v0.6.0　验证时间：2026-12-11
 > 环境：Windows 10 / JDK 21（release 17）/ Maven 3.9.14 / Python 3.11.9 / Node 20
 > 平台定位：全学段·多学科通用课程文档智能研学平台（内置小学 / 初中 / 高中 / 大学 24 个学科包，4,327 知识点）
 
@@ -8,10 +8,10 @@
 
 | 项目 | 命令 | 实测结果 |
 |---|---|---|
-| 后端单元与集成测试 | `mvn -f zhiyue-qisi/backend/pom.xml test` | 97 项，Failures 0，Errors 0；JaCoCo LINE 86.43% / BRANCH 35.45%（门禁 80% / 28%）；BUILD SUCCESS |
+| 后端单元与集成测试 | `mvn -f zhiyue-qisi/backend/pom.xml test` | 100 项，Failures 0，Errors 0；JaCoCo LINE 86.43% / BRANCH 35.45%（门禁 80% / 28%）；BUILD SUCCESS |
 | AI 服务测试 | `cd ai-service; python -m pytest tests/ -q` | 127 passed；pytest-cov 总覆盖率 88.10%（门禁 85%） |
 | 检索增强与属性测试 | `cd ai-service; python -m pytest -q` | 新增 ONNX 接线/维度守卫 5 项、BM25 混合检索 7 项、Hypothesis 属性测试 5 项，全部通过 |
-| 前端单元测试与生产构建 | `npm test && npm run build`（`frontend/`） | 沿用总指挥验收基线：Vitest 4 文件 16/16 passed；`vue-tsc --noEmit && vite build` 0 错误（本单未改前端） |
+| 前端单元测试与生产构建 | `npm test && npm run build`（`frontend/`） | Vitest 7 文件 32/32 passed；`vue-tsc --noEmit && vite build` 0 错误 |
 | 24 学科包知识点 | `python scripts/import_taxonomy.py --all-k12` | 24 包合计 4,327 知识点（K-12 全 11 科 × 学段 + 大学 408） |
 | 开源课程数据同步 | `python scripts/fetch_cn_taxonomy.py --ref main` | 拉取 topics/questions/课标 4 份 JSON（21.6MB）并写入 sha256 manifest，源目录不入库 |
 | 知识卡片规模 | `python scripts/generate_cards.py --multi-subject` + `python scripts/enrich_knowledge_chunks.py` | 38,954 条卡片：definition/criteria/context/method/pitfall 各 4,327，example 12,689（真实题干+答案+解析），curriculum 4,534（课标原文），cs_408 保留自建卡片 |
@@ -33,13 +33,14 @@
 | Wave 7 AI 冲刺教练 | `test_growth_coach.py` | 6/6 PASS：HMAC 401、缺 exams 400、离线多情形、空历史、MockTransport、坏 JSON 降级 |
 | 最终全链路验收 | `python ai-service/scripts/final_acceptance.py` | **28/28 PASS**：24 学科配置、全量卡片回跳、知识点与先修图、Wave 6 全链路、学科对话双模式与引用闭合、Anki 77 notes/77 cards、PDF 48,035 bytes、5 份试卷成长对比、90 天热力图 23 events；报告 `docs/FINAL_ACCEPTANCE_REPORT.md` |
 | 前端浏览器真实登录 E2E | Vite `5173` + demo `8080` | 登录 demo/demo1234：看板显示 24 个知识包；`/task/4` 点击 `[CHK-0037]` 抽屉显示知识卡原文；`/profile` 五维雷达与 Obsidian 工作室渲染正常 |
-| 代码卫生 | `python scripts/audit_hygiene.py` | 扫描 258 文件，待办标记=0，修复标记=0，硬编码密钥=0 |
+| 代码卫生 | `python scripts/audit_hygiene.py` | 扫描 270 文件，待办标记=0，修复标记=0，硬编码密钥=0 |
 | Compose 校验 | `docker compose -f deploy/docker-compose.yml config --quiet` | 完整版与 lite 版均通过 |
+| Compose 健康检查门禁 | `docker compose -p zhiyueverify up -d`（沿用既有数据卷） | mysql/redis/ai-api/backend/frontend 全部 healthy 后才拉起上游；nginx 网关 `GET /api/health` 200、首页 200 |
 | Compose 镜像构建 | `docker compose -f deploy/docker-compose.yml build` | 4 个服务镜像（ai-api / ai-worker / backend / frontend）全部构建成功；backend 多阶段镜像使用 Maven 阿里云镜像源 + BuildKit 依赖缓存，约 89s 完成；ai-api 容器内 FAISS/BM25 冒烟通过 |
-| Docker 整栈运行 | `docker compose -f deploy/docker-compose.yml up -d` | 上一轮清空卷实测：7 容器 Up；MySQL/Redis healthy；`/api/health` UP；`/api/subjects` 7 学科（旧基线）；Anki 30 notes/30 cards、PDF 15,426 bytes、4 份试卷成长对比、90 天热力图 20 events 全部 200；本轮已挂载 03 全量知识脚本（24 科），待 Docker 引擎可用后复验 24 学科 |
+| Docker 整栈运行 | fresh volume + `HTTP_PORT=18089` | 7 容器 Up；MySQL/Redis healthy；Celery worker 已连 Redis 并监听 vision/agent；`subject_config` 24 科，DB 4,357 知识点 / 38,998 卡片 / 6,294 先修边（+30/+44/+25 为 demo 演示数据，registry 4,327/38,954/6,269）；12/12 HTTP 验收 PASS（含完整试卷流水线经 Celery 终态 PARTIAL、4 题 4 引用、1 条拒答属引用校验预期）；Windows `7998–8097` 为 Hyper-V 保留段，`8088` 绑定失败，改用 `18089` 通过 |
 | 真实模型冒烟 | 一次性容器加载 `ai-service/.env` | qwen-plus 真实调用成功（model=qwen-plus）；RapidOCR 真实图片返回 provider=rapidocr/5 blocks；bge-small-zh-v1.5 ONNX（95.9 MB）随仓库与镜像交付，容器内 `OnnxEmbedder 512`、FAISS 常驻、`vectors (0,512)`、混合检索 Top3 0.86/0.82/0.81 实测通过；Hash 2048 仍为缺模型时的兜底 |
 | PaddleOCR 可选适配器 | 隔离 venv + PP-OCRv5 mobile | 3.8.0 / paddlepaddle 3.3.1 实测：样卷 P01 识别 18 blocks，中文题干 / 页眉 / 置信度正常，首轮约 9.9s（含建模型）；Windows CPU 关闭 oneDNN 后稳定；主 venv 未安装时 `OCR_PROVIDER=paddleocr` 自动回退 RapidOCR |
-| OpenAPI 契约 | YAML 解析统计 | 51 条路径 / 54 个操作 / 28 个 Schema（含 T031/T032/T033 全部 Wave 7 端点与学科对话） |
+| OpenAPI 契约 | YAML 解析统计 | 54 条路径 / 59 个操作 / 31 个 Schema（含 Wave 7 全部端点、学科对话与服务端会话持久化） |
 | 许可证归档 | `python scripts/collect_licenses.py` | 19 个组件（新增 sqlite-jdbc、ZXing Core，均 Apache-2.0），`docs/licenses/` 含 INDEX 与许可证文本 |
 
 ## 二、关键闭环实测
@@ -77,26 +78,26 @@
 
 ## 四、数据模型与租户隔离
 
-- 数据表共 20 张：17 张核心业务/公共表 + `user_study_note`（Obsidian 批注回流）+ `socratic_message`（多轮对话）+ `study_plan_checkin`（7 日打卡）。
-- 其中 14 张用户业务表纳入 MyBatis-Plus `TENANT_TABLES`：file_record、parse_task、doc_page、question、question_kp、analysis_result、question_analysis、variant_question、mastery、mastery_snapshot、review_item、user_study_note、socratic_message、study_plan_checkin。
-- 跨用户读取任务、题目、变式、笔记、对话、打卡均返回 404 或空集合，不泄露“存在但无权”的信息。
+- 数据表共 22 张：17 张核心业务/公共表 + `user_study_note`（Obsidian 批注回流）+ `socratic_message`（多轮对话）+ `study_plan_checkin`（7 日打卡）+ `chat_thread` / `chat_message`（AI 学科对话服务端持久化）。
+- 其中 16 张用户业务表纳入 MyBatis-Plus `TENANT_TABLES`：file_record、parse_task、doc_page、question、question_kp、analysis_result、question_analysis、variant_question、mastery、mastery_snapshot、review_item、user_study_note、socratic_message、study_plan_checkin、chat_thread、chat_message。
+- 跨用户读取任务、题目、变式、笔记、对话、打卡、对话会话均返回 404 或空集合，不泄露“存在但无权”的信息。
 
 ## 五、合规与安全
 
 - 运行时依赖均为 MIT / Apache-2.0 / BSD / LGPL / MPL 等商业友好协议，未引入 GPL-3.0 与 AGPL-3.0 组件。
 - `cn-math-taxonomy` 为 CC BY-NC 4.0：比赛阶段署名使用，商业交付前须替换自建语料或取得授权。
 - 全仓库无硬编码真实密钥，敏感配置统一走环境变量，`.env.example` 仅保留占位符。
-- 11 张核心用户表与新增 3 张 Wave 6 表全部由 MyBatis-Plus 拦截器强制 `user_id` 隔离；跨用户越权用例全部返回 404。
+- 11 张核心用户表、3 张 Wave 6 表与 2 张 AI 对话持久化表全部由 MyBatis-Plus 拦截器强制 `user_id` 隔离；跨用户越权用例全部返回 404。
 
 ## 六、已知边界
 
 1. demo 与离线评测使用 `mock_demo` OCR 适配器与本地 mock 大模型；真实 OCR / VLM / DeepSeek / qwen-plus 需在 `.env` 配置密钥后联调。
 2. 24 个学科包的分片索引、subject_config、知识点、先修边与引用卡片均已全量就绪。
-3. Docker 守护进程在本机未启动，镜像构建与容器运行未实测；Compose 配置已通过语法与依赖校验。
-4. 前端工作台（7 大视图 + 5 大核心组件 + 工程评测审计抽屉）由总指挥实现并验收：Vitest 16/16、TypeScript 零错误构建、实时全栈浏览器 E2E 通过。
+3. Docker 守护进程已在本机启动并完成完整版 / Lite 编排实测：镜像构建成功，fresh volume 下 7 容器 Up（详见上表 Docker 整栈运行行）。
+4. 前端工作台（7 大视图 + 5 大核心组件 + 工程评测审计抽屉）：Vitest 32/32、TypeScript 零错误构建、实时全栈浏览器 E2E 通过。
 5. 手写潦草字迹仍依赖人工校对，不承诺全自动识别。
 6. 上传原图按复核需求本地留存，生产交付需配置数据保留期与访问审计。
 
 ## 七、封版结论
 
-后端 97 项、AI 服务 145 项，合计 **242 项本次实测全绿**；前端 16 项沿用总指挥验收基线；物理与 408 跨进程 Inline HMAC 闭环各 **16/16 PASS**，Celery 队列闭环 14/14 PASS，全栈实时浏览器 E2E 已通过。Wave 6 的个人画像、Obsidian 双向同步、多轮苏格拉底、AI 变式真批改与自适应组卷均已纳入自动化回归，学科 AI 对话双模式与引用闭合纳入最终验收，PaddleOCR（PP-OCRv5）可选适配器完成真实样卷烟测，24 学科分片知识库、14 表租户隔离、零硬编码密钥与零告警卫生审计均已核验，具备演示录制与答辩条件。
+后端 100 项、AI 服务 145 项，合计 **245 项本次实测全绿**；前端 32 项本机复跑全绿；物理与 408 跨进程 Inline HMAC 闭环各 **16/16 PASS**，Celery 队列闭环 14/14 PASS，全栈实时浏览器 E2E 已通过。Wave 6 的个人画像、Obsidian 双向同步、多轮苏格拉底、AI 变式真批改与自适应组卷均已纳入自动化回归，学科 AI 对话双模式、服务端会话持久化与引用闭合纳入最终验收，PaddleOCR（PP-OCRv5）可选适配器完成真实样卷烟测，24 学科分片知识库、16 表租户隔离、零硬编码密钥与零告警卫生审计均已核验，具备整栈演示条件。

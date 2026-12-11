@@ -20,6 +20,8 @@ import type {
   PrerequisiteGraph,
   QuestionItem,
   ReviewItem,
+  ServerChatMessage,
+  ServerChatThread,
   SocraticHintResponse,
   StudyHeatmapResponse,
   SubjectPack,
@@ -1133,6 +1135,7 @@ export const api = {
   async chat(payload: {
     mode: ChatMode
     subject?: string
+    threadId?: number
     messages: Array<{ role: 'user' | 'assistant'; content: string }>
   }): Promise<ChatReply> {
     if (isDemo()) {
@@ -1141,6 +1144,45 @@ export const api = {
       return buildDemoChatReply(payload.mode, question)
     }
     return unwrap(await http.post<ApiResponse<ChatReply>>('/chat', payload))
+  },
+
+  async listChatThreads(): Promise<ServerChatThread[]> {
+    if (isDemo()) {
+      return []
+    }
+    return unwrap(await http.get<ApiResponse<ServerChatThread[]>>('/chat/threads'))
+  },
+
+  async createChatThread(mode: ChatMode): Promise<ServerChatThread> {
+    if (isDemo()) {
+      return { id: Date.now(), title: '新对话', mode, messageCount: 0, updatedAt: new Date().toISOString() }
+    }
+    return unwrap(await http.post<ApiResponse<ServerChatThread>>('/chat/threads', { mode }))
+  },
+
+  async updateChatThread(
+    id: number,
+    payload: { title?: string; mode?: ChatMode }
+  ): Promise<ServerChatThread> {
+    if (isDemo()) {
+      return { id, title: payload.title || '新对话', mode: payload.mode || 'socratic', messageCount: 0, updatedAt: new Date().toISOString() }
+    }
+    return unwrap(await http.patch<ApiResponse<ServerChatThread>>(`/chat/threads/${id}`, payload))
+  },
+
+  async deleteChatThread(id: number): Promise<number> {
+    if (isDemo()) {
+      return 1
+    }
+    const data = unwrap(await http.delete<ApiResponse<{ deleted: number }>>(`/chat/threads/${id}`))
+    return data?.deleted ?? 1
+  },
+
+  async listChatMessages(threadId: number): Promise<ServerChatMessage[]> {
+    if (isDemo()) {
+      return []
+    }
+    return unwrap(await http.get<ApiResponse<ServerChatMessage[]>>(`/chat/threads/${threadId}/messages`))
   }
 }
 

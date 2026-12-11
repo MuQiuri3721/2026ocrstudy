@@ -441,6 +441,27 @@ export interface ChatReply {
   citations: string[]
   model?: string
   grounded?: boolean
+  threadId?: number
+}
+
+/** 服务端持久化的学科对话会话与消息 */
+export interface ServerChatThread {
+  id: number
+  title: string
+  mode: ChatMode
+  messageCount: number
+  updatedAt: string
+}
+
+export interface ServerChatMessage {
+  id: number
+  role: 'user' | 'assistant'
+  content: string
+  mode?: ChatMode
+  model?: string
+  citations?: string[]
+  grounded?: boolean
+  createdAt: string
 }
 
 /** 苏格拉底式多轮持久化启发消息 */

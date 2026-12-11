@@ -278,3 +278,25 @@ CREATE TABLE IF NOT EXISTS study_plan_checkin (
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   CONSTRAINT uk_user_subject_day UNIQUE (user_id, subject, plan_day)
 );
+
+CREATE TABLE IF NOT EXISTS chat_thread (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT NOT NULL,
+  title VARCHAR(120) NOT NULL,
+  mode VARCHAR(16) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS chat_message (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT NOT NULL,
+  thread_id BIGINT NOT NULL,
+  role VARCHAR(16) NOT NULL,
+  content CLOB NOT NULL,
+  mode VARCHAR(16),
+  model VARCHAR(64),
+  citations_json CLOB,
+  grounded INT DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

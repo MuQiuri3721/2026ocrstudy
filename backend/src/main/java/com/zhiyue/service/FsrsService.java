@@ -15,6 +15,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -68,18 +69,18 @@ public class FsrsService {
         return rows.stream().map(row -> new ReviewItemView(
                 ((Number) row.get("id")).longValue(),
                 ((Number) row.get("question_id")).longValue(),
-                row.get("qid") == null ? null : String.valueOf(row.get("qid")),
-                row.get("stem") == null ? "" : String.valueOf(row.get("stem")),
-                row.get("answer_text") == null ? null : String.valueOf(row.get("answer_text")),
+                row.get("qid") == null ? null : asText(row.get("qid")),
+                row.get("stem") == null ? "" : asText(row.get("stem")),
+                row.get("answer_text") == null ? null : asText(row.get("answer_text")),
                 String.valueOf(row.get("state")),
                 row.get("stability") == null ? null : ((Number) row.get("stability")).doubleValue(),
                 row.get("difficulty") == null ? null : ((Number) row.get("difficulty")).doubleValue(),
                 row.get("due_at") == null ? null : ((java.sql.Timestamp) row.get("due_at")).toLocalDateTime(),
                 row.get("reps") == null ? 0 : ((Number) row.get("reps")).intValue(),
                 row.get("lapses") == null ? 0 : ((Number) row.get("lapses")).intValue(),
-                row.get("error_type") == null ? null : String.valueOf(row.get("error_type")),
-                row.get("claims_json") == null ? null : String.valueOf(row.get("claims_json")),
-                parseCitations(row.get("citations_json") == null ? null : String.valueOf(row.get("citations_json")))
+                row.get("error_type") == null ? null : asText(row.get("error_type")),
+                row.get("claims_json") == null ? null : asText(row.get("claims_json")),
+                parseCitations(row.get("citations_json") == null ? null : asText(row.get("citations_json")))
         )).toList();
     }
 
@@ -202,17 +203,17 @@ public class FsrsService {
                 """, item.getQuestionId(), item.getUserId());
 
         String qid = questions.isEmpty() || questions.get(0).get("qid") == null
-                ? null : String.valueOf(questions.get(0).get("qid"));
+                ? null : asText(questions.get(0).get("qid"));
         String stem = questions.isEmpty() || questions.get(0).get("stem") == null
-                ? "" : String.valueOf(questions.get(0).get("stem"));
+                ? "" : asText(questions.get(0).get("stem"));
         String studentAnswer = questions.isEmpty() || questions.get(0).get("answer_text") == null
-                ? null : String.valueOf(questions.get(0).get("answer_text"));
+                ? null : asText(questions.get(0).get("answer_text"));
         String errorType = analysis.isEmpty() || analysis.get(0).get("error_type") == null
-                ? null : String.valueOf(analysis.get(0).get("error_type"));
+                ? null : asText(analysis.get(0).get("error_type"));
         String explanation = analysis.isEmpty() || analysis.get(0).get("claims_json") == null
-                ? null : String.valueOf(analysis.get(0).get("claims_json"));
+                ? null : asText(analysis.get(0).get("claims_json"));
         List<String> citations = analysis.isEmpty() || analysis.get(0).get("citations_json") == null
-                ? List.of() : parseCitations(String.valueOf(analysis.get(0).get("citations_json")));
+                ? List.of() : parseCitations(asText(analysis.get(0).get("citations_json")));
 
         return new ReviewItemView(item.getId(), item.getQuestionId(), qid, stem, studentAnswer,
                 item.getState(),
@@ -222,6 +223,16 @@ public class FsrsService {
                 item.getReps() == null ? 0 : item.getReps(),
                 item.getLapses() == null ? 0 : item.getLapses(),
                 errorType, explanation, citations);
+    }
+
+    private static String asText(Object value) {
+        if (value == null) {
+            return null;
+        }
+        if (value instanceof byte[] bytes) {
+            return new String(bytes, StandardCharsets.UTF_8);
+        }
+        return String.valueOf(value);
     }
 
     private List<String> parseCitations(String json) {

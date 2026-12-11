@@ -62,9 +62,19 @@ function isActive(item: { path: string; matchPrefix?: string }): boolean {
 }
 
 function toggleMode() {
-  const next = !auth.demoMode
-  auth.setDemoMode(next)
-  toast.info(next ? '已切换至离线完整演示模式' : '已切换至实时后端 API (/api)')
+  if (auth.demoMode) {
+    if (auth.token && auth.token !== 'demo-jwt-zhiyue-2026') {
+      auth.setDemoMode(false)
+      toast.info('已切换至实时后端 API (/api)')
+      return
+    }
+    auth.logout()
+    router.push('/login')
+    toast.info('实时模式需要登录：demo / demo1234')
+    return
+  }
+  auth.setDemoMode(true)
+  toast.info('已切换至离线完整演示模式')
 }
 
 function handleLogout() {
@@ -124,6 +134,7 @@ watch(() => auth.demoMode, syncSubjects)
             />
           </el-option-group>
         </el-select>
+        <div v-if="auth.demoMode" class="demo-hint">离线演示含 7 个完整示范包 · 24 学科全量请登录实时后端</div>
       </div>
 
       <nav class="nav-list">
@@ -321,6 +332,13 @@ watch(() => auth.demoMode, syncSubjects)
   width: 100%;
 }
 
+.demo-hint {
+  margin-top: 7px;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--ink-subtle);
+}
+
 .nav-list {
   flex: 1;
   display: flex;
@@ -511,5 +529,84 @@ watch(() => auth.demoMode, syncSubjects)
   height: 100vh;
   overflow-y: auto;
   background: var(--bg-canvas);
+}
+
+@media (max-width: 900px) {
+  .app-shell {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+  .sidebar {
+    width: 100%;
+    height: auto;
+    padding: 12px 14px 10px;
+    gap: 10px;
+    border-right: none;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+  .brand-seal {
+    width: 24px;
+    height: 24px;
+    font-size: 13px;
+    border-radius: 6px;
+  }
+  .brand-name {
+    font-size: 15px;
+  }
+  .brand-en,
+  .cmd-trigger,
+  .nav-group-label,
+  .demo-hint {
+    display: none;
+  }
+  .subject-switcher {
+    padding: 0 0 8px;
+  }
+  .nav-list {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 4px;
+    padding-bottom: 2px;
+  }
+  .nav-item {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 7px 11px;
+    font-size: 12.5px;
+  }
+  .nav-item__icon {
+    width: 14px;
+    height: 14px;
+  }
+  .sidebar-bottom {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    padding-top: 8px;
+    overflow-x: auto;
+  }
+  .side-action {
+    width: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 6px 10px;
+    font-size: 11.5px;
+  }
+  .user-card {
+    flex-shrink: 0;
+    margin-top: 0;
+    padding: 0 0 0 4px;
+    border-top: none;
+  }
+  .user-info {
+    display: none;
+  }
+  .main-canvas {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
 }
 </style>

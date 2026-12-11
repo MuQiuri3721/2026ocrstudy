@@ -331,6 +331,32 @@ CREATE TABLE IF NOT EXISTS study_plan_checkin (
   UNIQUE KEY uk_user_subject_day (user_id, subject, plan_day)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='7 日计划打卡';
 
+-- 21. AI 学科对话会话表
+CREATE TABLE IF NOT EXISTS chat_thread (
+  id          BIGINT PRIMARY KEY AUTO_INCREMENT,
+  user_id     BIGINT NOT NULL,
+  title       VARCHAR(120) NOT NULL DEFAULT '新对话',
+  mode        VARCHAR(16) NOT NULL DEFAULT 'socratic',
+  created_at  DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at  DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_user_updated (user_id, updated_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='AI 学科对话会话';
+
+-- 22. AI 学科对话消息表
+CREATE TABLE IF NOT EXISTS chat_message (
+  id             BIGINT PRIMARY KEY AUTO_INCREMENT,
+  user_id        BIGINT NOT NULL,
+  thread_id      BIGINT NOT NULL,
+  role           VARCHAR(16) NOT NULL,
+  content        TEXT NOT NULL,
+  mode           VARCHAR(16),
+  model          VARCHAR(64),
+  citations_json TEXT,
+  grounded       TINYINT DEFAULT 0,
+  created_at     DATETIME DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_thread (thread_id, id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='AI 学科对话消息';
+
 -- 初始学科配置：与 data/knowledge/subjects/registry.json 的 7 个示范学科包保持一致
 INSERT INTO subject_config
 (subject_code, subject_name, stage, category, kp_count, chunk_count, edge_count,

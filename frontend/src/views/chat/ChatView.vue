@@ -3,14 +3,16 @@ import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { toast } from 'vue-sonner'
 import { ArrowUp, MessageSquarePlus, Trash2 } from 'lucide-vue-next'
 import { api } from '@/api/client'
+import { useAuthStore } from '@/stores/auth'
 import { useSubjectStore } from '@/stores/subject'
 import MathText from '@/components/MathText.vue'
 import AsciiWave from '@/components/AsciiWave.vue'
 import CitationDrawer from '@/components/CitationDrawer.vue'
-import type { ChatMode, ChatTurn } from '@/types/domain'
+import type { ChatMode, ChatTurn, ServerChatMessage, ServerChatThread } from '@/types/domain'
 
 interface ChatThread {
   id: string
+  serverId?: number
   title: string
   mode: ChatMode
   messages: ChatTurn[]
@@ -20,6 +22,7 @@ interface ChatThread {
 const STORAGE_KEY = 'zhiyue_chat_threads_v1'
 const MAX_THREADS = 20
 
+const auth = useAuthStore()
 const subjectStore = useSubjectStore()
 
 const threads = ref<ChatThread[]>([])
@@ -43,7 +46,46 @@ const starters = [
   '我今晚只有 20 分钟，怎么复习效率最高？'
 ]
 
-function loadThreads() {
+function mapServerThread(item: ServerChatThread): ChatThread {
+  return {
+    id: `s-${item.id}`,
+    serverId: item.id,
+    title: item.title || '新对话',
+    mode: item.mode,
+    messages: [],
+    updatedAt: Date.parse(item.updatedAt) || Date.now()
+  }
+}
+
+function mapServerMessage(item: ServerChatMessage): ChatTurn {
+  return {
+    role: item.role,
+    content: item.content,
+    mode: item.mode,
+    citations: item.citations || [],
+    model: item.model,
+    grounded: item.grounded,
+    createdAt: Date.parse(item.createdAt) || Date.now()
+  }
+}
+
+async function loadServerMessages(thread: ChatThread) {
+  if (!thread.serverId) return
+  const list = await api.listChatMessages(thread.serverId).catch(() => [])
+  thread.messages = list.map(mapServerMessage)
+}
+
+async function loadThreads() {
+  if (!auth.demoMode) {
+    const list = await api.listChatThreads().catch(() => [])
+    threads.value = list.map(mapServerThread).slice(0, MAX_THREADS)
+    if (threads.value.length) {
+      activeId.value = threads.value[0].id
+      mode.value = threads.value[0].mode
+      await loadServerMessages(threads.value[0])
+    }
+    return
+  }
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
     const list = raw ? (JSON.parse(raw) as ChatThread[]) : []
@@ -58,6 +100,7 @@ function loadThreads() {
 }
 
 function persist() {
+  if (!auth.demoMode) return
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(threads.value.slice(0, MAX_THREADS)))
   } catch {
@@ -65,7 +108,23 @@ function persist() {
   }
 }
 
-function newThread() {
+async function newThread() {
+  if (!auth.demoMode) {
+    if (activeThread.value && activeThread.value.messages.length === 0) {
+      nextTick(() => inputRef.value?.focus())
+      return
+    }
+    try {
+      const created = await api.createChatThread(mode.value)
+      const thread = mapServerThread(created)
+      threads.value = [thread, ...threads.value]
+      activeId.value = thread.id
+      nextTick(() => inputRef.value?.focus())
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : '创建对话失败')
+    }
+    return
+  }
   const thread: ChatThread = {
     id: `chat-${Date.now().toString(36)}`,
     title: '新对话',
@@ -79,25 +138,48 @@ function newThread() {
   nextTick(() => inputRef.value?.focus())
 }
 
-function selectThread(id: string) {
+async function selectThread(id: string) {
   activeId.value = id
   const thread = threads.value.find((t) => t.id === id)
-  if (thread) mode.value = thread.mode
+  if (thread) {
+    mode.value = thread.mode
+    if (!auth.demoMode && thread.serverId && thread.messages.length === 0) {
+      await loadServerMessages(thread)
+    }
+  }
   nextTick(scrollToBottom)
 }
 
-function removeThread(id: string) {
+async function removeThread(id: string) {
+  const thread = threads.value.find((t) => t.id === id)
+  if (!auth.demoMode && thread?.serverId) {
+    try {
+      await api.deleteChatThread(thread.serverId)
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : '删除对话失败')
+      return
+    }
+  }
   threads.value = threads.value.filter((t) => t.id !== id)
   if (activeId.value === id) {
     activeId.value = threads.value[0]?.id || ''
     mode.value = threads.value[0]?.mode || 'socratic'
+    if (!auth.demoMode && threads.value[0]?.serverId) {
+      await loadServerMessages(threads.value[0])
+    }
   }
   persist()
 }
 
 function setMode(next: ChatMode) {
   mode.value = next
-  if (activeThread.value) activeThread.value.mode = next
+  const thread = activeThread.value
+  if (thread) {
+    thread.mode = next
+    if (!auth.demoMode && thread.serverId) {
+      void api.updateChatThread(thread.serverId, { mode: next }).catch(() => {})
+    }
+  }
   persist()
 }
 
@@ -131,10 +213,22 @@ async function send() {
   if (!text || thinking.value) return
 
   if (!activeThread.value) {
-    newThread()
+    await newThread()
   }
   const thread = activeThread.value
   if (!thread) return
+
+  if (!auth.demoMode && !thread.serverId) {
+    try {
+      const created = await api.createChatThread(thread.mode)
+      thread.serverId = created.id
+      thread.id = `s-${created.id}`
+      activeId.value = thread.id
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : '创建对话失败')
+      return
+    }
+  }
 
   draft.value = ''
   thinking.value = true
@@ -152,6 +246,7 @@ async function send() {
     const reply = await api.chat({
       mode: thread.mode,
       subject: subjectStore.activeSubject,
+      threadId: thread.serverId,
       messages: thread.messages.map((m) => ({ role: m.role, content: m.content }))
     })
     thread.messages.push({
@@ -163,6 +258,16 @@ async function send() {
       grounded: reply.grounded,
       createdAt: Date.now()
     })
+    if (!auth.demoMode && thread.serverId) {
+      const list = await api.listChatThreads().catch(() => [])
+      const latest = list.find((item) => item.id === thread.serverId)
+      if (latest) {
+        thread.title = latest.title
+        thread.mode = latest.mode
+        mode.value = latest.mode
+        thread.updatedAt = Date.parse(latest.updatedAt) || Date.now()
+      }
+    }
   } catch (err) {
     toast.error(err instanceof Error ? err.message : '对话失败，请稍后重试')
     thread.messages.push({
@@ -188,8 +293,8 @@ watch(
   }
 )
 
-onMounted(() => {
-  loadThreads()
+onMounted(async () => {
+  await loadThreads()
   nextTick(scrollToBottom)
 })
 </script>
@@ -229,7 +334,9 @@ onMounted(() => {
           </button>
           <div v-if="!threads.length" class="rail-empty">还没有对话，直接在右侧问一句就行。</div>
         </div>
-        <div class="rail-foot">对话只保存在本机浏览器，换设备不会同步</div>
+        <div class="rail-foot">
+          {{ auth.demoMode ? '对话只保存在本机浏览器，换设备不会同步' : '对话已同步到个人账号，可在其他设备继续' }}
+        </div>
       </aside>
 
       <section class="chat-main">

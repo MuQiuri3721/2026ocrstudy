@@ -9,4 +9,3 @@ packaging==24.2
 httpx==0.28.1
 python-multipart==0.0.20
 rapidocr-onnxruntime==1.4.4
-# 可选本地 OCR：PaddleOCR（PP-OCRv5）依赖较重，按需安装 requirements-ocr-paddle.txt

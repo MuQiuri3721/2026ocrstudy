@@ -994,7 +994,7 @@ paths:
   /api/chat:
     post:
       tags: [interactive]
-      summary: 学科 AI 对话（苏格拉底引导 / 直接讲解，无状态转发）
+      summary: 学科 AI 对话（苏格拉底引导 / 直接讲解，可按 threadId 落库）
       security: [{ bearerAuth: [] }]
       requestBody:
         required: true
@@ -1011,6 +1011,10 @@ paths:
                 subject:
                   type: string
                   default: math_high
+                threadId:
+                  type: integer
+                  format: int64
+                  description: 传入服务端会话 id 时，本轮问答会持久化到该会话
                 messages:
                   type: array
                   maxItems: 12
@@ -1030,6 +1034,133 @@ paths:
         '400': { description: messages 为空或没有有效对话内容 }
         '401': { description: 未登录 }
         '503': { description: AI 对话服务暂不可用 }
+
+  /api/chat/threads:
+    get:
+      tags: [interactive]
+      summary: 列出当前用户最近 50 个学科对话会话
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: 会话列表（含消息数与更新时间）
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code: { type: integer, example: 0 }
+                  message: { type: string, example: ok }
+                  traceId: { type: string }
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ChatThreadView'
+    post:
+      tags: [interactive]
+      summary: 创建学科对话会话
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatThreadRequest'
+      responses:
+        '200':
+          description: 新会话
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code: { type: integer, example: 0 }
+                  message: { type: string, example: ok }
+                  traceId: { type: string }
+                  data:
+                    $ref: '#/components/schemas/ChatThreadView'
+
+  /api/chat/threads/{id}:
+    patch:
+      tags: [interactive]
+      summary: 重命名会话或切换对话模式
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer, format: int64 }
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatThreadRequest'
+      responses:
+        '200':
+          description: 更新后的会话
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code: { type: integer, example: 0 }
+                  message: { type: string, example: ok }
+                  traceId: { type: string }
+                  data:
+                    $ref: '#/components/schemas/ChatThreadView'
+        '404': { description: 会话不存在或不属于当前用户 }
+    delete:
+      tags: [interactive]
+      summary: 删除会话及其全部消息
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer, format: int64 }
+      responses:
+        '200':
+          description: 删除条数（会话 + 消息）
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code: { type: integer, example: 0 }
+                  message: { type: string, example: ok }
+                  traceId: { type: string }
+                  data:
+                    type: object
+                    properties:
+                      deleted: { type: integer }
+        '404': { description: 会话不存在或不属于当前用户 }
+
+  /api/chat/threads/{id}/messages:
+    get:
+      tags: [interactive]
+      summary: 按时间正序读取会话消息
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: integer, format: int64 }
+      responses:
+        '200':
+          description: 消息列表
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code: { type: integer, example: 0 }
+                  message: { type: string, example: ok }
+                  traceId: { type: string }
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ChatMessageView'
+        '404': { description: 会话不存在或不属于当前用户 }
 
   /api/variants/{id}/practice:
     post:
@@ -1732,6 +1863,7 @@ components:
           items: { type: string }
         model: { type: string }
         grounded: { type: boolean }
+        threadId: { type: integer, format: int64, nullable: true }
 
     ChatResponse:
       allOf:
@@ -1740,6 +1872,35 @@ components:
           properties:
             data:
               $ref: '#/components/schemas/ChatReply'
+
+    ChatThreadRequest:
+      type: object
+      properties:
+        title: { type: string, maxLength: 120 }
+        mode: { type: string, enum: [socratic, direct] }
+
+    ChatThreadView:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        title: { type: string }
+        mode: { type: string, enum: [socratic, direct] }
+        messageCount: { type: integer }
+        updatedAt: { type: string, format: date-time }
+
+    ChatMessageView:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        role: { type: string, enum: [user, assistant] }
+        content: { type: string }
+        mode: { type: string, enum: [socratic, direct] }
+        model: { type: string }
+        citations:
+          type: array
+          items: { type: string }
+        grounded: { type: boolean }
+        createdAt: { type: string, format: date-time }
 
     SocraticResponse:
       allOf:

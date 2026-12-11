@@ -2,7 +2,7 @@
 
 > 面向软件创新大赛专家评委的 24 个深度问答。
 > 数据截止：2026-12-10 18:58（所有数字均来自本仓库脚本实跑，可复现）。
-> 当前自动化基线：后端 97 项、AI 服务 145 项，合计 242 项测试全绿；覆盖率门禁 Java LINE 86.43% / BRANCH 35.45%、AI 88.30%；OpenAPI 51 条路径 / 54 个操作。
+> 当前自动化基线：后端 100 项、AI 服务 145 项，合计 245 项测试全绿；覆盖率门禁 Java LINE 86.43% / BRANCH 35.45%、AI 88.30%；OpenAPI 54 条路径 / 59 个操作。
 > 平台定位：全学段·多学科通用课程文档智能研学平台（内置小学 / 初中 / 高中 / 大学 24 个学科包，4,327 知识点，演示库与知识图谱全量入库）。
 
 ## Q1. 为什么采用 Java SpringBoot + Python FastAPI 跨进程 HTTP + HMAC，而不是同进程或 JNI？
@@ -67,7 +67,7 @@
 
 **结论：** SQL 层强制注入 `user_id`，不依赖每个开发者手写 where 条件。
 
-- 14 张用户业务表在 `backend/src/main/java/com/zhiyue/config/MybatisPlusConfig.java` 的 `TENANT_TABLES` 中显式登记：file_record、parse_task、doc_page、question、question_kp、analysis_result、question_analysis、variant_question、mastery、mastery_snapshot、review_item、user_study_note、socratic_message、study_plan_checkin。
+- 16 张用户业务表在 `backend/src/main/java/com/zhiyue/config/MybatisPlusConfig.java` 的 `TENANT_TABLES` 中显式登记：file_record、parse_task、doc_page、question、question_kp、analysis_result、question_analysis、variant_question、mastery、mastery_snapshot、review_item、user_study_note、socratic_message、study_plan_checkin、chat_thread、chat_message。
 - `TenantLineInnerInterceptor` 从 `UserContext` 取当前 userId，自动追加 `user_id = ?`；`sys_user`、`knowledge_point` 等公共表通过 `ignoreTable` 排除。
 - 内部回调、定时任务等无用户上下文场景通过 `UserContext.ignoreTenant(...)` 显式逃生，调用点必须自行保证条件正确；本次回调落库使用 JdbcTemplate 并显式传入任务归属 userId。
 - 测试证据：`TenantIsolationTest`、`SecurityAndResilienceTest`；跨用户读取/修改题目、任务、复习条目均返回 404，不泄露“存在但无权”的信息。
@@ -141,7 +141,7 @@
 
 - 许可证：`python ai-service/scripts/collect_licenses.py` 归档 17 个组件到 `docs/licenses/`；`INDEX.md` 逐项登记版本与协议；明确未引入 GPL-3.0 / AGPL-3.0。
 - 卫生：`python ai-service/scripts/audit_hygiene.py` 当前扫描 243 个文件，待办标记 0、修复标记 0、硬编码密钥 0；敏感配置全部走环境变量，`.env.example` 只有占位符。
-- 回归：`mvn -f zhiyue-qisi/backend/pom.xml test` 97 项全绿，JaCoCo LINE 86.43% / BRANCH 35.45% 通过 80% / 28% 门禁；`cd ai-service; python -m pytest -q` 145 项全绿，pytest-cov 88.30% 通过 85% 门禁；合计 242 项，无失败。
+- 回归：`mvn -f zhiyue-qisi/backend/pom.xml test` 100 项全绿，JaCoCo LINE 86.43% / BRANCH 35.45% 通过 80% / 28% 门禁；`cd ai-service; python -m pytest -q` 145 项全绿，pytest-cov 88.30% 通过 85% 门禁；合计 245 项，无失败。
 - 跨进程：物理与 408 的 Inline HMAC 闭环各 16/16 PASS，报告见 `docs/E2E_CROSS_SERVICE_REPORT.md`。
 - 部署：`docker compose -f deploy/docker-compose.yml config --quiet` 与 lite 版均通过；4 个镜像构建成功、7 容器整栈实测通过，AI 容器内 OnnxEmbedder 512 + FAISS 冒烟通过；前端由总指挥独立验收，不在本白皮书范围。
 
@@ -172,7 +172,7 @@
 - 星图拓扑：`GET /api/export/obsidian/graph` 把 MOC / 试卷归档 / 错题原子卡 / 知识点星图 / 个人画像组装为节点，边包含 Markdown `[[Wikilink]]` 引用边与 `kp_dependency` 先修依赖边，返回 `{nodes, edges, stats}`，Obsidian Graph View 可直接呈现“试卷 → 错题 → 考点 → 先修”的双链星图。
 - 受控本地同步：`POST /api/export/obsidian/sync-local` 只接受 `[A-Za-z0-9_-中文]{1,64}` 的 `vaultDirName`，`../evil` 等路径穿越直接 400；文件写入 `${app.storage.root}/../obsidian-vaults/user-{userId}/{vaultDirName}`，并再次校验规范化路径必须落在用户 Vault 根内。
 - 批注无损：每张笔记都带 `<!-- zhiyue:user-notes-start -->` / `<!-- zhiyue:user-notes-end -->` 保留区；再次同步时 `mergePreservingUserNotes` 只把新生成内容替换标记之外部分，标记内用户手写内容原样迁移，重复同步幂等（二次同步 `preservedUserNotes > 0` 且内容零丢失）。
-- 反向回流：`POST /api/export/obsidian/import-notes` 从提交的 Markdown 提取保留区内容，upsert 到 `user_study_note`（12 张用户表扩至 14 张租户表之一）；`GET /api/notes?kpCode=&questionId=` 可查且严格 `user_id` 隔离；下次 preview / vault / sync-local 自动把数据库批注回填到对应笔记保留区。
+- 反向回流：`POST /api/export/obsidian/import-notes` 从提交的 Markdown 提取保留区内容，upsert 到 `user_study_note`（16 张用户租户表之一）；`GET /api/notes?kpCode=&questionId=` 可查且严格 `user_id` 隔离；下次 preview / vault / sync-local 自动把数据库批注回填到对应笔记保留区。
 - 测试证据：`ObsidianBidirectionalSyncTest` 3/3 通过——星图节点、Wikilink 边与先修边非空；首次同步 `created > 0`、手写批注二次同步保留、`../evil` 返回 400；反向导入后查询可见、跨用户不可见、重新 preview 自动回填、重复导入不重复落库。
 
 ## Q19. 五维个人认知画像、错因基因与跨学科能力矩阵是怎么算出来的？
@@ -235,4 +235,4 @@
 - 真实 LLM 使用 JSON 模式与容错解析；提示词要求引用试卷数、正确率变化、已攻克考点名与掌握度、盲点错误次数，而不是泛泛鼓励。
 - 离线 `deterministic_rule` 会引用真实数据：如「3 份试卷正确率 0.0% → 50.0%，已攻克 2 个考点」「函数 40% → 78%（+38%）」「概率累计错 2 次」；并根据 `avgMasteryDelta` 给出提分区间与考前动作清单。
 - Java 侧 `AiClient.growthReport` 调用内部接口，`GrowthAnalyticsService` 在 `exam-comparison` 响应注入 `coachReport`；AI 不可用时 Java 本地确定性策略无缝接管，不影响接口可用性。
-- 测试证据：`test_growth_coach.py` 6/6（401、缺 exams 400、离线多情形、空历史、MockTransport、坏 JSON）；`GrowthAnalyticsControllerTest` 覆盖 AI 命中与降级两条路径；AI **145 项 / 88.30%**、后端 **97 项 / 86.43% 与 35.45%**，OpenAPI **51 路径 / 54 操作**。
+- 测试证据：`test_growth_coach.py` 6/6（401、缺 exams 400、离线多情形、空历史、MockTransport、坏 JSON）；`GrowthAnalyticsControllerTest` 覆盖 AI 命中与降级两条路径；AI **145 项 / 88.30%**、后端 **100 项 / 86.43% 与 35.45%**，OpenAPI **54 路径 / 59 操作**。

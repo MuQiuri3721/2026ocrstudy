@@ -24,7 +24,7 @@ Copy-Item ../.env.example ../.env
 docker compose -f docker-compose.lite.yml up -d --build
 ```
 
-访问 `http://localhost:8088`，单 worker、单并发、Redis 关闭持久化。
+访问 `http://localhost:18088`，单 worker、单并发、Redis 关闭持久化。
 
 ### 方式 C：完整 Docker
 

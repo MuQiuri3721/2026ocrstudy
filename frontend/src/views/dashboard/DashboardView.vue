@@ -208,18 +208,24 @@ function handleResize() {
 
 async function loadDashboard() {
   loading.value = true
+  profile.value = null
   try {
     const sub = subjectStore.activeSubject
-    const [ov, tr, prof, hm] = await Promise.all([
+    const [ov, tr, hm] = await Promise.all([
       api.getMasteryOverview(sub),
       api.getMasteryTrend(sub),
-      api.getLearnerProfile(sub).catch(() => null),
       api.getStudyHeatmap(7).catch(() => null)
     ])
     overview.value = ov
     trend.value = tr
-    profile.value = prof
     todayEvents.value = pickTodayCell(hm?.cells)
+    // 画像导师评语可能调用真实 LLM，不阻塞看板首屏；返回后仅在同一学科下回填
+    void api
+      .getLearnerProfile(sub)
+      .then((prof) => {
+        if (subjectStore.activeSubject === sub) profile.value = prof
+      })
+      .catch(() => null)
   } finally {
     loading.value = false
     await nextTick()
@@ -404,7 +410,8 @@ onBeforeUnmount(() => {
         </el-button>
       </div>
 
-      <table class="editorial-table num-tabular">
+      <div class="table-scroll">
+        <table class="editorial-table num-tabular">
         <thead>
           <tr>
             <th>知识点</th>
@@ -452,7 +459,8 @@ onBeforeUnmount(() => {
             </td>
           </tr>
         </tbody>
-      </table>
+        </table>
+      </div>
     </section>
 
     <GrowthAnalyticsSection :subject="subjectStore.activeSubject" />

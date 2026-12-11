@@ -34,12 +34,20 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * 个人认知画像与元认知 7 日提分攻坚处方计算引擎（纯确定性公式 + 多租户严格隔离）。
  */
 @Service
 public class LearnerProfileService {
+
+    private static final long INSIGHT_TTL_MS = 5 * 60 * 1000L;
+    private static final long FALLBACK_TTL_MS = 60 * 1000L;
+    private final Map<String, CachedInsight> insightCache = new ConcurrentHashMap<>();
+
+    private record CachedInsight(Map<String, Object> value, long expiresAt) {
+    }
 
     private final ParseTaskMapper taskMapper;
     private final QuestionMapper questionMapper;
@@ -428,15 +436,26 @@ public class LearnerProfileService {
         payload.put("errorDna", errorDna);
         payload.put("leverageTargets", leverageTargets);
 
+        String cacheKey = "u" + (UserContext.getUserId() == null ? 0 : UserContext.getUserId())
+                + ":s" + (sub == null ? "all" : sub);
+        CachedInsight cached = insightCache.get(cacheKey);
+        long now = System.currentTimeMillis();
+        if (cached != null && cached.expiresAt() > now) {
+            return cached.value();
+        }
+
         Map<String, Object> remote = aiClient.profileInsight(
                 payload, "profile-" + (sub == null ? "all" : sub));
         if (remote != null
                 && remote.get("insights") instanceof List<?> insights && insights.size() >= 3
                 && remote.get("motto") != null
                 && remote.get("reviewRhythm") != null) {
+            insightCache.put(cacheKey, new CachedInsight(remote, now + INSIGHT_TTL_MS));
             return remote;
         }
-        return localInsight(sub, dimensions, archetype, errorDna, leverageTargets);
+        Map<String, Object> local = localInsight(sub, dimensions, archetype, errorDna, leverageTargets);
+        insightCache.put(cacheKey, new CachedInsight(local, now + FALLBACK_TTL_MS));
+        return local;
     }
 
     private Map<String, Object> localInsight(String sub,

@@ -9,8 +9,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class MybatisPlusConfigTest {
 
     @Test
-    void tenantWhitelistHasExactlyFourteenUserTables() {
-        assertEquals(14, MybatisPlusConfig.TENANT_TABLES.size());
+    void tenantWhitelistHasExactlySixteenUserTables() {
+        assertEquals(16, MybatisPlusConfig.TENANT_TABLES.size());
     }
 
     @Test
@@ -21,6 +21,8 @@ class MybatisPlusConfigTest {
         assertTrue(MybatisPlusConfig.TENANT_TABLES.contains("user_study_note"));
         assertTrue(MybatisPlusConfig.TENANT_TABLES.contains("socratic_message"));
         assertTrue(MybatisPlusConfig.TENANT_TABLES.contains("study_plan_checkin"));
+        assertTrue(MybatisPlusConfig.TENANT_TABLES.contains("chat_thread"));
+        assertTrue(MybatisPlusConfig.TENANT_TABLES.contains("chat_message"));
     }
 
     @Test

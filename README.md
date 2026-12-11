@@ -122,8 +122,15 @@ mysql --default-character-set=utf8mb4 -uroot -p < deploy/init.sql
 mysql --default-character-set=utf8mb4 -uroot -p zhiyue_qisi < deploy/seed_demo.sql
 mysql --default-character-set=utf8mb4 -uroot -p zhiyue_qisi < deploy/seed_knowledge_full.sql
 
+# 全新克隆首次部署前置步骤：生成 24 学科向量索引
+# data/knowledge/subjects/*/index/ 下的 faiss.index 与 vectors.npy（合计约 152 MB）不入库，
+# 缺少索引时上传任务会在检索阶段报「学科分片不存在或未构建索引」
+cd ai-service
+.\.venv\Scripts\python.exe scripts/build_index.py --multi-subject
+cd ..
+
 # Docker Compose 一键部署（完整版）
-# .env 必须放在仓库根目录（compose 通过 env_file: ../.env 读取）
+# .env 必须放在仓库根目录（compose 通过 env_file: ../.env 读取）；JWT_SECRET 与 INTERNAL_SIGN_SECRET 必须换成随机值
 Copy-Item .env.example .env
 cd deploy
 docker compose up -d --build

@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: 知阅启思 API
   version: 0.1.0
-  description: 第 1 周骨架阶段已实现接口。未列出的接口见《05-开发计划书》第五章。
+  description: 知阅启思业务后端接口契约，覆盖用户侧业务接口与 Java/Python 双向内部接口。
 servers:
   - url: http://localhost:8080
     description: 本地开发
@@ -11,6 +11,7 @@ servers:
 
 tags:
   - name: auth
+  - name: health
   - name: files
   - name: tasks
   - name: profile
@@ -21,6 +22,27 @@ tags:
   - name: internal
 
 paths:
+  /api/health:
+    get:
+      tags: [health]
+      summary: 后端健康检查
+      security: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code: { type: integer, example: 0 }
+                  message: { type: string, example: ok }
+                  data:
+                    type: object
+                    properties:
+                      status: { type: string, example: UP }
+                  traceId: { type: string }
+
   /api/auth/captcha:
     post:
       tags: [auth]

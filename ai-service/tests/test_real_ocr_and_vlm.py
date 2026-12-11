@@ -16,6 +16,7 @@ from app.pipelines.ocr_adapter import (
     OcrBlock,
     RapidOcrAdapter,
     build_configured_adapter,
+    is_paddleocr_available,
     is_rapidocr_available,
     make_baidu_requester,
     make_umi_ocr_requester,
@@ -247,7 +248,12 @@ def test_build_configured_adapter_auto_routing():
     assert mock_a.name == "mock_demo"
 
     auto_a = build_configured_adapter("auto")
-    expected = "rapidocr" if is_rapidocr_available() else "mock_demo"
+    if is_paddleocr_available():
+        expected = "paddleocr"
+    elif is_rapidocr_available():
+        expected = "rapidocr"
+    else:
+        expected = "mock_demo"
     assert auto_a.name == expected
 
     baidu_a = build_configured_adapter("auto", baidu_api_key="k", baidu_secret_key="s")

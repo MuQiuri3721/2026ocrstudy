@@ -77,15 +77,18 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 
 # 可选：需要更强的中文复杂版式能力时，再装本地 PaddleOCR（默认 PP-OCRv5）
-# 依赖约 1 GB，未安装时 OCR_PROVIDER=paddleocr 会自动回退 RapidOCR
+# 依赖约 1 GB；本机主 venv 已装入 paddleocr 3.8.0 + paddlepaddle 3.3.1
+# 实测 P01 单页 18 块 / 平均置信度 0.985 / 首轮 12.9s（含建模型），双栏 P02 14 块 / 7.1s
+# 未安装时 OCR_PROVIDER=paddleocr 会自动回退 RapidOCR；Docker 镜像默认不含 Paddle，容器内仍走 RapidOCR
+# 模型缓存默认落在 C:\Users\<用户>\.paddlex（约 230 MB），可用 PADDLE_PDX_CACHE_HOME 指到其他盘
 # Windows CPU 默认使用 mobile 双模型并关闭 oneDNN（PADDLEOCR_ENABLE_MKLDNN=false）
 .\.venv\Scripts\python.exe -m pip install -r requirements-ocr-paddle.txt
 
 # 方式 2A：单进程 Inline 模式（零 Redis，推荐本地真卷实测）
-# 在 ai-service/.env 中配置 OCR_PROVIDER=rapidocr（默认，离线免费）或 paddleocr（PP-OCRv5）
+# 在 ai-service/.env 中配置 OCR_PROVIDER=rapidocr（轻量默认）或 paddleocr（PP-OCRv5，本机已切换）
 # 并按需填入 VLM_API_KEY / LLM_API_KEY（推荐阿里云百炼 1 个 Key 同时跑 qwen-vl-plus + qwen-plus）
 $env:INLINE_EXEC_MODE='true'
-$env:OCR_PROVIDER='rapidocr'
+$env:OCR_PROVIDER='paddleocr'
 # PaddleOCR 可选参数：PADDLEOCR_LANG=ch、PADDLEOCR_DEVICE=cpu、PADDLEOCR_VERSION=PP-OCRv5
 # 默认自动发现仓库内置的 bge-small-zh-v1.5 ONNX（512 维，CLS pooling）
 # 也可用环境变量覆盖模型路径；文件缺失或加载失败时降级为 2048 维确定性哈希向量

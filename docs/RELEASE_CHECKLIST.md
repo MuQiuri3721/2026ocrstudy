@@ -39,7 +39,7 @@
 | Compose 镜像构建 | `docker compose -f deploy/docker-compose.yml build` | 4 个服务镜像（ai-api / ai-worker / backend / frontend）全部构建成功；backend 多阶段镜像使用 Maven 阿里云镜像源 + BuildKit 依赖缓存，约 89s 完成；ai-api 容器内 FAISS/BM25 冒烟通过 |
 | Docker 整栈运行 | fresh volume + `HTTP_PORT=18089` | 7 容器 Up；MySQL/Redis healthy；Celery worker 已连 Redis 并监听 vision/agent；`subject_config` 24 科，DB 4,357 知识点 / 38,998 卡片 / 6,294 先修边（+30/+44/+25 为 demo 演示数据，registry 4,327/38,954/6,269）；12/12 HTTP 验收 PASS（含完整试卷流水线经 Celery 终态 PARTIAL、4 题 4 引用、1 条拒答属引用校验预期）；Windows `7998–8097` 为 Hyper-V 保留段，`8088` 绑定失败，改用 `18089` 通过 |
 | 真实模型冒烟 | 一次性容器加载 `ai-service/.env` | qwen-plus 真实调用成功（model=qwen-plus）；RapidOCR 真实图片返回 provider=rapidocr/5 blocks；bge-small-zh-v1.5 ONNX（95.9 MB）随仓库与镜像交付，容器内 `OnnxEmbedder 512`、FAISS 常驻、`vectors (0,512)`、混合检索 Top3 0.86/0.82/0.81 实测通过；Hash 2048 仍为缺模型时的兜底 |
-| PaddleOCR 可选适配器 | 隔离 venv + PP-OCRv5 mobile | 3.8.0 / paddlepaddle 3.3.1 实测：样卷 P01 识别 18 blocks，中文题干 / 页眉 / 置信度正常，首轮约 9.9s（含建模型）；Windows CPU 关闭 oneDNN 后稳定；主 venv 未安装时 `OCR_PROVIDER=paddleocr` 自动回退 RapidOCR |
+| PaddleOCR 可选适配器 | 主 venv + PP-OCRv5 mobile | paddleocr 3.8.0 / paddlepaddle 3.3.1 已装入 `ai-service/.venv`（`pip check` 无冲突，faiss/onnxruntime 正常）；样卷 P01 识别 18 blocks、平均置信度 0.985、首轮 12.9s（含建模型），双栏 P02 14 blocks / 7.1s；Windows CPU 关闭 oneDNN 后稳定；Docker 镜像未打包 Paddle，`OCR_PROVIDER=paddleocr` 时自动回退 RapidOCR |
 | OpenAPI 契约 | YAML 解析统计 | 54 条路径 / 59 个操作 / 31 个 Schema（含 Wave 7 全部端点、学科对话与服务端会话持久化） |
 | 许可证归档 | `python scripts/collect_licenses.py` | 19 个组件（新增 sqlite-jdbc、ZXing Core，均 Apache-2.0），`docs/licenses/` 含 INDEX 与许可证文本 |
 

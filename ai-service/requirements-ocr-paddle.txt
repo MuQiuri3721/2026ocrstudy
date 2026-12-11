@@ -4,6 +4,7 @@
 #   .\.venv\Scripts\python.exe -m pip install -r requirements-ocr-paddle.txt
 # 启用：
 #   $env:OCR_PROVIDER='paddleocr'
+#   $env:PADDLE_PDX_CACHE_HOME='E:\kaifa\cache\paddlex'   # 模型缓存目录，默认在 C 盘 ~/.paddlex（约 230 MB）
 #   $env:PADDLEOCR_LANG='ch'
 #   $env:PADDLEOCR_DEVICE='cpu'
 #   $env:PADDLEOCR_VERSION='PP-OCRv5'

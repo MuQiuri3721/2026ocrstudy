@@ -1,0 +1,10 @@
+{
+  "subject": "digital_circuit",
+  "chunks": 283,
+  "dim": 512,
+  "rounds": 200,
+  "p50Ms": 13.594,
+  "p95Ms": 18.0806,
+  "indexBytes": 579629,
+  "faiss": true
+}

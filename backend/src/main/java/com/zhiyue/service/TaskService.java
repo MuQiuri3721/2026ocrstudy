@@ -81,11 +81,17 @@ public class TaskService {
     }
 
     public TaskResponse create(Long userId, Long fileId, String subject, String pageRange) {
+        return create(userId, fileId, subject, pageRange, null);
+    }
+
+    public TaskResponse create(Long userId, Long fileId, String subject, String pageRange, String parseMode) {
         subjectService.requireEnabled(subject);
         FileRecord file = storageService.requireOwned(fileId);
         String range = (pageRange == null || pageRange.isBlank()) ? DEFAULT_PAGE_RANGE : pageRange;
+        boolean precise = "precise".equalsIgnoreCase(parseMode == null ? "" : parseMode.trim());
+        String pipelineVersion = precise ? PIPELINE_VERSION + "-precise" : PIPELINE_VERSION;
         String idempotentKey = sha256Hex(String.join(":",
-                file.getSha256(), String.valueOf(userId), subject, range, PIPELINE_VERSION));
+                file.getSha256(), String.valueOf(userId), subject, range, pipelineVersion));
 
         Object lock = createLocks[(idempotentKey.hashCode() & 0x7fffffff) % createLocks.length];
         synchronized (lock) {
@@ -110,7 +116,7 @@ public class TaskService {
             task.setProgress(0);
             task.setRetryCount(0);
             task.setIdempotentKey(idempotentKey);
-            task.setPipelineVersion(PIPELINE_VERSION);
+            task.setPipelineVersion(pipelineVersion);
             taskMapper.insert(task);
 
             try {
@@ -287,6 +293,7 @@ public class TaskService {
         payload.put("filePath", "uploads/" + file.getStoragePath());
         payload.put("subject", task.getSubject());
         payload.put("pageRange", task.getPageRange());
+        payload.put("parseMode", String.valueOf(task.getPipelineVersion()).endsWith("-precise") ? "precise" : "fast");
         payload.put("retryCount", task.getRetryCount());
         aiClient.submit(payload, mode);
     }

@@ -11,6 +11,10 @@ export default defineConfig({
   },
   server: {
     port: 5173,
+    watch: {
+      // 编辑器保存时的临时目录会触发 Windows EBUSY，直接忽略掉
+      ignored: ['**/.*.tmpdir/**', '**/*.tmp', '**/.tmp/**']
+    },
     proxy: {
       '/api': {
         target: 'http://localhost:8080',

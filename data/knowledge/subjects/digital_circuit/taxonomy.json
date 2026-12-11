@@ -1,0 +1,1104 @@
+{
+  "subject": "digital_circuit",
+  "version": "engineering-authored-v1",
+  "source": "public-syllabus",
+  "sourceLicense": "自建原创（依据公开教学大纲与经典教材章节体系整理，未摘录原文）",
+  "stage": "大学",
+  "category": "University",
+  "points": [
+    {
+      "code": "DIGITAL_CIRCUIT-NUM-001",
+      "name": "数制与位权",
+      "module": "数制与编码",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "数制与编码",
+      "curriculum_ref": "digital_circuit:NUM",
+      "exam_weight": 1.3,
+      "prerequisites": [],
+      "description": "十进制、二进制、八进制、十六进制的基数分别为 10/2/8/16，任一位的权为基数的整数次幂；n 位二进制可表示 2^n 个状态。",
+      "mastery_criteria": [
+        "能写出任意进制数的位权展开式并按权求和。",
+        "能在二、八、十六进制之间快速换算（3 位一组、4 位一组）。",
+        "能说明 n 位二进制无符号数的取值范围 0~2^n-1。"
+      ],
+      "diagnostic_question": {
+        "question": "8 位二进制数 10110110 对应的十进制是多少？",
+        "answer": "位权展开：128+32+16+4+2=182。"
+      },
+      "root_reason": "常见错误是把十六进制字母 A~F 当作十进制数字参与按权求和前的换算。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-NUM-002",
+      "name": "进制转换",
+      "module": "数制与编码",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "数制与编码",
+      "curriculum_ref": "digital_circuit:NUM",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-NUM-001"
+      ],
+      "description": "十进制转二进制用「除 2 取余、逆序排列」，小数部分用「乘 2 取整、顺序排列」；二进制转十六进制按 4 位一组补齐。",
+      "mastery_criteria": [
+        "能对整数与小数分别完成十→二进制转换。",
+        "能用 4 位一组法完成二↔十六进制互转。",
+        "能判断转换结果的位数是否溢出目标字长。"
+      ],
+      "diagnostic_question": {
+        "question": "十进制 0.375 转二进制的小数部分是多少？",
+        "answer": "0.375×2=0.75 取 0；0.75×2=1.5 取 1；0.5×2=1.0 取 1，结果为 0.011。"
+      },
+      "root_reason": "常见错误是小数部分乘 2 取整后忘记按顺序（而非逆序）排列。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-NUM-003",
+      "name": "BCD 码",
+      "module": "数制与编码",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "数制与编码",
+      "curriculum_ref": "digital_circuit:NUM",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-NUM-001"
+      ],
+      "description": "BCD 码用 4 位二进制表示一位十进制数，8421 码取 0000~1001，1010~1111 为非法码；余 3 码在 8421 码基础上加 0011。",
+      "mastery_criteria": [
+        "能写出 0~9 的 8421 BCD 编码表。",
+        "能识别非法 BCD 码并说明其成因。",
+        "能用 BCD 码完成两位十进制数的加法并处理进位修正。"
+      ],
+      "diagnostic_question": {
+        "question": "8421 BCD 码 1001 0110 表示的十进制数是多少？",
+        "answer": "1001 对应 9，0110 对应 6，即十进制 96；注意它不是二进制数 150。"
+      },
+      "root_reason": "常见错误是把 BCD 码直接按二进制数求值，忽略「每 4 位一组、组内只到 9」的规则。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-NUM-004",
+      "name": "格雷码",
+      "module": "数制与编码",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "数制与编码",
+      "curriculum_ref": "digital_circuit:NUM",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-NUM-001"
+      ],
+      "description": "格雷码是相邻两个码字只有一位不同的可靠性编码，常用于位置检测与跨时钟域传输；二进制转格雷码的规则是 G_i = B_i ⊕ B_{i+1}（最高位相同）。",
+      "mastery_criteria": [
+        "能由二进制码写出对应的格雷码。",
+        "能由格雷码反推二进制码（B_i = G_i ⊕ B_{i+1}）。",
+        "能说明格雷码在旋转编码器与异步 FIFO 指针中的作用。"
+      ],
+      "diagnostic_question": {
+        "question": "二进制 1011 对应的四位格雷码是多少？",
+        "answer": "G3=B3=1；G2=B3⊕B2=1⊕0=1；G1=B2⊕B1=0⊕1=1；G0=B1⊕B0=1⊕1=0，即 1110。"
+      },
+      "root_reason": "常见错误是反推二进制码时用相邻低位而非高位做异或。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-NUM-005",
+      "name": "字符编码与校验码",
+      "module": "数制与编码",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "数制与编码",
+      "curriculum_ref": "digital_circuit:NUM",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-NUM-001"
+      ],
+      "description": "ASCII 用 7 位表示 128 个字符；奇偶校验只能检出奇数个错误，CRC 通过生成多项式做模 2 除法检错能力更强。",
+      "mastery_criteria": [
+        "能写出常见字符的 ASCII 码并说明其 7 位结构。",
+        "能对给定数据计算奇校验位或偶校验位。",
+        "能说明奇偶校验与 CRC 在检错能力上的差别。"
+      ],
+      "diagnostic_question": {
+        "question": "数据 1011001 采用偶校验时应附加的校验位是多少？",
+        "answer": "数据中 1 的个数为 4（偶数），偶校验要求总数为偶数，故校验位取 0。"
+      },
+      "root_reason": "常见错误是混淆「偶校验要求 1 的总数为偶数」与「校验位本身必须是 0」。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-ALG-006",
+      "name": "基本逻辑运算",
+      "module": "逻辑代数",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "逻辑代数",
+      "curriculum_ref": "digital_circuit:ALG",
+      "exam_weight": 1.1,
+      "prerequisites": [],
+      "description": "与、或、非是三种基本逻辑运算，分别对应乘、加、求反；运算优先级为非 > 与 > 或，括号可改变优先级。",
+      "mastery_criteria": [
+        "能根据真值表写出与/或/非的逻辑表达式。",
+        "能按优先级正确计算复合逻辑表达式。",
+        "能用开关电路或真值表解释三种基本运算的物理含义。"
+      ],
+      "diagnostic_question": {
+        "question": "逻辑式 A + BC 中，当 A=1、B=0、C=0 时结果是多少？",
+        "answer": "先算 BC=0，再算 A+0=1，结果为 1。"
+      },
+      "root_reason": "常见错误是按算术运算的从左到右顺序计算，忽略「与」优先于「或」。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-ALG-007",
+      "name": "复合逻辑运算",
+      "module": "逻辑代数",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "逻辑代数",
+      "curriculum_ref": "digital_circuit:ALG",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-ALG-006"
+      ],
+      "description": "与非、或非、异或、同或由基本运算组合而成；异或定义为相异为 1，满足 A⊕B = A·B' + A'·B，且 A⊕A=0、A⊕1=A'。",
+      "mastery_criteria": [
+        "能写出与非/或非/异或/同或的真值表。",
+        "能用基本门实现任意复合运算。",
+        "能利用异或性质化简含 ⊕ 的表达式。"
+      ],
+      "diagnostic_question": {
+        "question": "化简 A ⊕ 0 与 A ⊕ 1 的结果分别是什么？",
+        "answer": "A⊕0=A（与 0 异或不改变），A⊕1=A'（与 1 异或相当于取反）。"
+      },
+      "root_reason": "常见错误是把异或当成「与或」的简写，忽略其「相异为 1」的定义。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-ALG-008",
+      "name": "逻辑函数表示方法",
+      "module": "逻辑代数",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "逻辑代数",
+      "curriculum_ref": "digital_circuit:ALG",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-ALG-006",
+        "DIGITAL_CIRCUIT-ALG-007"
+      ],
+      "description": "同一逻辑函数可用真值表、逻辑表达式、卡诺图、逻辑图、波形图五种形式表示，彼此可相互转换；最小项之和与最大项之积是两种标准形式。",
+      "mastery_criteria": [
+        "能在真值表与最小项表达式之间双向转换。",
+        "能由表达式列出真值表并画出对应波形。",
+        "能指出最小项编号与输入变量取值的对应关系。"
+      ],
+      "diagnostic_question": {
+        "question": "两变量函数 F=A'B+AB' 的最小项表达式是什么？",
+        "answer": "F=m1+m2，即 Σm(1,2)；A'B 对应 01，AB' 对应 10。"
+      },
+      "root_reason": "常见错误是撰写最小项编号时把变量顺序（AB 还是 BA）搞反。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-ALG-009",
+      "name": "逻辑代数基本定律",
+      "module": "逻辑代数",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "逻辑代数",
+      "curriculum_ref": "digital_circuit:ALG",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-ALG-006",
+        "DIGITAL_CIRCUIT-ALG-007",
+        "DIGITAL_CIRCUIT-ALG-008"
+      ],
+      "description": "交换律、结合律、分配律、0-1 律、互补律、重叠律、吸收律、摩根定律构成化简基础；摩根定律为 (AB)'=A'+B'、(A+B)'=A'B'。",
+      "mastery_criteria": [
+        "能写出并证明摩根定律。",
+        "能用吸收律 A+AB=A、A(A+B)=A 直接化简。",
+        "能把与非-与非式转换成与或式再化简。"
+      ],
+      "diagnostic_question": {
+        "question": "化简 (A+B)(A+B') 的结果是什么？",
+        "answer": "由分配律展开得 A+BB'=A+0=A。"
+      },
+      "root_reason": "常见错误是使用摩根定律时只对部分项取反，或漏掉括号。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-ALG-010",
+      "name": "代数化简法",
+      "module": "逻辑代数",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "逻辑代数",
+      "curriculum_ref": "digital_circuit:ALG",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-ALG-009"
+      ],
+      "description": "代数化简依靠并项（AB+AB'=A）、吸收（A+AB=A）、消项（A+A'B=A+B）、配项等技巧，目标是项数最少、每项变量最少。",
+      "mastery_criteria": [
+        "能用并项法合并只差一个变量的两项。",
+        "能用消项法化简 A+A'B 型表达式。",
+        "能判断化简结果是否为最简与或式。"
+      ],
+      "diagnostic_question": {
+        "question": "化简 F=AB+A'C+BC 的结果是什么？",
+        "answer": "BC 为冗余项（由 AB+A'C 已覆盖），故 F=AB+A'C。"
+      },
+      "root_reason": "常见错误是化简后保留了被其他项完全覆盖的冗余项，误以为项多更保险。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-ALG-011",
+      "name": "卡诺图化简",
+      "module": "逻辑代数",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "逻辑代数",
+      "curriculum_ref": "digital_circuit:ALG",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-ALG-008",
+        "DIGITAL_CIRCUIT-ALG-009",
+        "DIGITAL_CIRCUIT-ALG-010"
+      ],
+      "description": "卡诺图把最小项按格雷码排列，相邻格只有一个变量不同；圈组遵循 2^k 个格、尽量大、可重叠、可跨边界，每个圈对应一个乘积项。",
+      "mastery_criteria": [
+        "能把逻辑函数填入卡诺图并正确编号。",
+        "能按「圈最大、圈最少」原则写出最简与或式。",
+        "能利用无关项（d）进一步化简。"
+      ],
+      "diagnostic_question": {
+        "question": "三变量卡诺图中，四格圈 {m0,m2,m4,m6} 对应的化简项是什么？",
+        "answer": "四格覆盖 A=0 且 C=0 的全部组合（B 任意），故该项为 A'C'。"
+      },
+      "root_reason": "常见错误是圈组跨越非 2 的幂个格，或把对角相邻误判为相邻。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-GATE-012",
+      "name": "二极管开关特性",
+      "module": "门电路",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "门电路",
+      "curriculum_ref": "digital_circuit:GATE",
+      "exam_weight": 1.1,
+      "prerequisites": [],
+      "description": "二极管正向导通压降硅管约 0.7V、锗管约 0.3V，反向截止近似开路；利用该特性可构成二极管与门、或门。",
+      "mastery_criteria": [
+        "能说明二极管导通/截止的判定条件。",
+        "能分析二极管与门、或门的输入输出电平关系。",
+        "能估算二极管门电路输出端的电平值。"
+      ],
+      "diagnostic_question": {
+        "question": "二极管与门两个输入端分别接 3V 和 0V，输出端电平约为多少？",
+        "answer": "接 0V 的二极管优先导通，把输出钳位在约 0.7V，属低电平；另一管因反偏截止。"
+      },
+      "root_reason": "常见错误是认为两个输入端「加权平均」，忽略优先导通与钳位效应。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-GATE-013",
+      "name": "三极管开关特性",
+      "module": "门电路",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "门电路",
+      "curriculum_ref": "digital_circuit:GATE",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-GATE-012"
+      ],
+      "description": "三极管工作在饱和区相当于闭合开关（UCE≈0.3V），截止区相当于断开；数字电路中靠基极电流控制两种状态的切换。",
+      "mastery_criteria": [
+        "能判断三极管处于饱和、放大还是截止状态。",
+        "能计算使三极管饱和所需的基极电阻范围。",
+        "能说明饱和压降对输出低电平的影响。"
+      ],
+      "diagnostic_question": {
+        "question": "三极管作开关使用时，基极电流应满足什么条件才可靠饱和？",
+        "answer": "需满足 IB ≥ IC(sat)/β，并留 1.5~2 倍余量，防止因 β 离散或温度变化退出饱和。"
+      },
+      "root_reason": "常见错误是按 IB=IC/β 的临界值设计，导致批量生产中部分管子处于放大区而发热。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-GATE-014",
+      "name": "TTL 门电路",
+      "module": "门电路",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "门电路",
+      "curriculum_ref": "digital_circuit:GATE",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-GATE-012",
+        "DIGITAL_CIRCUIT-GATE-013"
+      ],
+      "description": "TTL 门以多发射极三极管实现与逻辑，标准 74 系列电源 5V，输出高电平约 3.6V、低电平约 0.3V，典型扇出为 10。",
+      "mastery_criteria": [
+        "能说出 TTL 门的高低电平标准与噪声容限。",
+        "能根据扇出参数判断可带负载数量。",
+        "能说明 TTL 输入端悬空的后果。"
+      ],
+      "diagnostic_question": {
+        "question": "TTL 门输入端悬空时等效为什么电平，为什么不能悬空？",
+        "answer": "悬空等效为高电平，但易受干扰且可能引入噪声，实际电路应接固定电平或上拉。"
+      },
+      "root_reason": "常见错误是把 TTL 与 CMOS 的输入特性混为一谈，认为悬空一律安全。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-GATE-015",
+      "name": "CMOS 门电路",
+      "module": "门电路",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "门电路",
+      "curriculum_ref": "digital_circuit:GATE",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-GATE-014"
+      ],
+      "description": "CMOS 由 NMOS 与 PMOS 互补构成，静态功耗极低、电源范围宽、抗干扰强，但速度受栅极电容充放电限制。",
+      "mastery_criteria": [
+        "能画出 CMOS 反相器并说明其工作过程。",
+        "能比较 CMOS 与 TTL 在功耗、速度、电平上的差异。",
+        "能说明 CMOS 输入端不能悬空的原因。"
+      ],
+      "diagnostic_question": {
+        "question": "CMOS 门电路静态功耗很低，为什么动态功耗随频率上升？",
+        "answer": "每次翻转都要给负载电容充放电，功耗 P=C·V²·f，频率越高翻转次数越多。"
+      },
+      "root_reason": "常见错误是认为 CMOS 完全不耗电，忽略动态功耗与漏电。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-GATE-016",
+      "name": "特殊门电路",
+      "module": "门电路",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "门电路",
+      "curriculum_ref": "digital_circuit:GATE",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-GATE-014",
+        "DIGITAL_CIRCUIT-GATE-015"
+      ],
+      "description": "OC 门（集电极开路）可线与并驱动较高电压负载，需外接上拉电阻；三态门输出高、低、高阻三态，用于总线分时复用；传输门用互补 MOS 双向导通模拟信号。",
+      "mastery_criteria": [
+        "能计算 OC 门外接上拉电阻的取值范围。",
+        "能说明三态门实现总线复用的原理与使能冲突风险。",
+        "能解释传输门为何能双向传输模拟信号。"
+      ],
+      "diagnostic_question": {
+        "question": "多个三态门接同一总线时，若两个使能同时有效会发生什么？",
+        "answer": "输出端一个推高一个拉低，形成大电流直通，可能损坏器件，故必须保证使能互斥。"
+      },
+      "root_reason": "常见错误是忽略上拉电阻下限，导致低电平时灌电流超过 OC 门额定值。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-COMB-017",
+      "name": "组合逻辑电路分析",
+      "module": "组合逻辑",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "组合逻辑",
+      "curriculum_ref": "digital_circuit:COMB",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-ALG-006",
+        "DIGITAL_CIRCUIT-ALG-008"
+      ],
+      "description": "组合逻辑输出只取决于当前输入；分析步骤为：写各级表达式 → 化简 → 列真值表 → 归纳逻辑功能。",
+      "mastery_criteria": [
+        "能逐级写出组合电路的逻辑表达式。",
+        "能由表达式列真值表并归纳电路功能。",
+        "能判断电路是否存在竞争冒险。"
+      ],
+      "diagnostic_question": {
+        "question": "分析一个由两个异或门级联构成的电路，输出与输入是什么关系？",
+        "answer": "Y=(A⊕B)⊕(A⊕B)=0 恒成立，说明该电路输出恒为低电平，属冗余设计。"
+      },
+      "root_reason": "常见错误是分析时跳过中间节点，直接把首尾相连导致表达式写错。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-COMB-018",
+      "name": "组合逻辑电路设计",
+      "module": "组合逻辑",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "组合逻辑",
+      "curriculum_ref": "digital_circuit:COMB",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-COMB-017",
+        "DIGITAL_CIRCUIT-COMB-018",
+        "DIGITAL_CIRCUIT-ALG-010"
+      ],
+      "description": "设计步骤：逻辑抽象定输入输出 → 列真值表 → 写最小项表达式 → 卡诺图化简 → 选门实现；多输出时可共享乘积项降低成本。",
+      "mastery_criteria": [
+        "能把文字描述的逻辑需求抽象为真值表。",
+        "能由真值表化简并选择合适门电路实现。",
+        "能对多输出函数做共享项优化。"
+      ],
+      "diagnostic_question": {
+        "question": "设计一个「三人表决、多数通过」的组合电路，最简与或式是什么？",
+        "answer": "F=AB+AC+BC（三取二逻辑），可用三个与门加一个或门实现。"
+      },
+      "root_reason": "常见错误是漏掉输入组合或把「至少两人同意」误写成「全部同意」。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-COMB-019",
+      "name": "编码器",
+      "module": "组合逻辑",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "组合逻辑",
+      "curriculum_ref": "digital_circuit:COMB",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-COMB-018"
+      ],
+      "description": "编码器把 2^n 个输入状态编成 n 位二进制码；优先编码器允许同时多个输入有效，只对优先级最高的编码，如 74LS148（8 线-3 线）。",
+      "mastery_criteria": [
+        "能写出 8 线-3 线优先编码器的功能表。",
+        "能说明使能端 EI 与输出 GS/EO 的作用。",
+        "能用两片 74LS148 级联扩展为 16 线-4 线编码器。"
+      ],
+      "diagnostic_question": {
+        "question": "74LS148 输入 I7~I0 中 I7 优先级最高，当 I7=0 且其他输入也为 0 时输出是什么？",
+        "answer": "输出为 000 的补码形式（低有效输出为 111），并置 GS=0 表示有编码输入。"
+      },
+      "root_reason": "常见错误是忽略 74LS148 输入输出均为低电平有效，按高有效读表。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-COMB-020",
+      "name": "译码器",
+      "module": "组合逻辑",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "组合逻辑",
+      "curriculum_ref": "digital_circuit:COMB",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-COMB-018"
+      ],
+      "description": "译码器把 n 位二进制码译成 2^n 个输出之一，74LS138 为 3 线-8 线译码器，带三个使能端；可用译码器加与非门实现任意组合逻辑。",
+      "mastery_criteria": [
+        "能写出 74LS138 的输出表达式并说明使能条件。",
+        "能用 74LS138 实现三变量逻辑函数。",
+        "能说明数码管译码器（如 74LS48）的段码输出规则。"
+      ],
+      "diagnostic_question": {
+        "question": "用 74LS138 实现 F=Σm(0,2,5) 需要哪些输出端参与？",
+        "answer": "取 Y0、Y2、Y5 三个低有效输出，经与非门（或与门取反）得到 F。"
+      },
+      "root_reason": "常见错误是忘记 74LS138 输出低有效，直接与门相或导致结果取反。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-COMB-021",
+      "name": "数据选择器",
+      "module": "组合逻辑",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "组合逻辑",
+      "curriculum_ref": "digital_circuit:COMB",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-COMB-018"
+      ],
+      "description": "数据选择器（MUX）从 2^n 路数据中选一路输出，74LS151 为 8 选 1；把地址端当变量、数据端接 0/1/变量，可用 MUX 实现任意 n+1 变量以内的逻辑函数。",
+      "mastery_criteria": [
+        "能写出 8 选 1 MUX 的输出表达式。",
+        "能用 MUX 实现给定逻辑函数并确定数据端接法。",
+        "能说明 MUX 与译码器在实现逻辑函数时的等价性。"
+      ],
+      "diagnostic_question": {
+        "question": "用 8 选 1 MUX 实现三变量函数 F=Σm(1,3,6) 时，数据端如何接？",
+        "answer": "地址端接 A2A1A0，D1=D3=D6=1，其余数据端接 0。"
+      },
+      "root_reason": "常见错误是地址端与变量顺序不一致，导致数据端取值错位。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-COMB-022",
+      "name": "加法器",
+      "module": "组合逻辑",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "组合逻辑",
+      "curriculum_ref": "digital_circuit:COMB",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-COMB-017"
+      ],
+      "description": "半加器实现两位相加（S=A⊕B，C=AB），全加器增加进位输入（S=A⊕B⊕Cin）；74LS283 为 4 位超前进位加法器，级联可扩展位数。",
+      "mastery_criteria": [
+        "能写出半加器与全加器的真值表与表达式。",
+        "能用全加器级联构成多位加法器并分析进位延迟。",
+        "能说明超前进位相对串行进位在速度上的优势。"
+      ],
+      "diagnostic_question": {
+        "question": "两个 4 位二进制数用 74LS283 相加，进位输出 C4=1 说明什么？",
+        "answer": "说明和超出 4 位表示范围（≥16），发生溢出，需扩展位宽或用溢出标志判断。"
+      },
+      "root_reason": "常见错误是把无符号进位与有符号溢出混为一谈，二者判据不同。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-COMB-023",
+      "name": "数值比较器与竞争冒险",
+      "module": "组合逻辑",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "组合逻辑",
+      "curriculum_ref": "digital_circuit:COMB",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-COMB-017",
+        "DIGITAL_CIRCUIT-COMB-018",
+        "DIGITAL_CIRCUIT-COMB-019"
+      ],
+      "description": "数值比较器（74LS85）输出 A>B、A=B、A<B 三种结果，可级联扩展位宽；竞争冒险源于信号经不同路径到达同一门的时间差，表现为输出毛刺。",
+      "mastery_criteria": [
+        "能写出 1 位比较器的逻辑表达式。",
+        "能说明比较器级联时高位优先的判断规则。",
+        "能识别竞争冒险并给出加冗余项、加滤波电容等消除方法。"
+      ],
+      "diagnostic_question": {
+        "question": "组合电路中 A+A' 型表达式为什么容易产生冒险？",
+        "answer": "A 与 A' 到达或门的时间不同，在跳变瞬间可能同时为 0，输出出现窄脉冲毛刺。"
+      },
+      "root_reason": "常见错误是认为只有含反相器的电路才可能冒险，忽略不同路径延迟差。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-FF-024",
+      "name": "RS 触发器",
+      "module": "触发器",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "触发器",
+      "curriculum_ref": "digital_circuit:FF",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-ALG-006"
+      ],
+      "description": "基本 RS 触发器由两个交叉耦合与非门构成，低电平置位/复位；钟控 RS 触发器增加时钟控制，但要求 R、S 不能同时有效。",
+      "mastery_criteria": [
+        "能画出基本 RS 触发器的逻辑图与状态表。",
+        "能写出 RS 触发器的约束条件 R·S=0。",
+        "能区分电平触发与边沿触发的差别。"
+      ],
+      "diagnostic_question": {
+        "question": "钟控 RS 触发器在 CP=1 期间 R=S=1 会造成什么问题？",
+        "answer": "两个输出同时被置为 0，CP 撤销后状态不确定，故约束条件要求 R·S=0。"
+      },
+      "root_reason": "常见错误是忽略「约束条件」只记状态表，答题时出现非法输入。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-FF-025",
+      "name": "JK 触发器",
+      "module": "触发器",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "触发器",
+      "curriculum_ref": "digital_circuit:FF",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-FF-024"
+      ],
+      "description": "JK 触发器在 RS 基础上令 J=K=1 时翻转，消除约束；特性方程 Q* = JQ' + K'Q，通常为边沿触发。",
+      "mastery_criteria": [
+        "能写出 JK 触发器的特性方程与状态表。",
+        "能由时序波形判断边沿触发类型。",
+        "能用 JK 触发器构成 T 触发器或分频器。"
+      ],
+      "diagnostic_question": {
+        "question": "JK 触发器 J=1、K=1 时，每来一个时钟沿输出如何变化？",
+        "answer": "输出翻转一次，Q* = Q'，实现二分频。"
+      },
+      "root_reason": "常见错误是把 JK 的「翻转」误记为「保持」，或混淆主从触发与边沿触发。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-FF-026",
+      "name": "D 触发器",
+      "module": "触发器",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "触发器",
+      "curriculum_ref": "digital_circuit:FF",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-FF-024"
+      ],
+      "description": "D 触发器只有一个数据端，特性方程 Q* = D，是最常用的寄存器单元；边沿 D 触发器在时钟沿采样，抗干扰能力强于电平触发。",
+      "mastery_criteria": [
+        "能写出 D 触发器的特性方程与真值表。",
+        "能说明为什么寄存器普遍采用边沿 D 触发器。",
+        "能由 D 触发器构成移位寄存器。"
+      ],
+      "diagnostic_question": {
+        "question": "边沿 D 触发器在时钟上升沿到来前 D 由 0 变 1、随后又变回 0，输出取哪个值？",
+        "answer": "取上升沿时刻采样的值（0），沿后的变化不影响本次输出，体现边沿采样的抗毛刺能力。"
+      },
+      "root_reason": "常见错误是把边沿触发理解为「电平有效期间输出跟随输入」。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-FF-027",
+      "name": "T 触发器与触发器转换",
+      "module": "触发器",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "触发器",
+      "curriculum_ref": "digital_circuit:FF",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-FF-025",
+        "DIGITAL_CIRCUIT-FF-026"
+      ],
+      "description": "T 触发器 T=1 翻转、T=0 保持，特性方程 Q* = T⊕Q；任意触发器都可通过外加组合逻辑转换为其他类型。",
+      "mastery_criteria": [
+        "能写出 T 触发器的特性方程。",
+        "能把 JK 触发器转换为 T 触发器并给出连接方式。",
+        "能说明触发器转换的通用方法（列特性方程对比）。"
+      ],
+      "diagnostic_question": {
+        "question": "把 D 触发器转换为 T 触发器，D 端应接什么？",
+        "answer": "由 Q*=D 与 Q*=T⊕Q 对比得 D = T⊕Q。"
+      },
+      "root_reason": "常见错误是转换时直接令 D=T，忽略「翻转」需要与当前状态异或。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-SEQ-028",
+      "name": "时序逻辑电路结构与分类",
+      "module": "时序逻辑",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "时序逻辑",
+      "curriculum_ref": "digital_circuit:SEQ",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-FF-024",
+        "DIGITAL_CIRCUIT-FF-025"
+      ],
+      "description": "时序逻辑输出取决于当前输入与电路原状态，由组合电路加存储元件构成；按时钟分为同步/异步，按输出分为 Mealy（与输入有关）与 Moore（只与状态有关）。",
+      "mastery_criteria": [
+        "能画出时序逻辑的一般结构框图。",
+        "能判断给定电路是 Mealy 型还是 Moore 型。",
+        "能说明同步与异步时序在时钟连接上的区别。"
+      ],
+      "diagnostic_question": {
+        "question": "输出只由触发器状态决定、与当前输入无关的时序电路属于哪一类？",
+        "answer": "Moore 型；其输出在状态确定后即稳定，与输入变化无关。"
+      },
+      "root_reason": "常见错误是把「输出接在触发器 Q 端」直接等同于 Moore，仍需检查是否引入输入组合。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-SEQ-029",
+      "name": "时序逻辑电路分析",
+      "module": "时序逻辑",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "时序逻辑",
+      "curriculum_ref": "digital_circuit:SEQ",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-SEQ-028",
+        "DIGITAL_CIRCUIT-SEQ-029"
+      ],
+      "description": "分析步骤：写驱动方程（各触发器输入）→ 代入特性方程得状态方程 → 由输出逻辑得输出方程 → 列状态表/画状态图 → 归纳功能。",
+      "mastery_criteria": [
+        "能由电路图写出各触发器的驱动方程。",
+        "能代入特性方程推出状态方程并列出状态表。",
+        "能由状态图判断电路功能（计数、移位、序列检测等）。"
+      ],
+      "diagnostic_question": {
+        "question": "分析中发现状态表出现 2 个状态循环、共 4 个状态，该电路模值为多少？",
+        "answer": "有效循环含 2 个状态，模 2 计数器；其余状态为无效状态，需检查自启动能力。"
+      },
+      "root_reason": "常见错误是只列有效状态，忽略无效状态与自启动分析。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-SEQ-030",
+      "name": "同步时序逻辑设计",
+      "module": "时序逻辑",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "时序逻辑",
+      "curriculum_ref": "digital_circuit:SEQ",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-SEQ-029",
+        "DIGITAL_CIRCUIT-SEQ-030"
+      ],
+      "description": "设计步骤：画原始状态图 → 状态化简 → 状态编码 → 选触发器类型 → 求激励方程与输出方程 → 画逻辑图 → 检查自启动。",
+      "mastery_criteria": [
+        "能由文字需求画出原始状态图。",
+        "能完成状态化简与编码并列出激励表。",
+        "能检查设计结果能否自启动并修正。"
+      ],
+      "diagnostic_question": {
+        "question": "用 JK 触发器设计模 4 计数器，需要几个触发器？",
+        "answer": "2 个（2²=4），状态编码 00/01/10/11 循环。"
+      },
+      "root_reason": "常见错误是状态编码后未检查未用状态是否形成死循环。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-SEQ-031",
+      "name": "寄存器",
+      "module": "时序逻辑",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "时序逻辑",
+      "curriculum_ref": "digital_circuit:SEQ",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-FF-026"
+      ],
+      "description": "寄存器由多个触发器并联构成，用于暂存多位二进制数据；74LS194 为 4 位双向移位寄存器，支持并行置数、左移、右移、保持。",
+      "mastery_criteria": [
+        "能说明并行寄存器与移位寄存器的结构差别。",
+        "能写出 74LS194 在四种工作模式下的控制端取值。",
+        "能用移位寄存器实现串并转换。"
+      ],
+      "diagnostic_question": {
+        "question": "74LS194 要实现「右移」，S1、S0 应取什么？",
+        "answer": "S1S0=01 为右移（数据从 DS R 端串入）。"
+      },
+      "root_reason": "常见错误是记混 194 的模式编码，把左移与右移的控制字写反。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-SEQ-032",
+      "name": "计数器",
+      "module": "时序逻辑",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "时序逻辑",
+      "curriculum_ref": "digital_circuit:SEQ",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-SEQ-028",
+        "DIGITAL_CIRCUIT-SEQ-029"
+      ],
+      "description": "计数器按进位方式分同步/异步，按模值分二进制/十进制/任意模；同步计数器所有触发器同一时钟，速度快于异步（行波）计数器。",
+      "mastery_criteria": [
+        "能画出模 8 同步加法计数器的状态图。",
+        "能说明异步计数器为何存在逐级延迟。",
+        "能计算 n 位二进制计数器的模值与最大计数值。"
+      ],
+      "diagnostic_question": {
+        "question": "4 位二进制加法计数器计满 1111 后再来一个脉冲，状态如何变化？",
+        "answer": "回到 0000 并产生进位输出，完成一个模 16 循环。"
+      },
+      "root_reason": "常见错误是把「模」与「最大计数值」混为一谈（模 16 的最大值是 15）。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-SEQ-033",
+      "name": "集成计数器应用",
+      "module": "时序逻辑",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "时序逻辑",
+      "curriculum_ref": "digital_circuit:SEQ",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-SEQ-033"
+      ],
+      "description": "74LS160 为同步十进制计数器、74LS161 为十六进制计数器，均带异步清零与同步置数；用置数法或清零法可构成任意模 N 计数器。",
+      "mastery_criteria": [
+        "能用清零法把 74LS161 改造成模 10 计数器。",
+        "能用置数法构造模 N 计数器并说明两者差别。",
+        "能计算反馈逻辑所需的与非门输入。"
+      ],
+      "diagnostic_question": {
+        "question": "用 74LS161 的清零法构成模 12 计数器，反馈信号应取自哪个状态？",
+        "answer": "同步清零需在状态 1011（11）时给出清零信号，下一个时钟回到 0000，共 12 个状态。"
+      },
+      "root_reason": "常见错误是混淆同步清零与异步清零的反馈状态编号，导致模值差 1。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-SEQ-034",
+      "name": "移位寄存器与序列检测",
+      "module": "时序逻辑",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "时序逻辑",
+      "curriculum_ref": "digital_circuit:SEQ",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-SEQ-032"
+      ],
+      "description": "移位寄存器把串行输入逐位右移，配合组合逻辑可检测特定序列；检测「1011」需要 4 位移位寄存器与一个四输入与门。",
+      "mastery_criteria": [
+        "能画出串入并出移位寄存器的连接图。",
+        "能用移位寄存器加与门设计序列检测器。",
+        "能说明重叠检测与非重叠检测的差别。"
+      ],
+      "diagnostic_question": {
+        "question": "检测序列 1011（允许重叠）时，检测到一次后需要复位吗？",
+        "answer": "不需要，移位寄存器继续移位即可捕捉重叠出现的下一次 1011。"
+      },
+      "root_reason": "常见错误是把重叠检测当作非重叠处理，漏掉紧邻的第二次匹配。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-SEQ-035",
+      "name": "状态机与 HDL 描述",
+      "module": "时序逻辑",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "时序逻辑",
+      "curriculum_ref": "digital_circuit:SEQ",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-SEQ-029",
+        "DIGITAL_CIRCUIT-SEQ-030"
+      ],
+      "description": "有限状态机（FSM）用状态寄存器加次态/输出组合逻辑描述；Verilog 常用三段式写法：状态寄存器时序块、次态组合块、输出组合块。",
+      "mastery_criteria": [
+        "能把状态图转换为三段式 Verilog 代码。",
+        "能说明一段式与三段式写法的优缺点。",
+        "能识别组合块中漏写 default 分支导致的锁存器推断。"
+      ],
+      "diagnostic_question": {
+        "question": "三段式状态机中，次态逻辑为什么必须写全所有分支？",
+        "answer": "否则综合工具会推断出锁存器（latch），引入意外保持行为与静态时序问题。"
+      },
+      "root_reason": "常见错误是在 always @(*) 中只写部分条件，未给默认赋值。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-PULSE-036",
+      "name": "555 定时器",
+      "module": "脉冲电路",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "脉冲电路",
+      "curriculum_ref": "digital_circuit:PULSE",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-FF-024"
+      ],
+      "description": "555 定时器内部含两个比较器、一个 RS 触发器与放电管，阈值端 TH 高于 2/3VCC 时复位、TR 低于 1/3VCC 时置位，可构成单稳、多谐、施密特触发电路。",
+      "mastery_criteria": [
+        "能画出 555 内部结构框图并说明各引脚作用。",
+        "能说明 2/3VCC 与 1/3VCC 两个阈值的来源（分压网络）。",
+        "能用 555 构成施密特触发器实现波形整形。"
+      ],
+      "diagnostic_question": {
+        "question": "555 的 5 脚（控制电压端）通常接什么，起什么作用？",
+        "answer": "通常经 0.01μF 电容接地，用于旁路干扰、稳定内部 2/3VCC 基准。"
+      },
+      "root_reason": "常见错误是把 5 脚悬空，导致阈值受噪声影响、输出抖动。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-PULSE-037",
+      "name": "单稳态触发器",
+      "module": "脉冲电路",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "脉冲电路",
+      "curriculum_ref": "digital_circuit:PULSE",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-PULSE-036"
+      ],
+      "description": "单稳态电路只有一个稳定状态，触发后输出维持一段暂稳态时间后自动返回；555 单稳的脉宽 tw ≈ 1.1RC。",
+      "mastery_criteria": [
+        "能说明单稳态触发器的触发条件与暂稳态过程。",
+        "能用 tw=1.1RC 计算输出脉宽并选择元件。",
+        "能说明输入触发脉冲宽度为何要小于暂稳态时间。"
+      ],
+      "diagnostic_question": {
+        "question": "要求 555 单稳输出 5ms 脉冲，取 C=0.1μF，R 约为多少？",
+        "answer": "R=tw/(1.1C)=5ms/(1.1×0.1μF)≈45.5kΩ，取标称值 47kΩ。"
+      },
+      "root_reason": "常见错误是忽略触发脉冲过宽导致重复触发、脉宽被延长。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-PULSE-038",
+      "name": "多谐振荡器",
+      "module": "脉冲电路",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "脉冲电路",
+      "curriculum_ref": "digital_circuit:PULSE",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-PULSE-036"
+      ],
+      "description": "多谐振荡器无稳定状态，靠电容充放电在两个暂稳态间往复；555 多谐振荡频率 f ≈ 1.43/((R1+2R2)C)，占空比 (R1+R2)/(R1+2R2)。",
+      "mastery_criteria": [
+        "能说明 555 多谐振荡器的充放电路径。",
+        "能用公式计算振荡频率与占空比。",
+        "能说明为何该电路占空比总大于 50%。"
+      ],
+      "diagnostic_question": {
+        "question": "R1=1kΩ、R2=10kΩ、C=0.1μF 时，555 多谐振荡频率约为多少？",
+        "answer": "f=1.43/((1k+20k)×0.1μF)=1.43/2.1ms≈681Hz。"
+      },
+      "root_reason": "常见错误是分母写成 (R1+R2)C，漏掉放电只经过 R2 的 2 倍关系。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-MEM-039",
+      "name": "只读存储器 ROM",
+      "module": "存储与可编程",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "存储与可编程",
+      "curriculum_ref": "digital_circuit:MEM",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-COMB-018"
+      ],
+      "description": "ROM 由地址译码器、存储矩阵、输出缓冲组成，断电不丢数据；掩膜 ROM 出厂固化，EPROM 紫外线擦除，EEPROM/Flash 电擦除。",
+      "mastery_criteria": [
+        "能画出 ROM 的结构框图并说明字线/位线作用。",
+        "能说明 ROM 实现组合逻辑的原理（地址作输入、数据作输出）。",
+        "能比较 EPROM 与 EEPROM 的擦写方式。"
+      ],
+      "diagnostic_question": {
+        "question": "为什么 ROM 可以用来实现组合逻辑函数？",
+        "answer": "ROM 的地址译码即最小项发生器，存储矩阵按需存放 0/1，本质是查表实现任意真值表。"
+      },
+      "root_reason": "常见错误是认为 ROM 只能存程序，忽略其查表实现逻辑的功能。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-MEM-040",
+      "name": "随机存储器 RAM",
+      "module": "存储与可编程",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "存储与可编程",
+      "curriculum_ref": "digital_circuit:MEM",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-MEM-039"
+      ],
+      "description": "RAM 可读可写、断电丢失；SRAM 用触发器存储、无需刷新但集成度低，DRAM 用电容存储、需周期性刷新。",
+      "mastery_criteria": [
+        "能说明 SRAM 与 DRAM 的存储单元结构差异。",
+        "能解释 DRAM 为何需要刷新及刷新周期。",
+        "能区分 RAM 与 ROM 在掉电后的行为。"
+      ],
+      "diagnostic_question": {
+        "question": "DRAM 为什么必须刷新？刷新操作是否影响正常读写？",
+        "answer": "电容电荷会泄漏，需在毫秒级周期内重写；刷新通常占用固定行周期，与读写分时进行。"
+      },
+      "root_reason": "常见错误是认为 SRAM 也需要刷新，混淆两者单元结构。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-MEM-041",
+      "name": "存储器扩展",
+      "module": "存储与可编程",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "存储与可编程",
+      "curriculum_ref": "digital_circuit:MEM",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-MEM-039",
+        "DIGITAL_CIRCUIT-MEM-040"
+      ],
+      "description": "位扩展增加字长（数据线并联、地址线共用），字扩展增加容量（地址线高位译码选片）；两者可组合使用。",
+      "mastery_criteria": [
+        "能根据容量需求计算所需芯片数量。",
+        "能设计字扩展的地址译码电路。",
+        "能说明片选信号在扩展中的作用。"
+      ],
+      "diagnostic_question": {
+        "question": "用 1K×4 的芯片构成 4K×8 的存储器，需要多少片？",
+        "answer": "位扩展 2 片成 1K×8，字扩展 4 组，共 8 片。"
+      },
+      "root_reason": "常见错误是位扩展时把地址线也并联到不同地址段，导致寻址混乱。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-MEM-042",
+      "name": "可编程逻辑器件与 FPGA",
+      "module": "存储与可编程",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "存储与可编程",
+      "curriculum_ref": "digital_circuit:MEM",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-COMB-018"
+      ],
+      "description": "PLD 通过可编程与阵列/或阵列实现逻辑；FPGA 以查找表（LUT）加触发器为基本单元，配合可编程互连，适合大规模时序逻辑。",
+      "mastery_criteria": [
+        "能说明 PAL 与 GAL 在可编程性上的区别。",
+        "能解释 LUT 如何实现任意组合逻辑。",
+        "能说明 FPGA 与 ASIC 在开发周期和成本上的取舍。"
+      ],
+      "diagnostic_question": {
+        "question": "一个 4 输入 LUT 能实现多少个输入变量的任意组合逻辑？",
+        "answer": "4 个；LUT 内部即 16×1 的查找表，可存任意 4 变量真值表。"
+      },
+      "root_reason": "常见错误是认为 LUT 只能实现固定门电路，忽略其本质是查找表。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-ADC-043",
+      "name": "D/A 转换器",
+      "module": "转换器",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "转换器",
+      "curriculum_ref": "digital_circuit:ADC",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-ALG-006"
+      ],
+      "description": "D/A 转换把数字量按位权转换为模拟量，权电阻网络与 R-2R 倒 T 型网络是两种典型结构；分辨率由位数决定，n 位分辨率为 1/2^n。",
+      "mastery_criteria": [
+        "能写出权电阻 D/A 的输出电压表达式。",
+        "能说明 R-2R 网络只需两种阻值的原因。",
+        "能计算 n 位 D/A 的分辨率与满量程输出。"
+      ],
+      "diagnostic_question": {
+        "question": "8 位 D/A 满量程 5V，其分辨率（最小输出电压变化）是多少？",
+        "answer": "5V/2^8≈19.5mV。"
+      },
+      "root_reason": "常见错误是把分辨率写成满量程的百分比却用 2^n 而非 2^n−1 换算。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-ADC-044",
+      "name": "A/D 转换器",
+      "module": "转换器",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "转换器",
+      "curriculum_ref": "digital_circuit:ADC",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-ADC-043"
+      ],
+      "description": "A/D 转换分采样、保持、量化、编码四步；逐次逼近型速度快、精度中等，双积分型抗干扰强但速度慢，并行比较型最快。",
+      "mastery_criteria": [
+        "能说明逐次逼近 A/D 的逐位比较过程。",
+        "能比较逐次逼近与双积分在速度/抗干扰上的差异。",
+        "能计算 n 位 A/D 的量化单位。"
+      ],
+      "diagnostic_question": {
+        "question": "逐次逼近型 A/D 转换 8 位数据需要比较多少次？",
+        "answer": "8 次，每位一次，故转换时间与位数成正比。"
+      },
+      "root_reason": "常见错误是认为逐次逼近需要 2^n 次比较（那是计数式）。"
+    },
+    {
+      "code": "DIGITAL_CIRCUIT-ADC-045",
+      "name": "采样定理与量化误差",
+      "module": "转换器",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "转换器",
+      "curriculum_ref": "digital_circuit:ADC",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "DIGITAL_CIRCUIT-ADC-043",
+        "DIGITAL_CIRCUIT-ADC-044"
+      ],
+      "description": "采样定理要求 fs ≥ 2·fmax 才能无失真恢复；量化误差最大为 ±1/2 LSB，n 位量化信噪比约 6.02n+1.76 dB。",
+      "mastery_criteria": [
+        "能根据信号最高频率确定最低采样率。",
+        "能计算量化误差与量化信噪比。",
+        "能说明欠采样导致的混叠现象及其防止方法。"
+      ],
+      "diagnostic_question": {
+        "question": "信号最高频率 4kHz，最低采样频率应为多少？",
+        "answer": "fs ≥ 2×4kHz = 8kHz。"
+      },
+      "root_reason": "常见错误是把采样率取为等于信号频率，忽略 2 倍关系与抗混叠滤波。"
+    }
+  ]
+}

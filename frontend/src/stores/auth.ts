@@ -3,12 +3,12 @@ import { computed, ref } from 'vue'
 import type { UserProfile } from '@/types/domain'
 
 const TOKEN_KEY = 'zhiyue_token'
-const DEMO_KEY = 'zhiyue_demo_mode'
+const DEMO_KEY = 'zhiyue_demo_mode_v2'
 const PROFILE_KEY = 'zhiyue_profile'
 
 export const useAuthStore = defineStore('auth', () => {
   const token = ref<string>(localStorage.getItem(TOKEN_KEY) || '')
-  const demoMode = ref<boolean>(localStorage.getItem(DEMO_KEY) !== 'false')
+  const demoMode = ref<boolean>(localStorage.getItem(DEMO_KEY) === 'true')
   const profile = ref<UserProfile | null>(
     (() => {
       try {
@@ -59,6 +59,20 @@ export const useAuthStore = defineStore('auth', () => {
     localStorage.removeItem(TOKEN_KEY)
     localStorage.removeItem(PROFILE_KEY)
     localStorage.setItem(DEMO_KEY, 'false')
+  }
+
+  // 真实 token 优先于演示标记：避免登录过真实账号、却被残留的 demo 标记挡住真实数据
+  if (token.value && !token.value.startsWith('demo-jwt') && demoMode.value) {
+    demoMode.value = false
+    localStorage.setItem(DEMO_KEY, 'false')
+  }
+
+  // 反过来的脏状态：残留的演示 token 但已退出演示 → 清掉，回登录页，避免拿着假 token 打真接口
+  if (!demoMode.value && token.value.startsWith('demo-jwt')) {
+    token.value = ''
+    profile.value = null
+    localStorage.removeItem(TOKEN_KEY)
+    localStorage.removeItem(PROFILE_KEY)
   }
 
   // 默认初始化演示画像，保证首次打开即可流畅浏览或切换真实登录

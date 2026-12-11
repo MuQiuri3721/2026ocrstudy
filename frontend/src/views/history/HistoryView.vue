@@ -81,7 +81,7 @@ onMounted(loadTasks)
 </script>
 
 <template>
-  <div class="page-container" v-loading="loading">
+  <div class="page-container is-fill" v-loading="loading">
     <header class="page-header">
       <div>
         <div class="page-header__eyebrow">试卷档案 · 笔记导出</div>
@@ -101,7 +101,7 @@ onMounted(loadTasks)
       </div>
     </header>
 
-    <div class="paper-card ledger-list num-tabular">
+    <div class="paper-card ledger-list num-tabular fill-grow">
       <div class="ledger-head">
         <span class="col-info">试卷与任务信息</span>
         <span class="col-meta">页码 / 题数</span>

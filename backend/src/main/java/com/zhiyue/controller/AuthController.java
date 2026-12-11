@@ -8,6 +8,7 @@ import com.zhiyue.dto.CaptchaResponse;
 import com.zhiyue.dto.LoginRequest;
 import com.zhiyue.dto.RegisterRequest;
 import com.zhiyue.dto.SendCodeRequest;
+import com.zhiyue.dto.SmsCodeRequest;
 import com.zhiyue.dto.UserProfile;
 import com.zhiyue.service.AuthService;
 import jakarta.validation.Valid;
@@ -27,14 +28,23 @@ public class AuthController {
         this.authService = authService;
     }
 
+    /** 图形验证码（算术式图片，base64） */
     @PostMapping("/captcha")
     public ApiResponse<CaptchaResponse> captcha() {
         return ApiResponse.ok(authService.newCaptcha());
     }
 
+    /** 邮箱验证码（可选通道，保留兼容） */
     @PostMapping("/code/email")
     public ApiResponse<Void> sendEmailCode(@Valid @RequestBody SendCodeRequest request) {
         authService.sendEmailCode(request.email());
+        return ApiResponse.ok(null);
+    }
+
+    /** 短信验证码：必须带图形码，60 秒冷却 + 每日上限 */
+    @PostMapping("/code/sms")
+    public ApiResponse<Void> sendSmsCode(@Valid @RequestBody SmsCodeRequest request) {
+        authService.sendSmsCode(request.phone(), request.captchaId(), request.captchaCode());
         return ApiResponse.ok(null);
     }
 

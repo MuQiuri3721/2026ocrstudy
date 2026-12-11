@@ -1,0 +1,10 @@
+{
+  "subject": "programming",
+  "chunks": 230,
+  "dim": 512,
+  "rounds": 200,
+  "p50Ms": 13.4446,
+  "p95Ms": 16.6179,
+  "indexBytes": 471085,
+  "faiss": true
+}

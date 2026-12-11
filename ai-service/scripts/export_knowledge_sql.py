@@ -22,6 +22,8 @@ STAGE_CODE = {
 }
 STAGE_CN = {"primary": "小学", "junior": "初中", "high": "高中", "university": "大学"}
 BATCH = 500
+UNIVERSITY_SUBJECTS = {"cs_408", "digital_circuit", "analog_circuit", "college_physics", "programming"}
+UNIVERSITY_LICENSE = "自建原创（依据公开教学大纲整理，未摘录教材原文）"
 
 
 def sql(value) -> str:
@@ -34,8 +36,12 @@ def subject_rows(subjects: list[dict], with_id: bool) -> list[str]:
         code = subject["code"]
         name = subject["name"]
         stage = STAGE_CODE.get(subject.get("stage"), "high")
-        category = "University" if code == "cs_408" else "K12"
-        license_name = "Apache-2.0（自建原创）" if code == "cs_408" else "CC BY-NC 4.0（cn-math-taxonomy）"
+        category = "University" if code in UNIVERSITY_SUBJECTS else "K12"
+        license_name = (
+            "Apache-2.0（自建原创）" if code == "cs_408"
+            else UNIVERSITY_LICENSE if code in UNIVERSITY_SUBJECTS
+            else "CC BY-NC 4.0（cn-math-taxonomy）"
+        )
         values = [
             sql(code), sql(name), sql(stage), sql(category),
             str(subject.get("kpCount", 0)), str(subject.get("chunkCount", 0)),

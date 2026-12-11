@@ -11,6 +11,7 @@ const router = useRouter()
 const taskId = computed(() => Number(route.params.taskId || 101))
 
 const loading = ref(true)
+const loadError = ref('')
 const task = ref<ParseTaskItem | null>(null)
 const questions = ref<QuestionItem[]>([])
 const analysis = ref<TaskAnalysisBundle | null>(null)
@@ -27,12 +28,17 @@ function getVariants(qId: number) {
   return variants.value.filter((v) => v.questionId === qId)
 }
 
+function backToPaper(questionId: number) {
+  router.push({ name: 'task-detail', params: { id: taskId.value }, query: { q: String(questionId) } })
+}
+
 function handlePrint() {
   window.print()
 }
 
 onMounted(async () => {
   loading.value = true
+  loadError.value = ''
   try {
     const [t, qs, an, vs] = await Promise.all([
       api.getTask(taskId.value),
@@ -48,6 +54,8 @@ onMounted(async () => {
     const codes = new Set<string>()
     an.questionAnalyses.forEach((qa) => qa.claims.forEach((c) => c.chunkCodes.forEach((code) => codes.add(code))))
     referencedChunks.value = await Promise.all(Array.from(codes).map((c) => api.getChunkDetail(c)))
+  } catch (err) {
+    loadError.value = err instanceof Error ? err.message : '报告加载失败'
   } finally {
     loading.value = false
   }
@@ -65,6 +73,13 @@ onMounted(async () => {
       <button type="button" class="tb-btn tb-btn--primary" @click="handlePrint">
         <Printer :size="15" />打印 / 导出矢量 PDF
       </button>
+    </div>
+
+    <!-- 报告不存在时的兜底 -->
+    <div v-if="!loading && !task" class="report-empty">
+      <div class="report-empty__title">这份报告暂时打不开</div>
+      <p class="report-empty__desc">{{ loadError || '任务不存在，可能已被清理。' }}</p>
+      <button type="button" class="tb-btn tb-btn--primary" @click="router.push('/history')">返回历史台账</button>
     </div>
 
     <!-- A4 纸面主体（严守朴素黑白、宽松留白规范） -->
@@ -115,6 +130,7 @@ onMounted(async () => {
         <div v-for="q in wrongQuestions" :key="q.id" class="q-report-block">
           <h3>
             第 {{ q.qid }} 题（{{ getAnalysis(q.id)?.errorType || '待确认' }} · 得分 {{ q.score ?? 0 }} / {{ q.fullScore }}）
+            <button type="button" class="back-to-paper" @click="backToPaper(q.id)">回到原卷 ↗</button>
           </h3>
           <div class="q-line"><strong>原题：</strong><MathText :content="q.stem" /></div>
           <div class="q-line"><strong>原卷作答：</strong><MathText :content="q.answerText" /></div>
@@ -327,6 +343,23 @@ onMounted(async () => {
   color: #333333;
 }
 
+.back-to-paper {
+  margin-left: 10px;
+  padding: 1px 8px;
+  border: 1px solid #1D3B63;
+  border-radius: 999px;
+  background: transparent;
+  color: #1D3B63;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.back-to-paper:hover {
+  background: #1D3B63;
+  color: #FFFFFF;
+}
+
 .variant-sub {
   margin-top: 8px;
   padding-left: 12px;
@@ -386,5 +419,27 @@ onMounted(async () => {
     padding: 0;
     box-shadow: none;
   }
+}
+
+.report-empty {
+  max-width: 420px;
+  margin: 14vh auto 0;
+  padding: 28px 30px;
+  border: 1px solid var(--el-border-color-lighter);
+  border-radius: 10px;
+  background: #fff;
+  text-align: center;
+}
+.report-empty__title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--el-text-color-primary);
+  margin-bottom: 8px;
+}
+.report-empty__desc {
+  font-size: 13px;
+  color: var(--el-text-color-secondary);
+  margin: 0 0 18px;
+  line-height: 1.7;
 }
 </style>

@@ -11,6 +11,7 @@ from typing import Any
 import httpx
 
 from app.llm.client import LlmClient
+from app.llm.triage import TierSpec, classify, tier_payload
 from app.pipelines.subject_templates import subject_label
 from app.rag.index_reader import RetrievedChunk
 
@@ -28,7 +29,8 @@ SOCRATIC_SYSTEM = (
     "3) 需要给公式骨架时，最多留一个空位让学生自己补全；\n"
     "4) 只能引用下方知识卡片的编号，格式如 [PHY-MAG-04-0003]，没有依据就不要编号；\n"
     "5) 中文，{limit} 字以内，公式用 $...$ 包裹；\n"
-    "6) 学生明确说“直接告诉我”时，也只给方法方向，仍留一步让他自己算。\n"
+    "6) 学生明确说“直接告诉我”时，也只给方法方向，仍留一步让他自己算；\n"
+    "7) 本题层级 {tier_label}：最多推进 {steps} 个小步，不要一次给完整解答。\n"
     "可用知识卡片：\n{cards}"
 )
 
@@ -38,7 +40,8 @@ DIRECT_SYSTEM = (
     "1) 先给结论或核心公式，再给 2–4 步推导/要点，避免空话；\n"
     "2) 引用下方知识卡片编号（如 [PHY-MAG-04-0003]），没有依据时说明“以下为通用讲解”；\n"
     "3) 中文，{limit} 字以内，公式用 $...$ 包裹；\n"
-    "4) 结尾给 1 条自查建议（学生可以立刻做的一步）。\n"
+    "4) 结尾给 1 条自查建议（学生可以立刻做的一步）；\n"
+    "5) 本题层级 {tier_label}：{tier_rule}\n"
     "可用知识卡片：\n{cards}"
 )
 
@@ -68,19 +71,26 @@ def _extract_citations(text: str, allowed: list[str]) -> list[str]:
     return hits
 
 
-def _mock_reply(mode: str, question: str, chunks: list[RetrievedChunk]) -> dict[str, Any]:
-    """离线降级：用检索到的知识卡片拼一条结构化的确定性回复。"""
+def _mock_reply(mode: str, question: str, chunks: list[RetrievedChunk],
+                spec: TierSpec | None = None) -> dict[str, Any]:
+    """离线降级：用检索到的知识卡片拼一条结构化的确定性回复。
+
+    分层体现在长度与结构上：T0 一句话、T1 定义+作用、T2 起才展开步骤。
+    """
     first = chunks[0] if chunks else None
     code = first.chunk_code if first else ""
     basis = (first.content if first else "").strip()
     cite = f"[{code}]" if code else ""
+    tier = tier_payload(spec) if spec else None
+    limit = spec.reply_limit if spec else MAX_REPLY_CHARS
 
     if mode == "socratic":
+        steps = spec.steps if spec else 1
         if basis:
             reply = (
                 f"先不急着套公式。你问的是「{question[:24]}」，可以先回到卡片里的这句话："
                 f"{basis[:80]}{'…' if len(basis) > 80 else ''}{cite}\n\n"
-                "那你能先说出题目里哪个量是保持不变的？"
+                f"那你能先说出题目里哪个量是保持不变的？（本题拆成 {max(steps, 1)} 小步推进）"
             )
         else:
             reply = (
@@ -88,14 +98,24 @@ def _mock_reply(mode: str, question: str, chunks: list[RetrievedChunk]) -> dict[
                 "已知条件里哪个是干扰项吗？"
             )
         return {
-            "reply": reply[:MAX_REPLY_CHARS],
+            "reply": reply[:limit],
             "mode": mode,
             "citations": [code] if code else [],
             "model": "offline-socratic",
             "grounded": bool(chunks),
+            "tier": tier,
         }
 
-    if basis:
+    if spec and spec.code == "T0":
+        reply = f"{basis[:80]}{'…' if len(basis) > 80 else ''}{cite}" if basis else \
+            f"「{question[:24]}」属于概念性问法，建议回到教材对应定义确认。"
+    elif spec and spec.code == "T1":
+        reply = (
+            f"结论：{basis[:100]}{'…' if len(basis) > 100 else ''}{cite}\n\n"
+            "它解决的问题：先用一句话说明这个结论在什么条件下成立，再举一个最小例子。\n\n"
+            "自查：你能举出一个它不成立的例子吗？"
+        )
+    elif basis:
         reply = (
             f"结论要点：{basis[:120]}{'…' if len(basis) > 120 else ''}{cite}\n\n"
             "怎么用：\n"
@@ -113,11 +133,12 @@ def _mock_reply(mode: str, question: str, chunks: list[RetrievedChunk]) -> dict[
             "自查：你能用一句话说出为什么选这个公式吗？"
         )
     return {
-        "reply": reply[:MAX_REPLY_CHARS],
+        "reply": reply[:limit],
         "mode": mode,
         "citations": [code] if code else [],
         "model": "offline-direct",
         "grounded": bool(chunks),
+        "tier": tier,
     }
 
 
@@ -137,19 +158,23 @@ def generate_chat_reply(
         question = "请帮我梳理当前学科的薄弱点。"
     chunks = list(retrievals or [])
     allowed = [c.chunk_code for c in chunks]
-    limit = SOCRATIC_LIMIT if normalized_mode == "socratic" else 320
+    spec = classify(question)
+    tier = tier_payload(spec)
+    default_limit = SOCRATIC_LIMIT if normalized_mode == "socratic" else spec.reply_limit
+    limit = min(default_limit, spec.reply_limit)
 
     if getattr(llm, "mock", True):
-        return _mock_reply(normalized_mode, question, chunks)
+        return _mock_reply(normalized_mode, question, chunks, spec)
 
     template = SOCRATIC_SYSTEM if normalized_mode == "socratic" else DIRECT_SYSTEM
-    system = template.format(subject=subject_label(subject), limit=limit, cards=_card_lines(chunks))
+    system = template.format(subject=subject_label(subject), limit=limit, cards=_card_lines(chunks),
+                             tier_label=spec.label, tier_rule=spec.rule, steps=max(spec.steps, 1))
     payload_messages: list[dict[str, str]] = [{"role": "system", "content": system}]
     payload_messages += history[-MAX_HISTORY:]
     payload = {
         "model": llm.model,
         "temperature": 0.35 if normalized_mode == "socratic" else 0.2,
-        "max_tokens": 700,
+        "max_tokens": spec.max_tokens,
         "messages": payload_messages,
     }
     headers = {"Authorization": f"Bearer {llm.api_key}"}
@@ -171,7 +196,8 @@ def generate_chat_reply(
             "citations": citations,
             "model": llm.model,
             "grounded": bool(citations),
+            "tier": tier,
         }
     except Exception as exc:  # noqa: BLE001 - 任何异常都降级到确定性回复
         logger.warning("对话 LLM 调用降级: %s", exc)
-        return _mock_reply(normalized_mode, question, chunks)
+        return _mock_reply(normalized_mode, question, chunks, spec)

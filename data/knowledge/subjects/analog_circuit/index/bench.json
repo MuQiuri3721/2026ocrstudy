@@ -1,0 +1,10 @@
+{
+  "subject": "analog_circuit",
+  "chunks": 289,
+  "dim": 512,
+  "rounds": 200,
+  "p50Ms": 15.2398,
+  "p95Ms": 18.6915,
+  "indexBytes": 591917,
+  "faiss": true
+}

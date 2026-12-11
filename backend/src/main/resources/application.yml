@@ -65,6 +65,22 @@ app:
   mail:
     enabled: ${MAIL_ENABLED:false}
     from: ${MAIL_USER:}
+  sms:
+    # log = 只打日志（本地/演示）；aliyun = 阿里云短信；webhook = 任意 HTTP 网关
+    provider: ${SMS_PROVIDER:log}
+    code-ttl-minutes: ${SMS_CODE_TTL_MINUTES:5}
+    cooldown-seconds: ${SMS_COOLDOWN_SECONDS:60}
+    daily-limit: ${SMS_DAILY_LIMIT:5}
+    aliyun:
+      access-key-id: ${ALIYUN_SMS_ACCESS_KEY_ID:}
+      access-key-secret: ${ALIYUN_SMS_ACCESS_KEY_SECRET:}
+      sign-name: ${ALIYUN_SMS_SIGN_NAME:}
+      template-code: ${ALIYUN_SMS_TEMPLATE_CODE:}
+      region-id: ${ALIYUN_SMS_REGION_ID:cn-hangzhou}
+      endpoint: ${ALIYUN_SMS_ENDPOINT:https://dysmsapi.aliyuncs.com/}
+    webhook:
+      url: ${SMS_WEBHOOK_URL:}
+      token: ${SMS_WEBHOOK_TOKEN:}
 
 logging:
   level:

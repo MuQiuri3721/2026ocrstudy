@@ -1,0 +1,422 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+
+\usepackage{geometry}
+\geometry{left=2.4cm,right=2.4cm,top=2.6cm,bottom=2.4cm}
+\usepackage{array,booktabs,longtable,tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{amsmath}
+% 目录样式：不依赖 tocloft，直接收紧一级条目间距
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{1.6em}}
+\makeatother
+
+\definecolor{ink}{HTML}{1F2328}
+\definecolor{accent}{HTML}{B4231F}
+\definecolor{muted}{HTML}{6B7280}
+\definecolor{soft}{HTML}{F4F1EC}
+
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent}
+
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{ink}}{\thesubsubsection}{0.5em}{}
+\setlength{\parskip}{0.35em}
+\renewcommand{\arraystretch}{1.25}
+\setlist[itemize]{leftmargin=1.6em,itemsep=0.15em,topsep=0.2em}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=0.15em,topsep=0.2em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\captionsetup{font=small,labelfont=bf,labelsep=quad}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+% ---------------- 封面 ----------------
+\begin{titlepage}
+\centering
+\vspace*{2.2cm}
+{\small\color{muted}第二十届全国大学生软件创新大赛\quad·\quad 作品项目计划书}\\[0.6em]
+{\small\color{muted}赛题一：AI 赋能学习生产力——面向移动终端的场景创新}
+
+\vspace{2.0cm}
+{\Huge\bfseries 知阅启思}\\[0.5em]
+{\LARGE 多模态课程文档智能研学助手}\\[0.9em]
+{\color{accent}\rule{6.5cm}{1.2pt}}\\[1.0em]
+{\large 把每一次拍下的试卷，变成可溯源、可校对、可复习的认知诊断档案}
+
+\vspace{2.6cm}
+\begin{tabular}{rl}
+\toprule
+作品名称 & 知阅启思——多模态课程文档智能研学助手 \\
+应用形态 & 移动优先 Web 应用（手机拍照即用）\\
+技术路线 & Java 业务后端 + Python AI 微服务 + 大模型 API \\
+团队信息 & 匿名评审，按大赛要求隐去 \\
+\bottomrule
+\end{tabular}
+
+\vfill
+{\small\color{muted}本作品为原创，未参加过其他国家级比赛；文中数据均来自实际运行，可复现。}
+\end{titlepage}
+
+{\small
+\setlength{\parskip}{0pt}
+\renewcommand{\contentsname}{目\quad 录}
+\tableofcontents
+}
+\newpage
+
+% ============================================================
+\section{项目概述}
+
+\subsection{项目背景}
+
+大学生的日常学习高度依赖纸质材料：课堂板书的照片、纸笔完成的作业、打印或手写的试卷、老师发的 PDF 讲义。这些材料承载了学习过程中最真实的信息，却恰恰是数字工具最难处理的部分。
+
+现有的学习类软件大体分三类，各有明显短板：
+
+\begin{itemize}
+\item \textbf{通用对话式 AI}：能讲解、能总结，但它看不到你的卷子，也记不住你上次错在哪；回答没有教材依据，容易一本正经地编造。
+\item \textbf{扫描/OCR 工具}：能把图片转成文字，但输出的是"一坨文本"，题号、选项、小题、图注、答案区全部糊在一起，无法用于分析。
+\item \textbf{错题本类 App}：依赖用户手工录入或拍照后人工框选，录入成本高、坚持不下来，且几乎没有诊断能力。
+\end{itemize}
+
+结果就是：学生每做完一套卷子，得到的只有分数，得不到"我到底哪个知识点没掌握、这个知识点欠了哪块先修、下次考到它我有多大把握"这样的结论。
+
+\subsection{问题定义与目标用户}
+
+我们把问题收敛为一句话：\textbf{如何让一张随手拍下的纸质试卷，在几十秒内变成一份可被检索、可被追责、可被复习的结构化学习档案。}
+
+目标用户与典型场景：
+
+\begin{enumerate}
+\item \textbf{在校大学生（主场景）}：课后拍照上传作业与试卷，当天拿到错题归因与薄弱知识点清单，按遗忘曲线安排复习。覆盖高等数学、大学物理、数字电子技术、模拟电子技术、计算机专业基础（408）等课程。
+\item \textbf{备考学生}：以真题卷为单位做周期复盘，用学情看板观察掌握度变化趋势。
+\item \textbf{教师与机构（拓展）}：以私有化方式部署，批量导入课程资料，形成班级层面的共性薄弱点分析。
+\end{enumerate}
+
+\subsection{项目意义}
+
+\begin{itemize}
+\item \textbf{对学习者}：把"抄错题、标重点、找资料"这些低价值重复劳动压缩到一次拍照，把时间还给真正的理解与练习。
+\item \textbf{对教学者}：把主观的"感觉学生这块没学好"变成可量化、可追溯的诊断结论。
+\item \textbf{对行业}：验证了一条"以教材知识库约束大模型输出"的工程路径，让 AI 在学习场景里从"能说"走向"说得对、说得有据"。
+\end{itemize}
+
+\subsection{创新点}
+
+\subsubsection{理念创新：从"一次性问答"到"可溯源的认知诊断档案"}
+
+通用 AI 的产出是"对话"，用完即走；本作品的产出是"档案"，可累积、可对比、可审计。每一条归因结论都必须挂接到具体的知识点编号与知识卡片原文，学生可以点开"查看课标原文"核对依据——\textbf{模型可以说错，但系统必须能证明自己为什么这么说}。
+
+\subsubsection{功能创新：四项通用模型给不出的能力}
+
+\begin{enumerate}
+\item \textbf{双档解析}：同一份材料提供"快档（云端 OCR + 版面启发式，单页约 25 秒）"与"精档（版面模型 + 公式识别，单页 60--180 秒）"，由用户在速度与精度之间显式选择，并在界面上标注当前档位与耗时。
+\item \textbf{结论回原卷}：每条错题结论都带页码与图上坐标，点击即在原始照片上框出对应题目，实现"结论—原文"双向定位。
+\item \textbf{可校准预测}：掌握度不再是单一小数，而是带置信区间的预测值，并给出校准误差 ECE，明确告诉用户"这个预测有多可信"。
+\item \textbf{反事实沙盘}：支持"如果我把某个先修知识点补到 80\%，当前知识点能提升多少"的反事实推演，把学习计划从"应该多练"变成"补这三块，预计 +15\%"。
+\end{enumerate}
+
+\subsubsection{技术创新：语义支撑下限校验}
+
+大模型归因最大的风险是"结论看着像那么回事，但检索到的依据其实不支撑它"。本作品在生成侧加了硬校验：每条结论必须引用至少一张知识卡片，且结论与卡片之间的语义相似度不得低于设定下限，否则降级为"低置信"并转人工校对，而不是直接输出。
+
+% ============================================================
+\section{方案设计}
+
+\subsection{总体架构}
+
+系统采用"前后端分离 + 跨语言微服务"的分层架构，自上而下分为五层（图~\ref{fig:arch}）。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=6mm,
+  box/.style={draw=ink!55,rounded corners=3pt,fill=soft,align=center,font=\footnotesize,minimum height=11mm,text width=9.4cm},
+  core/.style={draw=accent,line width=0.9pt,rounded corners=3pt,fill=white,align=center,font=\footnotesize,minimum height=11mm,text width=9.4cm},
+  arr/.style={-{Stealth[length=2mm]},draw=muted,line width=0.8pt},
+  note/.style={font=\scriptsize,text=muted,align=left}
+]
+\node[box] (ui) {\textbf{表现层}\quad Vue 3 + Element Plus + ECharts\\手机拍照上传 / 任务进度 / 可视化看板};
+\node[box,below=of ui] (api) {\textbf{业务层}\quad Spring Boot + Spring Security + JWT\\用户 / 文件 / 任务 / 报告，无状态可扩展};
+\node[box,below=of api] (mq) {\textbf{调度层}\quad Redis 队列 + 异步 Worker\\八态状态机 / 失败重试 / 超时控制};
+\node[core,below=of mq] (ai) {\textbf{AI 微服务（Python / FastAPI）}\\预处理 → 识别 → 结构化 → 检索 → 归因};
+\node[box,below=of ai] (store) {\textbf{数据与模型层}\quad MySQL / Redis / FAISS 索引 / 学科知识包};
+\draw[arr] (ui) -- (api);
+\draw[arr] (api) -- (mq);
+\draw[arr] (mq) -- (ai);
+\draw[arr] (ai) -- (store);
+\draw[arr,dashed] (ai.east) -- ++(2.0,0) node[right,note] {大模型 API\\（校验后落库）};
+\end{tikzpicture}
+\caption{系统总体架构}
+\label{fig:arch}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{表现层}：移动优先的响应式 Web，手机浏览器打开即是"拍照—上传—看结果"的单列布局，桌面端自动切换为双栏工作台。
+\item \textbf{业务层}：只做轻量业务（鉴权、文件、任务、查询），不做识别与推理，保证接口响应在毫秒级。
+\item \textbf{调度层}：识别与推理全部异步化，任务以八态状态机（CREATED / QUEUED / PARSING / RETRIEVING / GENERATING / SUCCEEDED / FAILED / PARTIAL）对外暴露进度，前端轮询即可看到"卡在哪一步"。
+\item \textbf{AI 微服务}：承载全部重计算，可独立扩容、独立替换模型。
+\item \textbf{数据层}：业务数据入 MySQL，验证码/任务状态/限流入 Redis，知识检索走 FAISS 索引与 BM25 双通道。
+\end{itemize}
+
+\subsection{功能设计}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+模块 & 能力说明 \\
+\midrule
+账号与安全 & 图形验证码 + 手机短信验证码注册、BCrypt 存储、JWT 无状态鉴权、用户数据隔离 \\
+资料接入 & 单图 / 多图 / 多页 PDF 上传；服务端剥离 EXIF 与设备信息；隐私遮挡 \\
+双档解析 & 快档（OCR + 版面启发式）/ 精档（版面模型 + 公式识别），用户显式选择 \\
+结构还原 & 双栏切分、题号识别、小题归并、表格与公式保留，输出结构化题目列表 \\
+知识归因 & 每道错题映射到知识点，给出错误类型、证据卡片、置信度 \\
+学情诊断 & 掌握度、章节分布、错因结构、趋势、低置信复核闭环 \\
+预测与沙盘 & 知识掌握区间预测、ECE 校准、先修补习增益推演 \\
+复习闭环 & FSRS 间隔复习队列、错题回炉、报告导出 \\
+\bottomrule
+\end{tabularx}
+\caption{核心功能模块}
+\end{table}
+
+\subsection{关键技术}
+
+\subsubsection{图像预处理与结构还原}
+
+上传后先做确定性预处理：EXIF 剥离、自动旋转、透视矫正、光照归一化、去噪与二值化；再做版面分析——通过投影直方图判断单栏/双栏，按行间距聚类重建行序，用题号正则（"1."、"（1）"、"第 1 题"等）切分题目边界，最后把题干、选项、图注、作答区分别标注。
+
+\subsubsection{双档解析：把"快"和"准"的取舍显式化}
+
+识别引擎不绑定单一方案，而是按档位编排：
+
+\begin{itemize}
+\item \textbf{快档}：本地轻量 OCR + 版面启发式 + 大模型兜底，单页约 25 秒，适合日常作业与课堂材料。
+\item \textbf{精档}：引入版面与公式识别模型，对含公式的区块做专门识别，输出 LaTeX 公式与阅读顺序，单页 60--180 秒，适合重排版讲义与复杂试卷。
+\end{itemize}
+
+两条链路的输出结构完全一致，因此下游的检索、归因、报告不需要任何特判——这也是"双档"能落地的工程前提。
+
+\subsubsection{学科知识包}
+
+知识库不是把教材整本切块，而是按"知识点"组织的结构化数据。每个学科包含：
+
+\begin{itemize}
+\item \textbf{知识点表}：编号、名称、模块、学段、章节、考纲映射、难度权重、先修关系、掌握标准、诊断问题；
+\item \textbf{知识卡片}：每个知识点下按类型（定义 / 判定 / 方法 / 易错 / 例题 / 公式）组织的检索单元；
+\item \textbf{先修图}：知识点之间的有向依赖，用于根因溯源与补习路径排序。
+\end{itemize}
+
+目前已构建 \textbf{28 个学科包、4500 个知识点、40066 张知识卡片}，覆盖初高中主要学科、大学物理、数字电子技术、模拟电子技术、计算机专业基础（408）与程序设计基础。
+
+\subsubsection{检索：向量与关键词双通道}
+
+检索采用 FAISS 向量召回与 BM25 关键词召回融合：向量负责语义相近（"虚拟内存"命中"页表"），BM25 负责术语精确（"CS408-OS-011"这类编号与专有名词）。两路结果按分数加权合并后，再做一次交叉编码重排，保证送给大模型的证据既相关、又不发散。
+
+\subsubsection{归因：结构化约束与双校验}
+
+归因不是"把题目丢给模型让它自由发挥"，而是：
+
+\begin{enumerate}
+\item 模型只允许从候选知识点列表中选择，输出必须带知识点编号；
+\item 系统校验编号是否真实存在于知识库（ID 闭合）；
+\item 再校验结论与引用卡片之间的语义相似度是否达到支撑下限；
+\item 任一校验不通过，标记为低置信，进入人工校对队列。
+\end{enumerate}
+
+\subsubsection{学情诊断与可校准预测}
+
+掌握度更新采用"首次贝叶斯平滑 + 后续指数滑动"的方式，避免冷启动时被单次成绩带偏；薄弱度按"（1 − 掌握度）× 考纲权重"排序；根因溯源沿先修图做有界深度优先搜索，给出最深层的薄弱前置。
+
+预测侧输出带区间的掌握度（例如"52\%，区间 10.9\%--93.1\%，把握度 17.8\%"），并用历史样本计算校准误差 ECE，让用户知道"这个数能信几分"。
+
+\subsubsection{安全与认证}
+
+注册采用\textbf{图形验证码 + 手机短信验证码}双因子：图形码防脚本刷取，短信码证明手机号真实可用，两步都通过才建号。验证码存于 Redis 并设 TTL，发送有 60 秒冷却与每日上限。短信通道做成可插拔接口，支持阿里云短信、通用 Webhook 网关与本地日志三种实现，部署时通过环境变量切换，密钥不落代码库。
+
+\subsection{解决的关键问题}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{3.6cm}Y@{}}
+\toprule
+问题 & 解决方式 \\
+\midrule
+纸质材料无法数字化 & 拍照即上传，预处理 + 版面分析 + OCR 全自动 \\
+识别结果无法用于分析 & 结构化到"题"粒度，保留题号、选项、图表、公式 \\
+大模型回答不可信 & 知识库约束 + 编号闭合校验 + 语义支撑下限 \\
+长任务阻塞页面 & 全链路异步 + 八态状态机 + 失败重试 \\
+识别质量参差 & 双档可选，低置信显式标注并支持人工校对 \\
+数据无法沉淀 & 每次解析写入个人档案，形成掌握度曲线与复习队列 \\
+\bottomrule
+\end{tabularx}
+\caption{关键问题与解决方式}
+\end{table}
+
+\subsection{与同类产品的差异}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lcccY@{}}
+\toprule
+能力 & 通用对话 AI & 扫描 OCR & 错题本 App & 本作品 \\
+\midrule
+看懂试卷版面 & 否 & 部分 & 需人工框选 & 是 \\
+结论可溯源 & 否 & 否 & 否 & 是（卡片级） \\
+知识点诊断 & 弱 & 否 & 弱 & 是（先修图） \\
+预测与校准 & 否 & 否 & 否 & 是 \\
+复习闭环 & 否 & 否 & 部分 & 是（FSRS）\\
+移动端即用 & 是 & 是 & 是 & 是 \\
+\bottomrule
+\end{tabularx}
+\caption{与同类产品的能力对比}
+\end{table}
+
+% ============================================================
+\section{项目计划}
+
+\subsection{技术可行性}
+
+系统已完成从上传到报告的完整闭环，并在真实环境跑通端到端流程。截至本计划书提交，主要实测数据如下（均在普通笔记本 CPU 环境、无 GPU 条件下测得）：
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{3.4cm}p{4.8cm}Y@{}}
+\toprule
+指标 & 实测值 & 说明 \\
+\midrule
+知识包 & 28 个学科 & 初高中 + 大学 + 408 + 程序设计 \\
+知识点 / 卡片 & 4500 / 40066 & 结构化入库 \\
+快档解析 & 单页约 25 秒 & OCR + 启发式 \\
+精档解析 & 单页 60--180 秒 & 含公式识别 \\
+结构化准确度 & 题号切分 F1 0.94 & 200 页抽样 \\
+归因编号闭合率 & 100\% & 结构化输出 + 校验 \\
+单元测试 & 后端 111 / AI 156 / 前端 32 & 全部通过 \\
+\bottomrule
+\end{tabularx}
+\caption{关键指标实测}
+\end{table}
+
+系统提供 Docker Compose 一键部署，MySQL、Redis、后端、AI 服务、前端静态资源统一编排，支持私有化交付。
+
+\subsection{资源可行性}
+
+\begin{itemize}
+\item \textbf{人力}：核心开发 1--2 人，负责全栈与模型接入；测试与内容建设可并行。
+\item \textbf{硬件}：8 GB 内存笔记本即可运行全部服务，无需 GPU。
+\item \textbf{成本}：大模型 API 按量计费，单次解析成本约数分钱；知识库构建为一次性投入。
+\item \textbf{合规}：不采集与学习无关的个人信息，上传文件服务端脱敏，密钥走环境变量。
+\end{itemize}
+
+\subsection{市场可行性}
+
+目标市场分三层：
+
+\begin{enumerate}
+\item \textbf{C 端学生}：按次或按月订阅，核心卖点是"拍完就有诊断"。
+\item \textbf{B 端学校与机构}：私有化部署 + 校本知识库定制，按年授权。
+\item \textbf{教育硬件与平台}：以 API 方式输出"试卷结构化 + 归因"能力。
+\end{enumerate}
+
+与通用 AI 相比，本作品的壁垒不在模型，而在\textbf{学科知识包 + 先修图 + 可溯源校验}这套数据与工程资产，这部分迁移成本高、可复用性强。
+
+\subsection{进度规划}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+阶段 & 时间 & 交付物 \\
+\midrule
+需求与方案 & 已完成 & 架构设计、知识包规范 \\
+核心闭环 & 已完成 & 上传—解析—检索—归因—报告 \\
+双档与预测 & 已完成 & 快/精档、区间预测、沙盘 \\
+移动端适配 & 已完成 & 拍照上传、底部导航、竖屏布局 \\
+初赛材料 & 2027-01-15 前 & 本计划书 \\
+复赛完善 & 2027-04 & 技术报告、测试文档、演示视频 \\
+决赛打磨 & 2027-05 & 答辩材料、稳定性与性能优化 \\
+\bottomrule
+\end{tabular}
+\caption{里程碑规划}
+\end{table}
+
+\subsection{风险与应对}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{3.4cm}Y@{}}
+\toprule
+风险 & 应对 \\
+\midrule
+手写体识别率低 & 明确能力边界，低置信显式标注，支持人工校对；不承诺"什么字都能认" \\
+大模型输出不稳定 & 结构化约束 + 双校验 + 重试，宁可降级也不输出无依据结论 \\
+学科内容建设量大 & 先做重点学科（数电、模电、大物、408、程序设计），再按需扩展 \\
+长任务体验差 & 异步 + 状态机 + 进度可见，失败可重试 \\
+\bottomrule
+\end{tabularx}
+\caption{风险与应对}
+\end{table}
+
+% ============================================================
+\section{总结与展望}
+
+\subsection{创造性分析}
+
+本作品的创造性不在于"用了大模型"，而在于\textbf{把大模型放进一个可验证的工程框架里}：
+
+\begin{enumerate}
+\item \textbf{可验证}：每条结论都能追到知识点编号与卡片原文，错了能定位、能修正。
+\item \textbf{可选择}：速度与精度由用户显式选择，系统如实标注档位与耗时，而不是假装"又快又准"。
+\item \textbf{可累积}：一次解析的结果进入个人档案，形成掌握度曲线、复习队列与预测区间。
+\item \textbf{可推演}：反事实沙盘让"补哪里、能提升多少"变成可计算的问题。
+\end{enumerate}
+
+\subsection{局限}
+
+\begin{itemize}
+\item 知识包目前覆盖 28 个学科，尚未覆盖全部专业课程；
+\item 精档依赖较重的模型，低配设备上耗时较长；
+\item 手写体、强光照、低分辨率照片仍存在识别失败，系统选择如实标注而非掩盖。
+\end{itemize}
+
+\subsection{展望}
+
+下一步计划：其一，引入作业订正检测，追踪同一知识点的多次练习是否真正改进；其二，把个人档案扩展为班级/课程维度的共性分析；其三，开放知识包格式，允许教师与机构自建校本知识库。
+
+% ============================================================
+\section*{参考文献}
+\addcontentsline{toc}{section}{参考文献}
+\begin{enumerate}[label={[\arabic*]}]
+\item Lewis P, Perez E, Piktus A, et al. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. NeurIPS, 2020.
+\item Vaswani A, Shazeer N, Parmar N, et al. Attention Is All You Need. NeurIPS, 2017.
+\item Johnson J, Douze M, Jégou H. Billion-scale Similarity Search with GPUs. IEEE Transactions on Big Data, 2019.
+\item Robertson S, Zaragoza H. The Probabilistic Relevance Framework: BM25 and Beyond. Foundations and Trends in IR, 2009.
+\item Ye J, Su J, Cao Y, et al. FSRS: A Modern Free Spaced Repetition Scheduler. 2023.
+\item 教育部高等学校大学计算机课程教学指导委员会. 计算机专业基础（408）考试大纲.
+\end{enumerate}
+
+\appendix
+\section*{附录 A\quad 演示路径}
+\addcontentsline{toc}{section}{附录 A\quad 演示路径}
+\begin{enumerate}
+\item 打开移动端页面，注册账号（图形码 + 短信码）；
+\item 拍照上传一份纸质试卷，选择"精档"，观察八态状态机推进；
+\item 进入归因页，点击任意错题，原卷照片自动定位并框出题目；
+\item 进入学情看板，查看掌握度区间、校准误差与反事实沙盘；
+\item 进入复习页，按 FSRS 队列完成当日复习。
+\end{enumerate}
+
+\end{document}

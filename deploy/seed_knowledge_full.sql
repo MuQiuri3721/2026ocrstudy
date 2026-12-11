@@ -3,6 +3,51 @@
 SET NAMES utf8mb4;
 
 INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VALUES
+('ANALOG_CIRCUIT-SEMI-001','analog_circuit','大学','PN 结与单向导电性','半导体与器件',1.3),
+('ANALOG_CIRCUIT-SEMI-002','analog_circuit','大学','二极管伏安特性与主要参数','半导体与器件',1.1),
+('ANALOG_CIRCUIT-SEMI-003','analog_circuit','大学','稳压二极管','半导体与器件',1.1),
+('ANALOG_CIRCUIT-SEMI-004','analog_circuit','大学','双极型三极管的电流放大','半导体与器件',1.3),
+('ANALOG_CIRCUIT-SEMI-005','analog_circuit','大学','场效应管','半导体与器件',1.1),
+('ANALOG_CIRCUIT-SEMI-006','analog_circuit','大学','温度对器件特性的影响','半导体与器件',1.1),
+('ANALOG_CIRCUIT-AMP-007','analog_circuit','大学','共射放大电路的组成与波形','基本放大电路',1.3),
+('ANALOG_CIRCUIT-AMP-008','analog_circuit','大学','静态工作点的设置与稳定','基本放大电路',1.1),
+('ANALOG_CIRCUIT-AMP-009','analog_circuit','大学','微变等效电路与电压增益','基本放大电路',1.1),
+('ANALOG_CIRCUIT-AMP-010','analog_circuit','大学','输入电阻与输出电阻','基本放大电路',1.3),
+('ANALOG_CIRCUIT-AMP-011','analog_circuit','大学','共集电极电路（射极跟随器）','基本放大电路',1.1),
+('ANALOG_CIRCUIT-AMP-012','analog_circuit','大学','共基极电路','基本放大电路',1.1),
+('ANALOG_CIRCUIT-AMP-013','analog_circuit','大学','多级放大电路','基本放大电路',1.3),
+('ANALOG_CIRCUIT-FREQ-014','analog_circuit','大学','频率响应与波特图','频率响应',1.1),
+('ANALOG_CIRCUIT-FREQ-015','analog_circuit','大学','增益带宽积','频率响应',1.1),
+('ANALOG_CIRCUIT-FB-016','analog_circuit','大学','反馈的判别','负反馈',1.3),
+('ANALOG_CIRCUIT-FB-017','analog_circuit','大学','负反馈对放大性能的影响','负反馈',1.1),
+('ANALOG_CIRCUIT-FB-018','analog_circuit','大学','深度负反馈的近似计算','负反馈',1.1),
+('ANALOG_CIRCUIT-FB-019','analog_circuit','大学','负反馈放大器的稳定性与自激','负反馈',1.3),
+('ANALOG_CIRCUIT-OP-020','analog_circuit','大学','理想运放与虚短虚断','集成运放',1.1),
+('ANALOG_CIRCUIT-OP-021','analog_circuit','大学','反相与同相比例运算电路','集成运放',1.1),
+('ANALOG_CIRCUIT-OP-022','analog_circuit','大学','加减运算电路','集成运放',1.3),
+('ANALOG_CIRCUIT-OP-023','analog_circuit','大学','积分与微分运算电路','集成运放',1.1),
+('ANALOG_CIRCUIT-OP-024','analog_circuit','大学','电压比较器','集成运放',1.1),
+('ANALOG_CIRCUIT-OP-025','analog_circuit','大学','有源滤波电路','集成运放',1.3),
+('ANALOG_CIRCUIT-OP-026','analog_circuit','大学','运放的非线性应用与限幅','集成运放',1.1),
+('ANALOG_CIRCUIT-PWR-027','analog_circuit','大学','功率放大电路的工作状态','功率放大',1.1),
+('ANALOG_CIRCUIT-PWR-028','analog_circuit','大学','OCL 与 OTL 电路','功率放大',1.3),
+('ANALOG_CIRCUIT-PWR-029','analog_circuit','大学','交越失真及其消除','功率放大',1.1),
+('ANALOG_CIRCUIT-PWR-030','analog_circuit','大学','功放效率与功率计算','功率放大',1.1),
+('ANALOG_CIRCUIT-PWR-031','analog_circuit','大学','功放管的选择与散热','功率放大',1.3),
+('ANALOG_CIRCUIT-PSU-032','analog_circuit','大学','整流电路','直流电源',1.1),
+('ANALOG_CIRCUIT-PSU-033','analog_circuit','大学','电容滤波电路','直流电源',1.1),
+('ANALOG_CIRCUIT-PSU-034','analog_circuit','大学','稳压管稳压电路','直流电源',1.3),
+('ANALOG_CIRCUIT-PSU-035','analog_circuit','大学','串联型稳压电路','直流电源',1.1),
+('ANALOG_CIRCUIT-PSU-036','analog_circuit','大学','三端集成稳压器','直流电源',1.1),
+('ANALOG_CIRCUIT-PSU-037','analog_circuit','大学','开关型稳压电源','直流电源',1.3),
+('ANALOG_CIRCUIT-OSC-038','analog_circuit','大学','正弦波振荡的条件','信号产生',1.1),
+('ANALOG_CIRCUIT-OSC-039','analog_circuit','大学','RC 桥式正弦波振荡器','信号产生',1.1),
+('ANALOG_CIRCUIT-OSC-040','analog_circuit','大学','LC 正弦波振荡器','信号产生',1.3),
+('ANALOG_CIRCUIT-OSC-041','analog_circuit','大学','方波与三角波发生器','信号产生',1.1),
+('ANALOG_CIRCUIT-OSC-042','analog_circuit','大学','波形变换电路','信号产生',1.1),
+('ANALOG_CIRCUIT-MODEL-043','analog_circuit','大学','器件模型与非线性分析','器件模型与仿真',1.3),
+('ANALOG_CIRCUIT-MODEL-044','analog_circuit','大学','仿真收敛与工程调试','器件模型与仿真',1.1),
+('ANALOG_CIRCUIT-MODEL-045','analog_circuit','大学','综合：模拟电路设计流程','器件模型与仿真',1.1),
 ('cnb_h001','biology_high','high','细胞学说及其建立过程','必修一 第一章 走近细胞 1.1',1.1),
 ('cnb_h002','biology_high','high','生命系统的结构层次','必修一 第一章 走近细胞 1.1',1.1),
 ('cnb_h003','biology_high','high','原核细胞与真核细胞的多样性和统一性','必修一 第一章 走近细胞 1.2',1.1),
@@ -457,7 +502,8 @@ INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_wei
 ('cnc_h104','chinese_high','high','阅读《党费》','选必中 第二单元 第8课',1.1),
 ('cnc_h105','chinese_high','high','文言文《屈原列传》','选必中 第三单元 第9课',1.1),
 ('cnc_h106','chinese_high','high','文言文《苏武传》','选必中 第三单元 第10课',1.1),
-('cnc_h107','chinese_high','high','文言文《过秦论》','选必中 第三单元 第11课',1.1),
+('cnc_h107','chinese_high','high','文言文《过秦论》','选必中 第三单元 第11课',1.1);
+INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VALUES
 ('cnc_h108','chinese_high','high','文言文《五代史伶官传序》','选必中 第三单元 第11课',1.1),
 ('cnc_h109','chinese_high','high','阅读《玩偶之家》（节选）','选必中 第四单元 第12课',1.1),
 ('cnc_h110','chinese_high','high','阅读《迷娘》（之一）','选必中 第四单元 第13课',1.1),
@@ -502,8 +548,7 @@ INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_wei
 ('cnc_j005','chinese_junior','junior','写作：学会观察','七年级上册 第1单元 四季美景',1.1),
 ('cnc_j006','chinese_junior','junior','亲情散文两篇','七年级上册 第2单元 至爱亲情',1.1),
 ('cnc_j007','chinese_junior','junior','散文诗二首','七年级上册 第2单元 至爱亲情',1.1),
-('cnc_j008','chinese_junior','junior','《世说新语》二则','七年级上册 第2单元 至爱亲情',1.1);
-INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VALUES
+('cnc_j008','chinese_junior','junior','《世说新语》二则','七年级上册 第2单元 至爱亲情',1.1),
 ('cnc_j009','chinese_junior','junior','写作：学会记事','七年级上册 第2单元 至爱亲情',1.1),
 ('cnc_j010','chinese_junior','junior','专题：有朋自远方来','七年级上册 第2单元 至爱亲情',1.1),
 ('cnc_j011','chinese_junior','junior','阅读《从百草园到三味书屋》','七年级上册 第3单元 学习生活',1.1),
@@ -958,7 +1003,8 @@ INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_wei
 ('cnc_p270','chinese_primary','primary','阅读《一只窝囊的大老虎》','四年级上册 第7单元 课文·牛和鹅',1.1),
 ('cnc_p271','chinese_primary','primary','阅读《陀螺》','四年级上册 第7单元 课文·牛和鹅',1.1),
 ('cnc_p272','chinese_primary','primary','文言文《王戎不取道旁李》','四年级上册 第7单元 课文·牛和鹅',1.1),
-('cnc_p273','chinese_primary','primary','语文园地七·关联词：因为所以、虽然但是','四年级上册 第7单元 课文·牛和鹅',1.1),
+('cnc_p273','chinese_primary','primary','语文园地七·关联词：因为所以、虽然但是','四年级上册 第7单元 课文·牛和鹅',1.1);
+INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VALUES
 ('cnc_p274','chinese_primary','primary','阅读《我将无我，不负人民》','四年级上册 第8单元 课文·为中华之崛起而读书',1.1),
 ('cnc_p275','chinese_primary','primary','阅读《为中华之崛起而读书》','四年级上册 第8单元 课文·为中华之崛起而读书',1.1),
 ('cnc_p276','chinese_primary','primary','阅读《延安，我把你追寻》','四年级上册 第8单元 课文·为中华之崛起而读书',1.1),
@@ -1003,8 +1049,7 @@ INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_wei
 ('cnc_p315','chinese_primary','primary','阅读《黄继光》','四年级下册 第7单元 古诗·芙蓉楼送辛渐',1.1),
 ('cnc_p316','chinese_primary','primary','阅读《“诺曼底号”遇难记》','四年级下册 第7单元 古诗·芙蓉楼送辛渐',1.1),
 ('cnc_p317','chinese_primary','primary','阅读《挑山工》','四年级下册 第7单元 古诗·芙蓉楼送辛渐',1.1),
-('cnc_p318','chinese_primary','primary','语文园地七·自我介绍和自画像','四年级下册 第7单元 古诗·芙蓉楼送辛渐',1.1);
-INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VALUES
+('cnc_p318','chinese_primary','primary','语文园地七·自我介绍和自画像','四年级下册 第7单元 古诗·芙蓉楼送辛渐',1.1),
 ('cnc_p319','chinese_primary','primary','阅读《宝葫芦的秘密》（节选）','四年级下册 第8单元 童话·巨人的花园',1.1),
 ('cnc_p320','chinese_primary','primary','阅读《巨人的花园》','四年级下册 第8单元 童话·巨人的花园',1.1),
 ('cnc_p321','chinese_primary','primary','阅读《海的女儿》','四年级下册 第8单元 童话·巨人的花园',1.1),
@@ -1180,6 +1225,51 @@ INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_wei
 ('cnc_p491','chinese_primary','primary','古诗《泊船瓜洲》','六年级下册 第8单元 古诗词诵读·泊船瓜洲',1.1),
 ('cnc_p492','chinese_primary','primary','古诗《游园不值》','六年级下册 第8单元 古诗词诵读·泊船瓜洲',1.1),
 ('cnc_p493','chinese_primary','primary','词《卜算子·送鲍浩然之浙东》','六年级下册 第8单元 古诗词诵读·泊船瓜洲',1.1),
+('COLLEGE_PHYSICS-MECH-001','college_physics','大学','质点运动学','力学',1.3),
+('COLLEGE_PHYSICS-MECH-002','college_physics','大学','牛顿运动定律与受力分析','力学',1.1),
+('COLLEGE_PHYSICS-MECH-003','college_physics','大学','动量定理与动量守恒','力学',1.1),
+('COLLEGE_PHYSICS-MECH-004','college_physics','大学','功与动能定理','力学',1.3),
+('COLLEGE_PHYSICS-MECH-005','college_physics','大学','势能与机械能守恒','力学',1.1),
+('COLLEGE_PHYSICS-MECH-006','college_physics','大学','刚体定轴转动','力学',1.1),
+('COLLEGE_PHYSICS-MECH-007','college_physics','大学','角动量与角动量守恒','力学',1.3),
+('COLLEGE_PHYSICS-MECH-008','college_physics','大学','万有引力与天体运动','力学',1.1),
+('COLLEGE_PHYSICS-THERM-009','college_physics','大学','理想气体状态方程','热学',1.1),
+('COLLEGE_PHYSICS-THERM-010','college_physics','大学','气体动理论','热学',1.3),
+('COLLEGE_PHYSICS-THERM-011','college_physics','大学','热力学第一定律','热学',1.1),
+('COLLEGE_PHYSICS-THERM-012','college_physics','大学','等值过程与循环效率','热学',1.1),
+('COLLEGE_PHYSICS-THERM-013','college_physics','大学','热力学第二定律与熵','热学',1.3),
+('COLLEGE_PHYSICS-THERM-014','college_physics','大学','麦克斯韦速率分布','热学',1.1),
+('COLLEGE_PHYSICS-EM-015','college_physics','大学','库仑定律与电场强度','电磁学',1.1),
+('COLLEGE_PHYSICS-EM-016','college_physics','大学','高斯定理','电磁学',1.3),
+('COLLEGE_PHYSICS-EM-017','college_physics','大学','电势与电势能','电磁学',1.1),
+('COLLEGE_PHYSICS-EM-018','college_physics','大学','静电场中的导体与电介质','电磁学',1.1),
+('COLLEGE_PHYSICS-EM-019','college_physics','大学','电容与电场能量','电磁学',1.3),
+('COLLEGE_PHYSICS-EM-020','college_physics','大学','毕奥-萨伐尔定律与磁场','电磁学',1.1),
+('COLLEGE_PHYSICS-EM-021','college_physics','大学','安培环路定理','电磁学',1.1),
+('COLLEGE_PHYSICS-EM-022','college_physics','大学','洛伦兹力与安培力','电磁学',1.3),
+('COLLEGE_PHYSICS-EM-023','college_physics','大学','电磁感应与法拉第定律','电磁学',1.1),
+('COLLEGE_PHYSICS-EM-024','college_physics','大学','自感、互感与磁场能量','电磁学',1.1),
+('COLLEGE_PHYSICS-OPT-025','college_physics','大学','光的干涉与双缝实验','光学',1.3),
+('COLLEGE_PHYSICS-OPT-026','college_physics','大学','薄膜干涉与等厚干涉','光学',1.1),
+('COLLEGE_PHYSICS-OPT-027','college_physics','大学','单缝衍射','光学',1.1),
+('COLLEGE_PHYSICS-OPT-028','college_physics','大学','光栅衍射','光学',1.3),
+('COLLEGE_PHYSICS-OPT-029','college_physics','大学','光的偏振','光学',1.1),
+('COLLEGE_PHYSICS-WAVE-030','college_physics','大学','简谐振动','振动与波',1.1),
+('COLLEGE_PHYSICS-WAVE-031','college_physics','大学','振动的合成','振动与波',1.3),
+('COLLEGE_PHYSICS-WAVE-032','college_physics','大学','机械波与波函数','振动与波',1.1),
+('COLLEGE_PHYSICS-WAVE-033','college_physics','大学','波的能量与强度','振动与波',1.1),
+('COLLEGE_PHYSICS-WAVE-034','college_physics','大学','波的干涉与驻波','振动与波',1.3),
+('COLLEGE_PHYSICS-WAVE-035','college_physics','大学','多普勒效应','振动与波',1.1),
+('COLLEGE_PHYSICS-MODERN-036','college_physics','大学','光电效应','近代物理',1.1),
+('COLLEGE_PHYSICS-MODERN-037','college_physics','大学','康普顿散射','近代物理',1.3),
+('COLLEGE_PHYSICS-MODERN-038','college_physics','大学','德布罗意波','近代物理',1.1),
+('COLLEGE_PHYSICS-MODERN-039','college_physics','大学','玻尔氢原子模型','近代物理',1.1),
+('COLLEGE_PHYSICS-MODERN-040','college_physics','大学','不确定性原理','近代物理',1.3),
+('COLLEGE_PHYSICS-METH-041','college_physics','大学','量纲分析','物理方法',1.1),
+('COLLEGE_PHYSICS-METH-042','college_physics','大学','误差与数据处理','物理方法',1.1),
+('COLLEGE_PHYSICS-METH-043','college_physics','大学','矢量与微积分在物理中的应用','物理方法',1.3),
+('COLLEGE_PHYSICS-METH-044','college_physics','大学','物理模型与近似','物理方法',1.1),
+('COLLEGE_PHYSICS-METH-045','college_physics','大学','实验设计与验证','物理方法',1.1),
 ('CS408-DS-001','cs_408','大学','线性表','数据结构',1.3),
 ('CS408-DS-002','cs_408','大学','顺序表','数据结构',1.3),
 ('CS408-DS-003','cs_408','大学','链表','数据结构',1.3),
@@ -1276,6 +1366,51 @@ INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_wei
 ('CS408-NET-022','cs_408','大学','无线网络','计算机网络',1.1),
 ('CS408-NET-023','cs_408','大学','套接字','计算机网络',1.1),
 ('CS408-NET-024','cs_408','大学','有限状态机','计算机网络',1.1),
+('DIGITAL_CIRCUIT-NUM-001','digital_circuit','大学','数制与位权','数制与编码',1.3),
+('DIGITAL_CIRCUIT-NUM-002','digital_circuit','大学','进制转换','数制与编码',1.1),
+('DIGITAL_CIRCUIT-NUM-003','digital_circuit','大学','BCD 码','数制与编码',1.1),
+('DIGITAL_CIRCUIT-NUM-004','digital_circuit','大学','格雷码','数制与编码',1.3),
+('DIGITAL_CIRCUIT-NUM-005','digital_circuit','大学','字符编码与校验码','数制与编码',1.1),
+('DIGITAL_CIRCUIT-ALG-006','digital_circuit','大学','基本逻辑运算','逻辑代数',1.1),
+('DIGITAL_CIRCUIT-ALG-007','digital_circuit','大学','复合逻辑运算','逻辑代数',1.3),
+('DIGITAL_CIRCUIT-ALG-008','digital_circuit','大学','逻辑函数表示方法','逻辑代数',1.1),
+('DIGITAL_CIRCUIT-ALG-009','digital_circuit','大学','逻辑代数基本定律','逻辑代数',1.1),
+('DIGITAL_CIRCUIT-ALG-010','digital_circuit','大学','代数化简法','逻辑代数',1.3),
+('DIGITAL_CIRCUIT-ALG-011','digital_circuit','大学','卡诺图化简','逻辑代数',1.1),
+('DIGITAL_CIRCUIT-GATE-012','digital_circuit','大学','二极管开关特性','门电路',1.1),
+('DIGITAL_CIRCUIT-GATE-013','digital_circuit','大学','三极管开关特性','门电路',1.3),
+('DIGITAL_CIRCUIT-GATE-014','digital_circuit','大学','TTL 门电路','门电路',1.1),
+('DIGITAL_CIRCUIT-GATE-015','digital_circuit','大学','CMOS 门电路','门电路',1.1),
+('DIGITAL_CIRCUIT-GATE-016','digital_circuit','大学','特殊门电路','门电路',1.3),
+('DIGITAL_CIRCUIT-COMB-017','digital_circuit','大学','组合逻辑电路分析','组合逻辑',1.1),
+('DIGITAL_CIRCUIT-COMB-018','digital_circuit','大学','组合逻辑电路设计','组合逻辑',1.1),
+('DIGITAL_CIRCUIT-COMB-019','digital_circuit','大学','编码器','组合逻辑',1.3),
+('DIGITAL_CIRCUIT-COMB-020','digital_circuit','大学','译码器','组合逻辑',1.1),
+('DIGITAL_CIRCUIT-COMB-021','digital_circuit','大学','数据选择器','组合逻辑',1.1),
+('DIGITAL_CIRCUIT-COMB-022','digital_circuit','大学','加法器','组合逻辑',1.3),
+('DIGITAL_CIRCUIT-COMB-023','digital_circuit','大学','数值比较器与竞争冒险','组合逻辑',1.1),
+('DIGITAL_CIRCUIT-FF-024','digital_circuit','大学','RS 触发器','触发器',1.1),
+('DIGITAL_CIRCUIT-FF-025','digital_circuit','大学','JK 触发器','触发器',1.3),
+('DIGITAL_CIRCUIT-FF-026','digital_circuit','大学','D 触发器','触发器',1.1),
+('DIGITAL_CIRCUIT-FF-027','digital_circuit','大学','T 触发器与触发器转换','触发器',1.1),
+('DIGITAL_CIRCUIT-SEQ-028','digital_circuit','大学','时序逻辑电路结构与分类','时序逻辑',1.3),
+('DIGITAL_CIRCUIT-SEQ-029','digital_circuit','大学','时序逻辑电路分析','时序逻辑',1.1),
+('DIGITAL_CIRCUIT-SEQ-030','digital_circuit','大学','同步时序逻辑设计','时序逻辑',1.1),
+('DIGITAL_CIRCUIT-SEQ-031','digital_circuit','大学','寄存器','时序逻辑',1.3),
+('DIGITAL_CIRCUIT-SEQ-032','digital_circuit','大学','计数器','时序逻辑',1.1),
+('DIGITAL_CIRCUIT-SEQ-033','digital_circuit','大学','集成计数器应用','时序逻辑',1.1),
+('DIGITAL_CIRCUIT-SEQ-034','digital_circuit','大学','移位寄存器与序列检测','时序逻辑',1.3),
+('DIGITAL_CIRCUIT-SEQ-035','digital_circuit','大学','状态机与 HDL 描述','时序逻辑',1.1),
+('DIGITAL_CIRCUIT-PULSE-036','digital_circuit','大学','555 定时器','脉冲电路',1.1),
+('DIGITAL_CIRCUIT-PULSE-037','digital_circuit','大学','单稳态触发器','脉冲电路',1.3),
+('DIGITAL_CIRCUIT-PULSE-038','digital_circuit','大学','多谐振荡器','脉冲电路',1.1),
+('DIGITAL_CIRCUIT-MEM-039','digital_circuit','大学','只读存储器 ROM','存储与可编程',1.1),
+('DIGITAL_CIRCUIT-MEM-040','digital_circuit','大学','随机存储器 RAM','存储与可编程',1.3),
+('DIGITAL_CIRCUIT-MEM-041','digital_circuit','大学','存储器扩展','存储与可编程',1.1),
+('DIGITAL_CIRCUIT-MEM-042','digital_circuit','大学','可编程逻辑器件与 FPGA','存储与可编程',1.1),
+('DIGITAL_CIRCUIT-ADC-043','digital_circuit','大学','D/A 转换器','转换器',1.3),
+('DIGITAL_CIRCUIT-ADC-044','digital_circuit','大学','A/D 转换器','转换器',1.1),
+('DIGITAL_CIRCUIT-ADC-045','digital_circuit','大学','采样定理与量化误差','转换器',1.1),
 ('cne_h001','english_high','high','句子成分','必修第一册 欢迎单元 Welcome Unit',1.1),
 ('cne_h002','english_high','high','五种基本句型','必修第一册 欢迎单元 Welcome Unit',1.1),
 ('cne_h003','english_high','high','宾语补足语','必修第一册 欢迎单元 Welcome Unit',1.1),
@@ -1369,7 +1504,8 @@ INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_wei
 ('cne_h091','english_high','high','善行','必修第三册 第2单元 Morals and Virtues',1.1),
 ('cne_h092','english_high','high','不定式作定语和宾语','必修第三册 第2单元 Morals and Virtues',1.1),
 ('cne_h093','english_high','high','不定式作目的状语','必修第三册 第2单元 Morals and Virtues',1.1),
-('cne_h094','english_high','high','评价行为','必修第三册 第2单元 Morals and Virtues',1.1),
+('cne_h094','english_high','high','评价行为','必修第三册 第2单元 Morals and Virtues',1.1);
+INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VALUES
 ('cne_h095','english_high','high','读善行短文','必修第三册 第2单元 Morals and Virtues',1.1),
 ('cne_h096','english_high','high','写评论句','必修第三册 第2单元 Morals and Virtues',1.1),
 ('cne_h097','english_high','high','多元文化','必修第三册 第3单元 Diverse Cultures',1.1),
@@ -1504,8 +1640,7 @@ INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_wei
 ('cne_h226','english_high','high','非谓语的选择','选择性必修第四册 第1单元 Science Fiction',1.1),
 ('cne_h227','english_high','high','非谓语完成式和被动式','选择性必修第四册 第1单元 Science Fiction',1.1),
 ('cne_h228','english_high','high','讨论科幻情节','选择性必修第四册 第1单元 Science Fiction',1.1),
-('cne_h229','english_high','high','读科幻短文','选择性必修第四册 第1单元 Science Fiction',1.1);
-INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VALUES
+('cne_h229','english_high','high','读科幻短文','选择性必修第四册 第1单元 Science Fiction',1.1),
 ('cne_h230','english_high','high','写科幻概要','选择性必修第四册 第1单元 Science Fiction',1.1),
 ('cne_h231','english_high','high','地标','选择性必修第四册 第2单元 Iconic Attractions',1.1),
 ('cne_h232','english_high','high','名胜','选择性必修第四册 第2单元 Iconic Attractions',1.1),
@@ -1870,7 +2005,8 @@ INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_wei
 ('cne_p083','english_primary','primary','读懂家人职业','四年级上册 第1单元 Helping at home',1.1),
 ('cne_p209','english_primary','primary','家务活动','四年级上册 第1单元 Helping at home',1.1),
 ('cne_p210','english_primary','primary','帮忙做家务','四年级上册 第1单元 Helping at home',1.1),
-('cne_p211','english_primary','primary','读懂快乐家庭介绍','四年级上册 第1单元 Helping at home',1.1),
+('cne_p211','english_primary','primary','读懂快乐家庭介绍','四年级上册 第1单元 Helping at home',1.1);
+INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VALUES
 ('cne_p067','english_primary','primary','描述朋友','四年级上册 第2单元 My friends',1.1),
 ('cne_p068','english_primary','primary','He has 与 I have','四年级上册 第2单元 My friends',1.1),
 ('cne_p069','english_primary','primary','介绍朋友','四年级上册 第2单元 My friends',1.1),
@@ -2005,8 +2141,7 @@ INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_wei
 ('cne_p270','english_primary','primary','安静做事用词','五年级下册 第6单元 Work quietly',1.1),
 ('cne_p271','english_primary','primary','Keep 与 No 类规则','五年级下册 第6单元 Work quietly',1.1),
 ('cne_p272','english_primary','primary','说图书馆与教室规则','五年级下册 第6单元 Work quietly',1.1),
-('cne_p273','english_primary','primary','正在做与遵守规则','五年级下册 第6单元 Work quietly',1.1);
-INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VALUES
+('cne_p273','english_primary','primary','正在做与遵守规则','五年级下册 第6单元 Work quietly',1.1),
 ('cne_p274','english_primary','primary','排队与轮流','五年级下册 第6单元 Work quietly',1.1),
 ('cne_p275','english_primary','primary','读懂公共场所规则','五年级下册 第6单元 Work quietly',1.1),
 ('cne_p268','english_primary','primary','现在分词变化','五年级下册 第5单元 Whose dog is it',1.1),
@@ -2371,7 +2506,8 @@ INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_wei
 ('cnh_j002','history_junior','junior','原始农业与史前社会','七年级上册 第1单元 史前时期：原始社会与中华文明的起源',1.1),
 ('cnh_j003','history_junior','junior','中华文明的起源','七年级上册 第1单元 史前时期：原始社会与中华文明的起源',1.1),
 ('cnh_j004','history_junior','junior','夏商西周王朝的更替','七年级上册 第2单元 夏商周时期：奴隶制王朝的更替和向封建社会的过渡',1.1),
-('cnh_j005','history_junior','junior','动荡变化中的春秋时期','七年级上册 第2单元 夏商周时期：奴隶制王朝的更替和向封建社会的过渡',1.1),
+('cnh_j005','history_junior','junior','动荡变化中的春秋时期','七年级上册 第2单元 夏商周时期：奴隶制王朝的更替和向封建社会的过渡',1.1);
+INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VALUES
 ('cnh_j006','history_junior','junior','战国时期的社会变革','七年级上册 第2单元 夏商周时期：奴隶制王朝的更替和向封建社会的过渡',1.1),
 ('cnh_j007','history_junior','junior','百家争鸣','七年级上册 第2单元 夏商周时期：奴隶制王朝的更替和向封建社会的过渡',1.1),
 ('cnh_j008','history_junior','junior','夏商周时期的科技与文化','七年级上册 第2单元 夏商周时期：奴隶制王朝的更替和向封建社会的过渡',1.1),
@@ -2506,8 +2642,7 @@ INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_wei
 ('cnm_h003','math_high','high','列举法','高一 第一章 集合与常用逻辑用语 1.1',1.1),
 ('cnm_h004','math_high','high','描述法','高一 第一章 集合与常用逻辑用语 1.1',1.1),
 ('cnm_h005','math_high','high','常用数集','高一 第一章 集合与常用逻辑用语 1.2',1.1),
-('cnm_h006','math_high','high','子集与集合相等','高一 第一章 集合与常用逻辑用语 1.2',1.1);
-INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VALUES
+('cnm_h006','math_high','high','子集与集合相等','高一 第一章 集合与常用逻辑用语 1.2',1.1),
 ('cnm_h007','math_high','high','真子集','高一 第一章 集合与常用逻辑用语 1.2',1.1),
 ('cnm_h008','math_high','high','交集','高一 第一章 集合与常用逻辑用语 1.3',1.1),
 ('cnm_h009','math_high','high','并集','高一 第一章 集合与常用逻辑用语 1.3',1.1),
@@ -2872,7 +3007,8 @@ INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_wei
 ('cnm_097','math_junior','junior','一元一次不等式的解法','七下 第十一章 不等式与不等式组 11.2',1.1),
 ('cnm_098','math_junior','junior','一元一次不等式的应用','七下 第十一章 不等式与不等式组 11.2',1.1),
 ('cnm_099','math_junior','junior','一元一次不等式组的解法','七下 第十一章 不等式与不等式组 11.3',1.1),
-('cnm_100','math_junior','junior','不等式组的应用','七下 第十一章 不等式与不等式组 11.3',1.1),
+('cnm_100','math_junior','junior','不等式组的应用','七下 第十一章 不等式与不等式组 11.3',1.1);
+INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VALUES
 ('cnm_101','math_junior','junior','综合与实践：低碳生活','七下 第十一章 不等式与不等式组 综合与实践',1.2),
 ('cnm_300','math_junior','junior','统计活动的基本过程','七下 第十二章 数据的收集、整理与描述 12.1',1.1),
 ('cnm_102','math_junior','junior','全面调查与抽样调查','七下 第十二章 数据的收集、整理与描述 12.1.1',1.1),
@@ -3007,8 +3143,7 @@ INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_wei
 ('cnm_217','math_junior','junior','数据的分组与由分组数据估计平均数','八下 第二十四章 数据的分析 24.4',1.2),
 ('cnm_218','math_junior','junior','综合与实践：学生体质健康调查与分析','八下 第二十四章 数据的分析 综合与实践',1.2),
 ('cnm_219','math_junior','junior','一元二次方程的概念','九上 第二十五章 一元二次方程 25.1',1.1),
-('cnm_220','math_junior','junior','直接开平方法','九上 第二十五章 一元二次方程 25.2',1.1);
-INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VALUES
+('cnm_220','math_junior','junior','直接开平方法','九上 第二十五章 一元二次方程 25.2',1.1),
 ('cnm_221','math_junior','junior','配方法','九上 第二十五章 一元二次方程 25.2',1.1),
 ('cnm_222','math_junior','junior','公式法与求根公式','九上 第二十五章 一元二次方程 25.2',1.1),
 ('cnm_223','math_junior','junior','根的判别式','九上 第二十五章 一元二次方程 25.2',1.1),
@@ -3373,7 +3508,8 @@ INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_wei
 ('cnm_p285','math_primary','primary','年历设计师','三年级下册 综合与实践 年、月、日的秘密',1.1),
 ('cnm_p286','math_primary','primary','整时、半时','一年级下册 综合与实践 时间的初步认识',1.1),
 ('cnm_p287','math_primary','primary','读钟面上的时刻','二年级下册 综合与实践 时间在哪里',1.1),
-('cnm_p288','math_primary','primary','数墙','一年级下册 第7单元 数学广场',1.1),
+('cnm_p288','math_primary','primary','数墙','一年级下册 第7单元 数学广场',1.1);
+INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VALUES
 ('cnm_p289','math_primary','primary','组算式','一年级下册 综合与实践 20 以内数的加减法（二）',1.1),
 ('cnm_p290','math_primary','primary','20以内加减法表的整理','一年级上册 第6单元 20 以内数的加减法（一）',1.1),
 ('cnm_p291','math_primary','primary','长短、高矮的比较','一年级下册 综合与实践 长度的比较与测量',1.1),
@@ -3508,8 +3644,7 @@ INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_wei
 ('cnd_p013','morality_primary','primary','我们小点儿声','一年级上册 第4单元 我们讲文明',1.1),
 ('cnd_p014','morality_primary','primary','人人爱护公物','一年级上册 第4单元 我们讲文明',1.1),
 ('cnd_p015','morality_primary','primary','我们不乱扔','一年级上册 第4单元 我们讲文明',1.1),
-('cnd_p016','morality_primary','primary','大家排好队','一年级上册 第4单元 我们讲文明',1.1);
-INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VALUES
+('cnd_p016','morality_primary','primary','大家排好队','一年级上册 第4单元 我们讲文明',1.1),
 ('cnd_p017','morality_primary','primary','有个新目标','一年级下册 第1单元 我有新面貌',1.1),
 ('cnd_p018','morality_primary','primary','做事要仔细','一年级下册 第1单元 我有新面貌',1.1),
 ('cnd_p019','morality_primary','primary','错了就要改','一年级下册 第1单元 我有新面貌',1.1),
@@ -3874,7 +4009,8 @@ INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_wei
 ('cnp_042','physics_junior','junior','阿基米德原理','八下 第十章 浮力 10.2',1.1),
 ('cnp_043','physics_junior','junior','物体的浮沉条件及应用','八下 第十章 浮力 10.3',1.1),
 ('cnp_044','physics_junior','junior','跨学科实践：制作微型密度计','八下 第十章 浮力 10.4',1.2),
-('cnp_045','physics_junior','junior','功','八下 第十一章 功和机械能 11.1',1.2),
+('cnp_045','physics_junior','junior','功','八下 第十一章 功和机械能 11.1',1.2);
+INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VALUES
 ('cnp_046','physics_junior','junior','功率','八下 第十一章 功和机械能 11.2',1.1),
 ('cnp_047','physics_junior','junior','动能和势能','八下 第十一章 功和机械能 11.3',1.2),
 ('cnp_048','physics_junior','junior','机械能及其转化','八下 第十一章 功和机械能 11.4',1.2),
@@ -4009,8 +4145,7 @@ INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_wei
 ('cnz_h085','politics_high','high','主要矛盾和矛盾的主要方面','必修四 第三课 把握世界的规律',1.1),
 ('cnz_h086','politics_high','high','实践的特点与作用','必修四 第四课 探索认识的奥秘',1.1),
 ('cnz_h087','politics_high','high','实践是认识的基础','必修四 第四课 探索认识的奥秘',1.1),
-('cnz_h088','politics_high','high','实践是检验真理的唯一标准','必修四 第四课 探索认识的奥秘',1.1);
-INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VALUES
+('cnz_h088','politics_high','high','实践是检验真理的唯一标准','必修四 第四课 探索认识的奥秘',1.1),
 ('cnz_h089','politics_high','high','认识的辩证发展过程','必修四 第四课 探索认识的奥秘',1.1),
 ('cnz_h090','politics_high','high','社会存在决定社会意识','必修四 第五课 寻觅社会的真谛',1.1),
 ('cnz_h091','politics_high','high','群众观点和群众路线','必修四 第五课 寻觅社会的真谛',1.1),
@@ -4076,6 +4211,44 @@ INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_wei
 ('cnz_h151','politics_high','high','发散思维与聚合思维','选必三 第十二课 创新思维要多路探索',1.1),
 ('cnz_h152','politics_high','high','逆向思维','选必三 第十二课 创新思维要多路探索',1.1),
 ('cnz_h153','politics_high','high','超前思维','选必三 第十三课 创新思维要力求超前',1.1),
+('PROGRAMMING-BASE-001','programming','大学','程序的编译与执行过程','程序基础',1.3),
+('PROGRAMMING-BASE-002','programming','大学','基本数据类型与取值范围','程序基础',1.1),
+('PROGRAMMING-BASE-003','programming','大学','变量、作用域与存储类别','程序基础',1.1),
+('PROGRAMMING-BASE-004','programming','大学','运算符与表达式','程序基础',1.3),
+('PROGRAMMING-BASE-005','programming','大学','输入输出与格式化','程序基础',1.1),
+('PROGRAMMING-BASE-006','programming','大学','预处理指令','程序基础',1.1),
+('PROGRAMMING-BASE-007','programming','大学','分支结构','程序基础',1.3),
+('PROGRAMMING-BASE-008','programming','大学','循环结构','程序基础',1.1),
+('PROGRAMMING-BASE-009','programming','大学','break、continue 与嵌套循环','程序基础',1.1),
+('PROGRAMMING-BASE-010','programming','大学','常见循环逻辑错误','程序基础',1.3),
+('PROGRAMMING-BASE-011','programming','大学','函数的定义与调用','程序基础',1.1),
+('PROGRAMMING-BASE-012','programming','大学','参数传递与值传递','程序基础',1.1),
+('PROGRAMMING-BASE-013','programming','大学','递归','程序基础',1.3),
+('PROGRAMMING-BASE-014','programming','大学','作用域、生命周期与函数间数据传递','程序基础',1.1),
+('PROGRAMMING-BASE-015','programming','大学','函数指针','程序基础',1.1),
+('PROGRAMMING-BASE-016','programming','大学','一维数组','程序基础',1.3),
+('PROGRAMMING-BASE-017','programming','大学','二维数组','程序基础',1.1),
+('PROGRAMMING-BASE-018','programming','大学','字符数组与字符串','程序基础',1.1),
+('PROGRAMMING-BASE-019','programming','大学','字符串处理函数','程序基础',1.3),
+('PROGRAMMING-BASE-020','programming','大学','缓冲区溢出与安全','程序基础',1.1),
+('PROGRAMMING-BASE-021','programming','大学','指针的概念与基本操作','程序基础',1.1),
+('PROGRAMMING-BASE-022','programming','大学','指针与数组的关系','程序基础',1.3),
+('PROGRAMMING-BASE-023','programming','大学','指针与函数','程序基础',1.1),
+('PROGRAMMING-BASE-024','programming','大学','指针与字符串','程序基础',1.1),
+('PROGRAMMING-BASE-025','programming','大学','二级指针与指针数组','程序基础',1.3),
+('PROGRAMMING-BASE-026','programming','大学','常见指针错误','程序基础',1.1),
+('PROGRAMMING-BASE-027','programming','大学','结构体','程序基础',1.1),
+('PROGRAMMING-BASE-028','programming','大学','联合体与枚举','程序基础',1.3),
+('PROGRAMMING-BASE-029','programming','大学','typedef 与类型别名','程序基础',1.1),
+('PROGRAMMING-BASE-030','programming','大学','动态内存管理','程序基础',1.1),
+('PROGRAMMING-BASE-031','programming','大学','链表基础','程序基础',1.3),
+('PROGRAMMING-BASE-032','programming','大学','文件读写','程序基础',1.1),
+('PROGRAMMING-BASE-033','programming','大学','文本文件与二进制文件','程序基础',1.1),
+('PROGRAMMING-BASE-034','programming','大学','错误处理与健壮性','程序基础',1.3),
+('PROGRAMMING-BASE-035','programming','大学','编译错误与链接错误排查','程序基础',1.1),
+('PROGRAMMING-BASE-036','programming','大学','段错误与内存越界定位','程序基础',1.1),
+('PROGRAMMING-BASE-037','programming','大学','调试工具与技巧','程序基础',1.3),
+('PROGRAMMING-BASE-038','programming','大学','代码规范与可维护性','程序基础',1.1),
 ('cns_p001','science_primary','primary','我们知道的植物','一年级上册 第1单元 周围的植物',1.1),
 ('cns_p002','science_primary','primary','观察植物','一年级上册 第1单元 周围的植物',1.1),
 ('cns_p003','science_primary','primary','植物长在哪里','一年级上册 第1单元 周围的植物',1.1),
@@ -4340,6 +4513,57 @@ INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_wei
 ('cns_p260','science_primary','primary','美丽的化学变化','六年级下册 第4单元 物质的变化',1.1);
 
 INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
+('ANALOG_CIRCUIT-SEMI-001','ANALOG_CIRCUIT-SEMI-002','hard'),
+('ANALOG_CIRCUIT-SEMI-002','ANALOG_CIRCUIT-SEMI-003','hard'),
+('ANALOG_CIRCUIT-SEMI-001','ANALOG_CIRCUIT-SEMI-004','hard'),
+('ANALOG_CIRCUIT-SEMI-001','ANALOG_CIRCUIT-SEMI-005','hard'),
+('ANALOG_CIRCUIT-SEMI-002','ANALOG_CIRCUIT-SEMI-006','hard'),
+('ANALOG_CIRCUIT-SEMI-004','ANALOG_CIRCUIT-SEMI-006','hard'),
+('ANALOG_CIRCUIT-SEMI-004','ANALOG_CIRCUIT-AMP-007','hard'),
+('ANALOG_CIRCUIT-AMP-007','ANALOG_CIRCUIT-AMP-008','hard'),
+('ANALOG_CIRCUIT-AMP-008','ANALOG_CIRCUIT-AMP-009','hard'),
+('ANALOG_CIRCUIT-AMP-009','ANALOG_CIRCUIT-AMP-010','hard'),
+('ANALOG_CIRCUIT-AMP-009','ANALOG_CIRCUIT-AMP-011','hard'),
+('ANALOG_CIRCUIT-AMP-009','ANALOG_CIRCUIT-AMP-012','hard'),
+('ANALOG_CIRCUIT-AMP-010','ANALOG_CIRCUIT-AMP-013','hard'),
+('ANALOG_CIRCUIT-AMP-012','ANALOG_CIRCUIT-AMP-013','hard'),
+('ANALOG_CIRCUIT-AMP-009','ANALOG_CIRCUIT-FREQ-014','hard'),
+('ANALOG_CIRCUIT-FREQ-014','ANALOG_CIRCUIT-FREQ-015','hard'),
+('ANALOG_CIRCUIT-AMP-013','ANALOG_CIRCUIT-FB-016','hard'),
+('ANALOG_CIRCUIT-FB-016','ANALOG_CIRCUIT-FB-017','hard'),
+('ANALOG_CIRCUIT-FB-017','ANALOG_CIRCUIT-FB-018','hard'),
+('ANALOG_CIRCUIT-FB-018','ANALOG_CIRCUIT-FB-019','hard'),
+('ANALOG_CIRCUIT-FB-019','ANALOG_CIRCUIT-OP-020','hard'),
+('ANALOG_CIRCUIT-OP-020','ANALOG_CIRCUIT-OP-021','hard'),
+('ANALOG_CIRCUIT-OP-021','ANALOG_CIRCUIT-OP-022','hard'),
+('ANALOG_CIRCUIT-OP-021','ANALOG_CIRCUIT-OP-023','hard'),
+('ANALOG_CIRCUIT-OP-020','ANALOG_CIRCUIT-OP-024','hard'),
+('ANALOG_CIRCUIT-OP-021','ANALOG_CIRCUIT-OP-025','hard'),
+('ANALOG_CIRCUIT-OP-025','ANALOG_CIRCUIT-OP-026','hard'),
+('ANALOG_CIRCUIT-AMP-011','ANALOG_CIRCUIT-PWR-027','hard'),
+('ANALOG_CIRCUIT-PWR-027','ANALOG_CIRCUIT-PWR-028','hard'),
+('ANALOG_CIRCUIT-PWR-028','ANALOG_CIRCUIT-PWR-029','hard'),
+('ANALOG_CIRCUIT-PWR-028','ANALOG_CIRCUIT-PWR-030','hard'),
+('ANALOG_CIRCUIT-PWR-030','ANALOG_CIRCUIT-PWR-031','hard'),
+('ANALOG_CIRCUIT-SEMI-002','ANALOG_CIRCUIT-PSU-032','hard'),
+('ANALOG_CIRCUIT-PSU-032','ANALOG_CIRCUIT-PSU-033','hard'),
+('ANALOG_CIRCUIT-SEMI-003','ANALOG_CIRCUIT-PSU-034','hard'),
+('ANALOG_CIRCUIT-PSU-033','ANALOG_CIRCUIT-PSU-034','hard'),
+('ANALOG_CIRCUIT-PSU-034','ANALOG_CIRCUIT-PSU-035','hard'),
+('ANALOG_CIRCUIT-PSU-035','ANALOG_CIRCUIT-PSU-036','hard'),
+('ANALOG_CIRCUIT-PSU-035','ANALOG_CIRCUIT-PSU-037','hard'),
+('ANALOG_CIRCUIT-FB-018','ANALOG_CIRCUIT-OSC-038','hard'),
+('ANALOG_CIRCUIT-OSC-038','ANALOG_CIRCUIT-OSC-039','hard'),
+('ANALOG_CIRCUIT-OSC-038','ANALOG_CIRCUIT-OSC-040','hard'),
+('ANALOG_CIRCUIT-OP-024','ANALOG_CIRCUIT-OSC-041','hard'),
+('ANALOG_CIRCUIT-OP-023','ANALOG_CIRCUIT-OSC-041','hard'),
+('ANALOG_CIRCUIT-OP-024','ANALOG_CIRCUIT-OSC-042','hard'),
+('ANALOG_CIRCUIT-OP-026','ANALOG_CIRCUIT-OSC-042','hard'),
+('ANALOG_CIRCUIT-AMP-009','ANALOG_CIRCUIT-MODEL-043','hard'),
+('ANALOG_CIRCUIT-MODEL-043','ANALOG_CIRCUIT-MODEL-044','hard'),
+('ANALOG_CIRCUIT-FREQ-014','ANALOG_CIRCUIT-MODEL-045','hard'),
+('ANALOG_CIRCUIT-FB-017','ANALOG_CIRCUIT-MODEL-045','hard'),
+('ANALOG_CIRCUIT-PWR-030','ANALOG_CIRCUIT-MODEL-045','hard'),
 ('cnb_h001','cnb_h002','hard'),
 ('cnb_h002','cnb_h003','hard'),
 ('cnb_h003','cnb_h004','hard'),
@@ -4788,7 +5012,8 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnk_h074','cnk_h077','hard'),
 ('cnk_h076','cnk_h077','hard'),
 ('cnk_h077','cnk_h078','hard'),
-('cnk_h076','cnk_h078','hard'),
+('cnk_h076','cnk_h078','hard');
+INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnk_h078','cnk_h079','hard'),
 ('cnk_h031','cnk_h079','hard'),
 ('cnk_h069','cnk_h079','hard'),
@@ -4839,8 +5064,7 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnk_j006','cnk_j007','hard'),
 ('cnk_j004','cnk_j007','hard'),
 ('cnk_j007','cnk_j008','hard'),
-('cnk_j008','cnk_j009','hard');
-INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
+('cnk_j008','cnk_j009','hard'),
 ('cnk_j002','cnk_j009','hard'),
 ('cnk_j009','cnk_j010','hard'),
 ('cnk_j010','cnk_j011','hard'),
@@ -5289,7 +5513,8 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnc_j170','cnc_j171','hard'),
 ('cnc_j087','cnc_j171','hard'),
 ('cnc_j171','cnc_j172','hard'),
-('cnc_j155','cnc_j172','hard'),
+('cnc_j155','cnc_j172','hard');
+INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnc_j172','cnc_j173','hard'),
 ('cnc_j013','cnc_j173','hard'),
 ('cnc_j173','cnc_j174','hard'),
@@ -5340,8 +5565,7 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnc_p008','cnc_p019','hard'),
 ('cnc_p009','cnc_p019','hard'),
 ('cnc_p019','cnc_p020','hard'),
-('cnc_p020','cnc_p021','hard');
-INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
+('cnc_p020','cnc_p021','hard'),
 ('cnc_p016','cnc_p022','hard'),
 ('cnc_p014','cnc_p022','hard'),
 ('cnc_p017','cnc_p022','hard'),
@@ -5790,7 +6014,8 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnc_p363','cnc_p364','hard'),
 ('cnc_p281','cnc_p364','hard'),
 ('cnc_p364','cnc_p365','hard'),
-('cnc_p365','cnc_p366','hard'),
+('cnc_p365','cnc_p366','hard');
+INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnc_p366','cnc_p367','hard'),
 ('cnc_p367','cnc_p368','hard'),
 ('cnc_p368','cnc_p369','hard'),
@@ -5841,8 +6066,7 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnc_p347','cnc_p399','hard'),
 ('cnc_p399','cnc_p400','hard'),
 ('cnc_p267','cnc_p400','hard'),
-('cnc_p400','cnc_p401','hard');
-INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
+('cnc_p400','cnc_p401','hard'),
 ('cnc_p399','cnc_p401','hard'),
 ('cnc_p401','cnc_p402','hard'),
 ('cnc_p393','cnc_p402','hard'),
@@ -5977,6 +6201,44 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnc_p491','cnc_p492','hard'),
 ('cnc_p492','cnc_p493','hard'),
 ('cnc_p489','cnc_p493','hard'),
+('COLLEGE_PHYSICS-MECH-001','COLLEGE_PHYSICS-MECH-002','hard'),
+('COLLEGE_PHYSICS-MECH-002','COLLEGE_PHYSICS-MECH-003','hard'),
+('COLLEGE_PHYSICS-MECH-002','COLLEGE_PHYSICS-MECH-004','hard'),
+('COLLEGE_PHYSICS-MECH-004','COLLEGE_PHYSICS-MECH-005','hard'),
+('COLLEGE_PHYSICS-MECH-002','COLLEGE_PHYSICS-MECH-006','hard'),
+('COLLEGE_PHYSICS-MECH-006','COLLEGE_PHYSICS-MECH-007','hard'),
+('COLLEGE_PHYSICS-MECH-002','COLLEGE_PHYSICS-MECH-008','hard'),
+('COLLEGE_PHYSICS-MECH-005','COLLEGE_PHYSICS-MECH-008','hard'),
+('COLLEGE_PHYSICS-THERM-009','COLLEGE_PHYSICS-THERM-010','hard'),
+('COLLEGE_PHYSICS-THERM-009','COLLEGE_PHYSICS-THERM-011','hard'),
+('COLLEGE_PHYSICS-THERM-011','COLLEGE_PHYSICS-THERM-012','hard'),
+('COLLEGE_PHYSICS-THERM-012','COLLEGE_PHYSICS-THERM-013','hard'),
+('COLLEGE_PHYSICS-THERM-010','COLLEGE_PHYSICS-THERM-014','hard'),
+('COLLEGE_PHYSICS-EM-015','COLLEGE_PHYSICS-EM-016','hard'),
+('COLLEGE_PHYSICS-EM-015','COLLEGE_PHYSICS-EM-017','hard'),
+('COLLEGE_PHYSICS-EM-016','COLLEGE_PHYSICS-EM-018','hard'),
+('COLLEGE_PHYSICS-EM-017','COLLEGE_PHYSICS-EM-018','hard'),
+('COLLEGE_PHYSICS-EM-018','COLLEGE_PHYSICS-EM-019','hard'),
+('COLLEGE_PHYSICS-EM-020','COLLEGE_PHYSICS-EM-021','hard'),
+('COLLEGE_PHYSICS-EM-020','COLLEGE_PHYSICS-EM-022','hard'),
+('COLLEGE_PHYSICS-EM-022','COLLEGE_PHYSICS-EM-023','hard'),
+('COLLEGE_PHYSICS-EM-021','COLLEGE_PHYSICS-EM-024','hard'),
+('COLLEGE_PHYSICS-EM-023','COLLEGE_PHYSICS-EM-024','hard'),
+('COLLEGE_PHYSICS-OPT-025','COLLEGE_PHYSICS-OPT-026','hard'),
+('COLLEGE_PHYSICS-OPT-025','COLLEGE_PHYSICS-OPT-027','hard'),
+('COLLEGE_PHYSICS-OPT-027','COLLEGE_PHYSICS-OPT-028','hard'),
+('COLLEGE_PHYSICS-WAVE-030','COLLEGE_PHYSICS-WAVE-031','hard'),
+('COLLEGE_PHYSICS-WAVE-030','COLLEGE_PHYSICS-WAVE-032','hard'),
+('COLLEGE_PHYSICS-WAVE-032','COLLEGE_PHYSICS-WAVE-033','hard'),
+('COLLEGE_PHYSICS-WAVE-032','COLLEGE_PHYSICS-WAVE-034','hard'),
+('COLLEGE_PHYSICS-WAVE-033','COLLEGE_PHYSICS-WAVE-034','hard'),
+('COLLEGE_PHYSICS-WAVE-032','COLLEGE_PHYSICS-WAVE-035','hard'),
+('COLLEGE_PHYSICS-MODERN-036','COLLEGE_PHYSICS-MODERN-037','hard'),
+('COLLEGE_PHYSICS-MODERN-036','COLLEGE_PHYSICS-MODERN-038','hard'),
+('COLLEGE_PHYSICS-MODERN-036','COLLEGE_PHYSICS-MODERN-039','hard'),
+('COLLEGE_PHYSICS-MODERN-037','COLLEGE_PHYSICS-MODERN-040','hard'),
+('COLLEGE_PHYSICS-METH-041','COLLEGE_PHYSICS-METH-045','hard'),
+('COLLEGE_PHYSICS-METH-042','COLLEGE_PHYSICS-METH-045','hard'),
 ('CS408-DS-001','CS408-DS-002','hard'),
 ('CS408-DS-001','CS408-DS-003','hard'),
 ('CS408-DS-001','CS408-DS-004','hard'),
@@ -6091,6 +6353,68 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('CS408-NET-010','CS408-NET-023','hard'),
 ('CS408-NET-011','CS408-NET-023','hard'),
 ('CS408-NET-001','CS408-NET-024','hard'),
+('DIGITAL_CIRCUIT-NUM-001','DIGITAL_CIRCUIT-NUM-002','hard'),
+('DIGITAL_CIRCUIT-NUM-001','DIGITAL_CIRCUIT-NUM-003','hard'),
+('DIGITAL_CIRCUIT-NUM-001','DIGITAL_CIRCUIT-NUM-004','hard'),
+('DIGITAL_CIRCUIT-NUM-001','DIGITAL_CIRCUIT-NUM-005','hard'),
+('DIGITAL_CIRCUIT-ALG-006','DIGITAL_CIRCUIT-ALG-007','hard'),
+('DIGITAL_CIRCUIT-ALG-006','DIGITAL_CIRCUIT-ALG-008','hard'),
+('DIGITAL_CIRCUIT-ALG-007','DIGITAL_CIRCUIT-ALG-008','hard'),
+('DIGITAL_CIRCUIT-ALG-006','DIGITAL_CIRCUIT-ALG-009','hard'),
+('DIGITAL_CIRCUIT-ALG-007','DIGITAL_CIRCUIT-ALG-009','hard'),
+('DIGITAL_CIRCUIT-ALG-008','DIGITAL_CIRCUIT-ALG-009','hard'),
+('DIGITAL_CIRCUIT-ALG-009','DIGITAL_CIRCUIT-ALG-010','hard'),
+('DIGITAL_CIRCUIT-ALG-008','DIGITAL_CIRCUIT-ALG-011','hard'),
+('DIGITAL_CIRCUIT-ALG-009','DIGITAL_CIRCUIT-ALG-011','hard'),
+('DIGITAL_CIRCUIT-ALG-010','DIGITAL_CIRCUIT-ALG-011','hard'),
+('DIGITAL_CIRCUIT-GATE-012','DIGITAL_CIRCUIT-GATE-013','hard'),
+('DIGITAL_CIRCUIT-GATE-012','DIGITAL_CIRCUIT-GATE-014','hard'),
+('DIGITAL_CIRCUIT-GATE-013','DIGITAL_CIRCUIT-GATE-014','hard'),
+('DIGITAL_CIRCUIT-GATE-014','DIGITAL_CIRCUIT-GATE-015','hard'),
+('DIGITAL_CIRCUIT-GATE-014','DIGITAL_CIRCUIT-GATE-016','hard'),
+('DIGITAL_CIRCUIT-GATE-015','DIGITAL_CIRCUIT-GATE-016','hard'),
+('DIGITAL_CIRCUIT-ALG-006','DIGITAL_CIRCUIT-COMB-017','hard'),
+('DIGITAL_CIRCUIT-ALG-008','DIGITAL_CIRCUIT-COMB-017','hard'),
+('DIGITAL_CIRCUIT-COMB-017','DIGITAL_CIRCUIT-COMB-018','hard'),
+('DIGITAL_CIRCUIT-COMB-018','DIGITAL_CIRCUIT-COMB-018','hard'),
+('DIGITAL_CIRCUIT-ALG-010','DIGITAL_CIRCUIT-COMB-018','hard'),
+('DIGITAL_CIRCUIT-COMB-018','DIGITAL_CIRCUIT-COMB-019','hard'),
+('DIGITAL_CIRCUIT-COMB-018','DIGITAL_CIRCUIT-COMB-020','hard'),
+('DIGITAL_CIRCUIT-COMB-018','DIGITAL_CIRCUIT-COMB-021','hard'),
+('DIGITAL_CIRCUIT-COMB-017','DIGITAL_CIRCUIT-COMB-022','hard'),
+('DIGITAL_CIRCUIT-COMB-017','DIGITAL_CIRCUIT-COMB-023','hard'),
+('DIGITAL_CIRCUIT-COMB-018','DIGITAL_CIRCUIT-COMB-023','hard'),
+('DIGITAL_CIRCUIT-COMB-019','DIGITAL_CIRCUIT-COMB-023','hard'),
+('DIGITAL_CIRCUIT-ALG-006','DIGITAL_CIRCUIT-FF-024','hard'),
+('DIGITAL_CIRCUIT-FF-024','DIGITAL_CIRCUIT-FF-025','hard'),
+('DIGITAL_CIRCUIT-FF-024','DIGITAL_CIRCUIT-FF-026','hard'),
+('DIGITAL_CIRCUIT-FF-025','DIGITAL_CIRCUIT-FF-027','hard'),
+('DIGITAL_CIRCUIT-FF-026','DIGITAL_CIRCUIT-FF-027','hard'),
+('DIGITAL_CIRCUIT-FF-024','DIGITAL_CIRCUIT-SEQ-028','hard'),
+('DIGITAL_CIRCUIT-FF-025','DIGITAL_CIRCUIT-SEQ-028','hard'),
+('DIGITAL_CIRCUIT-SEQ-028','DIGITAL_CIRCUIT-SEQ-029','hard'),
+('DIGITAL_CIRCUIT-SEQ-029','DIGITAL_CIRCUIT-SEQ-029','hard'),
+('DIGITAL_CIRCUIT-SEQ-029','DIGITAL_CIRCUIT-SEQ-030','hard'),
+('DIGITAL_CIRCUIT-SEQ-030','DIGITAL_CIRCUIT-SEQ-030','hard'),
+('DIGITAL_CIRCUIT-FF-026','DIGITAL_CIRCUIT-SEQ-031','hard'),
+('DIGITAL_CIRCUIT-SEQ-028','DIGITAL_CIRCUIT-SEQ-032','hard'),
+('DIGITAL_CIRCUIT-SEQ-029','DIGITAL_CIRCUIT-SEQ-032','hard'),
+('DIGITAL_CIRCUIT-SEQ-033','DIGITAL_CIRCUIT-SEQ-033','hard'),
+('DIGITAL_CIRCUIT-SEQ-032','DIGITAL_CIRCUIT-SEQ-034','hard'),
+('DIGITAL_CIRCUIT-SEQ-029','DIGITAL_CIRCUIT-SEQ-035','hard'),
+('DIGITAL_CIRCUIT-SEQ-030','DIGITAL_CIRCUIT-SEQ-035','hard'),
+('DIGITAL_CIRCUIT-FF-024','DIGITAL_CIRCUIT-PULSE-036','hard'),
+('DIGITAL_CIRCUIT-PULSE-036','DIGITAL_CIRCUIT-PULSE-037','hard'),
+('DIGITAL_CIRCUIT-PULSE-036','DIGITAL_CIRCUIT-PULSE-038','hard'),
+('DIGITAL_CIRCUIT-COMB-018','DIGITAL_CIRCUIT-MEM-039','hard'),
+('DIGITAL_CIRCUIT-MEM-039','DIGITAL_CIRCUIT-MEM-040','hard'),
+('DIGITAL_CIRCUIT-MEM-039','DIGITAL_CIRCUIT-MEM-041','hard'),
+('DIGITAL_CIRCUIT-MEM-040','DIGITAL_CIRCUIT-MEM-041','hard'),
+('DIGITAL_CIRCUIT-COMB-018','DIGITAL_CIRCUIT-MEM-042','hard'),
+('DIGITAL_CIRCUIT-ALG-006','DIGITAL_CIRCUIT-ADC-043','hard'),
+('DIGITAL_CIRCUIT-ADC-043','DIGITAL_CIRCUIT-ADC-044','hard'),
+('DIGITAL_CIRCUIT-ADC-043','DIGITAL_CIRCUIT-ADC-045','hard'),
+('DIGITAL_CIRCUIT-ADC-044','DIGITAL_CIRCUIT-ADC-045','hard'),
 ('cne_h001','cne_h002','hard'),
 ('cne_h002','cne_h003','hard'),
 ('cne_h003','cne_h004','hard'),
@@ -6191,7 +6515,8 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cne_h096','cne_h097','hard'),
 ('cne_h097','cne_h098','hard'),
 ('cne_h098','cne_h099','hard'),
-('cne_h099','cne_h100','hard'),
+('cne_h099','cne_h100','hard');
+INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cne_h100','cne_h101','hard'),
 ('cne_h101','cne_h102','hard'),
 ('cne_h102','cne_h103','hard'),
@@ -6342,8 +6667,7 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cne_h231','cne_h232','hard'),
 ('cne_h232','cne_h233','hard'),
 ('cne_h233','cne_h234','hard'),
-('cne_h234','cne_h235','hard');
-INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
+('cne_h234','cne_h235','hard'),
 ('cne_h235','cne_h236','hard'),
 ('cne_h236','cne_h237','hard'),
 ('cne_h237','cne_h238','hard'),
@@ -6692,7 +7016,8 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cne_j239','cne_j240','hard'),
 ('cne_j237','cne_j240','hard'),
 ('cne_j240','cne_j241','hard'),
-('cne_j241','cne_j242','hard'),
+('cne_j241','cne_j242','hard');
+INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cne_j188','cne_j242','hard'),
 ('cne_j242','cne_j243','hard'),
 ('cne_j004','cne_j243','hard'),
@@ -6843,8 +7168,7 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cne_p153','cne_p154','hard'),
 ('cne_p152','cne_p246','hard'),
 ('cne_p151','cne_p246','hard'),
-('cne_p246','cne_p247','hard');
-INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
+('cne_p246','cne_p247','hard'),
 ('cne_p154','cne_p247','hard'),
 ('cne_p152','cne_p199','hard'),
 ('cne_p199','cne_p229','hard'),
@@ -7193,7 +7517,8 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cng_h081','cng_h082','hard'),
 ('cng_h082','cng_h083','hard'),
 ('cng_h025','cng_h084','hard'),
-('cng_h075','cng_h084','hard'),
+('cng_h075','cng_h084','hard');
+INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cng_h083','cng_h084','hard'),
 ('cng_h084','cng_h085','hard'),
 ('cng_h085','cng_h086','hard'),
@@ -7344,8 +7669,7 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnh_h005','cnh_h006','hard'),
 ('cnh_h006','cnh_h007','hard'),
 ('cnh_h007','cnh_h008','hard'),
-('cnh_h008','cnh_h009','hard');
-INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
+('cnh_h008','cnh_h009','hard'),
 ('cnh_h009','cnh_h010','hard'),
 ('cnh_h009','cnh_h011','hard'),
 ('cnh_h010','cnh_h011','hard'),
@@ -7694,7 +8018,8 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnh_j097','cnh_j098','hard'),
 ('cnh_j095','cnh_j098','hard'),
 ('cnh_j098','cnh_j099','hard'),
-('cnh_j023','cnh_j099','hard'),
+('cnh_j023','cnh_j099','hard');
+INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnh_j099','cnh_j100','hard'),
 ('cnh_j100','cnh_j101','hard'),
 ('cnh_j101','cnh_j102','hard'),
@@ -7845,8 +8170,7 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnm_277','cnm_h063','hard'),
 ('cnm_h061','cnm_h064','hard'),
 ('cnm_h064','cnm_h065','hard'),
-('cnm_h065','cnm_h066','hard');
-INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
+('cnm_h065','cnm_h066','hard'),
 ('cnm_h066','cnm_h067','hard'),
 ('cnm_h066','cnm_h068','hard'),
 ('cnm_h066','cnm_h069','hard'),
@@ -8195,7 +8519,8 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnm_035','cnm_036','hard'),
 ('cnm_036','cnm_037','hard'),
 ('cnm_029','cnm_037','hard'),
-('cnm_036','cnm_038','hard'),
+('cnm_036','cnm_038','hard');
+INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnm_030','cnm_038','hard'),
 ('cnm_029','cnm_039','hard'),
 ('cnm_039','cnm_040','hard'),
@@ -8346,8 +8671,7 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnm_072','cnm_120','hard'),
 ('cnm_120','cnm_121','hard'),
 ('cnm_121','cnm_122','hard'),
-('cnm_111','cnm_122','hard');
-INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
+('cnm_111','cnm_122','hard'),
 ('cnm_121','cnm_123','hard'),
 ('cnm_122','cnm_123','hard'),
 ('cnm_121','cnm_124','hard'),
@@ -8696,7 +9020,8 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnm_286','cnm_287','hard'),
 ('cnm_287','cnm_289','hard'),
 ('cnm_288','cnm_289','hard'),
-('cnm_287','cnm_310','hard'),
+('cnm_287','cnm_310','hard');
+INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnm_287','cnm_311','hard'),
 ('cnm_285','cnm_313','hard'),
 ('cnm_105','cnm_313','hard'),
@@ -8847,8 +9172,7 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnm_p079','cnm_p227','hard'),
 ('cnm_p079','cnm_p080','hard'),
 ('cnm_p226','cnm_p080','hard'),
-('cnm_p042','cnm_p073','hard');
-INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
+('cnm_p042','cnm_p073','hard'),
 ('cnm_p034','cnm_p081','hard'),
 ('cnm_p039','cnm_p095','hard'),
 ('cnm_p023','cnm_p228','hard'),
@@ -9197,7 +9521,8 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnd_j013','cnd_j014','hard'),
 ('cnd_j014','cnd_j015','hard'),
 ('cnd_j016','cnd_j017','hard'),
-('cnd_j006','cnd_j021','hard'),
+('cnd_j006','cnd_j021','hard');
+INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnd_j021','cnd_j022','hard'),
 ('cnd_j023','cnd_j024','hard'),
 ('cnd_j025','cnd_j107','hard'),
@@ -9348,8 +9673,7 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnd_p052','cnd_p053','hard'),
 ('cnd_p041','cnd_p053','hard'),
 ('cnd_p053','cnd_p054','hard'),
-('cnd_p054','cnd_p055','hard');
-INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
+('cnd_p054','cnd_p055','hard'),
 ('cnd_p055','cnd_p056','hard'),
 ('cnd_p056','cnd_p057','hard'),
 ('cnd_p057','cnd_p058','hard'),
@@ -9698,7 +10022,8 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnp_h067','cnp_h084','hard'),
 ('cnp_h083','cnp_h085','hard'),
 ('cnp_h055','cnp_h085','hard'),
-('cnp_h084','cnp_h085','hard'),
+('cnp_h084','cnp_h085','hard');
+INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnp_h085','cnp_h086','hard'),
 ('cnp_h018','cnp_h086','hard'),
 ('cnp_h086','cnp_h087','hard'),
@@ -9849,8 +10174,7 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnp_h069','cnp_h142','hard'),
 ('cnp_h142','cnp_h143','hard'),
 ('cnp_h079','cnp_h143','hard'),
-('cnp_h144','cnp_h145','hard');
-INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
+('cnp_h144','cnp_h145','hard'),
 ('cnp_h144','cnp_h146','hard'),
 ('cnp_h070','cnp_h146','hard'),
 ('cnp_h144','cnp_h147','hard'),
@@ -10199,7 +10523,8 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnz_h093','cnz_h094','hard'),
 ('cnz_h094','cnz_h095','hard'),
 ('cnz_h090','cnz_h096','hard'),
-('cnz_h095','cnz_h096','hard'),
+('cnz_h095','cnz_h096','hard');
+INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnz_h096','cnz_h097','hard'),
 ('cnz_h096','cnz_h098','hard'),
 ('cnz_h097','cnz_h098','hard'),
@@ -10291,6 +10616,52 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnz_h151','cnz_h152','hard'),
 ('cnz_h142','cnz_h153','hard'),
 ('cnz_h152','cnz_h153','hard'),
+('PROGRAMMING-BASE-002','PROGRAMMING-BASE-003','hard'),
+('PROGRAMMING-BASE-002','PROGRAMMING-BASE-004','hard'),
+('PROGRAMMING-BASE-004','PROGRAMMING-BASE-005','hard'),
+('PROGRAMMING-BASE-004','PROGRAMMING-BASE-007','hard'),
+('PROGRAMMING-BASE-007','PROGRAMMING-BASE-008','hard'),
+('PROGRAMMING-BASE-008','PROGRAMMING-BASE-009','hard'),
+('PROGRAMMING-BASE-008','PROGRAMMING-BASE-010','hard'),
+('PROGRAMMING-BASE-009','PROGRAMMING-BASE-010','hard'),
+('PROGRAMMING-BASE-011','PROGRAMMING-BASE-012','hard'),
+('PROGRAMMING-BASE-011','PROGRAMMING-BASE-013','hard'),
+('PROGRAMMING-BASE-003','PROGRAMMING-BASE-014','hard'),
+('PROGRAMMING-BASE-012','PROGRAMMING-BASE-014','hard'),
+('PROGRAMMING-BASE-011','PROGRAMMING-BASE-015','hard'),
+('PROGRAMMING-BASE-016','PROGRAMMING-BASE-017','hard'),
+('PROGRAMMING-BASE-016','PROGRAMMING-BASE-018','hard'),
+('PROGRAMMING-BASE-018','PROGRAMMING-BASE-019','hard'),
+('PROGRAMMING-BASE-019','PROGRAMMING-BASE-020','hard'),
+('PROGRAMMING-BASE-002','PROGRAMMING-BASE-021','hard'),
+('PROGRAMMING-BASE-016','PROGRAMMING-BASE-022','hard'),
+('PROGRAMMING-BASE-021','PROGRAMMING-BASE-022','hard'),
+('PROGRAMMING-BASE-012','PROGRAMMING-BASE-023','hard'),
+('PROGRAMMING-BASE-021','PROGRAMMING-BASE-023','hard'),
+('PROGRAMMING-BASE-018','PROGRAMMING-BASE-024','hard'),
+('PROGRAMMING-BASE-021','PROGRAMMING-BASE-024','hard'),
+('PROGRAMMING-BASE-021','PROGRAMMING-BASE-025','hard'),
+('PROGRAMMING-BASE-022','PROGRAMMING-BASE-025','hard'),
+('PROGRAMMING-BASE-021','PROGRAMMING-BASE-026','hard'),
+('PROGRAMMING-BASE-023','PROGRAMMING-BASE-026','hard'),
+('PROGRAMMING-BASE-002','PROGRAMMING-BASE-027','hard'),
+('PROGRAMMING-BASE-027','PROGRAMMING-BASE-028','hard'),
+('PROGRAMMING-BASE-027','PROGRAMMING-BASE-029','hard'),
+('PROGRAMMING-BASE-015','PROGRAMMING-BASE-029','hard'),
+('PROGRAMMING-BASE-021','PROGRAMMING-BASE-030','hard'),
+('PROGRAMMING-BASE-027','PROGRAMMING-BASE-031','hard'),
+('PROGRAMMING-BASE-030','PROGRAMMING-BASE-031','hard'),
+('PROGRAMMING-BASE-006','PROGRAMMING-BASE-032','hard'),
+('PROGRAMMING-BASE-032','PROGRAMMING-BASE-033','hard'),
+('PROGRAMMING-BASE-006','PROGRAMMING-BASE-034','hard'),
+('PROGRAMMING-BASE-030','PROGRAMMING-BASE-034','hard'),
+('PROGRAMMING-BASE-032','PROGRAMMING-BASE-034','hard'),
+('PROGRAMMING-BASE-001','PROGRAMMING-BASE-035','hard'),
+('PROGRAMMING-BASE-026','PROGRAMMING-BASE-036','hard'),
+('PROGRAMMING-BASE-030','PROGRAMMING-BASE-036','hard'),
+('PROGRAMMING-BASE-035','PROGRAMMING-BASE-037','hard'),
+('PROGRAMMING-BASE-036','PROGRAMMING-BASE-037','hard'),
+('PROGRAMMING-BASE-037','PROGRAMMING-BASE-038','hard'),
 ('cns_p001','cns_p002','hard'),
 ('cns_p002','cns_p003','hard'),
 ('cns_p003','cns_p004','hard'),
@@ -10350,8 +10721,7 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cns_p057','cns_p223','hard'),
 ('cns_p223','cns_p061','hard'),
 ('cns_p041','cns_p061','hard'),
-('cns_p061','cns_p062','hard');
-INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
+('cns_p061','cns_p062','hard'),
 ('cns_p062','cns_p063','hard'),
 ('cns_p063','cns_p064','hard'),
 ('cns_p064','cns_p065','hard'),
@@ -10623,6 +10993,340 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cns_p259','cns_p260','hard');
 
 INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('ANALOG_CIRCUIT-0001','ANALOG_CIRCUIT-SEMI-001','【定义】PN 结与单向导电性：P 型与 N 型半导体接触形成 PN 结，扩散与漂移达到动态平衡形成内建电场；外加正向电压削弱势垒导通，反向电压加宽耗尽层截止，这就是单向导电性的来源。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0002','ANALOG_CIRCUIT-SEMI-001','【考核要点】PN 结与单向导电性：能说明 PN 结内建电场的形成过程。；能解释正偏导通、反偏截止的物理原因。；能说出 PN 结电容的两种成分。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0003','ANALOG_CIRCUIT-SEMI-001','【解题步骤】PN 结与单向导电性：第1步 能说明 PN 结内建电场的形成过程。；第2步 能解释正偏导通、反偏截止的物理原因。；第3步 能说出 PN 结电容的两种成分。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0004','ANALOG_CIRCUIT-SEMI-001','【例题】PN 结加反向电压时，为什么只有很小的反向饱和电流？
+【参考答案】反偏加宽耗尽层，多数载流子难以越过势垒，只有少子漂移形成的微小电流，且基本不随电压增大。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0005','ANALOG_CIRCUIT-SEMI-001','【易错根因】PN 结与单向导电性：常见错误是认为反向电流为零；实际存在少子漂移形成的反向饱和电流。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0006','ANALOG_CIRCUIT-SEMI-001','【知识定位】PN 结与单向导电性属于「半导体与器件」模块，是本课程的知识链起点。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0007','ANALOG_CIRCUIT-SEMI-002','【定义】二极管伏安特性与主要参数：二极管电流 i = I_S(e^{u/U_T} − 1)，U_T ≈ 26 mV（室温）；正向压降硅管约 0.6~0.7 V、锗管约 0.2~0.3 V，反向击穿前电流极小。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0008','ANALOG_CIRCUIT-SEMI-002','【关键关系】二极管伏安特性与主要参数：二极管电流 i = I_S(e^{u/U_T} − 1)，U_T ≈ 26 mV（室温）','formula','analog_circuit'),
+('ANALOG_CIRCUIT-0009','ANALOG_CIRCUIT-SEMI-002','【考核要点】二极管伏安特性与主要参数：能用指数式说明正向特性的非线性。；能区分硅管与锗管的正向导通压降。；能读懂最大整流电流、最高反向工作电压等参数。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0010','ANALOG_CIRCUIT-SEMI-002','【解题步骤】二极管伏安特性与主要参数：第1步 能用指数式说明正向特性的非线性。；第2步 能区分硅管与锗管的正向导通压降。；第3步 能读懂最大整流电流、最高反向工作电压等参数。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0011','ANALOG_CIRCUIT-SEMI-002','【例题】硅二极管正向电流 1 mA 时，正向压降大约是多少？
+【参考答案】约 0.6~0.7 V；工程上常用恒压模型近似。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0012','ANALOG_CIRCUIT-SEMI-002','【易错根因】二极管伏安特性与主要参数：常见错误是把二极管当作理想开关，忽略 0.7 V 正向压降导致的计算偏差。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0013','ANALOG_CIRCUIT-SEMI-002','【知识定位】二极管伏安特性与主要参数属于「半导体与器件」模块，学习前应先掌握：PN 结与单向导电性。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0014','ANALOG_CIRCUIT-SEMI-003','【定义】稳压二极管：稳压管工作在反向击穿区，击穿后电流大幅变化而端电压几乎不变；使用时必须串接限流电阻，且要满足 I_Zmin < I_Z < I_Zmax。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0015','ANALOG_CIRCUIT-SEMI-003','【考核要点】稳压二极管：能说明稳压管为什么必须串限流电阻。；能根据负载电流范围选择限流电阻。；能解释稳压管不能正向当稳压器使用。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0016','ANALOG_CIRCUIT-SEMI-003','【解题步骤】稳压二极管：第1步 能说明稳压管为什么必须串限流电阻。；第2步 能根据负载电流范围选择限流电阻。；第3步 能解释稳压管不能正向当稳压器使用。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0017','ANALOG_CIRCUIT-SEMI-003','【例题】稳压管与负载并联，输入电压升高时稳压过程如何发生？
+【参考答案】输出电压上升使稳压管电流增大，限流电阻压降增大，从而把输出电压拉回，实现稳压。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0018','ANALOG_CIRCUIT-SEMI-003','【易错根因】稳压二极管：常见错误是只考虑稳压值而忽略限流电阻，导致稳压管过流烧毁。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0019','ANALOG_CIRCUIT-SEMI-003','【知识定位】稳压二极管属于「半导体与器件」模块，学习前应先掌握：二极管伏安特性与主要参数。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0020','ANALOG_CIRCUIT-SEMI-004','【定义】双极型三极管的电流放大：三极管工作在放大区时满足 I_C = β I_B、I_E = (1+β) I_B；发射结正偏、集电结反偏是放大的外部条件，β 随温度与工作点变化。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0021','ANALOG_CIRCUIT-SEMI-004','【关键关系】双极型三极管的电流放大：三极管工作在放大区时满足 I_C = β I_B、I_E = (1+β) I_B','formula','analog_circuit'),
+('ANALOG_CIRCUIT-0022','ANALOG_CIRCUIT-SEMI-004','【考核要点】双极型三极管的电流放大：能判断三极管处于截止、放大还是饱和区。；能用 β 完成三个电极电流的换算。；能说明温度对 I_CBO 与 β 的影响。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0023','ANALOG_CIRCUIT-SEMI-004','【解题步骤】双极型三极管的电流放大：第1步 能判断三极管处于截止、放大还是饱和区。；第2步 能用 β 完成三个电极电流的换算。；第3步 能说明温度对 I_CBO 与 β 的影响。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0024','ANALOG_CIRCUIT-SEMI-004','【例题】测得 I_B = 20 μA、I_C = 2 mA，β 约为多少？
+【参考答案】β = 2 mA / 20 μA = 100。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0025','ANALOG_CIRCUIT-SEMI-004','【易错根因】双极型三极管的电流放大：常见错误是把饱和区也套用 I_C = βI_B；饱和时该式不再成立。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0026','ANALOG_CIRCUIT-SEMI-004','【知识定位】双极型三极管的电流放大属于「半导体与器件」模块，学习前应先掌握：PN 结与单向导电性。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0027','ANALOG_CIRCUIT-SEMI-005','【定义】场效应管：结型与绝缘栅型场效应管用栅源电压控制沟道电流，属于电压控制器件，输入电阻极高；耗尽型满足 I_D = I_DSS(1 − u_GS/U_P)²，增强型需 u_GS 超过开启电压才导通。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0028','ANALOG_CIRCUIT-SEMI-005','【关键关系】场效应管：耗尽型满足 I_D = I_DSS(1 − u_GS/U_P)²，增强型需 u_GS 超过开启电压才导通','formula','analog_circuit'),
+('ANALOG_CIRCUIT-0029','ANALOG_CIRCUIT-SEMI-005','【考核要点】场效应管：能区分耗尽型与增强型的转移特性。；能说明场效应管输入电阻高的原因。；能比较场效应管与三极管在噪声、温度稳定性上的差异。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0030','ANALOG_CIRCUIT-SEMI-005','【解题步骤】场效应管：第1步 能区分耗尽型与增强型的转移特性。；第2步 能说明场效应管输入电阻高的原因。；第3步 能比较场效应管与三极管在噪声、温度稳定性上的差异。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0031','ANALOG_CIRCUIT-SEMI-005','【例题】耗尽型 NMOS 的 u_GS = 0 时，漏极电流等于什么？
+【参考答案】等于 I_DSS（饱和漏极电流）。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0032','ANALOG_CIRCUIT-SEMI-005','【易错根因】场效应管：常见错误是把增强型的开启电压套用到耗尽型上，导致工作点判断错误。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0033','ANALOG_CIRCUIT-SEMI-005','【知识定位】场效应管属于「半导体与器件」模块，学习前应先掌握：PN 结与单向导电性。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0034','ANALOG_CIRCUIT-SEMI-006','【定义】温度对器件特性的影响：温度每升高 1 ℃，二极管正向压降约下降 2~2.5 mV，反向饱和电流约翻倍；三极管 I_CBO 与 β 随温度上升，是静态工作点漂移的主要原因。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0035','ANALOG_CIRCUIT-SEMI-006','【考核要点】温度对器件特性的影响：能定量估算温度引起的 U_BE 漂移。；能说明 I_CBO 随温度倍增对工作点的影响。；能举出抑制温漂的电路措施。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0036','ANALOG_CIRCUIT-SEMI-006','【解题步骤】温度对器件特性的影响：第1步 能定量估算温度引起的 U_BE 漂移。；第2步 能说明 I_CBO 随温度倍增对工作点的影响。；第3步 能举出抑制温漂的电路措施。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0037','ANALOG_CIRCUIT-SEMI-006','【例题】温度升高 30 ℃，二极管正向压降大约变化多少？
+【参考答案】约下降 60~75 mV。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0038','ANALOG_CIRCUIT-SEMI-006','【易错根因】温度对器件特性的影响：常见错误是只考虑 β 变化而忽略 U_BE 温漂，导致工作点估算偏差。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0039','ANALOG_CIRCUIT-SEMI-006','【知识定位】温度对器件特性的影响属于「半导体与器件」模块，学习前应先掌握：二极管伏安特性与主要参数、双极型三极管的电流放大。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0040','ANALOG_CIRCUIT-AMP-007','【定义】共射放大电路的组成与波形：共射放大电路由输入耦合电容、基极偏置、集电极电阻与输出耦合电容组成；输入信号叠加在静态工作点上，输出与输入反相，电压放大倍数可远大于 1。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0041','ANALOG_CIRCUIT-AMP-007','【考核要点】共射放大电路的组成与波形：能画出共射电路并标出各元件作用。；能说明耦合电容隔直通交的作用。；能从波形判断是否出现截止或饱和失真。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0042','ANALOG_CIRCUIT-AMP-007','【解题步骤】共射放大电路的组成与波形：第1步 能画出共射电路并标出各元件作用。；第2步 能说明耦合电容隔直通交的作用。；第3步 能从波形判断是否出现截止或饱和失真。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0043','ANALOG_CIRCUIT-AMP-007','【例题】输出波形出现顶部削平，是截止失真还是饱和失真？
+【参考答案】共射输出反相，顶部削平对应输入正半周使管子进入饱和，属饱和失真。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0044','ANALOG_CIRCUIT-AMP-007','【易错根因】共射放大电路的组成与波形：常见错误是不考虑反相关系，把饱和失真误判为截止失真。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0045','ANALOG_CIRCUIT-AMP-007','【知识定位】共射放大电路的组成与波形属于「基本放大电路」模块，学习前应先掌握：双极型三极管的电流放大。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0046','ANALOG_CIRCUIT-AMP-008','【定义】静态工作点的设置与稳定：静态工作点由偏置电路决定，Q 点过低易截止失真、过高易饱和失真；分压式偏置加发射极电阻 Re 引入直流负反馈，可稳定 Q 点。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0047','ANALOG_CIRCUIT-AMP-008','【考核要点】静态工作点的设置与稳定：能计算分压式偏置电路的 I_BQ、I_CQ、U_CEQ。；能说明 Re 对 Q 点稳定的作用。；能根据最大不失真输出要求选择 Q 点位置。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0048','ANALOG_CIRCUIT-AMP-008','【解题步骤】静态工作点的设置与稳定：第1步 能计算分压式偏置电路的 I_BQ、I_CQ、U_CEQ。；第2步 能说明 Re 对 Q 点稳定的作用。；第3步 能根据最大不失真输出要求选择 Q 点位置。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0049','ANALOG_CIRCUIT-AMP-008','【例题】分压式偏置电路中 Re 增大，静态集电极电流如何变化？
+【参考答案】Re 增大使 U_E 升高、U_BE 减小，I_CQ 减小，Q 点下移。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0050','ANALOG_CIRCUIT-AMP-008','【易错根因】静态工作点的设置与稳定：常见错误是忽略 Re 上的直流压降，直接用 U_CC 计算 U_CEQ。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0051','ANALOG_CIRCUIT-AMP-008','【知识定位】静态工作点的设置与稳定属于「基本放大电路」模块，学习前应先掌握：共射放大电路的组成与波形。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0052','ANALOG_CIRCUIT-AMP-009','【定义】微变等效电路与电压增益：小信号下把三极管线性化为 r_be = r_bb'' + (1+β)U_T/I_EQ，共射电压增益 A_u = −β R_L''/r_be，其中 R_L'' = R_C ∥ R_L。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0053','ANALOG_CIRCUIT-AMP-009','【关键关系】微变等效电路与电压增益：小信号下把三极管线性化为 r_be = r_bb'' + (1+β)U_T/I_EQ，共射电压增益 A_u = −β R_L''/r_be，其中 R_L'' = R_C ∥ R_L','formula','analog_circuit'),
+('ANALOG_CIRCUIT-0054','ANALOG_CIRCUIT-AMP-009','【考核要点】微变等效电路与电压增益：能画出微变等效电路并标出 r_be。；能由 Q 点电流计算 r_be。；能计算共射电路的电压增益并判断相位。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0055','ANALOG_CIRCUIT-AMP-009','【解题步骤】微变等效电路与电压增益：第1步 能画出微变等效电路并标出 r_be。；第2步 能由 Q 点电流计算 r_be。；第3步 能计算共射电路的电压增益并判断相位。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0056','ANALOG_CIRCUIT-AMP-009','【例题】I_EQ = 2 mA、β = 100、r_bb'' = 200 Ω 时，r_be 约为多少？
+【参考答案】r_be = 200 + 101×26 mV/2 mA ≈ 200 + 1313 ≈ 1.5 kΩ。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0057','ANALOG_CIRCUIT-AMP-009','【易错根因】微变等效电路与电压增益：常见错误是用 I_BQ 而不是 I_EQ 计算 r_be，导致增益偏大数倍。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0058','ANALOG_CIRCUIT-AMP-009','【知识定位】微变等效电路与电压增益属于「基本放大电路」模块，学习前应先掌握：静态工作点的设置与稳定。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0059','ANALOG_CIRCUIT-AMP-010','【定义】输入电阻与输出电阻：输入电阻 R_i 是从输入端看进去的等效电阻，共射约等于 R_B ∥ r_be；输出电阻 R_o 是从输出端看进去的等效电阻，共射约等于 R_C。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0060','ANALOG_CIRCUIT-AMP-010','【考核要点】输入电阻与输出电阻：能说明输入电阻对信号源的影响。；能说明输出电阻对带负载能力的影响。；能用外加电压法求输出电阻。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0061','ANALOG_CIRCUIT-AMP-010','【解题步骤】输入电阻与输出电阻：第1步 能说明输入电阻对信号源的影响。；第2步 能说明输出电阻对带负载能力的影响。；第3步 能用外加电压法求输出电阻。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0062','ANALOG_CIRCUIT-AMP-010','【例题】共射电路 R_C = 3 kΩ，其输出电阻约为多少？
+【参考答案】约 3 kΩ（忽略 r_ce）。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0063','ANALOG_CIRCUIT-AMP-010','【易错根因】输入电阻与输出电阻：常见错误是把负载电阻算进输出电阻；输出电阻是看进去的等效电阻，不含外接负载。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0064','ANALOG_CIRCUIT-AMP-010','【知识定位】输入电阻与输出电阻属于「基本放大电路」模块，学习前应先掌握：微变等效电路与电压增益。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0065','ANALOG_CIRCUIT-AMP-011','【定义】共集电极电路（射极跟随器）：共集电路从发射极输出，电压增益略小于 1 且同相，输入电阻高、输出电阻低，常用作缓冲级与输出级。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0066','ANALOG_CIRCUIT-AMP-011','【考核要点】共集电极电路（射极跟随器）：能说明射随器电压增益接近 1 的原因。；能计算射随器的输入、输出电阻。；能举出射随器在电路中的典型用法。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0067','ANALOG_CIRCUIT-AMP-011','【解题步骤】共集电极电路（射极跟随器）：第1步 能说明射随器电压增益接近 1 的原因。；第2步 能计算射随器的输入、输出电阻。；第3步 能举出射随器在电路中的典型用法。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0068','ANALOG_CIRCUIT-AMP-011','【例题】射极跟随器的电压增益为什么小于 1？
+【参考答案】因为发射极电阻上存在交流压降，输出略小于输入，增益 A_u = (1+β)R_E''/[...] 略小于 1。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0069','ANALOG_CIRCUIT-AMP-011','【易错根因】共集电极电路（射极跟随器）：常见错误是认为射随器有电压放大作用；它放大的是电流和功率。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0070','ANALOG_CIRCUIT-AMP-011','【知识定位】共集电极电路（射极跟随器）属于「基本放大电路」模块，学习前应先掌握：微变等效电路与电压增益。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0071','ANALOG_CIRCUIT-AMP-012','【定义】共基极电路：共基电路输入在发射极、输出在集电极，输入电阻低、输出电阻高、频带宽，电压增益与共射相当且同相，常用于高频与宽带放大。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0072','ANALOG_CIRCUIT-AMP-012','【考核要点】共基极电路：能说明共基电路输入电阻低的原因。；能比较共基与共射的频响差异。；能判断共基电路的相位关系。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0073','ANALOG_CIRCUIT-AMP-012','【解题步骤】共基极电路：第1步 能说明共基电路输入电阻低的原因。；第2步 能比较共基与共射的频响差异。；第3步 能判断共基电路的相位关系。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0074','ANALOG_CIRCUIT-AMP-012','【例题】共基电路的电压增益约为多少？
+【参考答案】A_u ≈ +βR_C/r_be，与共射同量级但同相。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0075','ANALOG_CIRCUIT-AMP-012','【易错根因】共基极电路：常见错误是把共基的输出相位也判为反相。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0076','ANALOG_CIRCUIT-AMP-012','【知识定位】共基极电路属于「基本放大电路」模块，学习前应先掌握：微变等效电路与电压增益。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0077','ANALOG_CIRCUIT-AMP-013','【定义】多级放大电路：多级放大总增益为各级增益之积（对数相加），输入电阻由第一级决定，输出电阻由末级决定；级间耦合有阻容、直接、变压器三种方式。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0078','ANALOG_CIRCUIT-AMP-013','【考核要点】多级放大电路：能计算两级放大的总电压增益。；能说明后级输入电阻对前级增益的影响。；能选择合适的级间耦合方式。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0079','ANALOG_CIRCUIT-AMP-013','【解题步骤】多级放大电路：第1步 能计算两级放大的总电压增益。；第2步 能说明后级输入电阻对前级增益的影响。；第3步 能选择合适的级间耦合方式。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0080','ANALOG_CIRCUIT-AMP-013','【例题】两级增益分别为 50 和 20，总增益为多少分贝？
+【参考答案】20lg(50×20) = 20lg1000 = 60 dB。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0081','ANALOG_CIRCUIT-AMP-013','【易错根因】多级放大电路：常见错误是把分贝直接相加成 70 dB；分贝相加对应倍数相乘，应为 60 dB。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0082','ANALOG_CIRCUIT-AMP-013','【知识定位】多级放大电路属于「基本放大电路」模块，学习前应先掌握：输入电阻与输出电阻、共基极电路。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0083','ANALOG_CIRCUIT-FREQ-014','【定义】频率响应与波特图：放大电路存在耦合电容形成的低频截频与结电容形成的高频截频，中频段增益最大；波特图用对数坐标表示幅频与相频特性，每级约贡献 −20 dB/十倍频。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0084','ANALOG_CIRCUIT-FREQ-014','【考核要点】频率响应与波特图：能在波特图上读出中频增益与上下限频率。；能说明耦合电容影响低频、结电容影响高频。；能计算单级电路的附加相移。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0085','ANALOG_CIRCUIT-FREQ-014','【解题步骤】频率响应与波特图：第1步 能在波特图上读出中频增益与上下限频率。；第2步 能说明耦合电容影响低频、结电容影响高频。；第3步 能计算单级电路的附加相移。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0086','ANALOG_CIRCUIT-FREQ-014','【例题】单级共射在 f = f_H 处的增益比中频下降多少？
+【参考答案】下降 3 dB，约为中频增益的 0.707 倍。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0087','ANALOG_CIRCUIT-FREQ-014','【易错根因】频率响应与波特图：常见错误是把上限频率处的相移当作 0°；实际约为 −45°。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0088','ANALOG_CIRCUIT-FREQ-014','【知识定位】频率响应与波特图属于「频率响应」模块，学习前应先掌握：微变等效电路与电压增益。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0089','ANALOG_CIRCUIT-FREQ-015','【定义】增益带宽积：运放与单级放大器的增益与带宽成反比，增益带宽积 GBW = A_u · f_H 近似为常数；负反馈降低增益的同时按比例扩展带宽。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0090','ANALOG_CIRCUIT-FREQ-015','【关键关系】增益带宽积：运放与单级放大器的增益与带宽成反比，增益带宽积 GBW = A_u · f_H 近似为常数','formula','analog_circuit'),
+('ANALOG_CIRCUIT-0091','ANALOG_CIRCUIT-FREQ-015','【考核要点】增益带宽积：能用 GBW 估算给定增益下的带宽。；能说明负反馈扩展带宽的机理。；能解释为什么高增益电路带宽窄。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0092','ANALOG_CIRCUIT-FREQ-015','【解题步骤】增益带宽积：第1步 能用 GBW 估算给定增益下的带宽。；第2步 能说明负反馈扩展带宽的机理。；第3步 能解释为什么高增益电路带宽窄。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0093','ANALOG_CIRCUIT-FREQ-015','【例题】GBW = 1 MHz，闭环增益为 10 时带宽约为多少？
+【参考答案】约 100 kHz。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0094','ANALOG_CIRCUIT-FREQ-015','【易错根因】增益带宽积：常见错误是把 GBW 当成可以任意提高的指标，忽略它与增益的乘积约束。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0095','ANALOG_CIRCUIT-FREQ-015','【知识定位】增益带宽积属于「频率响应」模块，学习前应先掌握：频率响应与波特图。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0096','ANALOG_CIRCUIT-FB-016','【定义】反馈的判别：反馈按极性分正、负反馈，按取样分电压、电流反馈，按比较分串联、并联反馈；瞬时极性法可判断正负，输出短路法可判断电压/电流。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0097','ANALOG_CIRCUIT-FB-016','【考核要点】反馈的判别：能用瞬时极性法判断反馈极性。；能用输出短路法判断电压反馈还是电流反馈。；能判断串联反馈与并联反馈。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0098','ANALOG_CIRCUIT-FB-016','【解题步骤】反馈的判别：第1步 能用瞬时极性法判断反馈极性。；第2步 能用输出短路法判断电压反馈还是电流反馈。；第3步 能判断串联反馈与并联反馈。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0099','ANALOG_CIRCUIT-FB-016','【例题】输出端短路后反馈信号消失，属于哪种反馈？
+【参考答案】电压反馈（取样于输出电压）。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0100','ANALOG_CIRCUIT-FB-016','【易错根因】反馈的判别：常见错误是只看反馈元件接在哪一端就下结论，不做短路法验证。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0101','ANALOG_CIRCUIT-FB-016','【知识定位】反馈的判别属于「负反馈」模块，学习前应先掌握：多级放大电路。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0102','ANALOG_CIRCUIT-FB-017','【定义】负反馈对放大性能的影响：负反馈使增益下降为 A/(1+AF)，但提高增益稳定性、扩展带宽、减小非线性失真、改变输入输出电阻；串联负反馈提高输入电阻，并联负反馈降低输入电阻。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0103','ANALOG_CIRCUIT-FB-017','【考核要点】负反馈对放大性能的影响：能计算引入反馈后的闭环增益。；能说明负反馈改善哪些性能、代价是什么。；能判断不同组态对输入输出电阻的影响。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0104','ANALOG_CIRCUIT-FB-017','【解题步骤】负反馈对放大性能的影响：第1步 能计算引入反馈后的闭环增益。；第2步 能说明负反馈改善哪些性能、代价是什么。；第3步 能判断不同组态对输入输出电阻的影响。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0105','ANALOG_CIRCUIT-FB-017','【例题】开环增益 1000、反馈系数 0.01 时，闭环增益约为多少？
+【参考答案】A_f = 1000/(1+10) ≈ 90.9。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0106','ANALOG_CIRCUIT-FB-017','【易错根因】负反馈对放大性能的影响：常见错误是忽略 1+AF 中的 1，直接用 1/F 计算小反馈量情形。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0107','ANALOG_CIRCUIT-FB-017','【知识定位】负反馈对放大性能的影响属于「负反馈」模块，学习前应先掌握：反馈的判别。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0108','ANALOG_CIRCUIT-FB-018','【定义】深度负反馈的近似计算：当 1+AF ≫ 1 时，闭环增益 A_f ≈ 1/F，只由反馈网络决定；此时可运用虚短虚断快速估算电压增益与输入输出电阻。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0109','ANALOG_CIRCUIT-FB-018','【关键关系】深度负反馈的近似计算：当 1+AF ≫ 1 时，闭环增益 A_f ≈ 1/F，只由反馈网络决定','formula','analog_circuit'),
+('ANALOG_CIRCUIT-0110','ANALOG_CIRCUIT-FB-018','【考核要点】深度负反馈的近似计算：能判断电路是否满足深度负反馈条件。；能用 1/F 快速估算闭环增益。；能说明深度负反馈下增益与器件参数无关的意义。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0111','ANALOG_CIRCUIT-FB-018','【解题步骤】深度负反馈的近似计算：第1步 能判断电路是否满足深度负反馈条件。；第2步 能用 1/F 快速估算闭环增益。；第3步 能说明深度负反馈下增益与器件参数无关的意义。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0112','ANALOG_CIRCUIT-FB-018','【例题】电压串联负反馈 F = 0.1，深度负反馈下闭环电压增益约为多少？
+【参考答案】A_uf ≈ 1/F = 10。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0113','ANALOG_CIRCUIT-FB-018','【易错根因】深度负反馈的近似计算：常见错误是在反馈很浅时仍用 1/F，导致误差过大。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0114','ANALOG_CIRCUIT-FB-018','【知识定位】深度负反馈的近似计算属于「负反馈」模块，学习前应先掌握：负反馈对放大性能的影响。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0115','ANALOG_CIRCUIT-FB-019','【定义】负反馈放大器的稳定性与自激：负反馈电路在附加相移达到 180° 时可能由负变正，若此时 |AF| ≥ 1 便自激振荡；工程上用相位裕度（≥45°）和增益裕度衡量稳定性。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0116','ANALOG_CIRCUIT-FB-019','【关键关系】负反馈放大器的稳定性与自激：负反馈电路在附加相移达到 180° 时可能由负变正，若此时 |AF| ≥ 1 便自激振荡','formula','analog_circuit'),
+('ANALOG_CIRCUIT-0117','ANALOG_CIRCUIT-FB-019','【考核要点】负反馈放大器的稳定性与自激：能说明自激振荡的幅度与相位条件。；能读懂波特图上的相位裕度。；能举出消振的常用措施。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0118','ANALOG_CIRCUIT-FB-019','【解题步骤】负反馈放大器的稳定性与自激：第1步 能说明自激振荡的幅度与相位条件。；第2步 能读懂波特图上的相位裕度。；第3步 能举出消振的常用措施。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0119','ANALOG_CIRCUIT-FB-019','【例题】相位裕度 45° 意味着什么？
+【参考答案】在增益为 0 dB 处，环路附加相移距 180° 还差 45°，系统稳定但瞬态有轻微过冲。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0120','ANALOG_CIRCUIT-FB-019','【易错根因】负反馈放大器的稳定性与自激：常见错误是只检查幅度条件而忽略相位条件，误判电路稳定。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0121','ANALOG_CIRCUIT-FB-019','【知识定位】负反馈放大器的稳定性与自激属于「负反馈」模块，学习前应先掌握：深度负反馈的近似计算。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0122','ANALOG_CIRCUIT-OP-020','【定义】理想运放与虚短虚断：理想运放开环增益无穷大、输入电阻无穷大、输出电阻为零、带宽无穷大；线性运用时由 A_od → ∞ 推出 u_+ = u_−（虚短）与 i_+ = i_− = 0（虚断）。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0123','ANALOG_CIRCUIT-OP-020','【关键关系】理想运放与虚短虚断：线性运用时由 A_od → ∞ 推出 u_+ = u_−（虚短）与 i_+ = i_− = 0（虚断）','formula','analog_circuit'),
+('ANALOG_CIRCUIT-0124','ANALOG_CIRCUIT-OP-020','【考核要点】理想运放与虚短虚断：能说明虚短虚断的适用条件。；能判断电路是否处于线性工作区。；能用虚短虚断列节点方程。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0125','ANALOG_CIRCUIT-OP-020','【解题步骤】理想运放与虚短虚断：第1步 能说明虚短虚断的适用条件。；第2步 能判断电路是否处于线性工作区。；第3步 能用虚短虚断列节点方程。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0126','ANALOG_CIRCUIT-OP-020','【例题】运放接成电压跟随器时，输出与输入是什么关系？
+【参考答案】u_o = u_i，虚短使 u_− = u_+ = u_i。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0127','ANALOG_CIRCUIT-OP-020','【易错根因】理想运放与虚短虚断：常见错误是在比较器（非线性区）中错误使用虚短。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0128','ANALOG_CIRCUIT-OP-020','【知识定位】理想运放与虚短虚断属于「集成运放」模块，学习前应先掌握：负反馈放大器的稳定性与自激。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0129','ANALOG_CIRCUIT-OP-021','【定义】反相与同相比例运算电路：反相比例电路 A_u = −R_f/R_1，输入电阻为 R_1；同相比例电路 A_u = 1 + R_f/R_1，输入电阻极高；两者都靠负反馈稳定闭环增益。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0130','ANALOG_CIRCUIT-OP-021','【关键关系】反相与同相比例运算电路：反相比例电路 A_u = −R_f/R_1，输入电阻为 R_1','formula','analog_circuit'),
+('ANALOG_CIRCUIT-0131','ANALOG_CIRCUIT-OP-021','【考核要点】反相与同相比例运算电路：能计算反相、同相比例的闭环增益。；能说明反相输入时虚地点的电位。；能比较两者的输入电阻差异。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0132','ANALOG_CIRCUIT-OP-021','【解题步骤】反相与同相比例运算电路：第1步 能计算反相、同相比例的闭环增益。；第2步 能说明反相输入时虚地点的电位。；第3步 能比较两者的输入电阻差异。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0133','ANALOG_CIRCUIT-OP-021','【例题】反相比例电路中 R_1 = 10 kΩ、R_f = 100 kΩ，增益是多少？
+【参考答案】A_u = −100k/10k = −10。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0134','ANALOG_CIRCUIT-OP-021','【易错根因】反相与同相比例运算电路：常见错误是把同相比例增益写成 R_f/R_1，漏掉 1+。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0135','ANALOG_CIRCUIT-OP-021','【知识定位】反相与同相比例运算电路属于「集成运放」模块，学习前应先掌握：理想运放与虚短虚断。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0136','ANALOG_CIRCUIT-OP-022','【定义】加减运算电路：反相加法器输出为各输入按 R_f/R_i 加权求和后取反；差分减法电路在电阻匹配时 u_o = (R_f/R_1)(u_2 − u_1)。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0137','ANALOG_CIRCUIT-OP-022','【关键关系】加减运算电路：差分减法电路在电阻匹配时 u_o = (R_f/R_1)(u_2 − u_1)','formula','analog_circuit'),
+('ANALOG_CIRCUIT-0138','ANALOG_CIRCUIT-OP-022','【考核要点】加减运算电路：能设计反相加法器实现给定加权求和。；能计算差分电路的共模抑制条件。；能说明电阻失配对共模抑制的影响。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0139','ANALOG_CIRCUIT-OP-022','【解题步骤】加减运算电路：第1步 能设计反相加法器实现给定加权求和。；第2步 能计算差分电路的共模抑制条件。；第3步 能说明电阻失配对共模抑制的影响。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0140','ANALOG_CIRCUIT-OP-022','【例题】反相加法器 R_f = 10 kΩ，两路输入电阻均为 10 kΩ，输出是什么？
+【参考答案】u_o = −(u_1 + u_2)。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0141','ANALOG_CIRCUIT-OP-022','【易错根因】加减运算电路：常见错误是忽略反相求和会取反，导致符号错误。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0142','ANALOG_CIRCUIT-OP-022','【知识定位】加减运算电路属于「集成运放」模块，学习前应先掌握：反相与同相比例运算电路。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0143','ANALOG_CIRCUIT-OP-023','【定义】积分与微分运算电路：积分电路 u_o = −(1/RC)∫u_i dt，微分电路 u_o = −RC du_i/dt；实际电路需加限幅与补偿，否则易饱和或自激。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0144','ANALOG_CIRCUIT-OP-023','【关键关系】积分与微分运算电路：积分电路 u_o = −(1/RC)∫u_i dt，微分电路 u_o = −RC du_i/dt','formula','analog_circuit'),
+('ANALOG_CIRCUIT-0145','ANALOG_CIRCUIT-OP-023','【考核要点】积分与微分运算电路：能写出积分、微分的输出表达式。；能说明积分电路为什么需要并反馈电阻。；能分析方波输入经积分后的输出波形。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0146','ANALOG_CIRCUIT-OP-023','【解题步骤】积分与微分运算电路：第1步 能写出积分、微分的输出表达式。；第2步 能说明积分电路为什么需要并反馈电阻。；第3步 能分析方波输入经积分后的输出波形。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0147','ANALOG_CIRCUIT-OP-023','【例题】方波输入理想积分电路，输出是什么波形？
+【参考答案】三角波。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0148','ANALOG_CIRCUIT-OP-023','【易错根因】积分与微分运算电路：常见错误是忽略积分电容的直流累积导致输出饱和。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0149','ANALOG_CIRCUIT-OP-023','【知识定位】积分与微分运算电路属于「集成运放」模块，学习前应先掌握：反相与同相比例运算电路。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0150','ANALOG_CIRCUIT-OP-024','【定义】电压比较器：比较器工作在非线性区，输出只有高、低两态；过零比较器以 u_+ 与 u_− 的大小翻转，滞回比较器通过正反馈设置上下门限以抗干扰。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0151','ANALOG_CIRCUIT-OP-024','【考核要点】电压比较器：能画出过零比较器的传输特性。；能计算滞回比较器的上下门限。；能说明滞回比较器抗干扰的原理。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0152','ANALOG_CIRCUIT-OP-024','【解题步骤】电压比较器：第1步 能画出过零比较器的传输特性。；第2步 能计算滞回比较器的上下门限。；第3步 能说明滞回比较器抗干扰的原理。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0153','ANALOG_CIRCUIT-OP-024','【例题】滞回比较器的上门限与下门限由什么决定？
+【参考答案】由输出高低电平与正反馈电阻分压决定。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0154','ANALOG_CIRCUIT-OP-024','【易错根因】电压比较器：常见错误是把比较器当运放做线性放大，导致输出停留在中间电平。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0155','ANALOG_CIRCUIT-OP-024','【知识定位】电压比较器属于「集成运放」模块，学习前应先掌握：理想运放与虚短虚断。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0156','ANALOG_CIRCUIT-OP-025','【定义】有源滤波电路：一阶有源低通截止频率 f_0 = 1/(2πRC)，通带外按 −20 dB/十倍频衰减；二阶 Sallen-Key 电路可做到 −40 dB/十倍频，Q 值决定通带平坦度。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0157','ANALOG_CIRCUIT-OP-025','【关键关系】有源滤波电路：一阶有源低通截止频率 f_0 = 1/(2πRC)，通带外按 −20 dB/十倍频衰减','formula','analog_circuit'),
+('ANALOG_CIRCUIT-0158','ANALOG_CIRCUIT-OP-025','【考核要点】有源滤波电路：能计算一阶低通的截止频率。；能说明二阶滤波比一阶陡峭的原因。；能识别低通、高通、带通结构。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0159','ANALOG_CIRCUIT-OP-025','【解题步骤】有源滤波电路：第1步 能计算一阶低通的截止频率。；第2步 能说明二阶滤波比一阶陡峭的原因。；第3步 能识别低通、高通、带通结构。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0160','ANALOG_CIRCUIT-OP-025','【例题】R = 10 kΩ、C = 10 nF 的一阶低通，截止频率约为多少？
+【参考答案】f_0 = 1/(2π×10k×10n) ≈ 1.6 kHz。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0161','ANALOG_CIRCUIT-OP-025','【易错根因】有源滤波电路：常见错误是把截止频率处的增益当成 0，实际是 −3 dB。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0162','ANALOG_CIRCUIT-OP-025','【知识定位】有源滤波电路属于「集成运放」模块，学习前应先掌握：反相与同相比例运算电路。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0163','ANALOG_CIRCUIT-OP-026','【定义】运放的非线性应用与限幅：利用二极管或稳压管在反馈支路中实现精密整流、限幅与死区电路；非线性环节使输出在特定区间改变斜率，可用于波形整形。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0164','ANALOG_CIRCUIT-OP-026','【考核要点】运放的非线性应用与限幅：能说明精密整流为何能克服二极管死区。；能画出限幅电路的传输特性。；能识别死区电路的作用。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0165','ANALOG_CIRCUIT-OP-026','【解题步骤】运放的非线性应用与限幅：第1步 能说明精密整流为何能克服二极管死区。；第2步 能画出限幅电路的传输特性。；第3步 能识别死区电路的作用。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0166','ANALOG_CIRCUIT-OP-026','【例题】精密半波整流电路中，二极管放在反馈支路里有什么好处？
+【参考答案】运放的高增益把二极管 0.7 V 死区压到 0.7/A_od，实现近似理想整流。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0167','ANALOG_CIRCUIT-OP-026','【易错根因】运放的非线性应用与限幅：常见错误是把普通二极管整流直接当精密整流，忽略小信号死区。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0168','ANALOG_CIRCUIT-OP-026','【知识定位】运放的非线性应用与限幅属于「集成运放」模块，学习前应先掌握：有源滤波电路。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0169','ANALOG_CIRCUIT-PWR-027','【定义】功率放大电路的工作状态：甲类导通角 360°、效率低（理论 50% 以下）；乙类导通角 180°、效率高（理论 78.5%）但有交越失真；甲乙类兼顾二者。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0170','ANALOG_CIRCUIT-PWR-027','【考核要点】功率放大电路的工作状态：能区分甲类、乙类、甲乙类的导通角。；能说明各类功放的效率与失真特点。；能解释交越失真的成因。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0171','ANALOG_CIRCUIT-PWR-027','【解题步骤】功率放大电路的工作状态：第1步 能区分甲类、乙类、甲乙类的导通角。；第2步 能说明各类功放的效率与失真特点。；第3步 能解释交越失真的成因。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0172','ANALOG_CIRCUIT-PWR-027','【例题】乙类互补功放的理想效率是多少？
+【参考答案】78.5%（π/4）。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0173','ANALOG_CIRCUIT-PWR-027','【易错根因】功率放大电路的工作状态：常见错误是把甲类功放的高保真等同于高效率。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0174','ANALOG_CIRCUIT-PWR-027','【知识定位】功率放大电路的工作状态属于「功率放大」模块，学习前应先掌握：共集电极电路（射极跟随器）。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0175','ANALOG_CIRCUIT-PWR-028','【定义】OCL 与 OTL 电路：OCL 采用双电源、输出无耦合电容，低频响应好；OTL 单电源、输出经大电容耦合，成本低但低频略差；两者都由互补对称管推挽输出。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0176','ANALOG_CIRCUIT-PWR-028','【考核要点】OCL 与 OTL 电路：能说明 OCL 与 OTL 的电源与耦合差异。；能计算 OCL 的最大输出功率。；能解释 OTL 输出电容的作用。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0177','ANALOG_CIRCUIT-PWR-028','【解题步骤】OCL 与 OTL 电路：第1步 能说明 OCL 与 OTL 的电源与耦合差异。；第2步 能计算 OCL 的最大输出功率。；第3步 能解释 OTL 输出电容的作用。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0178','ANALOG_CIRCUIT-PWR-028','【例题】OCL 电路 U_CC = 12 V、R_L = 8 Ω，最大输出功率约为多少？
+【参考答案】P_om ≈ U_CC²/(2R_L) = 144/16 = 9 W。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0179','ANALOG_CIRCUIT-PWR-028','【易错根因】OCL 与 OTL 电路：常见错误是用单管功耗公式计算推挽最大输出功率，漏掉 1/2 系数。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0180','ANALOG_CIRCUIT-PWR-028','【知识定位】OCL 与 OTL 电路属于「功率放大」模块，学习前应先掌握：功率放大电路的工作状态。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0181','ANALOG_CIRCUIT-PWR-029','【定义】交越失真及其消除：乙类功放在输入过零附近两管都截止，输出出现平顶，称交越失真；给两管加适当正向偏置（甲乙类）使静态电流不为零即可消除。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0182','ANALOG_CIRCUIT-PWR-029','【考核要点】交越失真及其消除：能从波形识别交越失真。；能说明偏置二极管/电阻消除失真的原理。；能分析偏置过大带来的静态功耗问题。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0183','ANALOG_CIRCUIT-PWR-029','【解题步骤】交越失真及其消除：第1步 能从波形识别交越失真。；第2步 能说明偏置二极管/电阻消除失真的原理。；第3步 能分析偏置过大带来的静态功耗问题。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0184','ANALOG_CIRCUIT-PWR-029','【例题】交越失真出现在输入信号的哪个区间？
+【参考答案】过零点附近。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0185','ANALOG_CIRCUIT-PWR-029','【易错根因】交越失真及其消除：常见错误是把交越失真误判为饱和失真去调工作点。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0186','ANALOG_CIRCUIT-PWR-029','【知识定位】交越失真及其消除属于「功率放大」模块，学习前应先掌握：OCL 与 OTL 电路。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0187','ANALOG_CIRCUIT-PWR-030','【定义】功放效率与功率计算：输出功率 P_o = U_om²/(2R_L)，电源提供功率 P_V = 2U_CC·I_om/π，效率 η = P_o/P_V；单管最大管耗约为最大输出功率的 0.2 倍。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0188','ANALOG_CIRCUIT-PWR-030','【关键关系】功放效率与功率计算：输出功率 P_o = U_om²/(2R_L)，电源提供功率 P_V = 2U_CC·I_om/π，效率 η = P_o/P_V','formula','analog_circuit'),
+('ANALOG_CIRCUIT-0189','ANALOG_CIRCUIT-PWR-030','【考核要点】功放效率与功率计算：能计算输出功率、电源功率与效率。；能估算功放管的最大管耗。；能按效率选择电源与散热方案。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0190','ANALOG_CIRCUIT-PWR-030','【解题步骤】功放效率与功率计算：第1步 能计算输出功率、电源功率与效率。；第2步 能估算功放管的最大管耗。；第3步 能按效率选择电源与散热方案。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0191','ANALOG_CIRCUIT-PWR-030','【例题】最大输出功率 9 W 的乙类功放，单管最大管耗约为多少？
+【参考答案】约 1.8 W（0.2 P_om）。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0192','ANALOG_CIRCUIT-PWR-030','【易错根因】功放效率与功率计算：常见错误是按最大输出时的管耗选管，忽略最大管耗出现在输出功率约为最大值 0.4 倍时。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0193','ANALOG_CIRCUIT-PWR-030','【知识定位】功放效率与功率计算属于「功率放大」模块，学习前应先掌握：OCL 与 OTL 电路。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0194','ANALOG_CIRCUIT-PWR-031','【定义】功放管的选择与散热：功放管需满足 P_CM > 最大管耗、U_(BR)CEO > 2U_CC、I_CM > 最大集电极电流；散热不良会使结温超过 150 ℃ 导致热击穿。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0195','ANALOG_CIRCUIT-PWR-031','【考核要点】功放管的选择与散热：能按三个极限参数选择功放管。；能说明结温、热阻与散热器的关系。；能解释二次击穿与安全工作区。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0196','ANALOG_CIRCUIT-PWR-031','【解题步骤】功放管的选择与散热：第1步 能按三个极限参数选择功放管。；第2步 能说明结温、热阻与散热器的关系。；第3步 能解释二次击穿与安全工作区。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0197','ANALOG_CIRCUIT-PWR-031','【例题】双电源 ±15 V 的 OCL，功放管耐压至少选多少？
+【参考答案】U_(BR)CEO > 30 V（2U_CC）。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0198','ANALOG_CIRCUIT-PWR-031','【易错根因】功放管的选择与散热：常见错误是只按电源电压选管，忽略推挽时单管承受 2U_CC。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0199','ANALOG_CIRCUIT-PWR-031','【知识定位】功放管的选择与散热属于「功率放大」模块，学习前应先掌握：功放效率与功率计算。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0200','ANALOG_CIRCUIT-PSU-032','【定义】整流电路：半波整流输出平均值 U_o ≈ 0.45U_2；桥式全波整流 U_o ≈ 0.9U_2，脉动频率为输入的两倍，二极管承受最大反向电压为 √2U_2。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0201','ANALOG_CIRCUIT-PSU-032','【关键关系】整流电路：半波整流输出平均值 U_o ≈ 0.45U_2','formula','analog_circuit'),
+('ANALOG_CIRCUIT-0202','ANALOG_CIRCUIT-PSU-032','【考核要点】整流电路：能计算半波与桥式整流的输出平均值。；能计算整流二极管的最大反向电压。；能说明桥式整流相对半波的优势。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0203','ANALOG_CIRCUIT-PSU-032','【解题步骤】整流电路：第1步 能计算半波与桥式整流的输出平均值。；第2步 能计算整流二极管的最大反向电压。；第3步 能说明桥式整流相对半波的优势。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0204','ANALOG_CIRCUIT-PSU-032','【例题】变压器副边有效值 20 V，桥式整流输出平均电压约为多少？
+【参考答案】0.9×20 = 18 V。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0205','ANALOG_CIRCUIT-PSU-032','【易错根因】整流电路：常见错误是把副边有效值直接当峰值代入耐压计算。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0206','ANALOG_CIRCUIT-PSU-032','【知识定位】整流电路属于「直流电源」模块，学习前应先掌握：二极管伏安特性与主要参数。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0207','ANALOG_CIRCUIT-PSU-033','【定义】电容滤波电路：电容滤波利用电容充放电减小脉动，输出平均电压升高到约 1.2U_2；滤波电容越大、负载越轻，输出越平稳，但整流管冲击电流增大。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0208','ANALOG_CIRCUIT-PSU-033','【考核要点】电容滤波电路：能估算电容滤波后的输出平均电压。；能说明负载电流对滤波效果的影响。；能计算滤波电容的选取范围。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0209','ANALOG_CIRCUIT-PSU-033','【解题步骤】电容滤波电路：第1步 能估算电容滤波后的输出平均电压。；第2步 能说明负载电流对滤波效果的影响。；第3步 能计算滤波电容的选取范围。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0210','ANALOG_CIRCUIT-PSU-033','【例题】桥式整流加电容滤波，输出平均电压约为副边有效值的多少倍？
+【参考答案】约 1.2 倍。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0211','ANALOG_CIRCUIT-PSU-033','【易错根因】电容滤波电路：常见错误是忽略滤波后电压升高，仍按 0.9U_2 选择后续器件耐压。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0212','ANALOG_CIRCUIT-PSU-033','【知识定位】电容滤波电路属于「直流电源」模块，学习前应先掌握：整流电路。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0213','ANALOG_CIRCUIT-PSU-034','【定义】稳压管稳压电路：稳压管与负载并联、串限流电阻构成最简单的稳压电路，输出等于稳压值；负载电流变化范围受稳压管最小、最大电流限制。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0214','ANALOG_CIRCUIT-PSU-034','【考核要点】稳压管稳压电路：能计算限流电阻的取值范围。；能说明输入电压波动时的稳压过程。；能判断负载过重时稳压失效的原因。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0215','ANALOG_CIRCUIT-PSU-034','【解题步骤】稳压管稳压电路：第1步 能计算限流电阻的取值范围。；第2步 能说明输入电压波动时的稳压过程。；第3步 能判断负载过重时稳压失效的原因。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0216','ANALOG_CIRCUIT-PSU-034','【例题】稳压管稳压电路适合大电流负载吗？
+【参考答案】不适合，负载电流大时限流电阻压降与功耗过大，效率低。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0217','ANALOG_CIRCUIT-PSU-034','【易错根因】稳压管稳压电路：常见错误是把它当作通用稳压方案用于安培级负载。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0218','ANALOG_CIRCUIT-PSU-034','【知识定位】稳压管稳压电路属于「直流电源」模块，学习前应先掌握：稳压二极管、电容滤波电路。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0219','ANALOG_CIRCUIT-PSU-035','【定义】串联型稳压电路：串联型稳压由调整管、基准电压、取样网络与比较放大组成，通过负反馈调节调整管压降稳定输出；输出 U_o = (1 + R_1/R_2)U_REF。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0220','ANALOG_CIRCUIT-PSU-035','【关键关系】串联型稳压电路：输出 U_o = (1 + R_1/R_2)U_REF','formula','analog_circuit'),
+('ANALOG_CIRCUIT-0221','ANALOG_CIRCUIT-PSU-035','【考核要点】串联型稳压电路：能画出串联稳压的四个组成部分。；能用负反馈解释稳压过程。；能计算取样网络决定的输出电压。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0222','ANALOG_CIRCUIT-PSU-035','【解题步骤】串联型稳压电路：第1步 能画出串联稳压的四个组成部分。；第2步 能用负反馈解释稳压过程。；第3步 能计算取样网络决定的输出电压。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0223','ANALOG_CIRCUIT-PSU-035','【例题】基准 2.5 V、R_1/R_2 = 3 时，输出电压约为多少？
+【参考答案】U_o = (1+3)×2.5 = 10 V。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0224','ANALOG_CIRCUIT-PSU-035','【易错根因】串联型稳压电路：常见错误是忽略调整管的最小压差，导致输入过低时失去稳压能力。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0225','ANALOG_CIRCUIT-PSU-035','【知识定位】串联型稳压电路属于「直流电源」模块，学习前应先掌握：稳压管稳压电路。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0226','ANALOG_CIRCUIT-PSU-036','【定义】三端集成稳压器：78xx 系列输出正电压、79xx 输出负电压，固定电压档位 5/9/12/15 V 等；输入输出压差一般需 ≥2~3 V，加散热片可扩展电流。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0227','ANALOG_CIRCUIT-PSU-036','【关键关系】三端集成稳压器：输入输出压差一般需 ≥2~3 V，加散热片可扩展电流','formula','analog_circuit'),
+('ANALOG_CIRCUIT-0228','ANALOG_CIRCUIT-PSU-036','【考核要点】三端集成稳压器：能正确连接 7805 的输入、输出与地。；能计算稳压器的功耗与散热需求。；能说明为何要在输入输出端加滤波电容。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0229','ANALOG_CIRCUIT-PSU-036','【解题步骤】三端集成稳压器：第1步 能正确连接 7805 的输入、输出与地。；第2步 能计算稳压器的功耗与散热需求。；第3步 能说明为何要在输入输出端加滤波电容。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0230','ANALOG_CIRCUIT-PSU-036','【例题】7805 输出 5 V、负载 500 mA，其自身功耗约为多少？
+【参考答案】P = (U_in − 5)×0.5 A，若输入 12 V 则约 3.5 W。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0231','ANALOG_CIRCUIT-PSU-036','【易错根因】三端集成稳压器：常见错误是输入电压过高导致稳压器功耗过大而热保护。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0232','ANALOG_CIRCUIT-PSU-036','【知识定位】三端集成稳压器属于「直流电源」模块，学习前应先掌握：串联型稳压电路。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0233','ANALOG_CIRCUIT-PSU-037','【定义】开关型稳压电源：开关电源让调整管工作在饱和与截止，效率可达 80%~95%；Buck 降压、Boost 升压、Buck-Boost 升降压，输出由占空比 D 决定。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0234','ANALOG_CIRCUIT-PSU-037','【考核要点】开关型稳压电源：能说明开关电源效率高的原因。；能写出 Buck 电路 U_o = D·U_in 的关系。；能解释开关噪声与 EMI 的来源。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0235','ANALOG_CIRCUIT-PSU-037','【解题步骤】开关型稳压电源：第1步 能说明开关电源效率高的原因。；第2步 能写出 Buck 电路 U_o = D·U_in 的关系。；第3步 能解释开关噪声与 EMI 的来源。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0236','ANALOG_CIRCUIT-PSU-037','【例题】Buck 电路输入 24 V、占空比 0.25，输出约为多少？
+【参考答案】6 V。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0237','ANALOG_CIRCUIT-PSU-037','【易错根因】开关型稳压电源：常见错误是把线性稳压的效率公式套用到开关电源上。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0238','ANALOG_CIRCUIT-PSU-037','【知识定位】开关型稳压电源属于「直流电源」模块，学习前应先掌握：串联型稳压电路。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0239','ANALOG_CIRCUIT-OSC-038','【定义】正弦波振荡的条件：振荡需同时满足幅度条件 |AF| = 1 与相位条件 φ_A + φ_F = 2nπ；起振时 |AF| 略大于 1，稳幅后回到 1。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0240','ANALOG_CIRCUIT-OSC-038','【关键关系】正弦波振荡的条件：振荡需同时满足幅度条件 |AF| = 1 与相位条件 φ_A + φ_F = 2nπ','formula','analog_circuit'),
+('ANALOG_CIRCUIT-0241','ANALOG_CIRCUIT-OSC-038','【考核要点】正弦波振荡的条件：能写出振荡的幅度与相位条件。；能判断电路能否起振。；能说明稳幅环节的作用。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0242','ANALOG_CIRCUIT-OSC-038','【解题步骤】正弦波振荡的条件：第1步 能写出振荡的幅度与相位条件。；第2步 能判断电路能否起振。；第3步 能说明稳幅环节的作用。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0243','ANALOG_CIRCUIT-OSC-038','【例题】振荡器的相位条件要求环路总相移为多少？
+【参考答案】360° 的整数倍。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0244','ANALOG_CIRCUIT-OSC-038','【易错根因】正弦波振荡的条件：常见错误是只满足幅度条件而忽略相位条件，电路不起振。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0245','ANALOG_CIRCUIT-OSC-038','【知识定位】正弦波振荡的条件属于「信号产生」模块，学习前应先掌握：深度负反馈的近似计算。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0246','ANALOG_CIRCUIT-OSC-039','【定义】RC 桥式正弦波振荡器：RC 串并联选频网络的谐振频率 f_0 = 1/(2πRC)，此时反馈系数 F = 1/3，故放大倍数需略大于 3；用热敏电阻或二极管稳幅。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0247','ANALOG_CIRCUIT-OSC-039','【关键关系】RC 桥式正弦波振荡器：RC 串并联选频网络的谐振频率 f_0 = 1/(2πRC)，此时反馈系数 F = 1/3，故放大倍数需略大于 3','formula','analog_circuit'),
+('ANALOG_CIRCUIT-0248','ANALOG_CIRCUIT-OSC-039','【考核要点】RC 桥式正弦波振荡器：能计算 RC 桥式的振荡频率。；能说明为何同相放大倍数要略大于 3。；能分析稳幅电路的工作原理。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0249','ANALOG_CIRCUIT-OSC-039','【解题步骤】RC 桥式正弦波振荡器：第1步 能计算 RC 桥式的振荡频率。；第2步 能说明为何同相放大倍数要略大于 3。；第3步 能分析稳幅电路的工作原理。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0250','ANALOG_CIRCUIT-OSC-039','【例题】R = 16 kΩ、C = 10 nF 时，振荡频率约为多少？
+【参考答案】f_0 = 1/(2π×16k×10n) ≈ 1 kHz。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0251','ANALOG_CIRCUIT-OSC-039','【易错根因】RC 桥式正弦波振荡器：常见错误是把放大倍数取为恰好 3，导致无法起振。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0252','ANALOG_CIRCUIT-OSC-039','【知识定位】RC 桥式正弦波振荡器属于「信号产生」模块，学习前应先掌握：正弦波振荡的条件。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0253','ANALOG_CIRCUIT-OSC-040','【定义】LC 正弦波振荡器：变压器反馈式、电感三点式、电容三点式（考毕兹）都靠 LC 并联谐振选频，f_0 = 1/(2π√(LC))；电容三点式频率稳定度更高。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0254','ANALOG_CIRCUIT-OSC-040','【关键关系】LC 正弦波振荡器：变压器反馈式、电感三点式、电容三点式（考毕兹）都靠 LC 并联谐振选频，f_0 = 1/(2π√(LC))','formula','analog_circuit'),
+('ANALOG_CIRCUIT-0255','ANALOG_CIRCUIT-OSC-040','【考核要点】LC 正弦波振荡器：能写出 LC 谐振频率公式。；能区分三种 LC 振荡的反馈方式。；能说明提高频率稳定度的措施。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0256','ANALOG_CIRCUIT-OSC-040','【解题步骤】LC 正弦波振荡器：第1步 能写出 LC 谐振频率公式。；第2步 能区分三种 LC 振荡的反馈方式。；第3步 能说明提高频率稳定度的措施。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0257','ANALOG_CIRCUIT-OSC-040','【例题】L = 100 μH、C = 100 pF 时，振荡频率约为多少？
+【参考答案】f_0 ≈ 1/(2π√(1e-4×1e-10)) ≈ 1.59 MHz。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0258','ANALOG_CIRCUIT-OSC-040','【易错根因】LC 正弦波振荡器：常见错误是忽略晶体管极间电容对高频振荡频率的影响。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0259','ANALOG_CIRCUIT-OSC-040','【知识定位】LC 正弦波振荡器属于「信号产生」模块，学习前应先掌握：正弦波振荡的条件。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0260','ANALOG_CIRCUIT-OSC-041','【定义】方波与三角波发生器：滞回比较器加 RC 积分可构成方波-三角波发生器：比较器输出经积分器变成三角波，三角波再反馈到比较器翻转，频率由 RC 与门限决定。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0261','ANALOG_CIRCUIT-OSC-041','【考核要点】方波与三角波发生器：能说明方波-三角波产生的闭环原理。；能调节频率与占空比。；能分析波形幅度与门限的关系。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0262','ANALOG_CIRCUIT-OSC-041','【解题步骤】方波与三角波发生器：第1步 能说明方波-三角波产生的闭环原理。；第2步 能调节频率与占空比。；第3步 能分析波形幅度与门限的关系。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0263','ANALOG_CIRCUIT-OSC-041','【例题】方波-三角波发生器中改变哪个元件可调频率？
+【参考答案】积分器的 R 或 C。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0264','ANALOG_CIRCUIT-OSC-041','【易错根因】方波与三角波发生器：常见错误是把比较器与积分器的位置接反，导致无法振荡。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0265','ANALOG_CIRCUIT-OSC-041','【知识定位】方波与三角波发生器属于「信号产生」模块，学习前应先掌握：电压比较器、积分与微分运算电路。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0266','ANALOG_CIRCUIT-OSC-042','【定义】波形变换电路：利用二极管的单向性与运放的非线性可实现限幅、钳位、精密整流；利用积分微分实现方波-三角波-正弦近似变换，利用比较器实现正弦-方波。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0267','ANALOG_CIRCUIT-OSC-042','【考核要点】波形变换电路：能设计把正弦波变为方波的电路。；能说明钳位电路改变直流电平的原理。；能解释波形变换中的失真来源。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0268','ANALOG_CIRCUIT-OSC-042','【解题步骤】波形变换电路：第1步 能设计把正弦波变为方波的电路。；第2步 能说明钳位电路改变直流电平的原理。；第3步 能解释波形变换中的失真来源。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0269','ANALOG_CIRCUIT-OSC-042','【例题】正弦波变方波最直接的方法是什么？
+【参考答案】过零比较器。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0270','ANALOG_CIRCUIT-OSC-042','【易错根因】波形变换电路：常见错误是用普通放大器做波形变换，忽略其线性区限制。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0271','ANALOG_CIRCUIT-OSC-042','【知识定位】波形变换电路属于「信号产生」模块，学习前应先掌握：电压比较器、运放的非线性应用与限幅。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0272','ANALOG_CIRCUIT-MODEL-043','【定义】器件模型与非线性分析：工程分析常在理想模型、恒压模型、小信号模型之间切换：大信号用分段线性，小信号用微变等效，精度要求高时用 SPICE 模型。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0273','ANALOG_CIRCUIT-MODEL-043','【考核要点】器件模型与非线性分析：能根据问题选择合适的器件模型。；能说明小信号模型的适用范围。；能解释模型精度与计算量的权衡。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0274','ANALOG_CIRCUIT-MODEL-043','【解题步骤】器件模型与非线性分析：第1步 能根据问题选择合适的器件模型。；第2步 能说明小信号模型的适用范围。；第3步 能解释模型精度与计算量的权衡。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0275','ANALOG_CIRCUIT-MODEL-043','【例题】分析静态工作点时为什么不能直接用微变等效电路？
+【参考答案】微变等效只描述工作点附近的线性关系，Q 点本身需用非线性直流通路求解。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0276','ANALOG_CIRCUIT-MODEL-043','【易错根因】器件模型与非线性分析：常见错误是在大信号场合套用小信号模型，导致失真分析失效。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0277','ANALOG_CIRCUIT-MODEL-043','【知识定位】器件模型与非线性分析属于「器件模型与仿真」模块，学习前应先掌握：微变等效电路与电压增益。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0278','ANALOG_CIRCUIT-MODEL-044','【定义】仿真收敛与工程调试：SPICE 仿真不收敛常见原因有浮空节点、理想电压源环路、模型参数越界；可加收敛辅助电阻、设置初值、改用瞬态分析。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0279','ANALOG_CIRCUIT-MODEL-044','【考核要点】仿真收敛与工程调试：能排查浮空节点导致的仿真失败。；能说明直流工作点分析与瞬态分析的区别。；能用实测波形反向验证仿真结果。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0280','ANALOG_CIRCUIT-MODEL-044','【解题步骤】仿真收敛与工程调试：第1步 能排查浮空节点导致的仿真失败。；第2步 能说明直流工作点分析与瞬态分析的区别。；第3步 能用实测波形反向验证仿真结果。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0281','ANALOG_CIRCUIT-MODEL-044','【例题】仿真报「节点无直流通路」通常是什么原因？
+【参考答案】存在浮空节点或电容隔断了直流通路。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0282','ANALOG_CIRCUIT-MODEL-044','【易错根因】仿真收敛与工程调试：常见错误是盲目调小步长，忽略电路拓扑本身缺少直流通路。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0283','ANALOG_CIRCUIT-MODEL-044','【知识定位】仿真收敛与工程调试属于「器件模型与仿真」模块，学习前应先掌握：器件模型与非线性分析。','context','analog_circuit'),
+('ANALOG_CIRCUIT-0284','ANALOG_CIRCUIT-MODEL-045','【定义】综合：模拟电路设计流程：工程上按「指标分解 → 选拓扑 → 定工作点 → 小信号核算 → 频响与稳定性 → 版图与实测」推进；每步都要留裕量，实测与仿真偏差需回溯模型。','definition','analog_circuit'),
+('ANALOG_CIRCUIT-0285','ANALOG_CIRCUIT-MODEL-045','【考核要点】综合：模拟电路设计流程：能把给定指标分解到各级电路。；能判断设计瓶颈在增益、带宽还是功耗。；能写出设计验证的检查清单。','criteria','analog_circuit'),
+('ANALOG_CIRCUIT-0286','ANALOG_CIRCUIT-MODEL-045','【解题步骤】综合：模拟电路设计流程：第1步 能把给定指标分解到各级电路。；第2步 能判断设计瓶颈在增益、带宽还是功耗。；第3步 能写出设计验证的检查清单。','method','analog_circuit'),
+('ANALOG_CIRCUIT-0287','ANALOG_CIRCUIT-MODEL-045','【例题】设计一个增益 100、带宽 100 kHz 的放大器，第一步做什么？
+【参考答案】先按 GBW 选器件，GBW 至少需 10 MHz，再分解级数与反馈。','example','analog_circuit'),
+('ANALOG_CIRCUIT-0288','ANALOG_CIRCUIT-MODEL-045','【易错根因】综合：模拟电路设计流程：常见错误是先搭电路再补指标，导致后期无法收敛到目标。','pitfall','analog_circuit'),
+('ANALOG_CIRCUIT-0289','ANALOG_CIRCUIT-MODEL-045','【知识定位】综合：模拟电路设计流程属于「器件模型与仿真」模块，学习前应先掌握：频率响应与波特图、负反馈对放大性能的影响、功放效率与功率计算。','context','analog_circuit'),
 ('BIOLOGY_HIGH-0001','cnb_h001','细胞学说及其建立过程：细胞学说由施莱登和施旺建立，魏尔肖作了重要补充，要点是：一切动植物都由细胞发育而来，并由细胞和细胞产物构成；细胞是相对独立的单位；新细胞由老细胞分裂产生。它说明动物和植物在结构上有统一性，为生物进化论的提出奠定了基础。','definition','biology_high'),
 ('BIOLOGY_HIGH-0002','cnb_h001','细胞学说及其建立过程的掌握标准：能说出细胞学说的主要内容和建立者；能说明细胞学说揭示的是什么，并指出它没有涉及的内容','criteria','biology_high'),
 ('BIOLOGY_HIGH-0003','cnb_h001','细胞学说及其建立过程属于分子与细胞模块，位于「必修一 第一章 走近细胞 1.1」，是本知识链的入门起点。','context','biology_high'),
@@ -10833,7 +11537,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('BIOLOGY_HIGH-0208','cnb_h042','基因在染色体上属于遗传与进化模块，位于「必修二 第二章 基因和染色体的关系 2.2」。学习前建议先掌握：分离定律的解释与验证、减数分裂的过程、配子的形成与受精作用；再进入基因在染色体上的典型题型。','context','biology_high'),
 ('BIOLOGY_HIGH-0209','cnb_h042','基因在染色体上的掌握路径：1. 能说出萨顿的假说及依据，以及摩尔根的实验证据；2. 能用染色体的行为解释孟德尔遗传规律，并说明基因与染色体的关系','method','biology_high'),
 ('BIOLOGY_HIGH-0210','cnb_h042','基因在染色体上的易错点自检：对照掌握标准逐条核对——能说出萨顿的假说及依据，以及摩尔根的实验证据；能用染色体的行为解释孟德尔遗传规律，并说明基因与染色体的关系。任一条不成立，先回到定义与前置知识，再做题。','pitfall','biology_high'),
-('BIOLOGY_HIGH-0211','cnb_h043','伴性遗传：性染色体上的基因，其遗传总是与性别相关联，称为伴性遗传。伴 X 染色体隐性遗传病（如红绿色盲、血友病）的特点是男性患者多于女性患者，男性患者的致病基因只来自母亲并传给女儿（交叉遗传）；伴 X 染色体显性遗传病（如抗维生素 D 佝偻病）女性患者多于男性。鸟类的性别决定为 ZW 型，雌性是 ZW，雄性是 ZZ。','definition','biology_high'),
+('BIOLOGY_HIGH-0211','cnb_h043','伴性遗传：性染色体上的基因，其遗传总是与性别相关联，称为伴性遗传。伴 X 染色体隐性遗传病（如红绿色盲、血友病）的特点是男性患者多于女性患者，男性患者的致病基因只来自母亲并传给女儿（交叉遗传）；伴 X 染色体显性遗传病（如抗维生素 D 佝偻病）女性患者多于男性。鸟类的性别决定为 ZW 型，雌性是 ZW，雄性是 ZZ。','definition','biology_high');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('BIOLOGY_HIGH-0212','cnb_h043','伴性遗传的掌握标准：能说出伴 X 隐性、伴 X 显性遗传的特点；能写出相关基因型并计算后代的患病概率','criteria','biology_high'),
 ('BIOLOGY_HIGH-0213','cnb_h043','伴性遗传属于遗传与进化模块，位于「必修二 第二章 基因和染色体的关系 2.3」。学习前建议先掌握：基因在染色体上；再进入伴性遗传的典型题型。','context','biology_high'),
 ('BIOLOGY_HIGH-0214','cnb_h043','伴性遗传的掌握路径：1. 能说出伴 X 隐性、伴 X 显性遗传的特点；2. 能写出相关基因型并计算后代的患病概率','method','biology_high'),
@@ -11122,8 +11827,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('BIOLOGY_HIGH-0497','cnb_h100','群落的主要类型的掌握标准：能说出荒漠、草原、森林群落的环境特点与代表性生物；能用适应特征判断生物所属的群落类型','criteria','biology_high'),
 ('BIOLOGY_HIGH-0498','cnb_h100','群落的主要类型属于生物与环境模块，位于「选必二 第二章 群落及其演替 2.2」。学习前建议先掌握：群落的空间结构与季节性、群落的生态位；再进入群落的主要类型的典型题型。','context','biology_high'),
 ('BIOLOGY_HIGH-0499','cnb_h100','群落的主要类型的掌握路径：1. 能说出荒漠、草原、森林群落的环境特点与代表性生物；2. 能用适应特征判断生物所属的群落类型','method','biology_high'),
-('BIOLOGY_HIGH-0500','cnb_h100','群落的主要类型的易错点自检：对照掌握标准逐条核对——能说出荒漠、草原、森林群落的环境特点与代表性生物；能用适应特征判断生物所属的群落类型。任一条不成立，先回到定义与前置知识，再做题。','pitfall','biology_high');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('BIOLOGY_HIGH-0500','cnb_h100','群落的主要类型的易错点自检：对照掌握标准逐条核对——能说出荒漠、草原、森林群落的环境特点与代表性生物；能用适应特征判断生物所属的群落类型。任一条不成立，先回到定义与前置知识，再做题。','pitfall','biology_high'),
 ('BIOLOGY_HIGH-0501','cnb_h101','群落的演替：群落演替是随着时间推移，一个群落被另一个群落代替的过程。初生演替发生在从来没有被植被覆盖或植被被彻底消灭的地方，如裸岩、沙丘，依次经地衣、苔藓、草本、灌木、森林阶段；次生演替发生在原有植被不存在但土壤条件基本保留、甚至保留种子或繁殖体的地方，如弃耕农田，速度较快。演替中物种丰富度增加、结构趋于复杂，人类活动常改变演替的速度和方向。','definition','biology_high'),
 ('BIOLOGY_HIGH-0502','cnb_h101','群落的演替的掌握标准：能区分初生演替与次生演替并说出典型阶段；能分析演替的趋势及人类活动的影响','criteria','biology_high'),
 ('BIOLOGY_HIGH-0503','cnb_h101','群落的演替属于生物与环境模块，位于「选必二 第二章 群落及其演替 2.3」。学习前建议先掌握：群落的空间结构与季节性、群落的主要类型；再进入群落的演替的典型题型。','context','biology_high'),
@@ -11334,7 +12038,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('BIOLOGY_HIGH-0708','cnb_h009','「氨基酸与蛋白质的形成」典型题（basic）：组成蛋白质的氨基酸，共同的结构特点是？ 参考答案：C。解析：不同氨基酸的区别在于 R 基，共同点是至少有一个氨基和一个羧基连在同一个碳原子上。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('BIOLOGY_HIGH-0709','cnb_h009','「氨基酸与蛋白质的形成」典型题（standard）：100 个氨基酸脱水缩合形成 3 条肽链，形成的肽键数是多少？ 参考答案：97。解析：肽键数 = 氨基酸数 - 肽链数 = 100 - 3 = 97。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('BIOLOGY_HIGH-0710','cnb_h009','「氨基酸与蛋白质的形成」典型题（challenge）：某蛋白质由 2 条肽链、共 150 个氨基酸构成，氨基酸的平均相对分子质量为 128，水的相对分子质量为 18，不考虑其他化学键，该蛋白质的相对分子质量是多少？ 参考答案：16536。解析：脱去的水分子数为 150 - 2 = 148。相对分子质量 = 150×128 - 148×18 = 19200 - 2664 = 16536。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('BIOLOGY_HIGH-0711','cnb_h009','「氨基酸与蛋白质的形成」课标要求（分子与细胞）：蛋白质和核酸是以碳链为骨架形成的生物大分子，蛋白质由氨基酸脱水缩合而成并承担多种生命活动，核酸储存和传递遗传信息。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
+('BIOLOGY_HIGH-0711','cnb_h009','「氨基酸与蛋白质的形成」课标要求（分子与细胞）：蛋白质和核酸是以碳链为骨架形成的生物大分子，蛋白质由氨基酸脱水缩合而成并承担多种生命活动，核酸储存和传递遗传信息。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('BIOLOGY_HIGH-0712','cnb_h010','「蛋白质的结构多样性与功能」典型题（basic）：下列不属于蛋白质结构多样性原因的是？ 参考答案：D。解析：各种蛋白质中的肽键都是 -CO-NH-，连接方式相同。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('BIOLOGY_HIGH-0713','cnb_h010','「蛋白质的结构多样性与功能」典型题（standard）：煮熟的鸡蛋清中的蛋白质已变性，把它研碎后加入双缩脲试剂，结果是？ 参考答案：B。解析：变性不破坏肽键，变性的蛋白质仍能与双缩脲试剂发生紫色反应。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('BIOLOGY_HIGH-0714','cnb_h010','「蛋白质的结构多样性与功能」典型题（challenge）：镰状细胞贫血患者的血红蛋白中，有一个谷氨酸被缬氨酸替换，导致红细胞变形。这一实例说明？ 参考答案：C。解析：只替换了一个氨基酸，肽键数和氨基酸数不变，但空间结构和功能发生了改变。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -11623,8 +12328,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('BIOLOGY_HIGH-0997','cnb_h080','「神经调节与体液调节的关系」课标要求（稳态与调节）：体温、水盐等稳态的维持依靠神经调节和体液调节的协调配合，两种调节方式在作用途径、速度和范围上各有特点。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('BIOLOGY_HIGH-0998','cnb_h081','「免疫系统的组成和功能」典型题（basic）：下列属于免疫活性物质的是？ 参考答案：C。解析：免疫活性物质包括抗体、细胞因子和溶菌酶；巨噬细胞、B 淋巴细胞是免疫细胞，骨髓是免疫器官。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('BIOLOGY_HIGH-0999','cnb_h081','「免疫系统的组成和功能」典型题（standard）：下列免疫活动，属于非特异性免疫的是？ 参考答案：A。解析：溶菌酶对多种病原体都有杀灭作用，不针对特定抗原，属于非特异性免疫；其余三项都针对特定抗原。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('BIOLOGY_HIGH-1000','cnb_h081','「免疫系统的组成和功能」典型题（challenge）：关于免疫系统三大功能，下列对应关系正确的是？ 参考答案：B。解析：免疫防御抵抗外来病原体，免疫自稳清除衰老、损伤的自身细胞，免疫监视识别并清除突变细胞（如癌变细胞）。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('BIOLOGY_HIGH-1000','cnb_h081','「免疫系统的组成和功能」典型题（challenge）：关于免疫系统三大功能，下列对应关系正确的是？ 参考答案：B。解析：免疫防御抵抗外来病原体，免疫自稳清除衰老、损伤的自身细胞，免疫监视识别并清除突变细胞（如癌变细胞）。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('BIOLOGY_HIGH-1001','cnb_h081','「免疫系统的组成和功能」课标要求（稳态与调节）：免疫系统由免疫器官、免疫细胞和免疫活性物质组成，具有防御、自稳和监视功能；体液免疫和细胞免疫共同构成特异性免疫。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('BIOLOGY_HIGH-1002','cnb_h082','「体液免疫」典型题（basic）：在体液免疫中，能够产生并分泌抗体的细胞是？ 参考答案：D。解析：浆细胞由 B 细胞或记忆 B 细胞增殖分化而来，专门合成并分泌抗体。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('BIOLOGY_HIGH-1003','cnb_h082','「体液免疫」典型题（standard）：关于浆细胞，下列叙述正确的是？ 参考答案：B。解析：浆细胞不识别抗原，只负责分泌抗体；抗体与抗原结合，不直接裂解靶细胞。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -11835,7 +12539,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('BIOLOGY_HIGH-1208','cnb_h133','「转基因产品的安全性」典型题（standard）：转基因抗除草剂作物的花粉可能传播到近缘野生植物，使其获得抗除草剂基因。这种现象称为？ 参考答案：A。解析：基因漂移指基因通过花粉等在不同种群间转移，可能带来生物安全和环境安全方面的风险。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('BIOLOGY_HIGH-1209','cnb_h133','「转基因产品的安全性」典型题（challenge）：对于转基因技术，下列态度较为科学合理的是？ 参考答案：B。解析：科学评价需要证据支持，既不盲目否定，也不放松监管。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('BIOLOGY_HIGH-1210','cnb_h133','「转基因产品的安全性」课标要求（生物技术与工程）：转基因产品的安全性、生殖性克隆人和生物武器等问题引发社会关注，需要依据科学事实和伦理原则作出理性评价。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
-('BIOLOGY_HIGH-1211','cnb_h134','「关注生殖性克隆人」典型题（basic）：生殖性克隆的目的是？ 参考答案：D。解析：生殖性克隆就是通过克隆产生完整的个体。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('BIOLOGY_HIGH-1211','cnb_h134','「关注生殖性克隆人」典型题（basic）：生殖性克隆的目的是？ 参考答案：D。解析：生殖性克隆就是通过克隆产生完整的个体。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('BIOLOGY_HIGH-1212','cnb_h134','「关注生殖性克隆人」典型题（standard）：下列做法中，属于治疗性克隆的是？ 参考答案：B。解析：治疗性克隆的目标是获得可用于治疗的细胞、组织或器官，不产生完整个体。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('BIOLOGY_HIGH-1213','cnb_h134','「关注生殖性克隆人」典型题（challenge）：下列各项中，属于反对生殖性克隆人理由的是？ 参考答案：C。解析：目前克隆技术成功率低、克隆动物常有健康缺陷，加上伦理和家庭关系方面的冲击，所以我国禁止生殖性克隆人。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('BIOLOGY_HIGH-1214','cnb_h134','「关注生殖性克隆人」课标要求（生物技术与工程）：转基因产品的安全性、生殖性克隆人和生物武器等问题引发社会关注，需要依据科学事实和伦理原则作出理性评价。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
@@ -12124,8 +12829,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('BIOLOGY_JUNIOR-0279','cnb_j056','基因与生物性状的关系的掌握路径：1. 能说出生殖、遗传或进化的基本事实；2. 能用教材中的概念解释一个典型例子','method','biology_junior'),
 ('BIOLOGY_JUNIOR-0280','cnb_j056','基因与生物性状的关系的易错点自检：对照掌握标准逐条核对——能说出生殖、遗传或进化的基本事实；能用教材中的概念解释一个典型例子。任一条不成立，先回到定义与前置知识，再做题。','pitfall','biology_junior'),
 ('BIOLOGY_JUNIOR-0281','cnb_j057','基因在亲子代间的传递：知道体细胞中染色体成对、生殖细胞中染色体成单，受精后恢复成对。','definition','biology_junior'),
-('BIOLOGY_JUNIOR-0282','cnb_j057','基因在亲子代间的传递的掌握标准：能说出生殖、遗传或进化的基本事实；能用教材中的概念解释一个典型例子','criteria','biology_junior');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('BIOLOGY_JUNIOR-0282','cnb_j057','基因在亲子代间的传递的掌握标准：能说出生殖、遗传或进化的基本事实；能用教材中的概念解释一个典型例子','criteria','biology_junior'),
 ('BIOLOGY_JUNIOR-0283','cnb_j057','基因在亲子代间的传递属于遗传与进化模块，位于「八年级下册 第6单元 生命的延续和发展」。学习前建议先掌握：基因与生物性状的关系；再进入基因在亲子代间的传递的典型题型。','context','biology_junior'),
 ('BIOLOGY_JUNIOR-0284','cnb_j057','基因在亲子代间的传递的掌握路径：1. 能说出生殖、遗传或进化的基本事实；2. 能用教材中的概念解释一个典型例子','method','biology_junior'),
 ('BIOLOGY_JUNIOR-0285','cnb_j057','基因在亲子代间的传递的易错点自检：对照掌握标准逐条核对——能说出生殖、遗传或进化的基本事实；能用教材中的概念解释一个典型例子。任一条不成立，先回到定义与前置知识，再做题。','pitfall','biology_junior'),
@@ -12336,7 +13040,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('BIOLOGY_JUNIOR-0490','cnb_j040','「人体内废物的排出」典型题（challenge）：健康人原尿中的葡萄糖，经过肾小管后通常？ 参考答案：A。解析：肾小管重吸收全部葡萄糖、大部分水和部分无机盐；每天形成的尿液大约只有 1.5 升。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('BIOLOGY_JUNIOR-0491','cnb_j040','「人体内废物的排出」课标要求（人体生理与健康）：人体的结构与功能相适应，各系统协调统一，共同完成复杂的生命活动。人体通过消化系统从外界获取生命活动所需的营养物质。水、无机盐、糖类、蛋白质、脂质和维生素是人体生命活动所需的主要营养物质。消化系统由消化道和消化腺组成。消化系统能够将食物消化，并通过吸收将营养物质转运到血液中。不合理的饮食习惯和饮食结构可能导致营养不良或肥胖。食品安全对人体健康至关重要，良好的饮食、卫生等习惯对人体健康有积极的影响。人体通过循环系统进行体内的物质运输。血液循环系统包括心脏、血管和血液。血液循环包括体循环和肺循环，其功能是运输氧气、二氧化碳、营养物质、代谢废物和激素等物质。人体通过呼吸系统与外界进行气体交换。呼吸系统由呼吸道和肺构成，其主要功能是从大气中摄取代谢所需要的氧气，排出代谢产生的二氧化碳。呼吸运动可以实现肺与外界的气体交换…','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('BIOLOGY_JUNIOR-0492','cnb_j041','「人体对外界环境的感知」典型题（basic）：外界物体反射来的光线，在眼球里成像的部位是？ 参考答案：C。解析：晶状体相当于镜头，视网膜相当于底片，成像在视网膜上。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('BIOLOGY_JUNIOR-0493','cnb_j041','「人体对外界环境的感知」典型题（standard）：看近处物体时，晶状体的变化是？ 参考答案：A。解析：睫状肌收缩，晶状体曲度变大，近处物体才能清楚成像。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('BIOLOGY_JUNIOR-0493','cnb_j041','「人体对外界环境的感知」典型题（standard）：看近处物体时，晶状体的变化是？ 参考答案：A。解析：睫状肌收缩，晶状体曲度变大，近处物体才能清楚成像。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('BIOLOGY_JUNIOR-0494','cnb_j041','「人体对外界环境的感知」典型题（challenge）：近视若是眼球前后径过长或晶状体曲度过大，物像落在视网膜前方，应佩戴？ 参考答案：B。解析：凹透镜使光线发散后再进入眼球，使物像后移到视网膜上。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('BIOLOGY_JUNIOR-0495','cnb_j041','「人体对外界环境的感知」课标要求（人体生理与健康）：人体的结构与功能相适应，各系统协调统一，共同完成复杂的生命活动。人体通过消化系统从外界获取生命活动所需的营养物质。水、无机盐、糖类、蛋白质、脂质和维生素是人体生命活动所需的主要营养物质。消化系统由消化道和消化腺组成。消化系统能够将食物消化，并通过吸收将营养物质转运到血液中。不合理的饮食习惯和饮食结构可能导致营养不良或肥胖。食品安全对人体健康至关重要，良好的饮食、卫生等习惯对人体健康有积极的影响。人体通过循环系统进行体内的物质运输。血液循环系统包括心脏、血管和血液。血液循环包括体循环和肺循环，其功能是运输氧气、二氧化碳、营养物质、代谢废物和激素等物质。人体通过呼吸系统与外界进行气体交换。呼吸系统由呼吸道和肺构成，其主要功能是从大气中摄取代谢所需要的氧气，排出代谢产生的二氧化碳。呼吸运动可以实现肺与外界的气体交换…','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('BIOLOGY_JUNIOR-0496','cnb_j042','「神经调节」典型题（basic）：完成反射的神经结构是？ 参考答案：D。解析：反射弧包括感受器、传入神经、神经中枢、传出神经和效应器。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -12625,8 +13330,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CHEMISTRY_HIGH-0184','cnk_h037','实验活动9 乙醇、乙酸的主要性质的掌握路径：1. 能说出这个实验要验证乙醇和乙酸的主要性质；2. 能指出酯化需要浓硫酸并注意加热安全','method','chemistry_high'),
 ('CHEMISTRY_HIGH-0185','cnk_h037','实验活动9 乙醇、乙酸的主要性质的易错点自检：对照掌握标准逐条核对——能说出这个实验要验证乙醇和乙酸的主要性质；能指出酯化需要浓硫酸并注意加热安全。任一条不成立，先回到定义与前置知识，再做题。','pitfall','chemistry_high'),
 ('CHEMISTRY_HIGH-0186','cnk_h038','自然资源的开发利用：煤、石油、天然气是重要化石能源，海水中有氯化钠等资源，金属矿物经冶炼得到金属。开发利用要节约并减少污染。','definition','chemistry_high'),
-('CHEMISTRY_HIGH-0187','cnk_h038','自然资源的开发利用的掌握标准：能举例说明化石能源、海水和矿物的化学利用；能说明合理开发、节约使用的必要性','criteria','chemistry_high');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('CHEMISTRY_HIGH-0187','cnk_h038','自然资源的开发利用的掌握标准：能举例说明化石能源、海水和矿物的化学利用；能说明合理开发、节约使用的必要性','criteria','chemistry_high'),
 ('CHEMISTRY_HIGH-0188','cnk_h038','自然资源的开发利用属于化学与社会·跨学科实践模块，位于「必修二 第八章 化学与可持续发展 8.1」。学习前建议先掌握：实验活动9 乙醇、乙酸的主要性质、乙烯与有机高分子材料；再进入自然资源的开发利用的典型题型。','context','chemistry_high'),
 ('CHEMISTRY_HIGH-0189','cnk_h038','自然资源的开发利用的掌握路径：1. 能举例说明化石能源、海水和矿物的化学利用；2. 能说明合理开发、节约使用的必要性','method','chemistry_high'),
 ('CHEMISTRY_HIGH-0190','cnk_h038','自然资源的开发利用的易错点自检：对照掌握标准逐条核对——能举例说明化石能源、海水和矿物的化学利用；能说明合理开发、节约使用的必要性。任一条不成立，先回到定义与前置知识，再做题。','pitfall','chemistry_high'),
@@ -12837,7 +13541,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CHEMISTRY_HIGH-0395','cnk_h079','引言的易错点自检：对照掌握标准逐条核对——能说出本册研究的是有机化合物的结构与性质；能把碳骨架、官能团和性质对应起来。任一条不成立，先回到定义与前置知识，再做题。','pitfall','chemistry_high'),
 ('CHEMISTRY_HIGH-0396','cnk_h080','有机化合物的结构特点：碳原子通常形成四个共价键。甲烷是正四面体。同分异构体分子式相同、结构不同；同系物组成相差若干个 CH2。','definition','chemistry_high'),
 ('CHEMISTRY_HIGH-0397','cnk_h080','有机化合物的结构特点的掌握标准：能说明碳的成键特点和甲烷的空间构型；能区分同分异构体和同系物','criteria','chemistry_high'),
-('CHEMISTRY_HIGH-0398','cnk_h080','有机化合物的结构特点属于物质的组成与结构模块，位于「选必三 第一章 有机化合物的结构特点与研究方法 1.1」。学习前建议先掌握：引言、分子的空间结构；再进入有机化合物的结构特点的典型题型。','context','chemistry_high'),
+('CHEMISTRY_HIGH-0398','cnk_h080','有机化合物的结构特点属于物质的组成与结构模块，位于「选必三 第一章 有机化合物的结构特点与研究方法 1.1」。学习前建议先掌握：引言、分子的空间结构；再进入有机化合物的结构特点的典型题型。','context','chemistry_high');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('CHEMISTRY_HIGH-0399','cnk_h080','有机化合物的结构特点的掌握路径：1. 能说明碳的成键特点和甲烷的空间构型；2. 能区分同分异构体和同系物','method','chemistry_high'),
 ('CHEMISTRY_HIGH-0400','cnk_h080','有机化合物的结构特点的易错点自检：对照掌握标准逐条核对——能说明碳的成键特点和甲烷的空间构型；能区分同分异构体和同系物。任一条不成立，先回到定义与前置知识，再做题。','pitfall','chemistry_high'),
 ('CHEMISTRY_HIGH-0401','cnk_h081','研究有机化合物的一般方法：研究有机物通常先分离提纯，再测元素组成和相对分子质量，从而确定分子式，并用谱学信息帮助判断官能团。','definition','chemistry_high'),
@@ -13126,8 +13831,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CHEMISTRY_HIGH-0684','cnk_h038','「自然资源的开发利用」课标要求（化学与社会发展）：了解化石燃料、金属矿物和海水等自然资源的化学利用途径，能从组成和转化角度说明合理开发、节约使用的必要性。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('CHEMISTRY_HIGH-0685','cnk_h039','「化学品的合理使用」典型题（basic）：生病时按医嘱服用对症药物，这种做法属于？ 参考答案：A。解析：药品要按剂量、按适应证使用。随意加量、污染水源和误用工业酒精都不是合理使用。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHEMISTRY_HIGH-0686','cnk_h039','「化学品的合理使用」典型题（standard）：大量氮肥随雨水进入湖泊，可能引起？ 参考答案：C。解析：过量氮、磷使藻类大量繁殖，消耗水中溶解氧，破坏水生态，这就是富营养化。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('CHEMISTRY_HIGH-0687','cnk_h039','「化学品的合理使用」典型题（challenge）：家用清洁剂、消毒剂使用时，比较合理的是？ 参考答案：D。解析：不同清洁剂混合可能放出有毒气体。化学品要原包装、远离食品，按说明使用。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('CHEMISTRY_HIGH-0687','cnk_h039','「化学品的合理使用」典型题（challenge）：家用清洁剂、消毒剂使用时，比较合理的是？ 参考答案：D。解析：不同清洁剂混合可能放出有毒气体。化学品要原包装、远离食品，按说明使用。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHEMISTRY_HIGH-0688','cnk_h039','「化学品的合理使用」课标要求（化学与社会发展）：认识药品、肥料等化学品在生产生活中的作用，能说明合理使用、避免滥用的基本要求。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('CHEMISTRY_HIGH-0689','cnk_h040','「环境保护与绿色化学」典型题（basic）：绿色化学更强调的是？ 参考答案：B。解析：绿色化学的核心是预防：选用更安全的原料和反应，提高原子利用率。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHEMISTRY_HIGH-0690','cnk_h040','「环境保护与绿色化学」典型题（standard）：火力发电烧煤时加脱硫装置，主要是为了？ 参考答案：D。解析：煤中的硫燃烧生成二氧化硫。脱硫可以减少酸性气体进入大气。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -13338,7 +14042,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CHEMISTRY_HIGH-0895','cnk_h086','「整理与提升」课标要求（有机化合物的组成与结构）：认识有机化合物以碳骨架和官能团为结构基础。能说明碳原子通常形成四个共价键，并能区分同分异构体和同系物。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('CHEMISTRY_HIGH-0896','cnk_h086','「整理与提升」课标要求（有机化合物的组成与结构）：了解分离提纯、元素分析、确定分子式和用谱学信息判断官能团等研究有机化合物的一般思路。不编造具体谱图数据。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('CHEMISTRY_HIGH-0897','cnk_h087','「卤代烃」典型题（basic）：卤代烃分子中的官能团是？ 参考答案：A。解析：卤代烃的官能团是与碳相连的卤原子。羟基、醛基和羧基是其他衍生物的官能团。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('CHEMISTRY_HIGH-0898','cnk_h087','「卤代烃」典型题（standard）：溴乙烷在氢氧化钠的醇溶液中加热，主要发生？ 参考答案：C。解析：醇溶液提供消去条件，相邻碳上的氢和溴一起脱去，生成乙烯。水解要用水溶液。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('CHEMISTRY_HIGH-0898','cnk_h087','「卤代烃」典型题（standard）：溴乙烷在氢氧化钠的醇溶液中加热，主要发生？ 参考答案：C。解析：醇溶液提供消去条件，相邻碳上的氢和溴一起脱去，生成乙烯。水解要用水溶液。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('CHEMISTRY_HIGH-0899','cnk_h087','「卤代烃」典型题（challenge）：判断卤代烃主要发生水解还是消去，关键要看？ 参考答案：D。解析：试剂的溶剂和加热条件决定反应方向。不能只看颜色，也不能认为有碱就一定消去。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHEMISTRY_HIGH-0900','cnk_h087','「卤代烃」课标要求（烃及其衍生物的性质与应用）：认识卤代烃、醇、酚、醛、酮、羧酸和羧酸衍生物的官能团与典型性质。能把水解、消去、氧化、还原和酯化与相应条件对应起来。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('CHEMISTRY_HIGH-0901','cnk_h088','「醇、酚」典型题（basic）：乙醇分子中的官能团是？ 参考答案：B。解析：乙醇是醇类，官能团是羟基。醛基、羧基和三键分别属于醛、羧酸和炔烃。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -13627,8 +14332,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CHEMISTRY_JUNIOR-0218','cnk_j044','化学与人体健康属于化学与社会·跨学科实践模块，位于「九年级下册 第11单元 化学与社会」。学习前建议先掌握：常见酸、碱的化学性质、元素；再进入化学与人体健康的典型题型。','context','chemistry_junior'),
 ('CHEMISTRY_JUNIOR-0219','cnk_j044','化学与人体健康的掌握路径：1. 能说出化学与资源、健康或材料的一个基本事实；2. 能判断一种常见做法是否符合节约资源和保护环境','method','chemistry_junior'),
 ('CHEMISTRY_JUNIOR-0220','cnk_j044','化学与人体健康的易错点自检：对照掌握标准逐条核对——能说出化学与资源、健康或材料的一个基本事实；能判断一种常见做法是否符合节约资源和保护环境。任一条不成立，先回到定义与前置知识，再做题。','pitfall','chemistry_junior'),
-('CHEMISTRY_JUNIOR-0221','cnk_j045','化学与可持续发展：知道塑料、合成纤维、合成橡胶等合成材料，认识化学在新材料、新能源中的作用，以及减少污染、回收利用对可持续发展的意义。','definition','chemistry_junior');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('CHEMISTRY_JUNIOR-0221','cnk_j045','化学与可持续发展：知道塑料、合成纤维、合成橡胶等合成材料，认识化学在新材料、新能源中的作用，以及减少污染、回收利用对可持续发展的意义。','definition','chemistry_junior'),
 ('CHEMISTRY_JUNIOR-0222','cnk_j045','化学与可持续发展的掌握标准：能说出化学与资源、健康或材料的一个基本事实；能判断一种常见做法是否符合节约资源和保护环境','criteria','chemistry_junior'),
 ('CHEMISTRY_JUNIOR-0223','cnk_j045','化学与可持续发展属于化学与社会·跨学科实践模块，位于「九年级下册 第11单元 化学与社会」。学习前建议先掌握：化石能源的合理利用、化学与人体健康；再进入化学与可持续发展的典型题型。','context','chemistry_junior'),
 ('CHEMISTRY_JUNIOR-0224','cnk_j045','化学与可持续发展的掌握路径：1. 能说出化学与资源、健康或材料的一个基本事实；2. 能判断一种常见做法是否符合节约资源和保护环境','method','chemistry_junior'),
@@ -13839,7 +14543,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CHINESE_HIGH-0021','cnc_h005','阅读《致云雀》：目录标为自读。《致云雀》的作者是雪莱，文体归入现代新诗。','definition','chinese_high'),
 ('CHINESE_HIGH-0022','cnc_h005','阅读《致云雀》的掌握标准：能说出《致云雀》的作者、出处和文体；能判断名句、实词或目录里写明的事实','criteria','chinese_high'),
 ('CHINESE_HIGH-0023','cnc_h005','阅读《致云雀》属于阅读理解模块，位于「必修上 第一单元 第2课」。学习前建议先掌握：阅读《峨日朵雪峰之侧》；再进入阅读《致云雀》的典型题型。','context','chinese_high'),
-('CHINESE_HIGH-0024','cnc_h005','阅读《致云雀》的掌握路径：1. 能说出《致云雀》的作者、出处和文体；2. 能判断名句、实词或目录里写明的事实','method','chinese_high'),
+('CHINESE_HIGH-0024','cnc_h005','阅读《致云雀》的掌握路径：1. 能说出《致云雀》的作者、出处和文体；2. 能判断名句、实词或目录里写明的事实','method','chinese_high');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('CHINESE_HIGH-0025','cnc_h005','阅读《致云雀》的易错点自检：对照掌握标准逐条核对——能说出《致云雀》的作者、出处和文体；能判断名句、实词或目录里写明的事实。任一条不成立，先回到定义与前置知识，再做题。','pitfall','chinese_high'),
 ('CHINESE_HIGH-0026','cnc_h006','阅读《百合花》：《百合花》的作者是茹志鹃，文体归入现代小说。','definition','chinese_high'),
 ('CHINESE_HIGH-0027','cnc_h006','阅读《百合花》的掌握标准：能说出《百合花》的作者、出处和文体；能判断名句、实词或目录里写明的事实','criteria','chinese_high'),
@@ -14128,8 +14833,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CHINESE_HIGH-0310','cnc_h062','整本书阅读《红楼梦》的易错点自检：对照掌握标准逐条核对——能说出《红楼梦》的作者、出处和文体；能判断名句、实词或目录里写明的事实。任一条不成立，先回到定义与前置知识，再做题。','pitfall','chinese_high'),
 ('CHINESE_HIGH-0311','cnc_h063','文言文《谏太宗十思疏》：《谏太宗十思疏》的作者是魏征，文体归入文言文。课文里有“求木之长者，必固其根本”。','definition','chinese_high'),
 ('CHINESE_HIGH-0312','cnc_h063','文言文《谏太宗十思疏》的掌握标准：能说出《谏太宗十思疏》的作者、出处和文体；能判断名句、实词或目录里写明的事实','criteria','chinese_high'),
-('CHINESE_HIGH-0313','cnc_h063','文言文《谏太宗十思疏》属于文言文阅读模块，位于「必修下 第八单元 第15课」。学习前建议先掌握：文言文《谏逐客书》、整本书阅读《红楼梦》；再进入文言文《谏太宗十思疏》的典型题型。','context','chinese_high');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('CHINESE_HIGH-0313','cnc_h063','文言文《谏太宗十思疏》属于文言文阅读模块，位于「必修下 第八单元 第15课」。学习前建议先掌握：文言文《谏逐客书》、整本书阅读《红楼梦》；再进入文言文《谏太宗十思疏》的典型题型。','context','chinese_high'),
 ('CHINESE_HIGH-0314','cnc_h063','文言文《谏太宗十思疏》的掌握路径：1. 能说出《谏太宗十思疏》的作者、出处和文体；2. 能判断名句、实词或目录里写明的事实','method','chinese_high'),
 ('CHINESE_HIGH-0315','cnc_h063','文言文《谏太宗十思疏》的易错点自检：对照掌握标准逐条核对——能说出《谏太宗十思疏》的作者、出处和文体；能判断名句、实词或目录里写明的事实。任一条不成立，先回到定义与前置知识，再做题。','pitfall','chinese_high'),
 ('CHINESE_HIGH-0316','cnc_h064','文言文《答司马谏议书》：目录标为自读。《答司马谏议书》的作者是王安石，文体归入文言文。','definition','chinese_high'),
@@ -14340,7 +15044,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CHINESE_HIGH-0521','cnc_h105','文言文《屈原列传》：《屈原列传》的作者是司马迁，文体归入文言文。课文里有“信而见疑，忠而被谤”。','definition','chinese_high'),
 ('CHINESE_HIGH-0522','cnc_h105','文言文《屈原列传》的掌握标准：能说出《屈原列传》的作者、出处和文体；能判断名句、实词或目录里写明的事实','criteria','chinese_high'),
 ('CHINESE_HIGH-0523','cnc_h105','文言文《屈原列传》属于文言文阅读模块，位于「选必中 第三单元 第9课」。学习前建议先掌握：文言文《鸿门宴》、阅读《党费》；再进入文言文《屈原列传》的典型题型。','context','chinese_high'),
-('CHINESE_HIGH-0524','cnc_h105','文言文《屈原列传》的掌握路径：1. 能说出《屈原列传》的作者、出处和文体；2. 能判断名句、实词或目录里写明的事实','method','chinese_high'),
+('CHINESE_HIGH-0524','cnc_h105','文言文《屈原列传》的掌握路径：1. 能说出《屈原列传》的作者、出处和文体；2. 能判断名句、实词或目录里写明的事实','method','chinese_high');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('CHINESE_HIGH-0525','cnc_h105','文言文《屈原列传》的易错点自检：对照掌握标准逐条核对——能说出《屈原列传》的作者、出处和文体；能判断名句、实词或目录里写明的事实。任一条不成立，先回到定义与前置知识，再做题。','pitfall','chinese_high'),
 ('CHINESE_HIGH-0526','cnc_h106','文言文《苏武传》：目录标为自读。《苏武传》的作者是班固，文体归入文言文。','definition','chinese_high'),
 ('CHINESE_HIGH-0527','cnc_h106','文言文《苏武传》的掌握标准：能说出《苏武传》的作者、出处和文体；能判断名句、实词或目录里写明的事实','criteria','chinese_high'),
@@ -14629,8 +15334,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CHINESE_HIGH-0810','cnc_h023','「整本书阅读《乡土中国》」典型题（standard）：《乡土中国》的作者是谁？ 参考答案：C。解析：整本书阅读的《乡土中国》作者是费孝通。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_HIGH-0811','cnc_h023','「整本书阅读《乡土中国》」典型题（challenge）：下列关于《乡土中国》的说法，哪一项正确？ 参考答案：D。解析：《乡土中国》是费孝通的社会学著作，差序格局是书中的核心概念。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_HIGH-0812','cnc_h023','「整本书阅读《乡土中国》」课标要求（名著阅读）：能进行整本书阅读，确认《乡土中国》的作者、体裁和书中的核心概念。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
-('CHINESE_HIGH-0813','cnc_h024','「文言文《劝学》」典型题（basic）：《劝学》的作者是？ 参考答案：B。解析：《劝学》的作者是荀子。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('CHINESE_HIGH-0813','cnc_h024','「文言文《劝学》」典型题（basic）：《劝学》的作者是？ 参考答案：B。解析：《劝学》的作者是荀子。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_HIGH-0814','cnc_h024','「文言文《劝学》」典型题（standard）：“锲而舍之，朽木不折”的“锲”是什么意思？ 参考答案：D。解析：锲是刻。下文“锲而不舍，金石可镂”的镂是雕刻。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_HIGH-0815','cnc_h024','「文言文《劝学》」典型题（challenge）：下列关于《劝学》的说法，哪一项正确？ 参考答案：A。解析：高中《劝学》选自《荀子》。已是停止。初中《孙权劝学》写的是吕蒙，不是同一篇。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_HIGH-0816','cnc_h024','「文言文《劝学》」课标要求（文言文阅读）：能借助注释阅读本册文言文，理解常见实词、通假和文章里写明的事实。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
@@ -14841,7 +15545,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CHINESE_HIGH-1021','cnc_h076','「阅读《在民族复兴的历史丰碑上——2020中国抗疫记》」典型题（basic）：《在民族复兴的历史丰碑上——2020中国抗疫记》的作者是？ 参考答案：B。解析：《在民族复兴的历史丰碑上——2020中国抗疫记》的作者是钟华论。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_HIGH-1022','cnc_h076','「阅读《在民族复兴的历史丰碑上——2020中国抗疫记》」典型题（standard）：这篇抗疫记写的是哪一年？ 参考答案：D。解析：标题写明是2020中国抗疫记。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_HIGH-1023','cnc_h076','「阅读《在民族复兴的历史丰碑上——2020中国抗疫记》」典型题（challenge）：下列关于《在民族复兴的历史丰碑上——2020中国抗疫记》的说法，哪一项正确？ 参考答案：A。解析：课文写2020年抗疫。钟华论是评论署名。这篇不在2020年初版转载目录里，扫描本已经收入。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('CHINESE_HIGH-1024','cnc_h076','「阅读《在民族复兴的历史丰碑上——2020中国抗疫记》」课标要求（阅读理解）：能阅读新闻通讯、演讲和外国小说节选，确认时间、作者和作品中的基本事实。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
+('CHINESE_HIGH-1024','cnc_h076','「阅读《在民族复兴的历史丰碑上——2020中国抗疫记》」课标要求（阅读理解）：能阅读新闻通讯、演讲和外国小说节选，确认时间、作者和作品中的基本事实。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('CHINESE_HIGH-1025','cnc_h077','「文言文《论语》十二章」典型题（basic）：《论语》十二章的出处是？ 参考答案：C。解析：《论语》十二章出自《论语》。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_HIGH-1026','cnc_h077','「文言文《论语》十二章」典型题（standard）：选必上这一组《论语》选文，目录写的是多少章？ 参考答案：A。解析：选必上写的是《论语》十二章。同单元《老子》才是四章。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_HIGH-1027','cnc_h077','「文言文《论语》十二章」典型题（challenge）：下列关于《论语》十二章的说法，哪一项正确？ 参考答案：B。解析：目录写的是十二章。初中也学过一组《论语》十二章，章句并不自动相同，要分开读。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -15130,8 +15835,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CHINESE_JUNIOR-0014','cnc_j003','阅读《雨的四季》的掌握路径：1. 能根据课文选出和文字一致的信息；2. 能说出文章的主要内容和思想感情','method','chinese_junior'),
 ('CHINESE_JUNIOR-0015','cnc_j003','阅读《雨的四季》的易错点自检：对照掌握标准逐条核对——能根据课文选出和文字一致的信息；能说出文章的主要内容和思想感情。任一条不成立，先回到定义与前置知识，再做题。','pitfall','chinese_junior'),
 ('CHINESE_JUNIOR-0016','cnc_j004','古代诗歌四首：分清《观沧海》《次北固山下》《闻王昌龄左迁龙标遥有此寄》《天净沙·秋思》的作者、名句和情感。','definition','chinese_junior'),
-('CHINESE_JUNIOR-0017','cnc_j004','古代诗歌四首的掌握标准：能背出本课要求积累的诗句；能分清作者、诗题和名句，不把字句记错','criteria','chinese_junior');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('CHINESE_JUNIOR-0017','cnc_j004','古代诗歌四首的掌握标准：能背出本课要求积累的诗句；能分清作者、诗题和名句，不把字句记错','criteria','chinese_junior'),
 ('CHINESE_JUNIOR-0018','cnc_j004','古代诗歌四首属于古诗文积累模块，位于「七年级上册 第1单元 四季美景」。学习前建议先掌握：阅读《雨的四季》；再进入古代诗歌四首的典型题型。','context','chinese_junior'),
 ('CHINESE_JUNIOR-0019','cnc_j004','古代诗歌四首的掌握路径：1. 能背出本课要求积累的诗句；2. 能分清作者、诗题和名句，不把字句记错','method','chinese_junior'),
 ('CHINESE_JUNIOR-0020','cnc_j004','古代诗歌四首的易错点自检：对照掌握标准逐条核对——能背出本课要求积累的诗句；能分清作者、诗题和名句，不把字句记错。任一条不成立，先回到定义与前置知识，再做题。','pitfall','chinese_junior'),
@@ -15342,7 +16046,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CHINESE_JUNIOR-0225','cnc_j045','课外古诗词四首（上）的易错点自检：对照掌握标准逐条核对——能背出本课要求积累的诗句；能分清作者、诗题和名句，不把字句记错。任一条不成立，先回到定义与前置知识，再做题。','pitfall','chinese_junior'),
 ('CHINESE_JUNIOR-0226','cnc_j046','驿路梨花与青春之光：读懂彭荆风《驿路梨花》里小屋的传递，和祝红蕾《青春之光》里黄文秀的担当。','definition','chinese_junior'),
 ('CHINESE_JUNIOR-0227','cnc_j046','驿路梨花与青春之光的掌握标准：能根据课文选出和文字一致的信息；能说出文章的主要内容和思想感情','criteria','chinese_junior'),
-('CHINESE_JUNIOR-0228','cnc_j046','驿路梨花与青春之光属于阅读理解模块，位于「七年级下册 第4单元 修身正己」。学习前建议先掌握：课外古诗词四首（上）；再进入驿路梨花与青春之光的典型题型。','context','chinese_junior'),
+('CHINESE_JUNIOR-0228','cnc_j046','驿路梨花与青春之光属于阅读理解模块，位于「七年级下册 第4单元 修身正己」。学习前建议先掌握：课外古诗词四首（上）；再进入驿路梨花与青春之光的典型题型。','context','chinese_junior');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('CHINESE_JUNIOR-0229','cnc_j046','驿路梨花与青春之光的掌握路径：1. 能根据课文选出和文字一致的信息；2. 能说出文章的主要内容和思想感情','method','chinese_junior'),
 ('CHINESE_JUNIOR-0230','cnc_j046','驿路梨花与青春之光的易错点自检：对照掌握标准逐条核对——能根据课文选出和文字一致的信息；能说出文章的主要内容和思想感情。任一条不成立，先回到定义与前置知识，再做题。','pitfall','chinese_junior'),
 ('CHINESE_JUNIOR-0231','cnc_j047','阅读《有为有不为》：读懂季羡林的观点：做人要有原则，有的事必须做，有的事坚决不做。','definition','chinese_junior'),
@@ -15631,8 +16336,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CHINESE_JUNIOR-0514','cnc_j103','专题：绿水青山，低碳生活的掌握路径：1. 能判断哪一段更符合本次写作要求；2. 能指出材料、中心或顺序上的明显问题','method','chinese_junior'),
 ('CHINESE_JUNIOR-0515','cnc_j103','专题：绿水青山，低碳生活的易错点自检：对照掌握标准逐条核对——能判断哪一段更符合本次写作要求；能指出材料、中心或顺序上的明显问题。任一条不成立，先回到定义与前置知识，再做题。','pitfall','chinese_junior'),
 ('CHINESE_JUNIOR-0516','cnc_j104','文言文《桃花源记》：读懂陶渊明《桃花源记》：渔人怎样发现桃花源，源中人为什么不让他对外说，后来为什么找不到。','definition','chinese_junior'),
-('CHINESE_JUNIOR-0517','cnc_j104','文言文《桃花源记》的掌握标准：能借助注释说出文章大意；能指出常见文言虚词、实词在句中的意思','criteria','chinese_junior');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('CHINESE_JUNIOR-0517','cnc_j104','文言文《桃花源记》的掌握标准：能借助注释说出文章大意；能指出常见文言虚词、实词在句中的意思','criteria','chinese_junior'),
 ('CHINESE_JUNIOR-0518','cnc_j104','文言文《桃花源记》属于文言文阅读模块，位于「八年级下册 第3单元 思想与情趣」。学习前建议先掌握：专题：绿水青山，低碳生活；再进入文言文《桃花源记》的典型题型。','context','chinese_junior'),
 ('CHINESE_JUNIOR-0519','cnc_j104','文言文《桃花源记》的掌握路径：1. 能借助注释说出文章大意；2. 能指出常见文言虚词、实词在句中的意思','method','chinese_junior'),
 ('CHINESE_JUNIOR-0520','cnc_j104','文言文《桃花源记》的易错点自检：对照掌握标准逐条核对——能借助注释说出文章大意；能指出常见文言虚词、实词在句中的意思。任一条不成立，先回到定义与前置知识，再做题。','pitfall','chinese_junior'),
@@ -15843,7 +16547,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CHINESE_JUNIOR-0725','cnc_j145','少年小说两篇的易错点自检：对照掌握标准逐条核对——能根据课文选出和文字一致的信息；能说出文章的主要内容和思想感情。任一条不成立，先回到定义与前置知识，再做题。','pitfall','chinese_junior'),
 ('CHINESE_JUNIOR-0726','cnc_j146','写作：学写小小说：小小说要有人物和一个转念或波折，篇幅短，结尾可以留一点余味，不能写成流水账。','definition','chinese_junior'),
 ('CHINESE_JUNIOR-0727','cnc_j146','写作：学写小小说的掌握标准：能判断哪一段更符合本次写作要求；能指出材料、中心或顺序上的明显问题','criteria','chinese_junior'),
-('CHINESE_JUNIOR-0728','cnc_j146','写作：学写小小说属于习作基础模块，位于「九年级上册 第4单元 小说中的人」。学习前建议先掌握：少年小说两篇；再进入写作：学写小小说的典型题型。','context','chinese_junior'),
+('CHINESE_JUNIOR-0728','cnc_j146','写作：学写小小说属于习作基础模块，位于「九年级上册 第4单元 小说中的人」。学习前建议先掌握：少年小说两篇；再进入写作：学写小小说的典型题型。','context','chinese_junior');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('CHINESE_JUNIOR-0729','cnc_j146','写作：学写小小说的掌握路径：1. 能判断哪一段更符合本次写作要求；2. 能指出材料、中心或顺序上的明显问题','method','chinese_junior'),
 ('CHINESE_JUNIOR-0730','cnc_j146','写作：学写小小说的易错点自检：对照掌握标准逐条核对——能判断哪一段更符合本次写作要求；能指出材料、中心或顺序上的明显问题。任一条不成立，先回到定义与前置知识，再做题。','pitfall','chinese_junior'),
 ('CHINESE_JUNIOR-0731','cnc_j147','整本书《简·爱》：知道夏洛蒂·勃朗特的《简·爱》：简的成长、她对平等的要求，以及怎样读外国长篇。','definition','chinese_junior'),
@@ -16132,8 +16837,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CHINESE_JUNIOR-1014','cnc_j018','「阅读《回忆我的母亲》」典型题（basic）：《回忆我的母亲》的作者是谁？ 参考答案：D。解析：这篇回忆散文是朱德写的。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_JUNIOR-1015','cnc_j018','「阅读《回忆我的母亲》」典型题（standard）：文章结尾把母亲放在哪一个更大的范围里来写？ 参考答案：B。解析：作者说正是这千百万人创造着中国的历史，所以爱母亲也爱劳动人民。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_JUNIOR-1016','cnc_j018','「阅读《回忆我的母亲》」典型题（challenge）：哪一种概括和课文不符？ 参考答案：C。解析：课文写的是佃农家庭。母亲一辈子劳作，不是不曾干过农活。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('CHINESE_JUNIOR-1017','cnc_j018','「阅读《回忆我的母亲》」课标要求（阅读理解）：欣赏文学作品，有自己的情感体验，初步领悟作品的内涵，从中获得对自然、社会、人生的有益启示。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('CHINESE_JUNIOR-1017','cnc_j018','「阅读《回忆我的母亲》」课标要求（阅读理解）：欣赏文学作品，有自己的情感体验，初步领悟作品的内涵，从中获得对自然、社会、人生的有益启示。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('CHINESE_JUNIOR-1018','cnc_j019','「《梅岭三章》」典型题（basic）：《梅岭三章》的作者是谁？ 参考答案：A。解析：这三首七言绝句是陈毅在梅岭被围时写的。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_JUNIOR-1019','cnc_j019','「《梅岭三章》」典型题（standard）：小序说诗是在什么情况下写成的？ 参考答案：C。解析：「虑不得脱，得诗三首留衣底」，说明这是绝笔式的言志。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_JUNIOR-1020','cnc_j019','「《梅岭三章》」典型题（challenge）：哪一句不属于《梅岭三章》？ 参考答案：D。解析：「海日生残夜」是王湾《次北固山下》的句子。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -16344,7 +17048,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CHINESE_JUNIOR-1225','cnc_j070','「短文二篇」课标要求（文言文阅读）：阅读浅易文言文，能借助注释和工具书理解基本内容。注重积累、感悟和运用，提高自己的欣赏品位。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('CHINESE_JUNIOR-1226','cnc_j071','「文言文《与朱元思书》」典型题（basic）：《与朱元思书》的作者是谁？ 参考答案：A。解析：吴均是南朝人。这篇是写景的短信，选自他给朱元思的信。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_JUNIOR-1227','cnc_j071','「文言文《与朱元思书》」典型题（standard）：「鸢飞戾天者，望峰息心；经纶世务者，窥谷忘反」表达的是什么？ 参考答案：C。解析：鸢飞戾天指出人头地，经纶世务指忙政务。山水让他们息心、忘返。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('CHINESE_JUNIOR-1228','cnc_j071','「文言文《与朱元思书》」典型题（challenge）：哪一句不属于《与朱元思书》？ 参考答案：D。解析：猿鸣三声在《三峡》里。天山共色、急湍、山势都在吴均这篇。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('CHINESE_JUNIOR-1228','cnc_j071','「文言文《与朱元思书》」典型题（challenge）：哪一句不属于《与朱元思书》？ 参考答案：D。解析：猿鸣三声在《三峡》里。天山共色、急湍、山势都在吴均这篇。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('CHINESE_JUNIOR-1229','cnc_j071','「文言文《与朱元思书》」课标要求（文言文阅读）：阅读浅易文言文，能借助注释和工具书理解基本内容。注重积累、感悟和运用，提高自己的欣赏品位。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('CHINESE_JUNIOR-1230','cnc_j072','「唐诗五首」典型题（basic）：「大漠孤烟直，长河落日圆」出自谁的哪一首？ 参考答案：B。解析：王维出使塞上，用直的烟和圆的日落写出边地的开阔。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_JUNIOR-1231','cnc_j072','「唐诗五首」典型题（standard）：《渡荆门送别》里「仍怜故乡水，万里送行舟」的作者是谁？ 参考答案：D。解析：青年李白出蜀东下，觉得故乡的水还在送自己。王勃写的是《送杜少府之任蜀州》。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -16633,8 +17338,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CHINESE_JUNIOR-1514','cnc_j143','「阅读《故乡》」典型题（basic）：《故乡》的作者是谁？ 参考答案：A。解析：这篇是鲁迅的小说。少年闰土的片段，小学读过节选。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_JUNIOR-1515','cnc_j143','「阅读《故乡》」典型题（standard）：杨二嫂在小说里被比成什么？ 参考答案：C。解析：「然而圆规很不平」写的是她两手搭在髀间的姿势。这是外貌，也带着讥讽。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_JUNIOR-1516','cnc_j143','「阅读《故乡》」典型题（challenge）：结尾「希望是本无所谓有，无所谓无的」紧接着说的是什么？ 参考答案：D。解析：希望要靠走出来。小说没有许诺闰土变回少年，也没有写于勒。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('CHINESE_JUNIOR-1517','cnc_j143','「阅读《故乡》」课标要求（阅读理解）：欣赏文学作品，有自己的情感体验，初步领悟作品的内涵，从中获得对自然、社会、人生的有益启示。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('CHINESE_JUNIOR-1517','cnc_j143','「阅读《故乡》」课标要求（阅读理解）：欣赏文学作品，有自己的情感体验，初步领悟作品的内涵，从中获得对自然、社会、人生的有益启示。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('CHINESE_JUNIOR-1518','cnc_j144','「阅读《我的叔叔于勒》」典型题（basic）：《我的叔叔于勒》的作者是谁？ 参考答案：B。解析：这是莫泊桑的短篇小说。契诃夫写的是《变色龙》，在九年级下册。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_JUNIOR-1519','cnc_j144','「阅读《我的叔叔于勒》」典型题（standard）：若瑟夫给了于勒牡蛎钱之后，心里怎样称呼他？ 参考答案：D。解析：父母改口叫他「这个小子」「那个讨饭的」。若瑟夫的称呼把亲缘说了出来。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_JUNIOR-1520','cnc_j144','「阅读《我的叔叔于勒》」典型题（challenge）：哪一种说法和小说一致？ 参考答案：A。解析：躲避发生在船上。咸亨酒店是《孔乙己》的场景。于勒是父亲的弟弟。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -16845,7 +17549,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CHINESE_PRIMARY-0024','cnc_p005','入学教育：我上学了的掌握路径：1. 能分辨形近字和同音字；2. 能按偏旁和结构识记生字','method','chinese_primary'),
 ('CHINESE_PRIMARY-0025','cnc_p005','入学教育：我上学了的易错点自检：对照掌握标准逐条核对——能分辨形近字和同音字；能按偏旁和结构识记生字。任一条不成立，先回到定义与前置知识，再做题。','pitfall','chinese_primary'),
 ('CHINESE_PRIMARY-0026','cnc_p006','语文园地一·我说你做：发指令时声音洪亮、吐字清楚；听指令时认真听，再照着做。','definition','chinese_primary'),
-('CHINESE_PRIMARY-0027','cnc_p006','语文园地一·我说你做的掌握标准：能按要求把话写完整；能判断哪一句更符合题目','criteria','chinese_primary'),
+('CHINESE_PRIMARY-0027','cnc_p006','语文园地一·我说你做的掌握标准：能按要求把话写完整；能判断哪一句更符合题目','criteria','chinese_primary');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('CHINESE_PRIMARY-0028','cnc_p006','语文园地一·我说你做属于习作基础模块，位于「一年级上册 第1单元 识字·天地人」。学习前建议先掌握：入学教育：我上学了；再进入语文园地一·我说你做的典型题型。','context','chinese_primary'),
 ('CHINESE_PRIMARY-0029','cnc_p006','语文园地一·我说你做的掌握路径：1. 能按要求把话写完整；2. 能判断哪一句更符合题目','method','chinese_primary'),
 ('CHINESE_PRIMARY-0030','cnc_p006','语文园地一·我说你做的易错点自检：对照掌握标准逐条核对——能按要求把话写完整；能判断哪一句更符合题目。任一条不成立，先回到定义与前置知识，再做题。','pitfall','chinese_primary'),
@@ -17134,8 +17839,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CHINESE_PRIMARY-0313','cnc_p063','识字：《人之初》属于识字写字模块，位于「一年级下册 第5单元 识字·人之初」。学习前建议先掌握：识字：操场上；再进入识字：《人之初》的典型题型。','context','chinese_primary'),
 ('CHINESE_PRIMARY-0314','cnc_p063','识字：《人之初》的掌握路径：1. 能分辨形近字和同音字；2. 能按偏旁和结构识记生字','method','chinese_primary'),
 ('CHINESE_PRIMARY-0315','cnc_p063','识字：《人之初》的易错点自检：对照掌握标准逐条核对——能分辨形近字和同音字；能按偏旁和结构识记生字。任一条不成立，先回到定义与前置知识，再做题。','pitfall','chinese_primary'),
-('CHINESE_PRIMARY-0316','cnc_p064','口语交际：一起做游戏：邀请别人一起玩时说清规则，玩的时候轮流、守规则。','definition','chinese_primary');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('CHINESE_PRIMARY-0316','cnc_p064','口语交际：一起做游戏：邀请别人一起玩时说清规则，玩的时候轮流、守规则。','definition','chinese_primary'),
 ('CHINESE_PRIMARY-0317','cnc_p064','口语交际：一起做游戏的掌握标准：能按要求把话写完整；能判断哪一句更符合题目','criteria','chinese_primary'),
 ('CHINESE_PRIMARY-0318','cnc_p064','口语交际：一起做游戏属于习作基础模块，位于「一年级下册 第5单元 识字·人之初」。学习前建议先掌握：识字：《人之初》；再进入口语交际：一起做游戏的典型题型。','context','chinese_primary'),
 ('CHINESE_PRIMARY-0319','cnc_p064','口语交际：一起做游戏的掌握路径：1. 能按要求把话写完整；2. 能判断哪一句更符合题目','method','chinese_primary'),
@@ -17346,7 +18050,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CHINESE_PRIMARY-0524','cnc_p105','阅读《八角楼上》的掌握路径：1. 能根据短文选出和文字一致的信息；2. 能说出故事或短文的主要意思','method','chinese_primary'),
 ('CHINESE_PRIMARY-0525','cnc_p105','阅读《八角楼上》的易错点自检：对照掌握标准逐条核对——能根据短文选出和文字一致的信息；能说出故事或短文的主要意思。任一条不成立，先回到定义与前置知识，再做题。','pitfall','chinese_primary'),
 ('CHINESE_PRIMARY-0526','cnc_p106','阅读《朱德的扁担》：读懂朱德在井冈山和战士们一起挑粮，扁担上写着字。','definition','chinese_primary'),
-('CHINESE_PRIMARY-0527','cnc_p106','阅读《朱德的扁担》的掌握标准：能根据短文选出和文字一致的信息；能说出故事或短文的主要意思','criteria','chinese_primary'),
+('CHINESE_PRIMARY-0527','cnc_p106','阅读《朱德的扁担》的掌握标准：能根据短文选出和文字一致的信息；能说出故事或短文的主要意思','criteria','chinese_primary');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('CHINESE_PRIMARY-0528','cnc_p106','阅读《朱德的扁担》属于阅读理解模块，位于「二年级上册 第6单元 课文·八角楼上」。学习前建议先掌握：阅读《八角楼上》；再进入阅读《朱德的扁担》的典型题型。','context','chinese_primary'),
 ('CHINESE_PRIMARY-0529','cnc_p106','阅读《朱德的扁担》的掌握路径：1. 能根据短文选出和文字一致的信息；2. 能说出故事或短文的主要意思','method','chinese_primary'),
 ('CHINESE_PRIMARY-0530','cnc_p106','阅读《朱德的扁担》的易错点自检：对照掌握标准逐条核对——能根据短文选出和文字一致的信息；能说出故事或短文的主要意思。任一条不成立，先回到定义与前置知识，再做题。','pitfall','chinese_primary'),
@@ -17635,8 +18340,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CHINESE_PRIMARY-0813','cnc_p162','语文园地一·部首查字典属于识字写字模块，位于「三年级上册 第1单元 课文·大青树下的小学」。学习前建议先掌握：语文园地一·音序查字典、语文园地二·偏旁归类；再进入语文园地一·部首查字典的典型题型。','context','chinese_primary'),
 ('CHINESE_PRIMARY-0814','cnc_p162','语文园地一·部首查字典的掌握路径：1. 能分辨形近字和同音字；2. 能按偏旁和结构识记生字','method','chinese_primary'),
 ('CHINESE_PRIMARY-0815','cnc_p162','语文园地一·部首查字典的易错点自检：对照掌握标准逐条核对——能分辨形近字和同音字；能按偏旁和结构识记生字。任一条不成立，先回到定义与前置知识，再做题。','pitfall','chinese_primary'),
-('CHINESE_PRIMARY-0816','cnc_p163','古诗《望洞庭》：背诵刘禹锡《望洞庭》，知道白银盘比喻湖面，青螺比喻君山。','definition','chinese_primary');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('CHINESE_PRIMARY-0816','cnc_p163','古诗《望洞庭》：背诵刘禹锡《望洞庭》，知道白银盘比喻湖面，青螺比喻君山。','definition','chinese_primary'),
 ('CHINESE_PRIMARY-0817','cnc_p163','古诗《望洞庭》的掌握标准：能背出本册要求积累的诗句；能分清作者和诗句，不把字句记错','criteria','chinese_primary'),
 ('CHINESE_PRIMARY-0818','cnc_p163','古诗《望洞庭》属于古诗文积累模块，位于「三年级上册 第2单元 古诗·山行」。学习前建议先掌握：语文园地一·部首查字典、古诗《晓出净慈寺送林子方》；再进入古诗《望洞庭》的典型题型。','context','chinese_primary'),
 ('CHINESE_PRIMARY-0819','cnc_p163','古诗《望洞庭》的掌握路径：1. 能背出本册要求积累的诗句；2. 能分清作者和诗句，不把字句记错','method','chinese_primary'),
@@ -17847,7 +18551,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CHINESE_PRIMARY-1024','cnc_p204','阅读《荷花》的掌握路径：1. 能根据短文选出和文字一致的信息；2. 能说出故事或短文的主要意思','method','chinese_primary'),
 ('CHINESE_PRIMARY-1025','cnc_p204','阅读《荷花》的易错点自检：对照掌握标准逐条核对——能根据短文选出和文字一致的信息；能说出故事或短文的主要意思。任一条不成立，先回到定义与前置知识，再做题。','pitfall','chinese_primary'),
 ('CHINESE_PRIMARY-1026','cnc_p205','阅读《昆虫备忘录》：读汪曾祺的四则短文，分清复眼、花大姐、独角仙和蚂蚱，不和法布尔的《石蜂》记成同一篇。','definition','chinese_primary'),
-('CHINESE_PRIMARY-1027','cnc_p205','阅读《昆虫备忘录》的掌握标准：能根据短文选出和文字一致的信息；能说出故事或短文的主要意思','criteria','chinese_primary'),
+('CHINESE_PRIMARY-1027','cnc_p205','阅读《昆虫备忘录》的掌握标准：能根据短文选出和文字一致的信息；能说出故事或短文的主要意思','criteria','chinese_primary');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('CHINESE_PRIMARY-1028','cnc_p205','阅读《昆虫备忘录》属于阅读理解模块，位于「三年级下册 第1单元 古诗·绝句」。学习前建议先掌握：阅读《荷花》；再进入阅读《昆虫备忘录》的典型题型。','context','chinese_primary'),
 ('CHINESE_PRIMARY-1029','cnc_p205','阅读《昆虫备忘录》的掌握路径：1. 能根据短文选出和文字一致的信息；2. 能说出故事或短文的主要意思','method','chinese_primary'),
 ('CHINESE_PRIMARY-1030','cnc_p205','阅读《昆虫备忘录》的易错点自检：对照掌握标准逐条核对——能根据短文选出和文字一致的信息；能说出故事或短文的主要意思。任一条不成立，先回到定义与前置知识，再做题。','pitfall','chinese_primary'),
@@ -18136,8 +18841,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CHINESE_PRIMARY-1313','cnc_p262','阅读《麻雀》属于阅读理解模块，位于「四年级上册 第5单元 习作·生活万花筒」。学习前建议先掌握：快乐读书吧：很久很久以前；再进入阅读《麻雀》的典型题型。','context','chinese_primary'),
 ('CHINESE_PRIMARY-1314','cnc_p262','阅读《麻雀》的掌握路径：1. 能根据短文选出和文字一致的信息；2. 能说出故事或短文的主要意思','method','chinese_primary'),
 ('CHINESE_PRIMARY-1315','cnc_p262','阅读《麻雀》的易错点自检：对照掌握标准逐条核对——能根据短文选出和文字一致的信息；能说出故事或短文的主要意思。任一条不成立，先回到定义与前置知识，再做题。','pitfall','chinese_primary'),
-('CHINESE_PRIMARY-1316','cnc_p263','阅读《爬天都峰》：读懂「我」和爸爸爬黄山天都峰，遇到一位年纪像爷爷的老爷爷，两个人互相鼓劲，都爬了上去。','definition','chinese_primary');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('CHINESE_PRIMARY-1316','cnc_p263','阅读《爬天都峰》：读懂「我」和爸爸爬黄山天都峰，遇到一位年纪像爷爷的老爷爷，两个人互相鼓劲，都爬了上去。','definition','chinese_primary'),
 ('CHINESE_PRIMARY-1317','cnc_p263','阅读《爬天都峰》的掌握标准：能根据短文选出和文字一致的信息；能说出故事或短文的主要意思','criteria','chinese_primary'),
 ('CHINESE_PRIMARY-1318','cnc_p263','阅读《爬天都峰》属于阅读理解模块，位于「四年级上册 第5单元 习作·生活万花筒」。学习前建议先掌握：阅读《麻雀》；再进入阅读《爬天都峰》的典型题型。','context','chinese_primary'),
 ('CHINESE_PRIMARY-1319','cnc_p263','阅读《爬天都峰》的掌握路径：1. 能根据短文选出和文字一致的信息；2. 能说出故事或短文的主要意思','method','chinese_primary'),
@@ -18348,7 +19052,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CHINESE_PRIMARY-1524','cnc_p304','阅读《海上日出》的掌握路径：1. 能根据短文选出和文字一致的信息；2. 能说出故事或短文的主要意思','method','chinese_primary'),
 ('CHINESE_PRIMARY-1525','cnc_p304','阅读《海上日出》的易错点自检：对照掌握标准逐条核对——能根据短文选出和文字一致的信息；能说出故事或短文的主要意思。任一条不成立，先回到定义与前置知识，再做题。','pitfall','chinese_primary'),
 ('CHINESE_PRIMARY-1526','cnc_p305','阅读《记金华的双龙洞》：按路上、外洞、孔隙、内洞的顺序读叶圣陶的游记，知道孔隙要仰卧乘船才能过。','definition','chinese_primary'),
-('CHINESE_PRIMARY-1527','cnc_p305','阅读《记金华的双龙洞》的掌握标准：能根据短文选出和文字一致的信息；能说出故事或短文的主要意思','criteria','chinese_primary'),
+('CHINESE_PRIMARY-1527','cnc_p305','阅读《记金华的双龙洞》的掌握标准：能根据短文选出和文字一致的信息；能说出故事或短文的主要意思','criteria','chinese_primary');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('CHINESE_PRIMARY-1528','cnc_p305','阅读《记金华的双龙洞》属于阅读理解模块，位于「四年级下册 第5单元 习作·游_____」。学习前建议先掌握：阅读《海上日出》；再进入阅读《记金华的双龙洞》的典型题型。','context','chinese_primary'),
 ('CHINESE_PRIMARY-1529','cnc_p305','阅读《记金华的双龙洞》的掌握路径：1. 能根据短文选出和文字一致的信息；2. 能说出故事或短文的主要意思','method','chinese_primary'),
 ('CHINESE_PRIMARY-1530','cnc_p305','阅读《记金华的双龙洞》的易错点自检：对照掌握标准逐条核对——能根据短文选出和文字一致的信息；能说出故事或短文的主要意思。任一条不成立，先回到定义与前置知识，再做题。','pitfall','chinese_primary'),
@@ -18637,8 +19342,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CHINESE_PRIMARY-1813','cnc_p362','阅读《走遍天下书为侣》属于阅读理解模块，位于「五年级上册 第8单元 课文·古人谈读书」。学习前建议先掌握：阅读《忆读书》；再进入阅读《走遍天下书为侣》的典型题型。','context','chinese_primary'),
 ('CHINESE_PRIMARY-1814','cnc_p362','阅读《走遍天下书为侣》的掌握路径：1. 能根据短文选出和文字一致的信息；2. 能说出故事或短文的主要意思','method','chinese_primary'),
 ('CHINESE_PRIMARY-1815','cnc_p362','阅读《走遍天下书为侣》的易错点自检：对照掌握标准逐条核对——能根据短文选出和文字一致的信息；能说出故事或短文的主要意思。任一条不成立，先回到定义与前置知识，再做题。','pitfall','chinese_primary'),
-('CHINESE_PRIMARY-1816','cnc_p363','语文园地八·习作：推荐一本书：推荐一本书，要写出书名、大概写了什么、哪一处最打动你、为什么值得读。不能只写「这本书很好」。','definition','chinese_primary');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('CHINESE_PRIMARY-1816','cnc_p363','语文园地八·习作：推荐一本书：推荐一本书，要写出书名、大概写了什么、哪一处最打动你、为什么值得读。不能只写「这本书很好」。','definition','chinese_primary'),
 ('CHINESE_PRIMARY-1817','cnc_p363','语文园地八·习作：推荐一本书的掌握标准：能按要求把话写完整；能判断哪一句更符合题目','criteria','chinese_primary'),
 ('CHINESE_PRIMARY-1818','cnc_p363','语文园地八·习作：推荐一本书属于习作基础模块，位于「五年级上册 第8单元 课文·古人谈读书」。学习前建议先掌握：阅读《走遍天下书为侣》；再进入语文园地八·习作：推荐一本书的典型题型。','context','chinese_primary'),
 ('CHINESE_PRIMARY-1819','cnc_p363','语文园地八·习作：推荐一本书的掌握路径：1. 能按要求把话写完整；2. 能判断哪一句更符合题目','method','chinese_primary'),
@@ -18849,7 +19553,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CHINESE_PRIMARY-2024','cnc_p404','阅读《童年的发现》的掌握路径：1. 能根据短文选出和文字一致的信息；2. 能说出故事或短文的主要意思','method','chinese_primary'),
 ('CHINESE_PRIMARY-2025','cnc_p404','阅读《童年的发现》的易错点自检：对照掌握标准逐条核对——能根据短文选出和文字一致的信息；能说出故事或短文的主要意思。任一条不成立，先回到定义与前置知识，再做题。','pitfall','chinese_primary'),
 ('CHINESE_PRIMARY-2026','cnc_p405','习作：漫画的启示：先写画面上有谁、在做什么，再写从这幅画里明白的道理。道理要和画面扣得上。它和五年级上册写老师特点的「漫画」不是同一篇习作。','definition','chinese_primary'),
-('CHINESE_PRIMARY-2027','cnc_p405','习作：漫画的启示的掌握标准：能按要求把话写完整；能判断哪一句更符合题目','criteria','chinese_primary'),
+('CHINESE_PRIMARY-2027','cnc_p405','习作：漫画的启示的掌握标准：能按要求把话写完整；能判断哪一句更符合题目','criteria','chinese_primary');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('CHINESE_PRIMARY-2028','cnc_p405','习作：漫画的启示属于习作基础模块，位于「五年级下册 第8单元 文言文·杨氏之子」。学习前建议先掌握：阅读《童年的发现》、习作：把一个人的特点写具体；再进入习作：漫画的启示的典型题型。','context','chinese_primary'),
 ('CHINESE_PRIMARY-2029','cnc_p405','习作：漫画的启示的掌握路径：1. 能按要求把话写完整；2. 能判断哪一句更符合题目','method','chinese_primary'),
 ('CHINESE_PRIMARY-2030','cnc_p405','习作：漫画的启示的易错点自检：对照掌握标准逐条核对——能按要求把话写完整；能判断哪一句更符合题目。任一条不成立，先回到定义与前置知识，再做题。','pitfall','chinese_primary'),
@@ -19138,8 +19843,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CHINESE_PRIMARY-2313','cnc_p462','阅读《鲁滨逊漂流记》属于阅读理解模块，位于「六年级下册 第2单元 名著·鲁滨逊漂流记」。学习前建议先掌握：语文园地一·易错字音：粥、宵、饺、祭、阅读《草船借箭》；再进入阅读《鲁滨逊漂流记》的典型题型。','context','chinese_primary'),
 ('CHINESE_PRIMARY-2314','cnc_p462','阅读《鲁滨逊漂流记》的掌握路径：1. 能根据短文选出和文字一致的信息；2. 能说出故事或短文的主要意思','method','chinese_primary'),
 ('CHINESE_PRIMARY-2315','cnc_p462','阅读《鲁滨逊漂流记》的易错点自检：对照掌握标准逐条核对——能根据短文选出和文字一致的信息；能说出故事或短文的主要意思。任一条不成立，先回到定义与前置知识，再做题。','pitfall','chinese_primary'),
-('CHINESE_PRIMARY-2316','cnc_p463','阅读《骑鹅旅行记》：读懂拉格洛芙写的尼尔斯被变成小人以后骑鹅旅行，后来变得善良。不要和鲁滨逊记成同一个故事。','definition','chinese_primary');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('CHINESE_PRIMARY-2316','cnc_p463','阅读《骑鹅旅行记》：读懂拉格洛芙写的尼尔斯被变成小人以后骑鹅旅行，后来变得善良。不要和鲁滨逊记成同一个故事。','definition','chinese_primary'),
 ('CHINESE_PRIMARY-2317','cnc_p463','阅读《骑鹅旅行记》的掌握标准：能根据短文选出和文字一致的信息；能说出故事或短文的主要意思','criteria','chinese_primary'),
 ('CHINESE_PRIMARY-2318','cnc_p463','阅读《骑鹅旅行记》属于阅读理解模块，位于「六年级下册 第2单元 名著·鲁滨逊漂流记」。学习前建议先掌握：阅读《鲁滨逊漂流记》；再进入阅读《骑鹅旅行记》的典型题型。','context','chinese_primary'),
 ('CHINESE_PRIMARY-2319','cnc_p463','阅读《骑鹅旅行记》的掌握路径：1. 能根据短文选出和文字一致的信息；2. 能说出故事或短文的主要意思','method','chinese_primary'),
@@ -19350,7 +20054,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CHINESE_PRIMARY-2524','cnc_p014','「声母 j、q、x」典型题（standard）：「西」的声母是哪一个？ 参考答案：B。解析：西是 xī，声母是 x。读成 s 会像「私」，读成 sh 会像「师」。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_PRIMARY-2525','cnc_p014','「声母 j、q、x」典型题（standard）：「下」的声母是哪一个？ 参考答案：C。解析：下是 xià，声母是 x。请是 q，家是 j，撒才是 s。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_PRIMARY-2526','cnc_p014','「声母 j、q、x」课标要求（拼音）：能读准声母、韵母、声调和整体认读音节，借助拼音认读汉字，拼读音节。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
-('CHINESE_PRIMARY-2527','cnc_p015','「平舌声母 z、c、s」典型题（basic）：「字」的声母是哪一个？ 参考答案：A。解析：字是平舌音 zì。翘舌音 zh 会读成「知」一类。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('CHINESE_PRIMARY-2527','cnc_p015','「平舌声母 z、c、s」典型题（basic）：「字」的声母是哪一个？ 参考答案：A。解析：字是平舌音 zì。翘舌音 zh 会读成「知」一类。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('CHINESE_PRIMARY-2528','cnc_p015','「平舌声母 z、c、s」典型题（standard）：「四」的声母是哪一个？ 参考答案：C。解析：四是平舌音 sì。十才是翘舌音 shí。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_PRIMARY-2529','cnc_p015','「平舌声母 z、c、s」典型题（standard）：读 z、c、s 时，舌头应当怎样？ 参考答案：D。解析：z、c、s 是平舌音，舌尖放平。翘起来的是 zh、ch、sh。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_PRIMARY-2530','cnc_p015','「平舌声母 z、c、s」课标要求（拼音）：能读准声母、韵母、声调和整体认读音节，借助拼音认读汉字，拼读音节。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
@@ -19639,8 +20344,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CHINESE_PRIMARY-2813','cnc_p086','「识字：《树之歌》」典型题（standard）：「木棉喜暖在南方，桦树耐寒守北疆」是在说什么？ 参考答案：C。解析：木棉喜欢温暖的南方，桦树耐寒，守在北方。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_PRIMARY-2814','cnc_p086','「识字：《树之歌》」课标要求（识字写字）：喜欢学习汉字，有主动识字、写字的愿望。能按笔画和偏旁分辨常见汉字，认识常用汉字，其中一部分会写。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('CHINESE_PRIMARY-2815','cnc_p087','「识字：《拍手歌》」典型题（basic）：「你拍二，我拍二」后面说的是什么？ 参考答案：A。解析：拍二写孔雀和锦鸡。熊猫是拍七，雁群是拍四。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('CHINESE_PRIMARY-2816','cnc_p087','「识字：《拍手歌》」典型题（standard）：熊猫在课文里做什么？ 参考答案：C。解析：你拍七，我拍七，竹林熊猫在嬉戏。飞翔的是雄鹰。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('CHINESE_PRIMARY-2816','cnc_p087','「识字：《拍手歌》」典型题（standard）：熊猫在课文里做什么？ 参考答案：C。解析：你拍七，我拍七，竹林熊猫在嬉戏。飞翔的是雄鹰。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_PRIMARY-2817','cnc_p087','「识字：《拍手歌》」典型题（standard）：课文最后要大家怎样对待动物？ 参考答案：D。解析：拍九说人和动物是朋友，拍十说保护动物是大事。拍八还说大小动物都有家。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_PRIMARY-2818','cnc_p087','「识字：《拍手歌》」课标要求（识字写字）：喜欢学习汉字，有主动识字、写字的愿望。能按笔画和偏旁分辨常见汉字，认识常用汉字，其中一部分会写。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('CHINESE_PRIMARY-2819','cnc_p088','「识字：《田家四季歌》」典型题（basic）：春季里，课文写了哪些景象？ 参考答案：B。解析：春季是花开、草长、蝴蝶飞。稻谷是秋季，采桑养蚕、插秧是夏季。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -19851,7 +20555,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CHINESE_PRIMARY-3024','cnc_p138','「阅读《亡羊补牢》」典型题（standard）：他一开始怎样想？ 参考答案：B。解析：他觉得羊已经丢了，修不修都一样，所以没有修。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_PRIMARY-3025','cnc_p138','「阅读《亡羊补牢》」典型题（standard）：第二天又丢了羊，他才明白什么？ 参考答案：C。解析：他又丢了一只羊，这才动手把窟窿堵上。从此羊不再丢。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_PRIMARY-3026','cnc_p138','「阅读《亡羊补牢》」课标要求（阅读理解）：能读懂浅近的童话、寓言和故事，借助图画和生活经验说出主要内容。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
-('CHINESE_PRIMARY-3027','cnc_p139','「阅读《揠苗助长》」典型题（basic）：那个人为什么去拔苗？ 参考答案：A。解析：他巴望自己的禾苗长得快些，天天去看，还是觉得慢。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('CHINESE_PRIMARY-3027','cnc_p139','「阅读《揠苗助长》」典型题（basic）：那个人为什么去拔苗？ 参考答案：A。解析：他巴望自己的禾苗长得快些，天天去看，还是觉得慢。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('CHINESE_PRIMARY-3028','cnc_p139','「阅读《揠苗助长》」典型题（standard）：回到家他怎样说？ 参考答案：C。解析：他并不知道这样做有害，还高兴地告诉家里人。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_PRIMARY-3029','cnc_p139','「阅读《揠苗助长》」典型题（standard）：结果怎样？ 参考答案：D。解析：儿子跑去一看，苗都枯死了。违反生长规律，反而帮了倒忙。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_PRIMARY-3030','cnc_p139','「阅读《揠苗助长》」课标要求（阅读理解）：能读懂浅近的童话、寓言和故事，借助图画和生活经验说出主要内容。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
@@ -20140,8 +20845,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CHINESE_PRIMARY-3313','cnc_p210','「阅读《池子与河流》」典型题（standard）：这则寓言的作者是谁？它在说什么？ 参考答案：C。解析：《池子与河流》是克雷洛夫的寓言。道理是：生命要流动、要做事，不能贪图安逸。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_PRIMARY-3314','cnc_p210','「阅读《池子与河流》」课标要求（阅读理解）：能初步把握文章的主要内容，复述叙事性作品的大意，并借助注释读懂本学段的浅易文言文。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('CHINESE_PRIMARY-3315','cnc_p211','「语文园地二·守株待兔与亡羊补牢」典型题（basic）：「守株待兔」用来批评什么样的人？ 参考答案：A。解析：守株待兔是白捡了一次，就不再劳动，坐等下一次。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('CHINESE_PRIMARY-3316','cnc_p211','「语文园地二·守株待兔与亡羊补牢」典型题（standard）：哪一个成语适合「把禾苗拔高，结果苗枯死了」？ 参考答案：C。解析：揠苗助长是太急，违反规律，反而把事情办坏。坐井观天是见识少。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('CHINESE_PRIMARY-3316','cnc_p211','「语文园地二·守株待兔与亡羊补牢」典型题（standard）：哪一个成语适合「把禾苗拔高，结果苗枯死了」？ 参考答案：C。解析：揠苗助长是太急，违反规律，反而把事情办坏。坐井观天是见识少。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_PRIMARY-3317','cnc_p211','「语文园地二·守株待兔与亡羊补牢」典型题（standard）：朋友劝告你把已经做错的事赶快改正。用哪个成语最合适？ 参考答案：D。解析：劝告别人及时补救，用亡羊补牢最合适。守株待兔和揠苗助长都是不好的做法。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_PRIMARY-3318','cnc_p211','「语文园地二·守株待兔与亡羊补牢」课标要求（词语）：能联系上下文理解词语，积累成语和课文中的词语，并初步体会词语的感情色彩。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('CHINESE_PRIMARY-3319','cnc_p212','「快乐读书吧：小故事大道理」典型题（basic）：「小故事大道理」主要读哪一类书？ 参考答案：B。解析：守株待兔、伊索寓言、克雷洛夫寓言都是短故事，里面有一个道理。空白本和口诀表不是。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -20352,7 +21056,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CHINESE_PRIMARY-3524','cnc_p263','「阅读《爬天都峰》」典型题（standard）：「我」看见老爷爷也要爬，心里怎样想？ 参考答案：C。解析：看见别人在爬，自己也有了力气。老爷爷看见小孩在爬，同样加了劲。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_PRIMARY-3525','cnc_p263','「阅读《爬天都峰》」典型题（standard）：爸爸后来怎样说这一老一小？ 参考答案：D。解析：小孩看爷爷，爷爷看小孩，彼此给对方勇气。这是课文要说的。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_PRIMARY-3526','cnc_p263','「阅读《爬天都峰》」课标要求（阅读理解）：能初步把握文章的主要内容，复述叙事性作品的大意，并借助注释读懂本学段的浅易文言文。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
-('CHINESE_PRIMARY-3527','cnc_p264','「习作：生活万花筒 ·把景物/事情写具体」典型题（basic）：哪一句把家里的景物写具体了？ 参考答案：B。解析：例文《我家的杏熟了》会写出颜色和动态。只写「熟了」，别人看不见。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('CHINESE_PRIMARY-3527','cnc_p264','「习作：生活万花筒 ·把景物/事情写具体」典型题（basic）：哪一句把家里的景物写具体了？ 参考答案：B。解析：例文《我家的杏熟了》会写出颜色和动态。只写「熟了」，别人看不见。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('CHINESE_PRIMARY-3528','cnc_p264','「习作：生活万花筒 ·把景物/事情写具体」典型题（standard）：把一件生活里的事写具体，下面哪种做法合适？ 参考答案：D。解析：颜色、声音和动作都能让事情具体起来。没有看见的不能写成看见了。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_PRIMARY-3529','cnc_p264','「习作：生活万花筒 ·把景物/事情写具体」典型题（standard）：《我家的杏熟了》和《小木船》在这次习作里是什么？ 参考答案：A。解析：一篇写家里的杏，一篇写小木船和朋友。它们教写法，不单独立成课文。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_PRIMARY-3530','cnc_p264','「习作：生活万花筒 ·把景物/事情写具体」课标要求（习作基础）：能观察周围世界，不拘形式地写下见闻和感受，把一段话的意思写清楚，并学着写日记。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
@@ -20641,8 +21346,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CHINESE_PRIMARY-3813','cnc_p335','「阅读《猎人海力布》」典型题（standard）：他为什么最后变成了石头？ 参考答案：D。解析：他宁可自己变石头，也要把灾难说清楚。乡亲们这才搬走，并纪念他。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_PRIMARY-3814','cnc_p335','「阅读《猎人海力布》」课标要求（阅读理解）：能阅读叙事性作品和说明性文章，把握主要内容，体会作者的思想感情。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('CHINESE_PRIMARY-3815','cnc_p336','「阅读《牛郎织女》」典型题（basic）：老牛在牛郎成亲这件事里做了什么？ 参考答案：B。解析：老牛会说话，把下凡的时间和取衣的办法告诉了牛郎。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('CHINESE_PRIMARY-3816','cnc_p336','「阅读《牛郎织女》」典型题（standard）：他们哪一天可以相会？ 参考答案：D。解析：七月初七，喜鹊飞来搭成桥，他们才能见一面。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('CHINESE_PRIMARY-3816','cnc_p336','「阅读《牛郎织女》」典型题（standard）：他们哪一天可以相会？ 参考答案：D。解析：七月初七，喜鹊飞来搭成桥，他们才能见一面。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_PRIMARY-3817','cnc_p336','「阅读《牛郎织女》」典型题（standard）：这个故事是什么体裁？ 参考答案：A。解析：牛郎织女是口头流传的民间故事。猎人海力布也是民间故事，但情节不能对调。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_PRIMARY-3818','cnc_p336','「阅读《牛郎织女》」课标要求（阅读理解）：能阅读叙事性作品和说明性文章，把握主要内容，体会作者的思想感情。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('CHINESE_PRIMARY-3819','cnc_p337','「语文园地三·习作：故事新编」典型题（basic）：哪一种是故事新编？ 参考答案：C。解析：人物还是海力布，情节是课文里没有的新事情。抄原文或换成不相干的事，都不是新编。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -20853,7 +21557,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CHINESE_PRIMARY-4024','cnc_p388','「语文园地四·描写人物的词语」典型题（standard）：哪一句的词语和人物对得上？ 参考答案：D。解析：攥拳头、目光炯炯都是有力量的样子。睡着了不能目不转睛。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_PRIMARY-4025','cnc_p388','「语文园地四·描写人物的词语」典型题（standard）：批评一个人不动脑子就决定，该用哪一个？ 参考答案：A。解析：武断带有批评。果断、坚定、认真是夸奖。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_PRIMARY-4026','cnc_p388','「语文园地四·描写人物的词语」课标要求（词语）：能联系上下文和自己的积累，推想词语在文中的意思，并体会含义比较深刻的词句。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
-('CHINESE_PRIMARY-4027','cnc_p389','「阅读《人物描写一组》」典型题（basic）：《摔跤》里和胖墩儿比赛的是谁？结果怎样？ 参考答案：C。解析：小嘎子选自《小兵张嘎》。围着转、用腿勾，反而被胖墩儿摔倒。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('CHINESE_PRIMARY-4027','cnc_p389','「阅读《人物描写一组》」典型题（basic）：《摔跤》里和胖墩儿比赛的是谁？结果怎样？ 参考答案：C。解析：小嘎子选自《小兵张嘎》。围着转、用腿勾，反而被胖墩儿摔倒。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('CHINESE_PRIMARY-4028','cnc_p389','「阅读《人物描写一组》」典型题（standard）：严监生临死为什么伸着两根手指？ 参考答案：A。解析：赵氏挑掉一茎，他才断气。这个细节写他吝啬。选自《儒林外史》。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_PRIMARY-4029','cnc_p389','「阅读《人物描写一组》」典型题（standard）：三则放在一起，是要学什么？ 参考答案：B。解析：摔、树、灯草，各抓住一点。空话谁都可以用，看不出是谁。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_PRIMARY-4030','cnc_p389','「阅读《人物描写一组》」课标要求（阅读理解）：能阅读叙事性作品和说明性文章，把握主要内容，体会作者的思想感情。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
@@ -21142,8 +21847,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CHINESE_PRIMARY-4313','cnc_p460','「习作：家乡的风俗」典型题（standard）：哪一种材料不适合放进这篇习作？ 参考答案：A。解析：测验和风俗无关。粽子、灯会、祭灶才是习俗。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_PRIMARY-4314','cnc_p460','「习作：家乡的风俗」课标要求（习作基础）：能写简单的记实作文，内容具体，感情真实，围绕中心选择材料，并分段把事情写清楚。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('CHINESE_PRIMARY-4315','cnc_p461','「语文园地一·易错字音：粥、宵、饺、祭」典型题（basic）：「腊八粥」的「粥」读哪一个？ 参考答案：C。解析：粥读 zhōu。不能读成住。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('CHINESE_PRIMARY-4316','cnc_p461','「语文园地一·易错字音：粥、宵、饺、祭」典型题（standard）：「饺子」的「饺」读哪一个？ 参考答案：A。解析：饺子读 jiǎo，和搅的韵母一样，不是交。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('CHINESE_PRIMARY-4316','cnc_p461','「语文园地一·易错字音：粥、宵、饺、祭」典型题（standard）：「饺子」的「饺」读哪一个？ 参考答案：A。解析：饺子读 jiǎo，和搅的韵母一样，不是交。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_PRIMARY-4317','cnc_p461','「语文园地一·易错字音：粥、宵、饺、祭」典型题（standard）：「祭灶」的「祭」读哪一个？ 参考答案：B。解析：祭灶、祭奠读 jì。腊月二十三要祭灶。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_PRIMARY-4318','cnc_p461','「语文园地一·易错字音：粥、宵、饺、祭」课标要求（识字写字）：有较强的独立识字能力，能根据偏旁和语境辨析字义，并读准易错字音。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('CHINESE_PRIMARY-4319','cnc_p462','「阅读《鲁滨逊漂流记》」典型题（basic）：《鲁滨逊漂流记》的作者是谁？ 参考答案：D。解析：作者是英国作家笛福。马克·吐温写的是汤姆·索亚。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -21274,6 +21978,362 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CHINESE_PRIMARY-4444','cnc_p493','「词《卜算子·送鲍浩然之浙东》」典型题（standard）：「若到江南赶上春」的下一句是哪一句？ 参考答案：A。解析：赶上了江南的春天，就千万和春天待在一起。更尽一杯酒是王维的诗。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_PRIMARY-4445','cnc_p493','「词《卜算子·送鲍浩然之浙东》」典型题（standard）：这首词的作者是谁？ 参考答案：B。解析：送鲍浩然去浙东的是王观。王维写的是《送元二使安西》，两首送别不要记成一个人。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_PRIMARY-4446','cnc_p493','「词《卜算子·送鲍浩然之浙东》」课标要求（古诗文积累）：诵读优秀诗文，注意通过语气和节奏体会情感，背诵本学段古诗，分辨容易记混的字句。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
+('COLLEGE_PHYSICS-0001','COLLEGE_PHYSICS-MECH-001','【定义】质点运动学：位置矢量 r(t) 对时间求导得速度 v = dr/dt，再求导得加速度 a = dv/dt；匀加速直线运动满足 v = v0 + at、x = v0t + ½at²、v² − v0² = 2ax。','definition','college_physics'),
+('COLLEGE_PHYSICS-0002','COLLEGE_PHYSICS-MECH-001','【关键关系】质点运动学：位置矢量 r(t) 对时间求导得速度 v = dr/dt，再求导得加速度 a = dv/dt','formula','college_physics'),
+('COLLEGE_PHYSICS-0003','COLLEGE_PHYSICS-MECH-001','【考核要点】质点运动学：能由运动方程求速度与加速度。；能处理抛体运动的分解。；能区分平均速度与瞬时速度。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0004','COLLEGE_PHYSICS-MECH-001','【解题步骤】质点运动学：第1步 能由运动方程求速度与加速度。；第2步 能处理抛体运动的分解。；第3步 能区分平均速度与瞬时速度。','method','college_physics'),
+('COLLEGE_PHYSICS-0005','COLLEGE_PHYSICS-MECH-001','【例题】物体做匀加速直线运动，3 s 内速度由 2 m/s 增到 8 m/s，加速度是多少？
+【参考答案】a = (8−2)/3 = 2 m/s²。','example','college_physics'),
+('COLLEGE_PHYSICS-0006','COLLEGE_PHYSICS-MECH-001','【易错根因】质点运动学：常见错误是把平均速度公式用到变加速运动上。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0007','COLLEGE_PHYSICS-MECH-001','【知识定位】质点运动学属于「力学」模块，是本课程的知识链起点。','context','college_physics'),
+('COLLEGE_PHYSICS-0008','COLLEGE_PHYSICS-MECH-002','【定义】牛顿运动定律与受力分析：牛顿第一定律定义惯性系，第二定律 F = ma 只在惯性系成立，第三定律说明作用力与反作用力等大反向、作用在不同物体上；解题关键是隔离体受力分析。','definition','college_physics'),
+('COLLEGE_PHYSICS-0009','COLLEGE_PHYSICS-MECH-002','【关键关系】牛顿运动定律与受力分析：牛顿第一定律定义惯性系，第二定律 F = ma 只在惯性系成立，第三定律说明作用力与反作用力等大反向、作用在不同物体上','formula','college_physics'),
+('COLLEGE_PHYSICS-0010','COLLEGE_PHYSICS-MECH-002','【考核要点】牛顿运动定律与受力分析：能对连接体做隔离体受力分析。；能区分平衡力与作用力反作用力。；能在非惯性系中引入惯性力。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0011','COLLEGE_PHYSICS-MECH-002','【解题步骤】牛顿运动定律与受力分析：第1步 能对连接体做隔离体受力分析。；第2步 能区分平衡力与作用力反作用力。；第3步 能在非惯性系中引入惯性力。','method','college_physics'),
+('COLLEGE_PHYSICS-0012','COLLEGE_PHYSICS-MECH-002','【例题】电梯以 2 m/s² 加速上升，60 kg 的人对地板的压力是多少？
+【参考答案】N = m(g+a) = 60×(9.8+2) ≈ 708 N。','example','college_physics'),
+('COLLEGE_PHYSICS-0013','COLLEGE_PHYSICS-MECH-002','【易错根因】牛顿运动定律与受力分析：常见错误是把作用力与反作用力当成一对平衡力相互抵消。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0014','COLLEGE_PHYSICS-MECH-002','【知识定位】牛顿运动定律与受力分析属于「力学」模块，学习前应先掌握：质点运动学。','context','college_physics'),
+('COLLEGE_PHYSICS-0015','COLLEGE_PHYSICS-MECH-003','【定义】动量定理与动量守恒：冲量 I = ∫F dt 等于动量增量 Δp；系统合外力为零时总动量守恒，碰撞、爆炸等问题优先用动量守恒。','definition','college_physics'),
+('COLLEGE_PHYSICS-0016','COLLEGE_PHYSICS-MECH-003','【关键关系】动量定理与动量守恒：冲量 I = ∫F dt 等于动量增量 Δp','formula','college_physics'),
+('COLLEGE_PHYSICS-0017','COLLEGE_PHYSICS-MECH-003','【考核要点】动量定理与动量守恒：能用动量定理求平均冲力。；能判断动量守恒的适用条件。；能处理完全弹性与非弹性碰撞。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0018','COLLEGE_PHYSICS-MECH-003','【解题步骤】动量定理与动量守恒：第1步 能用动量定理求平均冲力。；第2步 能判断动量守恒的适用条件。；第3步 能处理完全弹性与非弹性碰撞。','method','college_physics'),
+('COLLEGE_PHYSICS-0019','COLLEGE_PHYSICS-MECH-003','【例题】0.1 kg 的球以 10 m/s 撞墙后以 8 m/s 反弹，接触 0.02 s，平均冲力多大？
+【参考答案】Δp = 0.1×(−8−10) = −1.8 kg·m/s，F = 1.8/0.02 = 90 N。','example','college_physics'),
+('COLLEGE_PHYSICS-0020','COLLEGE_PHYSICS-MECH-003','【易错根因】动量定理与动量守恒：常见错误是反弹时速度方向取反却忘记动量是矢量相减。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0021','COLLEGE_PHYSICS-MECH-003','【知识定位】动量定理与动量守恒属于「力学」模块，学习前应先掌握：牛顿运动定律与受力分析。','context','college_physics'),
+('COLLEGE_PHYSICS-0022','COLLEGE_PHYSICS-MECH-004','【定义】功与动能定理：功 W = ∫F·dr，合外力做功等于动能增量 W = ΔEk = ½mv² − ½mv0²；变力做功需沿路径积分。','definition','college_physics'),
+('COLLEGE_PHYSICS-0023','COLLEGE_PHYSICS-MECH-004','【关键关系】功与动能定理：功 W = ∫F·dr，合外力做功等于动能增量 W = ΔEk = ½mv² − ½mv0²','formula','college_physics'),
+('COLLEGE_PHYSICS-0024','COLLEGE_PHYSICS-MECH-004','【考核要点】功与动能定理：能计算变力做功。；能用动能定理求末速度。；能判断摩擦力做功的正负。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0025','COLLEGE_PHYSICS-MECH-004','【解题步骤】功与动能定理：第1步 能计算变力做功。；第2步 能用动能定理求末速度。；第3步 能判断摩擦力做功的正负。','method','college_physics'),
+('COLLEGE_PHYSICS-0026','COLLEGE_PHYSICS-MECH-004','【例题】质量 2 kg 的物体受恒力 10 N 沿力方向移动 3 m，动能增加多少？
+【参考答案】W = 10×3 = 30 J。','example','college_physics'),
+('COLLEGE_PHYSICS-0027','COLLEGE_PHYSICS-MECH-004','【易错根因】功与动能定理：常见错误是把功写成 F·t（冲量）而非 F·s。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0028','COLLEGE_PHYSICS-MECH-004','【知识定位】功与动能定理属于「力学」模块，学习前应先掌握：牛顿运动定律与受力分析。','context','college_physics'),
+('COLLEGE_PHYSICS-0029','COLLEGE_PHYSICS-MECH-005','【定义】势能与机械能守恒：保守力做功与路径无关，可定义势能：重力势能 mgh、弹性势能 ½kx²、引力势能 −GMm/r；只有保守力做功时机械能守恒。','definition','college_physics'),
+('COLLEGE_PHYSICS-0030','COLLEGE_PHYSICS-MECH-005','【考核要点】势能与机械能守恒：能判断某力是否为保守力。；能列机械能守恒方程求解。；能处理含摩擦的能量转化问题。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0031','COLLEGE_PHYSICS-MECH-005','【解题步骤】势能与机械能守恒：第1步 能判断某力是否为保守力。；第2步 能列机械能守恒方程求解。；第3步 能处理含摩擦的能量转化问题。','method','college_physics'),
+('COLLEGE_PHYSICS-0032','COLLEGE_PHYSICS-MECH-005','【例题】小球从高 h 处自由下滑到光滑半圆轨道底端，速度多大？
+【参考答案】由 mgh = ½mv² 得 v = √(2gh)。','example','college_physics'),
+('COLLEGE_PHYSICS-0033','COLLEGE_PHYSICS-MECH-005','【易错根因】势能与机械能守恒：常见错误是在有摩擦时仍直接用机械能守恒。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0034','COLLEGE_PHYSICS-MECH-005','【知识定位】势能与机械能守恒属于「力学」模块，学习前应先掌握：功与动能定理。','context','college_physics'),
+('COLLEGE_PHYSICS-0035','COLLEGE_PHYSICS-MECH-006','【定义】刚体定轴转动：转动惯量 I = Σm_i r_i²，转动定律 M = Iβ，转动动能 ½Iω²；常见刚体：细杆绕端点 I = mL²/3，圆盘绕中心 I = mR²/2。','definition','college_physics'),
+('COLLEGE_PHYSICS-0036','COLLEGE_PHYSICS-MECH-006','【关键关系】刚体定轴转动：转动惯量 I = Σm_i r_i²，转动定律 M = Iβ，转动动能 ½Iω²','formula','college_physics'),
+('COLLEGE_PHYSICS-0037','COLLEGE_PHYSICS-MECH-006','【考核要点】刚体定轴转动：能计算简单刚体的转动惯量。；能用转动定律求角加速度。；能处理滑轮-绳-物块的联动问题。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0038','COLLEGE_PHYSICS-MECH-006','【解题步骤】刚体定轴转动：第1步 能计算简单刚体的转动惯量。；第2步 能用转动定律求角加速度。；第3步 能处理滑轮-绳-物块的联动问题。','method','college_physics'),
+('COLLEGE_PHYSICS-0039','COLLEGE_PHYSICS-MECH-006','【例题】质量 m、长 L 的均匀细杆绕一端转动，转动惯量是多少？
+【参考答案】I = mL²/3。','example','college_physics'),
+('COLLEGE_PHYSICS-0040','COLLEGE_PHYSICS-MECH-006','【易错根因】刚体定轴转动：常见错误是套用绕质心的 mL²/12 而不做平行轴修正。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0041','COLLEGE_PHYSICS-MECH-006','【知识定位】刚体定轴转动属于「力学」模块，学习前应先掌握：牛顿运动定律与受力分析。','context','college_physics'),
+('COLLEGE_PHYSICS-0042','COLLEGE_PHYSICS-MECH-007','【定义】角动量与角动量守恒：角动量 L = r × p，刚体定轴转动 L = Iω；合外力矩为零时角动量守恒，花样滑冰收臂加速就是典型例子。','definition','college_physics'),
+('COLLEGE_PHYSICS-0043','COLLEGE_PHYSICS-MECH-007','【关键关系】角动量与角动量守恒：角动量 L = r × p，刚体定轴转动 L = Iω','formula','college_physics'),
+('COLLEGE_PHYSICS-0044','COLLEGE_PHYSICS-MECH-007','【考核要点】角动量与角动量守恒：能判断角动量守恒条件。；能用 I1ω1 = I2ω2 求解。；能解释开普勒第二定律与角动量守恒的关系。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0045','COLLEGE_PHYSICS-MECH-007','【解题步骤】角动量与角动量守恒：第1步 能判断角动量守恒条件。；第2步 能用 I1ω1 = I2ω2 求解。；第3步 能解释开普勒第二定律与角动量守恒的关系。','method','college_physics'),
+('COLLEGE_PHYSICS-0046','COLLEGE_PHYSICS-MECH-007','【例题】滑冰者收臂使转动惯量减半，角速度变为原来的几倍？
+【参考答案】2 倍（角动量守恒）。','example','college_physics'),
+('COLLEGE_PHYSICS-0047','COLLEGE_PHYSICS-MECH-007','【易错根因】角动量与角动量守恒：常见错误是只在无外力时才认为角动量守恒，忽略「力矩为零」才是条件。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0048','COLLEGE_PHYSICS-MECH-007','【知识定位】角动量与角动量守恒属于「力学」模块，学习前应先掌握：刚体定轴转动。','context','college_physics'),
+('COLLEGE_PHYSICS-0049','COLLEGE_PHYSICS-MECH-008','【定义】万有引力与天体运动：万有引力 F = GMm/r²，卫星环绕速度 v = √(GM/r)，第一宇宙速度 7.9 km/s、第二宇宙速度 11.2 km/s；引力势能取无穷远为零时为 −GMm/r。','definition','college_physics'),
+('COLLEGE_PHYSICS-0050','COLLEGE_PHYSICS-MECH-008','【关键关系】万有引力与天体运动：万有引力 F = GMm/r²，卫星环绕速度 v = √(GM/r)，第一宇宙速度 7.9 km/s、第二宇宙速度 11.2 km/s','formula','college_physics'),
+('COLLEGE_PHYSICS-0051','COLLEGE_PHYSICS-MECH-008','【考核要点】万有引力与天体运动：能推导卫星环绕速度。；能区分三个宇宙速度的物理意义。；能计算同步卫星的轨道高度。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0052','COLLEGE_PHYSICS-MECH-008','【解题步骤】万有引力与天体运动：第1步 能推导卫星环绕速度。；第2步 能区分三个宇宙速度的物理意义。；第3步 能计算同步卫星的轨道高度。','method','college_physics'),
+('COLLEGE_PHYSICS-0053','COLLEGE_PHYSICS-MECH-008','【例题】地球半径 6400 km，近地卫星环绕速度约为多少？
+【参考答案】v = √(gR) ≈ 7.9 km/s。','example','college_physics'),
+('COLLEGE_PHYSICS-0054','COLLEGE_PHYSICS-MECH-008','【易错根因】万有引力与天体运动：常见错误是把第一宇宙速度当作逃逸速度。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0055','COLLEGE_PHYSICS-MECH-008','【知识定位】万有引力与天体运动属于「力学」模块，学习前应先掌握：牛顿运动定律与受力分析、势能与机械能守恒。','context','college_physics'),
+('COLLEGE_PHYSICS-0056','COLLEGE_PHYSICS-THERM-009','【定义】理想气体状态方程：pV = nRT = NkT，R = 8.31 J/(mol·K)、k = 1.38×10⁻²³ J/K；标准状况下 1 mol 气体体积约 22.4 L。','definition','college_physics'),
+('COLLEGE_PHYSICS-0057','COLLEGE_PHYSICS-THERM-009','【关键关系】理想气体状态方程：pV = nRT = NkT，R = 8.31 J/(mol·K)、k = 1.38×10⁻²³ J/K','formula','college_physics'),
+('COLLEGE_PHYSICS-0058','COLLEGE_PHYSICS-THERM-009','【考核要点】理想气体状态方程：能用状态方程求压强、体积或温度。；能区分 R 与 k 的适用对象。；能处理混合气体分压。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0059','COLLEGE_PHYSICS-THERM-009','【解题步骤】理想气体状态方程：第1步 能用状态方程求压强、体积或温度。；第2步 能区分 R 与 k 的适用对象。；第3步 能处理混合气体分压。','method','college_physics'),
+('COLLEGE_PHYSICS-0060','COLLEGE_PHYSICS-THERM-009','【例题】1 mol 理想气体在 300 K、1 atm 下体积约为多少？
+【参考答案】V = nRT/p ≈ 24.6 L。','example','college_physics'),
+('COLLEGE_PHYSICS-0061','COLLEGE_PHYSICS-THERM-009','【易错根因】理想气体状态方程：常见错误是把摄氏温度直接代入状态方程。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0062','COLLEGE_PHYSICS-THERM-009','【知识定位】理想气体状态方程属于「热学」模块，是本课程的知识链起点。','context','college_physics'),
+('COLLEGE_PHYSICS-0063','COLLEGE_PHYSICS-THERM-010','【定义】气体动理论：压强 p = ⅓nm(v̄²)，温度是分子平均平动动能的量度 ½m(v̄²) = 3/2 kT；自由度均分定理给出每个自由度 ½kT。','definition','college_physics'),
+('COLLEGE_PHYSICS-0064','COLLEGE_PHYSICS-THERM-010','【关键关系】气体动理论：压强 p = ⅓nm(v̄²)，温度是分子平均平动动能的量度 ½m(v̄²) = 3/2 kT','formula','college_physics'),
+('COLLEGE_PHYSICS-0065','COLLEGE_PHYSICS-THERM-010','【考核要点】气体动理论：能由微观量解释宏观压强。；能计算分子平均平动动能。；能用自由度均分求内能。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0066','COLLEGE_PHYSICS-THERM-010','【解题步骤】气体动理论：第1步 能由微观量解释宏观压强。；第2步 能计算分子平均平动动能。；第3步 能用自由度均分求内能。','method','college_physics'),
+('COLLEGE_PHYSICS-0067','COLLEGE_PHYSICS-THERM-010','【例题】300 K 时氧气分子的平均平动动能是多少？
+【参考答案】3/2 kT ≈ 6.2×10⁻²¹ J。','example','college_physics'),
+('COLLEGE_PHYSICS-0068','COLLEGE_PHYSICS-THERM-010','【易错根因】气体动理论：常见错误是把平均平动动能与总动能（含转动）混为一谈。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0069','COLLEGE_PHYSICS-THERM-010','【知识定位】气体动理论属于「热学」模块，学习前应先掌握：理想气体状态方程。','context','college_physics'),
+('COLLEGE_PHYSICS-0070','COLLEGE_PHYSICS-THERM-011','【定义】热力学第一定律：Q = ΔU + W，符号约定：系统吸热为正、对外做功为正；理想气体内能只与温度有关 ΔU = nC_VΔT。','definition','college_physics'),
+('COLLEGE_PHYSICS-0071','COLLEGE_PHYSICS-THERM-011','【关键关系】热力学第一定律：Q = ΔU + W，符号约定：系统吸热为正、对外做功为正','formula','college_physics'),
+('COLLEGE_PHYSICS-0072','COLLEGE_PHYSICS-THERM-011','【考核要点】热力学第一定律：能按符号约定列能量方程。；能计算等值过程的热量、功与内能变化。；能判断过程是否可逆。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0073','COLLEGE_PHYSICS-THERM-011','【解题步骤】热力学第一定律：第1步 能按符号约定列能量方程。；第2步 能计算等值过程的热量、功与内能变化。；第3步 能判断过程是否可逆。','method','college_physics'),
+('COLLEGE_PHYSICS-0074','COLLEGE_PHYSICS-THERM-011','【例题】气体等温膨胀对外做功 200 J，吸收热量多少？
+【参考答案】等温 ΔU = 0，故 Q = W = 200 J。','example','college_physics'),
+('COLLEGE_PHYSICS-0075','COLLEGE_PHYSICS-THERM-011','【易错根因】热力学第一定律：常见错误是做功符号取反，导致能量不守恒。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0076','COLLEGE_PHYSICS-THERM-011','【知识定位】热力学第一定律属于「热学」模块，学习前应先掌握：理想气体状态方程。','context','college_physics'),
+('COLLEGE_PHYSICS-0077','COLLEGE_PHYSICS-THERM-012','【定义】等值过程与循环效率：等温 W = nRT ln(V2/V1)；等容 W = 0，Q = ΔU；等压 W = pΔV；绝热 pV^γ = C；热机效率 η = W/Q1，卡诺循环 η = 1 − T2/T1。','definition','college_physics'),
+('COLLEGE_PHYSICS-0078','COLLEGE_PHYSICS-THERM-012','【关键关系】等值过程与循环效率：等温 W = nRT ln(V2/V1)','formula','college_physics'),
+('COLLEGE_PHYSICS-0079','COLLEGE_PHYSICS-THERM-012','【考核要点】等值过程与循环效率：能计算四种等值过程的功与热量。；能计算卡诺循环效率。；能画出 p-V 图并判断净功。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0080','COLLEGE_PHYSICS-THERM-012','【解题步骤】等值过程与循环效率：第1步 能计算四种等值过程的功与热量。；第2步 能计算卡诺循环效率。；第3步 能画出 p-V 图并判断净功。','method','college_physics'),
+('COLLEGE_PHYSICS-0081','COLLEGE_PHYSICS-THERM-012','【例题】高温热源 500 K、低温 300 K 的卡诺热机效率是多少？
+【参考答案】η = 1 − 300/500 = 40%。','example','college_physics');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('COLLEGE_PHYSICS-0082','COLLEGE_PHYSICS-THERM-012','【易错根因】等值过程与循环效率：常见错误是把实际热机效率也套用卡诺公式。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0083','COLLEGE_PHYSICS-THERM-012','【知识定位】等值过程与循环效率属于「热学」模块，学习前应先掌握：热力学第一定律。','context','college_physics'),
+('COLLEGE_PHYSICS-0084','COLLEGE_PHYSICS-THERM-013','【定义】热力学第二定律与熵：第二定律有开尔文表述与克劳修斯表述，二者等价；熵变 dS = dQ_rev/T，孤立系统熵不减少，可逆过程熵变为零。','definition','college_physics'),
+('COLLEGE_PHYSICS-0085','COLLEGE_PHYSICS-THERM-013','【关键关系】热力学第二定律与熵：熵变 dS = dQ_rev/T，孤立系统熵不减少，可逆过程熵变为零','formula','college_physics'),
+('COLLEGE_PHYSICS-0086','COLLEGE_PHYSICS-THERM-013','【考核要点】热力学第二定律与熵：能判断过程的方向性。；能计算可逆等温与绝热过程的熵变。；能说明熵与无序度的关系。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0087','COLLEGE_PHYSICS-THERM-013','【解题步骤】热力学第二定律与熵：第1步 能判断过程的方向性。；第2步 能计算可逆等温与绝热过程的熵变。；第3步 能说明熵与无序度的关系。','method','college_physics'),
+('COLLEGE_PHYSICS-0088','COLLEGE_PHYSICS-THERM-013','【例题】理想气体自由膨胀（绝热真空）熵变如何？
+【参考答案】熵增大（不可逆），虽 Q = 0 但过程不可逆，不能用 dQ/T 直接算。','example','college_physics'),
+('COLLEGE_PHYSICS-0089','COLLEGE_PHYSICS-THERM-013','【易错根因】热力学第二定律与熵：常见错误是对不可逆过程直接用 dQ/T 积分求熵变。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0090','COLLEGE_PHYSICS-THERM-013','【知识定位】热力学第二定律与熵属于「热学」模块，学习前应先掌握：等值过程与循环效率。','context','college_physics'),
+('COLLEGE_PHYSICS-0091','COLLEGE_PHYSICS-THERM-014','【定义】麦克斯韦速率分布：麦克斯韦速率分布 f(v) ∝ v²e^(−mv²/2kT)，最概然速率 v_p = √(2kT/m)，平均速率 √(8kT/πm)，方均根速率 √(3kT/m)。','definition','college_physics'),
+('COLLEGE_PHYSICS-0092','COLLEGE_PHYSICS-THERM-014','【关键关系】麦克斯韦速率分布：麦克斯韦速率分布 f(v) ∝ v²e^(−mv²/2kT)，最概然速率 v_p = √(2kT/m)，平均速率 √(8kT/πm)，方均根速率 √(3kT/m)','formula','college_physics'),
+('COLLEGE_PHYSICS-0093','COLLEGE_PHYSICS-THERM-014','【考核要点】麦克斯韦速率分布：能比较三种特征速率的大小。；能说明温度升高对分布曲线的影响。；能估算分子的平均自由程。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0094','COLLEGE_PHYSICS-THERM-014','【解题步骤】麦克斯韦速率分布：第1步 能比较三种特征速率的大小。；第2步 能说明温度升高对分布曲线的影响。；第3步 能估算分子的平均自由程。','method','college_physics'),
+('COLLEGE_PHYSICS-0095','COLLEGE_PHYSICS-THERM-014','【例题】同一气体温度升高，最概然速率如何变化？
+【参考答案】v_p ∝ √T，温度升高则增大。','example','college_physics'),
+('COLLEGE_PHYSICS-0096','COLLEGE_PHYSICS-THERM-014','【易错根因】麦克斯韦速率分布：常见错误是把三种速率混用，导致计算内能或碰撞频率时出错。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0097','COLLEGE_PHYSICS-THERM-014','【知识定位】麦克斯韦速率分布属于「热学」模块，学习前应先掌握：气体动理论。','context','college_physics'),
+('COLLEGE_PHYSICS-0098','COLLEGE_PHYSICS-EM-015','【定义】库仑定律与电场强度：库仑力 F = kq1q2/r²，k = 9×10⁹ N·m²/C²；电场强度 E = F/q0，点电荷场强 E = kq/r²，方向沿径向。','definition','college_physics'),
+('COLLEGE_PHYSICS-0099','COLLEGE_PHYSICS-EM-015','【关键关系】库仑定律与电场强度：库仑力 F = kq1q2/r²，k = 9×10⁹ N·m²/C²','formula','college_physics'),
+('COLLEGE_PHYSICS-0100','COLLEGE_PHYSICS-EM-015','【考核要点】库仑定律与电场强度：能计算点电荷系在某点的合场强。；能用场强定义式求电场力。；能画出电偶极子的场分布。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0101','COLLEGE_PHYSICS-EM-015','【解题步骤】库仑定律与电场强度：第1步 能计算点电荷系在某点的合场强。；第2步 能用场强定义式求电场力。；第3步 能画出电偶极子的场分布。','method','college_physics'),
+('COLLEGE_PHYSICS-0102','COLLEGE_PHYSICS-EM-015','【例题】两点电荷 +q 与 −q 相距 2a，连线中点场强多大？
+【参考答案】E = 2kq/a²，方向由正电荷指向负电荷。','example','college_physics'),
+('COLLEGE_PHYSICS-0103','COLLEGE_PHYSICS-EM-015','【易错根因】库仑定律与电场强度：常见错误是场强叠加时忘记矢量性直接标量相加。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0104','COLLEGE_PHYSICS-EM-015','【知识定位】库仑定律与电场强度属于「电磁学」模块，是本课程的知识链起点。','context','college_physics'),
+('COLLEGE_PHYSICS-0105','COLLEGE_PHYSICS-EM-016','【定义】高斯定理：∮E·dS = Σq_内/ε0，电通量只与面内电荷有关；球对称、柱对称、面对称场用高斯定理最方便。','definition','college_physics'),
+('COLLEGE_PHYSICS-0106','COLLEGE_PHYSICS-EM-016','【关键关系】高斯定理：∮E·dS = Σq_内/ε0，电通量只与面内电荷有关','formula','college_physics'),
+('COLLEGE_PHYSICS-0107','COLLEGE_PHYSICS-EM-016','【考核要点】高斯定理：能用高斯定理求均匀带电球壳内外场强。；能说明导体内部场强为零的原因。；能判断高斯面上通量与面外电荷无关。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0108','COLLEGE_PHYSICS-EM-016','【解题步骤】高斯定理：第1步 能用高斯定理求均匀带电球壳内外场强。；第2步 能说明导体内部场强为零的原因。；第3步 能判断高斯面上通量与面外电荷无关。','method','college_physics'),
+('COLLEGE_PHYSICS-0109','COLLEGE_PHYSICS-EM-016','【例题】均匀带电球壳内部场强是多少？
+【参考答案】0（高斯面内无电荷）。','example','college_physics'),
+('COLLEGE_PHYSICS-0110','COLLEGE_PHYSICS-EM-016','【易错根因】高斯定理：常见错误是认为球壳内部场强等于表面场强。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0111','COLLEGE_PHYSICS-EM-016','【知识定位】高斯定理属于「电磁学」模块，学习前应先掌握：库仑定律与电场强度。','context','college_physics'),
+('COLLEGE_PHYSICS-0112','COLLEGE_PHYSICS-EM-017','【定义】电势与电势能：电势 U = kq/r（无穷远为零），电势差 U_AB = ∫E·dl，电场力做功 W = q(U_A − U_B)；E = −∇U。','definition','college_physics'),
+('COLLEGE_PHYSICS-0113','COLLEGE_PHYSICS-EM-017','【关键关系】电势与电势能：电势 U = kq/r（无穷远为零），电势差 U_AB = ∫E·dl，电场力做功 W = q(U_A − U_B)','formula','college_physics'),
+('COLLEGE_PHYSICS-0114','COLLEGE_PHYSICS-EM-017','【考核要点】电势与电势能：能计算点电荷系的电势并叠加。；能用电势差求电场力做功。；能画出等势面与场线的关系。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0115','COLLEGE_PHYSICS-EM-017','【解题步骤】电势与电势能：第1步 能计算点电荷系的电势并叠加。；第2步 能用电势差求电场力做功。；第3步 能画出等势面与场线的关系。','method','college_physics'),
+('COLLEGE_PHYSICS-0116','COLLEGE_PHYSICS-EM-017','【例题】点电荷 q 从电势 100 V 移到 20 V，电荷量 2×10⁻⁶ C，电场力做功多少？
+【参考答案】W = q(U_A − U_B) = 2×10⁻⁶×80 = 1.6×10⁻⁴ J。','example','college_physics'),
+('COLLEGE_PHYSICS-0117','COLLEGE_PHYSICS-EM-017','【易错根因】电势与电势能：常见错误是电势叠加时也按矢量处理。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0118','COLLEGE_PHYSICS-EM-017','【知识定位】电势与电势能属于「电磁学」模块，学习前应先掌握：库仑定律与电场强度。','context','college_physics'),
+('COLLEGE_PHYSICS-0119','COLLEGE_PHYSICS-EM-018','【定义】静电场中的导体与电介质：静电平衡时导体内部 E = 0、表面场强垂直于表面、电荷分布在外表面；电介质极化使内部场强减弱为 E0/εr。','definition','college_physics'),
+('COLLEGE_PHYSICS-0120','COLLEGE_PHYSICS-EM-018','【关键关系】静电场中的导体与电介质：静电平衡时导体内部 E = 0、表面场强垂直于表面、电荷分布在外表面','formula','college_physics'),
+('COLLEGE_PHYSICS-0121','COLLEGE_PHYSICS-EM-018','【考核要点】静电场中的导体与电介质：能说明静电屏蔽的原理。；能判断导体空腔内的场强。；能计算介质中的库仑力变化。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0122','COLLEGE_PHYSICS-EM-018','【解题步骤】静电场中的导体与电介质：第1步 能说明静电屏蔽的原理。；第2步 能判断导体空腔内的场强。；第3步 能计算介质中的库仑力变化。','method','college_physics'),
+('COLLEGE_PHYSICS-0123','COLLEGE_PHYSICS-EM-018','【例题】带电导体球壳内部放入电荷后，壳外场强如何变化？
+【参考答案】壳内电荷使内表面感应异号电荷、外表面同号电荷，壳外场强由外表面电荷决定。','example','college_physics'),
+('COLLEGE_PHYSICS-0124','COLLEGE_PHYSICS-EM-018','【易错根因】静电场中的导体与电介质：常见错误是认为壳内电荷被完全屏蔽而对壳外无影响。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0125','COLLEGE_PHYSICS-EM-018','【知识定位】静电场中的导体与电介质属于「电磁学」模块，学习前应先掌握：高斯定理、电势与电势能。','context','college_physics'),
+('COLLEGE_PHYSICS-0126','COLLEGE_PHYSICS-EM-019','【定义】电容与电场能量：电容 C = Q/U，平行板 C = ε0εrS/d；电场能量 W = ½CU² = Q²/(2C)，能量密度 w = ½ε0E²。','definition','college_physics'),
+('COLLEGE_PHYSICS-0127','COLLEGE_PHYSICS-EM-019','【关键关系】电容与电场能量：电容 C = Q/U，平行板 C = ε0εrS/d','formula','college_physics'),
+('COLLEGE_PHYSICS-0128','COLLEGE_PHYSICS-EM-019','【考核要点】电容与电场能量：能计算平行板电容器的电容。；能分析插入介质后电容与电压的变化。；能计算电容器储能。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0129','COLLEGE_PHYSICS-EM-019','【解题步骤】电容与电场能量：第1步 能计算平行板电容器的电容。；第2步 能分析插入介质后电容与电压的变化。；第3步 能计算电容器储能。','method','college_physics'),
+('COLLEGE_PHYSICS-0130','COLLEGE_PHYSICS-EM-019','【例题】平行板电容器插入 εr = 4 的介质后电容变为原来的几倍？
+【参考答案】4 倍。','example','college_physics'),
+('COLLEGE_PHYSICS-0131','COLLEGE_PHYSICS-EM-019','【易错根因】电容与电场能量：常见错误是认为插入介质后电荷量必然变化；孤立电容器 Q 不变、U 减小。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0132','COLLEGE_PHYSICS-EM-019','【知识定位】电容与电场能量属于「电磁学」模块，学习前应先掌握：静电场中的导体与电介质。','context','college_physics'),
+('COLLEGE_PHYSICS-0133','COLLEGE_PHYSICS-EM-020','【定义】毕奥-萨伐尔定律与磁场：电流元产生的磁场 dB = μ0I dl×r̂/(4πr²)，μ0 = 4π×10⁻⁷；直导线 B = μ0I/(2πr)，圆环中心 B = μ0I/(2R)。','definition','college_physics'),
+('COLLEGE_PHYSICS-0134','COLLEGE_PHYSICS-EM-020','【关键关系】毕奥-萨伐尔定律与磁场：电流元产生的磁场 dB = μ0I dl×r̂/(4πr²)，μ0 = 4π×10⁻⁷','formula','college_physics'),
+('COLLEGE_PHYSICS-0135','COLLEGE_PHYSICS-EM-020','【考核要点】毕奥-萨伐尔定律与磁场：能计算直导线与圆环的磁场。；能用右手螺旋判断磁场方向。；能叠加多段电流的磁场。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0136','COLLEGE_PHYSICS-EM-020','【解题步骤】毕奥-萨伐尔定律与磁场：第1步 能计算直导线与圆环的磁场。；第2步 能用右手螺旋判断磁场方向。；第3步 能叠加多段电流的磁场。','method','college_physics'),
+('COLLEGE_PHYSICS-0137','COLLEGE_PHYSICS-EM-020','【例题】长直导线通 10 A 电流，距其 5 cm 处磁感应强度多大？
+【参考答案】B = μ0I/(2πr) = 4×10⁻⁵ T。','example','college_physics'),
+('COLLEGE_PHYSICS-0138','COLLEGE_PHYSICS-EM-020','【易错根因】毕奥-萨伐尔定律与磁场：常见错误是距离单位未换算成米。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0139','COLLEGE_PHYSICS-EM-020','【知识定位】毕奥-萨伐尔定律与磁场属于「电磁学」模块，是本课程的知识链起点。','context','college_physics'),
+('COLLEGE_PHYSICS-0140','COLLEGE_PHYSICS-EM-021','【定义】安培环路定理：∮B·dl = μ0ΣI_内，磁场环流只与穿过回路的电流有关；螺线管内部 B = μ0nI，环形螺线管内部 B = μ0NI/(2πr)。','definition','college_physics'),
+('COLLEGE_PHYSICS-0141','COLLEGE_PHYSICS-EM-021','【关键关系】安培环路定理：∮B·dl = μ0ΣI_内，磁场环流只与穿过回路的电流有关','formula','college_physics'),
+('COLLEGE_PHYSICS-0142','COLLEGE_PHYSICS-EM-021','【考核要点】安培环路定理：能用环路定理求无限长直导线磁场。；能求螺线管内部磁场。；能判断环流与回路形状无关。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0143','COLLEGE_PHYSICS-EM-021','【解题步骤】安培环路定理：第1步 能用环路定理求无限长直导线磁场。；第2步 能求螺线管内部磁场。；第3步 能判断环流与回路形状无关。','method','college_physics'),
+('COLLEGE_PHYSICS-0144','COLLEGE_PHYSICS-EM-021','【例题】无限长螺线管单位长度 1000 匝、电流 2 A，内部磁感应强度多大？
+【参考答案】B = μ0nI = 4π×10⁻⁷×1000×2 ≈ 2.5×10⁻³ T。','example','college_physics'),
+('COLLEGE_PHYSICS-0145','COLLEGE_PHYSICS-EM-021','【易错根因】安培环路定理：常见错误是把环路外的电流也算进 ΣI_内。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0146','COLLEGE_PHYSICS-EM-021','【知识定位】安培环路定理属于「电磁学」模块，学习前应先掌握：毕奥-萨伐尔定律与磁场。','context','college_physics'),
+('COLLEGE_PHYSICS-0147','COLLEGE_PHYSICS-EM-022','【定义】洛伦兹力与安培力：运动电荷受力 F = qv×B，大小 qvB sinθ；载流导线受力 F = IL×B；带电粒子在匀强磁场中做圆周运动，半径 r = mv/(qB)。','definition','college_physics'),
+('COLLEGE_PHYSICS-0148','COLLEGE_PHYSICS-EM-022','【关键关系】洛伦兹力与安培力：运动电荷受力 F = qv×B，大小 qvB sinθ','formula','college_physics'),
+('COLLEGE_PHYSICS-0149','COLLEGE_PHYSICS-EM-022','【考核要点】洛伦兹力与安培力：能判断洛伦兹力方向与做功情况。；能计算带电粒子的回旋半径与周期。；能计算安培力并判断方向。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0150','COLLEGE_PHYSICS-EM-022','【解题步骤】洛伦兹力与安培力：第1步 能判断洛伦兹力方向与做功情况。；第2步 能计算带电粒子的回旋半径与周期。；第3步 能计算安培力并判断方向。','method','college_physics'),
+('COLLEGE_PHYSICS-0151','COLLEGE_PHYSICS-EM-022','【例题】质子以 10⁶ m/s 垂直进入 0.1 T 磁场，回旋半径约多少？
+【参考答案】r = mv/(qB) ≈ 1.67×10⁻²⁷×10⁶/(1.6×10⁻¹⁹×0.1) ≈ 0.1 m。','example','college_physics'),
+('COLLEGE_PHYSICS-0152','COLLEGE_PHYSICS-EM-022','【易错根因】洛伦兹力与安培力：常见错误是认为洛伦兹力会改变粒子速率；它只改变方向。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0153','COLLEGE_PHYSICS-EM-022','【知识定位】洛伦兹力与安培力属于「电磁学」模块，学习前应先掌握：毕奥-萨伐尔定律与磁场。','context','college_physics'),
+('COLLEGE_PHYSICS-0154','COLLEGE_PHYSICS-EM-023','【定义】电磁感应与法拉第定律：感应电动势 ε = −dΦ/dt，负号表示楞次定律；动生电动势 ε = Blv，感生电场由变化磁场激发。','definition','college_physics'),
+('COLLEGE_PHYSICS-0155','COLLEGE_PHYSICS-EM-023','【关键关系】电磁感应与法拉第定律：感应电动势 ε = −dΦ/dt，负号表示楞次定律','formula','college_physics'),
+('COLLEGE_PHYSICS-0156','COLLEGE_PHYSICS-EM-023','【考核要点】电磁感应与法拉第定律：能用法拉第定律计算感应电动势。；能用楞次定律判断感应电流方向。；能区分动生与感生电动势。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0157','COLLEGE_PHYSICS-EM-023','【解题步骤】电磁感应与法拉第定律：第1步 能用法拉第定律计算感应电动势。；第2步 能用楞次定律判断感应电流方向。；第3步 能区分动生与感生电动势。','method','college_physics'),
+('COLLEGE_PHYSICS-0158','COLLEGE_PHYSICS-EM-023','【例题】0.5 m 长导线以 4 m/s 垂直切割 0.2 T 磁场，电动势多大？
+【参考答案】ε = Blv = 0.2×0.5×4 = 0.4 V。','example','college_physics'),
+('COLLEGE_PHYSICS-0159','COLLEGE_PHYSICS-EM-023','【易错根因】电磁感应与法拉第定律：常见错误是忘记负号，导致感应电流方向判断错误。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0160','COLLEGE_PHYSICS-EM-023','【知识定位】电磁感应与法拉第定律属于「电磁学」模块，学习前应先掌握：洛伦兹力与安培力。','context','college_physics'),
+('COLLEGE_PHYSICS-0161','COLLEGE_PHYSICS-EM-024','【定义】自感、互感与磁场能量：自感电动势 ε = −L dI/dt，长直螺线管 L = μ0n²V；磁场能量 W = ½LI²，能量密度 w = B²/(2μ0)。','definition','college_physics'),
+('COLLEGE_PHYSICS-0162','COLLEGE_PHYSICS-EM-024','【关键关系】自感、互感与磁场能量：自感电动势 ε = −L dI/dt，长直螺线管 L = μ0n²V','formula','college_physics'),
+('COLLEGE_PHYSICS-0163','COLLEGE_PHYSICS-EM-024','【考核要点】自感、互感与磁场能量：能计算螺线管的自感系数。；能分析断电时自感电动势的危害。；能计算磁场储能。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0164','COLLEGE_PHYSICS-EM-024','【解题步骤】自感、互感与磁场能量：第1步 能计算螺线管的自感系数。；第2步 能分析断电时自感电动势的危害。；第3步 能计算磁场储能。','method','college_physics'),
+('COLLEGE_PHYSICS-0165','COLLEGE_PHYSICS-EM-024','【例题】自感 2 H 的线圈通 3 A 电流，储能多少？
+【参考答案】W = ½×2×9 = 9 J。','example','college_physics'),
+('COLLEGE_PHYSICS-0166','COLLEGE_PHYSICS-EM-024','【易错根因】自感、互感与磁场能量：常见错误是把自感电动势方向判断反，误认为它会维持电流增大。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0167','COLLEGE_PHYSICS-EM-024','【知识定位】自感、互感与磁场能量属于「电磁学」模块，学习前应先掌握：安培环路定理、电磁感应与法拉第定律。','context','college_physics'),
+('COLLEGE_PHYSICS-0168','COLLEGE_PHYSICS-OPT-025','【定义】光的干涉与双缝实验：相干条件：频率相同、相位差恒定、振动方向一致；双缝干涉明纹 Δx = λD/d，光程差 δ = kλ 明、δ = (k+½)λ 暗。','definition','college_physics'),
+('COLLEGE_PHYSICS-0169','COLLEGE_PHYSICS-OPT-025','【关键关系】光的干涉与双缝实验：双缝干涉明纹 Δx = λD/d，光程差 δ = kλ 明、δ = (k+½)λ 暗','formula','college_physics'),
+('COLLEGE_PHYSICS-0170','COLLEGE_PHYSICS-OPT-025','【考核要点】光的干涉与双缝实验：能计算双缝干涉条纹间距。；能判断某点明暗。；能说明相干长度与单色性的关系。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0171','COLLEGE_PHYSICS-OPT-025','【解题步骤】光的干涉与双缝实验：第1步 能计算双缝干涉条纹间距。；第2步 能判断某点明暗。；第3步 能说明相干长度与单色性的关系。','method','college_physics'),
+('COLLEGE_PHYSICS-0172','COLLEGE_PHYSICS-OPT-025','【例题】双缝间距 0.2 mm、屏距 1 m、波长 600 nm，条纹间距多少？
+【参考答案】Δx = λD/d = 600e-9×1/0.2e-3 = 3 mm。','example','college_physics'),
+('COLLEGE_PHYSICS-0173','COLLEGE_PHYSICS-OPT-025','【易错根因】光的干涉与双缝实验：常见错误是 d 与 D 混用，导致数量级错误。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0174','COLLEGE_PHYSICS-OPT-025','【知识定位】光的干涉与双缝实验属于「光学」模块，是本课程的知识链起点。','context','college_physics'),
+('COLLEGE_PHYSICS-0175','COLLEGE_PHYSICS-OPT-026','【定义】薄膜干涉与等厚干涉：薄膜上下表面反射光的光程差 δ = 2nd + λ/2（半波损失），满足 kλ 明纹、增透膜取 λ/4 光学厚度；劈尖形成等厚直条纹。','definition','college_physics'),
+('COLLEGE_PHYSICS-0176','COLLEGE_PHYSICS-OPT-026','【关键关系】薄膜干涉与等厚干涉：薄膜上下表面反射光的光程差 δ = 2nd + λ/2（半波损失），满足 kλ 明纹、增透膜取 λ/4 光学厚度','formula','college_physics'),
+('COLLEGE_PHYSICS-0177','COLLEGE_PHYSICS-OPT-026','【考核要点】薄膜干涉与等厚干涉：能判断半波损失是否存在。；能计算增透膜最小厚度。；能分析牛顿环的半径分布。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0178','COLLEGE_PHYSICS-OPT-026','【解题步骤】薄膜干涉与等厚干涉：第1步 能判断半波损失是否存在。；第2步 能计算增透膜最小厚度。；第3步 能分析牛顿环的半径分布。','method','college_physics'),
+('COLLEGE_PHYSICS-0179','COLLEGE_PHYSICS-OPT-026','【例题】n = 1.5 的增透膜对 600 nm 光，最小厚度是多少？
+【参考答案】d = λ/(4n) = 100 nm。','example','college_physics'),
+('COLLEGE_PHYSICS-0180','COLLEGE_PHYSICS-OPT-026','【易错根因】薄膜干涉与等厚干涉：常见错误是漏掉反射时的半波损失，导致明暗判据相反。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0181','COLLEGE_PHYSICS-OPT-026','【知识定位】薄膜干涉与等厚干涉属于「光学」模块，学习前应先掌握：光的干涉与双缝实验。','context','college_physics'),
+('COLLEGE_PHYSICS-0182','COLLEGE_PHYSICS-OPT-027','【定义】单缝衍射：单缝夫琅禾费衍射暗纹条件 a sinθ = kλ（k = ±1, ±2…），中央明纹宽度为其他明纹两倍；缝越窄衍射越明显。','definition','college_physics'),
+('COLLEGE_PHYSICS-0183','COLLEGE_PHYSICS-OPT-027','【关键关系】单缝衍射：单缝夫琅禾费衍射暗纹条件 a sinθ = kλ（k = ±1, ±2…），中央明纹宽度为其他明纹两倍','formula','college_physics'),
+('COLLEGE_PHYSICS-0184','COLLEGE_PHYSICS-OPT-027','【考核要点】单缝衍射：能计算单缝衍射暗纹位置。；能说明缝宽对衍射图样的影响。；能区分干涉与衍射的本质。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0185','COLLEGE_PHYSICS-OPT-027','【解题步骤】单缝衍射：第1步 能计算单缝衍射暗纹位置。；第2步 能说明缝宽对衍射图样的影响。；第3步 能区分干涉与衍射的本质。','method','college_physics'),
+('COLLEGE_PHYSICS-0186','COLLEGE_PHYSICS-OPT-027','【例题】缝宽 0.1 mm、波长 500 nm，第一暗纹衍射角正弦值多少？
+【参考答案】sinθ = λ/a = 5×10⁻³。','example','college_physics'),
+('COLLEGE_PHYSICS-0187','COLLEGE_PHYSICS-OPT-027','【易错根因】单缝衍射：常见错误是把暗纹条件写成明纹条件 a sinθ = kλ。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0188','COLLEGE_PHYSICS-OPT-027','【知识定位】单缝衍射属于「光学」模块，学习前应先掌握：光的干涉与双缝实验。','context','college_physics'),
+('COLLEGE_PHYSICS-0189','COLLEGE_PHYSICS-OPT-028','【定义】光栅衍射：光栅方程 d sinθ = kλ，d = a + b 为光栅常数；缺级发生在 d/a 为整数时，光栅分辨本领 R = kN。','definition','college_physics'),
+('COLLEGE_PHYSICS-0190','COLLEGE_PHYSICS-OPT-028','【关键关系】光栅衍射：光栅方程 d sinθ = kλ，d = a + b 为光栅常数','formula','college_physics'),
+('COLLEGE_PHYSICS-0191','COLLEGE_PHYSICS-OPT-028','【考核要点】光栅衍射：能用光栅方程计算谱线位置。；能判断缺级。；能说明光栅比双缝谱线更锐的原因。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0192','COLLEGE_PHYSICS-OPT-028','【解题步骤】光栅衍射：第1步 能用光栅方程计算谱线位置。；第2步 能判断缺级。；第3步 能说明光栅比双缝谱线更锐的原因。','method','college_physics'),
+('COLLEGE_PHYSICS-0193','COLLEGE_PHYSICS-OPT-028','【例题】每毫米 500 条的光栅，光栅常数是多少？
+【参考答案】d = 1/500 mm = 2×10⁻⁶ m。','example','college_physics'),
+('COLLEGE_PHYSICS-0194','COLLEGE_PHYSICS-OPT-028','【易错根因】光栅衍射：常见错误是把光栅常数与缝宽 a 混淆。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0195','COLLEGE_PHYSICS-OPT-028','【知识定位】光栅衍射属于「光学」模块，学习前应先掌握：单缝衍射。','context','college_physics'),
+('COLLEGE_PHYSICS-0196','COLLEGE_PHYSICS-OPT-029','【定义】光的偏振：自然光通过偏振片后强度减半，马吕斯定律 I = I0cos²θ；布儒斯特角 tanθ_B = n2/n1，反射光为完全偏振光。','definition','college_physics'),
+('COLLEGE_PHYSICS-0197','COLLEGE_PHYSICS-OPT-029','【关键关系】光的偏振：自然光通过偏振片后强度减半，马吕斯定律 I = I0cos²θ','formula','college_physics'),
+('COLLEGE_PHYSICS-0198','COLLEGE_PHYSICS-OPT-029','【考核要点】光的偏振：能用马吕斯定律计算透射光强。；能计算布儒斯特角。；能说明偏振光的产生与检验。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0199','COLLEGE_PHYSICS-OPT-029','【解题步骤】光的偏振：第1步 能用马吕斯定律计算透射光强。；第2步 能计算布儒斯特角。；第3步 能说明偏振光的产生与检验。','method','college_physics'),
+('COLLEGE_PHYSICS-0200','COLLEGE_PHYSICS-OPT-029','【例题】自然光通过两片偏振片、夹角 60°，透射光强为入射的多少？
+【参考答案】I = I0/2 × cos²60° = I0/8。','example','college_physics'),
+('COLLEGE_PHYSICS-0201','COLLEGE_PHYSICS-OPT-029','【易错根因】光的偏振：常见错误是忘记自然光先减半再乘马吕斯因子。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0202','COLLEGE_PHYSICS-OPT-029','【知识定位】光的偏振属于「光学」模块，是本课程的知识链起点。','context','college_physics'),
+('COLLEGE_PHYSICS-0203','COLLEGE_PHYSICS-WAVE-030','【定义】简谐振动：简谐振动 x = A cos(ωt + φ)，ω = √(k/m)，T = 2π√(m/k)；单摆 T = 2π√(l/g)，能量 E = ½kA²。','definition','college_physics'),
+('COLLEGE_PHYSICS-0204','COLLEGE_PHYSICS-WAVE-030','【关键关系】简谐振动：简谐振动 x = A cos(ωt + φ)，ω = √(k/m)，T = 2π√(m/k)','formula','college_physics'),
+('COLLEGE_PHYSICS-0205','COLLEGE_PHYSICS-WAVE-030','【考核要点】简谐振动：能由初始条件确定振幅与初相。；能计算弹簧振子与单摆周期。；能分析振动能量转化。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0206','COLLEGE_PHYSICS-WAVE-030','【解题步骤】简谐振动：第1步 能由初始条件确定振幅与初相。；第2步 能计算弹簧振子与单摆周期。；第3步 能分析振动能量转化。','method','college_physics'),
+('COLLEGE_PHYSICS-0207','COLLEGE_PHYSICS-WAVE-030','【例题】质量 0.1 kg、劲度系数 10 N/m 的弹簧振子周期是多少？
+【参考答案】T = 2π√(0.1/10) ≈ 0.63 s。','example','college_physics'),
+('COLLEGE_PHYSICS-0208','COLLEGE_PHYSICS-WAVE-030','【易错根因】简谐振动：常见错误是把 ω 与频率 f 混为一谈。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0209','COLLEGE_PHYSICS-WAVE-030','【知识定位】简谐振动属于「振动与波」模块，是本课程的知识链起点。','context','college_physics'),
+('COLLEGE_PHYSICS-0210','COLLEGE_PHYSICS-WAVE-031','【定义】振动的合成：同方向同频率两振动合成仍为简谐振动，用旋转矢量法：A = √(A1² + A2² + 2A1A2cosΔφ)；相互垂直同频率合成椭圆轨迹。','definition','college_physics'),
+('COLLEGE_PHYSICS-0211','COLLEGE_PHYSICS-WAVE-031','【关键关系】振动的合成：同方向同频率两振动合成仍为简谐振动，用旋转矢量法：A = √(A1² + A2² + 2A1A2cosΔφ)','formula','college_physics'),
+('COLLEGE_PHYSICS-0212','COLLEGE_PHYSICS-WAVE-031','【考核要点】振动的合成：能用旋转矢量求合振幅。；能分析拍现象（频率相近）。；能说明李萨如图形。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0213','COLLEGE_PHYSICS-WAVE-031','【解题步骤】振动的合成：第1步 能用旋转矢量求合振幅。；第2步 能分析拍现象（频率相近）。；第3步 能说明李萨如图形。','method','college_physics'),
+('COLLEGE_PHYSICS-0214','COLLEGE_PHYSICS-WAVE-031','【例题】两同相振动振幅均为 A，合振幅是多少？
+【参考答案】2A。','example','college_physics'),
+('COLLEGE_PHYSICS-0215','COLLEGE_PHYSICS-WAVE-031','【易错根因】振动的合成：常见错误是振幅直接标量相加而不考虑相位差。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0216','COLLEGE_PHYSICS-WAVE-031','【知识定位】振动的合成属于「振动与波」模块，学习前应先掌握：简谐振动。','context','college_physics'),
+('COLLEGE_PHYSICS-0217','COLLEGE_PHYSICS-WAVE-032','【定义】机械波与波函数：波函数 y = A cos(ωt − kx + φ)，k = 2π/λ，波速 v = λf = ω/k；波是振动状态与能量的传播，介质质点不随波迁移。','definition','college_physics'),
+('COLLEGE_PHYSICS-0218','COLLEGE_PHYSICS-WAVE-032','【关键关系】机械波与波函数：波函数 y = A cos(ωt − kx + φ)，k = 2π/λ，波速 v = λf = ω/k','formula','college_physics'),
+('COLLEGE_PHYSICS-0219','COLLEGE_PHYSICS-WAVE-032','【考核要点】机械波与波函数：能由波函数读出振幅、波长、频率。；能写出给定波的波函数。；能判断波的传播方向。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0220','COLLEGE_PHYSICS-WAVE-032','【解题步骤】机械波与波函数：第1步 能由波函数读出振幅、波长、频率。；第2步 能写出给定波的波函数。；第3步 能判断波的传播方向。','method','college_physics'),
+('COLLEGE_PHYSICS-0221','COLLEGE_PHYSICS-WAVE-032','【例题】波函数 y = 0.02cos(4πt − 2πx)，波速是多少？
+【参考答案】v = ω/k = 4π/2π = 2 m/s。','example','college_physics'),
+('COLLEGE_PHYSICS-0222','COLLEGE_PHYSICS-WAVE-032','【易错根因】机械波与波函数：常见错误是认为质点随波一起向前移动。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0223','COLLEGE_PHYSICS-WAVE-032','【知识定位】机械波与波函数属于「振动与波」模块，学习前应先掌握：简谐振动。','context','college_physics'),
+('COLLEGE_PHYSICS-0224','COLLEGE_PHYSICS-WAVE-033','【定义】波的能量与强度：波的平均能流密度 I = ½ρvω²A²，强度与振幅平方、频率平方成正比；球面波强度按 1/r² 衰减。','definition','college_physics'),
+('COLLEGE_PHYSICS-0225','COLLEGE_PHYSICS-WAVE-033','【关键关系】波的能量与强度：波的平均能流密度 I = ½ρvω²A²，强度与振幅平方、频率平方成正比','formula','college_physics'),
+('COLLEGE_PHYSICS-0226','COLLEGE_PHYSICS-WAVE-033','【考核要点】波的能量与强度：能说明强度与振幅的关系。；能计算球面波的强度衰减。；能解释为什么高频声波能量更集中。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0227','COLLEGE_PHYSICS-WAVE-033','【解题步骤】波的能量与强度：第1步 能说明强度与振幅的关系。；第2步 能计算球面波的强度衰减。；第3步 能解释为什么高频声波能量更集中。','method','college_physics'),
+('COLLEGE_PHYSICS-0228','COLLEGE_PHYSICS-WAVE-033','【例题】振幅加倍，波的强度变为原来的几倍？
+【参考答案】4 倍。','example','college_physics'),
+('COLLEGE_PHYSICS-0229','COLLEGE_PHYSICS-WAVE-033','【易错根因】波的能量与强度：常见错误是把强度当作与振幅成正比。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0230','COLLEGE_PHYSICS-WAVE-033','【知识定位】波的能量与强度属于「振动与波」模块，学习前应先掌握：机械波与波函数。','context','college_physics'),
+('COLLEGE_PHYSICS-0231','COLLEGE_PHYSICS-WAVE-034','【定义】波的干涉与驻波：相干波叠加，波程差 δ = kλ 加强、(k+½)λ 减弱；两列反向传播的同频波形成驻波，相邻节点间距 λ/2。','definition','college_physics'),
+('COLLEGE_PHYSICS-0232','COLLEGE_PHYSICS-WAVE-034','【关键关系】波的干涉与驻波：相干波叠加，波程差 δ = kλ 加强、(k+½)λ 减弱','formula','college_physics'),
+('COLLEGE_PHYSICS-0233','COLLEGE_PHYSICS-WAVE-034','【考核要点】波的干涉与驻波：能计算干涉加强/减弱的位置。；能写出驻波表达式并找节点。；能说明驻波与行波的能量差别。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0234','COLLEGE_PHYSICS-WAVE-034','【解题步骤】波的干涉与驻波：第1步 能计算干涉加强/减弱的位置。；第2步 能写出驻波表达式并找节点。；第3步 能说明驻波与行波的能量差别。','method','college_physics'),
+('COLLEGE_PHYSICS-0235','COLLEGE_PHYSICS-WAVE-034','【例题】两列相干波波程差为半个波长时，合振幅如何？
+【参考答案】相消，合振幅为 |A1 − A2|。','example','college_physics'),
+('COLLEGE_PHYSICS-0236','COLLEGE_PHYSICS-WAVE-034','【易错根因】波的干涉与驻波：常见错误是把驻波的节点当成振动最大处。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0237','COLLEGE_PHYSICS-WAVE-034','【知识定位】波的干涉与驻波属于「振动与波」模块，学习前应先掌握：机械波与波函数、波的能量与强度。','context','college_physics'),
+('COLLEGE_PHYSICS-0238','COLLEGE_PHYSICS-WAVE-035','【定义】多普勒效应：观察者与波源相对运动时频率改变，f'' = f(v ± v0)/(v ∓ vs)；相互接近频率升高，远离则降低，可用于测速与天文红移。','definition','college_physics'),
+('COLLEGE_PHYSICS-0239','COLLEGE_PHYSICS-WAVE-035','【关键关系】多普勒效应：观察者与波源相对运动时频率改变，f'' = f(v ± v0)/(v ∓ vs)','formula','college_physics'),
+('COLLEGE_PHYSICS-0240','COLLEGE_PHYSICS-WAVE-035','【考核要点】多普勒效应：能判断接近/远离时频率升降。；能用公式计算接收频率。；能解释警车鸣笛音调变化。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0241','COLLEGE_PHYSICS-WAVE-035','【解题步骤】多普勒效应：第1步 能判断接近/远离时频率升降。；第2步 能用公式计算接收频率。；第3步 能解释警车鸣笛音调变化。','method','college_physics'),
+('COLLEGE_PHYSICS-0242','COLLEGE_PHYSICS-WAVE-035','【例题】波源以 30 m/s 靠近静止观察者，声速 340 m/s，频率如何变化？
+【参考答案】f'' = f×340/(340−30) ≈ 1.097f，升高约 9.7%。','example','college_physics'),
+('COLLEGE_PHYSICS-0243','COLLEGE_PHYSICS-WAVE-035','【易错根因】多普勒效应：常见错误是分子分母的符号取反，导致频率变化方向判反。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0244','COLLEGE_PHYSICS-WAVE-035','【知识定位】多普勒效应属于「振动与波」模块，学习前应先掌握：机械波与波函数。','context','college_physics'),
+('COLLEGE_PHYSICS-0245','COLLEGE_PHYSICS-MODERN-036','【定义】光电效应：光电子最大初动能 Ekmax = hν − W，存在红限频率 ν0 = W/h；光强只影响饱和电流，不影响最大初动能。','definition','college_physics'),
+('COLLEGE_PHYSICS-0246','COLLEGE_PHYSICS-MODERN-036','【关键关系】光电效应：光电子最大初动能 Ekmax = hν − W，存在红限频率 ν0 = W/h','formula','college_physics'),
+('COLLEGE_PHYSICS-0247','COLLEGE_PHYSICS-MODERN-036','【考核要点】光电效应：能计算逸出功与红限频率。；能解释为什么存在红限。；能说明光电效应与波动说的矛盾。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0248','COLLEGE_PHYSICS-MODERN-036','【解题步骤】光电效应：第1步 能计算逸出功与红限频率。；第2步 能解释为什么存在红限。；第3步 能说明光电效应与波动说的矛盾。','method','college_physics'),
+('COLLEGE_PHYSICS-0249','COLLEGE_PHYSICS-MODERN-036','【例题】某金属逸出功 2.0 eV，入射光 3.0 eV，最大初动能多少？
+【参考答案】Ekmax = 1.0 eV。','example','college_physics'),
+('COLLEGE_PHYSICS-0250','COLLEGE_PHYSICS-MODERN-036','【易错根因】光电效应：常见错误是认为增大光强能提高电子最大初动能。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0251','COLLEGE_PHYSICS-MODERN-036','【知识定位】光电效应属于「近代物理」模块，是本课程的知识链起点。','context','college_physics'),
+('COLLEGE_PHYSICS-0252','COLLEGE_PHYSICS-MODERN-037','【定义】康普顿散射：X 射线被电子散射后波长变长，Δλ = (h/mc)(1 − cosθ)，康普顿波长 h/mc ≈ 2.43×10⁻¹² m；证明光子具有动量。','definition','college_physics'),
+('COLLEGE_PHYSICS-0253','COLLEGE_PHYSICS-MODERN-037','【关键关系】康普顿散射：X 射线被电子散射后波长变长，Δλ = (h/mc)(1 − cosθ)，康普顿波长 h/mc ≈ 2.43×10⁻¹² m','formula','college_physics'),
+('COLLEGE_PHYSICS-0254','COLLEGE_PHYSICS-MODERN-037','【考核要点】康普顿散射：能计算给定角度的波长改变。；能说明散射角与波长变化的关系。；能解释为什么可见光观察不到明显康普顿效应。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0255','COLLEGE_PHYSICS-MODERN-037','【解题步骤】康普顿散射：第1步 能计算给定角度的波长改变。；第2步 能说明散射角与波长变化的关系。；第3步 能解释为什么可见光观察不到明显康普顿效应。','method','college_physics'),
+('COLLEGE_PHYSICS-0256','COLLEGE_PHYSICS-MODERN-037','【例题】散射角 90° 时波长改变多少？
+【参考答案】Δλ = h/mc ≈ 2.43 pm。','example','college_physics'),
+('COLLEGE_PHYSICS-0257','COLLEGE_PHYSICS-MODERN-037','【易错根因】康普顿散射：常见错误是认为波长变化与入射波长有关（实际只与散射角有关）。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0258','COLLEGE_PHYSICS-MODERN-037','【知识定位】康普顿散射属于「近代物理」模块，学习前应先掌握：光电效应。','context','college_physics'),
+('COLLEGE_PHYSICS-0259','COLLEGE_PHYSICS-MODERN-038','【定义】德布罗意波：实物粒子波长 λ = h/p = h/(mv)，电子经电压 U 加速后 λ ≈ 1.23/√U nm；电子衍射实验证实物质波。','definition','college_physics'),
+('COLLEGE_PHYSICS-0260','COLLEGE_PHYSICS-MODERN-038','【关键关系】德布罗意波：实物粒子波长 λ = h/p = h/(mv)，电子经电压 U 加速后 λ ≈ 1.23/√U nm','formula','college_physics'),
+('COLLEGE_PHYSICS-0261','COLLEGE_PHYSICS-MODERN-038','【考核要点】德布罗意波：能计算电子的德布罗意波长。；能说明宏观物体波动性不明显的原因。；能解释电子显微镜的分辨本领。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0262','COLLEGE_PHYSICS-MODERN-038','【解题步骤】德布罗意波：第1步 能计算电子的德布罗意波长。；第2步 能说明宏观物体波动性不明显的原因。；第3步 能解释电子显微镜的分辨本领。','method','college_physics'),
+('COLLEGE_PHYSICS-0263','COLLEGE_PHYSICS-MODERN-038','【例题】电子经 100 V 加速，德布罗意波长约多少？
+【参考答案】λ ≈ 1.23/√100 ≈ 0.123 nm。','example','college_physics'),
+('COLLEGE_PHYSICS-0264','COLLEGE_PHYSICS-MODERN-038','【易错根因】德布罗意波：常见错误是用相对论动量与经典动量不加区分地套用。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0265','COLLEGE_PHYSICS-MODERN-038','【知识定位】德布罗意波属于「近代物理」模块，学习前应先掌握：光电效应。','context','college_physics'),
+('COLLEGE_PHYSICS-0266','COLLEGE_PHYSICS-MODERN-039','【定义】玻尔氢原子模型：氢原子能级 E_n = −13.6/n² eV，跃迁辐射光子 hν = E_m − E_n；基态半径 0.053 nm，能级差决定谱线波长。','definition','college_physics'),
+('COLLEGE_PHYSICS-0267','COLLEGE_PHYSICS-MODERN-039','【关键关系】玻尔氢原子模型：氢原子能级 E_n = −13.6/n² eV，跃迁辐射光子 hν = E_m − E_n','formula','college_physics'),
+('COLLEGE_PHYSICS-0268','COLLEGE_PHYSICS-MODERN-039','【考核要点】玻尔氢原子模型：能计算能级与跃迁光子能量。；能求巴耳末系最短波长。；能说明玻尔模型的局限。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0269','COLLEGE_PHYSICS-MODERN-039','【解题步骤】玻尔氢原子模型：第1步 能计算能级与跃迁光子能量。；第2步 能求巴耳末系最短波长。；第3步 能说明玻尔模型的局限。','method','college_physics'),
+('COLLEGE_PHYSICS-0270','COLLEGE_PHYSICS-MODERN-039','【例题】氢原子从 n=2 跃迁到 n=1 放出光子能量多少？
+【参考答案】13.6×(1 − 1/4) = 10.2 eV。','example','college_physics'),
+('COLLEGE_PHYSICS-0271','COLLEGE_PHYSICS-MODERN-039','【易错根因】玻尔氢原子模型：常见错误是能级公式漏掉负号，导致跃迁方向判断错误。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0272','COLLEGE_PHYSICS-MODERN-039','【知识定位】玻尔氢原子模型属于「近代物理」模块，学习前应先掌握：光电效应。','context','college_physics'),
+('COLLEGE_PHYSICS-0273','COLLEGE_PHYSICS-MODERN-040','【定义】不确定性原理：Δx·Δp ≥ ħ/2，ΔE·Δt ≥ ħ/2；位置与动量不能同时精确确定，是量子系统的内在属性而非测量技术限制。','definition','college_physics'),
+('COLLEGE_PHYSICS-0274','COLLEGE_PHYSICS-MODERN-040','【关键关系】不确定性原理：Δx·Δp ≥ ħ/2，ΔE·Δt ≥ ħ/2','formula','college_physics'),
+('COLLEGE_PHYSICS-0275','COLLEGE_PHYSICS-MODERN-040','【考核要点】不确定性原理：能估算受限于不确定性的最小动量。；能解释零点能。；能说明为何原子不会塌缩。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0276','COLLEGE_PHYSICS-MODERN-040','【解题步骤】不确定性原理：第1步 能估算受限于不确定性的最小动量。；第2步 能解释零点能。；第3步 能说明为何原子不会塌缩。','method','college_physics'),
+('COLLEGE_PHYSICS-0277','COLLEGE_PHYSICS-MODERN-040','【例题】电子被限制在 0.1 nm 范围内，动量不确定度约多少？
+【参考答案】Δp ≈ ħ/(2Δx) ≈ 5×10⁻²⁵ kg·m/s。','example','college_physics'),
+('COLLEGE_PHYSICS-0278','COLLEGE_PHYSICS-MODERN-040','【易错根因】不确定性原理：常见错误是把不确定性原理理解为仪器精度不够。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0279','COLLEGE_PHYSICS-MODERN-040','【知识定位】不确定性原理属于「近代物理」模块，学习前应先掌握：康普顿散射。','context','college_physics'),
+('COLLEGE_PHYSICS-0280','COLLEGE_PHYSICS-METH-041','【定义】量纲分析：物理方程两边量纲必须一致，可用量纲分析检验公式、推导未知关系（如单摆周期只可能依赖 √(l/g)）。','definition','college_physics'),
+('COLLEGE_PHYSICS-0281','COLLEGE_PHYSICS-METH-041','【考核要点】量纲分析：能用量纲检验公式正确性。；能用量纲法推导比例关系。；能识别无量纲量。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0282','COLLEGE_PHYSICS-METH-041','【解题步骤】量纲分析：第1步 能用量纲检验公式正确性。；第2步 能用量纲法推导比例关系。；第3步 能识别无量纲量。','method','college_physics'),
+('COLLEGE_PHYSICS-0283','COLLEGE_PHYSICS-METH-041','【例题】单摆周期可能依赖哪些量？用量纲分析说明。
+【参考答案】只依赖 l 与 g，T ∝ √(l/g)，与质量无关。','example','college_physics'),
+('COLLEGE_PHYSICS-0284','COLLEGE_PHYSICS-METH-041','【易错根因】量纲分析：常见错误是用量纲分析确定无量纲常数（它只能给到比例关系）。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0285','COLLEGE_PHYSICS-METH-041','【知识定位】量纲分析属于「物理方法」模块，是本课程的知识链起点。','context','college_physics'),
+('COLLEGE_PHYSICS-0286','COLLEGE_PHYSICS-METH-042','【定义】误差与数据处理：误差分系统误差与随机误差，随机误差用标准差 σ 与标准误 σ/√n 描述；结果写成 x̄ ± σ，有效数字与不确定度位数对应。','definition','college_physics'),
+('COLLEGE_PHYSICS-0287','COLLEGE_PHYSICS-METH-042','【考核要点】误差与数据处理：能区分系统误差与随机误差。；能计算平均值与标准偏差。；能正确保留有效数字。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0288','COLLEGE_PHYSICS-METH-042','【解题步骤】误差与数据处理：第1步 能区分系统误差与随机误差。；第2步 能计算平均值与标准偏差。；第3步 能正确保留有效数字。','method','college_physics'),
+('COLLEGE_PHYSICS-0289','COLLEGE_PHYSICS-METH-042','【例题】测量 5 次得 2.01、2.03、1.99、2.02、2.00，平均值是多少？
+【参考答案】x̄ = 2.01。','example','college_physics'),
+('COLLEGE_PHYSICS-0290','COLLEGE_PHYSICS-METH-042','【易错根因】误差与数据处理：常见错误是保留过多有效数字，夸大测量精度。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0291','COLLEGE_PHYSICS-METH-042','【知识定位】误差与数据处理属于「物理方法」模块，是本课程的知识链起点。','context','college_physics'),
+('COLLEGE_PHYSICS-0292','COLLEGE_PHYSICS-METH-043','【定义】矢量与微积分在物理中的应用：物理量分标量与矢量，矢量运算遵循平行四边形法则；变化率用导数、累积效应用积分，如 v = dr/dt、W = ∫F·dr。','definition','college_physics'),
+('COLLEGE_PHYSICS-0293','COLLEGE_PHYSICS-METH-043','【关键关系】矢量与微积分在物理中的应用：变化率用导数、累积效应用积分，如 v = dr/dt、W = ∫F·dr','formula','college_physics'),
+('COLLEGE_PHYSICS-0294','COLLEGE_PHYSICS-METH-043','【考核要点】矢量与微积分在物理中的应用：能判断物理量是标量还是矢量。；能把物理过程翻译成微积分表达式。；能解释「微元法」的思想。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0295','COLLEGE_PHYSICS-METH-043','【解题步骤】矢量与微积分在物理中的应用：第1步 能判断物理量是标量还是矢量。；第2步 能把物理过程翻译成微积分表达式。；第3步 能解释「微元法」的思想。','method','college_physics'),
+('COLLEGE_PHYSICS-0296','COLLEGE_PHYSICS-METH-043','【例题】为什么求变力做功要用积分？
+【参考答案】力随位置变化，每一小段的功 F·dx 不同，需累加求极限。','example','college_physics'),
+('COLLEGE_PHYSICS-0297','COLLEGE_PHYSICS-METH-043','【易错根因】矢量与微积分在物理中的应用：常见错误是把矢量直接当标量加减。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0298','COLLEGE_PHYSICS-METH-043','【知识定位】矢量与微积分在物理中的应用属于「物理方法」模块，是本课程的知识链起点。','context','college_physics'),
+('COLLEGE_PHYSICS-0299','COLLEGE_PHYSICS-METH-044','【定义】物理模型与近似：物理研究靠理想模型（质点、刚体、理想气体、点电荷）抓住主要矛盾；近似是否成立要看所研究的尺度与精度要求。','definition','college_physics'),
+('COLLEGE_PHYSICS-0300','COLLEGE_PHYSICS-METH-044','【考核要点】物理模型与近似：能说明质点模型的适用条件。；能判断近似是否引入不可接受误差。；能举出由模型误差导致结论偏差的例子。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0301','COLLEGE_PHYSICS-METH-044','【解题步骤】物理模型与近似：第1步 能说明质点模型的适用条件。；第2步 能判断近似是否引入不可接受误差。；第3步 能举出由模型误差导致结论偏差的例子。','method','college_physics'),
+('COLLEGE_PHYSICS-0302','COLLEGE_PHYSICS-METH-044','【例题】研究地球绕太阳公转时能否把地球当质点？为什么？
+【参考答案】可以，因为地球半径远小于轨道半径，形状影响可忽略。','example','college_physics'),
+('COLLEGE_PHYSICS-0303','COLLEGE_PHYSICS-METH-044','【易错根因】物理模型与近似：常见错误是滥用理想模型，在需要考虑转动或形变时仍当质点。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0304','COLLEGE_PHYSICS-METH-044','【知识定位】物理模型与近似属于「物理方法」模块，是本课程的知识链起点。','context','college_physics'),
+('COLLEGE_PHYSICS-0305','COLLEGE_PHYSICS-METH-045','【定义】实验设计与验证：实验设计要控制变量、设置对照、估计误差来源；结论需可重复，并与理论预言做定量比较（如相对误差 < 5%）。','definition','college_physics'),
+('COLLEGE_PHYSICS-0306','COLLEGE_PHYSICS-METH-045','【考核要点】实验设计与验证：能对给定问题设计控制变量实验。；能列出主要误差来源。；能判断数据是否支持结论。','criteria','college_physics'),
+('COLLEGE_PHYSICS-0307','COLLEGE_PHYSICS-METH-045','【解题步骤】实验设计与验证：第1步 能对给定问题设计控制变量实验。；第2步 能列出主要误差来源。；第3步 能判断数据是否支持结论。','method','college_physics'),
+('COLLEGE_PHYSICS-0308','COLLEGE_PHYSICS-METH-045','【例题】测重力加速度时为什么要多次测量摆长与周期？
+【参考答案】减小随机误差，并用 T²-l 图拟合斜率提高精度。','example','college_physics'),
+('COLLEGE_PHYSICS-0309','COLLEGE_PHYSICS-METH-045','【易错根因】实验设计与验证：常见错误是只做一次测量就下结论，忽略误差范围。','pitfall','college_physics'),
+('COLLEGE_PHYSICS-0310','COLLEGE_PHYSICS-METH-045','【知识定位】实验设计与验证属于「物理方法」模块，学习前应先掌握：量纲分析、误差与数据处理。','context','college_physics'),
 ('CS_408-0001','CS408-DS-001','线性表：线性表是数据结构课程的核心考点，需掌握逻辑结构、存储实现、基本操作复杂度与典型应用。','definition','cs_408'),
 ('CS_408-0002','CS408-DS-001','线性表的掌握标准：能准确解释线性表的定义、组成与适用边界。；能完成与线性表相关的典型计算、推导或协议过程分析。；能识别线性表的常见错误并给出排查思路。','criteria','cs_408'),
 ('CS_408-0003','CS408-DS-001','线性表属于数据结构模块，位于「数据结构」，是本知识链的入门起点。','context','cs_408'),
@@ -21544,7 +22604,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CS_408-0268','CS408-CO-021','流水线的掌握路径：1. 能准确解释流水线的定义、组成与适用边界。；2. 能完成与流水线相关的典型计算、推导或协议过程分析。；3. 能识别流水线的常见错误并给出排查思路。','method','cs_408'),
 ('CS_408-0269','CS408-CO-021','流水线的易错根因：流水线的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。','pitfall','cs_408'),
 ('CS_408-0270','CS408-CO-021','流水线例题：请说明流水线的核心机制，并给出一个典型应用场景。 参考答案：围绕计算机组成原理的基本原理说明流水线的关键步骤与适用条件。','example','cs_408'),
-('CS_408-0271','CS408-CO-022','指令周期：指令周期是计算机组成原理的核心考点，需掌握硬件组成、数据表示、时序与性能分析方法。','definition','cs_408'),
+('CS_408-0271','CS408-CO-022','指令周期：指令周期是计算机组成原理的核心考点，需掌握硬件组成、数据表示、时序与性能分析方法。','definition','cs_408');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('CS_408-0272','CS408-CO-022','指令周期的掌握标准：能准确解释指令周期的定义、组成与适用边界。；能完成与指令周期相关的典型计算、推导或协议过程分析。；能识别指令周期的常见错误并给出排查思路。','criteria','cs_408'),
 ('CS_408-0273','CS408-CO-022','指令周期属于计算机组成原理模块，位于「计算机组成原理」。学习前建议先掌握：指令格式、CPU；再进入指令周期的典型题型。','context','cs_408'),
 ('CS_408-0274','CS408-CO-022','指令周期的掌握路径：1. 能准确解释指令周期的定义、组成与适用边界。；2. 能完成与指令周期相关的典型计算、推导或协议过程分析。；3. 能识别指令周期的常见错误并给出排查思路。','method','cs_408'),
@@ -21643,8 +22704,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CS_408-0367','CS408-OS-014','文件系统：文件系统是操作系统的核心考点，需掌握资源管理机制、并发控制与典型系统调用行为。','definition','cs_408'),
 ('CS_408-0368','CS408-OS-014','文件系统的掌握标准：能准确解释文件系统的定义、组成与适用边界。；能完成与文件系统相关的典型计算、推导或协议过程分析。；能识别文件系统的常见错误并给出排查思路。','criteria','cs_408'),
 ('CS_408-0369','CS408-OS-014','文件系统属于操作系统模块，位于「操作系统」。学习前建议先掌握：操作系统概述；再进入文件系统的典型题型。','context','cs_408'),
-('CS_408-0370','CS408-OS-014','文件系统的掌握路径：1. 能准确解释文件系统的定义、组成与适用边界。；2. 能完成与文件系统相关的典型计算、推导或协议过程分析。；3. 能识别文件系统的常见错误并给出排查思路。','method','cs_408');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('CS_408-0370','CS408-OS-014','文件系统的掌握路径：1. 能准确解释文件系统的定义、组成与适用边界。；2. 能完成与文件系统相关的典型计算、推导或协议过程分析。；3. 能识别文件系统的常见错误并给出排查思路。','method','cs_408'),
 ('CS_408-0371','CS408-OS-014','文件系统的易错根因：文件系统的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。','pitfall','cs_408'),
 ('CS_408-0372','CS408-OS-014','文件系统例题：请说明文件系统的核心机制，并给出一个典型应用场景。 参考答案：围绕操作系统的基本原理说明文件系统的关键步骤与适用条件。','example','cs_408'),
 ('CS_408-0373','CS408-OS-015','目录：目录是操作系统的核心考点，需掌握资源管理机制、并发控制与典型系统调用行为。','definition','cs_408'),
@@ -21851,6 +22911,335 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CS_408-0574','CS408-NET-024','有限状态机的掌握路径：1. 能准确解释有限状态机的定义、组成与适用边界。；2. 能完成与有限状态机相关的典型计算、推导或协议过程分析。；3. 能识别有限状态机的常见错误并给出排查思路。','method','cs_408'),
 ('CS_408-0575','CS408-NET-024','有限状态机的易错根因：有限状态机的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。','pitfall','cs_408'),
 ('CS_408-0576','CS408-NET-024','有限状态机例题：请说明有限状态机的核心机制，并给出一个典型应用场景。 参考答案：围绕计算机网络的基本原理说明有限状态机的关键步骤与适用条件。','example','cs_408'),
+('DIGITAL_CIRCUIT-0001','DIGITAL_CIRCUIT-NUM-001','【定义】数制与位权：十进制、二进制、八进制、十六进制的基数分别为 10/2/8/16，任一位的权为基数的整数次幂；n 位二进制可表示 2^n 个状态。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0002','DIGITAL_CIRCUIT-NUM-001','【考核要点】数制与位权：能写出任意进制数的位权展开式并按权求和。；能在二、八、十六进制之间快速换算（3 位一组、4 位一组）。；能说明 n 位二进制无符号数的取值范围 0~2^n-1。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0003','DIGITAL_CIRCUIT-NUM-001','【解题步骤】数制与位权：第1步 能写出任意进制数的位权展开式并按权求和。；第2步 能在二、八、十六进制之间快速换算（3 位一组、4 位一组）。；第3步 能说明 n 位二进制无符号数的取值范围 0~2^n-1。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0004','DIGITAL_CIRCUIT-NUM-001','【例题】8 位二进制数 10110110 对应的十进制是多少？
+【参考答案】位权展开：128+32+16+4+2=182。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0005','DIGITAL_CIRCUIT-NUM-001','【易错根因】数制与位权：常见错误是把十六进制字母 A~F 当作十进制数字参与按权求和前的换算。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0006','DIGITAL_CIRCUIT-NUM-001','【知识定位】数制与位权属于「数制与编码」模块，是本课程的知识链起点。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0007','DIGITAL_CIRCUIT-NUM-002','【定义】进制转换：十进制转二进制用「除 2 取余、逆序排列」，小数部分用「乘 2 取整、顺序排列」；二进制转十六进制按 4 位一组补齐。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0008','DIGITAL_CIRCUIT-NUM-002','【考核要点】进制转换：能对整数与小数分别完成十→二进制转换。；能用 4 位一组法完成二↔十六进制互转。；能判断转换结果的位数是否溢出目标字长。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0009','DIGITAL_CIRCUIT-NUM-002','【解题步骤】进制转换：第1步 能对整数与小数分别完成十→二进制转换。；第2步 能用 4 位一组法完成二↔十六进制互转。；第3步 能判断转换结果的位数是否溢出目标字长。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0010','DIGITAL_CIRCUIT-NUM-002','【例题】十进制 0.375 转二进制的小数部分是多少？
+【参考答案】0.375×2=0.75 取 0；0.75×2=1.5 取 1；0.5×2=1.0 取 1，结果为 0.011。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0011','DIGITAL_CIRCUIT-NUM-002','【易错根因】进制转换：常见错误是小数部分乘 2 取整后忘记按顺序（而非逆序）排列。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0012','DIGITAL_CIRCUIT-NUM-002','【知识定位】进制转换属于「数制与编码」模块，学习前应先掌握：数制与位权。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0013','DIGITAL_CIRCUIT-NUM-003','【定义】BCD 码：BCD 码用 4 位二进制表示一位十进制数，8421 码取 0000~1001，1010~1111 为非法码；余 3 码在 8421 码基础上加 0011。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0014','DIGITAL_CIRCUIT-NUM-003','【考核要点】BCD 码：能写出 0~9 的 8421 BCD 编码表。；能识别非法 BCD 码并说明其成因。；能用 BCD 码完成两位十进制数的加法并处理进位修正。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0015','DIGITAL_CIRCUIT-NUM-003','【解题步骤】BCD 码：第1步 能写出 0~9 的 8421 BCD 编码表。；第2步 能识别非法 BCD 码并说明其成因。；第3步 能用 BCD 码完成两位十进制数的加法并处理进位修正。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0016','DIGITAL_CIRCUIT-NUM-003','【例题】8421 BCD 码 1001 0110 表示的十进制数是多少？
+【参考答案】1001 对应 9，0110 对应 6，即十进制 96；注意它不是二进制数 150。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0017','DIGITAL_CIRCUIT-NUM-003','【易错根因】BCD 码：常见错误是把 BCD 码直接按二进制数求值，忽略「每 4 位一组、组内只到 9」的规则。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0018','DIGITAL_CIRCUIT-NUM-003','【知识定位】BCD 码属于「数制与编码」模块，学习前应先掌握：数制与位权。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0019','DIGITAL_CIRCUIT-NUM-004','【定义】格雷码：格雷码是相邻两个码字只有一位不同的可靠性编码，常用于位置检测与跨时钟域传输；二进制转格雷码的规则是 G_i = B_i ⊕ B_{i+1}（最高位相同）。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0020','DIGITAL_CIRCUIT-NUM-004','【关键关系】格雷码：二进制转格雷码的规则是 G_i = B_i ⊕ B_{i+1}（最高位相同）','formula','digital_circuit'),
+('DIGITAL_CIRCUIT-0021','DIGITAL_CIRCUIT-NUM-004','【考核要点】格雷码：能由二进制码写出对应的格雷码。；能由格雷码反推二进制码（B_i = G_i ⊕ B_{i+1}）。；能说明格雷码在旋转编码器与异步 FIFO 指针中的作用。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0022','DIGITAL_CIRCUIT-NUM-004','【解题步骤】格雷码：第1步 能由二进制码写出对应的格雷码。；第2步 能由格雷码反推二进制码（B_i = G_i ⊕ B_{i+1}）。；第3步 能说明格雷码在旋转编码器与异步 FIFO 指针中的作用。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0023','DIGITAL_CIRCUIT-NUM-004','【例题】二进制 1011 对应的四位格雷码是多少？
+【参考答案】G3=B3=1；G2=B3⊕B2=1⊕0=1；G1=B2⊕B1=0⊕1=1；G0=B1⊕B0=1⊕1=0，即 1110。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0024','DIGITAL_CIRCUIT-NUM-004','【易错根因】格雷码：常见错误是反推二进制码时用相邻低位而非高位做异或。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0025','DIGITAL_CIRCUIT-NUM-004','【知识定位】格雷码属于「数制与编码」模块，学习前应先掌握：数制与位权。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0026','DIGITAL_CIRCUIT-NUM-005','【定义】字符编码与校验码：ASCII 用 7 位表示 128 个字符；奇偶校验只能检出奇数个错误，CRC 通过生成多项式做模 2 除法检错能力更强。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0027','DIGITAL_CIRCUIT-NUM-005','【考核要点】字符编码与校验码：能写出常见字符的 ASCII 码并说明其 7 位结构。；能对给定数据计算奇校验位或偶校验位。；能说明奇偶校验与 CRC 在检错能力上的差别。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0028','DIGITAL_CIRCUIT-NUM-005','【解题步骤】字符编码与校验码：第1步 能写出常见字符的 ASCII 码并说明其 7 位结构。；第2步 能对给定数据计算奇校验位或偶校验位。；第3步 能说明奇偶校验与 CRC 在检错能力上的差别。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0029','DIGITAL_CIRCUIT-NUM-005','【例题】数据 1011001 采用偶校验时应附加的校验位是多少？
+【参考答案】数据中 1 的个数为 4（偶数），偶校验要求总数为偶数，故校验位取 0。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0030','DIGITAL_CIRCUIT-NUM-005','【易错根因】字符编码与校验码：常见错误是混淆「偶校验要求 1 的总数为偶数」与「校验位本身必须是 0」。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0031','DIGITAL_CIRCUIT-NUM-005','【知识定位】字符编码与校验码属于「数制与编码」模块，学习前应先掌握：数制与位权。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0032','DIGITAL_CIRCUIT-ALG-006','【定义】基本逻辑运算：与、或、非是三种基本逻辑运算，分别对应乘、加、求反；运算优先级为非 > 与 > 或，括号可改变优先级。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0033','DIGITAL_CIRCUIT-ALG-006','【考核要点】基本逻辑运算：能根据真值表写出与/或/非的逻辑表达式。；能按优先级正确计算复合逻辑表达式。；能用开关电路或真值表解释三种基本运算的物理含义。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0034','DIGITAL_CIRCUIT-ALG-006','【解题步骤】基本逻辑运算：第1步 能根据真值表写出与/或/非的逻辑表达式。；第2步 能按优先级正确计算复合逻辑表达式。；第3步 能用开关电路或真值表解释三种基本运算的物理含义。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0035','DIGITAL_CIRCUIT-ALG-006','【例题】逻辑式 A + BC 中，当 A=1、B=0、C=0 时结果是多少？
+【参考答案】先算 BC=0，再算 A+0=1，结果为 1。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0036','DIGITAL_CIRCUIT-ALG-006','【易错根因】基本逻辑运算：常见错误是按算术运算的从左到右顺序计算，忽略「与」优先于「或」。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0037','DIGITAL_CIRCUIT-ALG-006','【知识定位】基本逻辑运算属于「逻辑代数」模块，是本课程的知识链起点。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0038','DIGITAL_CIRCUIT-ALG-007','【定义】复合逻辑运算：与非、或非、异或、同或由基本运算组合而成；异或定义为相异为 1，满足 A⊕B = A·B'' + A''·B，且 A⊕A=0、A⊕1=A''。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0039','DIGITAL_CIRCUIT-ALG-007','【关键关系】复合逻辑运算：异或定义为相异为 1，满足 A⊕B = A·B'' + A''·B，且 A⊕A=0、A⊕1=A''','formula','digital_circuit'),
+('DIGITAL_CIRCUIT-0040','DIGITAL_CIRCUIT-ALG-007','【考核要点】复合逻辑运算：能写出与非/或非/异或/同或的真值表。；能用基本门实现任意复合运算。；能利用异或性质化简含 ⊕ 的表达式。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0041','DIGITAL_CIRCUIT-ALG-007','【解题步骤】复合逻辑运算：第1步 能写出与非/或非/异或/同或的真值表。；第2步 能用基本门实现任意复合运算。；第3步 能利用异或性质化简含 ⊕ 的表达式。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0042','DIGITAL_CIRCUIT-ALG-007','【例题】化简 A ⊕ 0 与 A ⊕ 1 的结果分别是什么？
+【参考答案】A⊕0=A（与 0 异或不改变），A⊕1=A''（与 1 异或相当于取反）。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0043','DIGITAL_CIRCUIT-ALG-007','【易错根因】复合逻辑运算：常见错误是把异或当成「与或」的简写，忽略其「相异为 1」的定义。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0044','DIGITAL_CIRCUIT-ALG-007','【知识定位】复合逻辑运算属于「逻辑代数」模块，学习前应先掌握：基本逻辑运算。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0045','DIGITAL_CIRCUIT-ALG-008','【定义】逻辑函数表示方法：同一逻辑函数可用真值表、逻辑表达式、卡诺图、逻辑图、波形图五种形式表示，彼此可相互转换；最小项之和与最大项之积是两种标准形式。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0046','DIGITAL_CIRCUIT-ALG-008','【考核要点】逻辑函数表示方法：能在真值表与最小项表达式之间双向转换。；能由表达式列出真值表并画出对应波形。；能指出最小项编号与输入变量取值的对应关系。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0047','DIGITAL_CIRCUIT-ALG-008','【解题步骤】逻辑函数表示方法：第1步 能在真值表与最小项表达式之间双向转换。；第2步 能由表达式列出真值表并画出对应波形。；第3步 能指出最小项编号与输入变量取值的对应关系。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0048','DIGITAL_CIRCUIT-ALG-008','【例题】两变量函数 F=A''B+AB'' 的最小项表达式是什么？
+【参考答案】F=m1+m2，即 Σm(1,2)；A''B 对应 01，AB'' 对应 10。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0049','DIGITAL_CIRCUIT-ALG-008','【易错根因】逻辑函数表示方法：常见错误是撰写最小项编号时把变量顺序（AB 还是 BA）搞反。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0050','DIGITAL_CIRCUIT-ALG-008','【知识定位】逻辑函数表示方法属于「逻辑代数」模块，学习前应先掌握：基本逻辑运算、复合逻辑运算。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0051','DIGITAL_CIRCUIT-ALG-009','【定义】逻辑代数基本定律：交换律、结合律、分配律、0-1 律、互补律、重叠律、吸收律、摩根定律构成化简基础；摩根定律为 (AB)''=A''+B''、(A+B)''=A''B''。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0052','DIGITAL_CIRCUIT-ALG-009','【关键关系】逻辑代数基本定律：摩根定律为 (AB)''=A''+B''、(A+B)''=A''B''','formula','digital_circuit'),
+('DIGITAL_CIRCUIT-0053','DIGITAL_CIRCUIT-ALG-009','【考核要点】逻辑代数基本定律：能写出并证明摩根定律。；能用吸收律 A+AB=A、A(A+B)=A 直接化简。；能把与非-与非式转换成与或式再化简。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0054','DIGITAL_CIRCUIT-ALG-009','【解题步骤】逻辑代数基本定律：第1步 能写出并证明摩根定律。；第2步 能用吸收律 A+AB=A、A(A+B)=A 直接化简。；第3步 能把与非-与非式转换成与或式再化简。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0055','DIGITAL_CIRCUIT-ALG-009','【例题】化简 (A+B)(A+B'') 的结果是什么？
+【参考答案】由分配律展开得 A+BB''=A+0=A。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0056','DIGITAL_CIRCUIT-ALG-009','【易错根因】逻辑代数基本定律：常见错误是使用摩根定律时只对部分项取反，或漏掉括号。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0057','DIGITAL_CIRCUIT-ALG-009','【知识定位】逻辑代数基本定律属于「逻辑代数」模块，学习前应先掌握：基本逻辑运算、复合逻辑运算、逻辑函数表示方法。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0058','DIGITAL_CIRCUIT-ALG-010','【定义】代数化简法：代数化简依靠并项（AB+AB''=A）、吸收（A+AB=A）、消项（A+A''B=A+B）、配项等技巧，目标是项数最少、每项变量最少。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0059','DIGITAL_CIRCUIT-ALG-010','【关键关系】代数化简法：代数化简依靠并项（AB+AB''=A）、吸收（A+AB=A）、消项（A+A''B=A+B）、配项等技巧，目标是项数最少、每项变量最少','formula','digital_circuit'),
+('DIGITAL_CIRCUIT-0060','DIGITAL_CIRCUIT-ALG-010','【考核要点】代数化简法：能用并项法合并只差一个变量的两项。；能用消项法化简 A+A''B 型表达式。；能判断化简结果是否为最简与或式。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0061','DIGITAL_CIRCUIT-ALG-010','【解题步骤】代数化简法：第1步 能用并项法合并只差一个变量的两项。；第2步 能用消项法化简 A+A''B 型表达式。；第3步 能判断化简结果是否为最简与或式。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0062','DIGITAL_CIRCUIT-ALG-010','【例题】化简 F=AB+A''C+BC 的结果是什么？
+【参考答案】BC 为冗余项（由 AB+A''C 已覆盖），故 F=AB+A''C。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0063','DIGITAL_CIRCUIT-ALG-010','【易错根因】代数化简法：常见错误是化简后保留了被其他项完全覆盖的冗余项，误以为项多更保险。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0064','DIGITAL_CIRCUIT-ALG-010','【知识定位】代数化简法属于「逻辑代数」模块，学习前应先掌握：逻辑代数基本定律。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0065','DIGITAL_CIRCUIT-ALG-011','【定义】卡诺图化简：卡诺图把最小项按格雷码排列，相邻格只有一个变量不同；圈组遵循 2^k 个格、尽量大、可重叠、可跨边界，每个圈对应一个乘积项。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0066','DIGITAL_CIRCUIT-ALG-011','【考核要点】卡诺图化简：能把逻辑函数填入卡诺图并正确编号。；能按「圈最大、圈最少」原则写出最简与或式。；能利用无关项（d）进一步化简。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0067','DIGITAL_CIRCUIT-ALG-011','【解题步骤】卡诺图化简：第1步 能把逻辑函数填入卡诺图并正确编号。；第2步 能按「圈最大、圈最少」原则写出最简与或式。；第3步 能利用无关项（d）进一步化简。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0068','DIGITAL_CIRCUIT-ALG-011','【例题】三变量卡诺图中，四格圈 {m0,m2,m4,m6} 对应的化简项是什么？
+【参考答案】四格覆盖 A=0 且 C=0 的全部组合（B 任意），故该项为 A''C''。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0069','DIGITAL_CIRCUIT-ALG-011','【易错根因】卡诺图化简：常见错误是圈组跨越非 2 的幂个格，或把对角相邻误判为相邻。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0070','DIGITAL_CIRCUIT-ALG-011','【知识定位】卡诺图化简属于「逻辑代数」模块，学习前应先掌握：逻辑函数表示方法、逻辑代数基本定律、代数化简法。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0071','DIGITAL_CIRCUIT-GATE-012','【定义】二极管开关特性：二极管正向导通压降硅管约 0.7V、锗管约 0.3V，反向截止近似开路；利用该特性可构成二极管与门、或门。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0072','DIGITAL_CIRCUIT-GATE-012','【考核要点】二极管开关特性：能说明二极管导通/截止的判定条件。；能分析二极管与门、或门的输入输出电平关系。；能估算二极管门电路输出端的电平值。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0073','DIGITAL_CIRCUIT-GATE-012','【解题步骤】二极管开关特性：第1步 能说明二极管导通/截止的判定条件。；第2步 能分析二极管与门、或门的输入输出电平关系。；第3步 能估算二极管门电路输出端的电平值。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0074','DIGITAL_CIRCUIT-GATE-012','【例题】二极管与门两个输入端分别接 3V 和 0V，输出端电平约为多少？
+【参考答案】接 0V 的二极管优先导通，把输出钳位在约 0.7V，属低电平；另一管因反偏截止。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0075','DIGITAL_CIRCUIT-GATE-012','【易错根因】二极管开关特性：常见错误是认为两个输入端「加权平均」，忽略优先导通与钳位效应。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0076','DIGITAL_CIRCUIT-GATE-012','【知识定位】二极管开关特性属于「门电路」模块，是本课程的知识链起点。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0077','DIGITAL_CIRCUIT-GATE-013','【定义】三极管开关特性：三极管工作在饱和区相当于闭合开关（UCE≈0.3V），截止区相当于断开；数字电路中靠基极电流控制两种状态的切换。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0078','DIGITAL_CIRCUIT-GATE-013','【关键关系】三极管开关特性：三极管工作在饱和区相当于闭合开关（UCE≈0.3V），截止区相当于断开','formula','digital_circuit'),
+('DIGITAL_CIRCUIT-0079','DIGITAL_CIRCUIT-GATE-013','【考核要点】三极管开关特性：能判断三极管处于饱和、放大还是截止状态。；能计算使三极管饱和所需的基极电阻范围。；能说明饱和压降对输出低电平的影响。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0080','DIGITAL_CIRCUIT-GATE-013','【解题步骤】三极管开关特性：第1步 能判断三极管处于饱和、放大还是截止状态。；第2步 能计算使三极管饱和所需的基极电阻范围。；第3步 能说明饱和压降对输出低电平的影响。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0081','DIGITAL_CIRCUIT-GATE-013','【例题】三极管作开关使用时，基极电流应满足什么条件才可靠饱和？
+【参考答案】需满足 IB ≥ IC(sat)/β，并留 1.5~2 倍余量，防止因 β 离散或温度变化退出饱和。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0082','DIGITAL_CIRCUIT-GATE-013','【易错根因】三极管开关特性：常见错误是按 IB=IC/β 的临界值设计，导致批量生产中部分管子处于放大区而发热。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0083','DIGITAL_CIRCUIT-GATE-013','【知识定位】三极管开关特性属于「门电路」模块，学习前应先掌握：二极管开关特性。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0084','DIGITAL_CIRCUIT-GATE-014','【定义】TTL 门电路：TTL 门以多发射极三极管实现与逻辑，标准 74 系列电源 5V，输出高电平约 3.6V、低电平约 0.3V，典型扇出为 10。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0085','DIGITAL_CIRCUIT-GATE-014','【考核要点】TTL 门电路：能说出 TTL 门的高低电平标准与噪声容限。；能根据扇出参数判断可带负载数量。；能说明 TTL 输入端悬空的后果。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0086','DIGITAL_CIRCUIT-GATE-014','【解题步骤】TTL 门电路：第1步 能说出 TTL 门的高低电平标准与噪声容限。；第2步 能根据扇出参数判断可带负载数量。；第3步 能说明 TTL 输入端悬空的后果。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0087','DIGITAL_CIRCUIT-GATE-014','【例题】TTL 门输入端悬空时等效为什么电平，为什么不能悬空？
+【参考答案】悬空等效为高电平，但易受干扰且可能引入噪声，实际电路应接固定电平或上拉。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0088','DIGITAL_CIRCUIT-GATE-014','【易错根因】TTL 门电路：常见错误是把 TTL 与 CMOS 的输入特性混为一谈，认为悬空一律安全。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0089','DIGITAL_CIRCUIT-GATE-014','【知识定位】TTL 门电路属于「门电路」模块，学习前应先掌握：二极管开关特性、三极管开关特性。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0090','DIGITAL_CIRCUIT-GATE-015','【定义】CMOS 门电路：CMOS 由 NMOS 与 PMOS 互补构成，静态功耗极低、电源范围宽、抗干扰强，但速度受栅极电容充放电限制。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0091','DIGITAL_CIRCUIT-GATE-015','【考核要点】CMOS 门电路：能画出 CMOS 反相器并说明其工作过程。；能比较 CMOS 与 TTL 在功耗、速度、电平上的差异。；能说明 CMOS 输入端不能悬空的原因。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0092','DIGITAL_CIRCUIT-GATE-015','【解题步骤】CMOS 门电路：第1步 能画出 CMOS 反相器并说明其工作过程。；第2步 能比较 CMOS 与 TTL 在功耗、速度、电平上的差异。；第3步 能说明 CMOS 输入端不能悬空的原因。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0093','DIGITAL_CIRCUIT-GATE-015','【例题】CMOS 门电路静态功耗很低，为什么动态功耗随频率上升？
+【参考答案】每次翻转都要给负载电容充放电，功耗 P=C·V²·f，频率越高翻转次数越多。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0094','DIGITAL_CIRCUIT-GATE-015','【易错根因】CMOS 门电路：常见错误是认为 CMOS 完全不耗电，忽略动态功耗与漏电。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0095','DIGITAL_CIRCUIT-GATE-015','【知识定位】CMOS 门电路属于「门电路」模块，学习前应先掌握：TTL 门电路。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0096','DIGITAL_CIRCUIT-GATE-016','【定义】特殊门电路：OC 门（集电极开路）可线与并驱动较高电压负载，需外接上拉电阻；三态门输出高、低、高阻三态，用于总线分时复用；传输门用互补 MOS 双向导通模拟信号。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0097','DIGITAL_CIRCUIT-GATE-016','【考核要点】特殊门电路：能计算 OC 门外接上拉电阻的取值范围。；能说明三态门实现总线复用的原理与使能冲突风险。；能解释传输门为何能双向传输模拟信号。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0098','DIGITAL_CIRCUIT-GATE-016','【解题步骤】特殊门电路：第1步 能计算 OC 门外接上拉电阻的取值范围。；第2步 能说明三态门实现总线复用的原理与使能冲突风险。；第3步 能解释传输门为何能双向传输模拟信号。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0099','DIGITAL_CIRCUIT-GATE-016','【例题】多个三态门接同一总线时，若两个使能同时有效会发生什么？
+【参考答案】输出端一个推高一个拉低，形成大电流直通，可能损坏器件，故必须保证使能互斥。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0100','DIGITAL_CIRCUIT-GATE-016','【易错根因】特殊门电路：常见错误是忽略上拉电阻下限，导致低电平时灌电流超过 OC 门额定值。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0101','DIGITAL_CIRCUIT-GATE-016','【知识定位】特殊门电路属于「门电路」模块，学习前应先掌握：TTL 门电路、CMOS 门电路。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0102','DIGITAL_CIRCUIT-COMB-017','【定义】组合逻辑电路分析：组合逻辑输出只取决于当前输入；分析步骤为：写各级表达式 → 化简 → 列真值表 → 归纳逻辑功能。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0103','DIGITAL_CIRCUIT-COMB-017','【考核要点】组合逻辑电路分析：能逐级写出组合电路的逻辑表达式。；能由表达式列真值表并归纳电路功能。；能判断电路是否存在竞争冒险。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0104','DIGITAL_CIRCUIT-COMB-017','【解题步骤】组合逻辑电路分析：第1步 能逐级写出组合电路的逻辑表达式。；第2步 能由表达式列真值表并归纳电路功能。；第3步 能判断电路是否存在竞争冒险。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0105','DIGITAL_CIRCUIT-COMB-017','【例题】分析一个由两个异或门级联构成的电路，输出与输入是什么关系？
+【参考答案】Y=(A⊕B)⊕(A⊕B)=0 恒成立，说明该电路输出恒为低电平，属冗余设计。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0106','DIGITAL_CIRCUIT-COMB-017','【易错根因】组合逻辑电路分析：常见错误是分析时跳过中间节点，直接把首尾相连导致表达式写错。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0107','DIGITAL_CIRCUIT-COMB-017','【知识定位】组合逻辑电路分析属于「组合逻辑」模块，学习前应先掌握：基本逻辑运算、逻辑函数表示方法。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0108','DIGITAL_CIRCUIT-COMB-018','【定义】组合逻辑电路设计：设计步骤：逻辑抽象定输入输出 → 列真值表 → 写最小项表达式 → 卡诺图化简 → 选门实现；多输出时可共享乘积项降低成本。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0109','DIGITAL_CIRCUIT-COMB-018','【考核要点】组合逻辑电路设计：能把文字描述的逻辑需求抽象为真值表。；能由真值表化简并选择合适门电路实现。；能对多输出函数做共享项优化。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0110','DIGITAL_CIRCUIT-COMB-018','【解题步骤】组合逻辑电路设计：第1步 能把文字描述的逻辑需求抽象为真值表。；第2步 能由真值表化简并选择合适门电路实现。；第3步 能对多输出函数做共享项优化。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0111','DIGITAL_CIRCUIT-COMB-018','【例题】设计一个「三人表决、多数通过」的组合电路，最简与或式是什么？
+【参考答案】F=AB+AC+BC（三取二逻辑），可用三个与门加一个或门实现。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0112','DIGITAL_CIRCUIT-COMB-018','【易错根因】组合逻辑电路设计：常见错误是漏掉输入组合或把「至少两人同意」误写成「全部同意」。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0113','DIGITAL_CIRCUIT-COMB-018','【知识定位】组合逻辑电路设计属于「组合逻辑」模块，学习前应先掌握：组合逻辑电路分析、组合逻辑电路设计、代数化简法。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0114','DIGITAL_CIRCUIT-COMB-019','【定义】编码器：编码器把 2^n 个输入状态编成 n 位二进制码；优先编码器允许同时多个输入有效，只对优先级最高的编码，如 74LS148（8 线-3 线）。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0115','DIGITAL_CIRCUIT-COMB-019','【考核要点】编码器：能写出 8 线-3 线优先编码器的功能表。；能说明使能端 EI 与输出 GS/EO 的作用。；能用两片 74LS148 级联扩展为 16 线-4 线编码器。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0116','DIGITAL_CIRCUIT-COMB-019','【解题步骤】编码器：第1步 能写出 8 线-3 线优先编码器的功能表。；第2步 能说明使能端 EI 与输出 GS/EO 的作用。；第3步 能用两片 74LS148 级联扩展为 16 线-4 线编码器。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0117','DIGITAL_CIRCUIT-COMB-019','【例题】74LS148 输入 I7~I0 中 I7 优先级最高，当 I7=0 且其他输入也为 0 时输出是什么？
+【参考答案】输出为 000 的补码形式（低有效输出为 111），并置 GS=0 表示有编码输入。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0118','DIGITAL_CIRCUIT-COMB-019','【易错根因】编码器：常见错误是忽略 74LS148 输入输出均为低电平有效，按高有效读表。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0119','DIGITAL_CIRCUIT-COMB-019','【知识定位】编码器属于「组合逻辑」模块，学习前应先掌握：组合逻辑电路设计。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0120','DIGITAL_CIRCUIT-COMB-020','【定义】译码器：译码器把 n 位二进制码译成 2^n 个输出之一，74LS138 为 3 线-8 线译码器，带三个使能端；可用译码器加与非门实现任意组合逻辑。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0121','DIGITAL_CIRCUIT-COMB-020','【考核要点】译码器：能写出 74LS138 的输出表达式并说明使能条件。；能用 74LS138 实现三变量逻辑函数。；能说明数码管译码器（如 74LS48）的段码输出规则。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0122','DIGITAL_CIRCUIT-COMB-020','【解题步骤】译码器：第1步 能写出 74LS138 的输出表达式并说明使能条件。；第2步 能用 74LS138 实现三变量逻辑函数。；第3步 能说明数码管译码器（如 74LS48）的段码输出规则。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0123','DIGITAL_CIRCUIT-COMB-020','【例题】用 74LS138 实现 F=Σm(0,2,5) 需要哪些输出端参与？
+【参考答案】取 Y0、Y2、Y5 三个低有效输出，经与非门（或与门取反）得到 F。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0124','DIGITAL_CIRCUIT-COMB-020','【易错根因】译码器：常见错误是忘记 74LS138 输出低有效，直接与门相或导致结果取反。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0125','DIGITAL_CIRCUIT-COMB-020','【知识定位】译码器属于「组合逻辑」模块，学习前应先掌握：组合逻辑电路设计。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0126','DIGITAL_CIRCUIT-COMB-021','【定义】数据选择器：数据选择器（MUX）从 2^n 路数据中选一路输出，74LS151 为 8 选 1；把地址端当变量、数据端接 0/1/变量，可用 MUX 实现任意 n+1 变量以内的逻辑函数。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0127','DIGITAL_CIRCUIT-COMB-021','【考核要点】数据选择器：能写出 8 选 1 MUX 的输出表达式。；能用 MUX 实现给定逻辑函数并确定数据端接法。；能说明 MUX 与译码器在实现逻辑函数时的等价性。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0128','DIGITAL_CIRCUIT-COMB-021','【解题步骤】数据选择器：第1步 能写出 8 选 1 MUX 的输出表达式。；第2步 能用 MUX 实现给定逻辑函数并确定数据端接法。；第3步 能说明 MUX 与译码器在实现逻辑函数时的等价性。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0129','DIGITAL_CIRCUIT-COMB-021','【例题】用 8 选 1 MUX 实现三变量函数 F=Σm(1,3,6) 时，数据端如何接？
+【参考答案】地址端接 A2A1A0，D1=D3=D6=1，其余数据端接 0。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0130','DIGITAL_CIRCUIT-COMB-021','【易错根因】数据选择器：常见错误是地址端与变量顺序不一致，导致数据端取值错位。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0131','DIGITAL_CIRCUIT-COMB-021','【知识定位】数据选择器属于「组合逻辑」模块，学习前应先掌握：组合逻辑电路设计。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0132','DIGITAL_CIRCUIT-COMB-022','【定义】加法器：半加器实现两位相加（S=A⊕B，C=AB），全加器增加进位输入（S=A⊕B⊕Cin）；74LS283 为 4 位超前进位加法器，级联可扩展位数。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0133','DIGITAL_CIRCUIT-COMB-022','【关键关系】加法器：半加器实现两位相加（S=A⊕B，C=AB），全加器增加进位输入（S=A⊕B⊕Cin）','formula','digital_circuit'),
+('DIGITAL_CIRCUIT-0134','DIGITAL_CIRCUIT-COMB-022','【考核要点】加法器：能写出半加器与全加器的真值表与表达式。；能用全加器级联构成多位加法器并分析进位延迟。；能说明超前进位相对串行进位在速度上的优势。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0135','DIGITAL_CIRCUIT-COMB-022','【解题步骤】加法器：第1步 能写出半加器与全加器的真值表与表达式。；第2步 能用全加器级联构成多位加法器并分析进位延迟。；第3步 能说明超前进位相对串行进位在速度上的优势。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0136','DIGITAL_CIRCUIT-COMB-022','【例题】两个 4 位二进制数用 74LS283 相加，进位输出 C4=1 说明什么？
+【参考答案】说明和超出 4 位表示范围（≥16），发生溢出，需扩展位宽或用溢出标志判断。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0137','DIGITAL_CIRCUIT-COMB-022','【易错根因】加法器：常见错误是把无符号进位与有符号溢出混为一谈，二者判据不同。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0138','DIGITAL_CIRCUIT-COMB-022','【知识定位】加法器属于「组合逻辑」模块，学习前应先掌握：组合逻辑电路分析。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0139','DIGITAL_CIRCUIT-COMB-023','【定义】数值比较器与竞争冒险：数值比较器（74LS85）输出 A>B、A=B、A<B 三种结果，可级联扩展位宽；竞争冒险源于信号经不同路径到达同一门的时间差，表现为输出毛刺。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0140','DIGITAL_CIRCUIT-COMB-023','【关键关系】数值比较器与竞争冒险：数值比较器（74LS85）输出 A>B、A=B、A<B 三种结果，可级联扩展位宽','formula','digital_circuit'),
+('DIGITAL_CIRCUIT-0141','DIGITAL_CIRCUIT-COMB-023','【考核要点】数值比较器与竞争冒险：能写出 1 位比较器的逻辑表达式。；能说明比较器级联时高位优先的判断规则。；能识别竞争冒险并给出加冗余项、加滤波电容等消除方法。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0142','DIGITAL_CIRCUIT-COMB-023','【解题步骤】数值比较器与竞争冒险：第1步 能写出 1 位比较器的逻辑表达式。；第2步 能说明比较器级联时高位优先的判断规则。；第3步 能识别竞争冒险并给出加冗余项、加滤波电容等消除方法。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0143','DIGITAL_CIRCUIT-COMB-023','【例题】组合电路中 A+A'' 型表达式为什么容易产生冒险？
+【参考答案】A 与 A'' 到达或门的时间不同，在跳变瞬间可能同时为 0，输出出现窄脉冲毛刺。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0144','DIGITAL_CIRCUIT-COMB-023','【易错根因】数值比较器与竞争冒险：常见错误是认为只有含反相器的电路才可能冒险，忽略不同路径延迟差。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0145','DIGITAL_CIRCUIT-COMB-023','【知识定位】数值比较器与竞争冒险属于「组合逻辑」模块，学习前应先掌握：组合逻辑电路分析、组合逻辑电路设计、编码器。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0146','DIGITAL_CIRCUIT-FF-024','【定义】RS 触发器：基本 RS 触发器由两个交叉耦合与非门构成，低电平置位/复位；钟控 RS 触发器增加时钟控制，但要求 R、S 不能同时有效。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0147','DIGITAL_CIRCUIT-FF-024','【考核要点】RS 触发器：能画出基本 RS 触发器的逻辑图与状态表。；能写出 RS 触发器的约束条件 R·S=0。；能区分电平触发与边沿触发的差别。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0148','DIGITAL_CIRCUIT-FF-024','【解题步骤】RS 触发器：第1步 能画出基本 RS 触发器的逻辑图与状态表。；第2步 能写出 RS 触发器的约束条件 R·S=0。；第3步 能区分电平触发与边沿触发的差别。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0149','DIGITAL_CIRCUIT-FF-024','【例题】钟控 RS 触发器在 CP=1 期间 R=S=1 会造成什么问题？
+【参考答案】两个输出同时被置为 0，CP 撤销后状态不确定，故约束条件要求 R·S=0。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0150','DIGITAL_CIRCUIT-FF-024','【易错根因】RS 触发器：常见错误是忽略「约束条件」只记状态表，答题时出现非法输入。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0151','DIGITAL_CIRCUIT-FF-024','【知识定位】RS 触发器属于「触发器」模块，学习前应先掌握：基本逻辑运算。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0152','DIGITAL_CIRCUIT-FF-025','【定义】JK 触发器：JK 触发器在 RS 基础上令 J=K=1 时翻转，消除约束；特性方程 Q* = JQ'' + K''Q，通常为边沿触发。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0153','DIGITAL_CIRCUIT-FF-025','【关键关系】JK 触发器：JK 触发器在 RS 基础上令 J=K=1 时翻转，消除约束','formula','digital_circuit'),
+('DIGITAL_CIRCUIT-0154','DIGITAL_CIRCUIT-FF-025','【考核要点】JK 触发器：能写出 JK 触发器的特性方程与状态表。；能由时序波形判断边沿触发类型。；能用 JK 触发器构成 T 触发器或分频器。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0155','DIGITAL_CIRCUIT-FF-025','【解题步骤】JK 触发器：第1步 能写出 JK 触发器的特性方程与状态表。；第2步 能由时序波形判断边沿触发类型。；第3步 能用 JK 触发器构成 T 触发器或分频器。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0156','DIGITAL_CIRCUIT-FF-025','【例题】JK 触发器 J=1、K=1 时，每来一个时钟沿输出如何变化？
+【参考答案】输出翻转一次，Q* = Q''，实现二分频。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0157','DIGITAL_CIRCUIT-FF-025','【易错根因】JK 触发器：常见错误是把 JK 的「翻转」误记为「保持」，或混淆主从触发与边沿触发。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0158','DIGITAL_CIRCUIT-FF-025','【知识定位】JK 触发器属于「触发器」模块，学习前应先掌握：RS 触发器。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0159','DIGITAL_CIRCUIT-FF-026','【定义】D 触发器：D 触发器只有一个数据端，特性方程 Q* = D，是最常用的寄存器单元；边沿 D 触发器在时钟沿采样，抗干扰能力强于电平触发。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0160','DIGITAL_CIRCUIT-FF-026','【关键关系】D 触发器：D 触发器只有一个数据端，特性方程 Q* = D，是最常用的寄存器单元','formula','digital_circuit'),
+('DIGITAL_CIRCUIT-0161','DIGITAL_CIRCUIT-FF-026','【考核要点】D 触发器：能写出 D 触发器的特性方程与真值表。；能说明为什么寄存器普遍采用边沿 D 触发器。；能由 D 触发器构成移位寄存器。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0162','DIGITAL_CIRCUIT-FF-026','【解题步骤】D 触发器：第1步 能写出 D 触发器的特性方程与真值表。；第2步 能说明为什么寄存器普遍采用边沿 D 触发器。；第3步 能由 D 触发器构成移位寄存器。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0163','DIGITAL_CIRCUIT-FF-026','【例题】边沿 D 触发器在时钟上升沿到来前 D 由 0 变 1、随后又变回 0，输出取哪个值？
+【参考答案】取上升沿时刻采样的值（0），沿后的变化不影响本次输出，体现边沿采样的抗毛刺能力。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0164','DIGITAL_CIRCUIT-FF-026','【易错根因】D 触发器：常见错误是把边沿触发理解为「电平有效期间输出跟随输入」。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0165','DIGITAL_CIRCUIT-FF-026','【知识定位】D 触发器属于「触发器」模块，学习前应先掌握：RS 触发器。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0166','DIGITAL_CIRCUIT-FF-027','【定义】T 触发器与触发器转换：T 触发器 T=1 翻转、T=0 保持，特性方程 Q* = T⊕Q；任意触发器都可通过外加组合逻辑转换为其他类型。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0167','DIGITAL_CIRCUIT-FF-027','【关键关系】T 触发器与触发器转换：T 触发器 T=1 翻转、T=0 保持，特性方程 Q* = T⊕Q','formula','digital_circuit'),
+('DIGITAL_CIRCUIT-0168','DIGITAL_CIRCUIT-FF-027','【考核要点】T 触发器与触发器转换：能写出 T 触发器的特性方程。；能把 JK 触发器转换为 T 触发器并给出连接方式。；能说明触发器转换的通用方法（列特性方程对比）。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0169','DIGITAL_CIRCUIT-FF-027','【解题步骤】T 触发器与触发器转换：第1步 能写出 T 触发器的特性方程。；第2步 能把 JK 触发器转换为 T 触发器并给出连接方式。；第3步 能说明触发器转换的通用方法（列特性方程对比）。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0170','DIGITAL_CIRCUIT-FF-027','【例题】把 D 触发器转换为 T 触发器，D 端应接什么？
+【参考答案】由 Q*=D 与 Q*=T⊕Q 对比得 D = T⊕Q。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0171','DIGITAL_CIRCUIT-FF-027','【易错根因】T 触发器与触发器转换：常见错误是转换时直接令 D=T，忽略「翻转」需要与当前状态异或。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0172','DIGITAL_CIRCUIT-FF-027','【知识定位】T 触发器与触发器转换属于「触发器」模块，学习前应先掌握：JK 触发器、D 触发器。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0173','DIGITAL_CIRCUIT-SEQ-028','【定义】时序逻辑电路结构与分类：时序逻辑输出取决于当前输入与电路原状态，由组合电路加存储元件构成；按时钟分为同步/异步，按输出分为 Mealy（与输入有关）与 Moore（只与状态有关）。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0174','DIGITAL_CIRCUIT-SEQ-028','【考核要点】时序逻辑电路结构与分类：能画出时序逻辑的一般结构框图。；能判断给定电路是 Mealy 型还是 Moore 型。；能说明同步与异步时序在时钟连接上的区别。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0175','DIGITAL_CIRCUIT-SEQ-028','【解题步骤】时序逻辑电路结构与分类：第1步 能画出时序逻辑的一般结构框图。；第2步 能判断给定电路是 Mealy 型还是 Moore 型。；第3步 能说明同步与异步时序在时钟连接上的区别。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0176','DIGITAL_CIRCUIT-SEQ-028','【例题】输出只由触发器状态决定、与当前输入无关的时序电路属于哪一类？
+【参考答案】Moore 型；其输出在状态确定后即稳定，与输入变化无关。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0177','DIGITAL_CIRCUIT-SEQ-028','【易错根因】时序逻辑电路结构与分类：常见错误是把「输出接在触发器 Q 端」直接等同于 Moore，仍需检查是否引入输入组合。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0178','DIGITAL_CIRCUIT-SEQ-028','【知识定位】时序逻辑电路结构与分类属于「时序逻辑」模块，学习前应先掌握：RS 触发器、JK 触发器。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0179','DIGITAL_CIRCUIT-SEQ-029','【定义】时序逻辑电路分析：分析步骤：写驱动方程（各触发器输入）→ 代入特性方程得状态方程 → 由输出逻辑得输出方程 → 列状态表/画状态图 → 归纳功能。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0180','DIGITAL_CIRCUIT-SEQ-029','【考核要点】时序逻辑电路分析：能由电路图写出各触发器的驱动方程。；能代入特性方程推出状态方程并列出状态表。；能由状态图判断电路功能（计数、移位、序列检测等）。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0181','DIGITAL_CIRCUIT-SEQ-029','【解题步骤】时序逻辑电路分析：第1步 能由电路图写出各触发器的驱动方程。；第2步 能代入特性方程推出状态方程并列出状态表。；第3步 能由状态图判断电路功能（计数、移位、序列检测等）。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0182','DIGITAL_CIRCUIT-SEQ-029','【例题】分析中发现状态表出现 2 个状态循环、共 4 个状态，该电路模值为多少？
+【参考答案】有效循环含 2 个状态，模 2 计数器；其余状态为无效状态，需检查自启动能力。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0183','DIGITAL_CIRCUIT-SEQ-029','【易错根因】时序逻辑电路分析：常见错误是只列有效状态，忽略无效状态与自启动分析。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0184','DIGITAL_CIRCUIT-SEQ-029','【知识定位】时序逻辑电路分析属于「时序逻辑」模块，学习前应先掌握：时序逻辑电路结构与分类、时序逻辑电路分析。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0185','DIGITAL_CIRCUIT-SEQ-030','【定义】同步时序逻辑设计：设计步骤：画原始状态图 → 状态化简 → 状态编码 → 选触发器类型 → 求激励方程与输出方程 → 画逻辑图 → 检查自启动。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0186','DIGITAL_CIRCUIT-SEQ-030','【考核要点】同步时序逻辑设计：能由文字需求画出原始状态图。；能完成状态化简与编码并列出激励表。；能检查设计结果能否自启动并修正。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0187','DIGITAL_CIRCUIT-SEQ-030','【解题步骤】同步时序逻辑设计：第1步 能由文字需求画出原始状态图。；第2步 能完成状态化简与编码并列出激励表。；第3步 能检查设计结果能否自启动并修正。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0188','DIGITAL_CIRCUIT-SEQ-030','【例题】用 JK 触发器设计模 4 计数器，需要几个触发器？
+【参考答案】2 个（2²=4），状态编码 00/01/10/11 循环。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0189','DIGITAL_CIRCUIT-SEQ-030','【易错根因】同步时序逻辑设计：常见错误是状态编码后未检查未用状态是否形成死循环。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0190','DIGITAL_CIRCUIT-SEQ-030','【知识定位】同步时序逻辑设计属于「时序逻辑」模块，学习前应先掌握：时序逻辑电路分析、同步时序逻辑设计。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0191','DIGITAL_CIRCUIT-SEQ-031','【定义】寄存器：寄存器由多个触发器并联构成，用于暂存多位二进制数据；74LS194 为 4 位双向移位寄存器，支持并行置数、左移、右移、保持。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0192','DIGITAL_CIRCUIT-SEQ-031','【考核要点】寄存器：能说明并行寄存器与移位寄存器的结构差别。；能写出 74LS194 在四种工作模式下的控制端取值。；能用移位寄存器实现串并转换。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0193','DIGITAL_CIRCUIT-SEQ-031','【解题步骤】寄存器：第1步 能说明并行寄存器与移位寄存器的结构差别。；第2步 能写出 74LS194 在四种工作模式下的控制端取值。；第3步 能用移位寄存器实现串并转换。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0194','DIGITAL_CIRCUIT-SEQ-031','【例题】74LS194 要实现「右移」，S1、S0 应取什么？
+【参考答案】S1S0=01 为右移（数据从 DS R 端串入）。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0195','DIGITAL_CIRCUIT-SEQ-031','【易错根因】寄存器：常见错误是记混 194 的模式编码，把左移与右移的控制字写反。','pitfall','digital_circuit');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('DIGITAL_CIRCUIT-0196','DIGITAL_CIRCUIT-SEQ-031','【知识定位】寄存器属于「时序逻辑」模块，学习前应先掌握：D 触发器。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0197','DIGITAL_CIRCUIT-SEQ-032','【定义】计数器：计数器按进位方式分同步/异步，按模值分二进制/十进制/任意模；同步计数器所有触发器同一时钟，速度快于异步（行波）计数器。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0198','DIGITAL_CIRCUIT-SEQ-032','【考核要点】计数器：能画出模 8 同步加法计数器的状态图。；能说明异步计数器为何存在逐级延迟。；能计算 n 位二进制计数器的模值与最大计数值。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0199','DIGITAL_CIRCUIT-SEQ-032','【解题步骤】计数器：第1步 能画出模 8 同步加法计数器的状态图。；第2步 能说明异步计数器为何存在逐级延迟。；第3步 能计算 n 位二进制计数器的模值与最大计数值。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0200','DIGITAL_CIRCUIT-SEQ-032','【例题】4 位二进制加法计数器计满 1111 后再来一个脉冲，状态如何变化？
+【参考答案】回到 0000 并产生进位输出，完成一个模 16 循环。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0201','DIGITAL_CIRCUIT-SEQ-032','【易错根因】计数器：常见错误是把「模」与「最大计数值」混为一谈（模 16 的最大值是 15）。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0202','DIGITAL_CIRCUIT-SEQ-032','【知识定位】计数器属于「时序逻辑」模块，学习前应先掌握：时序逻辑电路结构与分类、时序逻辑电路分析。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0203','DIGITAL_CIRCUIT-SEQ-033','【定义】集成计数器应用：74LS160 为同步十进制计数器、74LS161 为十六进制计数器，均带异步清零与同步置数；用置数法或清零法可构成任意模 N 计数器。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0204','DIGITAL_CIRCUIT-SEQ-033','【考核要点】集成计数器应用：能用清零法把 74LS161 改造成模 10 计数器。；能用置数法构造模 N 计数器并说明两者差别。；能计算反馈逻辑所需的与非门输入。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0205','DIGITAL_CIRCUIT-SEQ-033','【解题步骤】集成计数器应用：第1步 能用清零法把 74LS161 改造成模 10 计数器。；第2步 能用置数法构造模 N 计数器并说明两者差别。；第3步 能计算反馈逻辑所需的与非门输入。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0206','DIGITAL_CIRCUIT-SEQ-033','【例题】用 74LS161 的清零法构成模 12 计数器，反馈信号应取自哪个状态？
+【参考答案】同步清零需在状态 1011（11）时给出清零信号，下一个时钟回到 0000，共 12 个状态。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0207','DIGITAL_CIRCUIT-SEQ-033','【易错根因】集成计数器应用：常见错误是混淆同步清零与异步清零的反馈状态编号，导致模值差 1。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0208','DIGITAL_CIRCUIT-SEQ-033','【知识定位】集成计数器应用属于「时序逻辑」模块，学习前应先掌握：集成计数器应用。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0209','DIGITAL_CIRCUIT-SEQ-034','【定义】移位寄存器与序列检测：移位寄存器把串行输入逐位右移，配合组合逻辑可检测特定序列；检测「1011」需要 4 位移位寄存器与一个四输入与门。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0210','DIGITAL_CIRCUIT-SEQ-034','【考核要点】移位寄存器与序列检测：能画出串入并出移位寄存器的连接图。；能用移位寄存器加与门设计序列检测器。；能说明重叠检测与非重叠检测的差别。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0211','DIGITAL_CIRCUIT-SEQ-034','【解题步骤】移位寄存器与序列检测：第1步 能画出串入并出移位寄存器的连接图。；第2步 能用移位寄存器加与门设计序列检测器。；第3步 能说明重叠检测与非重叠检测的差别。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0212','DIGITAL_CIRCUIT-SEQ-034','【例题】检测序列 1011（允许重叠）时，检测到一次后需要复位吗？
+【参考答案】不需要，移位寄存器继续移位即可捕捉重叠出现的下一次 1011。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0213','DIGITAL_CIRCUIT-SEQ-034','【易错根因】移位寄存器与序列检测：常见错误是把重叠检测当作非重叠处理，漏掉紧邻的第二次匹配。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0214','DIGITAL_CIRCUIT-SEQ-034','【知识定位】移位寄存器与序列检测属于「时序逻辑」模块，学习前应先掌握：计数器。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0215','DIGITAL_CIRCUIT-SEQ-035','【定义】状态机与 HDL 描述：有限状态机（FSM）用状态寄存器加次态/输出组合逻辑描述；Verilog 常用三段式写法：状态寄存器时序块、次态组合块、输出组合块。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0216','DIGITAL_CIRCUIT-SEQ-035','【考核要点】状态机与 HDL 描述：能把状态图转换为三段式 Verilog 代码。；能说明一段式与三段式写法的优缺点。；能识别组合块中漏写 default 分支导致的锁存器推断。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0217','DIGITAL_CIRCUIT-SEQ-035','【解题步骤】状态机与 HDL 描述：第1步 能把状态图转换为三段式 Verilog 代码。；第2步 能说明一段式与三段式写法的优缺点。；第3步 能识别组合块中漏写 default 分支导致的锁存器推断。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0218','DIGITAL_CIRCUIT-SEQ-035','【例题】三段式状态机中，次态逻辑为什么必须写全所有分支？
+【参考答案】否则综合工具会推断出锁存器（latch），引入意外保持行为与静态时序问题。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0219','DIGITAL_CIRCUIT-SEQ-035','【易错根因】状态机与 HDL 描述：常见错误是在 always @(*) 中只写部分条件，未给默认赋值。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0220','DIGITAL_CIRCUIT-SEQ-035','【知识定位】状态机与 HDL 描述属于「时序逻辑」模块，学习前应先掌握：时序逻辑电路分析、同步时序逻辑设计。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0221','DIGITAL_CIRCUIT-PULSE-036','【定义】555 定时器：555 定时器内部含两个比较器、一个 RS 触发器与放电管，阈值端 TH 高于 2/3VCC 时复位、TR 低于 1/3VCC 时置位，可构成单稳、多谐、施密特触发电路。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0222','DIGITAL_CIRCUIT-PULSE-036','【考核要点】555 定时器：能画出 555 内部结构框图并说明各引脚作用。；能说明 2/3VCC 与 1/3VCC 两个阈值的来源（分压网络）。；能用 555 构成施密特触发器实现波形整形。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0223','DIGITAL_CIRCUIT-PULSE-036','【解题步骤】555 定时器：第1步 能画出 555 内部结构框图并说明各引脚作用。；第2步 能说明 2/3VCC 与 1/3VCC 两个阈值的来源（分压网络）。；第3步 能用 555 构成施密特触发器实现波形整形。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0224','DIGITAL_CIRCUIT-PULSE-036','【例题】555 的 5 脚（控制电压端）通常接什么，起什么作用？
+【参考答案】通常经 0.01μF 电容接地，用于旁路干扰、稳定内部 2/3VCC 基准。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0225','DIGITAL_CIRCUIT-PULSE-036','【易错根因】555 定时器：常见错误是把 5 脚悬空，导致阈值受噪声影响、输出抖动。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0226','DIGITAL_CIRCUIT-PULSE-036','【知识定位】555 定时器属于「脉冲电路」模块，学习前应先掌握：RS 触发器。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0227','DIGITAL_CIRCUIT-PULSE-037','【定义】单稳态触发器：单稳态电路只有一个稳定状态，触发后输出维持一段暂稳态时间后自动返回；555 单稳的脉宽 tw ≈ 1.1RC。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0228','DIGITAL_CIRCUIT-PULSE-037','【关键关系】单稳态触发器：555 单稳的脉宽 tw ≈ 1.1RC','formula','digital_circuit'),
+('DIGITAL_CIRCUIT-0229','DIGITAL_CIRCUIT-PULSE-037','【考核要点】单稳态触发器：能说明单稳态触发器的触发条件与暂稳态过程。；能用 tw=1.1RC 计算输出脉宽并选择元件。；能说明输入触发脉冲宽度为何要小于暂稳态时间。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0230','DIGITAL_CIRCUIT-PULSE-037','【解题步骤】单稳态触发器：第1步 能说明单稳态触发器的触发条件与暂稳态过程。；第2步 能用 tw=1.1RC 计算输出脉宽并选择元件。；第3步 能说明输入触发脉冲宽度为何要小于暂稳态时间。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0231','DIGITAL_CIRCUIT-PULSE-037','【例题】要求 555 单稳输出 5ms 脉冲，取 C=0.1μF，R 约为多少？
+【参考答案】R=tw/(1.1C)=5ms/(1.1×0.1μF)≈45.5kΩ，取标称值 47kΩ。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0232','DIGITAL_CIRCUIT-PULSE-037','【易错根因】单稳态触发器：常见错误是忽略触发脉冲过宽导致重复触发、脉宽被延长。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0233','DIGITAL_CIRCUIT-PULSE-037','【知识定位】单稳态触发器属于「脉冲电路」模块，学习前应先掌握：555 定时器。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0234','DIGITAL_CIRCUIT-PULSE-038','【定义】多谐振荡器：多谐振荡器无稳定状态，靠电容充放电在两个暂稳态间往复；555 多谐振荡频率 f ≈ 1.43/((R1+2R2)C)，占空比 (R1+R2)/(R1+2R2)。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0235','DIGITAL_CIRCUIT-PULSE-038','【关键关系】多谐振荡器：555 多谐振荡频率 f ≈ 1.43/((R1+2R2)C)，占空比 (R1+R2)/(R1+2R2)','formula','digital_circuit'),
+('DIGITAL_CIRCUIT-0236','DIGITAL_CIRCUIT-PULSE-038','【考核要点】多谐振荡器：能说明 555 多谐振荡器的充放电路径。；能用公式计算振荡频率与占空比。；能说明为何该电路占空比总大于 50%。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0237','DIGITAL_CIRCUIT-PULSE-038','【解题步骤】多谐振荡器：第1步 能说明 555 多谐振荡器的充放电路径。；第2步 能用公式计算振荡频率与占空比。；第3步 能说明为何该电路占空比总大于 50%。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0238','DIGITAL_CIRCUIT-PULSE-038','【例题】R1=1kΩ、R2=10kΩ、C=0.1μF 时，555 多谐振荡频率约为多少？
+【参考答案】f=1.43/((1k+20k)×0.1μF)=1.43/2.1ms≈681Hz。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0239','DIGITAL_CIRCUIT-PULSE-038','【易错根因】多谐振荡器：常见错误是分母写成 (R1+R2)C，漏掉放电只经过 R2 的 2 倍关系。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0240','DIGITAL_CIRCUIT-PULSE-038','【知识定位】多谐振荡器属于「脉冲电路」模块，学习前应先掌握：555 定时器。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0241','DIGITAL_CIRCUIT-MEM-039','【定义】只读存储器 ROM：ROM 由地址译码器、存储矩阵、输出缓冲组成，断电不丢数据；掩膜 ROM 出厂固化，EPROM 紫外线擦除，EEPROM/Flash 电擦除。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0242','DIGITAL_CIRCUIT-MEM-039','【考核要点】只读存储器 ROM：能画出 ROM 的结构框图并说明字线/位线作用。；能说明 ROM 实现组合逻辑的原理（地址作输入、数据作输出）。；能比较 EPROM 与 EEPROM 的擦写方式。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0243','DIGITAL_CIRCUIT-MEM-039','【解题步骤】只读存储器 ROM：第1步 能画出 ROM 的结构框图并说明字线/位线作用。；第2步 能说明 ROM 实现组合逻辑的原理（地址作输入、数据作输出）。；第3步 能比较 EPROM 与 EEPROM 的擦写方式。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0244','DIGITAL_CIRCUIT-MEM-039','【例题】为什么 ROM 可以用来实现组合逻辑函数？
+【参考答案】ROM 的地址译码即最小项发生器，存储矩阵按需存放 0/1，本质是查表实现任意真值表。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0245','DIGITAL_CIRCUIT-MEM-039','【易错根因】只读存储器 ROM：常见错误是认为 ROM 只能存程序，忽略其查表实现逻辑的功能。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0246','DIGITAL_CIRCUIT-MEM-039','【知识定位】只读存储器 ROM属于「存储与可编程」模块，学习前应先掌握：组合逻辑电路设计。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0247','DIGITAL_CIRCUIT-MEM-040','【定义】随机存储器 RAM：RAM 可读可写、断电丢失；SRAM 用触发器存储、无需刷新但集成度低，DRAM 用电容存储、需周期性刷新。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0248','DIGITAL_CIRCUIT-MEM-040','【考核要点】随机存储器 RAM：能说明 SRAM 与 DRAM 的存储单元结构差异。；能解释 DRAM 为何需要刷新及刷新周期。；能区分 RAM 与 ROM 在掉电后的行为。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0249','DIGITAL_CIRCUIT-MEM-040','【解题步骤】随机存储器 RAM：第1步 能说明 SRAM 与 DRAM 的存储单元结构差异。；第2步 能解释 DRAM 为何需要刷新及刷新周期。；第3步 能区分 RAM 与 ROM 在掉电后的行为。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0250','DIGITAL_CIRCUIT-MEM-040','【例题】DRAM 为什么必须刷新？刷新操作是否影响正常读写？
+【参考答案】电容电荷会泄漏，需在毫秒级周期内重写；刷新通常占用固定行周期，与读写分时进行。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0251','DIGITAL_CIRCUIT-MEM-040','【易错根因】随机存储器 RAM：常见错误是认为 SRAM 也需要刷新，混淆两者单元结构。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0252','DIGITAL_CIRCUIT-MEM-040','【知识定位】随机存储器 RAM属于「存储与可编程」模块，学习前应先掌握：只读存储器 ROM。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0253','DIGITAL_CIRCUIT-MEM-041','【定义】存储器扩展：位扩展增加字长（数据线并联、地址线共用），字扩展增加容量（地址线高位译码选片）；两者可组合使用。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0254','DIGITAL_CIRCUIT-MEM-041','【考核要点】存储器扩展：能根据容量需求计算所需芯片数量。；能设计字扩展的地址译码电路。；能说明片选信号在扩展中的作用。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0255','DIGITAL_CIRCUIT-MEM-041','【解题步骤】存储器扩展：第1步 能根据容量需求计算所需芯片数量。；第2步 能设计字扩展的地址译码电路。；第3步 能说明片选信号在扩展中的作用。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0256','DIGITAL_CIRCUIT-MEM-041','【例题】用 1K×4 的芯片构成 4K×8 的存储器，需要多少片？
+【参考答案】位扩展 2 片成 1K×8，字扩展 4 组，共 8 片。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0257','DIGITAL_CIRCUIT-MEM-041','【易错根因】存储器扩展：常见错误是位扩展时把地址线也并联到不同地址段，导致寻址混乱。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0258','DIGITAL_CIRCUIT-MEM-041','【知识定位】存储器扩展属于「存储与可编程」模块，学习前应先掌握：只读存储器 ROM、随机存储器 RAM。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0259','DIGITAL_CIRCUIT-MEM-042','【定义】可编程逻辑器件与 FPGA：PLD 通过可编程与阵列/或阵列实现逻辑；FPGA 以查找表（LUT）加触发器为基本单元，配合可编程互连，适合大规模时序逻辑。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0260','DIGITAL_CIRCUIT-MEM-042','【考核要点】可编程逻辑器件与 FPGA：能说明 PAL 与 GAL 在可编程性上的区别。；能解释 LUT 如何实现任意组合逻辑。；能说明 FPGA 与 ASIC 在开发周期和成本上的取舍。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0261','DIGITAL_CIRCUIT-MEM-042','【解题步骤】可编程逻辑器件与 FPGA：第1步 能说明 PAL 与 GAL 在可编程性上的区别。；第2步 能解释 LUT 如何实现任意组合逻辑。；第3步 能说明 FPGA 与 ASIC 在开发周期和成本上的取舍。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0262','DIGITAL_CIRCUIT-MEM-042','【例题】一个 4 输入 LUT 能实现多少个输入变量的任意组合逻辑？
+【参考答案】4 个；LUT 内部即 16×1 的查找表，可存任意 4 变量真值表。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0263','DIGITAL_CIRCUIT-MEM-042','【易错根因】可编程逻辑器件与 FPGA：常见错误是认为 LUT 只能实现固定门电路，忽略其本质是查找表。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0264','DIGITAL_CIRCUIT-MEM-042','【知识定位】可编程逻辑器件与 FPGA属于「存储与可编程」模块，学习前应先掌握：组合逻辑电路设计。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0265','DIGITAL_CIRCUIT-ADC-043','【定义】D/A 转换器：D/A 转换把数字量按位权转换为模拟量，权电阻网络与 R-2R 倒 T 型网络是两种典型结构；分辨率由位数决定，n 位分辨率为 1/2^n。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0266','DIGITAL_CIRCUIT-ADC-043','【考核要点】D/A 转换器：能写出权电阻 D/A 的输出电压表达式。；能说明 R-2R 网络只需两种阻值的原因。；能计算 n 位 D/A 的分辨率与满量程输出。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0267','DIGITAL_CIRCUIT-ADC-043','【解题步骤】D/A 转换器：第1步 能写出权电阻 D/A 的输出电压表达式。；第2步 能说明 R-2R 网络只需两种阻值的原因。；第3步 能计算 n 位 D/A 的分辨率与满量程输出。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0268','DIGITAL_CIRCUIT-ADC-043','【例题】8 位 D/A 满量程 5V，其分辨率（最小输出电压变化）是多少？
+【参考答案】5V/2^8≈19.5mV。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0269','DIGITAL_CIRCUIT-ADC-043','【易错根因】D/A 转换器：常见错误是把分辨率写成满量程的百分比却用 2^n 而非 2^n−1 换算。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0270','DIGITAL_CIRCUIT-ADC-043','【知识定位】D/A 转换器属于「转换器」模块，学习前应先掌握：基本逻辑运算。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0271','DIGITAL_CIRCUIT-ADC-044','【定义】A/D 转换器：A/D 转换分采样、保持、量化、编码四步；逐次逼近型速度快、精度中等，双积分型抗干扰强但速度慢，并行比较型最快。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0272','DIGITAL_CIRCUIT-ADC-044','【考核要点】A/D 转换器：能说明逐次逼近 A/D 的逐位比较过程。；能比较逐次逼近与双积分在速度/抗干扰上的差异。；能计算 n 位 A/D 的量化单位。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0273','DIGITAL_CIRCUIT-ADC-044','【解题步骤】A/D 转换器：第1步 能说明逐次逼近 A/D 的逐位比较过程。；第2步 能比较逐次逼近与双积分在速度/抗干扰上的差异。；第3步 能计算 n 位 A/D 的量化单位。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0274','DIGITAL_CIRCUIT-ADC-044','【例题】逐次逼近型 A/D 转换 8 位数据需要比较多少次？
+【参考答案】8 次，每位一次，故转换时间与位数成正比。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0275','DIGITAL_CIRCUIT-ADC-044','【易错根因】A/D 转换器：常见错误是认为逐次逼近需要 2^n 次比较（那是计数式）。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0276','DIGITAL_CIRCUIT-ADC-044','【知识定位】A/D 转换器属于「转换器」模块，学习前应先掌握：D/A 转换器。','context','digital_circuit'),
+('DIGITAL_CIRCUIT-0277','DIGITAL_CIRCUIT-ADC-045','【定义】采样定理与量化误差：采样定理要求 fs ≥ 2·fmax 才能无失真恢复；量化误差最大为 ±1/2 LSB，n 位量化信噪比约 6.02n+1.76 dB。','definition','digital_circuit'),
+('DIGITAL_CIRCUIT-0278','DIGITAL_CIRCUIT-ADC-045','【关键关系】采样定理与量化误差：采样定理要求 fs ≥ 2·fmax 才能无失真恢复','formula','digital_circuit'),
+('DIGITAL_CIRCUIT-0279','DIGITAL_CIRCUIT-ADC-045','【考核要点】采样定理与量化误差：能根据信号最高频率确定最低采样率。；能计算量化误差与量化信噪比。；能说明欠采样导致的混叠现象及其防止方法。','criteria','digital_circuit'),
+('DIGITAL_CIRCUIT-0280','DIGITAL_CIRCUIT-ADC-045','【解题步骤】采样定理与量化误差：第1步 能根据信号最高频率确定最低采样率。；第2步 能计算量化误差与量化信噪比。；第3步 能说明欠采样导致的混叠现象及其防止方法。','method','digital_circuit'),
+('DIGITAL_CIRCUIT-0281','DIGITAL_CIRCUIT-ADC-045','【例题】信号最高频率 4kHz，最低采样频率应为多少？
+【参考答案】fs ≥ 2×4kHz = 8kHz。','example','digital_circuit'),
+('DIGITAL_CIRCUIT-0282','DIGITAL_CIRCUIT-ADC-045','【易错根因】采样定理与量化误差：常见错误是把采样率取为等于信号频率，忽略 2 倍关系与抗混叠滤波。','pitfall','digital_circuit'),
+('DIGITAL_CIRCUIT-0283','DIGITAL_CIRCUIT-ADC-045','【知识定位】采样定理与量化误差属于「转换器」模块，学习前应先掌握：D/A 转换器、A/D 转换器。','context','digital_circuit'),
 ('ENGLISH_HIGH-0001','cne_h001','句子成分：能指出简单句的主语、谓语和宾语。','definition','english_high'),
 ('ENGLISH_HIGH-0002','cne_h001','句子成分的掌握标准：能选出语法正确的词或句子；能说明这个结构在句中做什么','criteria','english_high'),
 ('ENGLISH_HIGH-0003','cne_h001','句子成分属于语法模块，位于「必修第一册 欢迎单元 Welcome Unit」，是本知识链的入门起点。','context','english_high'),
@@ -22144,8 +23533,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_HIGH-0291','cne_h059','互联网：认读 Internet、blog、comment 和 identity。','definition','english_high'),
 ('ENGLISH_HIGH-0292','cne_h059','互联网的掌握标准：能选出单词或短语的中文意思；能根据中文选出英文单词或短语','criteria','english_high'),
 ('ENGLISH_HIGH-0293','cne_h059','互联网属于词汇模块，位于「必修第二册 第3单元 The Internet」。学习前建议先掌握：写保护海报句；再进入互联网的典型题型。','context','english_high'),
-('ENGLISH_HIGH-0294','cne_h059','互联网的掌握路径：1. 能选出单词或短语的中文意思；2. 能根据中文选出英文单词或短语','method','english_high');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('ENGLISH_HIGH-0294','cne_h059','互联网的掌握路径：1. 能选出单词或短语的中文意思；2. 能根据中文选出英文单词或短语','method','english_high'),
 ('ENGLISH_HIGH-0295','cne_h059','互联网的易错点自检：对照掌握标准逐条核对——能选出单词或短语的中文意思；能根据中文选出英文单词或短语。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_high'),
 ('ENGLISH_HIGH-0296','cne_h060','在线行为：认读 online、privacy、password 和 post。','definition','english_high'),
 ('ENGLISH_HIGH-0297','cne_h060','在线行为的掌握标准：能选出单词或短语的中文意思；能根据中文选出英文单词或短语','criteria','english_high'),
@@ -22263,7 +23651,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_HIGH-0409','cne_h082','节日的掌握路径：1. 能选出单词或短语的中文意思；2. 能根据中文选出英文单词或短语','method','english_high'),
 ('ENGLISH_HIGH-0410','cne_h082','节日的易错点自检：对照掌握标准逐条核对——能选出单词或短语的中文意思；能根据中文选出英文单词或短语。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_high'),
 ('ENGLISH_HIGH-0411','cne_h083','庆祝方式：认读 celebrate、origin、lunar 和 decorate。','definition','english_high'),
-('ENGLISH_HIGH-0412','cne_h083','庆祝方式的掌握标准：能选出单词或短语的中文意思；能根据中文选出英文单词或短语','criteria','english_high'),
+('ENGLISH_HIGH-0412','cne_h083','庆祝方式的掌握标准：能选出单词或短语的中文意思；能根据中文选出英文单词或短语','criteria','english_high');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('ENGLISH_HIGH-0413','cne_h083','庆祝方式属于词汇模块，位于「必修第三册 第1单元 Festivals and Celebrations」。学习前建议先掌握：节日；再进入庆祝方式的典型题型。','context','english_high'),
 ('ENGLISH_HIGH-0414','cne_h083','庆祝方式的掌握路径：1. 能选出单词或短语的中文意思；2. 能根据中文选出英文单词或短语','method','english_high'),
 ('ENGLISH_HIGH-0415','cne_h083','庆祝方式的易错点自检：对照掌握标准逐条核对——能选出单词或短语的中文意思；能根据中文选出英文单词或短语。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_high'),
@@ -22645,8 +24034,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_HIGH-0791','cne_h159','写实验评论：能按要点选出评论中的句子。','definition','english_high'),
 ('ENGLISH_HIGH-0792','cne_h159','写实验评论的掌握标准：能根据短文选出与文字一致的信息；能选出和写作要点一致的句子','criteria','english_high'),
 ('ENGLISH_HIGH-0793','cne_h159','写实验评论属于读写模块，位于「选择性必修第二册 第1单元 Science and Scientists」。学习前建议先掌握：读科学短文；再进入写实验评论的典型题型。','context','english_high'),
-('ENGLISH_HIGH-0794','cne_h159','写实验评论的掌握路径：1. 能根据短文选出与文字一致的信息；2. 能选出和写作要点一致的句子','method','english_high');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('ENGLISH_HIGH-0794','cne_h159','写实验评论的掌握路径：1. 能根据短文选出与文字一致的信息；2. 能选出和写作要点一致的句子','method','english_high'),
 ('ENGLISH_HIGH-0795','cne_h159','写实验评论的易错点自检：对照掌握标准逐条核对——能根据短文选出与文字一致的信息；能选出和写作要点一致的句子。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_high'),
 ('ENGLISH_HIGH-0796','cne_h160','跨文化交流：认读 exchange、abroad、adapt 和 homesick。','definition','english_high'),
 ('ENGLISH_HIGH-0797','cne_h160','跨文化交流的掌握标准：能选出单词或短语的中文意思；能根据中文选出英文单词或短语','criteria','english_high'),
@@ -22764,7 +24152,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_HIGH-0909','cne_h182','急救的掌握路径：1. 能选出单词或短语的中文意思；2. 能根据中文选出英文单词或短语','method','english_high'),
 ('ENGLISH_HIGH-0910','cne_h182','急救的易错点自检：对照掌握标准逐条核对——能选出单词或短语的中文意思；能根据中文选出英文单词或短语。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_high'),
 ('ENGLISH_HIGH-0911','cne_h183','伤情处理：认读 wound、swelling、pressure 和 ambulance。','definition','english_high'),
-('ENGLISH_HIGH-0912','cne_h183','伤情处理的掌握标准：能选出单词或短语的中文意思；能根据中文选出英文单词或短语','criteria','english_high'),
+('ENGLISH_HIGH-0912','cne_h183','伤情处理的掌握标准：能选出单词或短语的中文意思；能根据中文选出英文单词或短语','criteria','english_high');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('ENGLISH_HIGH-0913','cne_h183','伤情处理属于词汇模块，位于「选择性必修第二册 第5单元 First Aid」。学习前建议先掌握：急救；再进入伤情处理的典型题型。','context','english_high'),
 ('ENGLISH_HIGH-0914','cne_h183','伤情处理的掌握路径：1. 能选出单词或短语的中文意思；2. 能根据中文选出英文单词或短语','method','english_high'),
 ('ENGLISH_HIGH-0915','cne_h183','伤情处理的易错点自检：对照掌握标准逐条核对——能选出单词或短语的中文意思；能根据中文选出英文单词或短语。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_high'),
@@ -23146,8 +24535,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_HIGH-1291','cne_h259','写申请邮件：能按要点选出邮件中的句子。','definition','english_high'),
 ('ENGLISH_HIGH-1292','cne_h259','写申请邮件的掌握标准：能根据短文选出与文字一致的信息；能选出和写作要点一致的句子','criteria','english_high'),
 ('ENGLISH_HIGH-1293','cne_h259','写申请邮件属于读写模块，位于「选择性必修第四册 第5单元 Launching Your Career」。学习前建议先掌握：读招聘短文；再进入写申请邮件的典型题型。','context','english_high'),
-('ENGLISH_HIGH-1294','cne_h259','写申请邮件的掌握路径：1. 能根据短文选出与文字一致的信息；2. 能选出和写作要点一致的句子','method','english_high');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('ENGLISH_HIGH-1294','cne_h259','写申请邮件的掌握路径：1. 能根据短文选出与文字一致的信息；2. 能选出和写作要点一致的句子','method','english_high'),
 ('ENGLISH_HIGH-1295','cne_h259','写申请邮件的易错点自检：对照掌握标准逐条核对——能根据短文选出与文字一致的信息；能选出和写作要点一致的句子。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_high'),
 ('ENGLISH_HIGH-1296','cne_h001','「句子成分」典型题（basic）：The boy likes music. 这句的主语是哪一个？ 参考答案：C。解析：The boy 是动作的发出者，作主语。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_HIGH-1297','cne_h001','「句子成分」典型题（standard）：She reads English every day. 这句的宾语是哪一个？ 参考答案：A。解析：reads 是及物动词，English 是宾语。every day 是状语。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -23265,7 +24653,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_HIGH-1409','cne_h029','「写运动简讯」典型题（standard）：哪一句适合提醒读者注意伤病？ 参考答案：A。解析：if you feel an injury 是在提醒。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_HIGH-1410','cne_h029','「写运动简讯」典型题（standard）：附加问句想确认读者已经看过通知，哪一句正确？ 参考答案：B。解析：have 的否定附加问句是 haven''t you。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_HIGH-1411','cne_h029','「写运动简讯」课标要求（读写）：能根据要点选择或补全邮件、海报或报道中的句子，使人称、时态和要点一致。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
-('ENGLISH_HIGH-1412','cne_h030','「自然灾害」典型题（basic）：哪个单词的意思是「地震」？ 参考答案：D。解析：earthquake 的意思是地震。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('ENGLISH_HIGH-1412','cne_h030','「自然灾害」典型题（basic）：哪个单词的意思是「地震」？ 参考答案：D。解析：earthquake 的意思是地震。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('ENGLISH_HIGH-1413','cne_h030','「自然灾害」典型题（standard）：选择表示「飓风」的单词。 参考答案：B。解析：表示飓风的单词是 hurricane。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_HIGH-1414','cne_h030','「自然灾害」典型题（standard）：哪个单词的意思是「干旱」？ 参考答案：C。解析：drought 的意思是干旱。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_HIGH-1415','cne_h030','「自然灾害」课标要求（词汇）：能在语篇中理解与文化遗产、野生动物、历史传统、节日、道德、多元文化、太空探索和金钱价值有关的词汇。词表以课标附录为准，本条为转述。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
@@ -23647,8 +25036,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_HIGH-1791','cne_h124','「写人物简介」课标要求（读写）：能根据要点选择概要、申请、步骤说明或观点短文中的句子，使逻辑和人称一致。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('ENGLISH_HIGH-1792','cne_h125','「未来生活」典型题（basic）：哪个单词的意思是「机器人」？ 参考答案：C。解析：robot 的意思是机器人。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_HIGH-1793','cne_h125','「未来生活」典型题（standard）：选择表示「预测」的单词。 参考答案：A。解析：表示预测的单词是 predict。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('ENGLISH_HIGH-1794','cne_h125','「未来生活」典型题（standard）：哪个单词的意思是「创新」？ 参考答案：B。解析：innovation 的意思是创新。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('ENGLISH_HIGH-1794','cne_h125','「未来生活」典型题（standard）：哪个单词的意思是「创新」？ 参考答案：B。解析：innovation 的意思是创新。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_HIGH-1795','cne_h125','「未来生活」课标要求（词汇）：能在语篇中理解与人物成就、未来生活、公园、肢体语言和农业生产有关的词汇。词表以课标附录为准，本条为转述。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('ENGLISH_HIGH-1796','cne_h126','「智能设备」典型题（basic）：哪个单词的意思是「传感器」？ 参考答案：D。解析：sensor 的意思是传感器。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_HIGH-1797','cne_h126','「智能设备」典型题（standard）：选择表示「家用电器」的单词。 参考答案：B。解析：表示家用电器的单词是 appliance。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -23766,7 +25154,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_HIGH-1909','cne_h154','「科学结论」典型题（standard）：选择表示「样本」的单词。 参考答案：B。解析：表示样本的单词是 sample。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_HIGH-1910','cne_h154','「科学结论」典型题（standard）：哪个单词的意思是「方法」？ 参考答案：C。解析：method 的意思是方法。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_HIGH-1911','cne_h154','「科学结论」课标要求（词汇）：能在语篇中理解与科学研究、跨文化交流、饮食、长途旅行和急救有关的词汇。词表以课标附录为准，本条为转述。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
-('ENGLISH_HIGH-1912','cne_h155','「虚拟语气」典型题（basic）：与现在事实相反：如果我是你，我会先核对数据。哪一句正确？ 参考答案：A。解析：与现在相反，从句用 were，主句用 would 加原形。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('ENGLISH_HIGH-1912','cne_h155','「虚拟语气」典型题（basic）：与现在事实相反：如果我是你，我会先核对数据。哪一句正确？ 参考答案：A。解析：与现在相反，从句用 were，主句用 would 加原形。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('ENGLISH_HIGH-1913','cne_h155','「虚拟语气」典型题（standard）：哪一句是与现在事实相反的虚拟？ 参考答案：C。解析：knew 配 would help，表示现在并不知道。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_HIGH-1914','cne_h155','「虚拟语气」典型题（standard）：If I ___ a larger sample, I would trust the result. 横线处填哪一个？ 参考答案：D。解析：从句用 had，主句用 would trust。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_HIGH-1915','cne_h155','「虚拟语气」课标要求（语法）：能使用虚拟语气表达与现在、过去或将来事实相反的假设，以及 wish、if only、as if 和表示建议、命令、要求的从句。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
@@ -24148,8 +25537,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_HIGH-2291','cne_h249','「安排公益活动」课标要求（日常表达）：能谈论职业打算、申请和公益安排，并礼貌地提出请求。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('ENGLISH_HIGH-2292','cne_h250','「读公益短文」典型题（basic）：The news that the shelter will open on Saturday surprised the neighbours. What the volunteers need is blankets. The charity that organised the fundraising thanked every donor. 让邻居惊讶的消息是什么？ 参考答案：D。解析：The news that the shelter will open。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_HIGH-2293','cne_h250','「读公益短文」典型题（standard）：The news that the shelter will open on Saturday surprised the neighbours. What the volunteers need is blankets. The charity that organised the fundraising thanked every donor. The charity that organised the fundraising 里，that 是什么从句？ 参考答案：B。解析：that 指 charity，并在从句中作 organised 的主语，是定语从句。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('ENGLISH_HIGH-2294','cne_h250','「读公益短文」典型题（standard）：The news that the shelter will open on Saturday surprised the neighbours. What the volunteers need is blankets. The charity that organised the fundraising thanked every donor. news 后面的 that 从句做什么？ 参考答案：C。解析：that the shelter will open 是 news 的同位语。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('ENGLISH_HIGH-2294','cne_h250','「读公益短文」典型题（standard）：The news that the shelter will open on Saturday surprised the neighbours. What the volunteers need is blankets. The charity that organised the fundraising thanked every donor. news 后面的 that 从句做什么？ 参考答案：C。解析：that the shelter will open 是 news 的同位语。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_HIGH-2295','cne_h250','「读公益短文」课标要求（读写）：能根据上下文推断词义、代词指代和作者没有直接说出的态度。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('ENGLISH_HIGH-2296','cne_h251','「写招募启事」典型题（basic）：要点：庇护所周六开放、志愿者需要毯子、组织募捐的慈善机构表示感谢。哪一句三个要点都有？ 参考答案：A。解析：三个要点都要出现。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_HIGH-2297','cne_h251','「写招募启事」典型题（standard）：哪一句适合作为启事的第一句？ 参考答案：C。解析：启事可以先写出需要的人。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -24267,7 +25655,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_JUNIOR-0078','cne_j015','be 动词一般疑问句属于语法模块，位于「七年级上册 第1单元 You and Me」。学习前建议先掌握：形容词性物主代词、be 动词 am、is、are；再进入be 动词一般疑问句的典型题型。','context','english_junior'),
 ('ENGLISH_JUNIOR-0079','cne_j015','be 动词一般疑问句的掌握路径：1. 能选出语法正确的词或句子；2. 能在句子里用对这个句型','method','english_junior'),
 ('ENGLISH_JUNIOR-0080','cne_j015','be 动词一般疑问句的易错点自检：对照掌握标准逐条核对——能选出语法正确的词或句子；能在句子里用对这个句型。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_junior'),
-('ENGLISH_JUNIOR-0081','cne_j006','读自我介绍：读一段自我介绍，找出姓名和身份。','definition','english_junior'),
+('ENGLISH_JUNIOR-0081','cne_j006','读自我介绍：读一段自我介绍，找出姓名和身份。','definition','english_junior');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('ENGLISH_JUNIOR-0082','cne_j006','读自我介绍的掌握标准：能根据短文选出与文字一致的信息；能选出和短文意思一致的句子','criteria','english_junior'),
 ('ENGLISH_JUNIOR-0083','cne_j006','读自我介绍属于读写模块，位于「七年级上册 第1单元 You and Me」。学习前建议先掌握：问候与自我介绍；再进入读自我介绍的典型题型。','context','english_junior'),
 ('ENGLISH_JUNIOR-0084','cne_j006','读自我介绍的掌握路径：1. 能根据短文选出与文字一致的信息；2. 能选出和短文意思一致的句子','method','english_junior'),
@@ -24649,8 +26038,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_JUNIOR-0460','cne_j071','天气的易错点自检：对照掌握标准逐条核对——能选出单词的中文意思；能根据中文选出英文单词。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_junior'),
 ('ENGLISH_JUNIOR-0461','cne_j073','谈论天气：能询问天气，并描述正在下雨或出太阳。','definition','english_junior'),
 ('ENGLISH_JUNIOR-0462','cne_j073','谈论天气的掌握标准：能选出符合情境的英文句子；能读懂这个功能句在问什么或在说什么','criteria','english_junior'),
-('ENGLISH_JUNIOR-0463','cne_j073','谈论天气属于日常表达模块，位于「七年级下册 第6单元 Rain or Shine」。学习前建议先掌握：天气；再进入谈论天气的典型题型。','context','english_junior');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('ENGLISH_JUNIOR-0463','cne_j073','谈论天气属于日常表达模块，位于「七年级下册 第6单元 Rain or Shine」。学习前建议先掌握：天气；再进入谈论天气的典型题型。','context','english_junior'),
 ('ENGLISH_JUNIOR-0464','cne_j073','谈论天气的掌握路径：1. 能选出符合情境的英文句子；2. 能读懂这个功能句在问什么或在说什么','method','english_junior'),
 ('ENGLISH_JUNIOR-0465','cne_j073','谈论天气的易错点自检：对照掌握标准逐条核对——能选出符合情境的英文句子；能读懂这个功能句在问什么或在说什么。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_junior'),
 ('ENGLISH_JUNIOR-0466','cne_j074','读天气消息：读一段天气短文，找出各地天气。','definition','english_junior'),
@@ -24768,7 +26156,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_JUNIOR-0578','cne_j151','could 表示请求属于语法模块，位于「八年级上册 第2单元 Home Sweet Home」。学习前建议先掌握：家务、情态动词 can；再进入could 表示请求的典型题型。','context','english_junior'),
 ('ENGLISH_JUNIOR-0579','cne_j151','could 表示请求的掌握路径：1. 能选出语法正确的词或句子；2. 能在句子里用对这个句型','method','english_junior'),
 ('ENGLISH_JUNIOR-0580','cne_j151','could 表示请求的易错点自检：对照掌握标准逐条核对——能选出语法正确的词或句子；能在句子里用对这个句型。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_junior'),
-('ENGLISH_JUNIOR-0581','cne_j152','礼貌提出请求：能请求别人做家务，并礼貌应答。','definition','english_junior'),
+('ENGLISH_JUNIOR-0581','cne_j152','礼貌提出请求：能请求别人做家务，并礼貌应答。','definition','english_junior');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('ENGLISH_JUNIOR-0582','cne_j152','礼貌提出请求的掌握标准：能选出符合情境的英文句子；能读懂这个功能句在问什么或在说什么','criteria','english_junior'),
 ('ENGLISH_JUNIOR-0583','cne_j152','礼貌提出请求属于日常表达模块，位于「八年级上册 第2单元 Home Sweet Home」。学习前建议先掌握：could 表示请求；再进入礼貌提出请求的典型题型。','context','english_junior'),
 ('ENGLISH_JUNIOR-0584','cne_j152','礼貌提出请求的掌握路径：1. 能选出符合情境的英文句子；2. 能读懂这个功能句在问什么或在说什么','method','english_junior'),
@@ -25150,8 +26539,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_JUNIOR-0960','cne_j149','读志愿活动的易错点自检：对照掌握标准逐条核对——能根据短文选出与文字一致的信息；能选出和短文意思一致的句子。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_junior'),
 ('ENGLISH_JUNIOR-0961','cne_j183','旧物与回忆：认读 scarf、soft、yard 和 honest。','definition','english_junior'),
 ('ENGLISH_JUNIOR-0962','cne_j183','旧物与回忆的掌握标准：能选出单词的中文意思；能根据中文选出英文单词','criteria','english_junior'),
-('ENGLISH_JUNIOR-0963','cne_j183','旧物与回忆属于词汇模块，位于「八年级下册 待核」。学习前建议先掌握：读场馆经历；再进入旧物与回忆的典型题型。','context','english_junior');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('ENGLISH_JUNIOR-0963','cne_j183','旧物与回忆属于词汇模块，位于「八年级下册 待核」。学习前建议先掌握：读场馆经历；再进入旧物与回忆的典型题型。','context','english_junior'),
 ('ENGLISH_JUNIOR-0964','cne_j183','旧物与回忆的掌握路径：1. 能选出单词的中文意思；2. 能根据中文选出英文单词','method','english_junior'),
 ('ENGLISH_JUNIOR-0965','cne_j183','旧物与回忆的易错点自检：对照掌握标准逐条核对——能选出单词的中文意思；能根据中文选出英文单词。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_junior'),
 ('ENGLISH_JUNIOR-0966','cne_j184','for 与 since：能用 for 加一段时间，用 since 加过去的起点。','definition','english_junior'),
@@ -25269,7 +26657,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_JUNIOR-1078','cne_j207','读产品介绍属于读写模块，位于「九年级上册 待核」。学习前建议先掌握：询问由什么制成、一般现在时被动语态；再进入读产品介绍的典型题型。','context','english_junior'),
 ('ENGLISH_JUNIOR-1079','cne_j207','读产品介绍的掌握路径：1. 能根据短文选出与文字一致的信息；2. 能选出和短文意思一致的句子','method','english_junior'),
 ('ENGLISH_JUNIOR-1080','cne_j207','读产品介绍的易错点自检：对照掌握标准逐条核对——能根据短文选出与文字一致的信息；能选出和短文意思一致的句子。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_junior'),
-('ENGLISH_JUNIOR-1081','cne_j208','发明物：认读 inventor、mention、website 和 daily。','definition','english_junior'),
+('ENGLISH_JUNIOR-1081','cne_j208','发明物：认读 inventor、mention、website 和 daily。','definition','english_junior');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('ENGLISH_JUNIOR-1082','cne_j208','发明物的掌握标准：能选出单词的中文意思；能根据中文选出英文单词','criteria','english_junior'),
 ('ENGLISH_JUNIOR-1083','cne_j208','发明物属于词汇模块，位于「九年级上册 第5单元 Power of Ideas」。学习前建议先掌握：读产品介绍；再进入发明物的典型题型。','context','english_junior'),
 ('ENGLISH_JUNIOR-1084','cne_j208','发明物的掌握路径：1. 能选出单词的中文意思；2. 能根据中文选出英文单词','method','english_junior'),
@@ -25651,8 +27040,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_JUNIOR-1460','cne_j023','「have 与 has」典型题（standard）：哪一句是正确的？ 参考答案：D。解析：He 用 has。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_JUNIOR-1461','cne_j023','「have 与 has」课标要求（语法）：能在句子中正确使用 am、is、are，并区分 have 和 has。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('ENGLISH_JUNIOR-1462','cne_j025','「谈论社团运动」典型题（basic）：想问对方会不会打篮球，哪一句合适？ 参考答案：C。解析：能力用 Can you play。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('ENGLISH_JUNIOR-1463','cne_j025','「谈论社团运动」典型题（standard）：想说你想加入体育社团，哪一句合适？ 参考答案：A。解析：want to 后面用动词原形 join。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('ENGLISH_JUNIOR-1463','cne_j025','「谈论社团运动」典型题（standard）：想说你想加入体育社团，哪一句合适？ 参考答案：A。解析：want to 后面用动词原形 join。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_JUNIOR-1464','cne_j025','「谈论社团运动」典型题（standard）：Let''s play soccer. 这句是在做什么？ 参考答案：B。解析：Let''s 用来提出建议。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_JUNIOR-1465','cne_j025','「谈论社团运动」课标要求（日常表达）：能问候、介绍自己和家人，谈论学科、作息、规则和学校活动。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('ENGLISH_JUNIOR-1466','cne_j026','「读体育社团短文」典型题（basic）：The sports club meets on Friday. Tom can play basketball. He cannot play tennis. His sister can play tennis. Tom 会打网球吗？ 参考答案：D。解析：He cannot play tennis。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -25770,7 +27158,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_JUNIOR-1578','cne_j247','「名词性物主代词」典型题（basic）：— Is this your ball? — Yes, it''s ____. 参考答案：D。解析：it''s 后面单独用 mine。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_JUNIOR-1579','cne_j247','「名词性物主代词」典型题（standard）：The red bag is ____. 红包是她的。 参考答案：B。解析：句末单独用 hers。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_JUNIOR-1580','cne_j247','「名词性物主代词」典型题（standard）：哪一句正确？ 参考答案：B。解析：theirs = their club。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('ENGLISH_JUNIOR-1581','cne_j247','「名词性物主代词」课标要求（语法）：能区分可数名词与不可数名词，使用名词复数、指示代词和形容词性物主代词。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
+('ENGLISH_JUNIOR-1581','cne_j247','「名词性物主代词」课标要求（语法）：能区分可数名词与不可数名词，使用名词复数、指示代词和形容词性物主代词。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('ENGLISH_JUNIOR-1582','cne_j050','「频度副词」典型题（basic）：他每天都锻炼。哪一个词最合适？ 参考答案：D。解析：每天都做用 always。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_JUNIOR-1583','cne_j050','「频度副词」典型题（standard）：I usually do my homework at 7. usually 的意思是什么？ 参考答案：B。解析：usually 是通常。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_JUNIOR-1584','cne_j050','「频度副词」典型题（standard）：频度从高到低，哪一组顺序正确？ 参考答案：C。解析：always 最高，never 最低。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -26152,8 +27541,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_JUNIOR-1960','cne_j172','「选词补全短文」典型题（standard）：We should ___ the animals in the desert. They are in danger. 横线处选哪一个？ 参考答案：A。解析：should 后面用动词原形 protect。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_JUNIOR-1961','cne_j172','「选词补全短文」课标要求（读写）：能根据上下文，为短文选择意思连贯的词或句子。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('ENGLISH_JUNIOR-1962','cne_j158','「暴风雨」典型题（basic）：哪个单词的意思是「暴风雨」？ 参考答案：D。解析：rainstorm 的意思是暴风雨。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('ENGLISH_JUNIOR-1963','cne_j158','「暴风雨」典型题（standard）：选择表示「手电筒」的单词。 参考答案：B。解析：表示手电筒的单词是 flashlight。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('ENGLISH_JUNIOR-1963','cne_j158','「暴风雨」典型题（standard）：选择表示「手电筒」的单词。 参考答案：B。解析：表示手电筒的单词是 flashlight。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_JUNIOR-1964','cne_j158','「暴风雨」典型题（standard）：哪个单词的意思是「风」？ 参考答案：C。解析：wind 的意思是风。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_JUNIOR-1965','cne_j158','「暴风雨」课标要求（词汇）：能在语境中理解与习惯、比较、计划、健康、家务、故事和旅行经历有关的词汇。三级词表以课标附录为准，本条为转述。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('ENGLISH_JUNIOR-1966','cne_j159','「过去进行时」典型题（basic）：昨晚八点我正在读书。哪一句正确？ 参考答案：A。解析：I 后面用 was reading。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -26271,7 +27659,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_JUNIOR-2078','cne_j201','「used to 表示过去习惯」典型题（basic）：我以前怕黑。哪一句正确？ 参考答案：C。解析：used to be。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_JUNIOR-2079','cne_j201','「used to 表示过去习惯」典型题（standard）：used to 表示什么？ 参考答案：A。解析：used to 把过去和现在作对比。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_JUNIOR-2080','cne_j201','「used to 表示过去习惯」典型题（standard）：你以前弹钢琴吗？哪一句正确？ 参考答案：B。解析：疑问句里用 Did you use to。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('ENGLISH_JUNIOR-2081','cne_j201','「used to 表示过去习惯」课标要求（语法）：能用一般过去时叙述过去的事情，包括 was、were、规则动词 -ed 和常见不规则动词，以及 Did 提问。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
+('ENGLISH_JUNIOR-2081','cne_j201','「used to 表示过去习惯」课标要求（语法）：能用一般过去时叙述过去的事情，包括 was、were、规则动词 -ed 和常见不规则动词，以及 Did 提问。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('ENGLISH_JUNIOR-2082','cne_j202','「比较过去和现在」典型题（basic）：想说以前怕黑，现在不怕了，哪一句合适？ 参考答案：D。解析：used to be，but I am not now。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_JUNIOR-2083','cne_j202','「比较过去和现在」典型题（standard）：What did you use to do after school? 这句在问什么？ 参考答案：B。解析：did you use to do 问过去的习惯。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_JUNIOR-2084','cne_j202','「比较过去和现在」典型题（standard）：想说分数比以前高，哪一句合适？ 参考答案：C。解析：higher than it used to be。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -26653,8 +28042,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_PRIMARY-0147','cne_p026','How many 问数量的掌握标准：能选出语法正确的词或句子；能在句子里用对这个句型','criteria','english_primary'),
 ('ENGLISH_PRIMARY-0148','cne_p026','How many 问数量属于语法模块，位于「三年级上册 第6单元 Useful numbers」。学习前建议先掌握：元音字母、1 到 10；再进入How many 问数量的典型题型。','context','english_primary'),
 ('ENGLISH_PRIMARY-0149','cne_p026','How many 问数量的掌握路径：1. 能选出语法正确的词或句子；2. 能在句子里用对这个句型','method','english_primary'),
-('ENGLISH_PRIMARY-0150','cne_p026','How many 问数量的易错点自检：对照掌握标准逐条核对——能选出语法正确的词或句子；能在句子里用对这个句型。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_primary');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('ENGLISH_PRIMARY-0150','cne_p026','How many 问数量的易错点自检：对照掌握标准逐条核对——能选出语法正确的词或句子；能在句子里用对这个句型。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_primary'),
 ('ENGLISH_PRIMARY-0151','cne_p027','询问年龄：用 How old are you? 询问年龄，并用 I am 回答。','definition','english_primary'),
 ('ENGLISH_PRIMARY-0152','cne_p027','询问年龄的掌握标准：能选出符合情境的英文句子；能读懂这个功能句在问什么或在说什么','criteria','english_primary'),
 ('ENGLISH_PRIMARY-0153','cne_p027','询问年龄属于日常表达模块，位于「三年级上册 第6单元 Useful numbers」。学习前建议先掌握：How many 问数量；再进入询问年龄的典型题型。','context','english_primary'),
@@ -26772,7 +28160,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_PRIMARY-0265','cne_p048','短元音 u的易错点自检：对照掌握标准逐条核对——能根据字母或读音选出正确的一项；能把字母、发音和例词对上。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_primary'),
 ('ENGLISH_PRIMARY-0266','cne_p071','u-e 的读音：能认出 u-e 的读音，例如 use、cute、tube、huge。','definition','english_primary'),
 ('ENGLISH_PRIMARY-0267','cne_p071','u-e 的读音的掌握标准：能根据字母或读音选出正确的一项；能把字母、发音和例词对上','criteria','english_primary'),
-('ENGLISH_PRIMARY-0268','cne_p071','u-e 的读音属于语音模块，位于「三年级下册 第4单元 Healthy food」。学习前建议先掌握：短元音 u、英语字母表；再进入u-e 的读音的典型题型。','context','english_primary'),
+('ENGLISH_PRIMARY-0268','cne_p071','u-e 的读音属于语音模块，位于「三年级下册 第4单元 Healthy food」。学习前建议先掌握：短元音 u、英语字母表；再进入u-e 的读音的典型题型。','context','english_primary');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('ENGLISH_PRIMARY-0269','cne_p071','u-e 的读音的掌握路径：1. 能根据字母或读音选出正确的一项；2. 能把字母、发音和例词对上','method','english_primary'),
 ('ENGLISH_PRIMARY-0270','cne_p071','u-e 的读音的易错点自检：对照掌握标准逐条核对——能根据字母或读音选出正确的一项；能把字母、发音和例词对上。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_primary'),
 ('ENGLISH_PRIMARY-0271','cne_p020','食物：认读 bread、egg、rice 和 milk。','definition','english_primary'),
@@ -27154,8 +28543,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_PRIMARY-0647','cne_p250','购物用语 I''ll take的掌握标准：能选出正确的购物答句；能读懂简短购物对话','criteria','english_primary'),
 ('ENGLISH_PRIMARY-0648','cne_p250','购物用语 I''ll take属于日常表达模块，位于「四年级下册 第4单元 Going shopping」。学习前建议先掌握：How much 询问价格、在商店购物；再进入购物用语 I''ll take的典型题型。','context','english_primary'),
 ('ENGLISH_PRIMARY-0649','cne_p250','购物用语 I''ll take的掌握路径：1. 能选出正确的购物答句；2. 能读懂简短购物对话','method','english_primary'),
-('ENGLISH_PRIMARY-0650','cne_p250','购物用语 I''ll take的易错点自检：对照掌握标准逐条核对——能选出正确的购物答句；能读懂简短购物对话。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_primary');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('ENGLISH_PRIMARY-0650','cne_p250','购物用语 I''ll take的易错点自检：对照掌握标准逐条核对——能选出正确的购物答句；能读懂简短购物对话。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_primary'),
 ('ENGLISH_PRIMARY-0651','cne_p251','读懂购物小票与价签：读价签或简短购物记录，找出物品和价格。','definition','english_primary'),
 ('ENGLISH_PRIMARY-0652','cne_p251','读懂购物小票与价签的掌握标准：能根据价签选出价格；能选出和记录一致的句子','criteria','english_primary'),
 ('ENGLISH_PRIMARY-0653','cne_p251','读懂购物小票与价签属于读写模块，位于「四年级下册 第4单元 Going shopping」。学习前建议先掌握：购物用语 I''ll take、读懂价签；再进入读懂购物小票与价签的典型题型。','context','english_primary'),
@@ -27273,7 +28661,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_PRIMARY-0765','cne_p177','询问感受并建议的易错点自检：对照掌握标准逐条核对——能选出符合情境的英文句子；能读懂这个功能句在问什么或在说什么。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_primary'),
 ('ENGLISH_PRIMARY-0766','cne_p121','能力动词：认读 sing、dance、draw 和 swim。','definition','english_primary'),
 ('ENGLISH_PRIMARY-0767','cne_p121','能力动词的掌握标准：能选出单词的中文意思；能根据中文选出英文单词','criteria','english_primary'),
-('ENGLISH_PRIMARY-0768','cne_p121','能力动词属于词汇模块，位于「五年级上册 第3单元 Work and play」。学习前建议先掌握：询问感受并建议；再进入能力动词的典型题型。','context','english_primary'),
+('ENGLISH_PRIMARY-0768','cne_p121','能力动词属于词汇模块，位于「五年级上册 第3单元 Work and play」。学习前建议先掌握：询问感受并建议；再进入能力动词的典型题型。','context','english_primary');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('ENGLISH_PRIMARY-0769','cne_p121','能力动词的掌握路径：1. 能选出单词的中文意思；2. 能根据中文选出英文单词','method','english_primary'),
 ('ENGLISH_PRIMARY-0770','cne_p121','能力动词的易错点自检：对照掌握标准逐条核对——能选出单词的中文意思；能根据中文选出英文单词。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_primary'),
 ('ENGLISH_PRIMARY-0771','cne_p122','can 表示能力：用 can 加动词原形表示会做某事。','definition','english_primary'),
@@ -27655,8 +29044,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_PRIMARY-1147','cne_p166','读懂周末计划的掌握标准：能根据短文选出与文字一致的信息；能选出和短文意思一致的句子','criteria','english_primary'),
 ('ENGLISH_PRIMARY-1148','cne_p166','读懂周末计划属于读写模块，位于「六年级上册 第2单元 Getting together」。学习前建议先掌握：谈论计划；再进入读懂周末计划的典型题型。','context','english_primary'),
 ('ENGLISH_PRIMARY-1149','cne_p166','读懂周末计划的掌握路径：1. 能根据短文选出与文字一致的信息；2. 能选出和短文意思一致的句子','method','english_primary'),
-('ENGLISH_PRIMARY-1150','cne_p166','读懂周末计划的易错点自检：对照掌握标准逐条核对——能根据短文选出与文字一致的信息；能选出和短文意思一致的句子。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_primary');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('ENGLISH_PRIMARY-1150','cne_p166','读懂周末计划的易错点自检：对照掌握标准逐条核对——能根据短文选出与文字一致的信息；能选出和短文意思一致的句子。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_primary'),
 ('ENGLISH_PRIMARY-1151','cne_p238','聚会与邀请词汇：认读 party、invite、together、join、celebrate 等聚会相关词（Getting together）。','definition','english_primary'),
 ('ENGLISH_PRIMARY-1152','cne_p238','聚会与邀请词汇的掌握标准：能选出聚会词的意思；能根据中文选出英文单词','criteria','english_primary'),
 ('ENGLISH_PRIMARY-1153','cne_p238','聚会与邀请词汇属于词汇模块，位于「六年级上册 第2单元 Getting together」。学习前建议先掌握：周末计划；再进入聚会与邀请词汇的典型题型。','context','english_primary'),
@@ -27774,7 +29162,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_PRIMARY-1265','cne_p181','形容词比较级的易错点自检：对照掌握标准逐条核对——能选出语法正确的词或句子；能在句子里用对这个句型。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_primary'),
 ('ENGLISH_PRIMARY-1266','cne_p182','用 than 比较：用比较级加 than 对两者进行比较。','definition','english_primary'),
 ('ENGLISH_PRIMARY-1267','cne_p182','用 than 比较的掌握标准：能选出语法正确的词或句子；能在句子里用对这个句型','criteria','english_primary'),
-('ENGLISH_PRIMARY-1268','cne_p182','用 than 比较属于语法模块，位于「六年级下册 第1单元 How tall are you」。学习前建议先掌握：形容词比较级；再进入用 than 比较的典型题型。','context','english_primary'),
+('ENGLISH_PRIMARY-1268','cne_p182','用 than 比较属于语法模块，位于「六年级下册 第1单元 How tall are you」。学习前建议先掌握：形容词比较级；再进入用 than 比较的典型题型。','context','english_primary');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('ENGLISH_PRIMARY-1269','cne_p182','用 than 比较的掌握路径：1. 能选出语法正确的词或句子；2. 能在句子里用对这个句型','method','english_primary'),
 ('ENGLISH_PRIMARY-1270','cne_p182','用 than 比较的易错点自检：对照掌握标准逐条核对——能选出语法正确的词或句子；能在句子里用对这个句型。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_primary'),
 ('ENGLISH_PRIMARY-1271','cne_p183','询问身高：用 How tall are you? 和 How heavy are you? 询问身高、体重。','definition','english_primary'),
@@ -28156,8 +29545,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_PRIMARY-1647','cne_p049','「五个短元音复习」课标要求（语音）：能感知元音字母在重读闭音节中的常见短元音，并用来拼读简单单词。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('ENGLISH_PRIMARY-1648','cne_p054','「11 到 20」典型题（basic）：哪个单词的意思是「十一」？ 参考答案：D。解析：eleven 的意思是十一。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_PRIMARY-1649','cne_p054','「11 到 20」典型题（standard）：选择表示「十三」的单词。 参考答案：B。解析：表示十三的单词是 thirteen。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('ENGLISH_PRIMARY-1650','cne_p054','「11 到 20」典型题（standard）：哪个单词的意思是「二十」？ 参考答案：C。解析：twenty 的意思是二十。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('ENGLISH_PRIMARY-1650','cne_p054','「11 到 20」典型题（standard）：哪个单词的意思是「二十」？ 参考答案：C。解析：twenty 的意思是二十。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_PRIMARY-1651','cne_p054','「11 到 20」课标要求（词汇）：能在图片和简短语境中认读与问候、颜色、身体、动物、食物、学校、家庭等主题有关的核心单词。一级词表的具体词目以课标附录为准，本条为转述。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('ENGLISH_PRIMARY-1652','cne_p055','「How many 与 11 到 20」典型题（basic）：How many apples do you see? 这句是在问什么？ 参考答案：A。解析：How many 问数量。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_PRIMARY-1653','cne_p055','「How many 与 11 到 20」典型题（standard）：I see fifteen kites. 一共有多少个风筝？ 参考答案：C。解析：fifteen 是 15。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -28275,7 +29663,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_PRIMARY-1765','cne_p093','「It is 描述天气」典型题（standard）：It is sunny in Beijing. 北京的天气怎么样？ 参考答案：A。解析：sunny 是晴朗。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_PRIMARY-1766','cne_p093','「It is 描述天气」典型题（standard）：哪一句表示「今天很热」？ 参考答案：B。解析：热是 hot。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_PRIMARY-1767','cne_p093','「It is 描述天气」课标要求（语法）：能在句子中运用 am、is、are，构成简单的肯定句，并与 I、you、he、she、it、they 搭配。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
-('ENGLISH_PRIMARY-1768','cne_p094','「谈论天气并给建议」典型题（basic）：外面很冷，应说哪一句？ 参考答案：D。解析：冷是 cold。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('ENGLISH_PRIMARY-1768','cne_p094','「谈论天气并给建议」典型题（basic）：外面很冷，应说哪一句？ 参考答案：D。解析：冷是 cold。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('ENGLISH_PRIMARY-1769','cne_p094','「谈论天气并给建议」典型题（standard）：Can I go outside? 这句是在问什么？ 参考答案：B。解析：go outside 是出去。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_PRIMARY-1770','cne_p094','「谈论天气并给建议」典型题（standard）：It is hot. Have some water. 这句建议做什么？ 参考答案：C。解析：Have some water 是喝些水。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_PRIMARY-1771','cne_p094','「谈论天气并给建议」课标要求（日常表达）：能用简单句型询问和表达颜色、位置、喜好、家庭、时间和价格。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
@@ -28657,8 +30046,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_PRIMARY-2147','cne_p262','「读懂季节与理由短文」课标要求（读写）：能读懂与教材话题有关的简短日记、通知或信件，抓住时间、地点、人物和事件。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('ENGLISH_PRIMARY-2148','cne_p140','「月份」典型题（basic）：哪个单词的意思是「三月」？ 参考答案：B。解析：三月是 March。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_PRIMARY-2149','cne_p140','「月份」典型题（standard）：选择表示「十月」的单词。 参考答案：D。解析：十月是 October。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('ENGLISH_PRIMARY-2150','cne_p140','「月份」典型题（standard）：一年有几个月？ 参考答案：12。解析：一年有 12 个月，从 January 到 December。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('ENGLISH_PRIMARY-2150','cne_p140','「月份」典型题（standard）：一年有几个月？ 参考答案：12。解析：一年有 12 个月，从 January 到 December。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_PRIMARY-2151','cne_p140','「月份」课标要求（词汇）：能在语境中理解并运用与星期、月份、季节、运动、场所、交通、职业、情绪和计划有关的词汇。二级词表以课标附录为准，本条为转述。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('ENGLISH_PRIMARY-2152','cne_p141','「in 加月份」典型题（basic）：in March 表示什么？ 参考答案：C。解析：in 加月份表示在整个月。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_PRIMARY-2153','cne_p141','「in 加月份」典型题（standard）：一年有几个月？ 参考答案：12。解析：一年有 12 个月。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -28776,7 +30164,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_PRIMARY-2265','cne_p189','「不规则动词过去式」典型题（standard）：哪一句是正确的？ 参考答案：A。解析：过去去了某地说 went。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_PRIMARY-2266','cne_p189','「不规则动词过去式」典型题（standard）：eat 的过去式是哪一个？ 参考答案：B。解析：eat 的过去式是 ate。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_PRIMARY-2267','cne_p189','「不规则动词过去式」课标要求（语法）：能运用一般过去时谈论已经发生的事情，包括规则动词 -ed 和常见不规则动词。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
-('ENGLISH_PRIMARY-2268','cne_p186','「Did 提问」典型题（basic）：____ you clean your room? 问过去的事，横线上应填哪个词？ 参考答案：D。解析：问过去用 Did。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('ENGLISH_PRIMARY-2268','cne_p186','「Did 提问」典型题（basic）：____ you clean your room? 问过去的事，横线上应填哪个词？ 参考答案：D。解析：问过去用 Did。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('ENGLISH_PRIMARY-2269','cne_p186','「Did 提问」典型题（standard）：哪一句是正确的？ 参考答案：B。解析：Did 后面用动词原形 wash。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_PRIMARY-2270','cne_p186','「Did 提问」典型题（standard）：I did not stay at home. 这句的意思是？ 参考答案：C。解析：did not stay 表示过去没有待着。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_PRIMARY-2271','cne_p186','「Did 提问」课标要求（语法）：能运用一般过去时谈论已经发生的事情，包括规则动词 -ed 和常见不规则动词。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
@@ -29158,8 +30547,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('GEOGRAPHY_HIGH-0172','cng_h035','人口分布的影响因素的掌握标准：能说出影响人口分布的自然因素和人文因素；能结合具体地区分析人口稠密或稀疏的原因','criteria','geography_high'),
 ('GEOGRAPHY_HIGH-0173','cng_h035','人口分布的影响因素属于人文地理基础模块，位于「必修二 第一章 人口 1.1」。学习前建议先掌握：世界人口分布特点；再进入人口分布的影响因素的典型题型。','context','geography_high'),
 ('GEOGRAPHY_HIGH-0174','cng_h035','人口分布的影响因素的掌握路径：1. 能说出影响人口分布的自然因素和人文因素；2. 能结合具体地区分析人口稠密或稀疏的原因','method','geography_high'),
-('GEOGRAPHY_HIGH-0175','cng_h035','人口分布的影响因素的易错点自检：对照掌握标准逐条核对——能说出影响人口分布的自然因素和人文因素；能结合具体地区分析人口稠密或稀疏的原因。任一条不成立，先回到定义与前置知识，再做题。','pitfall','geography_high');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('GEOGRAPHY_HIGH-0175','cng_h035','人口分布的影响因素的易错点自检：对照掌握标准逐条核对——能说出影响人口分布的自然因素和人文因素；能结合具体地区分析人口稠密或稀疏的原因。任一条不成立，先回到定义与前置知识，再做题。','pitfall','geography_high'),
 ('GEOGRAPHY_HIGH-0176','cng_h036','人口迁移的类型与原因：人口迁移是人口居住地发生较长期甚至永久性的改变，按范围分国际迁移和国内迁移。迁移既有推力也有拉力：迁出地的自然灾害、战争、就业不足和土地贫瘠是推力，迁入地的就业机会、较高收入和良好环境是拉力。经济因素是最主要原因，此外还有政治、社会文化和环境因素。','definition','geography_high'),
 ('GEOGRAPHY_HIGH-0177','cng_h036','人口迁移的类型与原因的掌握标准：能区分人口迁移与短期流动，并说出人口迁移的类型；能运用推力、拉力的观点分析人口迁移的原因，并计算净迁入率','criteria','geography_high'),
 ('GEOGRAPHY_HIGH-0178','cng_h036','人口迁移的类型与原因属于人文地理基础模块，位于「必修二 第一章 人口 1.2」。学习前建议先掌握：人口分布的影响因素；再进入人口迁移的类型与原因的典型题型。','context','geography_high'),
@@ -29277,7 +30665,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('GEOGRAPHY_HIGH-0290','cng_h058','昼夜交替与地方时的易错点自检：对照掌握标准逐条核对——能说出晨昏线的特征并判断昼夜半球；能由经度差计算两地的地方时。任一条不成立，先回到定义与前置知识，再做题。','pitfall','geography_high'),
 ('GEOGRAPHY_HIGH-0291','cng_h059','时区、区时与日界线：全球按经度每 15° 划分一个时区，共 24 个，以 0° 经线为中央经线的是中时区。每个时区采用中央经线的地方时作为区时，相邻时区相差 1 小时，东早西晚；北京时间是东八区的区时。国际日界线大致沿 180° 经线，自东向西越过时日期加一天，自西向东越过时日期减一天。','definition','geography_high'),
 ('GEOGRAPHY_HIGH-0292','cng_h059','时区、区时与日界线的掌握标准：能计算两个时区之间的区时差；能判断越过国际日界线后日期的变化','criteria','geography_high'),
-('GEOGRAPHY_HIGH-0293','cng_h059','时区、区时与日界线属于自然地理基础模块，位于「选必一 第一章 地球的运动 1.2」。学习前建议先掌握：昼夜交替与地方时；再进入时区、区时与日界线的典型题型。','context','geography_high'),
+('GEOGRAPHY_HIGH-0293','cng_h059','时区、区时与日界线属于自然地理基础模块，位于「选必一 第一章 地球的运动 1.2」。学习前建议先掌握：昼夜交替与地方时；再进入时区、区时与日界线的典型题型。','context','geography_high');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('GEOGRAPHY_HIGH-0294','cng_h059','时区、区时与日界线的掌握路径：1. 能计算两个时区之间的区时差；2. 能判断越过国际日界线后日期的变化','method','geography_high'),
 ('GEOGRAPHY_HIGH-0295','cng_h059','时区、区时与日界线的易错点自检：对照掌握标准逐条核对——能计算两个时区之间的区时差；能判断越过国际日界线后日期的变化。任一条不成立，先回到定义与前置知识，再做题。','pitfall','geography_high'),
 ('GEOGRAPHY_HIGH-0296','cng_h060','水平运动物体的方向偏转：地球自转使水平运动的物体发生偏转：北半球向右偏，南半球向左偏，赤道上没有偏向，纬度越高偏向越明显。偏向只改变物体的运动方向，不改变速率。大气、洋流的运动方向和河流两岸的冲刷程度，都受它的影响。','definition','geography_high'),
@@ -29659,8 +31048,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('GEOGRAPHY_HIGH-0672','cng_h020','「流水地貌」典型题（basic）：河流出山口处，常见的扇形堆积地貌是？ 参考答案：B。解析：河流出山口后流速骤减，携带的砾石泥沙堆积成扇形的冲积扇。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('GEOGRAPHY_HIGH-0673','cng_h020','「流水地貌」典型题（standard）：黄土高原沟壑纵横，主要原因是？ 参考答案：D。解析：黄土质地疏松、易被冲蚀，夏季降水集中且强度大，地表径流侵蚀形成沟壑。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('GEOGRAPHY_HIGH-0674','cng_h020','「流水地貌」典型题（challenge）：在一座冲积扇上，自扇顶向扇缘，泥沙堆积物的颗粒大小变化通常是？ 参考答案：A。解析：扇顶靠近出山口，水流较急，先沉积粗大的砾石；向扇缘流速逐渐减慢，沉积物逐渐变细。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('GEOGRAPHY_HIGH-0675','cng_h020','「流水地貌」课标要求（自然地理基础）：通过野外观察或运用视频、图像，识别3~4种地貌，描述其景观的主要特点。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('GEOGRAPHY_HIGH-0675','cng_h020','「流水地貌」课标要求（自然地理基础）：通过野外观察或运用视频、图像，识别3~4种地貌，描述其景观的主要特点。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('GEOGRAPHY_HIGH-0676','cng_h021','「风成地貌」典型题（basic）：下列属于风力侵蚀地貌的是？ 参考答案：C。解析：风蚀蘑菇是风沙磨蚀岩石形成的。新月形沙丘是风力堆积地貌，冲积扇和三角洲是流水堆积地貌。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('GEOGRAPHY_HIGH-0677','cng_h021','「风成地貌」典型题（standard）：黄土高原的黄土，主要来源于？ 参考答案：A。解析：黄土是风力搬运、堆积的细粉尘。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('GEOGRAPHY_HIGH-0678','cng_h021','「风成地貌」典型题（challenge）：某新月形沙丘，两角指向东方，向西的一侧呈弧形凸出。据此判断当地盛行风向是？ 参考答案：B。解析：新月形沙丘的两角指向背风方向，凸出的弧面对着风来的方向。两角朝东，说明风自西向东吹。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -29778,7 +31166,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('GEOGRAPHY_HIGH-0790','cng_h049','「服务业区位变化」典型题（challenge）：互联网使客服呼叫中心可以布局在远离客户的城市，其主要区位考虑是？ 参考答案：B。解析：呼叫中心通过通信联系客户，距离不再是限制，企业更关注成本和通信条件。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('GEOGRAPHY_HIGH-0791','cng_h049','「服务业区位变化」课标要求（人文地理基础）：结合实例分析农业、工业和服务业的区位因素及其变化。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('GEOGRAPHY_HIGH-0792','cng_h050','「区域发展对交通运输布局的影响」典型题（basic）：山区修建铁路、公路，线路常沿河谷延伸，主要因为？ 参考答案：D。解析：沿河谷修路坡度较缓，开挖和桥隧工程较少，建设成本较低。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('GEOGRAPHY_HIGH-0793','cng_h050','「区域发展对交通运输布局的影响」典型题（standard）：与经济落后地区相比，经济发达地区的交通网通常？ 参考答案：B。解析：经济发达地区产业集中，运输需求量大，资金充足，交通网密度和类型都更完善。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('GEOGRAPHY_HIGH-0793','cng_h050','「区域发展对交通运输布局的影响」典型题（standard）：与经济落后地区相比，经济发达地区的交通网通常？ 参考答案：B。解析：经济发达地区产业集中，运输需求量大，资金充足，交通网密度和类型都更完善。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('GEOGRAPHY_HIGH-0794','cng_h050','「区域发展对交通运输布局的影响」典型题（challenge）：青藏铁路穿越多年冻土区时，常用桥梁代替路基，主要目的是？ 参考答案：C。解析：冻土反复冻融会使路基变形，以桥代路能保护冻土并保证线路稳定。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('GEOGRAPHY_HIGH-0795','cng_h050','「区域发展对交通运输布局的影响」课标要求（人文地理基础）：结合实例说明区域发展对交通运输布局的影响，以及交通运输布局对区域发展的影响。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('GEOGRAPHY_HIGH-0796','cng_h051','「交通运输方式及其选择」典型题（basic）：运输石油和天然气最适宜的运输方式是？ 参考答案：A。解析：管道适合运输液体和气体，连续、损耗小、运量大。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -30160,8 +31549,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('GEOGRAPHY_JUNIOR-0101','cng_j021','东南亚：知道东南亚的位置、气候、农业和马六甲海峡的重要性。','definition','geography_junior'),
 ('GEOGRAPHY_JUNIOR-0102','cng_j021','东南亚的掌握标准：能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实','criteria','geography_junior'),
 ('GEOGRAPHY_JUNIOR-0103','cng_j021','东南亚属于世界地理模块，位于「七年级下册 第8单元 我们邻近的地区和国家」。学习前建议先掌握：日本；再进入东南亚的典型题型。','context','geography_junior'),
-('GEOGRAPHY_JUNIOR-0104','cng_j021','东南亚的掌握路径：1. 能说出本课的位置、自然或人文特征；2. 能把区域特征对应到教材中的典型事实','method','geography_junior');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('GEOGRAPHY_JUNIOR-0104','cng_j021','东南亚的掌握路径：1. 能说出本课的位置、自然或人文特征；2. 能把区域特征对应到教材中的典型事实','method','geography_junior'),
 ('GEOGRAPHY_JUNIOR-0105','cng_j021','东南亚的易错点自检：对照掌握标准逐条核对——能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。','pitfall','geography_junior'),
 ('GEOGRAPHY_JUNIOR-0106','cng_j022','印度：知道印度的位置、热带季风气候、农业和信息技术产业。','definition','geography_junior'),
 ('GEOGRAPHY_JUNIOR-0107','cng_j022','印度的掌握标准：能说出本课的位置、自然或人文特征；能把区域特征对应到教材中的典型事实','criteria','geography_junior'),
@@ -30279,7 +31667,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('GEOGRAPHY_JUNIOR-0219','cng_j044','自然灾害与防灾减灾的掌握路径：1. 能说出本课的位置、分布或基本国情；2. 能把自然或人文特征对应到教材中的典型事实','method','geography_junior'),
 ('GEOGRAPHY_JUNIOR-0220','cng_j044','自然灾害与防灾减灾的易错点自检：对照掌握标准逐条核对——能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。','pitfall','geography_junior'),
 ('GEOGRAPHY_JUNIOR-0221','cng_j045','环境保护与发展：知道生态文明建设和可持续发展的基本要求。','definition','geography_junior'),
-('GEOGRAPHY_JUNIOR-0222','cng_j045','环境保护与发展的掌握标准：能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实','criteria','geography_junior'),
+('GEOGRAPHY_JUNIOR-0222','cng_j045','环境保护与发展的掌握标准：能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实','criteria','geography_junior');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('GEOGRAPHY_JUNIOR-0223','cng_j045','环境保护与发展属于中国地理模块，位于「八年级上册 第5单元 建设美丽中国」。学习前建议先掌握：自然灾害与防灾减灾；再进入环境保护与发展的典型题型。','context','geography_junior'),
 ('GEOGRAPHY_JUNIOR-0224','cng_j045','环境保护与发展的掌握路径：1. 能说出本课的位置、分布或基本国情；2. 能把自然或人文特征对应到教材中的典型事实','method','geography_junior'),
 ('GEOGRAPHY_JUNIOR-0225','cng_j045','环境保护与发展的易错点自检：对照掌握标准逐条核对——能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。','pitfall','geography_junior'),
@@ -30661,8 +32050,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('HISTORY_HIGH-0070','cnh_h014','辽夏金元的统治的易错点自检：对照掌握标准逐条核对——能说出辽、西夏、金的建立者与相互关系；能概括元朝的统一及其行省制度的意义。任一条不成立，先回到定义与前置知识，再做题。','pitfall','history_high'),
 ('HISTORY_HIGH-0071','cnh_h015','辽宋夏金元的经济、社会与文化：宋元时期，南方农业因占城稻推广、水利兴修而进步，经济重心南移完成；瓷器、造船、纺织业发达，北宋出现世界最早的纸币交子，坊市界限被打破，市舶司管理海外贸易，海上丝绸之路繁荣。文化上，宋词、元曲兴盛，理学形成，活字印刷术、指南针、火药得到广泛应用。','definition','history_high'),
 ('HISTORY_HIGH-0072','cnh_h015','辽宋夏金元的经济、社会与文化的掌握标准：能说出宋元经济繁荣的表现与经济重心南移的结果；能说明宋元时期的主要科技与文化成就','criteria','history_high'),
-('HISTORY_HIGH-0073','cnh_h015','辽宋夏金元的经济、社会与文化属于中国古代史模块，位于「必修一 第三单元 辽宋夏金多民族政权的并立与元朝的统一 第11课」。学习前建议先掌握：辽夏金元的统治；再进入辽宋夏金元的经济、社会与文化的典型题型。','context','history_high');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('HISTORY_HIGH-0073','cnh_h015','辽宋夏金元的经济、社会与文化属于中国古代史模块，位于「必修一 第三单元 辽宋夏金多民族政权的并立与元朝的统一 第11课」。学习前建议先掌握：辽夏金元的统治；再进入辽宋夏金元的经济、社会与文化的典型题型。','context','history_high'),
 ('HISTORY_HIGH-0074','cnh_h015','辽宋夏金元的经济、社会与文化的掌握路径：1. 能说出宋元经济繁荣的表现与经济重心南移的结果；2. 能说明宋元时期的主要科技与文化成就','method','history_high'),
 ('HISTORY_HIGH-0075','cnh_h015','辽宋夏金元的经济、社会与文化的易错点自检：对照掌握标准逐条核对——能说出宋元经济繁荣的表现与经济重心南移的结果；能说明宋元时期的主要科技与文化成就。任一条不成立，先回到定义与前置知识，再做题。','pitfall','history_high'),
 ('HISTORY_HIGH-0076','cnh_h016','从明朝建立到清军入关：1368年朱元璋建立明朝。1380年他借胡惟庸案废除丞相，六部直接对皇帝负责，地方设三司分权，又设锦衣卫等特务机构，以八股取士，君主专制空前强化。明成祖设内阁、迁都北京，此后宦官势力膨胀。明朝后期政治腐败，农民起义爆发，1644年李自成攻入北京，明朝灭亡，清军入关，定都北京。','definition','history_high'),
@@ -30780,7 +32168,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('HISTORY_HIGH-0188','cnh_h038','新时代中国特色社会主义的伟大成就属于中国现代史模块，位于「必修一 第十一单元 中国特色社会主义新时代 第30课」。学习前建议先掌握：中国特色社会主义进入新时代；再进入新时代中国特色社会主义的伟大成就的典型题型。','context','history_high'),
 ('HISTORY_HIGH-0189','cnh_h038','新时代中国特色社会主义的伟大成就的掌握路径：1. 能说出新时代的主要成就；2. 能说明脱贫攻坚与创新驱动对发展的意义','method','history_high'),
 ('HISTORY_HIGH-0190','cnh_h038','新时代中国特色社会主义的伟大成就的易错点自检：对照掌握标准逐条核对——能说出新时代的主要成就；能说明脱贫攻坚与创新驱动对发展的意义。任一条不成立，先回到定义与前置知识，再做题。','pitfall','history_high'),
-('HISTORY_HIGH-0191','cnh_h039','古代东方文明的产生与早期发展：大河流域最早孕育了古代东方文明。两河流域的苏美尔人发明楔形文字，古巴比伦国王颁布《汉谟拉比法典》；古埃及法老被视为神的化身，掌握全国大权，并留下金字塔和象形文字；古代印度形成婆罗门、刹帝利、吠舍、首陀罗的种姓制度，婆罗门教与佛教相继兴起。这些文明多以君主专制和神权结合为特点。','definition','history_high'),
+('HISTORY_HIGH-0191','cnh_h039','古代东方文明的产生与早期发展：大河流域最早孕育了古代东方文明。两河流域的苏美尔人发明楔形文字，古巴比伦国王颁布《汉谟拉比法典》；古埃及法老被视为神的化身，掌握全国大权，并留下金字塔和象形文字；古代印度形成婆罗门、刹帝利、吠舍、首陀罗的种姓制度，婆罗门教与佛教相继兴起。这些文明多以君主专制和神权结合为特点。','definition','history_high');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('HISTORY_HIGH-0192','cnh_h039','古代东方文明的产生与早期发展的掌握标准：能说出两河流域、古埃及、古印度的主要成就与特点；能说明古代东方文明君主专制与神权结合的共同特征','criteria','history_high'),
 ('HISTORY_HIGH-0193','cnh_h039','古代东方文明的产生与早期发展属于世界古代史模块，位于「必修二 第一单元 古代文明的产生与发展 第1课」。学习前建议先掌握：新时代中国特色社会主义的伟大成就；再进入古代东方文明的产生与早期发展的典型题型。','context','history_high'),
 ('HISTORY_HIGH-0194','cnh_h039','古代东方文明的产生与早期发展的掌握路径：1. 能说出两河流域、古埃及、古印度的主要成就与特点；2. 能说明古代东方文明君主专制与神权结合的共同特征','method','history_high'),
@@ -31162,8 +32551,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('HISTORY_HIGH-0570','cnh_h114','古代的商路、贸易与文化交流的易错点自检：对照掌握标准逐条核对——能说出古代主要商路及其沟通的地区；能说明商路对文化传播的作用。任一条不成立，先回到定义与前置知识，再做题。','pitfall','history_high'),
 ('HISTORY_HIGH-0571','cnh_h115','近代以来的世界贸易与文化交流的扩展：新航路开辟后，世界各大洲之间建立起直接贸易，欧洲商人、传教士进入亚洲，利玛窦来华传播西方科学，与徐光启合译《几何原本》。工业革命后世界市场形成，西方商品、技术与观念加速向外扩展，近代中国出现西学东渐，同时中国的茶叶、瓷器等也影响世界。当代互联网和跨国传媒使流行文化迅速传播，也带来文化多样性保护的新课题。','definition','history_high'),
 ('HISTORY_HIGH-0572','cnh_h115','近代以来的世界贸易与文化交流的扩展的掌握标准：能说出近代以来世界贸易与文化交流的主要内容；能说明贸易扩展对文化传播的推动与影响','criteria','history_high'),
-('HISTORY_HIGH-0573','cnh_h115','近代以来的世界贸易与文化交流的扩展属于文化交流与传播模块，位于「选必三 第四单元 商路、贸易与文化交流 第10课」。学习前建议先掌握：古代的商路、贸易与文化交流、世界市场的形成与近代商业贸易；再进入近代以来的世界贸易与文化交流的扩展的典型题型。','context','history_high');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('HISTORY_HIGH-0573','cnh_h115','近代以来的世界贸易与文化交流的扩展属于文化交流与传播模块，位于「选必三 第四单元 商路、贸易与文化交流 第10课」。学习前建议先掌握：古代的商路、贸易与文化交流、世界市场的形成与近代商业贸易；再进入近代以来的世界贸易与文化交流的扩展的典型题型。','context','history_high'),
 ('HISTORY_HIGH-0574','cnh_h115','近代以来的世界贸易与文化交流的扩展的掌握路径：1. 能说出近代以来世界贸易与文化交流的主要内容；2. 能说明贸易扩展对文化传播的推动与影响','method','history_high'),
 ('HISTORY_HIGH-0575','cnh_h115','近代以来的世界贸易与文化交流的扩展的易错点自检：对照掌握标准逐条核对——能说出近代以来世界贸易与文化交流的主要内容；能说明贸易扩展对文化传播的推动与影响。任一条不成立，先回到定义与前置知识，再做题。','pitfall','history_high'),
 ('HISTORY_HIGH-0576','cnh_h116','古代战争与地域文化的演变：古代战争在造成破坏的同时，也推动不同文化接触。亚历山大东征把希腊文化带到西亚、埃及和印度河流域，形成希腊化文化；阿拉伯帝国的扩张形成伊斯兰文化圈；十一世纪末至十三世纪末的十字军东征使欧洲人接触到东方的物产与文化；蒙古西征则加强了欧亚之间的联系。','definition','history_high'),
@@ -31281,7 +32669,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('HISTORY_HIGH-0688','cnh_h022','「戊戌变法与义和团运动」课标要求（中国近代史）：认识鸦片战争以来列强侵华、中国社会性质变化的过程，了解太平天国、洋务运动、戊戌变法、义和团运动等在探索国家出路中的表现与局限。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('HISTORY_HIGH-0689','cnh_h023','「辛亥革命」典型题（basic）：辛亥革命的最大历史功绩是？ 参考答案：A。解析：辛亥革命推翻了清朝，终结帝制，但没有完成反帝反封建任务。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('HISTORY_HIGH-0690','cnh_h023','「辛亥革命」典型题（standard）：从1840年鸦片战争爆发到1912年清帝宣布退位，共经过多少年？ 参考答案：72。解析：1912减去1840等于72年。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('HISTORY_HIGH-0691','cnh_h023','「辛亥革命」典型题（challenge）：武昌起义后短短两个月内，十几个省宣布脱离清政府独立。这一现象说明？ 参考答案：D。解析：各省迅速响应，说明清朝已陷入孤立。当时各省独立后并未形成统一政权。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('HISTORY_HIGH-0691','cnh_h023','「辛亥革命」典型题（challenge）：武昌起义后短短两个月内，十几个省宣布脱离清政府独立。这一现象说明？ 参考答案：D。解析：各省迅速响应，说明清朝已陷入孤立。当时各省独立后并未形成统一政权。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('HISTORY_HIGH-0692','cnh_h023','「辛亥革命」课标要求（中国近代史）：了解辛亥革命、新文化运动与五四运动、中国共产党成立、国民革命、土地革命、抗日战争和人民解放战争的主要历程，认识中国共产党领导中国人民取得民族独立与人民解放的历史意义。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('HISTORY_HIGH-0693','cnh_h024','「北洋军阀统治时期的政治、经济与文化」典型题（basic）：1915年陈独秀创办《青年杂志》，后改名为？ 参考答案：B。解析：《新青年》是新文化运动的主要阵地。《民报》是同盟会机关报。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('HISTORY_HIGH-0694','cnh_h024','「北洋军阀统治时期的政治、经济与文化」典型题（standard）：民国初年，民族工业出现“短暂春天”的原因之一是？ 参考答案：D。解析：一战期间欧洲列强忙于战争，对华经济压力减小，加之实业救国热潮，民族工业获得发展。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -31663,8 +33052,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('HISTORY_HIGH-1070','cnh_h118','「现代战争与不同文化的碰撞和交流」典型题（standard）：二战期间不少欧洲科学家流亡美国，对战后的影响是？ 参考答案：B。解析：人才流入使美国科技实力大为增强。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('HISTORY_HIGH-1071','cnh_h118','「现代战争与不同文化的碰撞和交流」典型题（challenge）：材料：二战后各国成立国际组织，通过教科文组织推动教育与文化合作，并制定保护文化财产的国际公约。这反映了？ 参考答案：C。解析：两次大战的破坏促使国际社会寻求以文化合作增进理解、维护和平。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('HISTORY_HIGH-1072','cnh_h118','「现代战争与不同文化的碰撞和交流」课标要求（文化交流与传播）：了解古代、近代和现代战争中不同文化的碰撞、扩张与交流，认识战争对文化发展变化的复杂影响。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
-('HISTORY_HIGH-1073','cnh_h119','「文化传承的多种载体及其发展」典型题（basic）：东汉时改进造纸术、使纸张逐渐得到推广的是？ 参考答案：A。解析：蔡伦改进造纸术，纸张成为方便廉价的书写材料。毕昇发明泥活字印刷术，古登堡是德国人，改进了金属活字印刷。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('HISTORY_HIGH-1073','cnh_h119','「文化传承的多种载体及其发展」典型题（basic）：东汉时改进造纸术、使纸张逐渐得到推广的是？ 参考答案：A。解析：蔡伦改进造纸术，纸张成为方便廉价的书写材料。毕昇发明泥活字印刷术，古登堡是德国人，改进了金属活字印刷。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('HISTORY_HIGH-1074','cnh_h119','「文化传承的多种载体及其发展」典型题（standard）：与口耳相传相比，书籍作为文化载体的突出优势是？ 参考答案：C。解析：文字记录使文化成果可以长久保存并传播到远方。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('HISTORY_HIGH-1075','cnh_h119','「文化传承的多种载体及其发展」典型题（challenge）：材料：从甲骨、竹简到纸张，再到雕版和活字印刷，书写与复制的成本不断下降，知识更容易传播。这一演变说明？ 参考答案：D。解析：载体越轻便廉价，文化越容易传播，更多人能够接触知识。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('HISTORY_HIGH-1076','cnh_h119','「文化传承的多种载体及其发展」课标要求（文化交流与传播）：了解文化传承的多种载体及其发展，认识文化遗产是全人类共同的财富以及保护文化遗产的意义。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
@@ -31782,7 +33170,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('HISTORY_JUNIOR-0108','cnh_j022','隋朝统一与灭亡属于中国古代史模块，位于「七年级下册 第1单元 隋唐时期：繁荣与开放的时代」。学习前建议先掌握：从考古发现看中华文明的起源与形成、北朝政治和北方民族大交融；再进入隋朝统一与灭亡的典型题型。','context','history_junior'),
 ('HISTORY_JUNIOR-0109','cnh_j022','隋朝统一与灭亡的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实','method','history_junior'),
 ('HISTORY_JUNIOR-0110','cnh_j022','隋朝统一与灭亡的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。','pitfall','history_junior'),
-('HISTORY_JUNIOR-0111','cnh_j023','唐朝建立与“贞观之治”：知道唐朝建立和贞观之治。','definition','history_junior'),
+('HISTORY_JUNIOR-0111','cnh_j023','唐朝建立与“贞观之治”：知道唐朝建立和贞观之治。','definition','history_junior');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('HISTORY_JUNIOR-0112','cnh_j023','唐朝建立与“贞观之治”的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实','criteria','history_junior'),
 ('HISTORY_JUNIOR-0113','cnh_j023','唐朝建立与“贞观之治”属于中国古代史模块，位于「七年级下册 第1单元 隋唐时期：繁荣与开放的时代」。学习前建议先掌握：隋朝统一与灭亡；再进入唐朝建立与“贞观之治”的典型题型。','context','history_junior'),
 ('HISTORY_JUNIOR-0114','cnh_j023','唐朝建立与“贞观之治”的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实','method','history_junior'),
@@ -32164,8 +33553,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('HISTORY_JUNIOR-0490','cnh_j098','拜占庭帝国的易错点自检：对照掌握标准逐条核对——能说出本课的文明、人物或制度；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。','pitfall','history_junior'),
 ('HISTORY_JUNIOR-0491','cnh_j099','封建时代的日本：知道大化改新和幕府统治。','definition','history_junior'),
 ('HISTORY_JUNIOR-0492','cnh_j099','封建时代的日本的掌握标准：能说出本课的文明、人物或制度；能判断与教材表述相符的史实','criteria','history_junior'),
-('HISTORY_JUNIOR-0493','cnh_j099','封建时代的日本属于世界古代史模块，位于「九年级上册 第4单元 中古时期的亚洲、非洲和美洲」。学习前建议先掌握：拜占庭帝国、唐朝建立与“贞观之治”；再进入封建时代的日本的典型题型。','context','history_junior');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('HISTORY_JUNIOR-0493','cnh_j099','封建时代的日本属于世界古代史模块，位于「九年级上册 第4单元 中古时期的亚洲、非洲和美洲」。学习前建议先掌握：拜占庭帝国、唐朝建立与“贞观之治”；再进入封建时代的日本的典型题型。','context','history_junior'),
 ('HISTORY_JUNIOR-0494','cnh_j099','封建时代的日本的掌握路径：1. 能说出本课的文明、人物或制度；2. 能判断与教材表述相符的史实','method','history_junior'),
 ('HISTORY_JUNIOR-0495','cnh_j099','封建时代的日本的易错点自检：对照掌握标准逐条核对——能说出本课的文明、人物或制度；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。','pitfall','history_junior'),
 ('HISTORY_JUNIOR-0496','cnh_j100','阿拉伯帝国：知道伊斯兰教的创立和阿拉伯帝国的扩张。','definition','history_junior'),
@@ -32283,7 +33671,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('HISTORY_JUNIOR-0608','cnh_j122','苏联的社会主义建设属于世界现代史模块，位于「九年级下册 第3单元 第一次世界大战和战后初期的世界」。学习前建议先掌握：《凡尔赛条约》和《九国公约》、列宁与十月革命；再进入苏联的社会主义建设的典型题型。','context','history_junior'),
 ('HISTORY_JUNIOR-0609','cnh_j122','苏联的社会主义建设的掌握路径：1. 能说出本课的关键年代、组织或事件；2. 能判断与教材表述相符的史实','method','history_junior'),
 ('HISTORY_JUNIOR-0610','cnh_j122','苏联的社会主义建设的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、组织或事件；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。','pitfall','history_junior'),
-('HISTORY_JUNIOR-0611','cnh_j123','亚非拉民族民主运动的高涨：知道甘地的非暴力不合作和这一时期的民族运动。','definition','history_junior'),
+('HISTORY_JUNIOR-0611','cnh_j123','亚非拉民族民主运动的高涨：知道甘地的非暴力不合作和这一时期的民族运动。','definition','history_junior');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('HISTORY_JUNIOR-0612','cnh_j123','亚非拉民族民主运动的高涨的掌握标准：能说出本课的关键年代、组织或事件；能判断与教材表述相符的史实','criteria','history_junior'),
 ('HISTORY_JUNIOR-0613','cnh_j123','亚非拉民族民主运动的高涨属于世界现代史模块，位于「九年级下册 第3单元 第一次世界大战和战后初期的世界」。学习前建议先掌握：苏联的社会主义建设、《凡尔赛条约》和《九国公约》；再进入亚非拉民族民主运动的高涨的典型题型。','context','history_junior'),
 ('HISTORY_JUNIOR-0614','cnh_j123','亚非拉民族民主运动的高涨的掌握路径：1. 能说出本课的关键年代、组织或事件；2. 能判断与教材表述相符的史实','method','history_junior'),
@@ -32665,8 +34054,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('HISTORY_JUNIOR-0990','cnh_j080','「开始全面建设小康社会」课标要求（中国现代史）：知道十一届三中全会、改革开放的进程和社会主义初级阶段基本路线。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('HISTORY_JUNIOR-0991','cnh_j081','「夺取全面建设小康社会新胜利」典型题（basic）：2007年中共十七大把什么写入党章？ 参考答案：C。解析：科学发展观被确立为党的指导思想之一。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('HISTORY_JUNIOR-0992','cnh_j081','「夺取全面建设小康社会新胜利」典型题（standard）：2006年全线通车的铁路是？ 参考答案：A。解析：青藏铁路克服高寒缺氧等困难，贯通青海与西藏。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('HISTORY_JUNIOR-0993','cnh_j081','「夺取全面建设小康社会新胜利」典型题（challenge）：2008年北京举办的国际体育盛会是？ 参考答案：B。解析：2008年北京奥运会成功举办。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('HISTORY_JUNIOR-0993','cnh_j081','「夺取全面建设小康社会新胜利」典型题（challenge）：2008年北京举办的国际体育盛会是？ 参考答案：B。解析：2008年北京奥运会成功举办。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('HISTORY_JUNIOR-0994','cnh_j081','「夺取全面建设小康社会新胜利」课标要求（中国现代史）：知道十一届三中全会、改革开放的进程和社会主义初级阶段基本路线。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('HISTORY_JUNIOR-0995','cnh_j082','「推进国防军队建设和外交工作」典型题（basic）：2008年12月起，中国海军在哪一海域护航？ 参考答案：D。解析：海军舰艇编队赴亚丁湾、索马里海域执行护航任务。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('HISTORY_JUNIOR-0996','cnh_j082','「推进国防军队建设和外交工作」典型题（standard）：中国在联合国维和行动中的角色是？ 参考答案：B。解析：中国是联合国维和行动的重要出兵国。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -32784,7 +34172,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('HISTORY_JUNIOR-1108','cnh_j110','「第一国际和巴黎公社」典型题（standard）：巴黎公社的性质是？ 参考答案：B。解析：公社仅存在72天，5月被镇压。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('HISTORY_JUNIOR-1109','cnh_j110','「第一国际和巴黎公社」典型题（challenge）：巴黎公社失败的直接原因是？ 参考答案：C。解析：5月下旬流血周之后，公社失败。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('HISTORY_JUNIOR-1110','cnh_j110','「第一国际和巴黎公社」课标要求（世界近代史）：知道文艺复兴、新航路开辟、早期殖民掠夺，以及英、美、法资产阶级革命和第一次工业革命、马克思主义诞生的基本史实。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
-('HISTORY_JUNIOR-1111','cnh_j111','「唱响“国际歌”」典型题（basic）：《国际歌》的词作者是？ 参考答案：A。解析：鲍狄埃是巴黎公社委员，在公社失败后写下歌词。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('HISTORY_JUNIOR-1111','cnh_j111','「唱响“国际歌”」典型题（basic）：《国际歌》的词作者是？ 参考答案：A。解析：鲍狄埃是巴黎公社委员，在公社失败后写下歌词。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('HISTORY_JUNIOR-1112','cnh_j111','「唱响“国际歌”」典型题（standard）：《国际歌》直接关联的历史事件是？ 参考答案：C。解析：歌词表达了公社战士的理想。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('HISTORY_JUNIOR-1113','cnh_j111','「唱响“国际歌”」典型题（challenge）：活动课唱响《国际歌》，应当先弄清？ 参考答案：D。解析：把歌曲放回1871年巴黎公社的历史中，才能理解歌词。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('HISTORY_JUNIOR-1114','cnh_j111','「唱响“国际歌”」课标要求（世界近代史）：知道文艺复兴、新航路开辟、早期殖民掠夺，以及英、美、法资产阶级革命和第一次工业革命、马克思主义诞生的基本史实。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
@@ -33166,8 +34555,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_HIGH-0284','cnm_h057','弧度制的掌握路径：1. 能说出弧度的定义；2. 知道 π 弧度等于 180°','method','math_high'),
 ('MATH_HIGH-0285','cnm_h057','弧度制的易错点自检：对照掌握标准逐条核对——能说出弧度的定义；知道 π 弧度等于 180°。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_high'),
 ('MATH_HIGH-0286','cnm_h058','角度与弧度的换算：会把特殊角在角度和弧度之间换算。','definition','math_high'),
-('MATH_HIGH-0287','cnm_h058','角度与弧度的换算的掌握标准：能把 π 的简单倍数写成角度；能把 30°、45°、60°、90° 写成弧度的系数','criteria','math_high');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MATH_HIGH-0287','cnm_h058','角度与弧度的换算的掌握标准：能把 π 的简单倍数写成角度；能把 30°、45°、60°、90° 写成弧度的系数','criteria','math_high'),
 ('MATH_HIGH-0288','cnm_h058','角度与弧度的换算属于数与代数模块，位于「高一 第五章 三角函数 5.1」。学习前建议先掌握：弧度制；再进入角度与弧度的换算的典型题型。','context','math_high'),
 ('MATH_HIGH-0289','cnm_h058','角度与弧度的换算的掌握路径：1. 能把 π 的简单倍数写成角度；2. 能把 30°、45°、60°、90° 写成弧度的系数','method','math_high'),
 ('MATH_HIGH-0290','cnm_h058','角度与弧度的换算的易错点自检：对照掌握标准逐条核对——能把 π 的简单倍数写成角度；能把 30°、45°、60°、90° 写成弧度的系数。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_high'),
@@ -33285,7 +34673,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_HIGH-0402','cnm_h081','向量加法的掌握标准：能计算两个坐标向量的和；能说出加法满足交换律','criteria','math_high'),
 ('MATH_HIGH-0403','cnm_h081','向量加法属于图形与几何模块，位于「高二 第六章 平面向量及其应用 6.2」。学习前建议先掌握：相等向量与共线向量；再进入向量加法的典型题型。','context','math_high'),
 ('MATH_HIGH-0404','cnm_h081','向量加法的掌握路径：1. 能计算两个坐标向量的和；2. 能说出加法满足交换律','method','math_high'),
-('MATH_HIGH-0405','cnm_h081','向量加法的易错点自检：对照掌握标准逐条核对——能计算两个坐标向量的和；能说出加法满足交换律。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_high'),
+('MATH_HIGH-0405','cnm_h081','向量加法的易错点自检：对照掌握标准逐条核对——能计算两个坐标向量的和；能说出加法满足交换律。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_high');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MATH_HIGH-0406','cnm_h082','向量减法：知道 a−b=a+(−b)，会在坐标下做减法。','definition','math_high'),
 ('MATH_HIGH-0407','cnm_h082','向量减法的掌握标准：能计算坐标向量的差；能说出减去一个向量等于加上它的相反向量','criteria','math_high'),
 ('MATH_HIGH-0408','cnm_h082','向量减法属于图形与几何模块，位于「高二 第六章 平面向量及其应用 6.2」。学习前建议先掌握：向量加法；再进入向量减法的典型题型。','context','math_high'),
@@ -33667,8 +35056,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_HIGH-0784','cnm_h157','用向量判断线面平行的掌握路径：1. 能用方向向量和法向量的数量积判断线面平行；2. 能区分平行和直线在平面内','method','math_high'),
 ('MATH_HIGH-0785','cnm_h157','用向量判断线面平行的易错点自检：对照掌握标准逐条核对——能用方向向量和法向量的数量积判断线面平行；能区分平行和直线在平面内。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_high'),
 ('MATH_HIGH-0786','cnm_h158','用向量判断面面平行：两个平面的法向量共线时，这两个平面平行或重合。','definition','math_high'),
-('MATH_HIGH-0787','cnm_h158','用向量判断面面平行的掌握标准：能用法向量是否共线判断面面平行；知道法向量共线还要排除两个平面重合','criteria','math_high');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MATH_HIGH-0787','cnm_h158','用向量判断面面平行的掌握标准：能用法向量是否共线判断面面平行；知道法向量共线还要排除两个平面重合','criteria','math_high'),
 ('MATH_HIGH-0788','cnm_h158','用向量判断面面平行属于图形与几何模块，位于「选必一 第一章 空间向量与立体几何 1.4」。学习前建议先掌握：平面的法向量、平面与平面平行的判定；再进入用向量判断面面平行的典型题型。','context','math_high'),
 ('MATH_HIGH-0789','cnm_h158','用向量判断面面平行的掌握路径：1. 能用法向量是否共线判断面面平行；2. 知道法向量共线还要排除两个平面重合','method','math_high'),
 ('MATH_HIGH-0790','cnm_h158','用向量判断面面平行的易错点自检：对照掌握标准逐条核对——能用法向量是否共线判断面面平行；知道法向量共线还要排除两个平面重合。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_high'),
@@ -33786,7 +35174,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_HIGH-0902','cnm_h181','圆与圆的位置关系的掌握标准：能计算圆心距；能用圆心距和半径判断位置关系','criteria','math_high'),
 ('MATH_HIGH-0903','cnm_h181','圆与圆的位置关系属于图形与几何模块，位于「选必一 第二章 直线和圆的方程 2.5」。学习前建议先掌握：圆的标准方程；再进入圆与圆的位置关系的典型题型。','context','math_high'),
 ('MATH_HIGH-0904','cnm_h181','圆与圆的位置关系的掌握路径：1. 能计算圆心距；2. 能用圆心距和半径判断位置关系','method','math_high'),
-('MATH_HIGH-0905','cnm_h181','圆与圆的位置关系的易错点自检：对照掌握标准逐条核对——能计算圆心距；能用圆心距和半径判断位置关系。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_high'),
+('MATH_HIGH-0905','cnm_h181','圆与圆的位置关系的易错点自检：对照掌握标准逐条核对——能计算圆心距；能用圆心距和半径判断位置关系。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_high');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MATH_HIGH-0906','cnm_h182','直线与圆的简单应用：航线、管道是否与圆形区域相交，可以化成直线与圆的位置关系。','definition','math_high'),
 ('MATH_HIGH-0907','cnm_h182','直线与圆的简单应用的掌握标准：能把圆形区域写成圆的方程；能用距离与半径比较得出结论','criteria','math_high'),
 ('MATH_HIGH-0908','cnm_h182','直线与圆的简单应用属于图形与几何模块，位于「选必一 第二章 直线和圆的方程 2.5」。学习前建议先掌握：直线与圆的位置关系、直线被圆截得的弦；再进入直线与圆的简单应用的典型题型。','context','math_high'),
@@ -34168,8 +35557,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_HIGH-1284','cnm_h257','超几何分布的掌握路径：1. 能计算不放回抽取的一个概率；2. 能区分超几何分布和有放回的二项分布','method','math_high'),
 ('MATH_HIGH-1285','cnm_h257','超几何分布的易错点自检：对照掌握标准逐条核对——能计算不放回抽取的一个概率；能区分超几何分布和有放回的二项分布。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_high'),
 ('MATH_HIGH-1286','cnm_h258','超几何分布的均值：不放回抽取 n 件时，抽到的指定类件数的均值是 nK/N。','definition','math_high'),
-('MATH_HIGH-1287','cnm_h258','超几何分布的均值的掌握标准：能计算超几何分布的均值；能说出公式里 N、K、n 的含义','criteria','math_high');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MATH_HIGH-1287','cnm_h258','超几何分布的均值的掌握标准：能计算超几何分布的均值；能说出公式里 N、K、n 的含义','criteria','math_high'),
 ('MATH_HIGH-1288','cnm_h258','超几何分布的均值属于统计与概率模块，位于「选必三 第七章 随机变量及其分布 7.4」。学习前建议先掌握：超几何分布、离散型随机变量的均值；再进入超几何分布的均值的典型题型。','context','math_high'),
 ('MATH_HIGH-1289','cnm_h258','超几何分布的均值的掌握路径：1. 能计算超几何分布的均值；2. 能说出公式里 N、K、n 的含义','method','math_high'),
 ('MATH_HIGH-1290','cnm_h258','超几何分布的均值的易错点自检：对照掌握标准逐条核对——能计算超几何分布的均值；能说出公式里 N、K、n 的含义。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_high'),
@@ -34287,7 +35675,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_HIGH-1402','cnm_h012','「充分条件与必要条件」典型题（standard）：「x=1」是「x²=1」的什么条件？ 参考答案：A。解析：x=1 能推出 x²=1；但 x²=1 时 x 还可能是 −1，所以不是必要。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_HIGH-1403','cnm_h012','「充分条件与必要条件」课标要求（数与代数）：理解充分条件、必要条件、充要条件的意义，能判断两个命题之间的推出关系。（公开转述，待核）','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_HIGH-1404','cnm_h013','「充要条件」典型题（basic）：对实数 x，「x²=4」是「x=2 或 x=−2」的什么条件？ 参考答案：C。解析：两边互相推出：平方等于 4 正好就是这两个实数。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('MATH_HIGH-1405','cnm_h013','「充要条件」典型题（standard）：若 p 是 q 的充要条件，则「p 推出 q」记 1、「q 推出 p」也记 1。两件都成立时，把两个数相加得多少？ 参考答案：2。解析：充要表示两个方向都能推出，1+1=2。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('MATH_HIGH-1405','cnm_h013','「充要条件」典型题（standard）：若 p 是 q 的充要条件，则「p 推出 q」记 1、「q 推出 p」也记 1。两件都成立时，把两个数相加得多少？ 参考答案：2。解析：充要表示两个方向都能推出，1+1=2。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MATH_HIGH-1406','cnm_h013','「充要条件」典型题（standard）：「x>1」是「x≥1」的什么条件？ 参考答案：B。解析：x>1 能推出 x≥1；x≥1 还包括 x=1，推不出 x>1。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_HIGH-1407','cnm_h013','「充要条件」课标要求（数与代数）：理解充分条件、必要条件、充要条件的意义，能判断两个命题之间的推出关系。（公开转述，待核）','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_HIGH-1408','cnm_h014','「全称量词与存在量词」典型题（basic）：命题「所有实数的平方都大于或等于 0」的量词是？ 参考答案：D。解析：「所有」是全称量词。这个命题是真命题。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -34669,8 +36058,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_HIGH-1784','cnm_h108','「斜二测画法」典型题（basic）：水平放置的图形中，平行于横轴的线段长 6。直观图上这条线段画成多长？ 参考答案：6。解析：平行于横轴的线段长度不变。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_HIGH-1785','cnm_h108','「斜二测画法」典型题（standard）：原图形里平行于纵轴的线段在直观图上长 3。它原来的长度是多少？ 参考答案：6。解析：画出来是一半，原来是 6。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_HIGH-1786','cnm_h108','「斜二测画法」典型题（standard）：斜二测画法中，横轴与纵轴的夹角通常画成？ 参考答案：A。解析：直观图里原来垂直的两条轴不再画成直角，常用 45°。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('MATH_HIGH-1787','cnm_h108','「斜二测画法」课标要求（图形与几何）：认识柱、锥、台、球及简单组合体，会用斜二测画法画水平放置的平面图形的直观图。（公开转述，待核）','curriculum','国家课程标准原文（cn-math-taxonomy 整理）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MATH_HIGH-1787','cnm_h108','「斜二测画法」课标要求（图形与几何）：认识柱、锥、台、球及简单组合体，会用斜二测画法画水平放置的平面图形的直观图。（公开转述，待核）','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_HIGH-1788','cnm_h109','「水平放置的平面图形直观图」典型题（basic）：正方形边长为 4，放在水平面上，一条边平行于横轴。这条边在直观图上的长度是多少？ 参考答案：4。解析：平行于横轴，长度仍是 4。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_HIGH-1789','cnm_h109','「水平放置的平面图形直观图」典型题（standard）：原来互相平行的线段，在斜二测直观图中？ 参考答案：A。解析：斜二测保持平行关系，但纵方向的长度减半。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_HIGH-1790','cnm_h109','「水平放置的平面图形直观图」典型题（standard）：直观图上两条都平行于横轴的线段，原来长 5 和 5。它们在直观图上的长度之和是多少？ 参考答案：10。解析：两条长度都不变，和是 10。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -34788,7 +36176,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_HIGH-1902','cnm_h137','「古典概型」典型题（standard）：古典概型要求样本点？ 参考答案：B。解析：不等可能时不能用「个数除以个数」。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_HIGH-1903','cnm_h137','「古典概型」课标要求（统计与概率）：理解古典概型，掌握概率的基本性质，会用互斥事件的加法公式。（公开转述，待核）','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_HIGH-1904','cnm_h138','「概率的加法」典型题（basic）：A、B 互斥，P(A)=1/4，P(B)=1/5。P(A∪B) 是多少？ 参考答案：9/20。解析：互斥时概率相加，1/4+1/5=9/20。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('MATH_HIGH-1905','cnm_h138','「概率的加法」典型题（standard）：对立事件的概率是 1/5。原事件的概率是多少？ 参考答案：4/5。解析：对立事件概率之和为 1，原事件是 4/5。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('MATH_HIGH-1905','cnm_h138','「概率的加法」典型题（standard）：对立事件的概率是 1/5。原事件的概率是多少？ 参考答案：4/5。解析：对立事件概率之和为 1，原事件是 4/5。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MATH_HIGH-1906','cnm_h138','「概率的加法」典型题（standard）：互斥事件的概率可以直接相加，因为？ 参考答案：C。解析：互斥和独立不是一回事。这里用的是交集为空。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_HIGH-1907','cnm_h138','「概率的加法」课标要求（统计与概率）：理解古典概型，掌握概率的基本性质，会用互斥事件的加法公式。（公开转述，待核）','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_HIGH-1908','cnm_h139','「互斥与对立」典型题（basic）：对立一定互斥吗？ 参考答案：A。解析：对立事件不能同时发生，所以互斥，并且还要盖住整个样本空间。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -35170,8 +36559,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_HIGH-2284','cnm_h233','「排列的概念」典型题（basic）：下面哪一项是排列？ 参考答案：C。解析：排列要排成顺序。只分组、不计顺序，是组合。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_HIGH-2285','cnm_h233','「排列的概念」典型题（standard）：字母 A、B、C 都不相同，把它们全部排成一列。有多少种排法？ 参考答案：6。解析：3×2×1=6。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_HIGH-2286','cnm_h233','「排列的概念」典型题（standard）：两个排列相同，需要满足什么？ 参考答案：B。解析：排列既看元素，也看每个位置上是谁。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('MATH_HIGH-2287','cnm_h233','「排列的概念」课标要求（统计与概率）：理解排列、组合的概念，能用计数原理推导排列数、组合数公式，并解决简单问题。（公开转述，待核）','curriculum','国家课程标准原文（cn-math-taxonomy 整理）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MATH_HIGH-2287','cnm_h233','「排列的概念」课标要求（统计与概率）：理解排列、组合的概念，能用计数原理推导排列数、组合数公式，并解决简单问题。（公开转述，待核）','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_HIGH-2288','cnm_h234','「排列数公式」典型题（basic）：A(6,2) 等于多少？ 参考答案：30。解析：6×5=30。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_HIGH-2289','cnm_h234','「排列数公式」典型题（standard）：A(4,4) 等于多少？ 参考答案：24。解析：4 个元素全排列：4×3×2×1=24。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_HIGH-2290','cnm_h234','「排列数公式」典型题（standard）：A(n,k) 的一种写法是什么？ 参考答案：C。解析：A(n,k)=n!/(n−k)!，其中 k 不能大于 n。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -35289,7 +36677,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_HIGH-2402','cnm_h262','「样本相关系数」典型题（standard）：r 等于 0 说明什么？ 参考答案：C。解析：r=0 只否定线性关系，不能由此推出没有任何别的关系。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_HIGH-2403','cnm_h262','「样本相关系数」课标要求（统计与概率）：结合实例了解样本相关系数的统计含义，会比较多组成对数据的相关性强弱。（公开转述，待核）','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_HIGH-2404','cnm_h263','「比较相关性的强弱」典型题（basic）：两个样本相关系数是 −3/5 和 1/5。表示线性相关更强的那个绝对值是多少？ 参考答案：3/5。解析：|−3/5|=3/5，大于 1/5。负号只说明方向相反。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('MATH_HIGH-2405','cnm_h263','「比较相关性的强弱」典型题（standard）：r=0.8 和 r=−0.8 的线性相关强弱是否相同？ 参考答案：C。解析：符号表示正负相关，绝对值才表示强弱。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('MATH_HIGH-2405','cnm_h263','「比较相关性的强弱」典型题（standard）：r=0.8 和 r=−0.8 的线性相关强弱是否相同？ 参考答案：C。解析：符号表示正负相关，绝对值才表示强弱。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MATH_HIGH-2406','cnm_h263','「比较相关性的强弱」典型题（standard）：|−4/5| 等于多少？ 参考答案：4/5。解析：绝对值是 4/5。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_HIGH-2407','cnm_h263','「比较相关性的强弱」课标要求（统计与概率）：结合实例了解样本相关系数的统计含义，会比较多组成对数据的相关性强弱。（公开转述，待核）','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_HIGH-2408','cnm_h264','「一元线性回归模型」典型题（basic）：一元线性回归模型的基本形式是什么？ 参考答案：B。解析：观测点在直线附近波动，波动用随机误差表示。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -35671,8 +37060,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_JUNIOR-0345','cnm_069','平行线的性质的易错点自检：对照掌握标准逐条核对——能说出三条性质；能用性质求角的度数。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_junior'),
 ('MATH_JUNIOR-0346','cnm_070','平行线判定与性质的综合应用：综合运用判定与性质完成说理，处理含拐点的折线（如“猪蹄”“铅笔”模型）中的角度问题。','definition','math_junior'),
 ('MATH_JUNIOR-0347','cnm_070','平行线判定与性质的综合应用的掌握标准：能区分何时用判定、何时用性质；能添加平行线辅助线','criteria','math_junior'),
-('MATH_JUNIOR-0348','cnm_070','平行线判定与性质的综合应用属于图形与几何模块，位于「七下 第七章 相交线与平行线 7.2.3」。学习前建议先掌握：平行线的判定、平行线的性质；再进入平行线判定与性质的综合应用的典型题型。','context','math_junior');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MATH_JUNIOR-0348','cnm_070','平行线判定与性质的综合应用属于图形与几何模块，位于「七下 第七章 相交线与平行线 7.2.3」。学习前建议先掌握：平行线的判定、平行线的性质；再进入平行线判定与性质的综合应用的典型题型。','context','math_junior'),
 ('MATH_JUNIOR-0349','cnm_070','平行线判定与性质的综合应用的掌握路径：1. 能区分何时用判定、何时用性质；2. 能添加平行线辅助线','method','math_junior'),
 ('MATH_JUNIOR-0350','cnm_070','平行线判定与性质的综合应用的易错点自检：对照掌握标准逐条核对——能区分何时用判定、何时用性质；能添加平行线辅助线。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_junior'),
 ('MATH_JUNIOR-0351','cnm_071','定义、命题与定理：认识定义、命题（条件与结论）、真命题与假命题、公理、定理和证明。','definition','math_junior'),
@@ -35790,7 +37178,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_JUNIOR-0463','cnm_093','三元一次方程组属于数与代数模块，位于「七下 第十章 二元一次方程组 10.4」。学习前建议先掌握：代入消元法、加减消元法；再进入三元一次方程组的典型题型。','context','math_junior'),
 ('MATH_JUNIOR-0464','cnm_093','三元一次方程组的掌握路径：1. 能选择消元顺序；2. 能正确求解简单三元方程组','method','math_junior'),
 ('MATH_JUNIOR-0465','cnm_093','三元一次方程组的易错点自检：对照掌握标准逐条核对——能选择消元顺序；能正确求解简单三元方程组。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_junior'),
-('MATH_JUNIOR-0466','cnm_094','不等式及其解集：用不等号表示大小关系的式子叫不等式，使不等式成立的未知数的值叫解，所有解的集合叫解集。','definition','math_junior'),
+('MATH_JUNIOR-0466','cnm_094','不等式及其解集：用不等号表示大小关系的式子叫不等式，使不等式成立的未知数的值叫解，所有解的集合叫解集。','definition','math_junior');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MATH_JUNIOR-0467','cnm_094','不等式及其解集的掌握标准：能用不等式表示不等关系；能区分解与解集','criteria','math_junior'),
 ('MATH_JUNIOR-0468','cnm_094','不等式及其解集属于数与代数模块，位于「七下 第十一章 不等式与不等式组 11.1.1」。学习前建议先掌握：有理数的大小比较、方程与方程的解；再进入不等式及其解集的典型题型。','context','math_junior'),
 ('MATH_JUNIOR-0469','cnm_094','不等式及其解集的掌握路径：1. 能用不等式表示不等关系；2. 能区分解与解集','method','math_junior'),
@@ -36172,8 +37561,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_JUNIOR-0845','cnm_159','分式的通分的易错点自检：对照掌握标准逐条核对——能找最简公分母；能完成通分。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_junior'),
 ('MATH_JUNIOR-0846','cnm_160','分式的乘除：分式相乘分子乘分子、分母乘分母；除以分式等于乘它的倒数，乘除后要约分。','definition','math_junior'),
 ('MATH_JUNIOR-0847','cnm_160','分式的乘除的掌握标准：能完成分式乘除；结果化为最简','criteria','math_junior'),
-('MATH_JUNIOR-0848','cnm_160','分式的乘除属于数与代数模块，位于「八上 第十八章 分式 18.2」。学习前建议先掌握：分式的约分与最简分式、综合运用因式分解；再进入分式的乘除的典型题型。','context','math_junior');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MATH_JUNIOR-0848','cnm_160','分式的乘除属于数与代数模块，位于「八上 第十八章 分式 18.2」。学习前建议先掌握：分式的约分与最简分式、综合运用因式分解；再进入分式的乘除的典型题型。','context','math_junior'),
 ('MATH_JUNIOR-0849','cnm_160','分式的乘除的掌握路径：1. 能完成分式乘除；2. 结果化为最简','method','math_junior'),
 ('MATH_JUNIOR-0850','cnm_160','分式的乘除的易错点自检：对照掌握标准逐条核对——能完成分式乘除；结果化为最简。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_junior'),
 ('MATH_JUNIOR-0851','cnm_161','分式的加减：同分母分式相加减分母不变，异分母先通分；结果化为最简。','definition','math_junior'),
@@ -36291,7 +37679,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_JUNIOR-0963','cnm_183','平行四边形的性质属于图形与几何模块，位于「八下 第二十一章 四边形 21.2」。学习前建议先掌握：多边形及其对角线、综合运用全等判定与规范书写；再进入平行四边形的性质的典型题型。','context','math_junior'),
 ('MATH_JUNIOR-0964','cnm_183','平行四边形的性质的掌握路径：1. 能叙述并证明性质；2. 能用性质求边角','method','math_junior'),
 ('MATH_JUNIOR-0965','cnm_183','平行四边形的性质的易错点自检：对照掌握标准逐条核对——能叙述并证明性质；能用性质求边角。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_junior'),
-('MATH_JUNIOR-0966','cnm_184','平行四边形的判定：两组对边分别平行（相等）、一组对边平行且相等、对角线互相平分、两组对角分别相等的四边形是平行四边形。','definition','math_junior'),
+('MATH_JUNIOR-0966','cnm_184','平行四边形的判定：两组对边分别平行（相等）、一组对边平行且相等、对角线互相平分、两组对角分别相等的四边形是平行四边形。','definition','math_junior');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MATH_JUNIOR-0967','cnm_184','平行四边形的判定的掌握标准：能叙述各判定；能选择合适的判定证明','criteria','math_junior'),
 ('MATH_JUNIOR-0968','cnm_184','平行四边形的判定属于图形与几何模块，位于「八下 第二十一章 四边形 21.2」。学习前建议先掌握：平行四边形的性质、平行线的判定；再进入平行四边形的判定的典型题型。','context','math_junior'),
 ('MATH_JUNIOR-0969','cnm_184','平行四边形的判定的掌握路径：1. 能叙述各判定；2. 能选择合适的判定证明','method','math_junior'),
@@ -36673,8 +38062,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_JUNIOR-1345','cnm_254','直径所对的圆周角的易错点自检：对照掌握标准逐条核对——能叙述并应用；能判断何时构造直径。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_junior'),
 ('MATH_JUNIOR-1346','cnm_255','圆内接四边形：圆内接四边形的对角互补，外角等于内对角。','definition','math_junior'),
 ('MATH_JUNIOR-1347','cnm_255','圆内接四边形的掌握标准：能叙述性质；能求角','criteria','math_junior'),
-('MATH_JUNIOR-1348','cnm_255','圆内接四边形属于图形与几何模块，位于「九上 第二十九章 圆 29.2」。学习前建议先掌握：圆周角定理、多边形的内角和；再进入圆内接四边形的典型题型。','context','math_junior');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MATH_JUNIOR-1348','cnm_255','圆内接四边形属于图形与几何模块，位于「九上 第二十九章 圆 29.2」。学习前建议先掌握：圆周角定理、多边形的内角和；再进入圆内接四边形的典型题型。','context','math_junior'),
 ('MATH_JUNIOR-1349','cnm_255','圆内接四边形的掌握路径：1. 能叙述性质；2. 能求角','method','math_junior'),
 ('MATH_JUNIOR-1350','cnm_255','圆内接四边形的易错点自检：对照掌握标准逐条核对——能叙述性质；能求角。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_junior'),
 ('MATH_JUNIOR-1351','cnm_256','弧长：圆心角为 n° 半径为 r 的弧长 l=nπr/180。','definition','math_junior'),
@@ -36792,7 +38180,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_JUNIOR-1463','cnm_278','解直角三角形属于图形与几何模块，位于「九下 第三十二章 锐角三角函数」。学习前建议先掌握：特殊角的三角函数值与计算；再进入解直角三角形的典型题型。','context','math_junior'),
 ('MATH_JUNIOR-1464','cnm_278','解直角三角形的掌握路径：1. 能选用恰当的三角函数；2. 能完整求出所有元素','method','math_junior'),
 ('MATH_JUNIOR-1465','cnm_278','解直角三角形的易错点自检：对照掌握标准逐条核对——能选用恰当的三角函数；能完整求出所有元素。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_junior'),
-('MATH_JUNIOR-1466','cnm_279','仰角、俯角与方向角问题：把仰角、俯角、方向角问题转化为直角三角形求解。','definition','math_junior'),
+('MATH_JUNIOR-1466','cnm_279','仰角、俯角与方向角问题：把仰角、俯角、方向角问题转化为直角三角形求解。','definition','math_junior');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MATH_JUNIOR-1467','cnm_279','仰角、俯角与方向角问题的掌握标准：能画图标注仰角俯角；能构造直角三角形求高度或距离','criteria','math_junior'),
 ('MATH_JUNIOR-1468','cnm_279','仰角、俯角与方向角问题属于图形与几何模块，位于「九下 第三十二章 锐角三角函数」。学习前建议先掌握：解直角三角形；再进入仰角、俯角与方向角问题的典型题型。','context','math_junior'),
 ('MATH_JUNIOR-1469','cnm_279','仰角、俯角与方向角问题的掌握路径：1. 能画图标注仰角俯角；2. 能构造直角三角形求高度或距离','method','math_junior'),
@@ -37174,8 +38563,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_JUNIOR-1845','cnm_066','「同位角、内错角、同旁内角」课标要求（图形与几何）：识别同位角、内错角、同旁内角。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_JUNIOR-1846','cnm_067','「平行线与平行公理」典型题（basic）：若 a∥b，b∥c，则 a 与 c 的位置关系？（在同一平面内，且 a、c 不重合） 参考答案：B。解析：平行于同一条直线的两条直线平行，所以 a∥c。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_JUNIOR-1847','cnm_067','「平行线与平行公理」典型题（standard）：下列说法正确的是 参考答案：A。解析：平行公理强调“直线外一点”；平行线必须在同一平面内；平行于同一条直线的两直线互相平行而不是垂直。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('MATH_JUNIOR-1848','cnm_067','「平行线与平行公理」典型题（advanced）：同一平面内三条互不重合的直线 a、b、c，其中 a∥b，c 与 a 相交，则这三条直线共有几个交点？ 参考答案：2。解析：若 c 与 b 不相交，则 c∥b，又 a∥b，得 c∥a，与 c、a 相交矛盾，所以 c 与 b 也相交；a、b 不相交，共 2 个交点。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MATH_JUNIOR-1848','cnm_067','「平行线与平行公理」典型题（advanced）：同一平面内三条互不重合的直线 a、b、c，其中 a∥b，c 与 a 相交，则这三条直线共有几个交点？ 参考答案：2。解析：若 c 与 b 不相交，则 c∥b，又 a∥b，得 c∥a，与 c、a 相交矛盾，所以 c 与 b 也相交；a、b 不相交，共 2 个交点。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_JUNIOR-1849','cnm_067','「平行线与平行公理」课标要求（图形与几何）：理解平行线的概念。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_JUNIOR-1850','cnm_067','「平行线与平行公理」课标要求（图形与几何）：掌握平行线基本事实Ⅰ：过直线外一点有且只有一条直线与这条直线平行。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_JUNIOR-1851','cnm_068','「平行线的判定」典型题（basic）：∠1 与 ∠2 是同位角，∠1=∠2=65°，a 与 b 有何关系？（a、b 被第三条直线所截） 参考答案：D。解析：同位角相等，两直线平行，所以 a∥b。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -37293,7 +38681,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_JUNIOR-1963','cnm_092','「方程组应用的常见类型」课标要求（数与代数）：掌握消元法，能解二元一次方程组。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_JUNIOR-1964','cnm_093','「三元一次方程组」典型题（basic）：解 {x+y=3, y+z=5, x+z=4}。（依次写 x、y、z 的值，用逗号隔开） 参考答案：1，2，3。解析：三式相加：2(x+y+z)=12，x+y+z=6。分别减去各式：z=6-3=3，x=6-5=1，y=6-4=2。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_JUNIOR-1965','cnm_093','「三元一次方程组」典型题（standard）：解方程组 {x+y+z=12, x-y=1, y-z=1}。（依次写 x、y、z 的值，用逗号隔开） 参考答案：5，4，3。解析：由 x=y+1，z=y-1，代入 x+y+z=12：(y+1)+y+(y-1)=12，3y=12，y=4，x=5，z=3。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('MATH_JUNIOR-1966','cnm_093','「三元一次方程组」典型题（standard）：解方程组 {2x+y-z=6, x-y+z=0, x+y+z=6}。（依次写 x、y、z 的值，用逗号隔开） 参考答案：2，3，1。解析：第一式加第二式：3x=6，x=2。第三式减第二式：2y=6，y=3。代入第三式：z=6-2-3=1。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('MATH_JUNIOR-1966','cnm_093','「三元一次方程组」典型题（standard）：解方程组 {2x+y-z=6, x-y+z=0, x+y+z=6}。（依次写 x、y、z 的值，用逗号隔开） 参考答案：2，3，1。解析：第一式加第二式：3x=6，x=2。第三式减第二式：2y=6，y=3。代入第三式：z=6-2-3=1。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MATH_JUNIOR-1967','cnm_093','「三元一次方程组」课标要求（数与代数）：能解简单的三元一次方程组。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_JUNIOR-1968','cnm_094','「不等式及其解集」典型题（basic）：x 取哪些整数时 x<3 成立（x 为正整数）？（多个答案用逗号隔开） 参考答案：1，2。解析：x 为正整数且小于 3，所以 x 可取 1 和 2。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_JUNIOR-1969','cnm_094','「不等式及其解集」典型题（standard）：关于不等式 x>2，下列说法正确的是 参考答案：C。解析：x=2 不满足 x>2，所以不是解；它有无数个解；x=3 只是其中一个解；所有解的集合 x>2 才是解集。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -37675,8 +39064,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_JUNIOR-2345','cnm_174','「勾股定理」典型题（basic）：直角边 6、8，斜边多长？（直角三角形，结果为整数） 参考答案：10。解析：斜边=√(6²+8²)=√100=10。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_JUNIOR-2346','cnm_174','「勾股定理」典型题（standard）：在 Rt△ABC 中，∠C=90°，AB=17，AC=8，求 △ABC 的面积。 参考答案：60。解析：BC=√(17²-8²)=15，面积=(1/2)×8×15=60。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_JUNIOR-2347','cnm_174','「勾股定理」典型题（advanced）：直角三角形的两边长分别为 3 和 4，求第三边长的平方的所有可能值，从小到大依次作答，用逗号隔开。 参考答案：7，25。解析：若 4 是斜边，第三边平方=16-9=7；若 3、4 都是直角边，第三边（斜边）平方=9+16=25。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('MATH_JUNIOR-2348','cnm_174','「勾股定理」课标要求（图形与几何）：探索勾股定理及其逆定理，并能运用它们解决一些简单的实际问题。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MATH_JUNIOR-2348','cnm_174','「勾股定理」课标要求（图形与几何）：探索勾股定理及其逆定理，并能运用它们解决一些简单的实际问题。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_JUNIOR-2349','cnm_175','「勾股定理的证明」典型题（basic）：弦图中，四个直角三角形的直角边分别为 3 和 4，求大正方形（边长为斜边 c）的面积。（用 4 个三角形面积加中间小正方形面积计算） 参考答案：25。解析：4×(3×4/2)=24，中间小正方形边长 4-3=1，面积 1，合计 25（即 c²=25）。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_JUNIOR-2350','cnm_175','「勾股定理的证明」典型题（standard）：弦图中大正方形边长 c，四个直角边为 a、b 的直角三角形围成小正方形，如何得到 a²+b²=c²？（设 b>a，选出推导正确的一项） 参考答案：C。解析：大正方形面积 =4 个三角形面积+中间小正方形面积（边长 b-a）：c²=2ab+b²-2ab+a²=a²+b²。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_JUNIOR-2351','cnm_175','「勾股定理的证明」典型题（standard）：边长为 (a+b) 的大正方形，由 4 个直角边为 a、b、斜边为 c 的直角三角形和中间一个边长为 c 的小正方形拼成，则面积关系式为 参考答案：A。解析：大正方形面积 (a+b)² 等于 4 个三角形面积 4×(ab/2) 加小正方形面积 c²。展开得 a²+2ab+b²=2ab+c²，即 a²+b²=c²。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -37794,7 +39182,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_JUNIOR-2463','cnm_202','「一次函数的图象与画法」课标要求（数与代数）：能画一次函数的图象，根据图象和表达式y=kx+b（k≠0）探索并理解k>0和k<0时图象的变化情况；理解正比例函数。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_JUNIOR-2464','cnm_203','「一次函数的性质」典型题（basic）：一次函数 y=-4x+2 中，y 随 x 的增大而（ ） 参考答案：C。解析：k=-4<0，所以 y 随 x 的增大而减小。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_JUNIOR-2465','cnm_203','「一次函数的性质」典型题（standard）：y=-3x+1 的增减性及经过的象限？ 参考答案：y 随 x 增大而减小；经过一、二、四象限。解析：k=-3<0，所以 y 随 x 增大而减小；b=1>0，图象与 y 轴交于正半轴，再结合 k<0，图象经过一、二、四象限。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('MATH_JUNIOR-2466','cnm_203','「一次函数的性质」典型题（standard）：一次函数 y=kx+b 的图象经过一、二、四象限，则（ ） 参考答案：B。解析：图象经过一、二、四象限，说明直线从左上到右下，k<0；与 y 轴交点在正半轴，b>0。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('MATH_JUNIOR-2466','cnm_203','「一次函数的性质」典型题（standard）：一次函数 y=kx+b 的图象经过一、二、四象限，则（ ） 参考答案：B。解析：图象经过一、二、四象限，说明直线从左上到右下，k<0；与 y 轴交点在正半轴，b>0。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MATH_JUNIOR-2467','cnm_203','「一次函数的性质」课标要求（数与代数）：能画一次函数的图象，根据图象和表达式y=kx+b（k≠0）探索并理解k>0和k<0时图象的变化情况；理解正比例函数。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_JUNIOR-2468','cnm_204','「一次函数图象的平移」典型题（basic）：y=2x 向上平移 3 个单位的解析式？ 参考答案：y=2x+3。解析：直线向上平移 3 个单位，在常数项上加 3，得 y=2x+3。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_JUNIOR-2469','cnm_204','「一次函数图象的平移」典型题（standard）：将直线 y=3x+2 向下平移 5 个单位，得到的直线解析式是（ ） 参考答案：C。解析：向下平移 5 个单位，在原式上减 5：y=3x+2-5=3x-3，k 不变。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -38176,8 +39565,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_JUNIOR-2845','cnm_285','「概率的意义与等可能事件的概率」典型题（advanced）：袋中有 3 个红球和若干个白球（球除颜色外完全相同），随机摸出一个球，摸到红球的概率为 1/4，则袋中有多少个白球？ 参考答案：9。解析：设球共 n 个，则 3/n=1/4，得 n=12，所以白球有 12-3=9 个。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_JUNIOR-2846','cnm_285','「概率的意义与等可能事件的概率」课标要求（统计与概率）：能通过列表、画树状图等方法列出简单随机事件所有可能的结果，以及指定随机事件发生的所有可能结果，了解随机事件的概率（例88）。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_JUNIOR-2847','cnm_308','「概率的取值范围与概率的性质」典型题（basic）：下列数值中哪些不可能是某事件的概率：0.3、1.2、−0.1、1、0？（把所有不可能的数值写出来，用逗号隔开） 参考答案：1.2，-0.1。解析：概率满足 0≤P≤1，1.2 大于 1，−0.1 小于 0，所以这两个数不可能是概率。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('MATH_JUNIOR-2848','cnm_308','「概率的取值范围与概率的性质」典型题（standard）：下列数中，可以作为某个随机事件（既不是必然事件也不是不可能事件）的概率的是哪一个？ 参考答案：D。解析：随机事件的概率在 0 与 1 之间（不含 0 和 1）。0 是不可能事件的概率，1 是必然事件的概率，1.2 大于 1，只有 0.75 合适。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MATH_JUNIOR-2848','cnm_308','「概率的取值范围与概率的性质」典型题（standard）：下列数中，可以作为某个随机事件（既不是必然事件也不是不可能事件）的概率的是哪一个？ 参考答案：D。解析：随机事件的概率在 0 与 1 之间（不含 0 和 1）。0 是不可能事件的概率，1 是必然事件的概率，1.2 大于 1，只有 0.75 合适。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_JUNIOR-2849','cnm_308','「概率的取值范围与概率的性质」典型题（advanced）：分数 k/8（k 为整数）可以作为某个随机事件（既非必然事件也非不可能事件）的概率，满足条件的整数 k 共有多少个？ 参考答案：7。解析：需要 0<k/8<1，即 0<k<8，整数 k 可取 1,2,…,7，共 7 个。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_JUNIOR-2850','cnm_308','「概率的取值范围与概率的性质」课标要求（统计与概率）：能通过列表、画树状图等方法列出简单随机事件所有可能的结果，以及指定随机事件发生的所有可能结果，了解随机事件的概率（例88）。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_JUNIOR-2851','cnm_309','「等可能性与古典概型的判断」典型题（basic）：抛一枚不均匀的骰子，能否用 1/6 作为出现 6 点的概率？为什么？ 参考答案：B。解析：1/6 是用 P=m/n 算得的，要求所有结果等可能。骰子不均匀时各点数的可能性不相等，不能直接用 1/6。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -38295,7 +39683,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_PRIMARY-0066','cnm_p014','认识长方体、正方体、圆柱和球：能辨认长方体、正方体、圆柱和球，说出它们摸起来的大致特点。','definition','math_primary'),
 ('MATH_PRIMARY-0067','cnm_p014','认识长方体、正方体、圆柱和球的掌握标准：能从实物中指出这四种立体图形；知道球容易滚动、长方体有平平的面','criteria','math_primary'),
 ('MATH_PRIMARY-0068','cnm_p014','认识长方体、正方体、圆柱和球属于图形与几何模块，位于「一年级上册 第3单元 认识立体图形」。学习前建议先掌握：1到5各数的认识；再进入认识长方体、正方体、圆柱和球的典型题型。','context','math_primary'),
-('MATH_PRIMARY-0069','cnm_p014','认识长方体、正方体、圆柱和球的掌握路径：1. 能从实物中指出这四种立体图形；2. 知道球容易滚动、长方体有平平的面','method','math_primary'),
+('MATH_PRIMARY-0069','cnm_p014','认识长方体、正方体、圆柱和球的掌握路径：1. 能从实物中指出这四种立体图形；2. 知道球容易滚动、长方体有平平的面','method','math_primary');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MATH_PRIMARY-0070','cnm_p014','认识长方体、正方体、圆柱和球的易错点自检：对照掌握标准逐条核对——能从实物中指出这四种立体图形；知道球容易滚动、长方体有平平的面。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_primary'),
 ('MATH_PRIMARY-0071','cnm_p015','上下前后左右：会用上、下、前、后、左、右描述物体的相对位置。','definition','math_primary'),
 ('MATH_PRIMARY-0072','cnm_p015','上下前后左右的掌握标准：能用上下前后左右说出物体在哪里；知道换一个观察的人，左右可能不一样','criteria','math_primary'),
@@ -38677,8 +40066,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_PRIMARY-0448','cnm_p080','同分母分数的加减法属于数与代数模块，位于「三年级上册 第6单元 分数的初步认识」。学习前建议先掌握：认识几分之一、认识几分之几；再进入同分母分数的加减法的典型题型。','context','math_primary'),
 ('MATH_PRIMARY-0449','cnm_p080','同分母分数的加减法的掌握路径：1. 能算同分母分数加法；2. 能算同分母分数减法','method','math_primary'),
 ('MATH_PRIMARY-0450','cnm_p080','同分母分数的加减法的易错点自检：对照掌握标准逐条核对——能算同分母分数加法；能算同分母分数减法。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_primary'),
-('MATH_PRIMARY-0451','cnm_p073','倍的认识：知道「几倍」就是几个那么多，会求一个数的几倍。旧版独立单元内容，新版 2025 秋目录未单列，暂挂复习与关联·数量关系，待核。','definition','math_primary');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MATH_PRIMARY-0451','cnm_p073','倍的认识：知道「几倍」就是几个那么多，会求一个数的几倍。旧版独立单元内容，新版 2025 秋目录未单列，暂挂复习与关联·数量关系，待核。','definition','math_primary'),
 ('MATH_PRIMARY-0452','cnm_p073','倍的认识的掌握标准：能说出一个数的几倍是多少；能用乘法表示倍','criteria','math_primary'),
 ('MATH_PRIMARY-0453','cnm_p073','倍的认识属于数与代数模块，位于「三年级上册 第7单元 复习与关联」。学习前建议先掌握：7～9的乘法口诀；再进入倍的认识的典型题型。','context','math_primary'),
 ('MATH_PRIMARY-0454','cnm_p073','倍的认识的掌握路径：1. 能说出一个数的几倍是多少；2. 能用乘法表示倍','method','math_primary'),
@@ -38796,7 +40184,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_PRIMARY-0566','cnm_p086','两位数乘两位数：会用竖式计算两位数乘两位数。','definition','math_primary'),
 ('MATH_PRIMARY-0567','cnm_p086','两位数乘两位数的掌握标准：能先用个位去乘，再用十位去乘；能把两部分积加起来','criteria','math_primary'),
 ('MATH_PRIMARY-0568','cnm_p086','两位数乘两位数属于数与代数模块，位于「四年级上册 第3单元 多位数乘两位数」。学习前建议先掌握：笔算乘法；再进入两位数乘两位数的典型题型。','context','math_primary'),
-('MATH_PRIMARY-0569','cnm_p086','两位数乘两位数的掌握路径：1. 能先用个位去乘，再用十位去乘；2. 能把两部分积加起来','method','math_primary'),
+('MATH_PRIMARY-0569','cnm_p086','两位数乘两位数的掌握路径：1. 能先用个位去乘，再用十位去乘；2. 能把两部分积加起来','method','math_primary');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MATH_PRIMARY-0570','cnm_p086','两位数乘两位数的易错点自检：对照掌握标准逐条核对——能先用个位去乘，再用十位去乘；能把两部分积加起来。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_primary'),
 ('MATH_PRIMARY-0571','cnm_p087','两位数乘法的应用：能用两位数乘法解决总价、总数问题。','definition','math_primary'),
 ('MATH_PRIMARY-0572','cnm_p087','两位数乘法的应用的掌握标准：能找到每份数和份数；能列出乘法并计算','criteria','math_primary'),
@@ -39178,8 +40567,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_PRIMARY-0948','cnm_p168','约分属于数与代数模块，位于「五年级下册 第4单元 分数的意义和性质」。学习前建议先掌握：分数的基本性质、最大公因数；再进入约分的典型题型。','context','math_primary'),
 ('MATH_PRIMARY-0949','cnm_p168','约分的掌握路径：1. 能找到分子分母的公因数；2. 能把分数约成最简分数','method','math_primary'),
 ('MATH_PRIMARY-0950','cnm_p168','约分的易错点自检：对照掌握标准逐条核对——能找到分子分母的公因数；能把分数约成最简分数。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_primary'),
-('MATH_PRIMARY-0951','cnm_p169','分数的大小比较：会比较分母相同或分子相同的分数，分母不同时先通分再比。','definition','math_primary');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MATH_PRIMARY-0951','cnm_p169','分数的大小比较：会比较分母相同或分子相同的分数，分母不同时先通分再比。','definition','math_primary'),
 ('MATH_PRIMARY-0952','cnm_p169','分数的大小比较的掌握标准：能比较同分母分数；能比较同分子分数','criteria','math_primary'),
 ('MATH_PRIMARY-0953','cnm_p169','分数的大小比较属于数与代数模块，位于「五年级下册 第4单元 分数的意义和性质」。学习前建议先掌握：约分；再进入分数的大小比较的典型题型。','context','math_primary'),
 ('MATH_PRIMARY-0954','cnm_p169','分数的大小比较的掌握路径：1. 能比较同分母分数；2. 能比较同分子分数','method','math_primary'),
@@ -39297,7 +40685,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_PRIMARY-1066','cnm_p192','圆的面积：会用半径乘半径再乘圆周率求圆的面积。','definition','math_primary'),
 ('MATH_PRIMARY-1067','cnm_p192','圆的面积的掌握标准：能说出圆的面积用半径计算；能算出简单的圆面积','criteria','math_primary'),
 ('MATH_PRIMARY-1068','cnm_p192','圆的面积属于图形与几何模块，位于「六年级上册 第4单元 圆」。学习前建议先掌握：圆的周长、长方形和正方形的面积；再进入圆的面积的典型题型。','context','math_primary'),
-('MATH_PRIMARY-1069','cnm_p192','圆的面积的掌握路径：1. 能说出圆的面积用半径计算；2. 能算出简单的圆面积','method','math_primary'),
+('MATH_PRIMARY-1069','cnm_p192','圆的面积的掌握路径：1. 能说出圆的面积用半径计算；2. 能算出简单的圆面积','method','math_primary');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MATH_PRIMARY-1070','cnm_p192','圆的面积的易错点自检：对照掌握标准逐条核对——能说出圆的面积用半径计算；能算出简单的圆面积。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_primary'),
 ('MATH_PRIMARY-1071','cnm_p193','扇形的认识：认识扇形是由圆心角的两条半径和一段弧围成的图形。','definition','math_primary'),
 ('MATH_PRIMARY-1072','cnm_p193','扇形的认识的掌握标准：能指出扇形的两条半径；能比较圆心角较大时扇形也较大','criteria','math_primary'),
@@ -39679,8 +41068,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_PRIMARY-1448','cnm_p293','幻方属于数与代数模块，位于「二年级上册 第6单元 数学广场」。学习前建议先掌握：笔算加法、笔算减法；再进入幻方的典型题型。','context','math_primary'),
 ('MATH_PRIMARY-1449','cnm_p293','幻方的掌握路径：1. 知道三阶幻方每行、每列和两条对角线的和相等；2. 能先求出一行的和，再算出空格里的数','method','math_primary'),
 ('MATH_PRIMARY-1450','cnm_p293','幻方的易错点自检：对照掌握标准逐条核对——知道三阶幻方每行、每列和两条对角线的和相等；能先求出一行的和，再算出空格里的数。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_primary'),
-('MATH_PRIMARY-1451','cnm_p294','树状算图与正推逆推：会用树状算图表示一个数连续经过几步运算的过程，会从起点正着推算、从结果倒着推算（逆推），并能把文字叙述的计算题列成算式。','definition','math_primary');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MATH_PRIMARY-1451','cnm_p294','树状算图与正推逆推：会用树状算图表示一个数连续经过几步运算的过程，会从起点正着推算、从结果倒着推算（逆推），并能把文字叙述的计算题列成算式。','definition','math_primary'),
 ('MATH_PRIMARY-1452','cnm_p294','树状算图与正推逆推的掌握标准：能看懂树状算图，按图写出算式并算出结果；能用逆推（倒着算）求出原来的数；能把文字叙述的计算题列成算式','criteria','math_primary'),
 ('MATH_PRIMARY-1453','cnm_p294','树状算图与正推逆推属于数与代数模块，位于「四年级上册 综合与实践 整数的四则运算与应用题」。学习前建议先掌握：常见数量关系；再进入树状算图与正推逆推的典型题型。','context','math_primary'),
 ('MATH_PRIMARY-1454','cnm_p294','树状算图与正推逆推的掌握路径：1. 能看懂树状算图，按图写出算式并算出结果；2. 能用逆推（倒着算）求出原来的数；3. 能把文字叙述的计算题列成算式','method','math_primary'),
@@ -39798,7 +41186,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_PRIMARY-1566','cnm_p023','「认识平面图形」典型题（challenge）：下面哪一个是平行四边形？ 参考答案：A。解析：平行四边形有 4 条边，对边斜斜的，不是圆，也不是三角形。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_PRIMARY-1567','cnm_p023','「认识平面图形」课标要求（图形与几何）：通过实物和模型辨认简单的立体图形和平面图形，能对图形分类，会用简单图形拼图。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_PRIMARY-1568','cnm_p024','「图形的拼组」典型题（basic）：两个完全一样的三角形，有时可以拼成一个四边形。这种拼法用到的图形是什么？ 参考答案：A。解析：拼之前用的是三角形。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('MATH_PRIMARY-1569','cnm_p024','「图形的拼组」典型题（standard）：把一个长方形沿对角线剪开，可以得到几个三角形？ 参考答案：2。解析：一个长方形能剪成 2 个三角形。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('MATH_PRIMARY-1569','cnm_p024','「图形的拼组」典型题（standard）：把一个长方形沿对角线剪开，可以得到几个三角形？ 参考答案：2。解析：一个长方形能剪成 2 个三角形。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MATH_PRIMARY-1570','cnm_p024','「图形的拼组」典型题（challenge）：用 4 个同样的小正方形拼成一个大正方形。大正方形每条边由几个小正方形的边拼成？ 参考答案：2。解析：2 个小正方形并排，每条边由 2 条小边拼成。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_PRIMARY-1571','cnm_p024','「图形的拼组」课标要求（图形与几何）：通过实物和模型辨认简单的立体图形和平面图形，能对图形分类，会用简单图形拼图。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_PRIMARY-1572','cnm_p025','「十几减9」典型题（basic）：破十法是先把十几分成 10 和几。算 13－9，先把 13 分成 10 和几？ 参考答案：A。解析：13 是 10 和 3，所以先分成 10 和 3。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -40180,8 +41569,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_PRIMARY-1948','cnm_p086','「两位数乘两位数」典型题（basic）：12×11 的积是多少？ 参考答案：132。解析：12×10＝120，再加 12，得 132。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_PRIMARY-1949','cnm_p086','「两位数乘两位数」典型题（standard）：每盒 24 支，13 盒一共多少支？ 参考答案：312。解析：24×13＝312（支）。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_PRIMARY-1950','cnm_p086','「两位数乘两位数」典型题（challenge）：每箱 36 瓶，买 25 箱。已经卖出 200 瓶，还剩多少瓶？ 参考答案：700。解析：一共 36×25＝900（瓶），还剩 900－200＝700（瓶）。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('MATH_PRIMARY-1951','cnm_p086','「两位数乘两位数」课标要求（数与代数）：在具体情境中，认识万以上的数，了解十进制计数法；探索并掌握多位数的乘除法，感悟从未知到已知的转化。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MATH_PRIMARY-1951','cnm_p086','「两位数乘两位数」课标要求（数与代数）：在具体情境中，认识万以上的数，了解十进制计数法；探索并掌握多位数的乘除法，感悟从未知到已知的转化。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_PRIMARY-1952','cnm_p087','「两位数乘法的应用」典型题（basic）：每排 16 个座位，有 12 排。一共有多少个座位？ 参考答案：192。解析：16×12＝192（个）。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_PRIMARY-1953','cnm_p087','「两位数乘法的应用」典型题（standard）：每排 32 个座位，有 21 排。一共有多少个座位？ 参考答案：672。解析：32×21＝672（个）。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_PRIMARY-1954','cnm_p087','「两位数乘法的应用」典型题（challenge）：每箱 18 瓶，买 15 箱。喝掉 50 瓶，还剩多少瓶？ 参考答案：220。解析：一共 18×15＝270（瓶），还剩 270－50＝220（瓶）。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -40299,7 +41687,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_PRIMARY-2066','cnm_p125','「小数加减法」典型题（standard）：一本笔记本 3.5 元，一块橡皮 0.8 元。一共多少元？（用小数作答） 参考答案：4.3。解析：3.5＋0.8＝4.3（元）。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_PRIMARY-2067','cnm_p125','「小数加减法」典型题（challenge）：5 元买一支 1.25 元的笔和一块 0.8 元的橡皮。应找回多少元？（用小数作答） 参考答案：2.95。解析：先算买了 1.25＋0.8＝2.05（元），再算 5－2.05＝2.95（元）。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_PRIMARY-2068','cnm_p125','「小数加减法」课标要求（数与代数）：能进行简单的小数、分数四则运算和混合运算，感悟运算的一致性，发展运算能力和推理意识。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
-('MATH_PRIMARY-2069','cnm_p125','「小数加减法」课标要求（数与代数）：结合具体情境，初步认识小数和分数，感悟分数单位；会同分母分数的加减法和一位小数的加减法。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
+('MATH_PRIMARY-2069','cnm_p125','「小数加减法」课标要求（数与代数）：结合具体情境，初步认识小数和分数，感悟分数单位；会同分母分数的加减法和一位小数的加减法。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MATH_PRIMARY-2070','cnm_p126','「小数加减解决实际问题」典型题（basic）：妈妈带 10 元，买了 3.6 元的本子。还剩多少元？（用小数作答） 参考答案：6.4。解析：10－3.6＝6.4（元）。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_PRIMARY-2071','cnm_p126','「小数加减解决实际问题」典型题（standard）：小明身高 1.35 米，小华比他高 0.08 米。小华身高多少米？（用小数作答） 参考答案：1.43。解析：1.35＋0.08＝1.43（米）。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_PRIMARY-2072','cnm_p126','「小数加减解决实际问题」典型题（challenge）：一瓶油 5 升，先倒出 1.6 升，又倒出 0.8 升。还剩多少升？（用小数作答） 参考答案：2.6。解析：一共倒出 1.6＋0.8＝2.4（升），还剩 5－2.4＝2.6（升）。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -40681,8 +42070,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_PRIMARY-2448','cnm_p208','「圆柱的表面积」典型题（challenge）：底面半径 2 厘米、高 5 厘米的圆柱，表面积是多少平方厘米？圆周率按 314/100。（用小数作答） 参考答案：87.92。解析：2×3.14×2×(2＋5)＝12.56×7＝87.92。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_PRIMARY-2449','cnm_p208','「圆柱的表面积」课标要求（图形与几何）：认识长方体、正方体和圆柱，了解这些图形的展开图，探索并掌握这些图形的体积和表面积的计算公式，认识圆锥并探索其体积的计算公式，能用这些公式解决简单的实际问题。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_PRIMARY-2450','cnm_p248','「圆锥的认识」典型题（basic）：圆锥的底面是什么形状？ 参考答案：A。解析：圆锥有一个圆形底面和一个顶点。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('MATH_PRIMARY-2451','cnm_p248','「圆锥的认识」典型题（standard）：圆锥的高是指哪一段距离？ 参考答案：A。解析：高是顶点到底面圆心的垂直距离。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MATH_PRIMARY-2451','cnm_p248','「圆锥的认识」典型题（standard）：圆锥的高是指哪一段距离？ 参考答案：A。解析：高是顶点到底面圆心的垂直距离。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_PRIMARY-2452','cnm_p248','「圆锥的认识」典型题（challenge）：把一个圆锥的侧面展开，得到的是什么图形？ 参考答案：A。解析：圆锥侧面展开是扇形；圆柱侧面展开才是长方形。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_PRIMARY-2453','cnm_p248','「圆锥的认识」课标要求（图形与几何）：认识长方体、正方体和圆柱，了解这些图形的展开图，探索并掌握这些图形的体积和表面积的计算公式，认识圆锥并探索其体积的计算公式，能用这些公式解决简单的实际问题。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_PRIMARY-2454','cnm_p209','「圆锥的体积」典型题（basic）：等底等高的圆锥体积是同底同高圆柱体积的几分之几？ 参考答案：A。解析：等底等高时，圆锥体积是圆柱的三分之一。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -40800,7 +42188,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_PRIMARY-2566','cnm_p264','「平均分（等分）」课标要求（数与代数）：在具体情境中，了解四则运算的意义，感悟运算之间的关系。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_PRIMARY-2567','cnm_p264','「平均分（等分）」课标要求（数与代数）：探索乘法和除法的算理与算法，会简单的整数乘除法。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_PRIMARY-2568','cnm_p265','「认识线段」典型题（basic）：直尺上两个刻度点之间的那一段，可以看成什么？ 参考答案：A。解析：有两个端点的一段是线段。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('MATH_PRIMARY-2569','cnm_p265','「认识线段」典型题（standard）：一条线段用直尺量，从 0 到 5。它长多少厘米？ 参考答案：5。解析：从一端到另一端是 5 厘米。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('MATH_PRIMARY-2569','cnm_p265','「认识线段」典型题（standard）：一条线段用直尺量，从 0 到 5。它长多少厘米？ 参考答案：5。解析：从一端到另一端是 5 厘米。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MATH_PRIMARY-2570','cnm_p265','「认识线段」典型题（challenge）：下面哪一句说得对？ 参考答案：A。解析：线段有两个端点，能量出长度。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_PRIMARY-2571','cnm_p265','「认识线段」课标要求（图形与几何）：结合生活实际，体会建立统一度量单位的重要性，认识长度单位米、厘米。能估测一些物体的长度，并进行测量。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_PRIMARY-2572','cnm_p265','「认识线段」课标要求（图形与几何）：在图形认识与测量的过程中，形成初步的空间观念和量感。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
@@ -41182,8 +42571,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MORALITY_JUNIOR-0240','cnd_j046','社会化是学会共同生活，亲社会行为要安全可做的易错根因：判断社会化是否等于取消个性、以及一次帮助是否安全可做，可以单独成立，不必先掌握权利不得滥用的法律表述。','pitfall','morality_junior'),
 ('MORALITY_JUNIOR-0241','cnd_j047','网络改变的是联系的速度和范围：共建网络美好家园框：网络改变世界。网络改变世界，主要是改变人们获取信息、商量事情、学习和办理日常事务的速度与范围。远方的同学可以很快对上话，资料也比以前容易找到。这种改变没有取消人与人的联系，也没有让网上的内容自动变成真的。方便和麻烦会一起出现：消息传得更快，未核实的说法也能更快地传到更多人那里。网络是共同生活的一种新方式，不是全部生活，更不是可以不再判断、不再对自己的转发负责的借口。 本点只比较联系方式的变化，不写账号处罚或平台细则。','definition','morality_junior'),
 ('MORALITY_JUNIOR-0242','cnd_j047','网络改变的是联系的速度和范围的掌握标准：能说明网络改变的是交往、学习和办事的速度与范围，联系本身还在。；能指出传得快不等于内容为真，网上办事也仍然牵涉别人。','criteria','morality_junior'),
-('MORALITY_JUNIOR-0243','cnd_j047','网络改变的是联系的速度和范围属于国情教育模块，位于「八年级上册 第1单元 走进社会生活」。学习前建议先掌握：认识社会生活是看见人与人的相互联系；再进入网络改变的是联系的速度和范围的典型题型。','context','morality_junior');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MORALITY_JUNIOR-0243','cnd_j047','网络改变的是联系的速度和范围属于国情教育模块，位于「八年级上册 第1单元 走进社会生活」。学习前建议先掌握：认识社会生活是看见人与人的相互联系；再进入网络改变的是联系的速度和范围的典型题型。','context','morality_junior'),
 ('MORALITY_JUNIOR-0244','cnd_j047','网络改变的是联系的速度和范围的掌握路径：1. 能说明网络改变的是交往、学习和办事的速度与范围，联系本身还在。；2. 能指出传得快不等于内容为真，网上办事也仍然牵涉别人。','method','morality_junior'),
 ('MORALITY_JUNIOR-0245','cnd_j047','网络改变的是联系的速度和范围的易错根因：辨认网络改变的是联系的速度和范围，可以单独成立，不必先掌握清朗空间里怎样约束具体言行。','pitfall','morality_junior'),
 ('MORALITY_JUNIOR-0246','cnd_j048','清朗空间要求网上表达不扩大对他人的伤害：共建网络美好家园框：营造清朗空间。营造清朗空间，是让网络上的表达尊重他人的人格尊严，不把未经核实的猜测写成事实去扩散，也不借着“只是在网上”去侮辱、公开别人不愿公开的信息。公民有言论自由，行使时不得损害公共利益和他人的合法权益；对真实问题可以反映，但不能诬告陷害。礼貌通常是道德上的要求，不是每一句没说好的话都构成犯罪；够不上犯罪，也不表示可以继续扩大伤害。遇到网上围攻，应停止转发并告诉老师或家长，不为了“帮忙”去公布住址，也不要独自赴约见网友。 言论自由、人格尊严、监督不得诬告，以及行使权利不得损害他人合法权益，据宪法2018修正受权全文。不写条号、处罚和年龄。生命安全只要求不独自赴约、不扩散住址。该核对不等于教材原文。','definition','morality_junior'),
@@ -41301,7 +42689,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MORALITY_JUNIOR-0358','cnd_j069','多党合作和政治协商是基本政治制度属于国情教育模块，位于「八年级下册 第3单元 认识国家制度」。学习前建议先掌握：人民代表大会制度是根本政治制度；再进入多党合作和政治协商是基本政治制度的典型题型。','context','morality_junior'),
 ('MORALITY_JUNIOR-0359','cnd_j069','多党合作和政治协商是基本政治制度的掌握路径：1. 能说明这项制度是基本政治制度，不是根本政治制度，也不等于轮流执政。；2. 能把政治协商与全国人大及其常委会的国家立法权分开。','method','morality_junior'),
 ('MORALITY_JUNIOR-0360','cnd_j069','多党合作和政治协商是基本政治制度的易错根因：判断多党合作是基本政治制度、参政不是轮流执政、协商不行使国家立法权，题面自足，不必先掌握人民代表大会的具体职权。','pitfall','morality_junior'),
-('MORALITY_JUNIOR-0361','cnd_j070','民族区域自治与基层群众自治各有范围：我国的政治制度框：民族区域自治制度；基层群众自治制度。民族区域自治制度是基本政治制度：在国家统一领导下，各少数民族聚居的地方实行区域自治，自治地方不脱离国家。基层群众自治制度也是基本政治制度：居民委员会、村民委员会是基层群众性自治组织，不是国家机关，也不是民族自治地方的自治机关。两项制度都不是根本政治制度。 居委会、村委会是基层群众性自治组织、不是国家机关，据已打开的宪法国家机构页。民族区域自治只写国家统一领导下、自治地方不脱离国家，不写具体自治权。题目不写条号。该核对不等于教材原文，课标 verbatim 仍为 false。','definition','morality_junior'),
+('MORALITY_JUNIOR-0361','cnd_j070','民族区域自治与基层群众自治各有范围：我国的政治制度框：民族区域自治制度；基层群众自治制度。民族区域自治制度是基本政治制度：在国家统一领导下，各少数民族聚居的地方实行区域自治，自治地方不脱离国家。基层群众自治制度也是基本政治制度：居民委员会、村民委员会是基层群众性自治组织，不是国家机关，也不是民族自治地方的自治机关。两项制度都不是根本政治制度。 居委会、村委会是基层群众性自治组织、不是国家机关，据已打开的宪法国家机构页。民族区域自治只写国家统一领导下、自治地方不脱离国家，不写具体自治权。题目不写条号。该核对不等于教材原文，课标 verbatim 仍为 false。','definition','morality_junior');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MORALITY_JUNIOR-0362','cnd_j070','民族区域自治与基层群众自治各有范围的掌握标准：能说明民族区域自治是在国家统一领导下的基本政治制度，不是脱离国家。；能说明居委会、村委会不是国家机关，也不能被说成民族自治机关。','criteria','morality_junior'),
 ('MORALITY_JUNIOR-0363','cnd_j070','民族区域自治与基层群众自治各有范围属于国情教育模块，位于「八年级下册 第3单元 认识国家制度」。学习前建议先掌握：人民代表大会制度是根本政治制度；再进入民族区域自治与基层群众自治各有范围的典型题型。','context','morality_junior'),
 ('MORALITY_JUNIOR-0364','cnd_j070','民族区域自治与基层群众自治各有范围的掌握路径：1. 能说明民族区域自治是在国家统一领导下的基本政治制度，不是脱离国家。；2. 能说明居委会、村委会不是国家机关，也不能被说成民族自治机关。','method','morality_junior'),
@@ -41683,8 +43072,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MORALITY_JUNIOR-0740','cnd_j046','「社会化是学会共同生活，亲社会行为要安全可做」典型题（standard）：同学的笔盒滚到车道中间。小周说“我冲过去捡，才是真正的亲社会”。哪一种做法更妥当？ 参考答案：C。解析：先离开车流，请老师或附近的成年人处理，不为捡东西冲进车道。关心同学是对的，冲进车道会把帮助变成对自己的危险。拍照传播代替不了安全，完全不管也不是亲社会。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MORALITY_JUNIOR-0741','cnd_j046','「社会化是学会共同生活，亲社会行为要安全可做」典型题（challenge）：小周每天主动把教室前排的垃圾带走。甲说“你哪天不做就是违法”，乙说“这只是你自己的事，和别人无关”。哪一种说法更准确？ 参考答案：D。解析：主动保持教室整洁通常是亲社会的道德实践，不是法律给他规定的义务，但它确实让共同生活更方便。不能把这件事说成犯罪，也不能因为它够不上违法就当成与别人无关。没被点名，仍然可以自己把看得到的那一份做完。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MORALITY_JUNIOR-0742','cnd_j046','「社会化是学会共同生活，亲社会行为要安全可做」课标要求（国情教育）：第四学段学习主题：国情教育。这里只记下主题名称，供知识点推断对齐，不是教育部 PDF 的逐条内容要求。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
-('MORALITY_JUNIOR-0743','cnd_j047','「网络改变的是联系的速度和范围」典型题（basic）：小组要用网络查资料写调查。小周说“网上什么都有，我们不用再想，复制下来就行”。哪一种看法更准确？ 参考答案：B。解析：网络让资料更容易找到，小组仍然要核对来源，并用自己的话写出判断。搜到材料改变的是获取的速度，不是自动证明内容为真，也不能代替组员的讨论。手写本身同样不能保证可靠。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MORALITY_JUNIOR-0743','cnd_j047','「网络改变的是联系的速度和范围」典型题（basic）：小组要用网络查资料写调查。小周说“网上什么都有，我们不用再想，复制下来就行”。哪一种看法更准确？ 参考答案：B。解析：网络让资料更容易找到，小组仍然要核对来源，并用自己的话写出判断。搜到材料改变的是获取的速度，不是自动证明内容为真，也不能代替组员的讨论。手写本身同样不能保证可靠。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MORALITY_JUNIOR-0744','cnd_j047','「网络改变的是联系的速度和范围」典型题（standard）：一条没写清来源的消息在班群里几分钟就被转了很多次。这件事主要说明网络改变了什么？ 参考答案：D。解析：网络使一条说法能很快传到很多人那里，所以更不能把没核实的内容当成已经发生的事实。速度是联系方式的变化，不是真实性的证明。继续谨慎使用网络，和拒绝传播没核实的说法，可以同时成立。人少也不能取消已经看到消息的人受到的影响。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MORALITY_JUNIOR-0745','cnd_j047','「网络改变的是联系的速度和范围」典型题（challenge）：小周在网上买到文具，就说“交易都在屏幕上完成，买家、商家和送货的人之间不再有什么社会联系”。哪一种分析更站得住？ 参考答案：A。解析：下单、付款和送货仍然把买家、商家和配送连在一起，变的是联系的方式而不是联系消失。屏幕把见面换成了信息传递，没有取消谁发货、谁收款、谁收件。方式变了，也不表示这次交易可以不受规则约束，或送到后责任就自动结束。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MORALITY_JUNIOR-0746','cnd_j047','「网络改变的是联系的速度和范围」课标要求（国情教育）：第四学段学习主题：国情教育。这里只记下主题名称，供知识点推断对齐，不是教育部 PDF 的逐条内容要求。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
@@ -41802,7 +43190,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MORALITY_JUNIOR-0858','cnd_j074','「不同国家机关的性质不能互换」课标要求（国情教育）：第四学段学习主题：国情教育。这里只记下主题名称，供知识点推断对齐，不是教育部 PDF 的逐条内容要求。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MORALITY_JUNIOR-0859','cnd_j075','「全国人大选举特定国家机构负责人」典型题（basic）：模拟活动中，小周说：“国务院是最高国家行政机关，开会就可以选举国家主席。”哪一种理解更准确？ 参考答案：C。解析：中华人民共和国主席由全国人民代表大会选举，不是由国务院选举。最高行政机关不能代行这项职权。会议多少不能改变选举主体。选举国家主席也不是国务院的日常行政决定。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MORALITY_JUNIOR-0860','cnd_j075','「全国人大选举特定国家机构负责人」典型题（standard）：小周主张：“最高人民法院院长由最高人民检察院选举，检察长再由法院选举，互相选才算监督。”哪一种理解更准确？ 参考答案：A。解析：最高人民法院院长和最高人民检察院检察长都由全国人民代表大会选举。人民法院和人民检察院不能互相代替这项职权。互相选举并不等于全国人大选举。机关的重要性也不能改换选举主体。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('MORALITY_JUNIOR-0861','cnd_j075','「全国人大选举特定国家机构负责人」典型题（challenge）：小周说：“中央军委实行常委会负责制，所以军委主席由军委常委会选举；全国人大只选举国家主席。”哪一种判断更准确？ 参考答案：B。解析：中央军事委员会主席由全国人民代表大会选举。中央军委实行主席负责制，不是常委会负责制，也不能由常委会自行产生军委主席。主席负责制不是自己选举自己。这项职权在闭会后也不交给国务院，而且全国人大选举的对象不只有国家主席。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('MORALITY_JUNIOR-0861','cnd_j075','「全国人大选举特定国家机构负责人」典型题（challenge）：小周说：“中央军委实行常委会负责制，所以军委主席由军委常委会选举；全国人大只选举国家主席。”哪一种判断更准确？ 参考答案：B。解析：中央军事委员会主席由全国人民代表大会选举。中央军委实行主席负责制，不是常委会负责制，也不能由常委会自行产生军委主席。主席负责制不是自己选举自己。这项职权在闭会后也不交给国务院，而且全国人大选举的对象不只有国家主席。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MORALITY_JUNIOR-0862','cnd_j075','「全国人大选举特定国家机构负责人」课标要求（国情教育）：第四学段学习主题：国情教育。这里只记下主题名称，供知识点推断对齐，不是教育部 PDF 的逐条内容要求。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MORALITY_JUNIOR-0863','cnd_j076','「国家主席的产生、地位和职权」典型题（basic）：模拟人事安排时，小周说：“国家副主席由国务院任命，主席觉得合适就可以生效。”哪一种理解更准确？ 参考答案：D。解析：国家副主席和中华人民共和国主席都由全国人民代表大会选举，不是由国务院任命，也不是主席个人挑选后即生效。协助工作并不改变产生方式。最高行政机关没有这项任命权。对外宣布也不能省略全国人大的选举。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MORALITY_JUNIOR-0864','cnd_j076','「国家主席的产生、地位和职权」典型题（standard）：采访中有人请国家主席不根据全国人大或常委会的决定，当场宣布任免一位国家机关负责人。哪一种理解更准确？ 参考答案：B。解析：国家主席根据全国人民代表大会或它的常委会的决定任免。采访中的宣布不能代替这一决定。任免也不因为涉及职务，就变成可以不依决定的行政行为。说出职务名称，同样没有完成法定决定。主席因此也不会变成国务院。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -42184,8 +43573,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MORALITY_PRIMARY-0250','cnd_p050','学做“快乐鸟”的易错点自检：对照掌握标准逐条核对——能说出与本课相关的安全或健康做法；能在情境中选择正确行为。任一条不成立，先回到定义与前置知识，再做题。','pitfall','morality_primary'),
 ('MORALITY_PRIMARY-0251','cnd_p051','做个“开心果”：理解并践行「做个“开心果”」一课的基本要求，落实生活与安全方面的正确做法。','definition','morality_primary'),
 ('MORALITY_PRIMARY-0252','cnd_p051','做个“开心果”的掌握标准：能说出与本课相关的安全或健康做法；能在情境中选择正确行为','criteria','morality_primary'),
-('MORALITY_PRIMARY-0253','cnd_p051','做个“开心果”属于生活与安全模块，位于「二年级下册 第1单元 我乐观我向上」。学习前建议先掌握：学做“快乐鸟”；再进入做个“开心果”的典型题型。','context','morality_primary');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MORALITY_PRIMARY-0253','cnd_p051','做个“开心果”属于生活与安全模块，位于「二年级下册 第1单元 我乐观我向上」。学习前建议先掌握：学做“快乐鸟”；再进入做个“开心果”的典型题型。','context','morality_primary'),
 ('MORALITY_PRIMARY-0254','cnd_p051','做个“开心果”的掌握路径：1. 能说出与本课相关的安全或健康做法；2. 能在情境中选择正确行为','method','morality_primary'),
 ('MORALITY_PRIMARY-0255','cnd_p051','做个“开心果”的易错点自检：对照掌握标准逐条核对——能说出与本课相关的安全或健康做法；能在情境中选择正确行为。任一条不成立，先回到定义与前置知识，再做题。','pitfall','morality_primary'),
 ('MORALITY_PRIMARY-0256','cnd_p052','坚持才会有收获：理解并践行「坚持才会有收获」一课的基本要求，落实生活与安全方面的正确做法。','definition','morality_primary'),
@@ -42303,7 +43691,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MORALITY_PRIMARY-0368','cnd_p074','公共场所的文明素养属于社会规则模块，位于「三年级上册 第4单元 公共生活靠大家」。学习前建议先掌握：让我们的学校更美好、我们小点儿声；再进入公共场所的文明素养的典型题型。','context','morality_primary'),
 ('MORALITY_PRIMARY-0369','cnd_p074','公共场所的文明素养的掌握路径：1. 能说出公共场合应遵守的规则；2. 能判断违反规则的行为并改正','method','morality_primary'),
 ('MORALITY_PRIMARY-0370','cnd_p074','公共场所的文明素养的易错点自检：对照掌握标准逐条核对——能说出公共场合应遵守的规则；能判断违反规则的行为并改正。任一条不成立，先回到定义与前置知识，再做题。','pitfall','morality_primary'),
-('MORALITY_PRIMARY-0371','cnd_p075','我们都是热心人：理解并践行「我们都是热心人」一课的基本要求，落实社会规则方面的正确做法。','definition','morality_primary'),
+('MORALITY_PRIMARY-0371','cnd_p075','我们都是热心人：理解并践行「我们都是热心人」一课的基本要求，落实社会规则方面的正确做法。','definition','morality_primary');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MORALITY_PRIMARY-0372','cnd_p075','我们都是热心人的掌握标准：能说出公共场合应遵守的规则；能判断违反规则的行为并改正','criteria','morality_primary'),
 ('MORALITY_PRIMARY-0373','cnd_p075','我们都是热心人属于社会规则模块，位于「三年级上册 第4单元 公共生活靠大家」。学习前建议先掌握：公共场所的文明素养；再进入我们都是热心人的典型题型。','context','morality_primary'),
 ('MORALITY_PRIMARY-0374','cnd_p075','我们都是热心人的掌握路径：1. 能说出公共场合应遵守的规则；2. 能判断违反规则的行为并改正','method','morality_primary'),
@@ -42685,8 +44074,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MORALITY_PRIMARY-0750','cnd_p150','学会尊重的易错点自检：对照掌握标准逐条核对——能说出公共场合应遵守的规则；能判断违反规则的行为并改正。任一条不成立，先回到定义与前置知识，再做题。','pitfall','morality_primary'),
 ('MORALITY_PRIMARY-0751','cnd_p151','学会宽容：理解并践行「学会宽容」一课的基本要求，落实社会规则方面的正确做法。','definition','morality_primary'),
 ('MORALITY_PRIMARY-0752','cnd_p151','学会宽容的掌握标准：能说出公共场合应遵守的规则；能判断违反规则的行为并改正','criteria','morality_primary'),
-('MORALITY_PRIMARY-0753','cnd_p151','学会宽容属于社会规则模块，位于「六年级下册 第1单元 完善自我 健康成长」。学习前建议先掌握：学会尊重、当冲突发生；再进入学会宽容的典型题型。','context','morality_primary');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MORALITY_PRIMARY-0753','cnd_p151','学会宽容属于社会规则模块，位于「六年级下册 第1单元 完善自我 健康成长」。学习前建议先掌握：学会尊重、当冲突发生；再进入学会宽容的典型题型。','context','morality_primary'),
 ('MORALITY_PRIMARY-0754','cnd_p151','学会宽容的掌握路径：1. 能说出公共场合应遵守的规则；2. 能判断违反规则的行为并改正','method','morality_primary'),
 ('MORALITY_PRIMARY-0755','cnd_p151','学会宽容的易错点自检：对照掌握标准逐条核对——能说出公共场合应遵守的规则；能判断违反规则的行为并改正。任一条不成立，先回到定义与前置知识，再做题。','pitfall','morality_primary'),
 ('MORALITY_PRIMARY-0756','cnd_p152','学会反思：理解并践行「学会反思」一课的基本要求，落实生活与安全方面的正确做法。','definition','morality_primary'),
@@ -42804,7 +44192,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MORALITY_PRIMARY-0868','cnd_p019','「错了就要改」典型题（basic）：做错了事，应该怎么做？ 参考答案：C。解析：做错了事要勇于承认、及时改正，才能不断进步。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MORALITY_PRIMARY-0869','cnd_p019','「错了就要改」典型题（standard）：小红向同学借的书不小心被弄皱了，她应该怎么做？ 参考答案：C。解析：弄坏了别人的东西，要诚恳道歉并想办法补救。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MORALITY_PRIMARY-0870','cnd_p019','「错了就要改」典型题（challenge）：关于“错了就要改”，下面哪种说法是正确的？ 参考答案：B。解析：人人都会犯错，关键是知错能改，不是故意的错误也要吸取教训。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('MORALITY_PRIMARY-0871','cnd_p019','「错了就要改」课标要求（生活与安全）：养成规律作息、卫生饮食、安全出行等基本生活习惯，知道遇到危险要告诉信任的大人。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
+('MORALITY_PRIMARY-0871','cnd_p019','「错了就要改」课标要求（生活与安全）：养成规律作息、卫生饮食、安全出行等基本生活习惯，知道遇到危险要告诉信任的大人。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MORALITY_PRIMARY-0872','cnd_p020','「我们有精神」典型题（basic）：想让自己更有精神，下面哪种做法是对的？ 参考答案：A。解析：充足睡眠、适当锻炼和良好的姿势，能让人精神饱满。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MORALITY_PRIMARY-0873','cnd_p020','「我们有精神」典型题（standard）：早晨到校见到老师和同学，怎样能让大家看到你的好精神？ 参考答案：A。解析：昂首微笑、响亮问好，能传递积极向上的好精神。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MORALITY_PRIMARY-0874','cnd_p020','「我们有精神」典型题（challenge）：关于“有精神”，下面哪种说法是正确的？ 参考答案：D。解析：精神状态与睡眠、运动、心情等有关，不是靠喊叫或衣着表现的。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -43186,8 +44575,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MORALITY_PRIMARY-1250','cnd_p114','「开天辟地的大事变」典型题（challenge）：为什么说中国共产党成立是开天辟地的大事变？ 参考答案：B。解析：新中国成立在1949年，清朝在1911年被推翻；党的成立为中国革命带来了坚强领导。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MORALITY_PRIMARY-1251','cnd_p114','「开天辟地的大事变」课标要求（公民与国家）：知道法律与宪法的基本作用，了解公民权利义务和国家机构，依法保护自己，做守法小公民；了解近代以来中华民族奋斗与国家发展的基本史实。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MORALITY_PRIMARY-1252','cnd_p115','「探索中国革命道路」典型题（basic）：1927年8月1日，在中国共产党领导下，打响武装反抗国民党反动派第一枪的是？ 参考答案：C。解析：八一南昌起义打响了武装反抗国民党反动派的第一枪。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('MORALITY_PRIMARY-1253','cnd_p115','「探索中国革命道路」典型题（standard）：体育课上长跑，你很累，想起红军长征的故事，最恰当的做法是？ 参考答案：B。解析：长征精神让我们学会不怕困难、坚持到底，同时也要量力而行。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MORALITY_PRIMARY-1253','cnd_p115','「探索中国革命道路」典型题（standard）：体育课上长跑，你很累，想起红军长征的故事，最恰当的做法是？ 参考答案：B。解析：长征精神让我们学会不怕困难、坚持到底，同时也要量力而行。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MORALITY_PRIMARY-1254','cnd_p115','「探索中国革命道路」典型题（challenge）：毛泽东在井冈山等地开辟的革命道路，通常被概括为？ 参考答案：B。解析：中国共产党从中国国情出发，走出了农村包围城市的革命道路。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MORALITY_PRIMARY-1255','cnd_p115','「探索中国革命道路」课标要求（公民与国家）：知道法律与宪法的基本作用，了解公民权利义务和国家机构，依法保护自己，做守法小公民；了解近代以来中华民族奋斗与国家发展的基本史实。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MORALITY_PRIMARY-1256','cnd_p116','「抗日战争的中流砥柱」典型题（basic）：标志着全国性抗日战争开始的事件是？ 参考答案：A。解析：1937年七七事变后，全国性抗日战争全面爆发；九一八事变是1931年。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -43305,7 +44693,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MORALITY_PRIMARY-1368','cnd_p144','「了解国家机构」典型题（basic）：我国的最高国家权力机关是？ 参考答案：A。解析：全国人民代表大会是最高国家权力机关，国务院是最高国家行政机关。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MORALITY_PRIMARY-1369','cnd_p144','「了解国家机构」典型题（standard）：小红对社区的一项公共设施有改进建议，她应该怎么做？ 参考答案：C。解析：公民可以通过合法渠道向国家机关或人大代表反映意见，参与国家和社会事务管理。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MORALITY_PRIMARY-1370','cnd_p144','「了解国家机构」典型题（challenge）：关于国家机构的分工，下面说法正确的是？ 参考答案：C。解析：全国人大制定法律，国务院是行政机关，人民法院审判，人民检察院是法律监督机关。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('MORALITY_PRIMARY-1371','cnd_p144','「了解国家机构」课标要求（公民与国家）：知道法律与宪法的基本作用，了解公民权利义务和国家机构，依法保护自己，做守法小公民；了解近代以来中华民族奋斗与国家发展的基本史实。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
+('MORALITY_PRIMARY-1371','cnd_p144','「了解国家机构」课标要求（公民与国家）：知道法律与宪法的基本作用，了解公民权利义务和国家机构，依法保护自己，做守法小公民；了解近代以来中华民族奋斗与国家发展的基本史实。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MORALITY_PRIMARY-1372','cnd_p145','「未成年人需特殊保护」典型题（basic）：在我国法律中，未成年人是指？ 参考答案：C。解析：我国法律规定，未满十八周岁的公民是未成年人。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MORALITY_PRIMARY-1373','cnd_p145','「未成年人需特殊保护」典型题（standard）：放学路上，几个高年级同学拦住你要钱。比较恰当的做法是？ 参考答案：D。解析：面对侵害要保证自身安全，及时求助老师、家长或警察，不能私自忍让或冲动对抗。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MORALITY_PRIMARY-1374','cnd_p145','「未成年人需特殊保护」典型题（challenge）：法律为什么要对未成年人给予特殊保护？ 参考答案：C。解析：特殊保护是因为未成年人身心尚未成熟、容易受到侵害，并不意味着可以不守法。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -43687,8 +45076,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('PHYSICS_HIGH-0319','cnp_h064','实验：观察电容器的充、放电现象的掌握路径：1. 能描述电容器充电、放电过程中电流和电压的变化规律；2. 会通过 I-t 图线下的面积（数格子）估算电荷量并求电容；3. 能分析改变电阻等条件时 I-t 图线的变化','method','physics_high'),
 ('PHYSICS_HIGH-0320','cnp_h064','实验：观察电容器的充、放电现象的易错点自检：对照掌握标准逐条核对——能描述电容器充电、放电过程中电流和电压的变化规律；会通过 I-t 图线下的面积（数格子）估算电荷量并求电容；能分析改变电阻等条件时 I-t 图线的变化。任一条不成立，先回到定义与前置知识，再做题。','pitfall','physics_high'),
 ('PHYSICS_HIGH-0321','cnp_h065','带电粒子在电场中的加速：忽略重力时，带电粒子在电场中被加速，由动能定理 qU = ½mv² − ½mv₀² 求末速度或动能。该关系对匀强电场和非匀强电场都成立，只与电势差有关，与两极板间距无关。','definition','physics_high'),
-('PHYSICS_HIGH-0322','cnp_h065','带电粒子在电场中的加速的掌握标准：会用动能定理 qU = ΔE_k 分析带电粒子在加速电场中的速度与动能；知道加速后的速度与 √(q/m) 成正比，能比较不同粒子的末速度；知道 qU = ΔE_k 与电场是否匀强无关','criteria','physics_high');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('PHYSICS_HIGH-0322','cnp_h065','带电粒子在电场中的加速的掌握标准：会用动能定理 qU = ΔE_k 分析带电粒子在加速电场中的速度与动能；知道加速后的速度与 √(q/m) 成正比，能比较不同粒子的末速度；知道 qU = ΔE_k 与电场是否匀强无关','criteria','physics_high'),
 ('PHYSICS_HIGH-0323','cnp_h065','带电粒子在电场中的加速属于能量模块，位于「必修三 第十章 静电场中的能量 10.5」。学习前建议先掌握：电势差、动能定理、牛顿第二定律；再进入带电粒子在电场中的加速的典型题型。','context','physics_high'),
 ('PHYSICS_HIGH-0324','cnp_h065','带电粒子在电场中的加速的掌握路径：1. 会用动能定理 qU = ΔE_k 分析带电粒子在加速电场中的速度与动能；2. 知道加速后的速度与 √(q/m) 成正比，能比较不同粒子的末速度；3. 知道 qU = ΔE_k 与电场是否匀强无关','method','physics_high'),
 ('PHYSICS_HIGH-0325','cnp_h065','带电粒子在电场中的加速的易错点自检：对照掌握标准逐条核对——会用动能定理 qU = ΔE_k 分析带电粒子在加速电场中的速度与动能；知道加速后的速度与 √(q/m) 成正比，能比较不同粒子的末速度；知道 qU = ΔE_k 与电场是否匀强无关。任一条不成立，先回到定义与前置知识，再做题。','pitfall','physics_high'),
@@ -43806,7 +45194,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('PHYSICS_HIGH-0437','cnp_h088','电磁波的发现及应用的掌握标准：知道电磁波的预言和证实及电磁场的物质性；会用 c = λf 计算电磁波的波长或频率；能按波长排列电磁波谱并举例应用','criteria','physics_high'),
 ('PHYSICS_HIGH-0438','cnp_h088','电磁波的发现及应用属于运动和相互作用模块，位于「必修三 第十三章 电磁感应与电磁波初步 13.4」。学习前建议先掌握：电磁感应现象及应用、磁场与磁感线；再进入电磁波的发现及应用的典型题型。','context','physics_high'),
 ('PHYSICS_HIGH-0439','cnp_h088','电磁波的发现及应用的掌握路径：1. 知道电磁波的预言和证实及电磁场的物质性；2. 会用 c = λf 计算电磁波的波长或频率；3. 能按波长排列电磁波谱并举例应用','method','physics_high'),
-('PHYSICS_HIGH-0440','cnp_h088','电磁波的发现及应用的易错点自检：对照掌握标准逐条核对——知道电磁波的预言和证实及电磁场的物质性；会用 c = λf 计算电磁波的波长或频率；能按波长排列电磁波谱并举例应用。任一条不成立，先回到定义与前置知识，再做题。','pitfall','physics_high'),
+('PHYSICS_HIGH-0440','cnp_h088','电磁波的发现及应用的易错点自检：对照掌握标准逐条核对——知道电磁波的预言和证实及电磁场的物质性；会用 c = λf 计算电磁波的波长或频率；能按波长排列电磁波谱并举例应用。任一条不成立，先回到定义与前置知识，再做题。','pitfall','physics_high');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('PHYSICS_HIGH-0441','cnp_h089','能量量子化：知道黑体辐射的实验规律，了解普朗克提出的能量子假设 ε = hν：物体辐射或吸收的能量只能是某一最小单位的整数倍；初步了解微观世界的量子化特征。','definition','physics_high'),
 ('PHYSICS_HIGH-0442','cnp_h089','能量量子化的掌握标准：知道能量子 ε = hν 及普朗克常量的意义；知道黑体辐射强度随温度升高的变化规律；会用 ε = hν 估算光子的能量和光子数','criteria','physics_high'),
 ('PHYSICS_HIGH-0443','cnp_h089','能量量子化属于物质模块，位于「必修三 第十三章 电磁感应与电磁波初步 13.5」。学习前建议先掌握：电磁波的发现及应用；再进入能量量子化的典型题型。','context','physics_high'),
@@ -44188,8 +45577,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('PHYSICS_HIGH-0819','cnp_h164','光电效应现象的掌握路径：1. 能说出光电效应的四条实验规律；2. 能区分光强与光频率各自的作用；3. 会利用饱和光电流估算单位时间逸出的光电子数','method','physics_high'),
 ('PHYSICS_HIGH-0820','cnp_h164','光电效应现象的易错点自检：对照掌握标准逐条核对——能说出光电效应的四条实验规律；能区分光强与光频率各自的作用；会利用饱和光电流估算单位时间逸出的光电子数。任一条不成立，先回到定义与前置知识，再做题。','pitfall','physics_high'),
 ('PHYSICS_HIGH-0821','cnp_h165','爱因斯坦光电效应方程：掌握爱因斯坦光电效应方程 Ek = hν − W0：一个光子的能量一次性被一个电子吸收，一部分用来克服逸出功，其余成为光电子的最大初动能；遏止电压满足 Uc·e = Ek；能分析 Ek−ν 图像的斜率与截距。','definition','physics_high'),
-('PHYSICS_HIGH-0822','cnp_h165','爱因斯坦光电效应方程的掌握标准：会用 Ek = hν − W0 计算最大初动能与截止频率（截止波长）；会由 Uc·e = Ek 求遏止电压；能从 Ek−ν 图像读出 h、W0 和截止频率','criteria','physics_high');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('PHYSICS_HIGH-0822','cnp_h165','爱因斯坦光电效应方程的掌握标准：会用 Ek = hν − W0 计算最大初动能与截止频率（截止波长）；会由 Uc·e = Ek 求遏止电压；能从 Ek−ν 图像读出 h、W0 和截止频率','criteria','physics_high'),
 ('PHYSICS_HIGH-0823','cnp_h165','爱因斯坦光电效应方程属于物质模块，位于「选必三 第四章 原子结构和波粒二象性 4.2」。学习前建议先掌握：光电效应现象、动能定理、黑体辐射与能量子；再进入爱因斯坦光电效应方程的典型题型。','context','physics_high'),
 ('PHYSICS_HIGH-0824','cnp_h165','爱因斯坦光电效应方程的掌握路径：1. 会用 Ek = hν − W0 计算最大初动能与截止频率（截止波长）；2. 会由 Uc·e = Ek 求遏止电压；3. 能从 Ek−ν 图像读出 h、W0 和截止频率','method','physics_high'),
 ('PHYSICS_HIGH-0825','cnp_h165','爱因斯坦光电效应方程的易错点自检：对照掌握标准逐条核对——会用 Ek = hν − W0 计算最大初动能与截止频率（截止波长）；会由 Uc·e = Ek 求遏止电压；能从 Ek−ν 图像读出 h、W0 和截止频率。任一条不成立，先回到定义与前置知识，再做题。','pitfall','physics_high'),
@@ -44307,7 +45695,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('PHYSICS_HIGH-0937','cnp_h013','「静摩擦力」典型题（standard）：重 40 N 的木块放在水平桌面上，最大静摩擦力为 12 N，木块与桌面间的动摩擦因数为 0.25。现用 15 N 的水平力推静止的木块，木块受到的摩擦力大小是多少 N？（只填数值） 参考答案：10。解析：15 N 大于最大静摩擦力 12 N，木块被推动，受到的是滑动摩擦力：f = μN = 0.25 × 40 = 10 N。不能认为摩擦力等于推力 15 N。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('PHYSICS_HIGH-0938','cnp_h013','「静摩擦力」典型题（standard）：手握住重 5 N 的瓶子，使瓶子竖直悬空静止。手握得更紧一些，瓶子仍静止，此时瓶子受到的静摩擦力怎样变化？ 参考答案：A。解析：瓶子静止，竖直方向静摩擦力与重力平衡，大小始终等于 5 N。握得更紧只会使最大静摩擦力增大，不会改变此时的静摩擦力大小。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('PHYSICS_HIGH-0939','cnp_h013','「静摩擦力」课标要求（运动和相互作用）：认识重力、弹力与摩擦力。通过实验，了解胡克定律。知道滑动摩擦和静摩擦现象，能用动摩擦因数计算滑动摩擦力的大小。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
-('PHYSICS_HIGH-0940','cnp_h014','「滑动摩擦力」典型题（basic）：质量为 5 kg 的木箱在水平地面上滑动，木箱与地面间的动摩擦因数为 0.2，g 取 10 m/s²，木箱受到的滑动摩擦力是多少 N？（只填数值） 参考答案：10。解析：水平面上 N = mg = 50 N，f = μN = 0.2 × 50 = 10 N。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('PHYSICS_HIGH-0940','cnp_h014','「滑动摩擦力」典型题（basic）：质量为 5 kg 的木箱在水平地面上滑动，木箱与地面间的动摩擦因数为 0.2，g 取 10 m/s²，木箱受到的滑动摩擦力是多少 N？（只填数值） 参考答案：10。解析：水平面上 N = mg = 50 N，f = μN = 0.2 × 50 = 10 N。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('PHYSICS_HIGH-0941','cnp_h014','「滑动摩擦力」典型题（standard）：质量为 22 kg 的物体在水平地面上，受与水平方向成 37° 斜向上的 100 N 拉力作用做匀速直线运动，g 取 10 m/s²，sin37° = 0.6，cos37° = 0.8。物体与地面间的动摩擦因数是多少？（只填数值） 参考答案：0.5。解析：竖直方向 N = mg - F sin37° = 220 - 60 = 160 N；水平方向 f = F cos37° = 80 N；μ = f/N = 80/160 = 0.5。若误用 N = mg = 220 N，会得到 μ ≈ 0.36。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('PHYSICS_HIGH-0942','cnp_h014','「滑动摩擦力」典型题（standard）：把物体轻放在以恒定速度向右运动的水平传送带上，刚放上去的瞬间物体相对传送带滑动，此时物体受到的摩擦力是哪一个？ 参考答案：B。解析：物体相对传送带向左滑动，所以滑动摩擦力方向向右，与物体将要运动的方向相同，使物体加速。滑动摩擦力方向与“相对运动”方向相反，不一定与运动方向相反；此时有相对滑动，不是静摩擦力。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('PHYSICS_HIGH-0943','cnp_h014','「滑动摩擦力」课标要求（运动和相互作用）：认识重力、弹力与摩擦力。通过实验，了解胡克定律。知道滑动摩擦和静摩擦现象，能用动摩擦因数计算滑动摩擦力的大小。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
@@ -44689,8 +46078,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('PHYSICS_HIGH-1319','cnp_h102','「实验：用单摆测量重力加速度」典型题（basic）：用单摆测重力加速度时，摆长应怎样测量？ 参考答案：B。解析：摆长是悬点到摆球球心的距离，等于摆线长加摆球半径。只测摆线长度会使 l 偏小，加直径则偏大。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('PHYSICS_HIGH-1320','cnp_h102','「实验：用单摆测量重力加速度」典型题（standard）：某同学改变摆长 l，测得对应周期 T，作出 T²–l 图像为过原点的直线，斜率为 4.00 s²/m。取 π² = 9.86，由此求得当地重力加速度是多少 m/s²？（保留两位小数，只填数值） 参考答案：9.86。解析：由 T² = (4π²/g)l 知斜率 k = 4π²/g，g = 4π²/k = 4 × 9.86/4.00 = 9.86 m/s²。图像法比单组数据代入公式更能减小偶然误差。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('PHYSICS_HIGH-1321','cnp_h102','「实验：用单摆测量重力加速度」典型题（standard）：某同学实验时把摆线长 l′（没有加摆球半径）当作摆长，以 l′ 为横轴、T² 为纵轴作图，则图线有什么特点？ 参考答案：A。解析：真实摆长 l = l′ + r，T² = (4π²/g)(l′ + r)，当 l′ = 0 时 T² = 4π²r/g > 0，所以纵轴上有正截距，但斜率仍为 4π²/g，g 的测量值不变。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('PHYSICS_HIGH-1322','cnp_h102','「实验：用单摆测量重力加速度」课标要求（实验探究）：用单摆测量重力加速度的大小','curriculum','国家课程标准原文（cn-math-taxonomy 整理）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('PHYSICS_HIGH-1322','cnp_h102','「实验：用单摆测量重力加速度」课标要求（实验探究）：用单摆测量重力加速度的大小','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('PHYSICS_HIGH-1323','cnp_h102','「实验：用单摆测量重力加速度」课标要求（运动和相互作用）：通过实验，探究单摆的周期与摆长的定量关系。知道单摆周期与摆长、重力加速度的关系。会用单摆测量重力加速度的大小。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('PHYSICS_HIGH-1324','cnp_h103','「受迫振动与共振」典型题（basic）：物体在周期性驱动力作用下做受迫振动，稳定后它的振动频率等于什么？ 参考答案：A。解析：受迫振动稳定后按驱动力的频率振动，与物体自身的固有频率无关；当两者相等时才发生共振。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('PHYSICS_HIGH-1325','cnp_h103','「受迫振动与共振」典型题（standard）：保持驱动力大小不变，让驱动力的频率 f 从远小于固有频率逐渐增大到远大于固有频率，受迫振动的振幅怎样变化？ 参考答案：B。解析：共振曲线是单峰曲线：f 越接近固有频率，振幅越大；f 等于固有频率时振幅最大，之后又减小。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -44808,7 +46196,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('PHYSICS_HIGH-1437','cnp_h130','「互感和自感」典型题（standard）：两个完全相同的灯泡 A、B：A 与线圈 L 串联，B 与定值电阻 R 串联，两支路并联后接到电源。L 的直流电阻与 R 相等。闭合开关的瞬间及稳定后，下列说法正确的是哪一个？ 参考答案：B。解析：闭合瞬间 L 产生自感电动势阻碍电流增大，A 支路电流逐渐增大；B 支路只有电阻，电流立即达到稳定值。稳定后自感消失，L 只相当于电阻，与 R 相等，两灯一样亮。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('PHYSICS_HIGH-1438','cnp_h130','「互感和自感」典型题（standard）：一个自感系数为 2 H 的线圈，通过的电流在 0.01 s 内由 0.5 A 均匀减小到 0，线圈中自感电动势的大小是多少 V？（只填数值） 参考答案：100。解析：E = LΔI/Δt = 2 × 0.5 ÷ 0.01 = 100 V。自感电动势的大小与电流变化的快慢成正比，而不是与电流大小成正比。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('PHYSICS_HIGH-1439','cnp_h130','「互感和自感」课标要求（运动和相互作用）：通过实验，了解自感现象和涡流现象。能举例说明自感现象和涡流现象在生产生活中的应用。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
-('PHYSICS_HIGH-1440','cnp_h131','「交变电流的产生」典型题（basic）：矩形线圈在匀强磁场中绕垂直于磁场的轴匀速转动。线圈转到中性面位置（线圈平面与磁场垂直）时，下列说法正确的是哪一个？ 参考答案：D。解析：中性面处线圈平面与磁场垂直，磁通量最大，但此时线圈边的速度与磁感线平行，不切割磁感线，Φ 的变化率为零，e = 0；线圈每经过一次中性面，电流方向改变一次。磁通量最大处恰是电动势为零处，二者不要混为一谈。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('PHYSICS_HIGH-1440','cnp_h131','「交变电流的产生」典型题（basic）：矩形线圈在匀强磁场中绕垂直于磁场的轴匀速转动。线圈转到中性面位置（线圈平面与磁场垂直）时，下列说法正确的是哪一个？ 参考答案：D。解析：中性面处线圈平面与磁场垂直，磁通量最大，但此时线圈边的速度与磁感线平行，不切割磁感线，Φ 的变化率为零，e = 0；线圈每经过一次中性面，电流方向改变一次。磁通量最大处恰是电动势为零处，二者不要混为一谈。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('PHYSICS_HIGH-1441','cnp_h131','「交变电流的产生」典型题（standard）：一个 N = 50 匝的矩形线圈，面积 S = 0.01 m²，在 B = 0.4 T 的匀强磁场中绕垂直于磁场的轴以 ω = 100 rad/s 匀速转动。求感应电动势的峰值 Em（单位 V，只填数值）。 参考答案：20。解析：Em = NBSω = 50 × 0.4 × 0.01 × 100 = 20 V。漏掉匝数 N 会得到 0.4 V。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('PHYSICS_HIGH-1442','cnp_h131','「交变电流的产生」典型题（advanced）：其他条件不变，仅把矩形线圈在匀强磁场中的转速增大为原来的 2 倍，则产生的正弦交变电动势的峰值 Em 和周期 T 的变化是哪一个？ 参考答案：A。解析：Em = NBSω，ω = 2πn，转速加倍则 ω 加倍，Em 加倍；周期 T = 2π/ω，变为原来的一半。Em 与 ω 成正比，不是平方关系。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('PHYSICS_HIGH-1443','cnp_h131','「交变电流的产生」课标要求（运动和相互作用）：通过实验，认识交变电流。能用公式和图像描述正弦交变电流。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
@@ -45190,8 +46579,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('PHYSICS_JUNIOR-0168','cnp_034','摩擦力属于运动和相互作用模块，位于「八下 第八章 运动和力 8.3」。学习前建议先掌握：二力平衡；再进入摩擦力的典型题型。','context','physics_junior'),
 ('PHYSICS_JUNIOR-0169','cnp_034','摩擦力的掌握路径：1. 能说出影响滑动摩擦力大小的两个因素；2. 知道测滑动摩擦力要匀速直线拉动木块；3. 能判断增大或减小摩擦的方法','method','physics_junior'),
 ('PHYSICS_JUNIOR-0170','cnp_034','摩擦力的易错点自检：对照掌握标准逐条核对——能说出影响滑动摩擦力大小的两个因素；知道测滑动摩擦力要匀速直线拉动木块；能判断增大或减小摩擦的方法。任一条不成立，先回到定义与前置知识，再做题。','pitfall','physics_junior'),
-('PHYSICS_JUNIOR-0171','cnp_035','同一直线上二力的合成：了解合力的概念，知道同一直线上方向相同的两个力的合力等于二力之和，方向相反时等于二力之差、方向与较大的力相同。','definition','physics_junior');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('PHYSICS_JUNIOR-0171','cnp_035','同一直线上二力的合成：了解合力的概念，知道同一直线上方向相同的两个力的合力等于二力之和，方向相反时等于二力之差、方向与较大的力相同。','definition','physics_junior'),
 ('PHYSICS_JUNIOR-0172','cnp_035','同一直线上二力的合成的掌握标准：会求同一直线上同向两力的合力；会求同一直线上反向两力的合力并判断方向','criteria','physics_junior'),
 ('PHYSICS_JUNIOR-0173','cnp_035','同一直线上二力的合成属于运动和相互作用模块，位于「八下 第八章 运动和力 8.4」。学习前建议先掌握：二力平衡；再进入同一直线上二力的合成的典型题型。','context','physics_junior'),
 ('PHYSICS_JUNIOR-0174','cnp_035','同一直线上二力的合成的掌握路径：1. 会求同一直线上同向两力的合力；2. 会求同一直线上反向两力的合力并判断方向','method','physics_junior'),
@@ -45309,7 +46697,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('PHYSICS_JUNIOR-0286','cnp_058','热机的效率：知道燃料的热值，会用 Q放 = mq 计算；知道热机效率是用来做有用功的能量与燃料完全燃烧放出能量之比，了解提高热机效率的途径。','definition','physics_junior'),
 ('PHYSICS_JUNIOR-0287','cnp_058','热机的效率的掌握标准：会用 Q = mq 计算燃料放出的热量；知道热值是燃料的特性；会计算热机效率','criteria','physics_junior'),
 ('PHYSICS_JUNIOR-0288','cnp_058','热机的效率属于能量模块，位于「九全 第十四章 内能的利用 14.3」。学习前建议先掌握：热机、热量 比热容；再进入热机的效率的典型题型。','context','physics_junior'),
-('PHYSICS_JUNIOR-0289','cnp_058','热机的效率的掌握路径：1. 会用 Q = mq 计算燃料放出的热量；2. 知道热值是燃料的特性；3. 会计算热机效率','method','physics_junior'),
+('PHYSICS_JUNIOR-0289','cnp_058','热机的效率的掌握路径：1. 会用 Q = mq 计算燃料放出的热量；2. 知道热值是燃料的特性；3. 会计算热机效率','method','physics_junior');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('PHYSICS_JUNIOR-0290','cnp_058','热机的效率的易错点自检：对照掌握标准逐条核对——会用 Q = mq 计算燃料放出的热量；知道热值是燃料的特性；会计算热机效率。任一条不成立，先回到定义与前置知识，再做题。','pitfall','physics_junior'),
 ('PHYSICS_JUNIOR-0291','cnp_059','跨学科实践：制作简易热机模型：利用内能做功的原理设计并制作简易热机模型（如蒸汽小船、热气流风车），分析其中的能量转化和提高效率的方法。','definition','physics_junior'),
 ('PHYSICS_JUNIOR-0292','cnp_059','跨学科实践：制作简易热机模型的掌握标准：能说出简易热机模型中的能量转化；能提出提高模型效率的改进办法','criteria','physics_junior'),
@@ -45691,8 +47080,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('PHYSICS_JUNIOR-0668','cnp_046','「功率」典型题（standard）：汽车上坡时司机通常换低速挡，目的是什么？ 参考答案：C。解析：由 P = Fv，功率一定时速度越小牵引力越大。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('PHYSICS_JUNIOR-0669','cnp_046','「功率」典型题（standard）：汽车以 20 m/s 的速度匀速行驶，牵引力为 3000 N，发动机的功率是多少 W？（只填数值） 参考答案：60000。解析：P = Fv = 3000 × 20 = 60000 W。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('PHYSICS_JUNIOR-0670','cnp_046','「功率」课标要求（能量）：知道机械功和功率。用生活中的实例说明机械功和功率的含义。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
-('PHYSICS_JUNIOR-0671','cnp_047','「动能和势能」典型题（basic）：动能的大小与哪些因素有关？ 参考答案：D。解析：物体质量越大、速度越大，动能越大。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('PHYSICS_JUNIOR-0671','cnp_047','「动能和势能」典型题（basic）：动能的大小与哪些因素有关？ 参考答案：D。解析：物体质量越大、速度越大，动能越大。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('PHYSICS_JUNIOR-0672','cnp_047','「动能和势能」典型题（standard）：在探究动能大小与速度关系的实验中，让同一小球从斜面不同高度由静止滚下，这样做的目的是什么？ 参考答案：A。解析：同一小球质量相同；从不同高度滚下，到达底端的速度不同。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('PHYSICS_JUNIOR-0673','cnp_047','「动能和势能」典型题（standard）：为什么交通部门对大货车的限速比小汽车低？ 参考答案：D。解析：动能与质量有关，速度相同时大货车动能大，发生事故危害大，所以限速低。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('PHYSICS_JUNIOR-0674','cnp_047','「动能和势能」课标要求（能量）：知道动能、势能和机械能。通过实验，了解动能和势能的相互转化。举例说明机械能和其他形式能量的相互转化。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
@@ -45810,7 +47198,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('PHYSICS_JUNIOR-0786','cnp_070','「电流与电压、电阻的关系」课标要求（能量）：知道电压、电流和电阻。探究电流与电压、电阻的关系，理解欧姆定律。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('PHYSICS_JUNIOR-0787','cnp_070','「电流与电压、电阻的关系」课标要求（实验探究）：探究电流与电压、电阻的关系。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('PHYSICS_JUNIOR-0788','cnp_071','「欧姆定律」典型题（basic）：一个 10 Ω 的电阻两端电压为 3 V，通过它的电流是多少 A？（只填数值） 参考答案：0.3。解析：I = U/R = 3 ÷ 10 = 0.3 A。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('PHYSICS_JUNIOR-0789','cnp_071','「欧姆定律」典型题（standard）：关于 R = U/I，下列说法正确的是哪一个？ 参考答案：D。解析：R = U/I 只是计算电阻的方法，电阻由材料、长度、横截面积和温度决定。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('PHYSICS_JUNIOR-0789','cnp_071','「欧姆定律」典型题（standard）：关于 R = U/I，下列说法正确的是哪一个？ 参考答案：D。解析：R = U/I 只是计算电阻的方法，电阻由材料、长度、横截面积和温度决定。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('PHYSICS_JUNIOR-0790','cnp_071','「欧姆定律」典型题（standard）：某导体两端加 4 V 电压时电流为 0.2 A，当它两端电压为 0 时，它的电阻是多少？ 参考答案：C。解析：R = 4 ÷ 0.2 = 20 Ω；电阻与电压无关，电压为 0 时仍为 20 Ω。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('PHYSICS_JUNIOR-0791','cnp_071','「欧姆定律」课标要求（能量）：知道电压、电流和电阻。探究电流与电压、电阻的关系，理解欧姆定律。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('PHYSICS_JUNIOR-0792','cnp_072','「电阻的测量」典型题（basic）：伏安法测电阻的原理是什么？ 参考答案：A。解析：用电压表测 U、电流表测 I，由 R = U/I 求电阻。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -46192,8 +47581,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('POLITICS_HIGH-0278','cnz_h056','最广泛的人民民主属于政治与法治模块，位于「必修三 第四课 人民民主专政的社会主义国家」。学习前建议先掌握：人民民主专政；再进入最广泛的人民民主的典型题型。','context','politics_high'),
 ('POLITICS_HIGH-0279','cnz_h056','最广泛的人民民主的掌握路径：1. 能按最广泛、最真实、最管用说明人民民主；2. 能用一件事判断它体现的是哪一个“最”','method','politics_high'),
 ('POLITICS_HIGH-0280','cnz_h056','最广泛的人民民主的易错点自检：对照掌握标准逐条核对——能按最广泛、最真实、最管用说明人民民主；能用一件事判断它体现的是哪一个“最”。任一条不成立，先回到定义与前置知识，再做题。','pitfall','politics_high'),
-('POLITICS_HIGH-0281','cnz_h057','人民代表大会制度：人民代表大会制度是我国的根本政治制度，是人民民主专政的政权组织形式。人民选举人大代表组成人民代表大会，作为国家权力机关，统一行使国家权力。国家行政机关、监察机关、审判机关、检察机关都由人大产生，对人大负责，受人大监督。全国人大是最高国家权力机关。','definition','politics_high');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('POLITICS_HIGH-0281','cnz_h057','人民代表大会制度：人民代表大会制度是我国的根本政治制度，是人民民主专政的政权组织形式。人民选举人大代表组成人民代表大会，作为国家权力机关，统一行使国家权力。国家行政机关、监察机关、审判机关、检察机关都由人大产生，对人大负责，受人大监督。全国人大是最高国家权力机关。','definition','politics_high'),
 ('POLITICS_HIGH-0282','cnz_h057','人民代表大会制度的掌握标准：能说明人民代表大会制度为什么是根本政治制度；能说明其他国家机关与人大的关系','criteria','politics_high'),
 ('POLITICS_HIGH-0283','cnz_h057','人民代表大会制度属于政治与法治模块，位于「必修三 第五课 我国的根本政治制度」。学习前建议先掌握：人民民主专政、最广泛的人民民主；再进入人民代表大会制度的典型题型。','context','politics_high'),
 ('POLITICS_HIGH-0284','cnz_h057','人民代表大会制度的掌握路径：1. 能说明人民代表大会制度为什么是根本政治制度；2. 能说明其他国家机关与人大的关系','method','politics_high'),
@@ -46311,7 +47699,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('POLITICS_HIGH-0396','cnz_h080','世界的物质统一性：世界的真正统一性在于它的物质性，而不是统一于某种精神或某一种具体的物质形态，因此不存在超自然的精神主宰。物质是不依赖于人的意识、并能为人的意识所反映的客观实在。规律是事物本身固有的本质联系，人可以认识和利用规律，但不能创造或消灭规律。','definition','politics_high'),
 ('POLITICS_HIGH-0397','cnz_h080','世界的物质统一性的掌握标准：能说明世界统一于物质，物质是可被意识反映的客观实在；能说明规律客观，人可以认识利用但不能创造或消灭规律','criteria','politics_high'),
 ('POLITICS_HIGH-0398','cnz_h080','世界的物质统一性属于哲学与文化模块，位于「必修四 第二课 探究世界的本质」。学习前建议先掌握：哲学的基本问题、马克思主义哲学；再进入世界的物质统一性的典型题型。','context','politics_high'),
-('POLITICS_HIGH-0399','cnz_h080','世界的物质统一性的掌握路径：1. 能说明世界统一于物质，物质是可被意识反映的客观实在；2. 能说明规律客观，人可以认识利用但不能创造或消灭规律','method','politics_high'),
+('POLITICS_HIGH-0399','cnz_h080','世界的物质统一性的掌握路径：1. 能说明世界统一于物质，物质是可被意识反映的客观实在；2. 能说明规律客观，人可以认识利用但不能创造或消灭规律','method','politics_high');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('POLITICS_HIGH-0400','cnz_h080','世界的物质统一性的易错点自检：对照掌握标准逐条核对——能说明世界统一于物质，物质是可被意识反映的客观实在；能说明规律客观，人可以认识利用但不能创造或消灭规律。任一条不成立，先回到定义与前置知识，再做题。','pitfall','politics_high'),
 ('POLITICS_HIGH-0401','cnz_h081','一切从实际出发：一切从实际出发、实事求是，是指从客观存在的事物出发，找出其中固有的规律，作为行动的向导。它要求先调查实际情况，使主观认识符合客观实际，而不是从愿望、本本或外地的现成经验出发。客观情况变化以后，原来的判断和做法也要随之调整。','definition','politics_high'),
 ('POLITICS_HIGH-0402','cnz_h081','一切从实际出发的掌握标准：能说明一切从实际出发就是按客观实际及其规律办事；能把从实际出发和从主观愿望或现成本本出发区分开','criteria','politics_high'),
@@ -46693,8 +48082,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('POLITICS_HIGH-0778','cnz_h004','「空想社会主义的主张与局限」典型题（basic）：十九世纪初空想社会主义最著名的三位代表是谁？ 参考答案：B。解析：十九世纪初空想社会主义的代表是圣西门、傅立叶和欧文。马克思、恩格斯创立的是科学社会主义，列宁、毛泽东不是这三位代表。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('POLITICS_HIGH-0779','cnz_h004','「空想社会主义的主张与局限」典型题（standard）：空想社会主义的主要局限是什么？ 参考答案：D。解析：他们批判了资本主义，这是贡献；局限在于只靠劝说和试验，看不到无产阶级和人民群众的力量，也没有揭示规律。唯物史观不是他们创立的，他们的试验也没有建立起稳固的社会主义制度。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('POLITICS_HIGH-0780','cnz_h004','「空想社会主义的主张与局限」典型题（challenge）：为什么不能把空想社会主义直接称作科学社会主义？ 参考答案：A。解析：合理设想使它成为思想来源，但没有唯物史观和剩余价值学说，就还停在空想。他们并不反对批判资本主义，也没有创立剩余价值学说。科学社会主义正是在这种批判的基础上继续前进的。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('POLITICS_HIGH-0781','cnz_h004','「空想社会主义的主张与局限」课标要求（中国特色社会主义）：分析资本主义社会的历史地位，概述社会主义从空想到科学、从理论到现实的历史轨迹，阐明人类社会发展的趋势。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('POLITICS_HIGH-0781','cnz_h004','「空想社会主义的主张与局限」课标要求（中国特色社会主义）：分析资本主义社会的历史地位，概述社会主义从空想到科学、从理论到现实的历史轨迹，阐明人类社会发展的趋势。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('POLITICS_HIGH-0782','cnz_h005','「科学社会主义的创立」典型题（basic）：科学社会主义创立的两大理论基石是什么？ 参考答案：C。解析：两大理论基石是唯物史观和剩余价值学说。阶级调和、孤立试验是空想社会主义的做法。地理环境、人口、地租和君权神授都说明不了这一创立。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('POLITICS_HIGH-0783','cnz_h005','「科学社会主义的创立」典型题（standard）：剩余价值学说对创立科学社会主义的作用是什么？ 参考答案：A。解析：剩余价值学说说明工人创造的价值中有一部分被资本家占有，从而揭示剥削秘密，并找到无产阶级这支变革力量。它不证明共同占有，也不把剥削归结为封建地租，更不能代替唯物史观。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('POLITICS_HIGH-0784','cnz_h005','「科学社会主义的创立」典型题（challenge）：有人把两大发现说成地理环境决定论加上阶级调和。问题在哪里？ 参考答案：B。解析：马克思、恩格斯用来使社会主义变成科学的，是唯物史观和剩余价值学说。唯物史观肯定人民群众的作用，并用社会基本矛盾说明历史，不是地理环境决定论。阶级调和解决不了变革旧社会靠什么力量的问题。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -46812,7 +48200,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('POLITICS_HIGH-0896','cnz_h033','「新发展理念」典型题（challenge）：一地只强调做大总量，忽视差距、资源消耗和成果共享。这为什么不符合新发展理念？ 参考答案：B。解析：新发展理念用创新、协调、绿色、开放、共享共同回答怎样实现以人民为中心的发展。只做大总量，等于拆散了这个整体。五条之间也不是互相取消的关系。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('POLITICS_HIGH-0897','cnz_h033','「新发展理念」课标要求（经济与社会）：阐释以人民为中心的发展思想和创新、协调、绿色、开放、共享的新发展理念，解释经济发展方式的转变和供给侧结构性改革，评析经济发展中践行社会责任的实例。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('POLITICS_HIGH-0898','cnz_h034','「供给侧结构性改革」典型题（basic）：供给侧结构性改革的着眼点是？ 参考答案：D。解析：改革从供给质量入手，让供给结构适应需求。只刺激需求、压缩一切生产或取消价格，都不是这一改革的着眼点。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('POLITICS_HIGH-0899','cnz_h034','「供给侧结构性改革」典型题（standard）：某种产品大量积压，同时适用的优质产品又供给不足。更符合这一改革的做法是？ 参考答案：B。解析：积压说明有无效供给，优质产品不足说明有效供给不够，应当调整结构。继续增产低端产品、只压需求或关掉有效生产者，都与提高供给质量相反。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('POLITICS_HIGH-0899','cnz_h034','「供给侧结构性改革」典型题（standard）：某种产品大量积压，同时适用的优质产品又供给不足。更符合这一改革的做法是？ 参考答案：B。解析：积压说明有无效供给，优质产品不足说明有效供给不够，应当调整结构。继续增产低端产品、只压需求或关掉有效生产者，都与提高供给质量相反。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('POLITICS_HIGH-0900','cnz_h034','「供给侧结构性改革」典型题（challenge）：为什么说这一改革不是简单地刺激需求，也不是不要需求？ 参考答案：C。解析：需求仍然是供给要适应的对象，但单靠刺激需求解决不了供给错位。改革是贯彻新发展理念的举措，要区别无效供给和有效供给，不是平均削减。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('POLITICS_HIGH-0901','cnz_h034','「供给侧结构性改革」课标要求（经济与社会）：阐释以人民为中心的发展思想和创新、协调、绿色、开放、共享的新发展理念，解释经济发展方式的转变和供给侧结构性改革，评析经济发展中践行社会责任的实例。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('POLITICS_HIGH-0902','cnz_h035','「巩固和发展实体经济」典型题（basic）：国民经济的根基是？ 参考答案：A。解析：实体经济创造物质财富，是国民经济的根基。脱离生产的炒作和投机不能代替农业、制造业等实体部门。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -47194,8 +48583,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('POLITICS_HIGH-1278','cnz_h129','「民事责任与犯罪的界限」典型题（basic）：民事责任与犯罪在法律评价上的主要差别是什么？ 参考答案：C。解析：民事责任主要是补偿。犯罪由刑法评价，并依法追究刑事责任。承担民事责任不等于定罪，民事责任也不是刑罚本身。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('POLITICS_HIGH-1279','cnz_h129','「民事责任与犯罪的界限」典型题（standard）：甲因过错损坏乙的物品，法律没有把这种行为明文规定为犯罪。应当如何理解？ 参考答案：A。解析：法律没有明文规定为犯罪的，不得定罪处刑。损坏物品仍应依法承担民事责任，不能因为不构成犯罪就拒绝补偿。生气不能代替法律规定，民事责任也不能替代刑事责任。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('POLITICS_HIGH-1280','cnz_h129','「民事责任与犯罪的界限」典型题（challenge）：甲侵害乙的人身权益后赔偿了损失。有人说赔了就不可能再构成犯罪，也有人说一旦构成犯罪就不必再赔偿。哪种判断正确？ 参考答案：B。解析：构成犯罪与否要由刑法评价，赔偿不能代替这一评价。依法构成犯罪的，仍可能要承担民事责任。两种责任分别处理，不是互相取消。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('POLITICS_HIGH-1281','cnz_h129','「民事责任与犯罪的界限」课标要求（法律与生活）：理解侵权责任的内容，树立依法承担责任的观念。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('POLITICS_HIGH-1281','cnz_h129','「民事责任与犯罪的界限」课标要求（法律与生活）：理解侵权责任的内容，树立依法承担责任的观念。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('POLITICS_HIGH-1282','cnz_h130','「家庭中的权利义务」典型题（basic）：父母对未成年子女主要负有什么义务？ 参考答案：D。解析：父母对未成年子女负有监护和抚养义务。方向不能颠倒成子女监护父母，也不能推迟到继承开始，更不能把监护全部交回子女自己。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('POLITICS_HIGH-1283','cnz_h130','「家庭中的权利义务」典型题（standard）：被继承人留有合法遗嘱，指定房屋由长子继承，配偶和父母仍在。房屋应如何继承？ 参考答案：B。解析：合法的遗嘱继承优先于法定继承，房屋按遗嘱由长子继承。第一顺序继承人仍然存在，并不使合法遗嘱当然失效。法定继承第一顺序是配偶、子女、父母，不是兄弟姐妹。两种制度都存在。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('POLITICS_HIGH-1284','cnz_h130','「家庭中的权利义务」典型题（challenge）：合法遗嘱只处分了存款，没有提到房屋，房屋也没有其他遗嘱。应当怎样继承？ 参考答案：C。解析：遗嘱只处分它所涉及的财产。存款有合法遗嘱，按遗嘱继承；房屋没有遗嘱，适用法定继承，第一顺序是配偶、子女、父母。不合法的遗嘱不能优先，债权人、朋友和同事也不是第一顺序。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -47292,6 +48680,275 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('POLITICS_HIGH-1375','cnz_h153','「超前思维」典型题（standard）：有根据的预测不同于胡猜，是因为？ 参考答案：A。解析：探索性不是任意性。没有对现实矛盾和条件的分析，预测就失去根据。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('POLITICS_HIGH-1376','cnz_h153','「超前思维」典型题（challenge）：用“以后一定会更好”代替对条件的分析。这还不是超前思维，因为？ 参考答案：B。解析：超前思维要说明依据什么条件、可能出现什么态势、以后如何检验。愿望句没有这些内容。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('POLITICS_HIGH-1377','cnz_h153','「超前思维」课标要求（逻辑与思维）：体会超前思维是对常识局限性的突破和超越；把握超前思维的探索性、预测性特点；了解创造性预测事物发展态势的意义。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
+('PROGRAMMING-0001','PROGRAMMING-BASE-001','【定义】程序的编译与执行过程：C 程序经预处理（展开 #include、#define）、编译（生成汇编）、汇编（生成目标文件）、链接（合并库函数）四步生成可执行文件；main 是程序入口。','definition','programming'),
+('PROGRAMMING-0002','PROGRAMMING-BASE-001','【考核要点】程序的编译与执行过程：能说出四个阶段各自产出什么文件。；能解释为什么要链接才能运行。；能看懂 gcc -o 的常用参数。','criteria','programming'),
+('PROGRAMMING-0003','PROGRAMMING-BASE-001','【解题步骤】程序的编译与执行过程：第1步 能说出四个阶段各自产出什么文件。；第2步 能解释为什么要链接才能运行。；第3步 能看懂 gcc -o 的常用参数。','method','programming'),
+('PROGRAMMING-0004','PROGRAMMING-BASE-001','【例题】只编译不链接，编译器会报什么错误？
+【参考答案】链接错误（undefined reference），因为找不到 main 或被调用函数的定义。','example','programming'),
+('PROGRAMMING-0005','PROGRAMMING-BASE-001','【易错根因】程序的编译与执行过程：常见错误是把编译错误与链接错误混为一谈。','pitfall','programming'),
+('PROGRAMMING-0006','PROGRAMMING-BASE-001','【知识定位】程序的编译与执行过程属于「程序基础」模块，是本课程的知识链起点。','context','programming'),
+('PROGRAMMING-0007','PROGRAMMING-BASE-002','【定义】基本数据类型与取值范围：char 1 字节、short 2 字节、int 通常 4 字节、long long 8 字节；有符号数用补码表示，int 范围 −2³¹~2³¹−1；溢出是未定义行为。','definition','programming'),
+('PROGRAMMING-0008','PROGRAMMING-BASE-002','【考核要点】基本数据类型与取值范围：能写出各类型的字节数与取值范围。；能判断赋值是否溢出。；能解释补码下 −1 的二进制表示。','criteria','programming'),
+('PROGRAMMING-0009','PROGRAMMING-BASE-002','【解题步骤】基本数据类型与取值范围：第1步 能写出各类型的字节数与取值范围。；第2步 能判断赋值是否溢出。；第3步 能解释补码下 −1 的二进制表示。','method','programming'),
+('PROGRAMMING-0010','PROGRAMMING-BASE-002','【例题】int 型变量存 2147483648 会发生什么？
+【参考答案】溢出，属于未定义行为，实际通常回绕为 −2147483648。','example','programming'),
+('PROGRAMMING-0011','PROGRAMMING-BASE-002','【易错根因】基本数据类型与取值范围：常见错误是假设 int 一定是 4 字节而不使用 sizeof 检查。','pitfall','programming'),
+('PROGRAMMING-0012','PROGRAMMING-BASE-002','【知识定位】基本数据类型与取值范围属于「程序基础」模块，是本课程的知识链起点。','context','programming'),
+('PROGRAMMING-0013','PROGRAMMING-BASE-003','【定义】变量、作用域与存储类别：局部变量在栈上、函数返回即失效；全局变量与 static 局部变量在静态存储区，生命周期贯穿程序；extern 声明外部变量。','definition','programming'),
+('PROGRAMMING-0014','PROGRAMMING-BASE-003','【考核要点】变量、作用域与存储类别：能区分局部变量与全局变量的作用域。；能说明 static 局部变量只初始化一次的原因。；能判断同名变量遮蔽关系。','criteria','programming'),
+('PROGRAMMING-0015','PROGRAMMING-BASE-003','【解题步骤】变量、作用域与存储类别：第1步 能区分局部变量与全局变量的作用域。；第2步 能说明 static 局部变量只初始化一次的原因。；第3步 能判断同名变量遮蔽关系。','method','programming'),
+('PROGRAMMING-0016','PROGRAMMING-BASE-003','【例题】static int x; 在函数内定义，函数第二次调用时 x 的值是多少？
+【参考答案】保留上次的值，不会被重新初始化为 0。','example','programming'),
+('PROGRAMMING-0017','PROGRAMMING-BASE-003','【易错根因】变量、作用域与存储类别：常见错误是认为 static 局部变量每次调用都重新初始化。','pitfall','programming'),
+('PROGRAMMING-0018','PROGRAMMING-BASE-003','【知识定位】变量、作用域与存储类别属于「程序基础」模块，学习前应先掌握：基本数据类型与取值范围。','context','programming'),
+('PROGRAMMING-0019','PROGRAMMING-BASE-004','【定义】运算符与表达式：算术、关系、逻辑、位、赋值、逗号运算符按优先级与结合性求值；&& 与 || 有短路求值；整数除法向零截断。','definition','programming'),
+('PROGRAMMING-0020','PROGRAMMING-BASE-004','【考核要点】运算符与表达式：能写出表达式的求值顺序。；能利用短路求值避免空指针。；能区分 = 与 ==。','criteria','programming'),
+('PROGRAMMING-0021','PROGRAMMING-BASE-004','【解题步骤】运算符与表达式：第1步 能写出表达式的求值顺序。；第2步 能利用短路求值避免空指针。；第3步 能区分 = 与 ==。','method','programming'),
+('PROGRAMMING-0022','PROGRAMMING-BASE-004','【例题】表达式 7/2 与 7%2 的结果分别是什么？
+【参考答案】3 和 1（整数除法截断）。','example','programming');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('PROGRAMMING-0023','PROGRAMMING-BASE-004','【易错根因】运算符与表达式：常见错误是在 if 条件里把 == 写成 =，导致赋值后恒为真。','pitfall','programming'),
+('PROGRAMMING-0024','PROGRAMMING-BASE-004','【知识定位】运算符与表达式属于「程序基础」模块，学习前应先掌握：基本数据类型与取值范围。','context','programming'),
+('PROGRAMMING-0025','PROGRAMMING-BASE-005','【定义】输入输出与格式化：printf 用格式符 %d %f %s %c %p 控制输出，scanf 需传地址且返回值是成功读入的项数；缓冲区残留的换行符常导致读字符异常。','definition','programming'),
+('PROGRAMMING-0026','PROGRAMMING-BASE-005','【考核要点】输入输出与格式化：能写出各类型的格式符。；能检查 scanf 返回值做输入校验。；能处理 %c 读到换行符的问题。','criteria','programming'),
+('PROGRAMMING-0027','PROGRAMMING-BASE-005','【解题步骤】输入输出与格式化：第1步 能写出各类型的格式符。；第2步 能检查 scanf 返回值做输入校验。；第3步 能处理 %c 读到换行符的问题。','method','programming'),
+('PROGRAMMING-0028','PROGRAMMING-BASE-005','【例题】scanf("%d", &n) 返回 0 说明什么？
+【参考答案】没有成功读入任何整数（输入不是数字）。','example','programming'),
+('PROGRAMMING-0029','PROGRAMMING-BASE-005','【易错根因】输入输出与格式化：常见错误是 scanf 传变量名而不是地址。','pitfall','programming'),
+('PROGRAMMING-0030','PROGRAMMING-BASE-005','【知识定位】输入输出与格式化属于「程序基础」模块，学习前应先掌握：运算符与表达式。','context','programming'),
+('PROGRAMMING-0031','PROGRAMMING-BASE-006','【定义】预处理指令：#include 引入头文件、#define 定义宏（文本替换，无类型检查）、#ifdef 条件编译；宏参数需加括号防止优先级错误。','definition','programming'),
+('PROGRAMMING-0032','PROGRAMMING-BASE-006','【考核要点】预处理指令：能写出带参数宏并说明加括号的原因。；能用条件编译控制调试输出。；能区分宏与函数的差异。','criteria','programming'),
+('PROGRAMMING-0033','PROGRAMMING-BASE-006','【解题步骤】预处理指令：第1步 能写出带参数宏并说明加括号的原因。；第2步 能用条件编译控制调试输出。；第3步 能区分宏与函数的差异。','method','programming'),
+('PROGRAMMING-0034','PROGRAMMING-BASE-006','【例题】#define SQ(x) x*x 计算 SQ(1+2) 得到什么？
+【参考答案】文本替换为 1+2*1+2 = 5，而非 9。','example','programming'),
+('PROGRAMMING-0035','PROGRAMMING-BASE-006','【易错根因】预处理指令：常见错误是宏参数不加括号，导致运算优先级错误。','pitfall','programming'),
+('PROGRAMMING-0036','PROGRAMMING-BASE-006','【知识定位】预处理指令属于「程序基础」模块，是本课程的知识链起点。','context','programming'),
+('PROGRAMMING-0037','PROGRAMMING-BASE-007','【定义】分支结构：if-else 按条件选择执行路径，switch 按整型常量匹配并靠 break 跳出；switch 的 case 不能是变量或浮点数。','definition','programming'),
+('PROGRAMMING-0038','PROGRAMMING-BASE-007','【考核要点】分支结构：能把 if-else 链改写成 switch。；能说明漏写 break 的后果。；能判断分支覆盖是否完整。','criteria','programming'),
+('PROGRAMMING-0039','PROGRAMMING-BASE-007','【解题步骤】分支结构：第1步 能把 if-else 链改写成 switch。；第2步 能说明漏写 break 的后果。；第3步 能判断分支覆盖是否完整。','method','programming'),
+('PROGRAMMING-0040','PROGRAMMING-BASE-007','【例题】switch 中漏写 break 会发生什么？
+【参考答案】发生 case 穿透，继续执行下一个分支的语句。','example','programming'),
+('PROGRAMMING-0041','PROGRAMMING-BASE-007','【易错根因】分支结构：常见错误是 switch 的 case 后用了浮点常量或变量。','pitfall','programming'),
+('PROGRAMMING-0042','PROGRAMMING-BASE-007','【知识定位】分支结构属于「程序基础」模块，学习前应先掌握：运算符与表达式。','context','programming'),
+('PROGRAMMING-0043','PROGRAMMING-BASE-008','【定义】循环结构：for 适合已知次数、while 适合条件驱动、do-while 至少执行一次；循环变量边界与步长决定是否越界或死循环。','definition','programming'),
+('PROGRAMMING-0044','PROGRAMMING-BASE-008','【考核要点】循环结构：能根据问题选择合适的循环。；能写出累加、累乘、求素数的循环。；能判断循环终止条件。','criteria','programming'),
+('PROGRAMMING-0045','PROGRAMMING-BASE-008','【解题步骤】循环结构：第1步 能根据问题选择合适的循环。；第2步 能写出累加、累乘、求素数的循环。；第3步 能判断循环终止条件。','method','programming'),
+('PROGRAMMING-0046','PROGRAMMING-BASE-008','【例题】for (i = 0; i <= n; i++) 循环体执行多少次？
+【参考答案】n+1 次。','example','programming'),
+('PROGRAMMING-0047','PROGRAMMING-BASE-008','【易错根因】循环结构：常见错误是边界写错导致多执行或少执行一次。','pitfall','programming'),
+('PROGRAMMING-0048','PROGRAMMING-BASE-008','【知识定位】循环结构属于「程序基础」模块，学习前应先掌握：分支结构。','context','programming'),
+('PROGRAMMING-0049','PROGRAMMING-BASE-009','【定义】break、continue 与嵌套循环：break 跳出当前层循环，continue 跳过本次剩余语句进入下一次；嵌套循环中 break 只跳出一层，需要标志变量或 goto 才能跳出多层。','definition','programming'),
+('PROGRAMMING-0050','PROGRAMMING-BASE-009','【考核要点】break、continue 与嵌套循环：能区分 break 与 continue 的作用范围。；能用标志变量跳出嵌套循环。；能分析双重循环的时间复杂度。','criteria','programming'),
+('PROGRAMMING-0051','PROGRAMMING-BASE-009','【解题步骤】break、continue 与嵌套循环：第1步 能区分 break 与 continue 的作用范围。；第2步 能用标志变量跳出嵌套循环。；第3步 能分析双重循环的时间复杂度。','method','programming'),
+('PROGRAMMING-0052','PROGRAMMING-BASE-009','【例题】两层嵌套循环中内层 break，会跳出几层？
+【参考答案】只跳出内层一层。','example','programming'),
+('PROGRAMMING-0053','PROGRAMMING-BASE-009','【易错根因】break、continue 与嵌套循环：常见错误是以为 break 能跳出所有嵌套层。','pitfall','programming'),
+('PROGRAMMING-0054','PROGRAMMING-BASE-009','【知识定位】break、continue 与嵌套循环属于「程序基础」模块，学习前应先掌握：循环结构。','context','programming'),
+('PROGRAMMING-0055','PROGRAMMING-BASE-010','【定义】常见循环逻辑错误：循环常见错误：死循环（条件恒真）、off-by-one（边界差一）、累加器未初始化、循环内重复计算不变量；调试时应打印中间变量。','definition','programming'),
+('PROGRAMMING-0056','PROGRAMMING-BASE-010','【考核要点】常见循环逻辑错误：能识别 off-by-one 错误。；能定位死循环的原因。；能用打印或断点验证循环不变量。','criteria','programming'),
+('PROGRAMMING-0057','PROGRAMMING-BASE-010','【解题步骤】常见循环逻辑错误：第1步 能识别 off-by-one 错误。；第2步 能定位死循环的原因。；第3步 能用打印或断点验证循环不变量。','method','programming'),
+('PROGRAMMING-0058','PROGRAMMING-BASE-010','【例题】求 1~100 的和，i < 100 与 i <= 100 差在哪里？
+【参考答案】i < 100 只加到 99，少一项；off-by-one 错误。','example','programming'),
+('PROGRAMMING-0059','PROGRAMMING-BASE-010','【易错根因】常见循环逻辑错误：常见错误是凭直觉写边界，提交前不做小数据验证。','pitfall','programming'),
+('PROGRAMMING-0060','PROGRAMMING-BASE-010','【知识定位】常见循环逻辑错误属于「程序基础」模块，学习前应先掌握：循环结构、break、continue 与嵌套循环。','context','programming'),
+('PROGRAMMING-0061','PROGRAMMING-BASE-011','【定义】函数的定义与调用：函数由返回类型、函数名、参数表与函数体组成；调用时实参按值传递给形参，返回值通过 return 返回，无返回值用 void。','definition','programming'),
+('PROGRAMMING-0062','PROGRAMMING-BASE-011','【考核要点】函数的定义与调用：能写出带参数与返回值的函数。；能说明声明与定义的区别。；能判断函数是否缺少 return。','criteria','programming'),
+('PROGRAMMING-0063','PROGRAMMING-BASE-011','【解题步骤】函数的定义与调用：第1步 能写出带参数与返回值的函数。；第2步 能说明声明与定义的区别。；第3步 能判断函数是否缺少 return。','method','programming'),
+('PROGRAMMING-0064','PROGRAMMING-BASE-011','【例题】函数声明 int f(int); 放在调用之前的作用是什么？
+【参考答案】让编译器知道函数签名，避免隐式声明与类型错误。','example','programming'),
+('PROGRAMMING-0065','PROGRAMMING-BASE-011','【易错根因】函数的定义与调用：常见错误是非 void 函数在某些分支没有 return，返回不确定值。','pitfall','programming'),
+('PROGRAMMING-0066','PROGRAMMING-BASE-011','【知识定位】函数的定义与调用属于「程序基础」模块，是本课程的知识链起点。','context','programming'),
+('PROGRAMMING-0067','PROGRAMMING-BASE-012','【定义】参数传递与值传递：C 只有值传递：形参是实参的副本，函数内修改形参不影响实参；要修改实参需传指针（地址）。','definition','programming'),
+('PROGRAMMING-0068','PROGRAMMING-BASE-012','【考核要点】参数传递与值传递：能解释 swap 函数不传指针为什么失败。；能用指针实现交换。；能说明数组作参数时退化为指针。','criteria','programming'),
+('PROGRAMMING-0069','PROGRAMMING-BASE-012','【解题步骤】参数传递与值传递：第1步 能解释 swap 函数不传指针为什么失败。；第2步 能用指针实现交换。；第3步 能说明数组作参数时退化为指针。','method','programming'),
+('PROGRAMMING-0070','PROGRAMMING-BASE-012','【例题】void swap(int a, int b) 能交换调用者的两个变量吗？
+【参考答案】不能，交换的只是副本。','example','programming'),
+('PROGRAMMING-0071','PROGRAMMING-BASE-012','【易错根因】参数传递与值传递：常见错误是以为 C 有引用传递。','pitfall','programming'),
+('PROGRAMMING-0072','PROGRAMMING-BASE-012','【知识定位】参数传递与值传递属于「程序基础」模块，学习前应先掌握：函数的定义与调用。','context','programming'),
+('PROGRAMMING-0073','PROGRAMMING-BASE-013','【定义】递归：递归函数直接或间接调用自身，必须有终止条件与向终止推进的规模缩减；递归深度受栈大小限制，过深会栈溢出。','definition','programming'),
+('PROGRAMMING-0074','PROGRAMMING-BASE-013','【考核要点】递归：能写出阶乘、斐波那契的递归版本。；能判断递归是否有终止条件。；能说明递归与迭代的取舍。','criteria','programming'),
+('PROGRAMMING-0075','PROGRAMMING-BASE-013','【解题步骤】递归：第1步 能写出阶乘、斐波那契的递归版本。；第2步 能判断递归是否有终止条件。；第3步 能说明递归与迭代的取舍。','method','programming'),
+('PROGRAMMING-0076','PROGRAMMING-BASE-013','【例题】递归求斐波那契数列为什么效率低？
+【参考答案】存在大量重复子问题，时间复杂度指数级。','example','programming'),
+('PROGRAMMING-0077','PROGRAMMING-BASE-013','【易错根因】递归：常见错误是缺少终止条件导致无限递归。','pitfall','programming'),
+('PROGRAMMING-0078','PROGRAMMING-BASE-013','【知识定位】递归属于「程序基础」模块，学习前应先掌握：函数的定义与调用。','context','programming'),
+('PROGRAMMING-0079','PROGRAMMING-BASE-014','【定义】作用域、生命周期与函数间数据传递：函数内定义的变量对外不可见；跨函数共享数据可用返回值、指针参数、全局变量或 static；滥用全局变量会破坏封装与可测试性。','definition','programming'),
+('PROGRAMMING-0080','PROGRAMMING-BASE-014','【考核要点】作用域、生命周期与函数间数据传递：能选择合适的跨函数数据传递方式。；能说明全局变量的风险。；能用指针参数返回多个结果。','criteria','programming'),
+('PROGRAMMING-0081','PROGRAMMING-BASE-014','【解题步骤】作用域、生命周期与函数间数据传递：第1步 能选择合适的跨函数数据传递方式。；第2步 能说明全局变量的风险。；第3步 能用指针参数返回多个结果。','method','programming'),
+('PROGRAMMING-0082','PROGRAMMING-BASE-014','【例题】一个函数要返回两个结果，C 里通常怎么做？
+【参考答案】通过指针参数输出，或返回结构体。','example','programming'),
+('PROGRAMMING-0083','PROGRAMMING-BASE-014','【易错根因】作用域、生命周期与函数间数据传递：常见错误是用全局变量代替参数，导致函数有隐藏依赖。','pitfall','programming'),
+('PROGRAMMING-0084','PROGRAMMING-BASE-014','【知识定位】作用域、生命周期与函数间数据传递属于「程序基础」模块，学习前应先掌握：变量、作用域与存储类别、参数传递与值传递。','context','programming'),
+('PROGRAMMING-0085','PROGRAMMING-BASE-015','【定义】函数指针：函数名即函数地址，函数指针 int (*p)(int,int) 可指向同签名函数；常用于回调、菜单分派与排序比较函数。','definition','programming'),
+('PROGRAMMING-0086','PROGRAMMING-BASE-015','【考核要点】函数指针：能声明并调用函数指针。；能用函数指针实现简单回调。；能说明 qsort 比较函数的签名。','criteria','programming'),
+('PROGRAMMING-0087','PROGRAMMING-BASE-015','【解题步骤】函数指针：第1步 能声明并调用函数指针。；第2步 能用函数指针实现简单回调。；第3步 能说明 qsort 比较函数的签名。','method','programming'),
+('PROGRAMMING-0088','PROGRAMMING-BASE-015','【例题】int (*p)(int, int); 与 int *p(int, int); 有何区别？
+【参考答案】前者是指向函数的指针，后者是返回 int* 的函数。','example','programming'),
+('PROGRAMMING-0089','PROGRAMMING-BASE-015','【易错根因】函数指针：常见错误是括号位置写错，声明出返回指针的函数。','pitfall','programming'),
+('PROGRAMMING-0090','PROGRAMMING-BASE-015','【知识定位】函数指针属于「程序基础」模块，学习前应先掌握：函数的定义与调用。','context','programming'),
+('PROGRAMMING-0091','PROGRAMMING-BASE-016','【定义】一维数组：数组是一段连续内存，下标从 0 开始，长度必须是编译期常量（C99 变长数组除外）；数组名在表达式中退化为首元素地址。','definition','programming'),
+('PROGRAMMING-0092','PROGRAMMING-BASE-016','【考核要点】一维数组：能定义、初始化并遍历一维数组。；能计算数组长度 sizeof(a)/sizeof(a[0])。；能说明数组越界的后果。','criteria','programming'),
+('PROGRAMMING-0093','PROGRAMMING-BASE-016','【解题步骤】一维数组：第1步 能定义、初始化并遍历一维数组。；第2步 能计算数组长度 sizeof(a)/sizeof(a[0])。；第3步 能说明数组越界的后果。','method','programming'),
+('PROGRAMMING-0094','PROGRAMMING-BASE-016','【例题】int a[5]; 合法下标范围是多少？
+【参考答案】0~4，访问 a[5] 越界。','example','programming'),
+('PROGRAMMING-0095','PROGRAMMING-BASE-016','【易错根因】一维数组：常见错误是下标从 1 开始或用变量定义数组长度（非 C99）。','pitfall','programming'),
+('PROGRAMMING-0096','PROGRAMMING-BASE-016','【知识定位】一维数组属于「程序基础」模块，是本课程的知识链起点。','context','programming'),
+('PROGRAMMING-0097','PROGRAMMING-BASE-017','【定义】二维数组：二维数组按行优先连续存储，a[i][j] 的地址为基址 + (i×列数 + j)×元素大小；作参数时需指定列数。','definition','programming'),
+('PROGRAMMING-0098','PROGRAMMING-BASE-017','【考核要点】二维数组：能遍历二维数组并求行列和。；能说明行优先存储对缓存的影响。；能正确写出二维数组参数声明。','criteria','programming'),
+('PROGRAMMING-0099','PROGRAMMING-BASE-017','【解题步骤】二维数组：第1步 能遍历二维数组并求行列和。；第2步 能说明行优先存储对缓存的影响。；第3步 能正确写出二维数组参数声明。','method','programming'),
+('PROGRAMMING-0100','PROGRAMMING-BASE-017','【例题】int a[3][4] 中 a[1] 是什么类型？
+【参考答案】int[4]，即第二行的一维数组（退化为 int*）。','example','programming'),
+('PROGRAMMING-0101','PROGRAMMING-BASE-017','【易错根因】二维数组：常见错误是函数参数写成 int a[][]，缺少列数。','pitfall','programming'),
+('PROGRAMMING-0102','PROGRAMMING-BASE-017','【知识定位】二维数组属于「程序基础」模块，学习前应先掌握：一维数组。','context','programming'),
+('PROGRAMMING-0103','PROGRAMMING-BASE-018','【定义】字符数组与字符串：C 字符串以 ''\\0'' 结尾，char s[] = "abc" 占 4 字节；字符数组可修改，字符串字面量不可修改。','definition','programming'),
+('PROGRAMMING-0104','PROGRAMMING-BASE-018','【关键关系】字符数组与字符串：C 字符串以 ''\\0'' 结尾，char s[] = "abc" 占 4 字节','formula','programming'),
+('PROGRAMMING-0105','PROGRAMMING-BASE-018','【考核要点】字符数组与字符串：能说明 ''\\0'' 的作用。；能区分 char s[] 与 char *s。；能计算字符串长度与数组长度的差异。','criteria','programming'),
+('PROGRAMMING-0106','PROGRAMMING-BASE-018','【解题步骤】字符数组与字符串：第1步 能说明 ''\\0'' 的作用。；第2步 能区分 char s[] 与 char *s。；第3步 能计算字符串长度与数组长度的差异。','method','programming'),
+('PROGRAMMING-0107','PROGRAMMING-BASE-018','【例题】char s[10] = "abc"; 中 sizeof(s) 与 strlen(s) 分别是多少？
+【参考答案】sizeof 为 10，strlen 为 3。','example','programming'),
+('PROGRAMMING-0108','PROGRAMMING-BASE-018','【易错根因】字符数组与字符串：常见错误是忘记 ''\\0'' 导致字符串越界读取。','pitfall','programming'),
+('PROGRAMMING-0109','PROGRAMMING-BASE-018','【知识定位】字符数组与字符串属于「程序基础」模块，学习前应先掌握：一维数组。','context','programming'),
+('PROGRAMMING-0110','PROGRAMMING-BASE-019','【定义】字符串处理函数：strlen 返回长度、strcpy 复制、strcat 连接、strcmp 比较（返回差值符号）；这些函数不做边界检查，需自己保证目标缓冲区足够大。','definition','programming'),
+('PROGRAMMING-0111','PROGRAMMING-BASE-019','【考核要点】字符串处理函数：能正确使用 strcpy/strcat/strcmp。；能说明 strncpy 与 strcpy 的区别。；能避免缓冲区溢出。','criteria','programming'),
+('PROGRAMMING-0112','PROGRAMMING-BASE-019','【解题步骤】字符串处理函数：第1步 能正确使用 strcpy/strcat/strcmp。；第2步 能说明 strncpy 与 strcpy 的区别。；第3步 能避免缓冲区溢出。','method','programming'),
+('PROGRAMMING-0113','PROGRAMMING-BASE-019','【例题】strcmp("abc", "abd") 的返回值符号是什么？
+【参考答案】负数（''c'' < ''d''）。','example','programming'),
+('PROGRAMMING-0114','PROGRAMMING-BASE-019','【易错根因】字符串处理函数：常见错误是用 strcpy 复制到不足的目标缓冲区造成溢出。','pitfall','programming'),
+('PROGRAMMING-0115','PROGRAMMING-BASE-019','【知识定位】字符串处理函数属于「程序基础」模块，学习前应先掌握：字符数组与字符串。','context','programming'),
+('PROGRAMMING-0116','PROGRAMMING-BASE-020','【定义】缓冲区溢出与安全：向固定长度数组写入超长数据会覆盖相邻内存，可能破坏返回地址导致崩溃或被利用；应使用带长度限制的函数并校验输入长度。','definition','programming'),
+('PROGRAMMING-0117','PROGRAMMING-BASE-020','【考核要点】缓冲区溢出与安全：能指出一段代码中的溢出点。；能说明为什么 gets 被废弃。；能用长度校验修复溢出。','criteria','programming'),
+('PROGRAMMING-0118','PROGRAMMING-BASE-020','【解题步骤】缓冲区溢出与安全：第1步 能指出一段代码中的溢出点。；第2步 能说明为什么 gets 被废弃。；第3步 能用长度校验修复溢出。','method','programming'),
+('PROGRAMMING-0119','PROGRAMMING-BASE-020','【例题】char buf[8]; strcpy(buf, "123456789"); 会发生什么？
+【参考答案】写越界 1 字节，覆盖相邻内存，属未定义行为。','example','programming'),
+('PROGRAMMING-0120','PROGRAMMING-BASE-020','【易错根因】缓冲区溢出与安全：常见错误是认为多写一个字符没关系。','pitfall','programming'),
+('PROGRAMMING-0121','PROGRAMMING-BASE-020','【知识定位】缓冲区溢出与安全属于「程序基础」模块，学习前应先掌握：字符串处理函数。','context','programming'),
+('PROGRAMMING-0122','PROGRAMMING-BASE-021','【定义】指针的概念与基本操作：指针保存变量地址，* 解引用、& 取地址；指针类型决定解引用时读取的字节数与指针算术的步长。','definition','programming'),
+('PROGRAMMING-0123','PROGRAMMING-BASE-021','【考核要点】指针的概念与基本操作：能声明、赋值并解引用指针。；能说明 NULL 指针的作用。；能解释指针算术 p+1 的含义。','criteria','programming'),
+('PROGRAMMING-0124','PROGRAMMING-BASE-021','【解题步骤】指针的概念与基本操作：第1步 能声明、赋值并解引用指针。；第2步 能说明 NULL 指针的作用。；第3步 能解释指针算术 p+1 的含义。','method','programming'),
+('PROGRAMMING-0125','PROGRAMMING-BASE-021','【例题】int *p; p+1 相对 p 移动多少字节？
+【参考答案】sizeof(int) 字节（通常 4）。','example','programming'),
+('PROGRAMMING-0126','PROGRAMMING-BASE-021','【易错根因】指针的概念与基本操作：常见错误是解引用未初始化或已释放的指针。','pitfall','programming'),
+('PROGRAMMING-0127','PROGRAMMING-BASE-021','【知识定位】指针的概念与基本操作属于「程序基础」模块，学习前应先掌握：基本数据类型与取值范围。','context','programming'),
+('PROGRAMMING-0128','PROGRAMMING-BASE-022','【定义】指针与数组的关系：数组名退化为指向首元素的指针，a[i] 等价于 *(a+i)；但数组名不是指针变量，不能被赋值或自增。','definition','programming'),
+('PROGRAMMING-0129','PROGRAMMING-BASE-022','【考核要点】指针与数组的关系：能用指针遍历数组。；能说明 a 与 &a 的区别。；能解释为什么数组作参数会丢失长度。','criteria','programming'),
+('PROGRAMMING-0130','PROGRAMMING-BASE-022','【解题步骤】指针与数组的关系：第1步 能用指针遍历数组。；第2步 能说明 a 与 &a 的区别。；第3步 能解释为什么数组作参数会丢失长度。','method','programming'),
+('PROGRAMMING-0131','PROGRAMMING-BASE-022','【例题】int a[10]; 中 a 与 &a 的值相同，含义有何不同？
+【参考答案】a 是首元素地址（int*），&a 是整个数组的地址（int(*)[10]），步长不同。','example','programming'),
+('PROGRAMMING-0132','PROGRAMMING-BASE-022','【易错根因】指针与数组的关系：常见错误是对数组名执行 a++。','pitfall','programming'),
+('PROGRAMMING-0133','PROGRAMMING-BASE-022','【知识定位】指针与数组的关系属于「程序基础」模块，学习前应先掌握：一维数组、指针的概念与基本操作。','context','programming'),
+('PROGRAMMING-0134','PROGRAMMING-BASE-023','【定义】指针与函数：指针作参数可修改实参、返回多值、传递大结构体避免拷贝；函数返回局部变量地址是悬空指针。','definition','programming'),
+('PROGRAMMING-0135','PROGRAMMING-BASE-023','【考核要点】指针与函数：能用指针参数实现输出参数。；能说明返回局部数组地址的错误。；能判断指针参数是否可能为 NULL。','criteria','programming'),
+('PROGRAMMING-0136','PROGRAMMING-BASE-023','【解题步骤】指针与函数：第1步 能用指针参数实现输出参数。；第2步 能说明返回局部数组地址的错误。；第3步 能判断指针参数是否可能为 NULL。','method','programming'),
+('PROGRAMMING-0137','PROGRAMMING-BASE-023','【例题】函数返回局部数组的地址，调用后使用会怎样？
+【参考答案】悬空指针，栈帧已失效，行为未定义。','example','programming'),
+('PROGRAMMING-0138','PROGRAMMING-BASE-023','【易错根因】指针与函数：常见错误是返回局部变量的地址。','pitfall','programming'),
+('PROGRAMMING-0139','PROGRAMMING-BASE-023','【知识定位】指针与函数属于「程序基础」模块，学习前应先掌握：参数传递与值传递、指针的概念与基本操作。','context','programming'),
+('PROGRAMMING-0140','PROGRAMMING-BASE-024','【定义】指针与字符串：char *s = "abc" 指向只读字面量，不能修改；char s[] = "abc" 是栈上副本，可修改；const char* 表达只读意图。','definition','programming'),
+('PROGRAMMING-0141','PROGRAMMING-BASE-024','【关键关系】指针与字符串：char *s = "abc" 指向只读字面量，不能修改','formula','programming'),
+('PROGRAMMING-0142','PROGRAMMING-BASE-024','【考核要点】指针与字符串：能区分两种字符串定义的可写性。；能说明为什么修改字面量会崩溃。；能用 const 正确标注接口。','criteria','programming'),
+('PROGRAMMING-0143','PROGRAMMING-BASE-024','【解题步骤】指针与字符串：第1步 能区分两种字符串定义的可写性。；第2步 能说明为什么修改字面量会崩溃。；第3步 能用 const 正确标注接口。','method','programming'),
+('PROGRAMMING-0144','PROGRAMMING-BASE-024','【例题】char *s = "abc"; s[0] = ''x''; 会怎样？
+【参考答案】写入只读段，通常段错误。','example','programming'),
+('PROGRAMMING-0145','PROGRAMMING-BASE-024','【易错根因】指针与字符串：常见错误是把字符串字面量赋给 char* 后修改。','pitfall','programming'),
+('PROGRAMMING-0146','PROGRAMMING-BASE-024','【知识定位】指针与字符串属于「程序基础」模块，学习前应先掌握：字符数组与字符串、指针的概念与基本操作。','context','programming'),
+('PROGRAMMING-0147','PROGRAMMING-BASE-025','【定义】二级指针与指针数组：二级指针 int** 指向指针的地址，用于修改指针本身或表示二维动态数组；指针数组 int* a[3] 每个元素是指针，与数组指针 int (*a)[3] 不同。','definition','programming'),
+('PROGRAMMING-0148','PROGRAMMING-BASE-025','【考核要点】二级指针与指针数组：能区分指针数组与数组指针。；能用二级指针修改调用者的指针。；能解释 main 的 argv 类型。','criteria','programming'),
+('PROGRAMMING-0149','PROGRAMMING-BASE-025','【解题步骤】二级指针与指针数组：第1步 能区分指针数组与数组指针。；第2步 能用二级指针修改调用者的指针。；第3步 能解释 main 的 argv 类型。','method','programming'),
+('PROGRAMMING-0150','PROGRAMMING-BASE-025','【例题】int *a[3] 与 int (*a)[3] 分别是什么？
+【参考答案】前者是指针数组，后者是指向含 3 个 int 的数组的指针。','example','programming'),
+('PROGRAMMING-0151','PROGRAMMING-BASE-025','【易错根因】二级指针与指针数组：常见错误是混淆二者导致类型不匹配。','pitfall','programming'),
+('PROGRAMMING-0152','PROGRAMMING-BASE-025','【知识定位】二级指针与指针数组属于「程序基础」模块，学习前应先掌握：指针的概念与基本操作、指针与数组的关系。','context','programming'),
+('PROGRAMMING-0153','PROGRAMMING-BASE-026','【定义】常见指针错误：野指针（未初始化）、悬空指针（释放后使用）、越界访问、重复释放、NULL 解引用是 C 程序崩溃的主要来源；释放后应置 NULL。','definition','programming'),
+('PROGRAMMING-0154','PROGRAMMING-BASE-026','【考核要点】常见指针错误：能识别野指针与悬空指针。；能说明 free 后置 NULL 的意义。；能用工具检测内存错误。','criteria','programming'),
+('PROGRAMMING-0155','PROGRAMMING-BASE-026','【解题步骤】常见指针错误：第1步 能识别野指针与悬空指针。；第2步 能说明 free 后置 NULL 的意义。；第3步 能用工具检测内存错误。','method','programming'),
+('PROGRAMMING-0156','PROGRAMMING-BASE-026','【例题】free(p) 之后继续使用 p 会怎样？
+【参考答案】悬空指针，行为未定义（可能崩溃或读到脏数据）。','example','programming'),
+('PROGRAMMING-0157','PROGRAMMING-BASE-026','【易错根因】常见指针错误：常见错误是 free 后不置 NULL，后续误用。','pitfall','programming'),
+('PROGRAMMING-0158','PROGRAMMING-BASE-026','【知识定位】常见指针错误属于「程序基础」模块，学习前应先掌握：指针的概念与基本操作、指针与函数。','context','programming'),
+('PROGRAMMING-0159','PROGRAMMING-BASE-027','【定义】结构体：struct 把不同类型成员组合成一个整体，成员按声明顺序存储并可能对齐填充；可用 . 访问成员、-> 通过指针访问。','definition','programming'),
+('PROGRAMMING-0160','PROGRAMMING-BASE-027','【考核要点】结构体：能定义结构体并初始化。；能计算含对齐的结构体大小。；能用结构体表示实体。','criteria','programming'),
+('PROGRAMMING-0161','PROGRAMMING-BASE-027','【解题步骤】结构体：第1步 能定义结构体并初始化。；第2步 能计算含对齐的结构体大小。；第3步 能用结构体表示实体。','method','programming'),
+('PROGRAMMING-0162','PROGRAMMING-BASE-027','【例题】struct {char c; int i;} 在常见平台上占多少字节？
+【参考答案】通常 8 字节（1 字节 char + 3 字节填充 + 4 字节 int）。','example','programming'),
+('PROGRAMMING-0163','PROGRAMMING-BASE-027','【易错根因】结构体：常见错误是假设结构体大小等于成员大小之和而忽略对齐。','pitfall','programming'),
+('PROGRAMMING-0164','PROGRAMMING-BASE-027','【知识定位】结构体属于「程序基础」模块，学习前应先掌握：基本数据类型与取值范围。','context','programming'),
+('PROGRAMMING-0165','PROGRAMMING-BASE-028','【定义】联合体与枚举：union 所有成员共享同一块内存，大小等于最大成员；enum 用整型常量表示有限状态，提高可读性。','definition','programming'),
+('PROGRAMMING-0166','PROGRAMMING-BASE-028','【考核要点】联合体与枚举：能说明 union 的内存布局。；能用 enum 表示状态机。；能判断 union 当前有效成员。','criteria','programming'),
+('PROGRAMMING-0167','PROGRAMMING-BASE-028','【解题步骤】联合体与枚举：第1步 能说明 union 的内存布局。；第2步 能用 enum 表示状态机。；第3步 能判断 union 当前有效成员。','method','programming'),
+('PROGRAMMING-0168','PROGRAMMING-BASE-028','【例题】union {int i; char c[4];} 的大小是多少？
+【参考答案】4 字节（取最大成员）。','example','programming'),
+('PROGRAMMING-0169','PROGRAMMING-BASE-028','【易错根因】联合体与枚举：常见错误是同时使用 union 的多个成员。','pitfall','programming'),
+('PROGRAMMING-0170','PROGRAMMING-BASE-028','【知识定位】联合体与枚举属于「程序基础」模块，学习前应先掌握：结构体。','context','programming'),
+('PROGRAMMING-0171','PROGRAMMING-BASE-029','【定义】typedef 与类型别名：typedef 为已有类型起别名，不创建新类型；常用于简化结构体声明与函数指针类型，提高可读性。','definition','programming'),
+('PROGRAMMING-0172','PROGRAMMING-BASE-029','【考核要点】typedef 与类型别名：能用 typedef 简化结构体使用。；能写出函数指针的 typedef。；能说明 typedef 与 #define 的区别。','criteria','programming'),
+('PROGRAMMING-0173','PROGRAMMING-BASE-029','【解题步骤】typedef 与类型别名：第1步 能用 typedef 简化结构体使用。；第2步 能写出函数指针的 typedef。；第3步 能说明 typedef 与 #define 的区别。','method','programming'),
+('PROGRAMMING-0174','PROGRAMMING-BASE-029','【例题】typedef struct Node Node; 的作用是什么？
+【参考答案】为 struct Node 起别名 Node，后续可省略 struct 关键字。','example','programming'),
+('PROGRAMMING-0175','PROGRAMMING-BASE-029','【易错根因】typedef 与类型别名：常见错误是把 typedef 当成宏，忽略其作用域与类型语义。','pitfall','programming'),
+('PROGRAMMING-0176','PROGRAMMING-BASE-029','【知识定位】typedef 与类型别名属于「程序基础」模块，学习前应先掌握：结构体、函数指针。','context','programming'),
+('PROGRAMMING-0177','PROGRAMMING-BASE-030','【定义】动态内存管理：malloc 按字节申请、calloc 清零、realloc 调整大小，free 释放；申请后必须检查 NULL，释放后置 NULL，避免内存泄漏与重复释放。','definition','programming'),
+('PROGRAMMING-0178','PROGRAMMING-BASE-030','【考核要点】动态内存管理：能正确申请、使用、释放动态内存。；能检查 malloc 返回值。；能定位内存泄漏。','criteria','programming'),
+('PROGRAMMING-0179','PROGRAMMING-BASE-030','【解题步骤】动态内存管理：第1步 能正确申请、使用、释放动态内存。；第2步 能检查 malloc 返回值。；第3步 能定位内存泄漏。','method','programming'),
+('PROGRAMMING-0180','PROGRAMMING-BASE-030','【例题】malloc(sizeof(int) * n) 申请失败时返回什么？
+【参考答案】NULL。','example','programming'),
+('PROGRAMMING-0181','PROGRAMMING-BASE-030','【易错根因】动态内存管理：常见错误是忘记 free 造成内存泄漏，或 free 后再次 free。','pitfall','programming'),
+('PROGRAMMING-0182','PROGRAMMING-BASE-030','【知识定位】动态内存管理属于「程序基础」模块，学习前应先掌握：指针的概念与基本操作。','context','programming'),
+('PROGRAMMING-0183','PROGRAMMING-BASE-031','【定义】链表基础：链表由节点与指针连接，单链表节点含数据域与 next 指针；插入/删除 O(1)（已知位置），查找 O(n)，需管理头指针与哨兵节点。','definition','programming'),
+('PROGRAMMING-0184','PROGRAMMING-BASE-031','【考核要点】链表基础：能写出单链表的插入与删除。；能遍历并释放链表。；能说明链表与数组的取舍。','criteria','programming'),
+('PROGRAMMING-0185','PROGRAMMING-BASE-031','【解题步骤】链表基础：第1步 能写出单链表的插入与删除。；第2步 能遍历并释放链表。；第3步 能说明链表与数组的取舍。','method','programming'),
+('PROGRAMMING-0186','PROGRAMMING-BASE-031','【例题】单链表删除节点前必须先做什么？
+【参考答案】找到前驱节点并保存待删节点指针，再改指针并 free。','example','programming'),
+('PROGRAMMING-0187','PROGRAMMING-BASE-031','【易错根因】链表基础：常见错误是删除节点后仍访问其 next。','pitfall','programming'),
+('PROGRAMMING-0188','PROGRAMMING-BASE-031','【知识定位】链表基础属于「程序基础」模块，学习前应先掌握：结构体、动态内存管理。','context','programming'),
+('PROGRAMMING-0189','PROGRAMMING-BASE-032','【定义】文件读写：fopen 以 "r"/"w"/"a" 打开文件，fscanf/fprintf 格式化读写，fgetc/fputc 按字符、fread/fwrite 按块；用完必须 fclose。','definition','programming'),
+('PROGRAMMING-0190','PROGRAMMING-BASE-032','【考核要点】文件读写：能用 fopen 正确打开并判断 NULL。；能按行读取文本文件。；能说明 "w" 会清空文件。','criteria','programming'),
+('PROGRAMMING-0191','PROGRAMMING-BASE-032','【解题步骤】文件读写：第1步 能用 fopen 正确打开并判断 NULL。；第2步 能按行读取文本文件。；第3步 能说明 "w" 会清空文件。','method','programming'),
+('PROGRAMMING-0192','PROGRAMMING-BASE-032','【例题】fopen("a.txt", "w") 打开已有文件会怎样？
+【参考答案】清空原内容（若存在）。','example','programming'),
+('PROGRAMMING-0193','PROGRAMMING-BASE-032','【易错根因】文件读写：常见错误是不检查 fopen 返回值，对 NULL 继续读写。','pitfall','programming'),
+('PROGRAMMING-0194','PROGRAMMING-BASE-032','【知识定位】文件读写属于「程序基础」模块，学习前应先掌握：预处理指令。','context','programming'),
+('PROGRAMMING-0195','PROGRAMMING-BASE-033','【定义】文本文件与二进制文件：文本模式会做换行符转换，二进制模式按字节原样读写；结构体数组可直接用 fwrite 存二进制，但跨平台需注意字节序与对齐。','definition','programming'),
+('PROGRAMMING-0196','PROGRAMMING-BASE-033','【考核要点】文本文件与二进制文件：能选择文本或二进制模式。；能用 fwrite/fread 存取结构体数组。；能说明二进制文件的跨平台问题。','criteria','programming'),
+('PROGRAMMING-0197','PROGRAMMING-BASE-033','【解题步骤】文本文件与二进制文件：第1步 能选择文本或二进制模式。；第2步 能用 fwrite/fread 存取结构体数组。；第3步 能说明二进制文件的跨平台问题。','method','programming'),
+('PROGRAMMING-0198','PROGRAMMING-BASE-033','【例题】用 fwrite 写结构体到文件，换平台读可能出什么问题？
+【参考答案】字节序、对齐与类型大小不同，导致读出的字段错位。','example','programming'),
+('PROGRAMMING-0199','PROGRAMMING-BASE-033','【易错根因】文本文件与二进制文件：常见错误是二进制文件用文本模式打开。','pitfall','programming'),
+('PROGRAMMING-0200','PROGRAMMING-BASE-033','【知识定位】文本文件与二进制文件属于「程序基础」模块，学习前应先掌握：文件读写。','context','programming'),
+('PROGRAMMING-0201','PROGRAMMING-BASE-034','【定义】错误处理与健壮性：检查返回值（scanf、fopen、malloc）、校验输入范围、处理除零与越界；错误应尽早返回并给出可定位的信息。','definition','programming'),
+('PROGRAMMING-0202','PROGRAMMING-BASE-034','【考核要点】错误处理与健壮性：能对关键调用做返回值检查。；能设计输入校验。；能说明断言 assert 的用途与局限。','criteria','programming'),
+('PROGRAMMING-0203','PROGRAMMING-BASE-034','【解题步骤】错误处理与健壮性：第1步 能对关键调用做返回值检查。；第2步 能设计输入校验。；第3步 能说明断言 assert 的用途与局限。','method','programming'),
+('PROGRAMMING-0204','PROGRAMMING-BASE-034','【例题】除法前应该检查什么？
+【参考答案】除数是否为 0。','example','programming'),
+('PROGRAMMING-0205','PROGRAMMING-BASE-034','【易错根因】错误处理与健壮性：常见错误是假设输入总是合法，导致运行时崩溃。','pitfall','programming'),
+('PROGRAMMING-0206','PROGRAMMING-BASE-034','【知识定位】错误处理与健壮性属于「程序基础」模块，学习前应先掌握：预处理指令、动态内存管理、文件读写。','context','programming'),
+('PROGRAMMING-0207','PROGRAMMING-BASE-035','【定义】编译错误与链接错误排查：编译错误看行号与错误信息（缺分号、类型不匹配、未声明），链接错误看 undefined reference 与 multiple definition；从第一条错误开始修。','definition','programming'),
+('PROGRAMMING-0208','PROGRAMMING-BASE-035','【考核要点】编译错误与链接错误排查：能读懂常见编译错误信息。；能定位 undefined reference 的原因。；能处理重复定义。','criteria','programming'),
+('PROGRAMMING-0209','PROGRAMMING-BASE-035','【解题步骤】编译错误与链接错误排查：第1步 能读懂常见编译错误信息。；第2步 能定位 undefined reference 的原因。；第3步 能处理重复定义。','method','programming'),
+('PROGRAMMING-0210','PROGRAMMING-BASE-035','【例题】undefined reference to `foo'' 通常说明什么？
+【参考答案】调用了 foo 但没有链接到其定义（缺源文件或库）。','example','programming'),
+('PROGRAMMING-0211','PROGRAMMING-BASE-035','【易错根因】编译错误与链接错误排查：常见错误是同时修多条报错，导致互相干扰。','pitfall','programming'),
+('PROGRAMMING-0212','PROGRAMMING-BASE-035','【知识定位】编译错误与链接错误排查属于「程序基础」模块，学习前应先掌握：程序的编译与执行过程。','context','programming'),
+('PROGRAMMING-0213','PROGRAMMING-BASE-036','【定义】段错误与内存越界定位：段错误多由空指针解引用、数组越界、栈溢出、释放后使用引起；可用 gdb 的 bt、valgrind 或 ASan 定位出错行。','definition','programming'),
+('PROGRAMMING-0214','PROGRAMMING-BASE-036','【考核要点】段错误与内存越界定位：能用 gdb 定位崩溃位置。；能判断越界写破坏了哪块内存。；能复现并缩小问题范围。','criteria','programming'),
+('PROGRAMMING-0215','PROGRAMMING-BASE-036','【解题步骤】段错误与内存越界定位：第1步 能用 gdb 定位崩溃位置。；第2步 能判断越界写破坏了哪块内存。；第3步 能复现并缩小问题范围。','method','programming'),
+('PROGRAMMING-0216','PROGRAMMING-BASE-036','【例题】程序在 printf 之前崩溃，最可能是什么原因？
+【参考答案】指针未初始化或已释放，解引用时触发段错误。','example','programming'),
+('PROGRAMMING-0217','PROGRAMMING-BASE-036','【易错根因】段错误与内存越界定位：常见错误是只看崩溃行，不查该指针的来源与生命周期。','pitfall','programming'),
+('PROGRAMMING-0218','PROGRAMMING-BASE-036','【知识定位】段错误与内存越界定位属于「程序基础」模块，学习前应先掌握：常见指针错误、动态内存管理。','context','programming'),
+('PROGRAMMING-0219','PROGRAMMING-BASE-037','【定义】调试工具与技巧：printf 打点、gdb 断点与单步、条件断点、watch 监视变量、ASan/valgrind 查内存；二分注释法可快速定位引入 bug 的改动。','definition','programming'),
+('PROGRAMMING-0220','PROGRAMMING-BASE-037','【考核要点】调试工具与技巧：能设置断点并查看变量。；能用条件断点定位循环异常。；能用二分法缩小问题范围。','criteria','programming'),
+('PROGRAMMING-0221','PROGRAMMING-BASE-037','【解题步骤】调试工具与技巧：第1步 能设置断点并查看变量。；第2步 能用条件断点定位循环异常。；第3步 能用二分法缩小问题范围。','method','programming'),
+('PROGRAMMING-0222','PROGRAMMING-BASE-037','【例题】循环第 100 次才出错，怎么设断点？
+【参考答案】条件断点 i == 100。','example','programming'),
+('PROGRAMMING-0223','PROGRAMMING-BASE-037','【易错根因】调试工具与技巧：常见错误是只在出错处打印，不打印输入与中间状态。','pitfall','programming'),
+('PROGRAMMING-0224','PROGRAMMING-BASE-037','【知识定位】调试工具与技巧属于「程序基础」模块，学习前应先掌握：编译错误与链接错误排查、段错误与内存越界定位。','context','programming'),
+('PROGRAMMING-0225','PROGRAMMING-BASE-038','【定义】代码规范与可维护性：命名见名知义、函数单一职责、避免魔法数字、及时释放资源、控制圈复杂度；规范代码更易被评审与复用。','definition','programming'),
+('PROGRAMMING-0226','PROGRAMMING-BASE-038','【考核要点】代码规范与可维护性：能对一段代码提出可读性改进。；能识别魔法数字与重复代码。；能写出清晰的函数接口注释。','criteria','programming'),
+('PROGRAMMING-0227','PROGRAMMING-BASE-038','【解题步骤】代码规范与可维护性：第1步 能对一段代码提出可读性改进。；第2步 能识别魔法数字与重复代码。；第3步 能写出清晰的函数接口注释。','method','programming'),
+('PROGRAMMING-0228','PROGRAMMING-BASE-038','【例题】函数里出现 86400 这个数字，应该怎么改？
+【参考答案】定义为具名常量 SECONDS_PER_DAY。','example','programming'),
+('PROGRAMMING-0229','PROGRAMMING-BASE-038','【易错根因】代码规范与可维护性：常见错误是追求短代码牺牲可读性。','pitfall','programming'),
+('PROGRAMMING-0230','PROGRAMMING-BASE-038','【知识定位】代码规范与可维护性属于「程序基础」模块，学习前应先掌握：调试工具与技巧。','context','programming'),
 ('SCIENCE_PRIMARY-0001','cns_p001','我们知道的植物：说出身边见过的植物，知道植物是有生命的。','definition','science_primary'),
 ('SCIENCE_PRIMARY-0002','cns_p001','我们知道的植物的掌握标准：能说出生物的主要特征或生命活动；能把特征和生活环境、功能联系起来','criteria','science_primary'),
 ('SCIENCE_PRIMARY-0003','cns_p001','我们知道的植物属于生命科学模块，位于「一年级上册 第1单元 周围的植物」，是本知识链的入门起点。','context','science_primary'),
@@ -47583,7 +49240,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('SCIENCE_PRIMARY-0289','cns_p064','测量降水量的掌握路径：1. 能描述地球或天体的基本特征和变化；2. 能用模型或观测记录解释简单现象','method','science_primary'),
 ('SCIENCE_PRIMARY-0290','cns_p064','测量降水量的易错点自检：对照掌握标准逐条核对——能描述地球或天体的基本特征和变化；能用模型或观测记录解释简单现象。任一条不成立，先回到定义与前置知识，再做题。','pitfall','science_primary'),
 ('SCIENCE_PRIMARY-0291','cns_p065','观测风：用风向标测风向，根据现象判断风力大小。','definition','science_primary'),
-('SCIENCE_PRIMARY-0292','cns_p065','观测风的掌握标准：能描述地球或天体的基本特征和变化；能用模型或观测记录解释简单现象','criteria','science_primary'),
+('SCIENCE_PRIMARY-0292','cns_p065','观测风的掌握标准：能描述地球或天体的基本特征和变化；能用模型或观测记录解释简单现象','criteria','science_primary');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('SCIENCE_PRIMARY-0293','cns_p065','观测风属于地球与宇宙科学模块，位于「三年级上册 第1单元 天气」。学习前建议先掌握：测量降水量、我们周围的空气；再进入观测风的典型题型。','context','science_primary'),
 ('SCIENCE_PRIMARY-0294','cns_p065','观测风的掌握路径：1. 能描述地球或天体的基本特征和变化；2. 能用模型或观测记录解释简单现象','method','science_primary'),
 ('SCIENCE_PRIMARY-0295','cns_p065','观测风的易错点自检：对照掌握标准逐条核对——能描述地球或天体的基本特征和变化；能用模型或观测记录解释简单现象。任一条不成立，先回到定义与前置知识，再做题。','pitfall','science_primary'),
@@ -47695,8 +49353,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('SCIENCE_PRIMARY-0401','cns_p084','利用磁铁辨别方向：知道自由转动的磁铁静止时 N 极指北、S 极指南。','definition','science_primary'),
 ('SCIENCE_PRIMARY-0402','cns_p084','利用磁铁辨别方向的掌握标准：能说出物体或现象的主要特征；能用观察或实验的结果解释简单现象','criteria','science_primary'),
 ('SCIENCE_PRIMARY-0403','cns_p084','利用磁铁辨别方向属于物质科学模块，位于「三年级下册 第1单元 辨别方向」。学习前建议先掌握：利用自然物辨别方向、比较力量的大小；再进入利用磁铁辨别方向的典型题型。','context','science_primary'),
-('SCIENCE_PRIMARY-0404','cns_p084','利用磁铁辨别方向的掌握路径：1. 能说出物体或现象的主要特征；2. 能用观察或实验的结果解释简单现象','method','science_primary');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('SCIENCE_PRIMARY-0404','cns_p084','利用磁铁辨别方向的掌握路径：1. 能说出物体或现象的主要特征；2. 能用观察或实验的结果解释简单现象','method','science_primary'),
 ('SCIENCE_PRIMARY-0405','cns_p084','利用磁铁辨别方向的易错点自检：对照掌握标准逐条核对——能说出物体或现象的主要特征；能用观察或实验的结果解释简单现象。任一条不成立，先回到定义与前置知识，再做题。','pitfall','science_primary'),
 ('SCIENCE_PRIMARY-0406','cns_p085','磁极与方向：知道每块磁铁都有 N 极和 S 极两个磁极，认识磁极的相互作用，知道 N 极指北的原理。','definition','science_primary'),
 ('SCIENCE_PRIMARY-0407','cns_p085','磁极与方向的掌握标准：能说出物体或现象的主要特征；能用观察或实验的结果解释简单现象','criteria','science_primary'),
@@ -48084,7 +49741,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('SCIENCE_PRIMARY-0789','cns_p144','各种各样的工具的掌握路径：1. 能说出工具、结构或作品要解决的问题；2. 能按设计、制作、测试、改进的顺序完成任务','method','science_primary'),
 ('SCIENCE_PRIMARY-0790','cns_p144','各种各样的工具的易错点自检：对照掌握标准逐条核对——能说出工具、结构或作品要解决的问题；能按设计、制作、测试、改进的顺序完成任务。任一条不成立，先回到定义与前置知识，再做题。','pitfall','science_primary'),
 ('SCIENCE_PRIMARY-0791','cns_p145','独轮车省力的秘密：认识杠杆的支点、用力点、阻力点，知道什么时候省力。','definition','science_primary'),
-('SCIENCE_PRIMARY-0792','cns_p145','独轮车省力的秘密的掌握标准：能说出工具、结构或作品要解决的问题；能按设计、制作、测试、改进的顺序完成任务','criteria','science_primary'),
+('SCIENCE_PRIMARY-0792','cns_p145','独轮车省力的秘密的掌握标准：能说出工具、结构或作品要解决的问题；能按设计、制作、测试、改进的顺序完成任务','criteria','science_primary');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('SCIENCE_PRIMARY-0793','cns_p145','独轮车省力的秘密属于技术与工程模块，位于「五年级上册 第2单元 工具与技术」。学习前建议先掌握：各种各样的工具；再进入独轮车省力的秘密的典型题型。','context','science_primary'),
 ('SCIENCE_PRIMARY-0794','cns_p145','独轮车省力的秘密的掌握路径：1. 能说出工具、结构或作品要解决的问题；2. 能按设计、制作、测试、改进的顺序完成任务','method','science_primary'),
 ('SCIENCE_PRIMARY-0795','cns_p145','独轮车省力的秘密的易错点自检：对照掌握标准逐条核对——能说出工具、结构或作品要解决的问题；能按设计、制作、测试、改进的顺序完成任务。任一条不成立，先回到定义与前置知识，再做题。','pitfall','science_primary'),
@@ -48196,8 +49854,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('SCIENCE_PRIMARY-0901','cns_p164','绿豆苗的生长：研究阳光对植物生长的影响，知道绿色植物生长需要阳光。','definition','science_primary'),
 ('SCIENCE_PRIMARY-0902','cns_p164','绿豆苗的生长的掌握标准：能说出生物的主要特征或生命活动；能把特征和生活环境、功能联系起来','criteria','science_primary'),
 ('SCIENCE_PRIMARY-0903','cns_p164','绿豆苗的生长属于生命科学模块，位于「五年级下册 第1单元 生物与环境」。学习前建议先掌握：比较种子发芽实验、茎和叶；再进入绿豆苗的生长的典型题型。','context','science_primary'),
-('SCIENCE_PRIMARY-0904','cns_p164','绿豆苗的生长的掌握路径：1. 能说出生物的主要特征或生命活动；2. 能把特征和生活环境、功能联系起来','method','science_primary');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('SCIENCE_PRIMARY-0904','cns_p164','绿豆苗的生长的掌握路径：1. 能说出生物的主要特征或生命活动；2. 能把特征和生活环境、功能联系起来','method','science_primary'),
 ('SCIENCE_PRIMARY-0905','cns_p164','绿豆苗的生长的易错点自检：对照掌握标准逐条核对——能说出生物的主要特征或生命活动；能把特征和生活环境、功能联系起来。任一条不成立，先回到定义与前置知识，再做题。','pitfall','science_primary'),
 ('SCIENCE_PRIMARY-0906','cns_p165','蚯蚓的选择：通过实验知道蚯蚓喜欢阴暗潮湿的环境。','definition','science_primary'),
 ('SCIENCE_PRIMARY-0907','cns_p165','蚯蚓的选择的掌握标准：能说出生物的主要特征或生命活动；能把特征和生活环境、功能联系起来','criteria','science_primary'),
@@ -48585,7 +50242,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('SCIENCE_PRIMARY-1289','cns_p221','发现变化中的新物质的掌握路径：1. 能说出物体或现象的主要特征；2. 能用观察或实验的结果解释简单现象','method','science_primary'),
 ('SCIENCE_PRIMARY-1290','cns_p221','发现变化中的新物质的易错点自检：对照掌握标准逐条核对——能说出物体或现象的主要特征；能用观察或实验的结果解释简单现象。任一条不成立，先回到定义与前置知识，再做题。','pitfall','science_primary'),
 ('SCIENCE_PRIMARY-1291','cns_p258','变化中伴随的现象：认识变化中可能伴随的现象，知道发光发热不一定说明产生了新物质。','definition','science_primary'),
-('SCIENCE_PRIMARY-1292','cns_p258','变化中伴随的现象的掌握标准：能说出物体或现象的主要特征；能用观察或实验的结果解释简单现象','criteria','science_primary'),
+('SCIENCE_PRIMARY-1292','cns_p258','变化中伴随的现象的掌握标准：能说出物体或现象的主要特征；能用观察或实验的结果解释简单现象','criteria','science_primary');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('SCIENCE_PRIMARY-1293','cns_p258','变化中伴随的现象属于物质科学模块，位于「六年级下册 第4单元 物质的变化」。学习前建议先掌握：发现变化中的新物质；再进入变化中伴随的现象的典型题型。','context','science_primary'),
 ('SCIENCE_PRIMARY-1294','cns_p258','变化中伴随的现象的掌握路径：1. 能说出物体或现象的主要特征；2. 能用观察或实验的结果解释简单现象','method','science_primary'),
 ('SCIENCE_PRIMARY-1295','cns_p258','变化中伴随的现象的易错点自检：对照掌握标准逐条核对——能说出物体或现象的主要特征；能用观察或实验的结果解释简单现象。任一条不成立，先回到定义与前置知识，再做题。','pitfall','science_primary'),
@@ -48697,8 +50355,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('SCIENCE_PRIMARY-1401','cns_p025','「观察一种动物」典型题（challenge）：蜗牛爬过的玻璃上留下一条亮亮的痕迹，这是什么？ 参考答案：B。解析：蜗牛分泌黏液帮助爬行。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('SCIENCE_PRIMARY-1402','cns_p025','「观察一种动物」课标要求（生命科学）：说出生活中常见动物的名称及特征，说出动物的某些共同特征（如都会运动）。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('SCIENCE_PRIMARY-1403','cns_p026','「给蜗牛建个「家」」典型题（basic）：给蜗牛建家，盒子里应该放什么？ 参考答案：D。解析：蜗牛喜欢潮湿，吃菜叶。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('SCIENCE_PRIMARY-1404','cns_p026','「给蜗牛建个「家」」典型题（standard）：蜗牛的饲养盒为什么要留小孔？ 参考答案：B。解析：蜗牛需要呼吸空气。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('SCIENCE_PRIMARY-1404','cns_p026','「给蜗牛建个「家」」典型题（standard）：蜗牛的饲养盒为什么要留小孔？ 参考答案：B。解析：蜗牛需要呼吸空气。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('SCIENCE_PRIMARY-1405','cns_p026','「给蜗牛建个「家」」典型题（challenge）：连续晴天，盒中的蜗牛都缩进壳里不出来，可能缺少什么？ 参考答案：C。解析：环境太干，蜗牛会缩进壳里，应给泥土喷点水。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('SCIENCE_PRIMARY-1406','cns_p026','「给蜗牛建个「家」」课标要求（生命科学）：说出生活中常见动物的名称及特征，说出动物的某些共同特征（如都会运动）。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('SCIENCE_PRIMARY-1407','cns_p027','「水中的动物」典型题（basic）：鱼在水里用什么呼吸？ 参考答案：A。解析：鱼用鳃从水里获得氧气。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -49086,7 +50743,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('SCIENCE_PRIMARY-1789','cns_p115','「声音的强弱」典型题（challenge）：用力敲鼓时，鼓面上的纸屑跳得怎样？ 参考答案：D。解析：振幅大，纸屑跳得高。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('SCIENCE_PRIMARY-1790','cns_p115','「声音的强弱」课标要求（物质科学）：知道电源、导线、用电器和开关是构成电路的必要元件；说明形成电路的条件，切断闭合回路是控制电流的一种方法；知道有些材料是导体，容易导电；有些材料是绝缘体，不容易导电；列举电的重要用途，知道雷电、高压电、家庭电路中的交流电会对人体产生伤害，知道安全用电的常识；举例说明声音因物体的振动而产生；知道声音有高低和强弱之分，声音高低和强弱的变化是由于振动的变化引起的；制作能产生不同高低、强弱声音的简易装置。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('SCIENCE_PRIMARY-1791','cns_p116','「声音的高低」典型题（basic）：声音的高低与什么有关？ 参考答案：B。解析：振动越快，声音越高。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('SCIENCE_PRIMARY-1792','cns_p116','「声音的高低」典型题（standard）：粗细不同、松紧相同的橡皮筋，拨动哪根发出的声音更高？ 参考答案：D。解析：细的振动快，音调高。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('SCIENCE_PRIMARY-1792','cns_p116','「声音的高低」典型题（standard）：粗细不同、松紧相同的橡皮筋，拨动哪根发出的声音更高？ 参考答案：D。解析：细的振动快，音调高。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('SCIENCE_PRIMARY-1793','cns_p116','「声音的高低」典型题（challenge）：如图，甲、乙、丙、丁四个相同的玻璃瓶装了不同量的水，用小棒敲瓶身，哪个瓶声音最高？ 参考答案：A。解析：敲瓶身时，水越少，瓶子振动越快，音越高。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('SCIENCE_PRIMARY-1794','cns_p116','「声音的高低」课标要求（物质科学）：知道电源、导线、用电器和开关是构成电路的必要元件；说明形成电路的条件，切断闭合回路是控制电流的一种方法；知道有些材料是导体，容易导电；有些材料是绝缘体，不容易导电；列举电的重要用途，知道雷电、高压电、家庭电路中的交流电会对人体产生伤害，知道安全用电的常识；举例说明声音因物体的振动而产生；知道声音有高低和强弱之分，声音高低和强弱的变化是由于振动的变化引起的；制作能产生不同高低、强弱声音的简易装置。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('SCIENCE_PRIMARY-1795','cns_p226','「乐器的声音变化」典型题（basic）：吸管排箫里，哪根吸管吹出的音最高？ 参考答案：D。解析：空气柱越短，振动越快，音越高。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -49198,8 +50856,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('SCIENCE_PRIMARY-1901','cns_p136','「观察土壤」典型题（challenge）：下面哪些生物常在土壤里生活？ 参考答案：A。解析：土壤中生活着很多小动物。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('SCIENCE_PRIMARY-1902','cns_p136','「观察土壤」课标要求（地球与宇宙科学）：学会使用仪器测量和记录气温、风力、风向、降水量等气象数据，并运用测量结果描述天气状况；识别常用的天气符号，理解天气预报用语；知道土壤的主要成分，观察并描述砂质土、黏质土、壤质土的特点，举例说出它们适宜生长的植物。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('SCIENCE_PRIMARY-1903','cns_p137','「比较不同的土壤」典型题（basic）：哪种土壤最适合大多数植物生长？ 参考答案：C。解析：壤土通气、保水能力适中。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('SCIENCE_PRIMARY-1904','cns_p137','「比较不同的土壤」典型题（standard）：比较三种土壤的渗水性，下面哪个做法公平？ 参考答案：A。解析：只改变土壤种类，其他条件相同。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('SCIENCE_PRIMARY-1904','cns_p137','「比较不同的土壤」典型题（standard）：比较三种土壤的渗水性，下面哪个做法公平？ 参考答案：A。解析：只改变土壤种类，其他条件相同。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('SCIENCE_PRIMARY-1905','cns_p137','「比较不同的土壤」典型题（challenge）：同样浇水后，哪种土壤通常渗得更慢、保水更好？ 参考答案：B。解析：黏质土颗粒细，空隙小，水不容易很快渗走。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('SCIENCE_PRIMARY-1906','cns_p137','「比较不同的土壤」课标要求（地球与宇宙科学）：学会使用仪器测量和记录气温、风力、风向、降水量等气象数据，并运用测量结果描述天气状况；识别常用的天气符号，理解天气预报用语；知道土壤的主要成分，观察并描述砂质土、黏质土、壤质土的特点，举例说出它们适宜生长的植物。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('SCIENCE_PRIMARY-1907','cns_p233','「岩石、土壤和我们」典型题（basic）：下面哪种做法能保护土壤？ 参考答案：C。解析：植被能防止水土流失，废电池会污染土壤。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -49587,7 +51244,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('SCIENCE_PRIMARY-2289','cns_p212','「多种多样的动物」典型题（challenge）：下面哪种动物属于爬行动物？ 参考答案：A。解析：蜥蜴体表有鳞片、用肺呼吸、在陆地产卵。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('SCIENCE_PRIMARY-2290','cns_p212','「多种多样的动物」课标要求（生命科学）：根据化石资料，举例说出已灭绝的生物；描述和比较灭绝生物与当今某些生物的相似之处；关注野生动物和濒危植物的保护，拒绝濒危动植物及其产品贸易，认识到保护生物多样性的重要性。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('SCIENCE_PRIMARY-2291','cns_p213','「相貌各异的我们」典型题（basic）：孩子长得像父母，这种现象叫什么？ 参考答案：C。解析：亲代特征传给子代叫遗传。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('SCIENCE_PRIMARY-2292','cns_p213','「相貌各异的我们」典型题（standard）：下面哪一项是可以遗传的特征？ 参考答案：A。解析：卷舌能力由遗传决定。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('SCIENCE_PRIMARY-2292','cns_p213','「相貌各异的我们」典型题（standard）：下面哪一项是可以遗传的特征？ 参考答案：A。解析：卷舌能力由遗传决定。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('SCIENCE_PRIMARY-2293','cns_p213','「相貌各异的我们」典型题（challenge）：「一母生九子，九子各不同」说明了什么？ 参考答案：B。解析：同一父母的孩子也有差异。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('SCIENCE_PRIMARY-2294','cns_p213','「相貌各异的我们」课标要求（生命科学）：根据化石资料，举例说出已灭绝的生物；描述和比较灭绝生物与当今某些生物的相似之处；关注野生动物和濒危植物的保护，拒绝濒危动植物及其产品贸易，认识到保护生物多样性的重要性。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('SCIENCE_PRIMARY-2295','cns_p214','「古代生物的多样性」典型题（basic）：研究古代生物最重要的证据是什么？ 参考答案：D。解析：化石记录了古代生物。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),

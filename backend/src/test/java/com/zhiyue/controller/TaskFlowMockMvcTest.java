@@ -22,6 +22,7 @@ import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import java.util.Map;
+import java.util.concurrent.ThreadLocalRandom;
 
 import static org.mockito.ArgumentMatchers.anyMap;
 import static org.mockito.ArgumentMatchers.anyString;
@@ -66,24 +67,26 @@ class TaskFlowMockMvcTest {
                 .andExpect(status().isOk()).andReturn();
         JsonNode captchaData = objectMapper.readTree(captcha.getResponse().getContentAsString()).path("data");
         String captchaId = captchaData.path("captchaId").asText();
-        String question = captchaData.path("question").asText().replace(" ", "");
-        int left = Integer.parseInt(question.split("\\+")[0]);
-        int right = Integer.parseInt(question.split("\\+")[1].split("=")[0]);
+        String captchaCode = codeStore.get("captcha:" + captchaId);
 
         String email = "student@example.com";
-        mockMvc.perform(post("/api/auth/code/email")
+        // 每个用例用独立手机号：短信发送有 60 秒冷却与每日上限，复用同一号码会被限流
+        String phone = "1390013" + String.format("%04d", ThreadLocalRandom.current().nextInt(10000));
+        mockMvc.perform(post("/api/auth/code/sms")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(Map.of("email", email))))
+                        .content(objectMapper.writeValueAsString(Map.of(
+                                "phone", phone,
+                                "captchaId", captchaId,
+                                "captchaCode", captchaCode))))
                 .andExpect(status().isOk());
-        String emailCode = codeStore.get("email:code:" + email);
+        String smsCode = codeStore.get("sms:code:" + phone);
 
         String registerBody = objectMapper.writeValueAsString(Map.of(
                 "username", "alice",
                 "password", "password123",
                 "email", email,
-                "captchaId", captchaId,
-                "captchaCode", String.valueOf(left + right),
-                "emailCode", emailCode));
+                "phone", phone,
+                "smsCode", smsCode));
         MvcResult registered = mockMvc.perform(post("/api/auth/register")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(registerBody))

@@ -1,4 +1,4 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { toast } from 'vue-sonner'
 import { ArrowUp, MessageSquarePlus, Trash2 } from 'lucide-vue-next'
@@ -256,6 +256,7 @@ async function send() {
       citations: reply.citations,
       model: reply.model,
       grounded: reply.grounded,
+      tier: reply.tier,
       createdAt: Date.now()
     })
     if (!auth.demoMode && thread.serverId) {
@@ -361,6 +362,11 @@ onMounted(async () => {
                 <span v-if="m.role === 'assistant' && m.mode" class="msg-mode">
                   {{ m.mode === 'socratic' ? '苏格拉底引导' : '直接讲解' }}
                 </span>
+                <span
+                  v-if="m.role === 'assistant' && m.tier"
+                  class="msg-tier"
+                  :title="`本题判定为 ${m.tier.label}，按该层级控制讲解深度`"
+                >{{ m.tier.code }} · {{ m.tier.label }}</span>
                 <span v-if="m.role === 'assistant' && m.model" class="msg-model">{{ m.model }}</span>
               </div>
               <div class="msg-body">
@@ -663,6 +669,15 @@ onMounted(async () => {
   font-family: var(--font-mono);
   font-size: 10px;
   color: var(--ink-subtle);
+}
+.msg-tier {
+  font-size: 10px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent-wash, #eef3f9);
+  color: var(--ink-muted, #4b5b70);
+  border: 1px solid rgba(29, 59, 99, 0.18);
+  letter-spacing: 0.02em;
 }
 
 .msg-body {

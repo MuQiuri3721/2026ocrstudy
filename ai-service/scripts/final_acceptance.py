@@ -42,7 +42,7 @@ def main() -> None:
         check("SpringBoot demo + FastAPI inline 启动", True,
               f"java={JAVA_PORT} ai={AI_PORT}")
 
-        client = httpx.Client(base_url=f"http://127.0.0.1:{JAVA_PORT}", timeout=30)
+        client = httpx.Client(base_url=f"http://127.0.0.1:{JAVA_PORT}", timeout=30, trust_env=False)
         login = client.post("/api/auth/login", json={"username": "demo", "password": "demo1234"})
         token = login.json()["data"]["token"]
         headers = {"Authorization": f"Bearer {token}"}

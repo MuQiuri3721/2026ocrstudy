@@ -10,6 +10,8 @@ import com.zhiyue.entity.MasterySnapshot;
 import com.zhiyue.entity.ParseTask;
 import com.zhiyue.entity.Question;
 import com.zhiyue.entity.QuestionKp;
+import com.zhiyue.entity.DocPage;
+import com.zhiyue.mapper.DocPageMapper;
 import com.zhiyue.mapper.MasteryMapper;
 import com.zhiyue.mapper.MasterySnapshotMapper;
 import com.zhiyue.mapper.ParseTaskMapper;
@@ -34,17 +36,20 @@ public class QuestionService {
     private final QuestionKpMapper questionKpMapper;
     private final MasteryMapper masteryMapper;
     private final MasterySnapshotMapper masterySnapshotMapper;
+    private final DocPageMapper docPageMapper;
 
     public QuestionService(ParseTaskMapper taskMapper,
                            QuestionMapper questionMapper,
                            QuestionKpMapper questionKpMapper,
                            MasteryMapper masteryMapper,
-                           MasterySnapshotMapper masterySnapshotMapper) {
+                           MasterySnapshotMapper masterySnapshotMapper,
+                           DocPageMapper docPageMapper) {
         this.taskMapper = taskMapper;
         this.questionMapper = questionMapper;
         this.questionKpMapper = questionKpMapper;
         this.masteryMapper = masteryMapper;
         this.masterySnapshotMapper = masterySnapshotMapper;
+        this.docPageMapper = docPageMapper;
     }
 
     public List<QuestionView> listByTask(Long taskId) {
@@ -63,7 +68,31 @@ public class QuestionService {
         for (QuestionKp mapping : mappings) {
             kpMap.computeIfAbsent(mapping.getQuestionId(), key -> new ArrayList<>()).add(mapping.getKpCode());
         }
-        return questions.stream().map(q -> toView(q, kpMap.getOrDefault(q.getId(), List.of()))).toList();
+        // 结论回原卷：把题目所在页码一并返回，前端才能翻到正确的那一页
+        Map<Long, Integer> pageNoMap = pageNoMap(questions);
+        return questions.stream()
+                .map(q -> toView(q, kpMap.getOrDefault(q.getId(), List.of()), pageNoMap.get(q.getPageId())))
+                .toList();
+    }
+
+    private Map<Long, Integer> pageNoMap(List<Question> questions) {
+        List<Long> pageIds = questions.stream().map(Question::getPageId).filter(id -> id != null).distinct().toList();
+        if (pageIds.isEmpty()) {
+            return Map.of();
+        }
+        Map<Long, Integer> result = new HashMap<>();
+        for (DocPage page : docPageMapper.selectBatchIds(pageIds)) {
+            result.put(page.getId(), page.getPageNo());
+        }
+        return result;
+    }
+
+    private Integer pageNoOf(Long pageId) {
+        if (pageId == null) {
+            return null;
+        }
+        DocPage page = docPageMapper.selectById(pageId);
+        return page == null ? null : page.getPageNo();
     }
 
     public QuestionView update(Long id, UpdateQuestionRequest request) {
@@ -117,7 +146,7 @@ public class QuestionService {
         List<String> kpCodes = questionKpMapper.selectList(new LambdaQueryWrapper<QuestionKp>()
                         .eq(QuestionKp::getQuestionId, id))
                 .stream().map(QuestionKp::getKpCode).toList();
-        return toView(question, kpCodes);
+        return toView(question, kpCodes, pageNoOf(question.getPageId()));
     }
 
     private void recalculateMastery(Question question) {
@@ -202,9 +231,9 @@ public class QuestionService {
         }
     }
 
-    private QuestionView toView(Question question, List<String> kpCodes) {
+    private QuestionView toView(Question question, List<String> kpCodes, Integer pageNo) {
         return new QuestionView(question.getId(), question.getQid(), question.getBbox(),
-                question.getBboxCoord(), question.getStem(), question.getOriginalStem(),
+                question.getBboxCoord(), pageNo, question.getStem(), question.getOriginalStem(),
                 question.getAnswerText(), question.getOriginalAnswer(), question.getMarkType(),
                 question.getScore(), question.getFullScore(), question.getDifficulty(),
                 question.getOcrConfidence(), question.getNeedsReview(), question.getIsReviewed(),

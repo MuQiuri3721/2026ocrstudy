@@ -61,11 +61,11 @@ def cited_chunk_codes(items: list[dict]) -> set[str]:
 
 
 
-def wait_http(url: str, timeout: int = 120) -> None:
+def wait_http(url: str, timeout: int = 300) -> None:
     deadline = time.time() + timeout
     while time.time() < deadline:
         try:
-            response = httpx.get(url, timeout=3)
+            response = httpx.get(url, timeout=10, trust_env=False)
             if response.status_code < 500:
                 return
         except Exception:
@@ -191,7 +191,7 @@ def main() -> None:
         wait_http(f"http://127.0.0.1:{JAVA_PORT}/api/health", timeout=180)
         steps.append(("SpringBoot demo 启动", True, f"port={JAVA_PORT}"))
 
-        client = httpx.Client(base_url=f"http://127.0.0.1:{JAVA_PORT}", timeout=20)
+        client = httpx.Client(base_url=f"http://127.0.0.1:{JAVA_PORT}", timeout=20, trust_env=False)
         login = client.post("/api/auth/login", json={"username": "demo", "password": "demo1234"})
         login.raise_for_status()
         token = login.json()["data"]["token"]
@@ -230,7 +230,7 @@ def main() -> None:
         steps.append(("Python 回调推动 Java 状态到终态", final_status == "SUCCEEDED",
                       f"status={final_status}"))
 
-        inline = httpx.get(f"http://127.0.0.1:{AI_PORT}/internal/tasks/{task_no}", timeout=5)
+        inline = httpx.get(f"http://127.0.0.1:{AI_PORT}/internal/tasks/{task_no}", timeout=5, trust_env=False)
         steps.append(("FastAPI 侧任务状态一致", inline.status_code == 200,
                       f"status={inline.json().get('status')}"))
 

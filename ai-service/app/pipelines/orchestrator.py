@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
@@ -31,7 +32,9 @@ from app.pipelines.pdf_loader import load_pdf
 from app.pipelines.preprocess import preprocess
 from app.pipelines.structure import TextLine, analyze_page
 from app.pipelines.subject_templates import DEMO_BBOXES, demo_questions, subject_label
+from app.pipelines.vlm_fallback import precise_read_questions
 from app.pipelines.vlm_fallback import OpenAIVisionVlmClient
+from app.pipelines.mineru_adapter import MineruAdapter
 from app.rag.embedder import Embedder, get_embedder
 from app.rag.index_reader import ChunkIndex, RetrievedChunk
 from app.rag.prerequisite import trace_root_causes
@@ -54,6 +57,7 @@ class OfflinePipeline:
     data_dir: Path
     retriever: MultiSubjectRetriever | None = None
     vlm: OpenAIVisionVlmClient | None = None
+    mineru: "MineruAdapter | None" = None
 
     def run(self, payload: dict, emit: Emit | None = None) -> dict:
         def notify(stage: str, progress: int) -> None:
@@ -61,6 +65,9 @@ class OfflinePipeline:
                 emit(stage, progress)
 
         subject = _normalize_subject(payload.get("subject"))
+        parse_mode = str(payload.get("parseMode") or "fast").strip().lower()
+        if parse_mode not in {"fast", "precise"}:
+            parse_mode = "fast"
         self._resolve_index(subject)  # 尽早校验索引/分片可用性
 
         notify("PARSING", 20)
@@ -71,15 +78,32 @@ class OfflinePipeline:
         all_questions: list[dict] = []
         detections: dict[str, str | None] = {}
         vlm_summary = {"enabled": bool(self.vlm and self.vlm.enabled), "checked": 0, "adopted": 0, "review_flagged": 0}
+        precise_stats = {"checked": 0, "adopted": 0}
         first_layout = "single_column"
 
-        def process_page(item: tuple[int, tuple[int, np.ndarray]]) -> tuple:
-            idx, (page_no, raw_image) = item
-            pre = preprocess(raw_image, do_warp=False)
+        # 预处理只做一次（脱敏图、矫正图后面都要复用），避免精档重复算
+        prepared_pages = [
+            (idx, page_no, raw_image, preprocess(raw_image, do_warp=False))
+            for idx, (page_no, raw_image) in enumerate(raw_pages)
+        ]
+
+        # MinerU 模型加载约 60 秒，多页必须一次性进同一个进程，否则每页都要重付一次
+        mineru_results: dict[int, object] = {}
+        if parse_mode == "precise" and self.mineru is not None and self.mineru.available():
+            try:
+                batch = self.mineru.parse_many([item[3].masked for item in prepared_pages])
+                mineru_results = {item[1]: result for item, result in zip(prepared_pages, batch)}
+                logger.info("MinerU 精档完成 %d 页", len(mineru_results))
+            except Exception as exc:
+                logger.warning("MinerU 批量精档失败，逐页回退: %s", exc)
+
+        def process_page(item: tuple[int, int, np.ndarray, object]) -> tuple:
+            idx, page_no, raw_image, pre = item
             # 脱敏副本与送入 OCR/VLM 的页面统一使用 pre.masked，确保页眉姓名/学号不进入识别与外呼 API
             processed_path = self._save_processed_copy(raw_path_str, page_no, pre.masked)
             page_questions_raw, page_layout, page_vlm = self._ocr_and_structure_page(
-                pre.masked, raw_path_str, page_no, subject
+                pre.masked, raw_path_str, page_no, subject, parse_mode=parse_mode,
+                mineru_result=mineru_results.get(page_no),
             )
             normalized = []
             for q in page_questions_raw:
@@ -88,6 +112,22 @@ class OfflinePipeline:
                 question["qid"] = global_qid
                 question["pageNo"] = page_no
                 normalized.append(question)
+            if (
+                parse_mode == "precise"
+                and self.vlm is not None
+                and self.vlm.enabled
+                and normalized
+            ):
+                vlm_boxes = [tuple(int(v) for v in q["bbox"]) for q in normalized]
+                texts = precise_read_questions(self.vlm, pre.masked, vlm_boxes)
+                adopted = 0
+                for question, vlm_text in zip(normalized, texts):
+                    if vlm_text and len(vlm_text) >= 8:
+                        question["text"] = vlm_text
+                        question["precise"] = True
+                        adopted += 1
+                precise_stats["checked"] += len(vlm_boxes)
+                precise_stats["adopted"] += adopted
             boxes = [
                 QuestionBox(item_q["qid"], *[int(v) for v in item_q["bbox"]])
                 for item_q in normalized
@@ -116,7 +156,7 @@ class OfflinePipeline:
         page_workers = 2 if adapter_name in {"baidu_paper", "baidu_general", "umi_ocr"} else 1
         page_workers = max(1, min(page_workers, len(raw_pages)))
         with ThreadPoolExecutor(max_workers=page_workers) as pool:
-            page_results = list(pool.map(process_page, enumerate(raw_pages)))
+            page_results = list(pool.map(process_page, prepared_pages))
 
         for idx, page_out, normalized, page_layout, page_vlm, detections_page in page_results:
             if idx == 0:
@@ -251,6 +291,8 @@ class OfflinePipeline:
             "refused": refused,
             "ocr_provider": getattr(self.adapter, "name", "unknown"),
             "vlm_stats": vlm_summary,
+            "parseMode": parse_mode,
+            "precise": precise_stats,
             "status": "SUCCEEDED" if refused < max(1, len(analyses)) else "PARTIAL",
             "result": result_payload,
         }
@@ -261,7 +303,24 @@ class OfflinePipeline:
         raw_path_str: str,
         page_no: int,
         subject: str,
+        parse_mode: str = "fast",
+        mineru_result: object | None = None,
     ) -> tuple[list[dict], str, dict]:
+        # 精档优先走 MinerU（版面 + 公式 + 表格的专用流水线）；不可用时退回「OCR + VLM 精读」
+        if parse_mode == "precise" and self.mineru is not None and self.mineru.available():
+            try:
+                parsed = mineru_result if mineru_result is not None else self.mineru.parse_image(processed_image, page_no=page_no)
+                lines = [
+                    TextLine(block.text, *block.bbox, confidence=block.confidence)
+                    for block in parsed.blocks
+                ]
+                page = analyze_page(lines, page_width=processed_image.shape[1])
+                stats = {"checked": len(parsed.blocks), "adopted": len(page["questions"]),
+                         "review_flagged": 0, "mineru": True}
+                return page["questions"], page["layout"], stats
+            except Exception as exc:  # 精档失败不能拖垮整单，退回普通 OCR
+                logger.warning("MinerU 精档解析失败，回退普通 OCR: %s", exc)
+
         if getattr(self.adapter, "name", "") == "mock_demo":
             lines = [
                 TextLine(text, *DEMO_BBOXES[index % len(DEMO_BBOXES)],
@@ -468,6 +527,7 @@ def _build_default() -> OfflinePipeline:
     return OfflinePipeline(
         index=index, embedder=embedder, llm=llm, adapter=adapter,
         data_dir=data_dir, retriever=retriever, vlm=vlm,
+        mineru=MineruAdapter() if os.environ.get("MINERU_ENABLED", "1") != "0" else None,
     )
 
 

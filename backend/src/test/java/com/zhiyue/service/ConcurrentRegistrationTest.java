@@ -57,7 +57,7 @@ class ConcurrentRegistrationTest {
                 try {
                     AuthResponse response = authService.register(new RegisterRequest(
                             "race_user", "password123", "race@example.com",
-                            "captcha-1", "0", "0"));
+                            "13800138000", "0"));
                     return "OK:" + response.userId();
                 } catch (BizException ex) {
                     return "BIZ:" + ex.getCode();

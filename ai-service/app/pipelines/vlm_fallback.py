@@ -244,3 +244,57 @@ class OpenAIVisionVlmClient:
             "adopted": adopted,
             "review_flagged": flagged,
         }
+
+async def _transcribe_many(
+    transcribe,
+    crops: list["np.ndarray"],
+    timeout: float,
+    concurrency: int = 3,
+) -> list[str | None]:
+    semaphore = asyncio.Semaphore(max(1, concurrency))
+
+    async def one(crop):
+        async with semaphore:
+            try:
+                return await asyncio.wait_for(transcribe(crop), timeout=timeout)
+            except Exception as exc:  # noqa: BLE001 - 单块失败不影响整页
+                logger.warning("VLM 精读单块失败: %s", exc)
+                return None
+
+    return list(await asyncio.gather(*(one(crop) for crop in crops)))
+
+
+def _run_coroutine(coro):
+    try:
+        return asyncio.run(coro)
+    except RuntimeError:
+        loop = asyncio.new_event_loop()
+        try:
+            return loop.run_until_complete(coro)
+        finally:
+            loop.close()
+
+
+def precise_read_questions(
+    client: "OpenAIVisionVlmClient",
+    image: "np.ndarray",
+    boxes: list[tuple[int, int, int, int]],
+    concurrency: int = 3,
+) -> list[str | None]:
+    """精档：对每道题的裁切区域整块调用视觉模型转录（不受兜底 5 块上限约束）。"""
+    if not client.enabled or not boxes:
+        return [None] * len(boxes)
+    height, width = image.shape[:2]
+    crops: list[np.ndarray] = []
+    for x1, y1, x2, y2 in boxes:
+        left, top = max(0, int(x1)), max(0, int(y1))
+        right, bottom = min(width, int(x2)), min(height, int(y2))
+        if right - left < 8 or bottom - top < 8:
+            crops.append(np.zeros((0, 0, 3), dtype=image.dtype))
+        else:
+            crops.append(image[top:bottom, left:right])
+    valid = [crop for crop in crops if crop.size]
+    if not valid:
+        return [None] * len(boxes)
+    results = _run_coroutine(_transcribe_many(client.transcribe_crop, crops, client.timeout, concurrency))
+    return [text if text and text.strip() else None for text in results]

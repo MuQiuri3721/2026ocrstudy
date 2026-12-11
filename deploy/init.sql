@@ -18,7 +18,8 @@ CREATE TABLE IF NOT EXISTS sys_user (
   id          BIGINT PRIMARY KEY AUTO_INCREMENT,
   username    VARCHAR(50)  NOT NULL UNIQUE,
   password    VARCHAR(100) NOT NULL,
-  email       VARCHAR(100) NOT NULL UNIQUE,
+  email       VARCHAR(100) UNIQUE COMMENT '邮箱可选，用于找回与通知',
+  phone       VARCHAR(20)  UNIQUE COMMENT '手机号，短信验证码登录/注册',
   nickname    VARCHAR(50),
   status      TINYINT DEFAULT 1,
   created_at  DATETIME DEFAULT CURRENT_TIMESTAMP,
@@ -362,6 +363,7 @@ INSERT INTO subject_config
 (subject_code, subject_name, stage, category, kp_count, chunk_count, edge_count,
  has_math_formula, description, source_license, index_path, prompt_version, question_regex, enabled)
 VALUES
+('analog_circuit','模拟电子技术','university','University',45,289,51,1,'模拟电子技术 · 全量知识包（45 知识点 / 289 卡片）','自建原创（依据公开教学大纲整理，未摘录教材原文）','/app/data/knowledge/subjects/analog_circuit/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
 ('biology_high','高中生物','high','K12',135,1218,222,0,'高中生物 · 全量知识包（135 知识点 / 1218 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/biology_high/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
 ('biology_junior','初中生物','junior','K12',66,595,89,0,'初中生物 · 全量知识包（66 知识点 / 595 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/biology_junior/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
 ('chemistry_high','高中化学','high','K12',102,966,180,1,'高中化学 · 全量知识包（102 知识点 / 966 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/chemistry_high/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
@@ -369,7 +371,9 @@ VALUES
 ('chinese_high','高中语文','high','K12',144,1296,183,0,'高中语文 · 全量知识包（144 知识点 / 1296 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/chinese_high/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
 ('chinese_junior','初中语文','junior','K12',189,1701,224,0,'初中语文 · 全量知识包（189 知识点 / 1701 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/chinese_junior/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
 ('chinese_primary','小学语文','primary','K12',494,4446,656,0,'小学语文 · 全量知识包（494 知识点 / 4446 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/chinese_primary/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
+('college_physics','大学物理','university','University',45,310,38,1,'大学物理 · 全量知识包（45 知识点 / 310 卡片）','自建原创（依据公开教学大纲整理，未摘录教材原文）','/app/data/knowledge/subjects/college_physics/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
 ('cs_408','计算机专业基础 408','university','University',96,576,114,1,'计算机专业基础 408 · 全量知识包（96 知识点 / 576 卡片）','Apache-2.0（自建原创）','/app/data/knowledge/subjects/cs_408/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
+('digital_circuit','数字电子技术','university','University',45,283,62,1,'数字电子技术 · 全量知识包（45 知识点 / 283 卡片）','自建原创（依据公开教学大纲整理，未摘录教材原文）','/app/data/knowledge/subjects/digital_circuit/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
 ('english_high','高中英语','high','K12',259,2331,277,0,'高中英语 · 全量知识包（259 知识点 / 2331 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/english_high/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
 ('english_junior','初中英语','junior','K12',257,2313,332,0,'初中英语 · 全量知识包（257 知识点 / 2313 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/english_junior/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
 ('english_primary','小学英语','primary','K12',275,2475,368,0,'小学英语 · 全量知识包（275 知识点 / 2475 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/english_primary/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
@@ -385,6 +389,7 @@ VALUES
 ('physics_high','高中物理','high','K12',177,1651,409,1,'高中物理 · 全量知识包（177 知识点 / 1651 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/physics_high/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
 ('physics_junior','初中物理','junior','K12',92,890,123,1,'初中物理 · 全量知识包（92 知识点 / 890 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/physics_junior/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
 ('politics_high','高中思想政治','high','K12',153,1377,242,0,'高中思想政治 · 全量知识包（153 知识点 / 1377 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/politics_high/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
+('programming','程序设计基础（C 语言）','university','University',38,230,46,0,'程序设计基础（C 语言） · 全量知识包（38 知识点 / 230 卡片）','自建原创（依据公开教学大纲整理，未摘录教材原文）','/app/data/knowledge/subjects/programming/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
 ('science_primary','小学科学','primary','K12',262,2358,329,0,'小学科学 · 全量知识包（262 知识点 / 2358 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/science_primary/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1)
 ON DUPLICATE KEY UPDATE
  subject_name = VALUES(subject_name), stage = VALUES(stage), category = VALUES(category),

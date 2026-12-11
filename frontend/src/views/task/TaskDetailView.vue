@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
 import { Splitpanes, Pane } from 'splitpanes'
@@ -153,6 +153,14 @@ const selectedAnalysis = computed(() => {
   return analysis.value.questionAnalyses.find((a) => a.questionId === selectedQuestion.value?.id) || null
 })
 
+// 结论回原卷：选中哪一题，左侧卷面就翻到那一题所在的页
+const activePage = computed(() => {
+  const pages = task.value?.pages ?? []
+  if (!pages.length) return null
+  const pageNo = selectedQuestion.value?.pageNo
+  return pages.find((p) => p.pageNo === pageNo) || pages[0]
+})
+
 const selectedVariants = computed(() => {
   if (!selectedQuestion.value) return []
   return variants.value.filter((v) => v.questionId === selectedQuestion.value?.id)
@@ -218,9 +226,17 @@ async function loadAll() {
     analysis.value = an
     variants.value = vs
     void hydrateServerPageImages(t)
-    // 默认聚焦首道错题，直奔核心归因体验
+    // 默认聚焦首道错题，直奔核心归因体验；带 ?q= 参数时优先落到指定题
+    const wantedQ = String(route.query.q || '')
+    const byQuery = wantedQ
+      ? qs.find((q) => String(q.id) === wantedQ || q.qid === wantedQ)
+      : undefined
     const firstWrong = qs.find((q) => q.markType === 'wrong')
-    selectedQuestionId.value = firstWrong?.id ?? qs[0]?.id ?? null
+    selectedQuestionId.value = byQuery?.id ?? firstWrong?.id ?? qs[0]?.id ?? null
+    if (byQuery) {
+      await nextTick()
+      document.querySelector('.viewer-shell')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    }
   } catch (err) {
     toast.error(err instanceof Error ? err.message : '加载试卷解析结果失败')
   } finally {
@@ -392,7 +408,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="page-container" v-loading="loading">
+  <div class="page-container is-fill is-viewport" v-loading="loading">
     <div v-if="!loading && emptyNoTasks" class="paper-card" style="padding: 48px 24px; text-align: center">
       <div style="font-family: var(--font-serif); font-size: 18px; font-weight: 600; color: var(--ink-primary)">
         当前账号暂无已完成解析的试卷
@@ -452,11 +468,11 @@ onBeforeUnmount(() => {
     </section>
 
     <!-- 核心可拖拽双栏工作台（Splitpanes） -->
-    <Splitpanes v-if="task" class="workbench-split">
+    <Splitpanes v-if="task" class="workbench-split fill-grow">
       <Pane :size="47" :min-size="32" class="split-col">
         <ImageBboxViewer
-          v-if="task.pages && task.pages.length"
-          :page="task.pages[0]"
+          v-if="activePage"
+          :page="activePage"
           :questions="questions"
           :selected-question-id="selectedQuestionId"
           @select-question="(id) => (selectedQuestionId = id)"
@@ -868,17 +884,21 @@ onBeforeUnmount(() => {
 }
 
 .workbench-split {
-  min-height: 620px;
+  flex: 1 1 auto;
+  min-height: 420px;
 }
 
 .split-col {
-  overflow: visible !important;
+  overflow: hidden;
+  height: 100%;
 }
 
 .right-col {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  overflow-y: auto;
+  padding-right: 4px;
 }
 
 .q-strip-card {

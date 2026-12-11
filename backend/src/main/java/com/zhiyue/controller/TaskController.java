@@ -31,7 +31,7 @@ public class TaskController {
     @PostMapping
     public ApiResponse<TaskResponse> create(@Valid @RequestBody CreateTaskRequest request) {
         Long userId = requireLogin();
-        return ApiResponse.ok(taskService.create(userId, request.fileId(), request.subject(), request.pageRange()));
+        return ApiResponse.ok(taskService.create(userId, request.fileId(), request.subject(), request.pageRange(), request.parseMode()));
     }
 
     @GetMapping

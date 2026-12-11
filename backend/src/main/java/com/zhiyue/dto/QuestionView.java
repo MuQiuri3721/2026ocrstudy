@@ -8,6 +8,7 @@ public record QuestionView(
         String qid,
         String bbox,
         String bboxCoord,
+        Integer pageNo,
         String stem,
         String originalStem,
         String answerText,

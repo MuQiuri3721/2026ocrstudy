@@ -68,6 +68,10 @@ SUBJECT_LABELS = {
     "politics_high": "高中思想政治",
     "science_primary": "小学科学",
     "cs_408": "计算机专业基础 408",
+    "programming": "程序设计基础（C 语言）",
+    "digital_circuit": "数字电子技术",
+    "analog_circuit": "模拟电子技术",
+    "college_physics": "大学物理",
 }
 
 DEMO_BBOXES = (

@@ -8,6 +8,7 @@ import type {
   ChatReply,
   ExamComparisonResponse,
   KnowledgeChunkDetail,
+  KpPrediction,
   LearnerProfileOverview,
   MasteryOverview,
   MasteryTrendPoint,
@@ -28,6 +29,7 @@ import type {
   TaskAnalysisBundle,
   TaskStatus,
   UserProfile,
+  WhatIfResult,
   UserStudyNoteItem,
   VariantPracticeResponse,
   VariantQuestionItem
@@ -72,6 +74,11 @@ import {
   adaptLiveTrend,
   adaptLiveVariant
 } from './liveAdapters'
+
+/** 演示模式占位图形码；真实模式由后端 easy-captcha 生成 */
+const DEMO_CAPTCHA_IMAGE = `data:image/svg+xml,${encodeURIComponent(
+  "<svg xmlns='http://www.w3.org/2000/svg' width='130' height='48'><rect width='130' height='48' fill='#f3f2ec'/><text x='16' y='33' font-family='monospace' font-size='22' fill='#1f1f1f'>DEMO</text></svg>"
+)}`
 
 export const http = axios.create({
   baseURL: '/api',
@@ -142,7 +149,7 @@ export const api = {
   // ---------------- F1 认证鉴权 ----------------
   async getCaptcha(): Promise<CaptchaResponse> {
     if (isDemo()) {
-      return { captchaId: 'demo-cap-001', question: '7 + 5 = ?' }
+      return { captchaId: 'demo-cap-001', image: DEMO_CAPTCHA_IMAGE }
     }
     return unwrap(await http.post<ApiResponse<CaptchaResponse>>('/auth/captcha'))
   },
@@ -152,13 +159,17 @@ export const api = {
     unwrap(await http.post<ApiResponse<void>>('/auth/code/email', { email }))
   },
 
+  async sendSmsCode(phone: string, captchaId: string, captchaCode: string): Promise<void> {
+    if (isDemo()) return
+    unwrap(await http.post<ApiResponse<void>>('/auth/code/sms', { phone, captchaId, captchaCode }))
+  },
+
   async register(payload: {
     username: string
     password: string
-    email: string
-    captchaId: string
-    captchaCode: string
-    emailCode: string
+    email?: string
+    phone: string
+    smsCode: string
   }): Promise<AuthResponse> {
     if (isDemo()) {
       return { token: 'demo-jwt-zhiyue-2026', userId: 1001, username: payload.username, nickname: payload.username }
@@ -215,6 +226,7 @@ export const api = {
     fileName?: string
     subject?: string
     pageRange: string
+    parseMode?: 'fast' | 'precise'
   }): Promise<ParseTaskItem> {
     if (isDemo()) {
       const nextId = Math.max(...demoTasks.map((t) => t.id), 100) + 1
@@ -288,7 +300,8 @@ export const api = {
       await http.post<ApiResponse<Record<string, unknown>>>('/tasks', {
         fileId: payload.fileId,
         subject: payload.subject || 'math_high',
-        pageRange: normalizedRange || '1-10'
+        pageRange: normalizedRange || '1-10',
+        parseMode: payload.parseMode === 'precise' ? 'precise' : 'fast'
       })
     )
     return adaptLiveTask(raw, payload.fileName)
@@ -570,8 +583,24 @@ export const api = {
     return adaptLiveTrend(raw || [])
   },
 
-  async getTodayReviews(subject?: string): Promise<ReviewItem[]> {
+  /** P1-5 可校准预测：离线演示模式不编造区间，直接返回 null，由界面隐藏该卡片。 */
+  async getPrediction(subject?: string): Promise<KpPrediction | null> {
+    if (isDemo()) return null
     const cleanSubject = subject && subject !== 'all' ? subject : undefined
+    return unwrap(
+      await http.get<ApiResponse<KpPrediction>>('/mastery/prediction', {
+        params: cleanSubject ? { subject: cleanSubject } : undefined
+      })
+    )
+  },
+
+  /** P2-6 What-if 沙盘：把先修补到目标水平后，目标知识点掌握度会到多少。 */
+  async getWhatIf(kpCode: string): Promise<WhatIfResult | null> {
+    if (isDemo()) return null
+    return unwrap(await http.get<ApiResponse<WhatIfResult>>(`/mastery/what-if/${encodeURIComponent(kpCode)}`))
+  },
+
+  async getTodayReviews(subject?: string): Promise<ReviewItem[]> {    const cleanSubject = subject && subject !== 'all' ? subject : undefined
     if (isDemo()) {
       const list = cleanSubject ? demoReviews.filter((r) => r.subject === cleanSubject) : demoReviews
       return structuredClone(list)

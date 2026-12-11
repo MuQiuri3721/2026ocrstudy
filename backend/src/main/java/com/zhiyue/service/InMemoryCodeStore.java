@@ -8,7 +8,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 @Component
-@Profile("test")
+@Profile({"test", "demo"})
 public class InMemoryCodeStore implements VerificationCodeStore {
 
     private record Entry(String value, long expireAtMillis) {
@@ -37,5 +37,17 @@ public class InMemoryCodeStore implements VerificationCodeStore {
     @Override
     public void delete(String key) {
         store.remove(key);
+    }
+
+    @Override
+    public long increment(String key, Duration ttl) {
+        Entry updated = store.compute(key, (k, current) -> {
+            if (current == null || current.expireAtMillis() < System.currentTimeMillis()) {
+                return new Entry("1", System.currentTimeMillis() + ttl.toMillis());
+            }
+            long next = Long.parseLong(current.value()) + 1;
+            return new Entry(String.valueOf(next), current.expireAtMillis());
+        });
+        return Long.parseLong(updated.value());
     }
 }

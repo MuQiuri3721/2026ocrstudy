@@ -4,10 +4,12 @@ import { useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
 import {
   ArrowRight,
+  Camera,
   CheckCircle2,
   Cpu,
   FileCheck2,
   FileUp,
+  Images,
   Layers,
   Loader2,
   ShieldCheck,
@@ -24,10 +26,23 @@ const subjectStore = useSubjectStore()
 const selectedFile = ref<File | null>(null)
 const uploadedInfo = ref<{ fileId: number; pageCount: number; fileName: string } | null>(null)
 const pageRange = ref('1-2')
+const parseMode = ref<'fast' | 'precise'>('fast')
 const subject = ref(subjectStore.activeSubject === 'all' ? 'math_high' : subjectStore.activeSubject)
 const uploading = ref(false)
 const activeTask = ref<ParseTaskItem | null>(null)
 let pollTimer: number | null = null
+
+/* 移动端拍照 / 相册入口：capture="environment" 直接调起后置摄像头 */
+const cameraInput = ref<HTMLInputElement | null>(null)
+const galleryInput = ref<HTMLInputElement | null>(null)
+const previewUrl = ref<string | null>(null)
+
+function releasePreview() {
+  if (previewUrl.value) {
+    URL.revokeObjectURL(previewUrl.value)
+    previewUrl.value = null
+  }
+}
 
 const pipelineStages: Array<{ status: TaskStatus; title: string; desc: string }> = [
   { status: 'CREATED', title: 'CREATED · 文件校验', desc: 'Magic Number 校验、EXIF 剥离重编码与 SHA256 幂等建单' },
@@ -61,6 +76,10 @@ function onFileChange(e: Event) {
   }
   selectedFile.value = f
   uploadedInfo.value = null
+  releasePreview()
+  if (f.type.startsWith('image/')) {
+    previewUrl.value = URL.createObjectURL(f)
+  }
 }
 
 async function loadDemoSample() {
@@ -91,7 +110,8 @@ async function startPipeline() {
       fileId: up.fileId,
       fileName: up.fileName,
       subject: subject.value,
-      pageRange: pageRange.value.trim() || '1-10'
+      pageRange: pageRange.value.trim() || '1-10',
+      parseMode: parseMode.value
     })
     activeTask.value = task
     toast.success(`任务 ${task.taskNo} 已入队，实时轮询 8 态管线进度`)
@@ -118,6 +138,7 @@ async function startPipeline() {
 
 onBeforeUnmount(() => {
   stopPolling()
+  releasePreview()
 })
 </script>
 
@@ -139,7 +160,48 @@ onBeforeUnmount(() => {
     <div class="upload-grid">
       <!-- 左侧上传配置卡 -->
       <section class="paper-card config-card">
-        <label class="dropzone" :class="{ filled: Boolean(selectedFile) }">
+        <!-- 移动端：拍照 / 相册 双入口 -->
+        <div class="mobile-capture">
+          <input
+            ref="cameraInput"
+            type="file"
+            accept="image/*"
+            capture="environment"
+            class="file-input"
+            @change="onFileChange"
+          />
+          <input
+            ref="galleryInput"
+            type="file"
+            accept="image/*,.pdf,application/pdf"
+            class="file-input"
+            @change="onFileChange"
+          />
+          <button type="button" class="capture-btn capture-btn--primary" @click="cameraInput?.click()">
+            <Camera :size="22" class="capture-btn__icon" />
+            <span class="capture-btn__text">
+              <span class="capture-btn__title">拍照上传试卷</span>
+              <span class="capture-btn__sub">调起后置摄像头，拍完直接解析</span>
+            </span>
+          </button>
+          <button type="button" class="capture-btn" @click="galleryInput?.click()">
+            <Images :size="22" class="capture-btn__icon" />
+            <span class="capture-btn__text">
+              <span class="capture-btn__title">从相册 / 文件选择</span>
+              <span class="capture-btn__sub">JPG / PNG / PDF，单文件 ≤ 20 MB</span>
+            </span>
+          </button>
+          <div v-if="selectedFile" class="capture-preview">
+            <img v-if="previewUrl" :src="previewUrl" alt="试卷预览" class="capture-preview__img" />
+            <div v-else class="capture-preview__doc"><FileCheck2 :size="22" /></div>
+            <div class="capture-preview__meta">
+              <strong>{{ selectedFile.name }}</strong>
+              <span>{{ Math.max(1, Math.round(selectedFile.size / 1024)) }} KB · 点击上方按钮可重拍</span>
+            </div>
+          </div>
+        </div>
+
+        <label class="dropzone desktop-only" :class="{ filled: Boolean(selectedFile) }">
           <input type="file" accept=".jpg,.jpeg,.png,.pdf" class="file-input" @change="onFileChange" />
           <div class="dropzone-icon">
             <FileCheck2 v-if="selectedFile" :size="30" />
@@ -174,6 +236,13 @@ onBeforeUnmount(() => {
           <div class="form-group" style="width: 190px">
             <label>解析页码范围（PDF）</label>
             <el-input v-model="pageRange" placeholder="如 1-4 或 1,3" />
+          </div>
+          <div class="form-group" style="width: 240px">
+            <label>解析档位</label>
+            <el-select v-model="parseMode">
+              <el-option label="快档 · 本地 OCR" value="fast" />
+              <el-option label="精档 · 视觉模型逐题精读" value="precise" />
+            </el-select>
           </div>
         </div>
 
@@ -286,6 +355,115 @@ onBeforeUnmount(() => {
 
 .file-input {
   display: none;
+}
+
+/* 移动端拍照入口 */
+.mobile-capture {
+  display: none;
+}
+
+.capture-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  text-align: left;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.capture-btn:active {
+  background: var(--bg-surface-muted);
+}
+
+.capture-btn--primary {
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: var(--ink-inverse);
+}
+
+.capture-btn--primary:active {
+  background: var(--brand-indigo-hover);
+}
+
+.capture-btn__icon {
+  flex-shrink: 0;
+}
+
+.capture-btn__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.capture-btn__title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.capture-btn__sub {
+  font-size: 11.5px;
+  opacity: 0.72;
+  line-height: 1.4;
+}
+
+.capture-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface-muted);
+}
+
+.capture-preview__img {
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--border-hairline);
+  flex-shrink: 0;
+}
+
+.capture-preview__doc {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  background: var(--bg-surface);
+  color: var(--brand-indigo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.capture-preview__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.capture-preview__meta strong {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.capture-preview__meta span {
+  font-size: 11.5px;
+  color: var(--ink-muted);
 }
 
 .dropzone-icon {
@@ -469,6 +647,47 @@ onBeforeUnmount(() => {
 @media (max-width: 1024px) {
   .upload-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .config-card,
+  .status-card {
+    padding: 16px;
+  }
+  .mobile-capture {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+  .desktop-only {
+    display: none !important;
+  }
+  .form-row {
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .form-group,
+  .form-group[style] {
+    width: 100% !important;
+  }
+  .privacy-notice {
+    font-size: 12px;
+  }
+  .action-bar {
+    flex-direction: column;
+  }
+  .action-bar .el-button {
+    width: 100%;
+    margin-left: 0 !important;
+  }
+  .timeline-step {
+    padding: 9px 10px;
+  }
+  .step-desc {
+    font-size: 11.5px;
   }
 }
 </style>

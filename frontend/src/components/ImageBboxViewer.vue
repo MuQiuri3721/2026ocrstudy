@@ -307,8 +307,7 @@ function adjustZoom(delta: number) {
   overflow: auto;
   background: #ECEEF2;
   padding: 16px;
-  min-height: 480px;
-  max-height: 740px;
+  min-height: 360px;
 }
 
 .stage-canvas {

@@ -1,0 +1,925 @@
+{
+  "subject": "programming",
+  "version": "engineering-authored-v1",
+  "source": "public-syllabus",
+  "sourceLicense": "自建原创（依据公开教学大纲与经典教材章节体系整理，未摘录原文）",
+  "stage": "大学",
+  "category": "University",
+  "points": [
+    {
+      "code": "PROGRAMMING-BASE-001",
+      "name": "程序的编译与执行过程",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.3,
+      "prerequisites": [],
+      "description": "C 程序经预处理（展开 #include、#define）、编译（生成汇编）、汇编（生成目标文件）、链接（合并库函数）四步生成可执行文件；main 是程序入口。",
+      "mastery_criteria": [
+        "能说出四个阶段各自产出什么文件。",
+        "能解释为什么要链接才能运行。",
+        "能看懂 gcc -o 的常用参数。"
+      ],
+      "diagnostic_question": {
+        "question": "只编译不链接，编译器会报什么错误？",
+        "answer": "链接错误（undefined reference），因为找不到 main 或被调用函数的定义。"
+      },
+      "root_reason": "常见错误是把编译错误与链接错误混为一谈。"
+    },
+    {
+      "code": "PROGRAMMING-BASE-002",
+      "name": "基本数据类型与取值范围",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.1,
+      "prerequisites": [],
+      "description": "char 1 字节、short 2 字节、int 通常 4 字节、long long 8 字节；有符号数用补码表示，int 范围 −2³¹~2³¹−1；溢出是未定义行为。",
+      "mastery_criteria": [
+        "能写出各类型的字节数与取值范围。",
+        "能判断赋值是否溢出。",
+        "能解释补码下 −1 的二进制表示。"
+      ],
+      "diagnostic_question": {
+        "question": "int 型变量存 2147483648 会发生什么？",
+        "answer": "溢出，属于未定义行为，实际通常回绕为 −2147483648。"
+      },
+      "root_reason": "常见错误是假设 int 一定是 4 字节而不使用 sizeof 检查。"
+    },
+    {
+      "code": "PROGRAMMING-BASE-003",
+      "name": "变量、作用域与存储类别",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROGRAMMING-BASE-002"
+      ],
+      "description": "局部变量在栈上、函数返回即失效；全局变量与 static 局部变量在静态存储区，生命周期贯穿程序；extern 声明外部变量。",
+      "mastery_criteria": [
+        "能区分局部变量与全局变量的作用域。",
+        "能说明 static 局部变量只初始化一次的原因。",
+        "能判断同名变量遮蔽关系。"
+      ],
+      "diagnostic_question": {
+        "question": "static int x; 在函数内定义，函数第二次调用时 x 的值是多少？",
+        "answer": "保留上次的值，不会被重新初始化为 0。"
+      },
+      "root_reason": "常见错误是认为 static 局部变量每次调用都重新初始化。"
+    },
+    {
+      "code": "PROGRAMMING-BASE-004",
+      "name": "运算符与表达式",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "PROGRAMMING-BASE-002"
+      ],
+      "description": "算术、关系、逻辑、位、赋值、逗号运算符按优先级与结合性求值；&& 与 || 有短路求值；整数除法向零截断。",
+      "mastery_criteria": [
+        "能写出表达式的求值顺序。",
+        "能利用短路求值避免空指针。",
+        "能区分 = 与 ==。"
+      ],
+      "diagnostic_question": {
+        "question": "表达式 7/2 与 7%2 的结果分别是什么？",
+        "answer": "3 和 1（整数除法截断）。"
+      },
+      "root_reason": "常见错误是在 if 条件里把 == 写成 =，导致赋值后恒为真。"
+    },
+    {
+      "code": "PROGRAMMING-BASE-005",
+      "name": "输入输出与格式化",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROGRAMMING-BASE-004"
+      ],
+      "description": "printf 用格式符 %d %f %s %c %p 控制输出，scanf 需传地址且返回值是成功读入的项数；缓冲区残留的换行符常导致读字符异常。",
+      "mastery_criteria": [
+        "能写出各类型的格式符。",
+        "能检查 scanf 返回值做输入校验。",
+        "能处理 %c 读到换行符的问题。"
+      ],
+      "diagnostic_question": {
+        "question": "scanf(\"%d\", &n) 返回 0 说明什么？",
+        "answer": "没有成功读入任何整数（输入不是数字）。"
+      },
+      "root_reason": "常见错误是 scanf 传变量名而不是地址。"
+    },
+    {
+      "code": "PROGRAMMING-BASE-006",
+      "name": "预处理指令",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.1,
+      "prerequisites": [],
+      "description": "#include 引入头文件、#define 定义宏（文本替换，无类型检查）、#ifdef 条件编译；宏参数需加括号防止优先级错误。",
+      "mastery_criteria": [
+        "能写出带参数宏并说明加括号的原因。",
+        "能用条件编译控制调试输出。",
+        "能区分宏与函数的差异。"
+      ],
+      "diagnostic_question": {
+        "question": "#define SQ(x) x*x 计算 SQ(1+2) 得到什么？",
+        "answer": "文本替换为 1+2*1+2 = 5，而非 9。"
+      },
+      "root_reason": "常见错误是宏参数不加括号，导致运算优先级错误。"
+    },
+    {
+      "code": "PROGRAMMING-BASE-007",
+      "name": "分支结构",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "PROGRAMMING-BASE-004"
+      ],
+      "description": "if-else 按条件选择执行路径，switch 按整型常量匹配并靠 break 跳出；switch 的 case 不能是变量或浮点数。",
+      "mastery_criteria": [
+        "能把 if-else 链改写成 switch。",
+        "能说明漏写 break 的后果。",
+        "能判断分支覆盖是否完整。"
+      ],
+      "diagnostic_question": {
+        "question": "switch 中漏写 break 会发生什么？",
+        "answer": "发生 case 穿透，继续执行下一个分支的语句。"
+      },
+      "root_reason": "常见错误是 switch 的 case 后用了浮点常量或变量。"
+    },
+    {
+      "code": "PROGRAMMING-BASE-008",
+      "name": "循环结构",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROGRAMMING-BASE-007"
+      ],
+      "description": "for 适合已知次数、while 适合条件驱动、do-while 至少执行一次；循环变量边界与步长决定是否越界或死循环。",
+      "mastery_criteria": [
+        "能根据问题选择合适的循环。",
+        "能写出累加、累乘、求素数的循环。",
+        "能判断循环终止条件。"
+      ],
+      "diagnostic_question": {
+        "question": "for (i = 0; i <= n; i++) 循环体执行多少次？",
+        "answer": "n+1 次。"
+      },
+      "root_reason": "常见错误是边界写错导致多执行或少执行一次。"
+    },
+    {
+      "code": "PROGRAMMING-BASE-009",
+      "name": "break、continue 与嵌套循环",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROGRAMMING-BASE-008"
+      ],
+      "description": "break 跳出当前层循环，continue 跳过本次剩余语句进入下一次；嵌套循环中 break 只跳出一层，需要标志变量或 goto 才能跳出多层。",
+      "mastery_criteria": [
+        "能区分 break 与 continue 的作用范围。",
+        "能用标志变量跳出嵌套循环。",
+        "能分析双重循环的时间复杂度。"
+      ],
+      "diagnostic_question": {
+        "question": "两层嵌套循环中内层 break，会跳出几层？",
+        "answer": "只跳出内层一层。"
+      },
+      "root_reason": "常见错误是以为 break 能跳出所有嵌套层。"
+    },
+    {
+      "code": "PROGRAMMING-BASE-010",
+      "name": "常见循环逻辑错误",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "PROGRAMMING-BASE-008",
+        "PROGRAMMING-BASE-009"
+      ],
+      "description": "循环常见错误：死循环（条件恒真）、off-by-one（边界差一）、累加器未初始化、循环内重复计算不变量；调试时应打印中间变量。",
+      "mastery_criteria": [
+        "能识别 off-by-one 错误。",
+        "能定位死循环的原因。",
+        "能用打印或断点验证循环不变量。"
+      ],
+      "diagnostic_question": {
+        "question": "求 1~100 的和，i < 100 与 i <= 100 差在哪里？",
+        "answer": "i < 100 只加到 99，少一项；off-by-one 错误。"
+      },
+      "root_reason": "常见错误是凭直觉写边界，提交前不做小数据验证。"
+    },
+    {
+      "code": "PROGRAMMING-BASE-011",
+      "name": "函数的定义与调用",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.1,
+      "prerequisites": [],
+      "description": "函数由返回类型、函数名、参数表与函数体组成；调用时实参按值传递给形参，返回值通过 return 返回，无返回值用 void。",
+      "mastery_criteria": [
+        "能写出带参数与返回值的函数。",
+        "能说明声明与定义的区别。",
+        "能判断函数是否缺少 return。"
+      ],
+      "diagnostic_question": {
+        "question": "函数声明 int f(int); 放在调用之前的作用是什么？",
+        "answer": "让编译器知道函数签名，避免隐式声明与类型错误。"
+      },
+      "root_reason": "常见错误是非 void 函数在某些分支没有 return，返回不确定值。"
+    },
+    {
+      "code": "PROGRAMMING-BASE-012",
+      "name": "参数传递与值传递",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROGRAMMING-BASE-011"
+      ],
+      "description": "C 只有值传递：形参是实参的副本，函数内修改形参不影响实参；要修改实参需传指针（地址）。",
+      "mastery_criteria": [
+        "能解释 swap 函数不传指针为什么失败。",
+        "能用指针实现交换。",
+        "能说明数组作参数时退化为指针。"
+      ],
+      "diagnostic_question": {
+        "question": "void swap(int a, int b) 能交换调用者的两个变量吗？",
+        "answer": "不能，交换的只是副本。"
+      },
+      "root_reason": "常见错误是以为 C 有引用传递。"
+    },
+    {
+      "code": "PROGRAMMING-BASE-013",
+      "name": "递归",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "PROGRAMMING-BASE-011"
+      ],
+      "description": "递归函数直接或间接调用自身，必须有终止条件与向终止推进的规模缩减；递归深度受栈大小限制，过深会栈溢出。",
+      "mastery_criteria": [
+        "能写出阶乘、斐波那契的递归版本。",
+        "能判断递归是否有终止条件。",
+        "能说明递归与迭代的取舍。"
+      ],
+      "diagnostic_question": {
+        "question": "递归求斐波那契数列为什么效率低？",
+        "answer": "存在大量重复子问题，时间复杂度指数级。"
+      },
+      "root_reason": "常见错误是缺少终止条件导致无限递归。"
+    },
+    {
+      "code": "PROGRAMMING-BASE-014",
+      "name": "作用域、生命周期与函数间数据传递",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROGRAMMING-BASE-003",
+        "PROGRAMMING-BASE-012"
+      ],
+      "description": "函数内定义的变量对外不可见；跨函数共享数据可用返回值、指针参数、全局变量或 static；滥用全局变量会破坏封装与可测试性。",
+      "mastery_criteria": [
+        "能选择合适的跨函数数据传递方式。",
+        "能说明全局变量的风险。",
+        "能用指针参数返回多个结果。"
+      ],
+      "diagnostic_question": {
+        "question": "一个函数要返回两个结果，C 里通常怎么做？",
+        "answer": "通过指针参数输出，或返回结构体。"
+      },
+      "root_reason": "常见错误是用全局变量代替参数，导致函数有隐藏依赖。"
+    },
+    {
+      "code": "PROGRAMMING-BASE-015",
+      "name": "函数指针",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROGRAMMING-BASE-011"
+      ],
+      "description": "函数名即函数地址，函数指针 int (*p)(int,int) 可指向同签名函数；常用于回调、菜单分派与排序比较函数。",
+      "mastery_criteria": [
+        "能声明并调用函数指针。",
+        "能用函数指针实现简单回调。",
+        "能说明 qsort 比较函数的签名。"
+      ],
+      "diagnostic_question": {
+        "question": "int (*p)(int, int); 与 int *p(int, int); 有何区别？",
+        "answer": "前者是指向函数的指针，后者是返回 int* 的函数。"
+      },
+      "root_reason": "常见错误是括号位置写错，声明出返回指针的函数。"
+    },
+    {
+      "code": "PROGRAMMING-BASE-016",
+      "name": "一维数组",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.3,
+      "prerequisites": [],
+      "description": "数组是一段连续内存，下标从 0 开始，长度必须是编译期常量（C99 变长数组除外）；数组名在表达式中退化为首元素地址。",
+      "mastery_criteria": [
+        "能定义、初始化并遍历一维数组。",
+        "能计算数组长度 sizeof(a)/sizeof(a[0])。",
+        "能说明数组越界的后果。"
+      ],
+      "diagnostic_question": {
+        "question": "int a[5]; 合法下标范围是多少？",
+        "answer": "0~4，访问 a[5] 越界。"
+      },
+      "root_reason": "常见错误是下标从 1 开始或用变量定义数组长度（非 C99）。"
+    },
+    {
+      "code": "PROGRAMMING-BASE-017",
+      "name": "二维数组",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROGRAMMING-BASE-016"
+      ],
+      "description": "二维数组按行优先连续存储，a[i][j] 的地址为基址 + (i×列数 + j)×元素大小；作参数时需指定列数。",
+      "mastery_criteria": [
+        "能遍历二维数组并求行列和。",
+        "能说明行优先存储对缓存的影响。",
+        "能正确写出二维数组参数声明。"
+      ],
+      "diagnostic_question": {
+        "question": "int a[3][4] 中 a[1] 是什么类型？",
+        "answer": "int[4]，即第二行的一维数组（退化为 int*）。"
+      },
+      "root_reason": "常见错误是函数参数写成 int a[][]，缺少列数。"
+    },
+    {
+      "code": "PROGRAMMING-BASE-018",
+      "name": "字符数组与字符串",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROGRAMMING-BASE-016"
+      ],
+      "description": "C 字符串以 '\\0' 结尾，char s[] = \"abc\" 占 4 字节；字符数组可修改，字符串字面量不可修改。",
+      "mastery_criteria": [
+        "能说明 '\\0' 的作用。",
+        "能区分 char s[] 与 char *s。",
+        "能计算字符串长度与数组长度的差异。"
+      ],
+      "diagnostic_question": {
+        "question": "char s[10] = \"abc\"; 中 sizeof(s) 与 strlen(s) 分别是多少？",
+        "answer": "sizeof 为 10，strlen 为 3。"
+      },
+      "root_reason": "常见错误是忘记 '\\0' 导致字符串越界读取。"
+    },
+    {
+      "code": "PROGRAMMING-BASE-019",
+      "name": "字符串处理函数",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "PROGRAMMING-BASE-018"
+      ],
+      "description": "strlen 返回长度、strcpy 复制、strcat 连接、strcmp 比较（返回差值符号）；这些函数不做边界检查，需自己保证目标缓冲区足够大。",
+      "mastery_criteria": [
+        "能正确使用 strcpy/strcat/strcmp。",
+        "能说明 strncpy 与 strcpy 的区别。",
+        "能避免缓冲区溢出。"
+      ],
+      "diagnostic_question": {
+        "question": "strcmp(\"abc\", \"abd\") 的返回值符号是什么？",
+        "answer": "负数（'c' < 'd'）。"
+      },
+      "root_reason": "常见错误是用 strcpy 复制到不足的目标缓冲区造成溢出。"
+    },
+    {
+      "code": "PROGRAMMING-BASE-020",
+      "name": "缓冲区溢出与安全",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROGRAMMING-BASE-019"
+      ],
+      "description": "向固定长度数组写入超长数据会覆盖相邻内存，可能破坏返回地址导致崩溃或被利用；应使用带长度限制的函数并校验输入长度。",
+      "mastery_criteria": [
+        "能指出一段代码中的溢出点。",
+        "能说明为什么 gets 被废弃。",
+        "能用长度校验修复溢出。"
+      ],
+      "diagnostic_question": {
+        "question": "char buf[8]; strcpy(buf, \"123456789\"); 会发生什么？",
+        "answer": "写越界 1 字节，覆盖相邻内存，属未定义行为。"
+      },
+      "root_reason": "常见错误是认为多写一个字符没关系。"
+    },
+    {
+      "code": "PROGRAMMING-BASE-021",
+      "name": "指针的概念与基本操作",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROGRAMMING-BASE-002"
+      ],
+      "description": "指针保存变量地址，* 解引用、& 取地址；指针类型决定解引用时读取的字节数与指针算术的步长。",
+      "mastery_criteria": [
+        "能声明、赋值并解引用指针。",
+        "能说明 NULL 指针的作用。",
+        "能解释指针算术 p+1 的含义。"
+      ],
+      "diagnostic_question": {
+        "question": "int *p; p+1 相对 p 移动多少字节？",
+        "answer": "sizeof(int) 字节（通常 4）。"
+      },
+      "root_reason": "常见错误是解引用未初始化或已释放的指针。"
+    },
+    {
+      "code": "PROGRAMMING-BASE-022",
+      "name": "指针与数组的关系",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "PROGRAMMING-BASE-016",
+        "PROGRAMMING-BASE-021"
+      ],
+      "description": "数组名退化为指向首元素的指针，a[i] 等价于 *(a+i)；但数组名不是指针变量，不能被赋值或自增。",
+      "mastery_criteria": [
+        "能用指针遍历数组。",
+        "能说明 a 与 &a 的区别。",
+        "能解释为什么数组作参数会丢失长度。"
+      ],
+      "diagnostic_question": {
+        "question": "int a[10]; 中 a 与 &a 的值相同，含义有何不同？",
+        "answer": "a 是首元素地址（int*），&a 是整个数组的地址（int(*)[10]），步长不同。"
+      },
+      "root_reason": "常见错误是对数组名执行 a++。"
+    },
+    {
+      "code": "PROGRAMMING-BASE-023",
+      "name": "指针与函数",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROGRAMMING-BASE-012",
+        "PROGRAMMING-BASE-021"
+      ],
+      "description": "指针作参数可修改实参、返回多值、传递大结构体避免拷贝；函数返回局部变量地址是悬空指针。",
+      "mastery_criteria": [
+        "能用指针参数实现输出参数。",
+        "能说明返回局部数组地址的错误。",
+        "能判断指针参数是否可能为 NULL。"
+      ],
+      "diagnostic_question": {
+        "question": "函数返回局部数组的地址，调用后使用会怎样？",
+        "answer": "悬空指针，栈帧已失效，行为未定义。"
+      },
+      "root_reason": "常见错误是返回局部变量的地址。"
+    },
+    {
+      "code": "PROGRAMMING-BASE-024",
+      "name": "指针与字符串",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROGRAMMING-BASE-018",
+        "PROGRAMMING-BASE-021"
+      ],
+      "description": "char *s = \"abc\" 指向只读字面量，不能修改；char s[] = \"abc\" 是栈上副本，可修改；const char* 表达只读意图。",
+      "mastery_criteria": [
+        "能区分两种字符串定义的可写性。",
+        "能说明为什么修改字面量会崩溃。",
+        "能用 const 正确标注接口。"
+      ],
+      "diagnostic_question": {
+        "question": "char *s = \"abc\"; s[0] = 'x'; 会怎样？",
+        "answer": "写入只读段，通常段错误。"
+      },
+      "root_reason": "常见错误是把字符串字面量赋给 char* 后修改。"
+    },
+    {
+      "code": "PROGRAMMING-BASE-025",
+      "name": "二级指针与指针数组",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "PROGRAMMING-BASE-021",
+        "PROGRAMMING-BASE-022"
+      ],
+      "description": "二级指针 int** 指向指针的地址，用于修改指针本身或表示二维动态数组；指针数组 int* a[3] 每个元素是指针，与数组指针 int (*a)[3] 不同。",
+      "mastery_criteria": [
+        "能区分指针数组与数组指针。",
+        "能用二级指针修改调用者的指针。",
+        "能解释 main 的 argv 类型。"
+      ],
+      "diagnostic_question": {
+        "question": "int *a[3] 与 int (*a)[3] 分别是什么？",
+        "answer": "前者是指针数组，后者是指向含 3 个 int 的数组的指针。"
+      },
+      "root_reason": "常见错误是混淆二者导致类型不匹配。"
+    },
+    {
+      "code": "PROGRAMMING-BASE-026",
+      "name": "常见指针错误",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROGRAMMING-BASE-021",
+        "PROGRAMMING-BASE-023"
+      ],
+      "description": "野指针（未初始化）、悬空指针（释放后使用）、越界访问、重复释放、NULL 解引用是 C 程序崩溃的主要来源；释放后应置 NULL。",
+      "mastery_criteria": [
+        "能识别野指针与悬空指针。",
+        "能说明 free 后置 NULL 的意义。",
+        "能用工具检测内存错误。"
+      ],
+      "diagnostic_question": {
+        "question": "free(p) 之后继续使用 p 会怎样？",
+        "answer": "悬空指针，行为未定义（可能崩溃或读到脏数据）。"
+      },
+      "root_reason": "常见错误是 free 后不置 NULL，后续误用。"
+    },
+    {
+      "code": "PROGRAMMING-BASE-027",
+      "name": "结构体",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROGRAMMING-BASE-002"
+      ],
+      "description": "struct 把不同类型成员组合成一个整体，成员按声明顺序存储并可能对齐填充；可用 . 访问成员、-> 通过指针访问。",
+      "mastery_criteria": [
+        "能定义结构体并初始化。",
+        "能计算含对齐的结构体大小。",
+        "能用结构体表示实体。"
+      ],
+      "diagnostic_question": {
+        "question": "struct {char c; int i;} 在常见平台上占多少字节？",
+        "answer": "通常 8 字节（1 字节 char + 3 字节填充 + 4 字节 int）。"
+      },
+      "root_reason": "常见错误是假设结构体大小等于成员大小之和而忽略对齐。"
+    },
+    {
+      "code": "PROGRAMMING-BASE-028",
+      "name": "联合体与枚举",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "PROGRAMMING-BASE-027"
+      ],
+      "description": "union 所有成员共享同一块内存，大小等于最大成员；enum 用整型常量表示有限状态，提高可读性。",
+      "mastery_criteria": [
+        "能说明 union 的内存布局。",
+        "能用 enum 表示状态机。",
+        "能判断 union 当前有效成员。"
+      ],
+      "diagnostic_question": {
+        "question": "union {int i; char c[4];} 的大小是多少？",
+        "answer": "4 字节（取最大成员）。"
+      },
+      "root_reason": "常见错误是同时使用 union 的多个成员。"
+    },
+    {
+      "code": "PROGRAMMING-BASE-029",
+      "name": "typedef 与类型别名",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROGRAMMING-BASE-027",
+        "PROGRAMMING-BASE-015"
+      ],
+      "description": "typedef 为已有类型起别名，不创建新类型；常用于简化结构体声明与函数指针类型，提高可读性。",
+      "mastery_criteria": [
+        "能用 typedef 简化结构体使用。",
+        "能写出函数指针的 typedef。",
+        "能说明 typedef 与 #define 的区别。"
+      ],
+      "diagnostic_question": {
+        "question": "typedef struct Node Node; 的作用是什么？",
+        "answer": "为 struct Node 起别名 Node，后续可省略 struct 关键字。"
+      },
+      "root_reason": "常见错误是把 typedef 当成宏，忽略其作用域与类型语义。"
+    },
+    {
+      "code": "PROGRAMMING-BASE-030",
+      "name": "动态内存管理",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROGRAMMING-BASE-021"
+      ],
+      "description": "malloc 按字节申请、calloc 清零、realloc 调整大小，free 释放；申请后必须检查 NULL，释放后置 NULL，避免内存泄漏与重复释放。",
+      "mastery_criteria": [
+        "能正确申请、使用、释放动态内存。",
+        "能检查 malloc 返回值。",
+        "能定位内存泄漏。"
+      ],
+      "diagnostic_question": {
+        "question": "malloc(sizeof(int) * n) 申请失败时返回什么？",
+        "answer": "NULL。"
+      },
+      "root_reason": "常见错误是忘记 free 造成内存泄漏，或 free 后再次 free。"
+    },
+    {
+      "code": "PROGRAMMING-BASE-031",
+      "name": "链表基础",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "PROGRAMMING-BASE-027",
+        "PROGRAMMING-BASE-030"
+      ],
+      "description": "链表由节点与指针连接，单链表节点含数据域与 next 指针；插入/删除 O(1)（已知位置），查找 O(n)，需管理头指针与哨兵节点。",
+      "mastery_criteria": [
+        "能写出单链表的插入与删除。",
+        "能遍历并释放链表。",
+        "能说明链表与数组的取舍。"
+      ],
+      "diagnostic_question": {
+        "question": "单链表删除节点前必须先做什么？",
+        "answer": "找到前驱节点并保存待删节点指针，再改指针并 free。"
+      },
+      "root_reason": "常见错误是删除节点后仍访问其 next。"
+    },
+    {
+      "code": "PROGRAMMING-BASE-032",
+      "name": "文件读写",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROGRAMMING-BASE-006"
+      ],
+      "description": "fopen 以 \"r\"/\"w\"/\"a\" 打开文件，fscanf/fprintf 格式化读写，fgetc/fputc 按字符、fread/fwrite 按块；用完必须 fclose。",
+      "mastery_criteria": [
+        "能用 fopen 正确打开并判断 NULL。",
+        "能按行读取文本文件。",
+        "能说明 \"w\" 会清空文件。"
+      ],
+      "diagnostic_question": {
+        "question": "fopen(\"a.txt\", \"w\") 打开已有文件会怎样？",
+        "answer": "清空原内容（若存在）。"
+      },
+      "root_reason": "常见错误是不检查 fopen 返回值，对 NULL 继续读写。"
+    },
+    {
+      "code": "PROGRAMMING-BASE-033",
+      "name": "文本文件与二进制文件",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROGRAMMING-BASE-032"
+      ],
+      "description": "文本模式会做换行符转换，二进制模式按字节原样读写；结构体数组可直接用 fwrite 存二进制，但跨平台需注意字节序与对齐。",
+      "mastery_criteria": [
+        "能选择文本或二进制模式。",
+        "能用 fwrite/fread 存取结构体数组。",
+        "能说明二进制文件的跨平台问题。"
+      ],
+      "diagnostic_question": {
+        "question": "用 fwrite 写结构体到文件，换平台读可能出什么问题？",
+        "answer": "字节序、对齐与类型大小不同，导致读出的字段错位。"
+      },
+      "root_reason": "常见错误是二进制文件用文本模式打开。"
+    },
+    {
+      "code": "PROGRAMMING-BASE-034",
+      "name": "错误处理与健壮性",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "PROGRAMMING-BASE-006",
+        "PROGRAMMING-BASE-030",
+        "PROGRAMMING-BASE-032"
+      ],
+      "description": "检查返回值（scanf、fopen、malloc）、校验输入范围、处理除零与越界；错误应尽早返回并给出可定位的信息。",
+      "mastery_criteria": [
+        "能对关键调用做返回值检查。",
+        "能设计输入校验。",
+        "能说明断言 assert 的用途与局限。"
+      ],
+      "diagnostic_question": {
+        "question": "除法前应该检查什么？",
+        "answer": "除数是否为 0。"
+      },
+      "root_reason": "常见错误是假设输入总是合法，导致运行时崩溃。"
+    },
+    {
+      "code": "PROGRAMMING-BASE-035",
+      "name": "编译错误与链接错误排查",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROGRAMMING-BASE-001"
+      ],
+      "description": "编译错误看行号与错误信息（缺分号、类型不匹配、未声明），链接错误看 undefined reference 与 multiple definition；从第一条错误开始修。",
+      "mastery_criteria": [
+        "能读懂常见编译错误信息。",
+        "能定位 undefined reference 的原因。",
+        "能处理重复定义。"
+      ],
+      "diagnostic_question": {
+        "question": "undefined reference to `foo' 通常说明什么？",
+        "answer": "调用了 foo 但没有链接到其定义（缺源文件或库）。"
+      },
+      "root_reason": "常见错误是同时修多条报错，导致互相干扰。"
+    },
+    {
+      "code": "PROGRAMMING-BASE-036",
+      "name": "段错误与内存越界定位",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROGRAMMING-BASE-026",
+        "PROGRAMMING-BASE-030"
+      ],
+      "description": "段错误多由空指针解引用、数组越界、栈溢出、释放后使用引起；可用 gdb 的 bt、valgrind 或 ASan 定位出错行。",
+      "mastery_criteria": [
+        "能用 gdb 定位崩溃位置。",
+        "能判断越界写破坏了哪块内存。",
+        "能复现并缩小问题范围。"
+      ],
+      "diagnostic_question": {
+        "question": "程序在 printf 之前崩溃，最可能是什么原因？",
+        "answer": "指针未初始化或已释放，解引用时触发段错误。"
+      },
+      "root_reason": "常见错误是只看崩溃行，不查该指针的来源与生命周期。"
+    },
+    {
+      "code": "PROGRAMMING-BASE-037",
+      "name": "调试工具与技巧",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "PROGRAMMING-BASE-035",
+        "PROGRAMMING-BASE-036"
+      ],
+      "description": "printf 打点、gdb 断点与单步、条件断点、watch 监视变量、ASan/valgrind 查内存；二分注释法可快速定位引入 bug 的改动。",
+      "mastery_criteria": [
+        "能设置断点并查看变量。",
+        "能用条件断点定位循环异常。",
+        "能用二分法缩小问题范围。"
+      ],
+      "diagnostic_question": {
+        "question": "循环第 100 次才出错，怎么设断点？",
+        "answer": "条件断点 i == 100。"
+      },
+      "root_reason": "常见错误是只在出错处打印，不打印输入与中间状态。"
+    },
+    {
+      "code": "PROGRAMMING-BASE-038",
+      "name": "代码规范与可维护性",
+      "module": "程序基础",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "程序基础",
+      "curriculum_ref": "programming:BASE",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROGRAMMING-BASE-037"
+      ],
+      "description": "命名见名知义、函数单一职责、避免魔法数字、及时释放资源、控制圈复杂度；规范代码更易被评审与复用。",
+      "mastery_criteria": [
+        "能对一段代码提出可读性改进。",
+        "能识别魔法数字与重复代码。",
+        "能写出清晰的函数接口注释。"
+      ],
+      "diagnostic_question": {
+        "question": "函数里出现 86400 这个数字，应该怎么改？",
+        "answer": "定义为具名常量 SECONDS_PER_DAY。"
+      },
+      "root_reason": "常见错误是追求短代码牺牲可读性。"
+    }
+  ]
+}

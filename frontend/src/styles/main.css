@@ -21,6 +21,12 @@ body,
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* 只有 .main-canvas 滚动：锁死文档层，避免出现内外两条滚动条 */
+html,
+body {
+  overflow: hidden;
+}
+
 /* 等宽数字 */
 .num-tabular {
   font-variant-numeric: tabular-nums;
@@ -53,6 +59,39 @@ body,
   max-width: 1280px;
   margin: 0 auto;
   padding: 30px 34px 56px;
+}
+
+/* 内容不足一屏时把主卡片拉满，避免大屏下方留一整片空白 */
+.page-container.is-fill {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+.page-container.is-fill > .fill-grow {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* 视口锁定型页面（如归因台）：整页正好一屏，滚动只发生在内部面板 */
+.page-container.is-fill.is-viewport {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.page-container.is-fill.is-viewport > .fill-grow {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .page-container.is-fill.is-viewport {
+    height: auto;
+    overflow: visible;
+  }
 }
 
 @media (max-width: 900px) {
@@ -289,8 +328,49 @@ body,
   background: transparent;
 }
 
-@media print {
-  html,
+/* 移动端（≤768px）：底部导航留白 + 触控尺寸 */
+@media (max-width: 768px) {
+  body {
+    -webkit-text-size-adjust: 100%;
+  }
+  .page-container {
+    padding: 16px 14px calc(84px + env(safe-area-inset-bottom));
+    max-width: 100%;
+  }
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+  }
+  .page-header__title {
+    font-size: 21px;
+    line-height: 1.32;
+  }
+  .page-header__subtitle {
+    font-size: 12.5px;
+  }
+  .paper-card {
+    border-radius: 18px;
+  }
+  .el-button {
+    min-height: 42px !important;
+    font-size: 14px;
+  }
+  .el-input__wrapper,
+  .el-select__wrapper {
+    min-height: 42px;
+  }
+  .el-dialog {
+    border-radius: 18px !important;
+  }
+  .el-message-box {
+    max-width: calc(100vw - 32px);
+  }
+}
+
+@media print {  html,
   body,
   #app {
     background: #ffffff !important;

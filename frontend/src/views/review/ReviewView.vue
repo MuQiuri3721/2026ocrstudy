@@ -112,7 +112,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="page-container" v-loading="loading">
+  <div class="page-container is-fill" v-loading="loading">
     <header class="page-header">
       <div>
         <div class="page-header__eyebrow">FSRS 间隔复习 · 记忆循环</div>
@@ -290,10 +290,19 @@ onBeforeUnmount(() => {
 .review-stage {
   max-width: 880px;
   margin: 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 .flashcard {
   padding: 28px 32px 32px;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .card-meta {

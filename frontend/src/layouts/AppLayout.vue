@@ -11,6 +11,7 @@ import {
   Layers,
   LogOut,
   MessageSquare,
+  MoreHorizontal,
   Network,
   Search,
   ShieldCheck,
@@ -32,6 +33,7 @@ const subjectStore = useSubjectStore()
 const auditOpen = ref(false)
 const catalogOpen = ref(false)
 const cmdOpen = ref(false)
+const moreOpen = ref(false)
 
 const navGroups = computed(() => [
   {
@@ -55,6 +57,14 @@ const navGroups = computed(() => [
 ])
 
 const currentPath = computed(() => route.path)
+
+/* 移动端底部主导航：4 个高频入口 + 更多 */
+const mobileTabs = [
+  { path: '/dashboard', label: '看板', icon: BarChart3 },
+  { path: '/upload', label: '上传', icon: FileUp },
+  { path: '/task/latest', matchPrefix: '/task/', label: '归因', icon: Sparkles },
+  { path: '/review', label: '复习', icon: Clock3 }
+]
 
 function isActive(item: { path: string; matchPrefix?: string }): boolean {
   if (item.matchPrefix) return currentPath.value.startsWith(item.matchPrefix)
@@ -82,9 +92,30 @@ function handleLogout() {
   router.push('/login')
 }
 
+const allNavItems = computed(() => navGroups.value.flatMap((group) => group.items))
+
+function goMobile(path: string) {
+  moreOpen.value = false
+  router.push(path)
+}
+
+function openAudit() {
+  moreOpen.value = false
+  auditOpen.value = true
+}
+
+function switchMode() {
+  moreOpen.value = false
+  toggleMode()
+}
+
 async function syncSubjects() {
-  const list = await api.listSubjects()
-  subjectStore.setPacks(list)
+  try {
+    const list = await api.listSubjects()
+    subjectStore.setPacks(list)
+  } catch {
+    // 后端不可达或未登录时保留本地缓存/内置清单，避免下拉退回 7 个兜底包
+  }
 }
 
 onMounted(syncSubjects)
@@ -116,6 +147,7 @@ watch(() => auth.demoMode, syncSubjects)
           <button type="button" class="catalog-link" @click="catalogOpen = true">
             <Layers :size="11" />{{ subjectStore.packs.length }} 个知识包
           </button>
+          <button v-if="auth.demoMode" type="button" class="demo-chip" @click="toggleMode">演示数据 · 切实时</button>
         </div>
         <el-select
           :model-value="subjectStore.activeSubject"
@@ -182,6 +214,57 @@ watch(() => auth.demoMode, syncSubjects)
     <main class="main-canvas">
       <router-view :key="`${auth.demoMode ? 'demo' : 'live'}-${subjectStore.activeSubject}`" />
     </main>
+
+    <!-- 移动端底部主导航 -->
+    <nav class="mobile-tabbar no-print">
+      <router-link
+        v-for="tab in mobileTabs"
+        :key="tab.path"
+        :to="tab.path"
+        class="tabbar-item"
+        :class="{ active: isActive(tab) }"
+      >
+        <component :is="tab.icon" :size="20" />
+        <span>{{ tab.label }}</span>
+      </router-link>
+      <button type="button" class="tabbar-item" :class="{ active: moreOpen }" @click="moreOpen = true">
+        <MoreHorizontal :size="20" />
+        <span>更多</span>
+      </button>
+    </nav>
+
+    <!-- 移动端更多面板 -->
+    <el-drawer v-model="moreOpen" direction="btt" size="56%" :with-header="false" class="mobile-more">
+      <div class="more-sheet">
+        <div class="more-sheet__handle" />
+        <div class="more-grid">
+          <button
+            v-for="item in allNavItems"
+            :key="item.path"
+            type="button"
+            class="more-item"
+            :class="{ active: isActive(item) }"
+            @click="goMobile(item.path)"
+          >
+            <component :is="item.icon" :size="18" />
+            <span>{{ item.label }}</span>
+          </button>
+        </div>
+        <div class="more-actions">
+          <button type="button" class="more-action" @click="openAudit">
+            <ShieldCheck :size="16" />评测与防幻觉审计
+          </button>
+          <button type="button" class="more-action" @click="switchMode">
+            <Wifi v-if="!auth.demoMode" :size="16" />
+            <WifiOff v-else :size="16" />
+            {{ auth.demoMode ? '离线演示模式' : '实时后端 (/api)' }}
+          </button>
+          <button type="button" class="more-action" @click="handleLogout">
+            <LogOut :size="16" />退出登录
+          </button>
+        </div>
+      </div>
+    </el-drawer>
 
     <EvalAuditDrawer v-model="auditOpen" />
     <SubjectCatalogDrawer v-model="catalogOpen" />
@@ -321,6 +404,23 @@ watch(() => auth.demoMode, syncSubjects)
   font-weight: 500;
   cursor: pointer;
   padding: 0;
+}
+
+.demo-chip {
+  margin-left: auto;
+  border: 1px solid rgba(201, 122, 58, 0.35);
+  background: rgba(201, 122, 58, 0.08);
+  color: #a45a1f;
+  font-size: 10px;
+  line-height: 1.4;
+  padding: 1px 6px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.demo-chip:hover {
+  background: rgba(201, 122, 58, 0.16);
 }
 
 .catalog-link:hover {
@@ -529,6 +629,159 @@ watch(() => auth.demoMode, syncSubjects)
   height: 100vh;
   overflow-y: auto;
   background: var(--bg-canvas);
+}
+
+/* ============ 移动端（≤768px）============ */
+.mobile-tabbar {
+  display: none;
+}
+
+:global(.mobile-more .el-drawer) {
+  border-radius: 22px 22px 0 0 !important;
+  border: none !important;
+}
+
+:global(.more-sheet) {
+  padding: 0 6px 10px;
+}
+
+:global(.more-sheet__handle) {
+  width: 38px;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--border-strong);
+  margin: 0 auto 16px;
+}
+
+:global(.more-grid) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+:global(.more-item) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 6px;
+  border: 1px solid var(--border-hairline);
+  border-radius: 14px;
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+}
+
+:global(.more-item.active) {
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: var(--ink-inverse);
+}
+
+:global(.more-actions) {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+:global(.more-action) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 12px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 13px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  text-align: left;
+}
+
+:global(.more-action:active) {
+  background: var(--bg-surface-muted);
+}
+
+@media (max-width: 768px) {
+  .app-shell {
+    display: block;
+  }
+  .sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    width: 100%;
+    padding: 10px 12px 8px;
+    gap: 8px;
+    background: var(--bg-sidebar);
+    border-right: none;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+  .brand {
+    padding: 0 2px;
+  }
+  .brand-name {
+    font-size: 15px;
+  }
+  .subject-switcher {
+    padding: 0 0 4px;
+    border-bottom: none;
+  }
+  .switcher-head {
+    margin-bottom: 4px;
+  }
+  .nav-list,
+  .sidebar-bottom,
+  .cmd-trigger {
+    display: none;
+  }
+  .main-canvas {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    padding-bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+  .mobile-tabbar {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border-hairline);
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+  }
+  .tabbar-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 6px 0;
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 10.5px;
+    font-family: var(--font-sans);
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tabbar-item.active {
+    color: var(--ink-primary);
+    font-weight: 600;
+  }
 }
 
 @media (max-width: 900px) {

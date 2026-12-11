@@ -35,8 +35,8 @@ export interface UserProfile {
 
 export interface CaptchaResponse {
   captchaId: string
-  question: string
-  imageBase64?: string
+  /** data URI：data:image/png;base64,... */
+  image: string
 }
 
 export type TaskStatus =
@@ -425,6 +425,14 @@ export interface UserStudyNoteItem {
 /** 学科 AI 对话 */
 export type ChatMode = 'socratic' | 'direct'
 
+/** 提示词分层结果：T0 事实查询 / T1 概念理解 / T2 方法应用 / T3 综合推导 / T4 开放探究 */
+export interface TierInfo {
+  code: string
+  label: string
+  depth?: number
+  steps?: number
+}
+
 export interface ChatTurn {
   role: 'user' | 'assistant'
   content: string
@@ -432,6 +440,7 @@ export interface ChatTurn {
   citations?: string[]
   model?: string
   grounded?: boolean
+  tier?: TierInfo
   createdAt?: number
 }
 
@@ -441,6 +450,7 @@ export interface ChatReply {
   citations: string[]
   model?: string
   grounded?: boolean
+  tier?: TierInfo
   threadId?: number
 }
 
@@ -637,4 +647,51 @@ export interface StudyHeatmapResponse {
   currentStreak: number
   longestStreak: number
   cells: StudyHeatmapCell[]
+}
+
+/** P1-5：可校准预测——每个知识点给「概率 + 区间 + 把握度」 */
+export interface KpPredictionItem {
+  kpCode: string
+  name: string
+  mastery: number
+  confidence: number
+  lower: number
+  upper: number
+  evidence: number
+  chapter?: string | null
+  examWeight: number
+  level: string
+}
+
+export interface KpPrediction {
+  items: KpPredictionItem[]
+  calibration: {
+    samples: number
+    ece: number
+    bins: { range: string; count: number; predicted: number; actual: number; gap: number }[]
+    note: string
+  }
+  model: string
+}
+
+/** P2-6：What-if 复盘沙盘 */
+export interface WhatIfStep {
+  kpCode: string
+  name: string
+  mastery: number
+  gap: number
+  contribution: number
+  chapter?: string | null
+}
+
+export interface WhatIfResult {
+  kpCode: string
+  name: string
+  current: number
+  projected: number
+  gain: number
+  targetLevel: number
+  transfer: number
+  steps: WhatIfStep[]
+  assumption: string
 }

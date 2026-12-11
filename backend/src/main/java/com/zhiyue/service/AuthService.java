@@ -10,6 +10,9 @@ import com.zhiyue.dto.UserProfile;
 import com.zhiyue.entity.SysUser;
 import com.zhiyue.mapper.SysUserMapper;
 import com.zhiyue.security.JwtService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -21,76 +24,118 @@ import java.util.UUID;
 @Service
 public class AuthService {
 
-    private static final Duration CAPTCHA_TTL = Duration.ofMinutes(5);
+    private static final Logger log = LoggerFactory.getLogger(AuthService.class);
+
     private static final Duration EMAIL_CODE_TTL = Duration.ofMinutes(10);
+    private static final Duration SMS_CODE_TTL = Duration.ofMinutes(5);
+    private static final Duration SMS_COOLDOWN = Duration.ofSeconds(60);
+    private static final Duration SMS_DAILY_WINDOW = Duration.ofHours(24);
 
     private final SysUserMapper userMapper;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
     private final VerificationCodeStore codeStore;
-    private final VerificationSender verificationSender;
+    private final VerificationSender emailSender;
+    private final CaptchaService captchaService;
+    private final SmsSender smsSender;
+    private final int smsDailyLimit;
     private final SecureRandom random = new SecureRandom();
 
     public AuthService(SysUserMapper userMapper,
                        PasswordEncoder passwordEncoder,
                        JwtService jwtService,
                        VerificationCodeStore codeStore,
-                       VerificationSender verificationSender) {
+                       VerificationSender emailSender,
+                       CaptchaService captchaService,
+                       SmsSender smsSender,
+                       @Value("${app.sms.daily-limit:5}") int smsDailyLimit) {
         this.userMapper = userMapper;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
         this.codeStore = codeStore;
-        this.verificationSender = verificationSender;
+        this.emailSender = emailSender;
+        this.captchaService = captchaService;
+        this.smsSender = smsSender;
+        this.smsDailyLimit = smsDailyLimit;
     }
 
     public CaptchaResponse newCaptcha() {
-        int a = random.nextInt(9) + 1;
-        int b = random.nextInt(9) + 1;
-        String id = UUID.randomUUID().toString().replace("-", "");
-        codeStore.put("captcha:" + id, String.valueOf(a + b), CAPTCHA_TTL);
-        return new CaptchaResponse(id, a + " + " + b + " = ?");
+        return captchaService.newCaptcha();
     }
 
     public void sendEmailCode(String email) {
         String code = String.format("%06d", random.nextInt(1_000_000));
         codeStore.put("email:code:" + email, code, EMAIL_CODE_TTL);
-        verificationSender.send(email, code);
+        emailSender.send(email, code);
+    }
+
+    /**
+     * 发送短信验证码：图形码 → 手机号占用检查 → 60s 冷却 → 每日上限 → 发码。
+     */
+    public void sendSmsCode(String phone, String captchaId, String captchaCode) {
+        captchaService.verify(captchaId, captchaCode);
+
+        Long phoneCount = userMapper.selectCount(new LambdaQueryWrapper<SysUser>().eq(SysUser::getPhone, phone));
+        if (phoneCount != null && phoneCount > 0) {
+            throw new BizException("该手机号已注册，请直接登录");
+        }
+
+        if (codeStore.get("sms:cooldown:" + phone) != null) {
+            throw new BizException(429, "验证码已发送，请 60 秒后再试");
+        }
+
+        long sent = codeStore.increment("sms:daily:" + phone, SMS_DAILY_WINDOW);
+        if (sent > smsDailyLimit) {
+            throw new BizException(429, "今日验证码次数已达上限，请明天再试");
+        }
+
+        String code = String.format("%06d", random.nextInt(1_000_000));
+        codeStore.put("sms:code:" + phone, code, SMS_CODE_TTL);
+        codeStore.put("sms:cooldown:" + phone, "1", SMS_COOLDOWN);
+        smsSender.send(phone, code);
+        log.info("sms code sent via {}, phone={}", smsSender.provider(), mask(phone));
     }
 
     public AuthResponse register(RegisterRequest request) {
-        verifyCaptcha(request.captchaId(), request.captchaCode());
-        verifyEmailCode(request.email(), request.emailCode());
+        verifySmsCode(request.phone(), request.smsCode());
 
         Long exists = userMapper.selectCount(new LambdaQueryWrapper<SysUser>()
                 .eq(SysUser::getUsername, request.username()));
         if (exists != null && exists > 0) {
             throw new BizException("用户名已存在");
         }
-        Long emailExists = userMapper.selectCount(new LambdaQueryWrapper<SysUser>()
-                .eq(SysUser::getEmail, request.email()));
-        if (emailExists != null && emailExists > 0) {
-            throw new BizException("邮箱已被注册");
+        if (request.email() != null && !request.email().isBlank()) {
+            Long emailExists = userMapper.selectCount(new LambdaQueryWrapper<SysUser>()
+                    .eq(SysUser::getEmail, request.email()));
+            if (emailExists != null && emailExists > 0) {
+                throw new BizException("邮箱已被注册");
+            }
         }
 
         SysUser user = new SysUser();
         user.setUsername(request.username());
         user.setPassword(passwordEncoder.encode(request.password()));
-        user.setEmail(request.email());
+        user.setEmail(request.email() == null || request.email().isBlank() ? null : request.email());
+        user.setPhone(request.phone());
         user.setNickname(request.username());
         user.setStatus(1);
         try {
             userMapper.insert(user);
         } catch (DataIntegrityViolationException ex) {
-            throw duplicateAccount(request.username(), request.email());
+            throw duplicateAccount(request.username(), request.phone());
         }
 
         String token = jwtService.issue(user.getId(), user.getUsername());
         return new AuthResponse(token, user.getId(), user.getUsername(), user.getNickname());
     }
 
+    /** 用户名或手机号 + 密码登录。 */
     public AuthResponse login(LoginRequest request) {
+        String account = request.username();
         SysUser user = userMapper.selectOne(new LambdaQueryWrapper<SysUser>()
-                .eq(SysUser::getUsername, request.username()));
+                .eq(SysUser::getUsername, account)
+                .or()
+                .eq(SysUser::getPhone, account));
         if (user == null || !passwordEncoder.matches(request.password(), user.getPassword())) {
             throw new BizException(401, "用户名或密码错误");
         }
@@ -109,41 +154,36 @@ public class AuthService {
         return new UserProfile(user.getId(), user.getUsername(), user.getEmail(), user.getNickname());
     }
 
-    private void verifyCaptcha(String captchaId, String captchaCode) {
-        String key = "captcha:" + captchaId;
+    private void verifySmsCode(String phone, String code) {
+        String key = "sms:code:" + phone;
         String expected = codeStore.get(key);
         if (expected == null) {
-            throw new BizException("验证码已过期");
+            throw new BizException("短信验证码已过期，请重新获取");
         }
-        if (!expected.equals(captchaCode.trim())) {
-            throw new BizException("图形验证码错误");
+        if (code == null || !expected.equals(code.trim())) {
+            throw new BizException("短信验证码错误");
         }
         codeStore.delete(key);
     }
 
-    private void verifyEmailCode(String email, String code) {
-        String key = "email:code:" + email;
-        String expected = codeStore.get(key);
-        if (expected == null) {
-            throw new BizException("邮箱验证码已过期");
-        }
-        if (!expected.equals(code.trim())) {
-            throw new BizException("邮箱验证码错误");
-        }
-        codeStore.delete(key);
-    }
-
-    private BizException duplicateAccount(String username, String email) {
+    private BizException duplicateAccount(String username, String phone) {
         Long nameCount = userMapper.selectCount(new LambdaQueryWrapper<SysUser>()
                 .eq(SysUser::getUsername, username));
         if (nameCount != null && nameCount > 0) {
             return new BizException("用户名已存在");
         }
-        Long emailCount = userMapper.selectCount(new LambdaQueryWrapper<SysUser>()
-                .eq(SysUser::getEmail, email));
-        if (emailCount != null && emailCount > 0) {
-            return new BizException("邮箱已被注册");
+        Long phoneCount = userMapper.selectCount(new LambdaQueryWrapper<SysUser>()
+                .eq(SysUser::getPhone, phone));
+        if (phoneCount != null && phoneCount > 0) {
+            return new BizException("手机号已被注册");
         }
         return new BizException("账号已存在");
+    }
+
+    private static String mask(String phone) {
+        if (phone == null || phone.length() < 7) {
+            return "***";
+        }
+        return phone.substring(0, 3) + "****" + phone.substring(phone.length() - 4);
     }
 }

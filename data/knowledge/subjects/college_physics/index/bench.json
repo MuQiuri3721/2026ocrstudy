@@ -1,0 +1,10 @@
+{
+  "subject": "college_physics",
+  "chunks": 310,
+  "dim": 512,
+  "rounds": 200,
+  "p50Ms": 13.4133,
+  "p95Ms": 17.5406,
+  "indexBytes": 634925,
+  "faiss": true
+}

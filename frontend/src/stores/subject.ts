@@ -106,6 +106,7 @@ export const DEFAULT_SUBJECT_PACKS: SubjectPack[] = [
 ]
 
 const STORAGE_KEY = 'zhiyue_active_subject'
+const PACK_CACHE_KEY = 'zhiyue_packs_v1'
 
 export const useSubjectStore = defineStore('subject', () => {
   const packs = ref<SubjectPack[]>(structuredClone(DEFAULT_SUBJECT_PACKS))
@@ -124,7 +125,7 @@ export const useSubjectStore = defineStore('subject', () => {
   })
 
   const groupedPacks = computed(() => {
-    const order = ['初中', '高中', '大学 / 考研', '小学']
+    const order = ['大学 / 考研', '高中', '初中', '小学']
     const groups = new Map<string, SubjectPack[]>()
     for (const p of packs.value) {
       if (p.enabled === false) continue
@@ -151,7 +152,25 @@ export const useSubjectStore = defineStore('subject', () => {
         stage: normalizeStageLabel(p.stage)
       }))
       loadedFromServer.value = true
+      try {
+        localStorage.setItem(PACK_CACHE_KEY, JSON.stringify(packs.value))
+      } catch {
+        /* 隐私模式下忽略 */
+      }
     }
+  }
+
+  // 先吃一次本地缓存：后端不可达 / 未登录时也不会退回只含 7 个包的内置兜底清单
+  try {
+    const cached = localStorage.getItem(PACK_CACHE_KEY)
+    if (cached) {
+      const parsed = JSON.parse(cached)
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        packs.value = parsed.map((p: SubjectPack) => ({ ...p, stage: normalizeStageLabel(p.stage) }))
+      }
+    }
+  } catch {
+    /* 缓存损坏时忽略 */
   }
 
   function getSubjectName(code?: string): string {

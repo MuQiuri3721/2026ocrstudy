@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, reactive, ref } from 'vue'
+import { onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
 import { ArrowRight, RefreshCw } from 'lucide-vue-next'
@@ -12,26 +12,66 @@ const auth = useAuthStore()
 const mode = ref<'login' | 'register'>('login')
 const submitting = ref(false)
 const sendingCode = ref(false)
-const captchaQuestion = ref('7 + 5 = ?')
 const captchaId = ref('')
+const captchaImage = ref('')
+const countdown = ref(0)
+let countdownTimer: ReturnType<typeof setInterval> | undefined
 
 const loginForm = reactive({ username: '', password: '' })
 const regForm = reactive({
   username: '',
+  phone: '',
   email: '',
   password: '',
   captchaCode: '',
-  emailCode: ''
+  smsCode: ''
 })
+
+const PHONE_RE = /^1[3-9]\d{9}$/
 
 async function refreshCaptcha() {
   try {
     const res = await api.getCaptcha()
     captchaId.value = res.captchaId
-    captchaQuestion.value = res.question
+    captchaImage.value = res.image
+    regForm.captchaCode = ''
   } catch {
-    captchaId.value = 'offline-cap'
-    captchaQuestion.value = '7 + 5 = ?'
+    captchaId.value = ''
+    captchaImage.value = ''
+  }
+}
+
+function startCountdown() {
+  countdown.value = 60
+  countdownTimer = setInterval(() => {
+    countdown.value -= 1
+    if (countdown.value <= 0 && countdownTimer) {
+      clearInterval(countdownTimer)
+      countdownTimer = undefined
+    }
+  }, 1000)
+}
+
+async function handleSendSms() {
+  if (!PHONE_RE.test(regForm.phone)) {
+    toast.warning('请先填写正确的手机号')
+    return
+  }
+  if (!regForm.captchaCode.trim()) {
+    toast.warning('请先填写图形验证码')
+    return
+  }
+  sendingCode.value = true
+  try {
+    await api.sendSmsCode(regForm.phone, captchaId.value, regForm.captchaCode)
+    toast.success('验证码已发送，请查看手机短信')
+    startCountdown()
+  } catch (err) {
+    toast.error(err instanceof Error ? err.message : '发送失败')
+  } finally {
+    sendingCode.value = false
+    // 图形码在服务端已被消费（成功或失败都会用掉），必须换一张
+    refreshCaptcha()
   }
 }
 
@@ -45,7 +85,7 @@ async function handleSendEmail() {
     await api.sendEmailCode(regForm.email)
     toast.success('邮箱验证码已发送（开发模式可在后端日志查看）')
   } catch (err) {
-    toast.error(err instanceof Error ? err.message : '发送失败，可切换离线演示模式体验')
+    toast.error(err instanceof Error ? err.message : '发送失败')
   } finally {
     sendingCode.value = false
   }
@@ -75,8 +115,16 @@ async function handleLogin() {
 }
 
 async function handleRegister() {
-  if (!regForm.username || !regForm.email || !regForm.password || !regForm.captchaCode || !regForm.emailCode) {
-    toast.warning('请填写完整注册信息')
+  if (!regForm.username || !regForm.phone || !regForm.password) {
+    toast.warning('请填写用户名、手机号与密码')
+    return
+  }
+  if (!PHONE_RE.test(regForm.phone)) {
+    toast.warning('手机号格式不正确')
+    return
+  }
+  if (!regForm.smsCode.trim()) {
+    toast.warning('请填写手机收到的短信验证码')
     return
   }
   submitting.value = true
@@ -84,11 +132,10 @@ async function handleRegister() {
     auth.setDemoMode(false)
     const res = await api.register({
       username: regForm.username,
-      email: regForm.email,
       password: regForm.password,
-      captchaId: captchaId.value,
-      captchaCode: regForm.captchaCode,
-      emailCode: regForm.emailCode
+      email: regForm.email || undefined,
+      phone: regForm.phone,
+      smsCode: regForm.smsCode
     })
     auth.setSession(
       res.token,
@@ -112,6 +159,10 @@ function enterDemo() {
 
 onMounted(() => {
   refreshCaptcha()
+})
+
+onBeforeUnmount(() => {
+  if (countdownTimer) clearInterval(countdownTimer)
 })
 </script>
 
@@ -172,18 +223,18 @@ onMounted(() => {
       <div class="auth-card paper-card">
         <div class="auth-head">
           <h2>{{ mode === 'login' ? '登录研学工作台' : '创建个人隔离账号' }}</h2>
-          <p>{{ mode === 'login' ? '输入账号进入个人错题与学情档案' : '使用邮箱验证码完成注册' }}</p>
+          <p>{{ mode === 'login' ? '输入账号进入个人错题与学情档案' : '手机号 + 短信验证码完成注册，邮箱可选' }}</p>
         </div>
 
         <div class="auth-tabs">
           <button type="button" :class="{ active: mode === 'login' }" @click="mode = 'login'">账号登录</button>
-          <button type="button" :class="{ active: mode === 'register' }" @click="mode = 'register'">邮箱注册</button>
+          <button type="button" :class="{ active: mode === 'register' }" @click="mode = 'register'">手机号注册</button>
         </div>
 
         <form v-if="mode === 'login'" class="auth-form" @submit.prevent="handleLogin">
           <div class="form-item">
-            <label>用户名 / 邮箱</label>
-            <el-input v-model="loginForm.username" placeholder="请输入用户名" size="large" />
+            <label>用户名 / 手机号</label>
+            <el-input v-model="loginForm.username" placeholder="请输入用户名或手机号" size="large" />
           </div>
           <div class="form-item">
             <label>密码</label>
@@ -200,30 +251,54 @@ onMounted(() => {
             <label>用户名（3–20 字符）</label>
             <el-input v-model="regForm.username" placeholder="例如 mingyuan_2026" />
           </div>
+
           <div class="form-item">
-            <label>邮箱</label>
+            <label>手机号（接收短信验证码）</label>
+            <div class="inline-row">
+              <el-input v-model="regForm.phone" maxlength="11" placeholder="11 位手机号" />
+              <el-button :loading="sendingCode" :disabled="countdown > 0" @click="handleSendSms">
+                {{ countdown > 0 ? `${countdown}s` : '获取验证码' }}
+              </el-button>
+            </div>
+          </div>
+
+          <div class="form-item">
+            <label>图形验证码</label>
+            <div class="inline-row captcha-row">
+              <el-input v-model="regForm.captchaCode" maxlength="6" placeholder="输入右侧字符" />
+              <img
+                v-if="captchaImage"
+                :src="captchaImage"
+                class="captcha-img"
+                alt="图形验证码"
+                title="点击刷新"
+                @click="refreshCaptcha"
+              />
+              <el-button v-else title="刷新验证码" :loading="sendingCode" @click="refreshCaptcha">
+                <RefreshCw :size="14" />
+              </el-button>
+            </div>
+            <p class="field-hint">看不清？点图片换一张；发送短信前必须先填对图形码。</p>
+          </div>
+
+          <div class="form-item">
+            <label>短信验证码</label>
+            <el-input v-model="regForm.smsCode" maxlength="6" placeholder="手机收到的 6 位数字" />
+          </div>
+
+          <div class="form-item">
+            <label>邮箱（可选，用于通知与找回）</label>
             <div class="inline-row">
               <el-input v-model="regForm.email" placeholder="name@school.edu.cn" />
-              <el-button :loading="sendingCode" @click="handleSendEmail">发送验证码</el-button>
+              <el-button :loading="sendingCode" @click="handleSendEmail">发邮箱码</el-button>
             </div>
           </div>
-          <div class="inline-row">
-            <div class="form-item" style="flex: 1">
-              <label>图形验证码：<strong>{{ captchaQuestion }}</strong></label>
-              <div class="inline-row">
-                <el-input v-model="regForm.captchaCode" placeholder="计算结果" />
-                <el-button title="刷新验证码" @click="refreshCaptcha"><RefreshCw :size="14" /></el-button>
-              </div>
-            </div>
-            <div class="form-item" style="width: 132px">
-              <label>邮箱验证码</label>
-              <el-input v-model="regForm.emailCode" placeholder="6位数字" />
-            </div>
-          </div>
+
           <div class="form-item">
             <label>设置密码（至少 8 位）</label>
             <el-input v-model="regForm.password" type="password" show-password placeholder="至少 8 位字符" />
           </div>
+
           <el-button type="primary" size="large" native-type="submit" :loading="submitting" class="submit-btn">
             创建隔离账号并登录
           </el-button>
@@ -454,6 +529,28 @@ onMounted(() => {
   display: flex;
   gap: 8px;
   align-items: flex-end;
+}
+
+.captcha-row {
+  align-items: center;
+}
+
+.captcha-img {
+  height: 40px;
+  width: 108px;
+  border-radius: 8px;
+  border: 1px solid var(--border-hairline);
+  cursor: pointer;
+  flex-shrink: 0;
+  object-fit: cover;
+  background: var(--bg-surface-muted);
+}
+
+.field-hint {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--ink-subtle);
 }
 
 .submit-btn {

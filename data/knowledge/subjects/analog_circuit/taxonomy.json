@@ -1,0 +1,1095 @@
+{
+  "subject": "analog_circuit",
+  "version": "engineering-authored-v1",
+  "source": "public-syllabus",
+  "sourceLicense": "自建原创（依据公开教学大纲与经典教材章节体系整理，未摘录原文）",
+  "stage": "大学",
+  "category": "University",
+  "points": [
+    {
+      "code": "ANALOG_CIRCUIT-SEMI-001",
+      "name": "PN 结与单向导电性",
+      "module": "半导体与器件",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "半导体与器件",
+      "curriculum_ref": "analog_circuit:SEMI",
+      "exam_weight": 1.3,
+      "prerequisites": [],
+      "description": "P 型与 N 型半导体接触形成 PN 结，扩散与漂移达到动态平衡形成内建电场；外加正向电压削弱势垒导通，反向电压加宽耗尽层截止，这就是单向导电性的来源。",
+      "mastery_criteria": [
+        "能说明 PN 结内建电场的形成过程。",
+        "能解释正偏导通、反偏截止的物理原因。",
+        "能说出 PN 结电容的两种成分。"
+      ],
+      "diagnostic_question": {
+        "question": "PN 结加反向电压时，为什么只有很小的反向饱和电流？",
+        "answer": "反偏加宽耗尽层，多数载流子难以越过势垒，只有少子漂移形成的微小电流，且基本不随电压增大。"
+      },
+      "root_reason": "常见错误是认为反向电流为零；实际存在少子漂移形成的反向饱和电流。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-SEMI-002",
+      "name": "二极管伏安特性与主要参数",
+      "module": "半导体与器件",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "半导体与器件",
+      "curriculum_ref": "analog_circuit:SEMI",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-SEMI-001"
+      ],
+      "description": "二极管电流 i = I_S(e^{u/U_T} − 1)，U_T ≈ 26 mV（室温）；正向压降硅管约 0.6~0.7 V、锗管约 0.2~0.3 V，反向击穿前电流极小。",
+      "mastery_criteria": [
+        "能用指数式说明正向特性的非线性。",
+        "能区分硅管与锗管的正向导通压降。",
+        "能读懂最大整流电流、最高反向工作电压等参数。"
+      ],
+      "diagnostic_question": {
+        "question": "硅二极管正向电流 1 mA 时，正向压降大约是多少？",
+        "answer": "约 0.6~0.7 V；工程上常用恒压模型近似。"
+      },
+      "root_reason": "常见错误是把二极管当作理想开关，忽略 0.7 V 正向压降导致的计算偏差。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-SEMI-003",
+      "name": "稳压二极管",
+      "module": "半导体与器件",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "半导体与器件",
+      "curriculum_ref": "analog_circuit:SEMI",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-SEMI-002"
+      ],
+      "description": "稳压管工作在反向击穿区，击穿后电流大幅变化而端电压几乎不变；使用时必须串接限流电阻，且要满足 I_Zmin < I_Z < I_Zmax。",
+      "mastery_criteria": [
+        "能说明稳压管为什么必须串限流电阻。",
+        "能根据负载电流范围选择限流电阻。",
+        "能解释稳压管不能正向当稳压器使用。"
+      ],
+      "diagnostic_question": {
+        "question": "稳压管与负载并联，输入电压升高时稳压过程如何发生？",
+        "answer": "输出电压上升使稳压管电流增大，限流电阻压降增大，从而把输出电压拉回，实现稳压。"
+      },
+      "root_reason": "常见错误是只考虑稳压值而忽略限流电阻，导致稳压管过流烧毁。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-SEMI-004",
+      "name": "双极型三极管的电流放大",
+      "module": "半导体与器件",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "半导体与器件",
+      "curriculum_ref": "analog_circuit:SEMI",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-SEMI-001"
+      ],
+      "description": "三极管工作在放大区时满足 I_C = β I_B、I_E = (1+β) I_B；发射结正偏、集电结反偏是放大的外部条件，β 随温度与工作点变化。",
+      "mastery_criteria": [
+        "能判断三极管处于截止、放大还是饱和区。",
+        "能用 β 完成三个电极电流的换算。",
+        "能说明温度对 I_CBO 与 β 的影响。"
+      ],
+      "diagnostic_question": {
+        "question": "测得 I_B = 20 μA、I_C = 2 mA，β 约为多少？",
+        "answer": "β = 2 mA / 20 μA = 100。"
+      },
+      "root_reason": "常见错误是把饱和区也套用 I_C = βI_B；饱和时该式不再成立。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-SEMI-005",
+      "name": "场效应管",
+      "module": "半导体与器件",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "半导体与器件",
+      "curriculum_ref": "analog_circuit:SEMI",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-SEMI-001"
+      ],
+      "description": "结型与绝缘栅型场效应管用栅源电压控制沟道电流，属于电压控制器件，输入电阻极高；耗尽型满足 I_D = I_DSS(1 − u_GS/U_P)²，增强型需 u_GS 超过开启电压才导通。",
+      "mastery_criteria": [
+        "能区分耗尽型与增强型的转移特性。",
+        "能说明场效应管输入电阻高的原因。",
+        "能比较场效应管与三极管在噪声、温度稳定性上的差异。"
+      ],
+      "diagnostic_question": {
+        "question": "耗尽型 NMOS 的 u_GS = 0 时，漏极电流等于什么？",
+        "answer": "等于 I_DSS（饱和漏极电流）。"
+      },
+      "root_reason": "常见错误是把增强型的开启电压套用到耗尽型上，导致工作点判断错误。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-SEMI-006",
+      "name": "温度对器件特性的影响",
+      "module": "半导体与器件",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "半导体与器件",
+      "curriculum_ref": "analog_circuit:SEMI",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-SEMI-002",
+        "ANALOG_CIRCUIT-SEMI-004"
+      ],
+      "description": "温度每升高 1 ℃，二极管正向压降约下降 2~2.5 mV，反向饱和电流约翻倍；三极管 I_CBO 与 β 随温度上升，是静态工作点漂移的主要原因。",
+      "mastery_criteria": [
+        "能定量估算温度引起的 U_BE 漂移。",
+        "能说明 I_CBO 随温度倍增对工作点的影响。",
+        "能举出抑制温漂的电路措施。"
+      ],
+      "diagnostic_question": {
+        "question": "温度升高 30 ℃，二极管正向压降大约变化多少？",
+        "answer": "约下降 60~75 mV。"
+      },
+      "root_reason": "常见错误是只考虑 β 变化而忽略 U_BE 温漂，导致工作点估算偏差。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-AMP-007",
+      "name": "共射放大电路的组成与波形",
+      "module": "基本放大电路",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "基本放大电路",
+      "curriculum_ref": "analog_circuit:AMP",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-SEMI-004"
+      ],
+      "description": "共射放大电路由输入耦合电容、基极偏置、集电极电阻与输出耦合电容组成；输入信号叠加在静态工作点上，输出与输入反相，电压放大倍数可远大于 1。",
+      "mastery_criteria": [
+        "能画出共射电路并标出各元件作用。",
+        "能说明耦合电容隔直通交的作用。",
+        "能从波形判断是否出现截止或饱和失真。"
+      ],
+      "diagnostic_question": {
+        "question": "输出波形出现顶部削平，是截止失真还是饱和失真？",
+        "answer": "共射输出反相，顶部削平对应输入正半周使管子进入饱和，属饱和失真。"
+      },
+      "root_reason": "常见错误是不考虑反相关系，把饱和失真误判为截止失真。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-AMP-008",
+      "name": "静态工作点的设置与稳定",
+      "module": "基本放大电路",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "基本放大电路",
+      "curriculum_ref": "analog_circuit:AMP",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-AMP-007"
+      ],
+      "description": "静态工作点由偏置电路决定，Q 点过低易截止失真、过高易饱和失真；分压式偏置加发射极电阻 Re 引入直流负反馈，可稳定 Q 点。",
+      "mastery_criteria": [
+        "能计算分压式偏置电路的 I_BQ、I_CQ、U_CEQ。",
+        "能说明 Re 对 Q 点稳定的作用。",
+        "能根据最大不失真输出要求选择 Q 点位置。"
+      ],
+      "diagnostic_question": {
+        "question": "分压式偏置电路中 Re 增大，静态集电极电流如何变化？",
+        "answer": "Re 增大使 U_E 升高、U_BE 减小，I_CQ 减小，Q 点下移。"
+      },
+      "root_reason": "常见错误是忽略 Re 上的直流压降，直接用 U_CC 计算 U_CEQ。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-AMP-009",
+      "name": "微变等效电路与电压增益",
+      "module": "基本放大电路",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "基本放大电路",
+      "curriculum_ref": "analog_circuit:AMP",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-AMP-008"
+      ],
+      "description": "小信号下把三极管线性化为 r_be = r_bb' + (1+β)U_T/I_EQ，共射电压增益 A_u = −β R_L'/r_be，其中 R_L' = R_C ∥ R_L。",
+      "mastery_criteria": [
+        "能画出微变等效电路并标出 r_be。",
+        "能由 Q 点电流计算 r_be。",
+        "能计算共射电路的电压增益并判断相位。"
+      ],
+      "diagnostic_question": {
+        "question": "I_EQ = 2 mA、β = 100、r_bb' = 200 Ω 时，r_be 约为多少？",
+        "answer": "r_be = 200 + 101×26 mV/2 mA ≈ 200 + 1313 ≈ 1.5 kΩ。"
+      },
+      "root_reason": "常见错误是用 I_BQ 而不是 I_EQ 计算 r_be，导致增益偏大数倍。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-AMP-010",
+      "name": "输入电阻与输出电阻",
+      "module": "基本放大电路",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "基本放大电路",
+      "curriculum_ref": "analog_circuit:AMP",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-AMP-009"
+      ],
+      "description": "输入电阻 R_i 是从输入端看进去的等效电阻，共射约等于 R_B ∥ r_be；输出电阻 R_o 是从输出端看进去的等效电阻，共射约等于 R_C。",
+      "mastery_criteria": [
+        "能说明输入电阻对信号源的影响。",
+        "能说明输出电阻对带负载能力的影响。",
+        "能用外加电压法求输出电阻。"
+      ],
+      "diagnostic_question": {
+        "question": "共射电路 R_C = 3 kΩ，其输出电阻约为多少？",
+        "answer": "约 3 kΩ（忽略 r_ce）。"
+      },
+      "root_reason": "常见错误是把负载电阻算进输出电阻；输出电阻是看进去的等效电阻，不含外接负载。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-AMP-011",
+      "name": "共集电极电路（射极跟随器）",
+      "module": "基本放大电路",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "基本放大电路",
+      "curriculum_ref": "analog_circuit:AMP",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-AMP-009"
+      ],
+      "description": "共集电路从发射极输出，电压增益略小于 1 且同相，输入电阻高、输出电阻低，常用作缓冲级与输出级。",
+      "mastery_criteria": [
+        "能说明射随器电压增益接近 1 的原因。",
+        "能计算射随器的输入、输出电阻。",
+        "能举出射随器在电路中的典型用法。"
+      ],
+      "diagnostic_question": {
+        "question": "射极跟随器的电压增益为什么小于 1？",
+        "answer": "因为发射极电阻上存在交流压降，输出略小于输入，增益 A_u = (1+β)R_E'/[...] 略小于 1。"
+      },
+      "root_reason": "常见错误是认为射随器有电压放大作用；它放大的是电流和功率。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-AMP-012",
+      "name": "共基极电路",
+      "module": "基本放大电路",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "基本放大电路",
+      "curriculum_ref": "analog_circuit:AMP",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-AMP-009"
+      ],
+      "description": "共基电路输入在发射极、输出在集电极，输入电阻低、输出电阻高、频带宽，电压增益与共射相当且同相，常用于高频与宽带放大。",
+      "mastery_criteria": [
+        "能说明共基电路输入电阻低的原因。",
+        "能比较共基与共射的频响差异。",
+        "能判断共基电路的相位关系。"
+      ],
+      "diagnostic_question": {
+        "question": "共基电路的电压增益约为多少？",
+        "answer": "A_u ≈ +βR_C/r_be，与共射同量级但同相。"
+      },
+      "root_reason": "常见错误是把共基的输出相位也判为反相。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-AMP-013",
+      "name": "多级放大电路",
+      "module": "基本放大电路",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "基本放大电路",
+      "curriculum_ref": "analog_circuit:AMP",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-AMP-010",
+        "ANALOG_CIRCUIT-AMP-012"
+      ],
+      "description": "多级放大总增益为各级增益之积（对数相加），输入电阻由第一级决定，输出电阻由末级决定；级间耦合有阻容、直接、变压器三种方式。",
+      "mastery_criteria": [
+        "能计算两级放大的总电压增益。",
+        "能说明后级输入电阻对前级增益的影响。",
+        "能选择合适的级间耦合方式。"
+      ],
+      "diagnostic_question": {
+        "question": "两级增益分别为 50 和 20，总增益为多少分贝？",
+        "answer": "20lg(50×20) = 20lg1000 = 60 dB。"
+      },
+      "root_reason": "常见错误是把分贝直接相加成 70 dB；分贝相加对应倍数相乘，应为 60 dB。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-FREQ-014",
+      "name": "频率响应与波特图",
+      "module": "频率响应",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "频率响应",
+      "curriculum_ref": "analog_circuit:FREQ",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-AMP-009"
+      ],
+      "description": "放大电路存在耦合电容形成的低频截频与结电容形成的高频截频，中频段增益最大；波特图用对数坐标表示幅频与相频特性，每级约贡献 −20 dB/十倍频。",
+      "mastery_criteria": [
+        "能在波特图上读出中频增益与上下限频率。",
+        "能说明耦合电容影响低频、结电容影响高频。",
+        "能计算单级电路的附加相移。"
+      ],
+      "diagnostic_question": {
+        "question": "单级共射在 f = f_H 处的增益比中频下降多少？",
+        "answer": "下降 3 dB，约为中频增益的 0.707 倍。"
+      },
+      "root_reason": "常见错误是把上限频率处的相移当作 0°；实际约为 −45°。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-FREQ-015",
+      "name": "增益带宽积",
+      "module": "频率响应",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "频率响应",
+      "curriculum_ref": "analog_circuit:FREQ",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-FREQ-014"
+      ],
+      "description": "运放与单级放大器的增益与带宽成反比，增益带宽积 GBW = A_u · f_H 近似为常数；负反馈降低增益的同时按比例扩展带宽。",
+      "mastery_criteria": [
+        "能用 GBW 估算给定增益下的带宽。",
+        "能说明负反馈扩展带宽的机理。",
+        "能解释为什么高增益电路带宽窄。"
+      ],
+      "diagnostic_question": {
+        "question": "GBW = 1 MHz，闭环增益为 10 时带宽约为多少？",
+        "answer": "约 100 kHz。"
+      },
+      "root_reason": "常见错误是把 GBW 当成可以任意提高的指标，忽略它与增益的乘积约束。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-FB-016",
+      "name": "反馈的判别",
+      "module": "负反馈",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "负反馈",
+      "curriculum_ref": "analog_circuit:FB",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-AMP-013"
+      ],
+      "description": "反馈按极性分正、负反馈，按取样分电压、电流反馈，按比较分串联、并联反馈；瞬时极性法可判断正负，输出短路法可判断电压/电流。",
+      "mastery_criteria": [
+        "能用瞬时极性法判断反馈极性。",
+        "能用输出短路法判断电压反馈还是电流反馈。",
+        "能判断串联反馈与并联反馈。"
+      ],
+      "diagnostic_question": {
+        "question": "输出端短路后反馈信号消失，属于哪种反馈？",
+        "answer": "电压反馈（取样于输出电压）。"
+      },
+      "root_reason": "常见错误是只看反馈元件接在哪一端就下结论，不做短路法验证。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-FB-017",
+      "name": "负反馈对放大性能的影响",
+      "module": "负反馈",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "负反馈",
+      "curriculum_ref": "analog_circuit:FB",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-FB-016"
+      ],
+      "description": "负反馈使增益下降为 A/(1+AF)，但提高增益稳定性、扩展带宽、减小非线性失真、改变输入输出电阻；串联负反馈提高输入电阻，并联负反馈降低输入电阻。",
+      "mastery_criteria": [
+        "能计算引入反馈后的闭环增益。",
+        "能说明负反馈改善哪些性能、代价是什么。",
+        "能判断不同组态对输入输出电阻的影响。"
+      ],
+      "diagnostic_question": {
+        "question": "开环增益 1000、反馈系数 0.01 时，闭环增益约为多少？",
+        "answer": "A_f = 1000/(1+10) ≈ 90.9。"
+      },
+      "root_reason": "常见错误是忽略 1+AF 中的 1，直接用 1/F 计算小反馈量情形。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-FB-018",
+      "name": "深度负反馈的近似计算",
+      "module": "负反馈",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "负反馈",
+      "curriculum_ref": "analog_circuit:FB",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-FB-017"
+      ],
+      "description": "当 1+AF ≫ 1 时，闭环增益 A_f ≈ 1/F，只由反馈网络决定；此时可运用虚短虚断快速估算电压增益与输入输出电阻。",
+      "mastery_criteria": [
+        "能判断电路是否满足深度负反馈条件。",
+        "能用 1/F 快速估算闭环增益。",
+        "能说明深度负反馈下增益与器件参数无关的意义。"
+      ],
+      "diagnostic_question": {
+        "question": "电压串联负反馈 F = 0.1，深度负反馈下闭环电压增益约为多少？",
+        "answer": "A_uf ≈ 1/F = 10。"
+      },
+      "root_reason": "常见错误是在反馈很浅时仍用 1/F，导致误差过大。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-FB-019",
+      "name": "负反馈放大器的稳定性与自激",
+      "module": "负反馈",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "负反馈",
+      "curriculum_ref": "analog_circuit:FB",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-FB-018"
+      ],
+      "description": "负反馈电路在附加相移达到 180° 时可能由负变正，若此时 |AF| ≥ 1 便自激振荡；工程上用相位裕度（≥45°）和增益裕度衡量稳定性。",
+      "mastery_criteria": [
+        "能说明自激振荡的幅度与相位条件。",
+        "能读懂波特图上的相位裕度。",
+        "能举出消振的常用措施。"
+      ],
+      "diagnostic_question": {
+        "question": "相位裕度 45° 意味着什么？",
+        "answer": "在增益为 0 dB 处，环路附加相移距 180° 还差 45°，系统稳定但瞬态有轻微过冲。"
+      },
+      "root_reason": "常见错误是只检查幅度条件而忽略相位条件，误判电路稳定。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-OP-020",
+      "name": "理想运放与虚短虚断",
+      "module": "集成运放",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "集成运放",
+      "curriculum_ref": "analog_circuit:OP",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-FB-019"
+      ],
+      "description": "理想运放开环增益无穷大、输入电阻无穷大、输出电阻为零、带宽无穷大；线性运用时由 A_od → ∞ 推出 u_+ = u_−（虚短）与 i_+ = i_− = 0（虚断）。",
+      "mastery_criteria": [
+        "能说明虚短虚断的适用条件。",
+        "能判断电路是否处于线性工作区。",
+        "能用虚短虚断列节点方程。"
+      ],
+      "diagnostic_question": {
+        "question": "运放接成电压跟随器时，输出与输入是什么关系？",
+        "answer": "u_o = u_i，虚短使 u_− = u_+ = u_i。"
+      },
+      "root_reason": "常见错误是在比较器（非线性区）中错误使用虚短。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-OP-021",
+      "name": "反相与同相比例运算电路",
+      "module": "集成运放",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "集成运放",
+      "curriculum_ref": "analog_circuit:OP",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-OP-020"
+      ],
+      "description": "反相比例电路 A_u = −R_f/R_1，输入电阻为 R_1；同相比例电路 A_u = 1 + R_f/R_1，输入电阻极高；两者都靠负反馈稳定闭环增益。",
+      "mastery_criteria": [
+        "能计算反相、同相比例的闭环增益。",
+        "能说明反相输入时虚地点的电位。",
+        "能比较两者的输入电阻差异。"
+      ],
+      "diagnostic_question": {
+        "question": "反相比例电路中 R_1 = 10 kΩ、R_f = 100 kΩ，增益是多少？",
+        "answer": "A_u = −100k/10k = −10。"
+      },
+      "root_reason": "常见错误是把同相比例增益写成 R_f/R_1，漏掉 1+。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-OP-022",
+      "name": "加减运算电路",
+      "module": "集成运放",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "集成运放",
+      "curriculum_ref": "analog_circuit:OP",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-OP-021"
+      ],
+      "description": "反相加法器输出为各输入按 R_f/R_i 加权求和后取反；差分减法电路在电阻匹配时 u_o = (R_f/R_1)(u_2 − u_1)。",
+      "mastery_criteria": [
+        "能设计反相加法器实现给定加权求和。",
+        "能计算差分电路的共模抑制条件。",
+        "能说明电阻失配对共模抑制的影响。"
+      ],
+      "diagnostic_question": {
+        "question": "反相加法器 R_f = 10 kΩ，两路输入电阻均为 10 kΩ，输出是什么？",
+        "answer": "u_o = −(u_1 + u_2)。"
+      },
+      "root_reason": "常见错误是忽略反相求和会取反，导致符号错误。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-OP-023",
+      "name": "积分与微分运算电路",
+      "module": "集成运放",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "集成运放",
+      "curriculum_ref": "analog_circuit:OP",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-OP-021"
+      ],
+      "description": "积分电路 u_o = −(1/RC)∫u_i dt，微分电路 u_o = −RC du_i/dt；实际电路需加限幅与补偿，否则易饱和或自激。",
+      "mastery_criteria": [
+        "能写出积分、微分的输出表达式。",
+        "能说明积分电路为什么需要并反馈电阻。",
+        "能分析方波输入经积分后的输出波形。"
+      ],
+      "diagnostic_question": {
+        "question": "方波输入理想积分电路，输出是什么波形？",
+        "answer": "三角波。"
+      },
+      "root_reason": "常见错误是忽略积分电容的直流累积导致输出饱和。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-OP-024",
+      "name": "电压比较器",
+      "module": "集成运放",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "集成运放",
+      "curriculum_ref": "analog_circuit:OP",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-OP-020"
+      ],
+      "description": "比较器工作在非线性区，输出只有高、低两态；过零比较器以 u_+ 与 u_− 的大小翻转，滞回比较器通过正反馈设置上下门限以抗干扰。",
+      "mastery_criteria": [
+        "能画出过零比较器的传输特性。",
+        "能计算滞回比较器的上下门限。",
+        "能说明滞回比较器抗干扰的原理。"
+      ],
+      "diagnostic_question": {
+        "question": "滞回比较器的上门限与下门限由什么决定？",
+        "answer": "由输出高低电平与正反馈电阻分压决定。"
+      },
+      "root_reason": "常见错误是把比较器当运放做线性放大，导致输出停留在中间电平。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-OP-025",
+      "name": "有源滤波电路",
+      "module": "集成运放",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "集成运放",
+      "curriculum_ref": "analog_circuit:OP",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-OP-021"
+      ],
+      "description": "一阶有源低通截止频率 f_0 = 1/(2πRC)，通带外按 −20 dB/十倍频衰减；二阶 Sallen-Key 电路可做到 −40 dB/十倍频，Q 值决定通带平坦度。",
+      "mastery_criteria": [
+        "能计算一阶低通的截止频率。",
+        "能说明二阶滤波比一阶陡峭的原因。",
+        "能识别低通、高通、带通结构。"
+      ],
+      "diagnostic_question": {
+        "question": "R = 10 kΩ、C = 10 nF 的一阶低通，截止频率约为多少？",
+        "answer": "f_0 = 1/(2π×10k×10n) ≈ 1.6 kHz。"
+      },
+      "root_reason": "常见错误是把截止频率处的增益当成 0，实际是 −3 dB。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-OP-026",
+      "name": "运放的非线性应用与限幅",
+      "module": "集成运放",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "集成运放",
+      "curriculum_ref": "analog_circuit:OP",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-OP-025"
+      ],
+      "description": "利用二极管或稳压管在反馈支路中实现精密整流、限幅与死区电路；非线性环节使输出在特定区间改变斜率，可用于波形整形。",
+      "mastery_criteria": [
+        "能说明精密整流为何能克服二极管死区。",
+        "能画出限幅电路的传输特性。",
+        "能识别死区电路的作用。"
+      ],
+      "diagnostic_question": {
+        "question": "精密半波整流电路中，二极管放在反馈支路里有什么好处？",
+        "answer": "运放的高增益把二极管 0.7 V 死区压到 0.7/A_od，实现近似理想整流。"
+      },
+      "root_reason": "常见错误是把普通二极管整流直接当精密整流，忽略小信号死区。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-PWR-027",
+      "name": "功率放大电路的工作状态",
+      "module": "功率放大",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "功率放大",
+      "curriculum_ref": "analog_circuit:PWR",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-AMP-011"
+      ],
+      "description": "甲类导通角 360°、效率低（理论 50% 以下）；乙类导通角 180°、效率高（理论 78.5%）但有交越失真；甲乙类兼顾二者。",
+      "mastery_criteria": [
+        "能区分甲类、乙类、甲乙类的导通角。",
+        "能说明各类功放的效率与失真特点。",
+        "能解释交越失真的成因。"
+      ],
+      "diagnostic_question": {
+        "question": "乙类互补功放的理想效率是多少？",
+        "answer": "78.5%（π/4）。"
+      },
+      "root_reason": "常见错误是把甲类功放的高保真等同于高效率。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-PWR-028",
+      "name": "OCL 与 OTL 电路",
+      "module": "功率放大",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "功率放大",
+      "curriculum_ref": "analog_circuit:PWR",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-PWR-027"
+      ],
+      "description": "OCL 采用双电源、输出无耦合电容，低频响应好；OTL 单电源、输出经大电容耦合，成本低但低频略差；两者都由互补对称管推挽输出。",
+      "mastery_criteria": [
+        "能说明 OCL 与 OTL 的电源与耦合差异。",
+        "能计算 OCL 的最大输出功率。",
+        "能解释 OTL 输出电容的作用。"
+      ],
+      "diagnostic_question": {
+        "question": "OCL 电路 U_CC = 12 V、R_L = 8 Ω，最大输出功率约为多少？",
+        "answer": "P_om ≈ U_CC²/(2R_L) = 144/16 = 9 W。"
+      },
+      "root_reason": "常见错误是用单管功耗公式计算推挽最大输出功率，漏掉 1/2 系数。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-PWR-029",
+      "name": "交越失真及其消除",
+      "module": "功率放大",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "功率放大",
+      "curriculum_ref": "analog_circuit:PWR",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-PWR-028"
+      ],
+      "description": "乙类功放在输入过零附近两管都截止，输出出现平顶，称交越失真；给两管加适当正向偏置（甲乙类）使静态电流不为零即可消除。",
+      "mastery_criteria": [
+        "能从波形识别交越失真。",
+        "能说明偏置二极管/电阻消除失真的原理。",
+        "能分析偏置过大带来的静态功耗问题。"
+      ],
+      "diagnostic_question": {
+        "question": "交越失真出现在输入信号的哪个区间？",
+        "answer": "过零点附近。"
+      },
+      "root_reason": "常见错误是把交越失真误判为饱和失真去调工作点。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-PWR-030",
+      "name": "功放效率与功率计算",
+      "module": "功率放大",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "功率放大",
+      "curriculum_ref": "analog_circuit:PWR",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-PWR-028"
+      ],
+      "description": "输出功率 P_o = U_om²/(2R_L)，电源提供功率 P_V = 2U_CC·I_om/π，效率 η = P_o/P_V；单管最大管耗约为最大输出功率的 0.2 倍。",
+      "mastery_criteria": [
+        "能计算输出功率、电源功率与效率。",
+        "能估算功放管的最大管耗。",
+        "能按效率选择电源与散热方案。"
+      ],
+      "diagnostic_question": {
+        "question": "最大输出功率 9 W 的乙类功放，单管最大管耗约为多少？",
+        "answer": "约 1.8 W（0.2 P_om）。"
+      },
+      "root_reason": "常见错误是按最大输出时的管耗选管，忽略最大管耗出现在输出功率约为最大值 0.4 倍时。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-PWR-031",
+      "name": "功放管的选择与散热",
+      "module": "功率放大",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "功率放大",
+      "curriculum_ref": "analog_circuit:PWR",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-PWR-030"
+      ],
+      "description": "功放管需满足 P_CM > 最大管耗、U_(BR)CEO > 2U_CC、I_CM > 最大集电极电流；散热不良会使结温超过 150 ℃ 导致热击穿。",
+      "mastery_criteria": [
+        "能按三个极限参数选择功放管。",
+        "能说明结温、热阻与散热器的关系。",
+        "能解释二次击穿与安全工作区。"
+      ],
+      "diagnostic_question": {
+        "question": "双电源 ±15 V 的 OCL，功放管耐压至少选多少？",
+        "answer": "U_(BR)CEO > 30 V（2U_CC）。"
+      },
+      "root_reason": "常见错误是只按电源电压选管，忽略推挽时单管承受 2U_CC。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-PSU-032",
+      "name": "整流电路",
+      "module": "直流电源",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "直流电源",
+      "curriculum_ref": "analog_circuit:PSU",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-SEMI-002"
+      ],
+      "description": "半波整流输出平均值 U_o ≈ 0.45U_2；桥式全波整流 U_o ≈ 0.9U_2，脉动频率为输入的两倍，二极管承受最大反向电压为 √2U_2。",
+      "mastery_criteria": [
+        "能计算半波与桥式整流的输出平均值。",
+        "能计算整流二极管的最大反向电压。",
+        "能说明桥式整流相对半波的优势。"
+      ],
+      "diagnostic_question": {
+        "question": "变压器副边有效值 20 V，桥式整流输出平均电压约为多少？",
+        "answer": "0.9×20 = 18 V。"
+      },
+      "root_reason": "常见错误是把副边有效值直接当峰值代入耐压计算。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-PSU-033",
+      "name": "电容滤波电路",
+      "module": "直流电源",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "直流电源",
+      "curriculum_ref": "analog_circuit:PSU",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-PSU-032"
+      ],
+      "description": "电容滤波利用电容充放电减小脉动，输出平均电压升高到约 1.2U_2；滤波电容越大、负载越轻，输出越平稳，但整流管冲击电流增大。",
+      "mastery_criteria": [
+        "能估算电容滤波后的输出平均电压。",
+        "能说明负载电流对滤波效果的影响。",
+        "能计算滤波电容的选取范围。"
+      ],
+      "diagnostic_question": {
+        "question": "桥式整流加电容滤波，输出平均电压约为副边有效值的多少倍？",
+        "answer": "约 1.2 倍。"
+      },
+      "root_reason": "常见错误是忽略滤波后电压升高，仍按 0.9U_2 选择后续器件耐压。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-PSU-034",
+      "name": "稳压管稳压电路",
+      "module": "直流电源",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "直流电源",
+      "curriculum_ref": "analog_circuit:PSU",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-SEMI-003",
+        "ANALOG_CIRCUIT-PSU-033"
+      ],
+      "description": "稳压管与负载并联、串限流电阻构成最简单的稳压电路，输出等于稳压值；负载电流变化范围受稳压管最小、最大电流限制。",
+      "mastery_criteria": [
+        "能计算限流电阻的取值范围。",
+        "能说明输入电压波动时的稳压过程。",
+        "能判断负载过重时稳压失效的原因。"
+      ],
+      "diagnostic_question": {
+        "question": "稳压管稳压电路适合大电流负载吗？",
+        "answer": "不适合，负载电流大时限流电阻压降与功耗过大，效率低。"
+      },
+      "root_reason": "常见错误是把它当作通用稳压方案用于安培级负载。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-PSU-035",
+      "name": "串联型稳压电路",
+      "module": "直流电源",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "直流电源",
+      "curriculum_ref": "analog_circuit:PSU",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-PSU-034"
+      ],
+      "description": "串联型稳压由调整管、基准电压、取样网络与比较放大组成，通过负反馈调节调整管压降稳定输出；输出 U_o = (1 + R_1/R_2)U_REF。",
+      "mastery_criteria": [
+        "能画出串联稳压的四个组成部分。",
+        "能用负反馈解释稳压过程。",
+        "能计算取样网络决定的输出电压。"
+      ],
+      "diagnostic_question": {
+        "question": "基准 2.5 V、R_1/R_2 = 3 时，输出电压约为多少？",
+        "answer": "U_o = (1+3)×2.5 = 10 V。"
+      },
+      "root_reason": "常见错误是忽略调整管的最小压差，导致输入过低时失去稳压能力。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-PSU-036",
+      "name": "三端集成稳压器",
+      "module": "直流电源",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "直流电源",
+      "curriculum_ref": "analog_circuit:PSU",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-PSU-035"
+      ],
+      "description": "78xx 系列输出正电压、79xx 输出负电压，固定电压档位 5/9/12/15 V 等；输入输出压差一般需 ≥2~3 V，加散热片可扩展电流。",
+      "mastery_criteria": [
+        "能正确连接 7805 的输入、输出与地。",
+        "能计算稳压器的功耗与散热需求。",
+        "能说明为何要在输入输出端加滤波电容。"
+      ],
+      "diagnostic_question": {
+        "question": "7805 输出 5 V、负载 500 mA，其自身功耗约为多少？",
+        "answer": "P = (U_in − 5)×0.5 A，若输入 12 V 则约 3.5 W。"
+      },
+      "root_reason": "常见错误是输入电压过高导致稳压器功耗过大而热保护。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-PSU-037",
+      "name": "开关型稳压电源",
+      "module": "直流电源",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "直流电源",
+      "curriculum_ref": "analog_circuit:PSU",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-PSU-035"
+      ],
+      "description": "开关电源让调整管工作在饱和与截止，效率可达 80%~95%；Buck 降压、Boost 升压、Buck-Boost 升降压，输出由占空比 D 决定。",
+      "mastery_criteria": [
+        "能说明开关电源效率高的原因。",
+        "能写出 Buck 电路 U_o = D·U_in 的关系。",
+        "能解释开关噪声与 EMI 的来源。"
+      ],
+      "diagnostic_question": {
+        "question": "Buck 电路输入 24 V、占空比 0.25，输出约为多少？",
+        "answer": "6 V。"
+      },
+      "root_reason": "常见错误是把线性稳压的效率公式套用到开关电源上。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-OSC-038",
+      "name": "正弦波振荡的条件",
+      "module": "信号产生",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "信号产生",
+      "curriculum_ref": "analog_circuit:OSC",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-FB-018"
+      ],
+      "description": "振荡需同时满足幅度条件 |AF| = 1 与相位条件 φ_A + φ_F = 2nπ；起振时 |AF| 略大于 1，稳幅后回到 1。",
+      "mastery_criteria": [
+        "能写出振荡的幅度与相位条件。",
+        "能判断电路能否起振。",
+        "能说明稳幅环节的作用。"
+      ],
+      "diagnostic_question": {
+        "question": "振荡器的相位条件要求环路总相移为多少？",
+        "answer": "360° 的整数倍。"
+      },
+      "root_reason": "常见错误是只满足幅度条件而忽略相位条件，电路不起振。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-OSC-039",
+      "name": "RC 桥式正弦波振荡器",
+      "module": "信号产生",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "信号产生",
+      "curriculum_ref": "analog_circuit:OSC",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-OSC-038"
+      ],
+      "description": "RC 串并联选频网络的谐振频率 f_0 = 1/(2πRC)，此时反馈系数 F = 1/3，故放大倍数需略大于 3；用热敏电阻或二极管稳幅。",
+      "mastery_criteria": [
+        "能计算 RC 桥式的振荡频率。",
+        "能说明为何同相放大倍数要略大于 3。",
+        "能分析稳幅电路的工作原理。"
+      ],
+      "diagnostic_question": {
+        "question": "R = 16 kΩ、C = 10 nF 时，振荡频率约为多少？",
+        "answer": "f_0 = 1/(2π×16k×10n) ≈ 1 kHz。"
+      },
+      "root_reason": "常见错误是把放大倍数取为恰好 3，导致无法起振。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-OSC-040",
+      "name": "LC 正弦波振荡器",
+      "module": "信号产生",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "信号产生",
+      "curriculum_ref": "analog_circuit:OSC",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-OSC-038"
+      ],
+      "description": "变压器反馈式、电感三点式、电容三点式（考毕兹）都靠 LC 并联谐振选频，f_0 = 1/(2π√(LC))；电容三点式频率稳定度更高。",
+      "mastery_criteria": [
+        "能写出 LC 谐振频率公式。",
+        "能区分三种 LC 振荡的反馈方式。",
+        "能说明提高频率稳定度的措施。"
+      ],
+      "diagnostic_question": {
+        "question": "L = 100 μH、C = 100 pF 时，振荡频率约为多少？",
+        "answer": "f_0 ≈ 1/(2π√(1e-4×1e-10)) ≈ 1.59 MHz。"
+      },
+      "root_reason": "常见错误是忽略晶体管极间电容对高频振荡频率的影响。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-OSC-041",
+      "name": "方波与三角波发生器",
+      "module": "信号产生",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "信号产生",
+      "curriculum_ref": "analog_circuit:OSC",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-OP-024",
+        "ANALOG_CIRCUIT-OP-023"
+      ],
+      "description": "滞回比较器加 RC 积分可构成方波-三角波发生器：比较器输出经积分器变成三角波，三角波再反馈到比较器翻转，频率由 RC 与门限决定。",
+      "mastery_criteria": [
+        "能说明方波-三角波产生的闭环原理。",
+        "能调节频率与占空比。",
+        "能分析波形幅度与门限的关系。"
+      ],
+      "diagnostic_question": {
+        "question": "方波-三角波发生器中改变哪个元件可调频率？",
+        "answer": "积分器的 R 或 C。"
+      },
+      "root_reason": "常见错误是把比较器与积分器的位置接反，导致无法振荡。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-OSC-042",
+      "name": "波形变换电路",
+      "module": "信号产生",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "信号产生",
+      "curriculum_ref": "analog_circuit:OSC",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-OP-024",
+        "ANALOG_CIRCUIT-OP-026"
+      ],
+      "description": "利用二极管的单向性与运放的非线性可实现限幅、钳位、精密整流；利用积分微分实现方波-三角波-正弦近似变换，利用比较器实现正弦-方波。",
+      "mastery_criteria": [
+        "能设计把正弦波变为方波的电路。",
+        "能说明钳位电路改变直流电平的原理。",
+        "能解释波形变换中的失真来源。"
+      ],
+      "diagnostic_question": {
+        "question": "正弦波变方波最直接的方法是什么？",
+        "answer": "过零比较器。"
+      },
+      "root_reason": "常见错误是用普通放大器做波形变换，忽略其线性区限制。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-MODEL-043",
+      "name": "器件模型与非线性分析",
+      "module": "器件模型与仿真",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "器件模型与仿真",
+      "curriculum_ref": "analog_circuit:MODEL",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-AMP-009"
+      ],
+      "description": "工程分析常在理想模型、恒压模型、小信号模型之间切换：大信号用分段线性，小信号用微变等效，精度要求高时用 SPICE 模型。",
+      "mastery_criteria": [
+        "能根据问题选择合适的器件模型。",
+        "能说明小信号模型的适用范围。",
+        "能解释模型精度与计算量的权衡。"
+      ],
+      "diagnostic_question": {
+        "question": "分析静态工作点时为什么不能直接用微变等效电路？",
+        "answer": "微变等效只描述工作点附近的线性关系，Q 点本身需用非线性直流通路求解。"
+      },
+      "root_reason": "常见错误是在大信号场合套用小信号模型，导致失真分析失效。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-MODEL-044",
+      "name": "仿真收敛与工程调试",
+      "module": "器件模型与仿真",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "器件模型与仿真",
+      "curriculum_ref": "analog_circuit:MODEL",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-MODEL-043"
+      ],
+      "description": "SPICE 仿真不收敛常见原因有浮空节点、理想电压源环路、模型参数越界；可加收敛辅助电阻、设置初值、改用瞬态分析。",
+      "mastery_criteria": [
+        "能排查浮空节点导致的仿真失败。",
+        "能说明直流工作点分析与瞬态分析的区别。",
+        "能用实测波形反向验证仿真结果。"
+      ],
+      "diagnostic_question": {
+        "question": "仿真报「节点无直流通路」通常是什么原因？",
+        "answer": "存在浮空节点或电容隔断了直流通路。"
+      },
+      "root_reason": "常见错误是盲目调小步长，忽略电路拓扑本身缺少直流通路。"
+    },
+    {
+      "code": "ANALOG_CIRCUIT-MODEL-045",
+      "name": "综合：模拟电路设计流程",
+      "module": "器件模型与仿真",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "器件模型与仿真",
+      "curriculum_ref": "analog_circuit:MODEL",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "ANALOG_CIRCUIT-FREQ-014",
+        "ANALOG_CIRCUIT-FB-017",
+        "ANALOG_CIRCUIT-PWR-030"
+      ],
+      "description": "工程上按「指标分解 → 选拓扑 → 定工作点 → 小信号核算 → 频响与稳定性 → 版图与实测」推进；每步都要留裕量，实测与仿真偏差需回溯模型。",
+      "mastery_criteria": [
+        "能把给定指标分解到各级电路。",
+        "能判断设计瓶颈在增益、带宽还是功耗。",
+        "能写出设计验证的检查清单。"
+      ],
+      "diagnostic_question": {
+        "question": "设计一个增益 100、带宽 100 kHz 的放大器，第一步做什么？",
+        "answer": "先按 GBW 选器件，GBW 至少需 10 MHz，再分解级数与反馈。"
+      },
+      "root_reason": "常见错误是先搭电路再补指标，导致后期无法收敛到目标。"
+    }
+  ]
+}

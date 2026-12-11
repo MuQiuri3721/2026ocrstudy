@@ -7,7 +7,7 @@ import org.springframework.stereotype.Component;
 import java.time.Duration;
 
 @Component
-@Profile("!test")
+@Profile("!test & !demo")
 public class RedisCodeStore implements VerificationCodeStore {
 
     private final StringRedisTemplate redis;
@@ -29,5 +29,14 @@ public class RedisCodeStore implements VerificationCodeStore {
     @Override
     public void delete(String key) {
         redis.delete(key);
+    }
+
+    @Override
+    public long increment(String key, Duration ttl) {
+        Long value = redis.opsForValue().increment(key);
+        if (value != null && value == 1L) {
+            redis.expire(key, ttl);
+        }
+        return value == null ? 0L : value;
     }
 }

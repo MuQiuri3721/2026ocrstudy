@@ -2,7 +2,7 @@
 
 面向初中 / 高中 / 大学纸质试卷与课程文档的智能研学系统：拍照上传 → 透视矫正与页眉 PII 脱敏 → 分级 OCR / VLM 识别 → 双栏切分与红笔批改结构化 → 多学科知识点映射与 3 层先修链回溯 → 三层防幻觉引用双校验归因 → 学情诊断看板 → FSRS 间隔复习排程 → 打印级 PDF 与 Obsidian Markdown 导出。
 
-当前版本：`v1.0.0`（软件创新大赛完整交付版）。后端（SpringBoot 3.2）、AI 服务（FastAPI + Celery）、前端（Vue 3 + TypeScript 学术墨韵纸面工作台）、**小学 / 初中 / 高中 / 大学 24 个学科分片包（4,327 知识点 / 38,954 卡片 / 6,269 先修边，其中 12,689 道真实题解与 4,534 条课标原文来自开源课程图谱适配）**与 60 题评测基准均已全链路打通并通过自动化回归验收；检索层按学科 LRU ≤ 3 懒加载分片索引，K-12 全 11 科已完成内容构建。
+当前版本：`v1.0.0`（软件创新大赛完整交付版）。后端（SpringBoot 3.2）、AI 服务（FastAPI + Celery）、前端（Vue 3 + TypeScript 学术墨韵纸面工作台）、**小学 / 初中 / 高中 / 大学 28 个学科分片包（4,500 知识点 / 40,066 卡片 / 6,466 先修边，其中 12,689 道真实题解与 4,534 条课标原文来自开源课程图谱适配）**、快 / 精双档解析与 60 题评测基准均已全链路打通并通过自动化回归验收；检索层按学科 LRU ≤ 3 懒加载分片索引，K-12 全 11 科已完成内容构建，2026-12 新增模拟电子、数字电子、大学物理、程序设计 4 个大学工科包。
 
 ---
 
@@ -13,7 +13,7 @@ zhiyue-qisi/
 ├─ frontend/            Vue 3 + Vite + TypeScript + Element Plus + ECharts + KaTeX + Vitest
 ├─ backend/             SpringBoot 3.2 + Spring Security + MyBatis-Plus（16 表 user_id 租户隔离）
 ├─ ai-service/          FastAPI + Celery（vision / agent 双队列，OpenCV + FAISS + 三层引用校验）
-├─ data/                24 学科分片（subjects/<code>/{taxonomy,chunks,index}）与 K-12 全量导入源
+├─ data/                28 学科分片（subjects/<code>/{taxonomy,chunks,index}）与 K-12 全量导入源
 ├─ deploy/              MySQL 22 表 DDL（init.sql）、seed_demo.sql、seed_knowledge_full.sql（全量知识图谱）、Docker Compose（完整版 / 8GB Lite）、Nginx
 └─ docs/                OpenAPI 3.0 契约、评测报告、3 分钟演示脚本、代码卫生审计、开源协议归档与规划文档（docs/planning）
 ```
@@ -85,16 +85,26 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-ocr-paddle.txt
 
 # 方式 2A：单进程 Inline 模式（零 Redis，推荐本地真卷实测）
-# 在 ai-service/.env 中配置 OCR_PROVIDER=rapidocr（轻量默认）或 paddleocr（PP-OCRv5，本机已切换）
-# 并按需填入 VLM_API_KEY / LLM_API_KEY（推荐阿里云百炼 1 个 Key 同时跑 qwen-vl-plus + qwen-plus）
+# 在 ai-service/.env 中配置 OCR_PROVIDER=auto（推荐：按「百度云 → Umi-OCR → PaddleOCR → RapidOCR → mock」自动回退；
+# 本机装有 PaddleOCR 时解析为 Paddle，Docker 镜像内自动落 RapidOCR），也可显式指定单个引擎
+# 并按需填入 VLM_API_KEY / LLM_API_KEY（推荐阿里云百炼 1 个 Key 同时跑 qwen-vl-ocr + qwen-plus）
 $env:INLINE_EXEC_MODE='true'
-$env:OCR_PROVIDER='paddleocr'
+$env:OCR_PROVIDER='auto'
 # PaddleOCR 可选参数：PADDLEOCR_LANG=ch、PADDLEOCR_DEVICE=cpu、PADDLEOCR_VERSION=PP-OCRv5
 # 默认自动发现仓库内置的 bge-small-zh-v1.5 ONNX（512 维，CLS pooling）
 # 也可用环境变量覆盖模型路径；文件缺失或加载失败时降级为 2048 维确定性哈希向量
 # $env:EMBEDDING_MODEL_PATH='D:\models\bge-small-zh\model.onnx'
 # $env:EMBEDDING_TOKENIZER_PATH='D:\models\bge-small-zh\tokenizer.json'
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --port 8000
+
+# 可选：精档解析 MinerU（独立环境，CPU 可跑；未安装时精档自动回退「OCR + VLM 精读」）
+# 注意：PyPI 上 mineru 4.x 已不是同一产品，必须锁 2.x（本项目验证 2.7.6）
+#   py -3.11 -m venv E:\tools\mineru2-venv
+#   E:\tools\mineru2-venv\Scripts\python.exe -m pip install "mineru[core]==2.7.6"
+#   E:\tools\mineru2-venv\Scripts\mineru-models-download.exe -s modelscope -m pipeline
+#   $env:MINERU_EXE='E:\tools\mineru2-venv\Scripts\mineru.exe'
+#   $env:MINERU_ENABLED='0'   # 需要关闭 MinerU 时设置
+# 详见 docs/PRECISE_PARSE_MINERU.md（含实测耗时与回退策略）
 
 # 方式 2B：标准 Redis + Celery 双队列模式
 $env:REDIS_HOST='localhost'
@@ -122,7 +132,7 @@ mysql --default-character-set=utf8mb4 -uroot -p < deploy/init.sql
 mysql --default-character-set=utf8mb4 -uroot -p zhiyue_qisi < deploy/seed_demo.sql
 mysql --default-character-set=utf8mb4 -uroot -p zhiyue_qisi < deploy/seed_knowledge_full.sql
 
-# 全新克隆首次部署前置步骤：生成 24 学科向量索引
+# 全新克隆首次部署前置步骤：生成 28 学科向量索引
 # data/knowledge/subjects/*/index/ 下的 faiss.index 与 vectors.npy（合计约 152 MB）不入库，
 # 缺少索引时上传任务会在检索阶段报「学科分片不存在或未构建索引」
 cd ai-service
@@ -139,9 +149,9 @@ docker compose up -d --build
 docker compose -f docker-compose.lite.yml up -d --build
 ```
 
-启动完成后：完整版访问 `http://localhost`（默认 80），Lite 版访问 `http://localhost:18088`；如需改端口，在执行 compose 前设置 `$env:HTTP_PORT=xxxx`（`.env.example` 已默认 `18088`，避开 Windows 保留段）。首次启动会自动执行 01 建表 → 02 demo 账号/24 学科配置 → 03 全量知识图谱；若沿用旧数据卷，03 不会重跑，需 `docker compose down -v` 或手工导入 `deploy/seed_knowledge_full.sql`。停止服务用 `docker compose down`，清空数据库重来用 `docker compose down -v`。注意：前端「离线演示」使用浏览器本地数据，要体验 24 学科、真实入库与千问链路，请用 `demo / demo1234` 真实登录或切到实时模式。
+启动完成后：完整版访问 `http://localhost`（默认 80），Lite 版访问 `http://localhost:18088`；如需改端口，在执行 compose 前设置 `$env:HTTP_PORT=xxxx`（`.env.example` 已默认 `18088`，避开 Windows 保留段）。首次启动会自动执行 01 建表 → 02 demo 账号/28 学科配置 → 03 全量知识图谱；若沿用旧数据卷，03 不会重跑，需 `docker compose down -v` 或手工导入 `deploy/seed_knowledge_full.sql`。停止服务用 `docker compose down`，清空数据库重来用 `docker compose down -v`。注意：前端「离线演示」使用浏览器本地数据，要体验 28 学科、真实入库与千问链路，请用 `demo / demo1234` 真实登录或切到实时模式。
 
-> **Windows 端口提示**：若启动报 `ports are not available ... forbidden by its access permissions`，通常是 Hyper-V/WinNAT 保留了 `7998–8097` 等端口段（旧默认 `8088` 正好落在其中）。用 `netsh interface ipv4 show excludedportrange protocol=tcp` 查看，改 `$env:HTTP_PORT=18089`（或其他非保留端口）即可；本轮 24 学科整栈即在 `18089` 上完成验收。
+> **Windows 端口提示**：若启动报 `ports are not available ... forbidden by its access permissions`，通常是 Hyper-V/WinNAT 保留了 `7998–8097` 等端口段（旧默认 `8088` 正好落在其中）。用 `netsh interface ipv4 show excludedportrange protocol=tcp` 查看，改 `$env:HTTP_PORT=18089`（或其他非保留端口）即可；此前 24 学科整栈即在 `18089` 上完成验收。
 
 ---
 
@@ -194,15 +204,15 @@ docker compose -f docker-compose.lite.yml config --quiet
 
 详见 [docs/EVAL_REPORT.md](docs/EVAL_REPORT.md)、[docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) 与 [docs/CODE_HYGIENE.md](docs/CODE_HYGIENE.md)：
 
-- **多学科知识图谱与检索**：已落地 **24 个学科包（小学 / 初中 / 高中 / 大学 408）**，合计 **4,327 知识点 / 38,954 张知识卡片 / 6,269 条先修边**；卡片层除定义、掌握标准、定位、方法与误区外，还包含 **12,689 道真实题解** 与 **4,534 条课标原文**（由 `fetch_cn_taxonomy.py` + `enrich_knowledge_chunks.py` 对齐 cn-math-taxonomy 开源课程图谱，CC BY-NC 4.0）；向量层默认使用仓库内置 **bge-small-zh-v1.5 ONNX（512 维，CLS pooling + 查询指令）**，24 包 FAISS `IndexFlatIP` 重建后单科编码+检索 `P95 7.09–11.49 ms`，按学科 LRU ≤ 3 懒加载；索引文件合计 76.08 MB、最大三片合计 19.63 MB，附加 FAISS 后释放 NumPy 向量副本，满足 8 GB Lite；检索层叠加向量化 BM25 混合重排，混合检索 `P95 11.57–18.70 ms`（含在线编码）、自查询 `Recall@5 100%`，融合分不低于原余弦分，0.20 召回阈值语义不变。
+- **多学科知识图谱与检索**：已落地 **28 个学科包（小学 / 初中 / 高中 / 大学，含 408 与 2026-12 新增的模拟电子、数字电子、大学物理、程序设计）**，合计 **4,500 知识点 / 40,066 张知识卡片 / 6,466 条先修边**；卡片层除定义、掌握标准、定位、方法与误区外，还包含 **12,689 道真实题解** 与 **4,534 条课标原文**（由 `fetch_cn_taxonomy.py` + `enrich_knowledge_chunks.py` 对齐 cn-math-taxonomy 开源课程图谱，CC BY-NC 4.0）；向量层默认使用仓库内置 **bge-small-zh-v1.5 ONNX（512 维，CLS pooling + 查询指令）**，28 包 FAISS `IndexFlatIP` 重建后单科编码+检索 `P95 7.09–11.49 ms`（新增 4 包实测 9.44–10.09 ms），按学科 LRU ≤ 3 懒加载；索引文件合计 78.26 MB、最大三片合计 19.63 MB，附加 FAISS 后释放 NumPy 向量副本，满足 8 GB Lite；检索层叠加向量化 BM25 混合重排，混合检索 `P95 11.57–18.70 ms`（含在线编码）、自查询 `Recall@5 100%`，融合分不低于原余弦分，0.20 召回阈值语义不变。
 - **60 题评测基准**：双栏切分准确率 `100.0%`，红笔批改召回 `100.0%`，知识点 Top-3 `97.73%` / Top-5 `97.73%`，端到端（含 ONNX 编码与三层校验）`P95 29.2 ms`。
 - **多学科语义改写评测**：千问生成 90 条不含知识点原词的同义提问，覆盖 9 个学科，混合检索 `Recall@5 78.89%`、稳态 `P95 13.08 ms`，报告见 [docs/SEMANTIC_EVAL_REPORT.md](docs/SEMANTIC_EVAL_REPORT.md)。
 - **防幻觉消融实验**：启用三层引用校验（检索阈值 + ID 闭合 + 语义支撑度校验，超限拒答）后，越界引用率由 Baseline `4.55%` 降至 `0.00%`。
 - **多学科跨进程闭环**：`physics_high` 与 `cs_408` 真实拉起 Java + Python，16/16 步 PASS；题目知识点与引用 chunk_code 全部归属对应学科分片，Markdown 导出 5,060 / 4,673 字节。
 - **安全与性能压测**：MyBatis-Plus 16 表 `user_id` 白名单隔离跨用户越权全部返回 `404`；伪装 `.exe` 改后缀 `.jpg` 文件 100% 拦截；5 线程并发创建严格幂等；并发读接口实测 `P50 11 ms` / `P95 19–24 ms`。
-- **最终全链路验收**：`scripts/final_acceptance.py` 真实拉起 Java demo + FastAPI，**28/28 项 PASS**（24 学科配置、全量卡片回跳、知识点与先修图、画像、打卡、星图、Vault 同步、批注回流、多轮苏格拉底、学科对话双模式与引用闭合、真批改、自适应组卷、完整试卷流水线、Anki `.apkg`、PDF 复习卷、多卷成长对比、90 天热力图、AI 冲刺教练），报告见 [docs/FINAL_ACCEPTANCE_REPORT.md](docs/FINAL_ACCEPTANCE_REPORT.md)；浏览器真实登录 E2E（demo 账号 + H2/8080 + Vite/5173）实测通过：24 个知识包、`/task/4` 引用抽屉回跳知识卡、`/profile` 五维画像与 Obsidian 均正常。
-- **测试基线**：后端 100 项、AI 服务 145 项，合计 **245 项全绿**；覆盖率门禁 Java JaCoCo **LINE 86.43% / BRANCH 35.45%**、AI pytest-cov **88.30%** 全部达标；代码卫生审计 **258 个文件**，待办标记、修复标记、硬编码密钥均为 0。
-- **Docker 整栈**：本轮全新数据卷实测 7 容器 Up（MySQL/Redis healthy、Celery worker 已连 Redis 并监听 vision/agent 双队列）；fresh init 后 `subject_config` 24 科、DB 共 4,357 知识点 / 38,998 卡片 / 6,294 先修边（其中 +30/+44/+25 为 demo 演示数据，registry 仍为 4,327 / 38,954 / 6,269）；12/12 HTTP 验收 PASS（24 科、卡片回跳、五维画像、`qwen-plus` 学科对话、Anki/PDF/热力图/成长对比，以及 MySQL + Redis + Celery + 真实模型的完整试卷流水线，终态 PARTIAL + 4 题 4 引用，1 条拒答属三层引用校验预期）。Windows 的 `7998–8097` 被 Hyper-V 保留，`HTTP_PORT=8088` 会绑定失败，实测改用 `18089` 通过。
+- **最终全链路验收**：`scripts/final_acceptance.py` 真实拉起 Java demo + FastAPI，**28/28 项 PASS**（28 学科配置、全量卡片回跳、知识点与先修图、画像、打卡、星图、Vault 同步、批注回流、多轮苏格拉底、学科对话双模式与引用闭合、真批改、自适应组卷、完整试卷流水线、Anki `.apkg`、PDF 复习卷、多卷成长对比、90 天热力图、AI 冲刺教练），报告见 [docs/FINAL_ACCEPTANCE_REPORT.md](docs/FINAL_ACCEPTANCE_REPORT.md)；浏览器真实登录 E2E（demo 账号 + H2/8080 + Vite/5173）实测通过：多学科知识包、`/task/4` 引用抽屉回跳知识卡、`/profile` 五维画像与 Obsidian 均正常。
+- **测试基线**：后端 103 项、AI 服务 159 项，合计 **262 项全绿**；覆盖率门禁 Java JaCoCo **LINE 85.21% / BRANCH 34.84%**、AI pytest-cov **85.67%** 全部达标；代码卫生审计 **296 个文件**，待办标记、修复标记、硬编码密钥均为 0。
+- **Docker 整栈（24 包时点实测）**：12/12 HTTP 验收 PASS（24 科、卡片回跳、五维画像、`qwen-plus` 学科对话、Anki/PDF/热力图/成长对比，以及 MySQL + Redis + Celery + 真实模型的完整试卷流水线，终态 PARTIAL + 4 题 4 引用，1 条拒答属三层引用校验预期）。此后 registry 已扩展至 28 包（4,500 知识点 / 40,066 卡片 / 6,466 先修边，`deploy/seed_demo.sql` 与 `seed_knowledge_full.sql` 已同步），新增 4 包索引已在宿主机重建并通过检索冒烟，Docker 全栈复验待重跑。Windows 的 `7998–8097` 被 Hyper-V 保留，`HTTP_PORT=8088` 会绑定失败，实测改用 `18089` 通过。
 - **真实公开试卷评测**：`data/samples/real/` 收入 3 份公开高考数学真题 PDF（CC BY 4.0，含署名说明），经 Docker 全栈跑通上传 → 脱敏 → OCR → 归因 → 引用落库，3 份全部 `SUCCEEDED`、每份 2 题 2 条带引用归因，耗时 27.4–45.6s，报告见 [docs/REAL_PAPER_EVAL.md](docs/REAL_PAPER_EVAL.md)。
 
 ### Wave 6 深度创新闭环
@@ -221,11 +231,19 @@ docker compose -f docker-compose.lite.yml config --quiet
 - **多卷成长对比 + 90 天热力图**：`GET /api/analytics/exam-comparison` 按时间正序对比多份试卷，识别已攻克考点与顽固盲点；`GET /api/analytics/study-heatmap` 聚合任务、复习、掌握度快照、打卡、苏格拉底五类事件，返回连续学习天数与五级热力等级。
 - **AI 考前冲刺教练**：`POST /internal/growth-report`（HMAC）有 Key 时调用 qwen-plus 生成结构化冲刺策略，无 Key 时按真实 `conqueredKps / recurringWeakKps / accuracyDelta` 确定性降级；`exam-comparison` 响应自动带 `coachReport`。
 
+### 2026-12 交付增强（Wave 8）
+
+- **短信双因子注册**：手机号 + 短信验证码是必填通道，邮箱可选；发送短信前强制校验图形码，60 秒冷却 + 每日 5 条上限；短信发送支持 `log` / `aliyun`（RPC 签名直连）/ `webhook` 三种实现，测试覆盖注册全流程与频率限制。
+- **快 / 精双档解析**：`POST /api/tasks` 支持 `parseMode=fast|precise`；精档优先 MinerU（版面分析 + 公式转 LaTeX + 表格结构化 + 阅读顺序），MinerU 不可用或失败时自动回退「OCR 引擎链 + VLM 逐题精读」，任一步失败不拖垮整单，详见 [docs/PRECISE_PARSE_MINERU.md](docs/PRECISE_PARSE_MINERU.md)。
+- **可校准预测与 What-if 沙盘**：`GET /api/mastery/prediction` 返回每个知识点的下次答对概率、把握度区间与回测校准误差 ECE；`GET /api/mastery/what-if/{code}` 按先修缺口与传导系数折算补齐后的提升空间，并逐项列出贡献。
+- **移动端工作台适配**：窄屏下侧栏折叠、任务详情与上传流程重排，保留真实登录与离线演示两种入口。
+- **4 个大学工科知识包**：模拟电子技术、数字电子技术、大学物理、程序设计基础（C 语言），合计 173 知识点 / 1,112 张卡片 / 197 条先修边，索引已按 bge 512 维重建并通过检索冒烟。
+
 ---
 
 ## 六、关键接口与工程约定
 
-完整 **54 条路径 / 59 个操作**（含 Wave 7 的 Anki/PDF、成长对比、热力图与 AI 冲刺教练，学科 AI 对话与会话持久化，以及全部内部 HMAC 接口）契约见 [docs/openapi.yaml](docs/openapi.yaml)：
+完整 **58 条路径 / 63 个操作**（含 Wave 7 的 Anki/PDF、成长对比、热力图与 AI 冲刺教练，学科 AI 对话与会话持久化，短信双因子注册、可校准预测 / What-if 以及全部内部 HMAC 接口）契约见 [docs/openapi.yaml](docs/openapi.yaml)：
 
 - **F0 学科配置**：`GET /api/subjects?stage=` 公开返回启用学科（学段、类别、知识点 / 卡片 / 先修边规模与数学公式标记）
 - **F1 认证鉴权**：`/api/auth/{captcha, code/email, register, login, me}`

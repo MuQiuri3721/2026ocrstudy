@@ -16,12 +16,35 @@ MinerU（2.x pipeline 后端）补的正是这三块：
 
 ## 接入方式
 
-- MinerU 装在**独立虚拟环境** `C:\Users\Cypress\2026ocrstudy\mineru2-venv`（torch CPU 版依赖很重，
+- MinerU 装在**独立虚拟环境**（本机示例 `E:\tools\mineru2-venv`；torch CPU 版依赖很重，
   不能污染 ai-service 的 venv）。
 - 主服务通过**子进程**调用它：`ai-service/app/pipelines/mineru_adapter.py`
   把页面图像写成 PNG → `mineru -p <page.png> -o <out> -b pipeline` → 读 `*_middle.json`
   → 转成流程内部的 `OcrBlock`（文字 + 行框 + 置信度），后面切题、检索、归因全部复用。
 - 进程间只传 PNG/JSON，主服务不 import torch。
+
+## 安装（新机器）
+
+PyPI 上 `mineru` 4.x 已变成另一个「个人文档中心」产品，CLI 参数不兼容；必须锁定 2.x，
+本项目在 2.7.6 上完成真实样页验证：
+
+```powershell
+py -3.11 -m venv E:\tools\mineru2-venv
+E:\tools\mineru2-venv\Scripts\python.exe -m pip install "mineru[core]==2.7.6"
+
+# 下载 pipeline 模型（约 1.2 GB，国内走 ModelScope）
+$env:MINERU_MODEL_SOURCE='modelscope'
+E:\tools\mineru2-venv\Scripts\mineru-models-download.exe -s modelscope -m pipeline
+
+# 让主服务找到它（用户级环境变量，重开终端生效）
+[Environment]::SetEnvironmentVariable('MINERU_EXE','E:\tools\mineru2-venv\Scripts\mineru.exe','User')
+```
+
+- 模型下载后会在 `~/mineru.json` 写入 `models-dir`；适配器运行时把 `MODELSCOPE_CACHE` 指到仓库
+  `data/.cache/mineru`（已 gitignore），两处缓存均可用。
+- 实测占用：venv 约 2.0 GB；pipeline 模型与缓存约 3.3 GB；样页 P01 首轮解析约 100 秒（含模型加载），
+  输出 9 个文本块，`provider=mineru`。
+- 关闭：`$env:MINERU_ENABLED='0'`；或 exe 不存在时自动回退「OCR + VLM 精读」。
 
 ### 必须显式指定的环境
 
@@ -68,7 +91,7 @@ orchestrator 里预处理也就地复用），否则每页都要重付一次加�
 
 ```powershell
 $env:MINERU_ENABLED = "0"   # 关掉 MinerU，精档退回 VLM 精读
-$env:MINERU_EXE     = "C:\Users\Cypress\2026ocrstudy\mineru2-venv\Scripts\mineru.exe"
+$env:MINERU_EXE     = "E:\tools\mineru2-venv\Scripts\mineru.exe"   # 换成你的实际安装路径
 $env:MINERU_TIMEOUT_SEC = "600"
 ```
 

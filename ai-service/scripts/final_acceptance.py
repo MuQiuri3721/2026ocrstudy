@@ -49,7 +49,7 @@ def main() -> None:
         check("demo 登录", login.status_code == 200 and bool(token), "username=demo")
 
         subjects = get_data(client, "/api/subjects", headers)
-        check("24 学科配置公开可用", len(subjects) == 24,
+        check("28 学科配置公开可用", len(subjects) == 28,
               f"codes={[item['code'] for item in subjects]}")
 
         chunk = get_data(client, "/api/chunks/MATH_HIGH-1345", headers)

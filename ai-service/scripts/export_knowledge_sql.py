@@ -117,7 +117,7 @@ def knowledge_sql(subjects: list[dict]) -> tuple[str, dict]:
             ]) + ")")
 
     lines = [
-        "-- 知阅启思 全量知识图谱（24 学科包）",
+        "-- 知阅启思 全量知识图谱（按 registry 动态导出全部学科包）",
         "-- 由 ai-service/scripts/export_knowledge_sql.py 自动生成，请勿手工编辑",
         "SET NAMES utf8mb4;",
         "",

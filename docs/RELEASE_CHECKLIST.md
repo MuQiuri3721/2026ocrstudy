@@ -9,7 +9,7 @@
 | 项目 | 命令 | 实测结果 |
 |---|---|---|
 | 后端单元与集成测试 | `mvn -f zhiyue-qisi/backend/pom.xml test` | 103 项，Failures 0，Errors 0；JaCoCo LINE 85.21% / BRANCH 34.84%（门禁 80% / 28%）；BUILD SUCCESS |
-| AI 服务测试 | `cd ai-service; python -m pytest tests/ -q` | 159 passed；pytest-cov 总覆盖率 85.67%（门禁 85%） |
+| AI 服务测试 | `cd ai-service; python -m pytest tests/ -q` | 160 passed；pytest-cov 总覆盖率 85.68%（门禁 85%） |
 | 检索增强与属性测试 | `cd ai-service; python -m pytest -q` | 新增 ONNX 接线/维度守卫 5 项、BM25 混合检索 7 项、Hypothesis 属性测试 5 项，全部通过 |
 | 前端单元测试与生产构建 | `npm test && npm run build`（`frontend/`） | Vitest 7 文件 32/32 passed；`vue-tsc --noEmit && vite build` 0 错误 |
 | 28 学科包知识点 | `python scripts/import_taxonomy.py --all-k12` | 28 包合计 4,500 知识点（K-12 全 11 科 × 学段 + 大学 408 + 2026-12 新增模拟电子 / 数字电子 / 大学物理 / 程序设计） |
@@ -39,8 +39,9 @@
 | Compose 镜像构建 | `docker compose -f deploy/docker-compose.yml build` | 4 个服务镜像（ai-api / ai-worker / backend / frontend）全部构建成功；backend 多阶段镜像使用 Maven 阿里云镜像源 + BuildKit 依赖缓存，约 89s 完成；ai-api 容器内 FAISS/BM25 冒烟通过 |
 | Docker 整栈运行（24 包时点） | fresh volume + `HTTP_PORT=18089` | 7 容器 Up；MySQL/Redis healthy；Celery worker 已连 Redis 并监听 vision/agent；`subject_config` 24 科，DB 4,357 知识点 / 38,998 卡片 / 6,294 先修边（+30/+44/+25 为 demo 演示数据）；12/12 HTTP 验收 PASS（含完整试卷流水线经 Celery 终态 PARTIAL、4 题 4 引用、1 条拒答属引用校验预期）；Windows `7998–8097` 为 Hyper-V 保留段，`8088` 绑定失败，改用 `18089` 通过。当前 registry 已扩至 28 包（4,500/40,066/6,466），seed 已同步，整栈复验待重跑 |
 | 真实模型冒烟 | 一次性容器加载 `ai-service/.env` | qwen-plus 真实调用成功（model=qwen-plus）；RapidOCR 真实图片返回 provider=rapidocr/5 blocks；bge-small-zh-v1.5 ONNX（95.9 MB）随仓库与镜像交付，容器内 `OnnxEmbedder 512`、FAISS 常驻、`vectors (0,512)`、混合检索 Top3 0.86/0.82/0.81 实测通过；Hash 2048 仍为缺模型时的兜底 |
-| PaddleOCR 可选适配器 | 主 venv + PP-OCRv5 mobile | paddleocr 3.8.0 / paddlepaddle 3.3.1 已装入 `ai-service/.venv`（`pip check` 无冲突，faiss/onnxruntime 正常）；样卷 P01 识别 18 blocks、平均置信度 0.985、首轮 12.9s（含建模型），双栏 P02 14 blocks / 7.1s；Windows CPU 关闭 oneDNN 后稳定；Docker 镜像未打包 Paddle，`OCR_PROVIDER=auto/paddleocr` 时自动回退 RapidOCR |
-| 精档解析 MinerU（可选） | 独立 venv + pipeline 模型 | MinerU 2.7.6（PyPI 4.x 为同名不同产品，需锁 2.x）；样卷 P01 真实解析 9 blocks、provider=mineru，首次约 100s（含模型加载），多页走 `parse_many` 单进程批量；未安装或失败时精档自动回退 OCR + VLM 精读 |
+| 真实运行时回归（新增） | 临时脚本拉起 Java demo + FastAPI inline（`OCR_PROVIDER=paddleocr`、`MINERU_ENABLED=1`） | **22/22 PASS**：健康检查、401、28 学科、可校准预测（6 项 / ECE 0.024）、What-if（gain 0.306）、404/400 统一响应、真实样卷上传、快档任务 SUCCEEDED（4 题 / 15 变式）、对话双模式（带引用）、复习评分、短信图形码 OCR + 注册 + 新用户越权 404、非法 parseMode 400、精档 MinerU SUCCEEDED（4 题）。期间发现并修复 Paddle 与 ONNX 同进程 OpenMP 冲突（`app/__init__.py` 入口自动设置 `KMP_DUPLICATE_LIB_OK=TRUE`） |
+| PaddleOCR 可选适配器 | 主 venv + PP-OCRv5 mobile | paddleocr 3.8.0 / paddlepaddle 3.3.1 已装入 `ai-service/.venv`（`pip check` 无冲突，faiss/onnxruntime 正常）；样卷 P01 识别 18 blocks、平均置信度 0.985、首轮 12.9s（含建模型），双栏 P02 14 blocks / 7.1s；Windows CPU 关闭 oneDNN 后稳定；Docker 镜像未打包 Paddle，`OCR_PROVIDER=auto/paddleocr` 时自动回退 RapidOCR；真实整卷任务（快档）已跑通 4 题 / 15 变式 |
+| 精档解析 MinerU（可选） | 独立 venv + pipeline 模型 | MinerU 2.7.6（PyPI 4.x 为同名不同产品，需锁 2.x）；样卷 P01 真实解析 9 blocks、provider=mineru，首次约 100s（含模型加载），多页走 `parse_many` 单进程批量；真实任务（精档）status=SUCCEEDED、4 题；未安装或失败时精档自动回退 OCR + VLM 精读 |
 | OpenAPI 契约 | YAML 解析统计 | 58 条路径 / 63 个操作 / 33 个 Schema（补齐短信验证码、可校准预测、What-if 与 `parseMode`） |
 | 许可证归档 | `python scripts/collect_licenses.py` | 19 个组件（新增 sqlite-jdbc、ZXing Core，均 Apache-2.0），`docs/licenses/` 含 INDEX 与许可证文本 |
 
@@ -101,4 +102,4 @@
 
 ## 七、封版结论
 
-后端 103 项、AI 服务 159 项，合计 **262 项本次实测全绿**；前端 32 项本机复跑全绿；物理与 408 跨进程 Inline HMAC 闭环各 **16/16 PASS**，Celery 队列闭环 14/14 PASS，全栈实时浏览器 E2E 已通过。Wave 6 的个人画像、Obsidian 双向同步、多轮苏格拉底、AI 变式真批改与自适应组卷均已纳入自动化回归，学科 AI 对话双模式、服务端会话持久化与引用闭合纳入最终验收，PaddleOCR（PP-OCRv5）与 MinerU 2.7.6 可选精档均完成真实样卷/样页冒烟，28 学科分片知识库、16 表租户隔离、零硬编码密钥与零告警卫生审计均已核验，具备整栈演示条件。
+后端 103 项、AI 服务 160 项，合计 **263 项本次实测全绿**；前端 32 项本机复跑全绿；物理与 408 跨进程 Inline HMAC 闭环各 **16/16 PASS**，Celery 队列闭环 14/14 PASS，真实运行时回归 22/22 PASS，全栈实时浏览器 E2E 已通过。Wave 6 的个人画像、Obsidian 双向同步、多轮苏格拉底、AI 变式真批改与自适应组卷均已纳入自动化回归，学科 AI 对话双模式、服务端会话持久化与引用闭合纳入最终验收，PaddleOCR（PP-OCRv5）与 MinerU 2.7.6 可选精档均完成真实样卷/样页冒烟，28 学科分片知识库、16 表租户隔离、零硬编码密钥与零告警卫生审计均已核验，具备整栈演示条件。

@@ -2,7 +2,7 @@
 
 > 面向软件创新大赛专家评委的 24 个深度问答。
 > 数据截止：2026-12-12 13:15（所有数字均来自本仓库脚本实跑，可复现）。
-> 当前自动化基线：后端 103 项、AI 服务 159 项，合计 262 项测试全绿；覆盖率门禁 Java LINE 85.21% / BRANCH 34.84%、AI 85.67%；OpenAPI 58 条路径 / 63 个操作。
+> 当前自动化基线：后端 103 项、AI 服务 160 项，合计 263 项测试全绿；覆盖率门禁 Java LINE 85.21% / BRANCH 34.84%、AI 85.68%；OpenAPI 58 条路径 / 63 个操作。
 > 平台定位：全学段·多学科通用课程文档智能研学平台（内置小学 / 初中 / 高中 / 大学 28 个学科包，4,500 知识点，演示库与知识图谱全量入库）。
 
 ## Q1. 为什么采用 Java SpringBoot + Python FastAPI 跨进程 HTTP + HMAC，而不是同进程或 JNI？
@@ -141,7 +141,7 @@
 
 - 许可证：`python ai-service/scripts/collect_licenses.py` 归档 17 个组件到 `docs/licenses/`；`INDEX.md` 逐项登记版本与协议；明确未引入 GPL-3.0 / AGPL-3.0。
 - 卫生：`python ai-service/scripts/audit_hygiene.py` 当前扫描 243 个文件，待办标记 0、修复标记 0、硬编码密钥 0；敏感配置全部走环境变量，`.env.example` 只有占位符。
-- 回归：`mvn -f zhiyue-qisi/backend/pom.xml test` 103 项全绿，JaCoCo LINE 85.21% / BRANCH 34.84% 通过 80% / 28% 门禁；`cd ai-service; python -m pytest -q` 159 项全绿，pytest-cov 85.67% 通过 85% 门禁；合计 245 项，无失败。
+- 回归：`mvn -f zhiyue-qisi/backend/pom.xml test` 103 项全绿，JaCoCo LINE 85.21% / BRANCH 34.84% 通过 80% / 28% 门禁；`cd ai-service; python -m pytest -q` 160 项全绿，pytest-cov 85.68% 通过 85% 门禁；合计 263 项，无失败。
 - 跨进程：物理与 408 的 Inline HMAC 闭环各 16/16 PASS，报告见 `docs/E2E_CROSS_SERVICE_REPORT.md`。
 - 部署：`docker compose -f deploy/docker-compose.yml config --quiet` 与 lite 版均通过；4 个镜像构建成功、7 容器整栈实测通过，AI 容器内 OnnxEmbedder 512 + FAISS 冒烟通过；前端由总指挥独立验收，不在本白皮书范围。
 
@@ -235,4 +235,4 @@
 - 真实 LLM 使用 JSON 模式与容错解析；提示词要求引用试卷数、正确率变化、已攻克考点名与掌握度、盲点错误次数，而不是泛泛鼓励。
 - 离线 `deterministic_rule` 会引用真实数据：如「3 份试卷正确率 0.0% → 50.0%，已攻克 2 个考点」「函数 40% → 78%（+38%）」「概率累计错 2 次」；并根据 `avgMasteryDelta` 给出提分区间与考前动作清单。
 - Java 侧 `AiClient.growthReport` 调用内部接口，`GrowthAnalyticsService` 在 `exam-comparison` 响应注入 `coachReport`；AI 不可用时 Java 本地确定性策略无缝接管，不影响接口可用性。
-- 测试证据：`test_growth_coach.py` 6/6（401、缺 exams 400、离线多情形、空历史、MockTransport、坏 JSON）；`GrowthAnalyticsControllerTest` 覆盖 AI 命中与降级两条路径；AI **159 项 / 85.67%**、后端 **103 项 / 85.21% 与 34.84%**，OpenAPI **58 路径 / 63 操作**。
+- 测试证据：`test_growth_coach.py` 6/6（401、缺 exams 400、离线多情形、空历史、MockTransport、坏 JSON）；`GrowthAnalyticsControllerTest` 覆盖 AI 命中与降级两条路径；AI **160 项 / 85.68%**、后端 **103 项 / 85.21% 与 34.84%**，OpenAPI **58 路径 / 63 操作**。

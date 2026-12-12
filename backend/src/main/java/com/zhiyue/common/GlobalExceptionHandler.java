@@ -45,7 +45,10 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiResponse<Void>> handleValidation(MethodArgumentNotValidException ex) {
         String message = ex.getBindingResult().getFieldErrors().stream()
                 .findFirst()
-                .map(err -> err.getField() + " " + err.getDefaultMessage())
+                .map(err -> {
+                    String detail = err.getDefaultMessage() == null ? "参数不合法" : err.getDefaultMessage();
+                    return detail.startsWith(err.getField()) ? detail : err.getField() + " " + detail;
+                })
                 .orElse("参数校验失败");
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                 .body(ApiResponse.fail(400, message));

@@ -82,6 +82,8 @@ python -m venv .venv
 # 未安装时 OCR_PROVIDER=paddleocr 会自动回退 RapidOCR；Docker 镜像默认不含 Paddle，容器内仍走 RapidOCR
 # 模型缓存默认落在 C:\Users\<用户>\.paddlex（约 230 MB），可用 PADDLE_PDX_CACHE_HOME 指到其他盘
 # Windows CPU 默认使用 mobile 双模型并关闭 oneDNN（PADDLEOCR_ENABLE_MKLDNN=false）
+# Paddle 与 ONNX 各自链接不同 OpenMP 运行时，服务入口已自动设置 KMP_DUPLICATE_LIB_OK=TRUE，
+# 避免「PaddleOCR + bge ONNX 检索」同进程加载时触发 OMP Error #15 崩溃
 .\.venv\Scripts\python.exe -m pip install -r requirements-ocr-paddle.txt
 
 # 方式 2A：单进程 Inline 模式（零 Redis，推荐本地真卷实测）
@@ -211,7 +213,7 @@ docker compose -f docker-compose.lite.yml config --quiet
 - **多学科跨进程闭环**：`physics_high` 与 `cs_408` 真实拉起 Java + Python，16/16 步 PASS；题目知识点与引用 chunk_code 全部归属对应学科分片，Markdown 导出 5,060 / 4,673 字节。
 - **安全与性能压测**：MyBatis-Plus 16 表 `user_id` 白名单隔离跨用户越权全部返回 `404`；伪装 `.exe` 改后缀 `.jpg` 文件 100% 拦截；5 线程并发创建严格幂等；并发读接口实测 `P50 11 ms` / `P95 19–24 ms`。
 - **最终全链路验收**：`scripts/final_acceptance.py` 真实拉起 Java demo + FastAPI，**28/28 项 PASS**（28 学科配置、全量卡片回跳、知识点与先修图、画像、打卡、星图、Vault 同步、批注回流、多轮苏格拉底、学科对话双模式与引用闭合、真批改、自适应组卷、完整试卷流水线、Anki `.apkg`、PDF 复习卷、多卷成长对比、90 天热力图、AI 冲刺教练），报告见 [docs/FINAL_ACCEPTANCE_REPORT.md](docs/FINAL_ACCEPTANCE_REPORT.md)；浏览器真实登录 E2E（demo 账号 + H2/8080 + Vite/5173）实测通过：多学科知识包、`/task/4` 引用抽屉回跳知识卡、`/profile` 五维画像与 Obsidian 均正常。
-- **测试基线**：后端 103 项、AI 服务 159 项，合计 **262 项全绿**；覆盖率门禁 Java JaCoCo **LINE 85.21% / BRANCH 34.84%**、AI pytest-cov **85.67%** 全部达标；代码卫生审计 **296 个文件**，待办标记、修复标记、硬编码密钥均为 0。
+- **测试基线**：后端 103 项、AI 服务 160 项，合计 **263 项全绿**；覆盖率门禁 Java JaCoCo **LINE 85.21% / BRANCH 34.84%**、AI pytest-cov **85.68%** 全部达标；代码卫生审计 **296 个文件**，待办标记、修复标记、硬编码密钥均为 0。
 - **Docker 整栈（24 包时点实测）**：12/12 HTTP 验收 PASS（24 科、卡片回跳、五维画像、`qwen-plus` 学科对话、Anki/PDF/热力图/成长对比，以及 MySQL + Redis + Celery + 真实模型的完整试卷流水线，终态 PARTIAL + 4 题 4 引用，1 条拒答属三层引用校验预期）。此后 registry 已扩展至 28 包（4,500 知识点 / 40,066 卡片 / 6,466 先修边，`deploy/seed_demo.sql` 与 `seed_knowledge_full.sql` 已同步），新增 4 包索引已在宿主机重建并通过检索冒烟，Docker 全栈复验待重跑。Windows 的 `7998–8097` 被 Hyper-V 保留，`HTTP_PORT=8088` 会绑定失败，实测改用 `18089` 通过。
 - **真实公开试卷评测**：`data/samples/real/` 收入 3 份公开高考数学真题 PDF（CC BY 4.0，含署名说明），经 Docker 全栈跑通上传 → 脱敏 → OCR → 归因 → 引用落库，3 份全部 `SUCCEEDED`、每份 2 题 2 条带引用归因，耗时 27.4–45.6s，报告见 [docs/REAL_PAPER_EVAL.md](docs/REAL_PAPER_EVAL.md)。
 

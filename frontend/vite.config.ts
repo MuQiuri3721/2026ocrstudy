@@ -22,6 +22,16 @@ export default defineConfig({
       }
     }
   },
+  // 生产构建本地预览（npm run preview）同样需要把 /api 转发到后端
+  preview: {
+    port: 5173,
+    proxy: {
+      '/api': {
+        target: 'http://127.0.0.1:8080',
+        changeOrigin: true
+      }
+    }
+  },
   build: {
     emptyOutDir: true,
     rollupOptions: {

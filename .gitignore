@@ -10,6 +10,7 @@ __pycache__/
 .coverage
 .hypothesis/
 .demo_pids.json
+.prod_pids.json
 
 # 环境变量与密钥
 .env

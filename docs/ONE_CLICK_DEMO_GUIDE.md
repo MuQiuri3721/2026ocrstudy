@@ -2,6 +2,8 @@
 
 > 本指南用于在答辩现场、个人电脑体验或录制竞赛演示视频时，以最快速度拉起「知阅启思」全栈实时后端环境（零 MySQL/Redis 依赖，使用内置 H2 内存演示库 + 完整多学科种子数据）。
 
+> 本指南使用 **H2 内存演示库**（进程停止数据重置），适合答辩 / 录屏。需要 MySQL 持久化的生产模式请改用 `.\start_prod.ps1`（MySQL + Redis + Celery + 前端生产构建，详见 README「本地生产模式」一节）。
+
 ## 一、最快启动方式（Windows PowerShell 一键脚本）
 
 在仓库根目录 `E:\kaifa\软件创新大赛\zhiyue-qisi` 打开 PowerShell，运行：

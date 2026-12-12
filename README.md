@@ -128,6 +128,22 @@ $env:REDIS_HOST='localhost'
 
 健康检查：`GET http://localhost:8000/health`
 
+### 2B. 本地生产模式（MySQL + Redis + Celery，不使用 Docker）
+
+前提：本机 MySQL 8（3306）与 Redis（6379）服务已启动，根目录 `.env` 已配置 `MYSQL_* / REDIS_* / JWT_SECRET / INTERNAL_SIGN_SECRET`。
+
+```powershell
+cd zhiyue-qisi
+.\start_prod.ps1              # 自动构建后端 JAR 与前端 dist，再启动 4 个进程
+.\start_prod.ps1 -NoBrowser   # 不自动打开浏览器
+.\start_prod.ps1 -Stop        # 停止全部进程
+```
+
+- 启动内容：FastAPI（生产队列模式）、Celery worker（vision / agent 双队列，Windows 使用 `--pool=solo`）、SpringBoot（MySQL + Redis）、前端 `vite preview`（5173，自带 `/api` 代理）
+- 日志：`.cache/prod/`（backend / ai-api / celery / frontend）
+- 首次部署需先建库并导入 `deploy/init.sql` + `seed_demo.sql` + `seed_knowledge_full.sql`，业务账号使用 `.env` 中的 `MYSQL_USER`（仅授权 `zhiyue_qisi` 库）
+- 与 Docker 版的差异：不包含 Nginx / HTTPS / 容器自启，进程守护需自行配置 Windows 计划任务
+
 ### 3. 生产数据库初始化与 Docker Compose 部署
 
 ```powershell

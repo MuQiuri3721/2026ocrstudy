@@ -64,7 +64,13 @@ class MineruAdapter:
     # -- 对外接口 -------------------------------------------------------
     def parse(self, image_path: str) -> OcrResult:
         path = Path(image_path)
-        return self._parse_files([path], page_no=1)[0]
+        workdir = self._workdir()
+        target = workdir / path.name
+        shutil.copyfile(path, target)
+        try:
+            return self._run(workdir, [target])[0]
+        finally:
+            shutil.rmtree(workdir, ignore_errors=True)
 
     def parse_image(self, image: np.ndarray, page_no: int = 1) -> OcrResult:
         """接收内存中的页面图像（预处理后），落盘后交给 MinerU。"""

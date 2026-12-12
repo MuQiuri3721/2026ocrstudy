@@ -58,3 +58,26 @@ def test_available_reflects_exe_presence(tmp_path: Path) -> None:
     exe = tmp_path / "mineru.exe"
     exe.write_bytes(b"stub")
     assert MineruAdapter(exe=exe, cache_dir=tmp_path).available() is True
+
+
+def test_parse_copies_image_into_workdir_and_runs(tmp_path: Path, monkeypatch) -> None:
+    source = tmp_path / "sample.png"
+    source.write_bytes(b"fake-image")
+    adapter = MineruAdapter(exe=tmp_path / "mineru.exe", cache_dir=tmp_path / "cache")
+    captured: dict[str, Path] = {}
+
+    def fake_run(workdir: Path, targets: list[Path]):
+        captured["target"] = targets[0]
+        assert targets[0].exists()
+        middle = workdir / f"{targets[0].stem}_middle.json"
+        middle.write_text(json.dumps(MIDDLE, ensure_ascii=False), encoding="utf-8")
+        return [adapter._to_result(middle)]
+
+    monkeypatch.setattr(adapter, "_run", fake_run)
+    result = adapter.parse(str(source))
+
+    assert result.provider == "mineru"
+    assert result.blocks[0].text == "1.已知函数"
+    # 复制进工作目录后再交给 MinerU，不直接操作原文件
+    assert captured["target"].parent != source.parent
+    assert not captured["target"].parent.exists()

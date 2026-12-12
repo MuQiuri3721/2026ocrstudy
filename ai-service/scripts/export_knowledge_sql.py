@@ -22,7 +22,7 @@ STAGE_CODE = {
 }
 STAGE_CN = {"primary": "小学", "junior": "初中", "high": "高中", "university": "大学"}
 BATCH = 500
-UNIVERSITY_SUBJECTS = {"cs_408", "digital_circuit", "analog_circuit", "college_physics", "programming", "college_math"}
+UNIVERSITY_SUBJECTS = {"cs_408", "digital_circuit", "analog_circuit", "college_physics", "programming", "college_math", "linear_algebra"}
 UNIVERSITY_LICENSE = "自建原创（依据公开教学大纲整理，未摘录教材原文）"
 
 

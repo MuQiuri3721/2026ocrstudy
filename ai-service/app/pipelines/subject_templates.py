@@ -1,4 +1,4 @@
-"""各学科离线演示题目模板（mock OCR 模式使用）。"""
+﻿"""各学科离线演示题目模板（mock OCR 模式使用）。"""
 from __future__ import annotations
 
 import json
@@ -72,6 +72,8 @@ SUBJECT_LABELS = {
     "digital_circuit": "数字电子技术",
     "analog_circuit": "模拟电子技术",
     "college_physics": "大学物理",
+    "college_math": "高等数学",
+    "linear_algebra": "线性代数",
 }
 
 DEMO_BBOXES = (

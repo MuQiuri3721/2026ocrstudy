@@ -1029,4 +1029,14 @@ onBeforeUnmount(() => {
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 768px) {
+  .matrix-table {
+    min-width: 540px;
+  }
+  .matrix-table th,
+  .matrix-table td {
+    white-space: nowrap;
+  }
+}
 </style>

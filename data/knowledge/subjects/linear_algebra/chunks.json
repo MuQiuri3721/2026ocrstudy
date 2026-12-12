@@ -1,0 +1,944 @@
+[
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0001",
+    "kp_code": "LINEAR_ALGEBRA-DET-001",
+    "type": "definition",
+    "content": "【定义】行列式的定义与性质：n 阶行列式是 n! 项的代数和，每项取自不同行不同列元素的乘积并带符号；转置不变、互换两行变号、某行乘 k 则行列式乘 k、两行成比例则为 0。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0002",
+    "kp_code": "LINEAR_ALGEBRA-DET-001",
+    "type": "criteria",
+    "content": "【考核要点】行列式的定义与性质：能用性质把行列式化为上三角再求值。；能判断两行互换、倍加等操作对值的影响。；能用「某行元素全为 0 或两行相同」直接判定行列式为 0。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0003",
+    "kp_code": "LINEAR_ALGEBRA-DET-001",
+    "type": "method",
+    "content": "【解题步骤】行列式的定义与性质：第1步 能用性质把行列式化为上三角再求值。；第2步 能判断两行互换、倍加等操作对值的影响。；第3步 能用「某行元素全为 0 或两行相同」直接判定行列式为 0。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0004",
+    "kp_code": "LINEAR_ALGEBRA-DET-001",
+    "type": "example",
+    "content": "【例题】若 3 阶行列式 |A|=2，则 |2A| 等于多少？\n【参考答案】每行提出因子 2，共提出 2^3=8，故 |2A|=8×2=16。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0005",
+    "kp_code": "LINEAR_ALGEBRA-DET-001",
+    "type": "pitfall",
+    "content": "【易错根因】行列式的定义与性质：常见错误是把 |kA| 直接写成 k|A|，忽略 n 阶要提 k^n。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0006",
+    "kp_code": "LINEAR_ALGEBRA-DET-001",
+    "type": "context",
+    "content": "【知识定位】行列式的定义与性质属于「行列式」模块，是本课程的知识链起点。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0007",
+    "kp_code": "LINEAR_ALGEBRA-DET-002",
+    "type": "definition",
+    "content": "【定义】按行（列）展开：行列式等于某一行元素与其代数余子式乘积之和；代数余子式 A_ij=(-1)^(i+j)M_ij。含大量零的行列式优先按该行展开。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0008",
+    "kp_code": "LINEAR_ALGEBRA-DET-002",
+    "type": "formula",
+    "content": "【关键关系】按行（列）展开：代数余子式 A_ij=(-1)^(i+j)M_ij"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0009",
+    "kp_code": "LINEAR_ALGEBRA-DET-002",
+    "type": "criteria",
+    "content": "【考核要点】按行（列）展开：能求指定元素的余子式与代数余子式。；能选择零最多的行展开简化计算。；能用「异行元素乘代数余子式之和为 0」构造技巧题。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0010",
+    "kp_code": "LINEAR_ALGEBRA-DET-002",
+    "type": "method",
+    "content": "【解题步骤】按行（列）展开：第1步 能求指定元素的余子式与代数余子式。；第2步 能选择零最多的行展开简化计算。；第3步 能用「异行元素乘代数余子式之和为 0」构造技巧题。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0011",
+    "kp_code": "LINEAR_ALGEBRA-DET-002",
+    "type": "example",
+    "content": "【例题】3 阶行列式中 A_23 与 M_23 的关系是什么？\n【参考答案】A_23=(-1)^(2+3)M_23=-M_23。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0012",
+    "kp_code": "LINEAR_ALGEBRA-DET-002",
+    "type": "pitfall",
+    "content": "【易错根因】按行（列）展开：常见错误是忘记代数余子式的符号因子 (-1)^(i+j)。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0013",
+    "kp_code": "LINEAR_ALGEBRA-DET-002",
+    "type": "context",
+    "content": "【知识定位】按行（列）展开属于「行列式」模块，学习前应先掌握：行列式的定义与性质。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0014",
+    "kp_code": "LINEAR_ALGEBRA-DET-003",
+    "type": "definition",
+    "content": "【定义】特殊行列式：上（下）三角行列式等于主对角线元素之积；范德蒙德行列式 Π(x_j-x_i)（j>i）；分块三角行列式等于对角块行列式之积。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0015",
+    "kp_code": "LINEAR_ALGEBRA-DET-003",
+    "type": "criteria",
+    "content": "【考核要点】特殊行列式：能识别三角与分块三角结构直接写值。；能写出范德蒙德行列式的展开式。；能用加边法或递推法处理三对角行列式。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0016",
+    "kp_code": "LINEAR_ALGEBRA-DET-003",
+    "type": "method",
+    "content": "【解题步骤】特殊行列式：第1步 能识别三角与分块三角结构直接写值。；第2步 能写出范德蒙德行列式的展开式。；第3步 能用加边法或递推法处理三对角行列式。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0017",
+    "kp_code": "LINEAR_ALGEBRA-DET-003",
+    "type": "example",
+    "content": "【例题】范德蒙德行列式在 x1=x2 时值为多少？\n【参考答案】有一对相等则存在因子 x_j-x_i=0，行列式为 0。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0018",
+    "kp_code": "LINEAR_ALGEBRA-DET-003",
+    "type": "pitfall",
+    "content": "【易错根因】特殊行列式：常见错误是范德蒙德行列式符号写反（应为 x_j-x_i，j>i）。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0019",
+    "kp_code": "LINEAR_ALGEBRA-DET-003",
+    "type": "context",
+    "content": "【知识定位】特殊行列式属于「行列式」模块，学习前应先掌握：行列式的定义与性质、按行（列）展开。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0020",
+    "kp_code": "LINEAR_ALGEBRA-MAT-004",
+    "type": "definition",
+    "content": "【定义】矩阵的运算：矩阵加法逐元素进行；乘法要求前列数等于后行数，且不满足交换律；(AB)^T=B^T A^T，(AB)^-1=B^-1 A^-1（可逆时）。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0021",
+    "kp_code": "LINEAR_ALGEBRA-MAT-004",
+    "type": "formula",
+    "content": "【关键关系】矩阵的运算：(AB)^T=B^T A^T，(AB)^-1=B^-1 A^-1（可逆时）"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0022",
+    "kp_code": "LINEAR_ALGEBRA-MAT-004",
+    "type": "criteria",
+    "content": "【考核要点】矩阵的运算：能判断两个矩阵能否相乘并计算结果形状。；能利用转置与逆的穿脱原则化简表达式。；能举反例说明 AB≠BA。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0023",
+    "kp_code": "LINEAR_ALGEBRA-MAT-004",
+    "type": "method",
+    "content": "【解题步骤】矩阵的运算：第1步 能判断两个矩阵能否相乘并计算结果形状。；第2步 能利用转置与逆的穿脱原则化简表达式。；第3步 能举反例说明 AB≠BA。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0024",
+    "kp_code": "LINEAR_ALGEBRA-MAT-004",
+    "type": "example",
+    "content": "【例题】若 A 为 2×3 矩阵、B 为 3×4 矩阵，则 AB 与 BA 分别是什么形状？\n【参考答案】AB 为 2×4；BA 不存在（4≠2）。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0025",
+    "kp_code": "LINEAR_ALGEBRA-MAT-004",
+    "type": "pitfall",
+    "content": "【易错根因】矩阵的运算：常见错误是以为矩阵乘法可交换，或把 (AB)^T 写成 A^T B^T。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0026",
+    "kp_code": "LINEAR_ALGEBRA-MAT-004",
+    "type": "context",
+    "content": "【知识定位】矩阵的运算属于「矩阵」模块，是本课程的知识链起点。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0027",
+    "kp_code": "LINEAR_ALGEBRA-MAT-005",
+    "type": "definition",
+    "content": "【定义】逆矩阵：A 可逆的充要条件是 |A|≠0；A^-1=A*/|A|，也可用初等行变换 [A|E]→[E|A^-1] 求解。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0028",
+    "kp_code": "LINEAR_ALGEBRA-MAT-005",
+    "type": "formula",
+    "content": "【关键关系】逆矩阵：A^-1=A*/|A|，也可用初等行变换 [A|E]→[E|A^-1] 求解"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0029",
+    "kp_code": "LINEAR_ALGEBRA-MAT-005",
+    "type": "criteria",
+    "content": "【考核要点】逆矩阵：能用伴随矩阵公式求 2、3 阶逆矩阵。；能用行变换求逆。；能由 AB=E 直接断定 B=A^-1。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0030",
+    "kp_code": "LINEAR_ALGEBRA-MAT-005",
+    "type": "method",
+    "content": "【解题步骤】逆矩阵：第1步 能用伴随矩阵公式求 2、3 阶逆矩阵。；第2步 能用行变换求逆。；第3步 能由 AB=E 直接断定 B=A^-1。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0031",
+    "kp_code": "LINEAR_ALGEBRA-MAT-005",
+    "type": "example",
+    "content": "【例题】求二阶矩阵 [[a,b],[c,d]] 的逆。\n【参考答案】|A|=ad-bc，A^-1=1/(ad-bc)·[[d,-b],[-c,a]]。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0032",
+    "kp_code": "LINEAR_ALGEBRA-MAT-005",
+    "type": "pitfall",
+    "content": "【易错根因】逆矩阵：常见错误是求逆时忘记除以行列式，或伴随矩阵元素位置没有转置。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0033",
+    "kp_code": "LINEAR_ALGEBRA-MAT-005",
+    "type": "context",
+    "content": "【知识定位】逆矩阵属于「矩阵」模块，学习前应先掌握：矩阵的运算。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0034",
+    "kp_code": "LINEAR_ALGEBRA-MAT-006",
+    "type": "definition",
+    "content": "【定义】矩阵方程：AX=B 且 A 可逆时 X=A^-1 B；XA=B 时 X=B A^-1；AXB=C 时 X=A^-1 C B^-1，注意左右乘顺序。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0035",
+    "kp_code": "LINEAR_ALGEBRA-MAT-006",
+    "type": "formula",
+    "content": "【关键关系】矩阵方程：AX=B 且 A 可逆时 X=A^-1 B"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0036",
+    "kp_code": "LINEAR_ALGEBRA-MAT-006",
+    "type": "criteria",
+    "content": "【考核要点】矩阵方程：能识别矩阵方程的类型并选择左乘或右乘逆。；能用行变换法求解 AX=B 避免显式求逆。；能说明 A 不可逆时方程可能无解或有无穷多解。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0037",
+    "kp_code": "LINEAR_ALGEBRA-MAT-006",
+    "type": "method",
+    "content": "【解题步骤】矩阵方程：第1步 能识别矩阵方程的类型并选择左乘或右乘逆。；第2步 能用行变换法求解 AX=B 避免显式求逆。；第3步 能说明 A 不可逆时方程可能无解或有无穷多解。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0038",
+    "kp_code": "LINEAR_ALGEBRA-MAT-006",
+    "type": "example",
+    "content": "【例题】解矩阵方程 AX=B，其中 A=[[1,2],[0,1]]，B=[[3],[1]]。\n【参考答案】A^-1=[[1,-2],[0,1]]，X=A^-1 B=[[1],[1]]。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0039",
+    "kp_code": "LINEAR_ALGEBRA-MAT-006",
+    "type": "pitfall",
+    "content": "【易错根因】矩阵方程：常见错误是解 XA=B 时左乘 A^-1，方向搞反。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0040",
+    "kp_code": "LINEAR_ALGEBRA-MAT-006",
+    "type": "context",
+    "content": "【知识定位】矩阵方程属于「矩阵」模块，学习前应先掌握：逆矩阵。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0041",
+    "kp_code": "LINEAR_ALGEBRA-MAT-007",
+    "type": "definition",
+    "content": "【定义】分块矩阵：分块矩阵按块运算，乘法要求块的行列划分相容；分块对角矩阵的逆为各块逆的对角排列，分块三角矩阵行列式等于对角块行列式之积。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0042",
+    "kp_code": "LINEAR_ALGEBRA-MAT-007",
+    "type": "criteria",
+    "content": "【考核要点】分块矩阵：能对分块对角矩阵直接写出逆。；能利用分块技巧简化高阶矩阵运算。；能判断分块乘法是否合法。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0043",
+    "kp_code": "LINEAR_ALGEBRA-MAT-007",
+    "type": "method",
+    "content": "【解题步骤】分块矩阵：第1步 能对分块对角矩阵直接写出逆。；第2步 能利用分块技巧简化高阶矩阵运算。；第3步 能判断分块乘法是否合法。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0044",
+    "kp_code": "LINEAR_ALGEBRA-MAT-007",
+    "type": "example",
+    "content": "【例题】分块对角矩阵 diag(A,B) 可逆的条件是什么？\n【参考答案】A 与 B 均可逆，此时逆为 diag(A^-1,B^-1)。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0045",
+    "kp_code": "LINEAR_ALGEBRA-MAT-007",
+    "type": "pitfall",
+    "content": "【易错根因】分块矩阵：常见错误是忽略分块乘法要求内维匹配。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0046",
+    "kp_code": "LINEAR_ALGEBRA-MAT-007",
+    "type": "context",
+    "content": "【知识定位】分块矩阵属于「矩阵」模块，学习前应先掌握：矩阵的运算。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0047",
+    "kp_code": "LINEAR_ALGEBRA-MAT-008",
+    "type": "definition",
+    "content": "【定义】初等变换与矩阵的秩：初等行变换不改变秩；秩等于行阶梯形中非零行的个数，也等于最高阶非零子式的阶数。r(AB)≤min(r(A),r(B))。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0048",
+    "kp_code": "LINEAR_ALGEBRA-MAT-008",
+    "type": "formula",
+    "content": "【关键关系】初等变换与矩阵的秩：r(AB)≤min(r(A),r(B))"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0049",
+    "kp_code": "LINEAR_ALGEBRA-MAT-008",
+    "type": "criteria",
+    "content": "【考核要点】初等变换与矩阵的秩：能用行变换把矩阵化为行阶梯形并读出秩。；能判断向量组线性相关性（秩与个数比较）。；能用秩的不等式估计乘积的秩。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0050",
+    "kp_code": "LINEAR_ALGEBRA-MAT-008",
+    "type": "method",
+    "content": "【解题步骤】初等变换与矩阵的秩：第1步 能用行变换把矩阵化为行阶梯形并读出秩。；第2步 能判断向量组线性相关性（秩与个数比较）。；第3步 能用秩的不等式估计乘积的秩。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0051",
+    "kp_code": "LINEAR_ALGEBRA-MAT-008",
+    "type": "example",
+    "content": "【例题】3×4 矩阵的行阶梯形有 2 个非零行，其秩是多少？\n【参考答案】秩为 2，且对应齐次方程组有 4-2=2 个自由变量。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0052",
+    "kp_code": "LINEAR_ALGEBRA-MAT-008",
+    "type": "pitfall",
+    "content": "【易错根因】初等变换与矩阵的秩：常见错误是把矩阵的行数与秩混为一谈。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0053",
+    "kp_code": "LINEAR_ALGEBRA-MAT-008",
+    "type": "context",
+    "content": "【知识定位】初等变换与矩阵的秩属于「矩阵」模块，学习前应先掌握：矩阵的运算。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0054",
+    "kp_code": "LINEAR_ALGEBRA-MAT-009",
+    "type": "definition",
+    "content": "【定义】伴随矩阵：A* 由代数余子式转置构成，满足 A A*=A* A=|A|E；|A*|=|A|^(n-1)；r(A*)=n（r(A)=n）、1（r(A)=n-1）、0（r(A)<n-1）。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0055",
+    "kp_code": "LINEAR_ALGEBRA-MAT-009",
+    "type": "formula",
+    "content": "【关键关系】伴随矩阵：A* 由代数余子式转置构成，满足 A A*=A* A=|A|E"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0056",
+    "kp_code": "LINEAR_ALGEBRA-MAT-009",
+    "type": "criteria",
+    "content": "【考核要点】伴随矩阵：能写出 2、3 阶矩阵的伴随矩阵。；能由 |A| 求 |A*|。；能由 r(A) 判断 r(A*)。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0057",
+    "kp_code": "LINEAR_ALGEBRA-MAT-009",
+    "type": "method",
+    "content": "【解题步骤】伴随矩阵：第1步 能写出 2、3 阶矩阵的伴随矩阵。；第2步 能由 |A| 求 |A*|。；第3步 能由 r(A) 判断 r(A*)。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0058",
+    "kp_code": "LINEAR_ALGEBRA-MAT-009",
+    "type": "example",
+    "content": "【例题】若 3 阶矩阵 |A|=3，则 |A*| 是多少？\n【参考答案】|A*|=|A|^(3-1)=9。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0059",
+    "kp_code": "LINEAR_ALGEBRA-MAT-009",
+    "type": "pitfall",
+    "content": "【易错根因】伴随矩阵：常见错误是伴随矩阵忘记转置，或把 |A*| 写成 |A|。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0060",
+    "kp_code": "LINEAR_ALGEBRA-MAT-009",
+    "type": "context",
+    "content": "【知识定位】伴随矩阵属于「矩阵」模块，学习前应先掌握：按行（列）展开、逆矩阵。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0061",
+    "kp_code": "LINEAR_ALGEBRA-VEC-010",
+    "type": "definition",
+    "content": "【定义】向量组的线性相关性：向量组 α1..αs 线性相关指存在不全为 0 的系数使 Σk_iα_i=0；等价于以它们为列的矩阵秩小于 s。含零向量的组必相关。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0062",
+    "kp_code": "LINEAR_ALGEBRA-VEC-010",
+    "type": "formula",
+    "content": "【关键关系】向量组的线性相关性：向量组 α1..αs 线性相关指存在不全为 0 的系数使 Σk_iα_i=0"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0063",
+    "kp_code": "LINEAR_ALGEBRA-VEC-010",
+    "type": "criteria",
+    "content": "【考核要点】向量组的线性相关性：能用秩判断向量组是否线性相关。；能判断部分组相关是否推出整体相关。；能说明 s>n 时 n 维向量必线性相关。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0064",
+    "kp_code": "LINEAR_ALGEBRA-VEC-010",
+    "type": "method",
+    "content": "【解题步骤】向量组的线性相关性：第1步 能用秩判断向量组是否线性相关。；第2步 能判断部分组相关是否推出整体相关。；第3步 能说明 s>n 时 n 维向量必线性相关。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0065",
+    "kp_code": "LINEAR_ALGEBRA-VEC-010",
+    "type": "example",
+    "content": "【例题】3 个 2 维向量是否一定线性相关？\n【参考答案】是。3 个向量张成的秩最多为 2，小于向量个数 3，故线性相关。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0066",
+    "kp_code": "LINEAR_ALGEBRA-VEC-010",
+    "type": "pitfall",
+    "content": "【易错根因】向量组的线性相关性：常见错误是认为「向量个数多就一定相关」只在维数不足时成立。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0067",
+    "kp_code": "LINEAR_ALGEBRA-VEC-010",
+    "type": "context",
+    "content": "【知识定位】向量组的线性相关性属于「向量组」模块，学习前应先掌握：初等变换与矩阵的秩。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0068",
+    "kp_code": "LINEAR_ALGEBRA-VEC-011",
+    "type": "definition",
+    "content": "【定义】极大无关组与秩：向量组的极大线性无关组所含向量个数称为秩；其余向量可由极大无关组线性表示，且表示系数唯一。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0069",
+    "kp_code": "LINEAR_ALGEBRA-VEC-011",
+    "type": "criteria",
+    "content": "【考核要点】极大无关组与秩：能求向量组的极大无关组。；能把其余向量用极大无关组表示。；能说明极大无关组不唯一但秩唯一。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0070",
+    "kp_code": "LINEAR_ALGEBRA-VEC-011",
+    "type": "method",
+    "content": "【解题步骤】极大无关组与秩：第1步 能求向量组的极大无关组。；第2步 能把其余向量用极大无关组表示。；第3步 能说明极大无关组不唯一但秩唯一。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0071",
+    "kp_code": "LINEAR_ALGEBRA-VEC-011",
+    "type": "example",
+    "content": "【例题】求向量组 (1,0,0),(0,1,0),(1,1,0) 的秩与一个极大无关组。\n【参考答案】第三个等于前两个之和，秩为 2，极大无关组可取前两个。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0072",
+    "kp_code": "LINEAR_ALGEBRA-VEC-011",
+    "type": "pitfall",
+    "content": "【易错根因】极大无关组与秩：常见错误是把极大无关组当成唯一答案。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0073",
+    "kp_code": "LINEAR_ALGEBRA-VEC-011",
+    "type": "context",
+    "content": "【知识定位】极大无关组与秩属于「向量组」模块，学习前应先掌握：向量组的线性相关性。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0074",
+    "kp_code": "LINEAR_ALGEBRA-SYS-012",
+    "type": "definition",
+    "content": "【定义】线性方程组的解的结构：齐次方程组 Ax=0 的解集是 n-r(A) 维向量空间，基础解系含 n-r(A) 个向量；非齐次 Ax=b 的通解=特解+齐次通解。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0075",
+    "kp_code": "LINEAR_ALGEBRA-SYS-012",
+    "type": "formula",
+    "content": "【关键关系】线性方程组的解的结构：齐次方程组 Ax=0 的解集是 n-r(A) 维向量空间，基础解系含 n-r(A) 个向量"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0076",
+    "kp_code": "LINEAR_ALGEBRA-SYS-012",
+    "type": "criteria",
+    "content": "【考核要点】线性方程组的解的结构：能求齐次方程组的基础解系。；能写出非齐次方程组的通解。；能由 r(A) 与 r(A|b) 判断解的情况。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0077",
+    "kp_code": "LINEAR_ALGEBRA-SYS-012",
+    "type": "method",
+    "content": "【解题步骤】线性方程组的解的结构：第1步 能求齐次方程组的基础解系。；第2步 能写出非齐次方程组的通解。；第3步 能由 r(A) 与 r(A|b) 判断解的情况。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0078",
+    "kp_code": "LINEAR_ALGEBRA-SYS-012",
+    "type": "example",
+    "content": "【例题】4 元齐次方程组若 r(A)=3，则基础解系含几个向量？\n【参考答案】n-r(A)=4-3=1，含 1 个向量。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0079",
+    "kp_code": "LINEAR_ALGEBRA-SYS-012",
+    "type": "pitfall",
+    "content": "【易错根因】线性方程组的解的结构：常见错误是把非齐次方程组的解集当作向量空间（它不含零向量，不是空间）。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0080",
+    "kp_code": "LINEAR_ALGEBRA-SYS-012",
+    "type": "context",
+    "content": "【知识定位】线性方程组的解的结构属于「线性方程组」模块，学习前应先掌握：初等变换与矩阵的秩、向量组的线性相关性。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0081",
+    "kp_code": "LINEAR_ALGEBRA-SYS-013",
+    "type": "definition",
+    "content": "【定义】克拉默法则：n 元线性方程组 Ax=b 在 |A|≠0 时唯一解 x_i=|A_i|/|A|，其中 A_i 是把第 i 列换成 b 得到的矩阵。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0082",
+    "kp_code": "LINEAR_ALGEBRA-SYS-013",
+    "type": "formula",
+    "content": "【关键关系】克拉默法则：n 元线性方程组 Ax=b 在 |A|≠0 时唯一解 x_i=|A_i|/|A|，其中 A_i 是把第 i 列换成 b 得到的矩阵"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0083",
+    "kp_code": "LINEAR_ALGEBRA-SYS-013",
+    "type": "criteria",
+    "content": "【考核要点】克拉默法则：能用克拉默法则解低阶方程组。；能判断 |A|=0 时法则失效。；能说明齐次方程组有非零解 ⇔ |A|=0。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0084",
+    "kp_code": "LINEAR_ALGEBRA-SYS-013",
+    "type": "method",
+    "content": "【解题步骤】克拉默法则：第1步 能用克拉默法则解低阶方程组。；第2步 能判断 |A|=0 时法则失效。；第3步 能说明齐次方程组有非零解 ⇔ |A|=0。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0085",
+    "kp_code": "LINEAR_ALGEBRA-SYS-013",
+    "type": "example",
+    "content": "【例题】若齐次方程组 Ax=0 有非零解，则 |A| 满足什么条件？\n【参考答案】|A|=0（否则只有零解）。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0086",
+    "kp_code": "LINEAR_ALGEBRA-SYS-013",
+    "type": "pitfall",
+    "content": "【易错根因】克拉默法则：常见错误是在 |A|=0 时仍套用克拉默法则。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0087",
+    "kp_code": "LINEAR_ALGEBRA-SYS-013",
+    "type": "context",
+    "content": "【知识定位】克拉默法则属于「线性方程组」模块，学习前应先掌握：行列式的定义与性质、线性方程组的解的结构。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0088",
+    "kp_code": "LINEAR_ALGEBRA-EIG-014",
+    "type": "definition",
+    "content": "【定义】特征值与特征向量：Aα=λα（α≠0），特征多项式 |λE-A|=0 的根为特征值；Σλ_i=tr(A)，Πλ_i=|A|。不同特征值对应的特征向量线性无关。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0089",
+    "kp_code": "LINEAR_ALGEBRA-EIG-014",
+    "type": "formula",
+    "content": "【关键关系】特征值与特征向量：Aα=λα（α≠0），特征多项式 |λE-A|=0 的根为特征值"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0090",
+    "kp_code": "LINEAR_ALGEBRA-EIG-014",
+    "type": "criteria",
+    "content": "【考核要点】特征值与特征向量：能求 2、3 阶矩阵的特征值与特征向量。；能用迹与行列式校验特征值。；能说明特征向量不能是零向量。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0091",
+    "kp_code": "LINEAR_ALGEBRA-EIG-014",
+    "type": "method",
+    "content": "【解题步骤】特征值与特征向量：第1步 能求 2、3 阶矩阵的特征值与特征向量。；第2步 能用迹与行列式校验特征值。；第3步 能说明特征向量不能是零向量。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0092",
+    "kp_code": "LINEAR_ALGEBRA-EIG-014",
+    "type": "example",
+    "content": "【例题】A=[[2,0],[0,3]] 的特征值是什么？\n【参考答案】λ1=2、λ2=3；迹 5=2+3，行列式 6=2×3，一致。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0093",
+    "kp_code": "LINEAR_ALGEBRA-EIG-014",
+    "type": "pitfall",
+    "content": "【易错根因】特征值与特征向量：常见错误是把特征向量乘以 0 后仍当作特征向量。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0094",
+    "kp_code": "LINEAR_ALGEBRA-EIG-014",
+    "type": "context",
+    "content": "【知识定位】特征值与特征向量属于「特征值与二次型」模块，学习前应先掌握：行列式的定义与性质。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0095",
+    "kp_code": "LINEAR_ALGEBRA-EIG-015",
+    "type": "definition",
+    "content": "【定义】相似对角化：A 可对角化 ⇔ 有 n 个线性无关的特征向量；充分条件是 n 个特征值互异。A~B 时特征值相同、|A|=|B|、tr(A)=tr(B)。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0096",
+    "kp_code": "LINEAR_ALGEBRA-EIG-015",
+    "type": "formula",
+    "content": "【关键关系】相似对角化：A~B 时特征值相同、|A|=|B|、tr(A)=tr(B)"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0097",
+    "kp_code": "LINEAR_ALGEBRA-EIG-015",
+    "type": "criteria",
+    "content": "【考核要点】相似对角化：能判断给定矩阵是否可对角化。；能求可逆矩阵 P 使 P^-1AP=Λ。；能由重特征值的几何重数判断可对角化性。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0098",
+    "kp_code": "LINEAR_ALGEBRA-EIG-015",
+    "type": "method",
+    "content": "【解题步骤】相似对角化：第1步 能判断给定矩阵是否可对角化。；第2步 能求可逆矩阵 P 使 P^-1AP=Λ。；第3步 能由重特征值的几何重数判断可对角化性。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0099",
+    "kp_code": "LINEAR_ALGEBRA-EIG-015",
+    "type": "example",
+    "content": "【例题】3 阶矩阵有一个二重特征值，其对应特征向量只有 1 个，能否对角化？\n【参考答案】不能。几何重数 1 < 代数重数 2，不可对角化。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0100",
+    "kp_code": "LINEAR_ALGEBRA-EIG-015",
+    "type": "pitfall",
+    "content": "【易错根因】相似对角化：常见错误是只看特征值互异与否而忽略重根的几何重数。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0101",
+    "kp_code": "LINEAR_ALGEBRA-EIG-015",
+    "type": "context",
+    "content": "【知识定位】相似对角化属于「特征值与二次型」模块，学习前应先掌握：特征值与特征向量。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0102",
+    "kp_code": "LINEAR_ALGEBRA-EIG-016",
+    "type": "definition",
+    "content": "【定义】实对称矩阵的正交对角化：实对称矩阵的特征值全为实数，不同特征值的特征向量正交，必存在正交矩阵 Q 使 Q^T A Q=Λ。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0103",
+    "kp_code": "LINEAR_ALGEBRA-EIG-016",
+    "type": "formula",
+    "content": "【关键关系】实对称矩阵的正交对角化：实对称矩阵的特征值全为实数，不同特征值的特征向量正交，必存在正交矩阵 Q 使 Q^T A Q=Λ"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0104",
+    "kp_code": "LINEAR_ALGEBRA-EIG-016",
+    "type": "criteria",
+    "content": "【考核要点】实对称矩阵的正交对角化：能求实对称矩阵的正交对角化。；能把重特征值的特征向量正交化。；能说明实对称矩阵必可对角化。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0105",
+    "kp_code": "LINEAR_ALGEBRA-EIG-016",
+    "type": "method",
+    "content": "【解题步骤】实对称矩阵的正交对角化：第1步 能求实对称矩阵的正交对角化。；第2步 能把重特征值的特征向量正交化。；第3步 能说明实对称矩阵必可对角化。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0106",
+    "kp_code": "LINEAR_ALGEBRA-EIG-016",
+    "type": "example",
+    "content": "【例题】实对称矩阵的两个不同特征值对应的特征向量内积是多少？\n【参考答案】等于 0（正交）。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0107",
+    "kp_code": "LINEAR_ALGEBRA-EIG-016",
+    "type": "pitfall",
+    "content": "【易错根因】实对称矩阵的正交对角化：常见错误是对不同特征值的向量再做施密特正交化（本已正交，多此一举）。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0108",
+    "kp_code": "LINEAR_ALGEBRA-EIG-016",
+    "type": "context",
+    "content": "【知识定位】实对称矩阵的正交对角化属于「特征值与二次型」模块，学习前应先掌握：特征值与特征向量、施密特正交化。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0109",
+    "kp_code": "LINEAR_ALGEBRA-EIG-017",
+    "type": "definition",
+    "content": "【定义】二次型与正定性：二次型 f=x^T A x（A 对称），可用正交变换化为标准形 λ1y1^2+…；正定 ⇔ 所有特征值>0 ⇔ 所有顺序主子式>0。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0110",
+    "kp_code": "LINEAR_ALGEBRA-EIG-017",
+    "type": "formula",
+    "content": "【关键关系】二次型与正定性：二次型 f=x^T A x（A 对称），可用正交变换化为标准形 λ1y1^2+…"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0111",
+    "kp_code": "LINEAR_ALGEBRA-EIG-017",
+    "type": "criteria",
+    "content": "【考核要点】二次型与正定性：能写出二次型的矩阵表示。；能用配方法或正交变换化标准形。；能用顺序主子式判断正定性。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0112",
+    "kp_code": "LINEAR_ALGEBRA-EIG-017",
+    "type": "method",
+    "content": "【解题步骤】二次型与正定性：第1步 能写出二次型的矩阵表示。；第2步 能用配方法或正交变换化标准形。；第3步 能用顺序主子式判断正定性。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0113",
+    "kp_code": "LINEAR_ALGEBRA-EIG-017",
+    "type": "example",
+    "content": "【例题】判断 f=x1^2+2x2^2+x3^2+2x1x3 是否正定。\n【参考答案】矩阵为 [[1,0,1],[0,2,0],[1,0,1]]，顺序主子式 1>0、2>0、|A|=0，非正定（半正定）。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0114",
+    "kp_code": "LINEAR_ALGEBRA-EIG-017",
+    "type": "pitfall",
+    "content": "【易错根因】二次型与正定性：常见错误是只用对角线元素判断正定，忽略交叉项。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0115",
+    "kp_code": "LINEAR_ALGEBRA-EIG-017",
+    "type": "context",
+    "content": "【知识定位】二次型与正定性属于「特征值与二次型」模块，学习前应先掌握：相似对角化、二次型与正定性。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0116",
+    "kp_code": "LINEAR_ALGEBRA-ORT-018",
+    "type": "definition",
+    "content": "【定义】内积与正交：内积 (α,β)=α^T β；正交指内积为 0；向量长度 ||α||=√(α,α)；柯西不等式 |(α,β)|≤||α||·||β||。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0117",
+    "kp_code": "LINEAR_ALGEBRA-ORT-018",
+    "type": "formula",
+    "content": "【关键关系】内积与正交：内积 (α,β)=α^T β"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0118",
+    "kp_code": "LINEAR_ALGEBRA-ORT-018",
+    "type": "criteria",
+    "content": "【考核要点】内积与正交：能计算向量内积与长度。；能判断两向量是否正交。；能用柯西不等式证明简单不等式。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0119",
+    "kp_code": "LINEAR_ALGEBRA-ORT-018",
+    "type": "method",
+    "content": "【解题步骤】内积与正交：第1步 能计算向量内积与长度。；第2步 能判断两向量是否正交。；第3步 能用柯西不等式证明简单不等式。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0120",
+    "kp_code": "LINEAR_ALGEBRA-ORT-018",
+    "type": "example",
+    "content": "【例题】向量 (1,1,0) 与 (1,-1,0) 是否正交？\n【参考答案】内积 1×1+1×(-1)+0=0，正交。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0121",
+    "kp_code": "LINEAR_ALGEBRA-ORT-018",
+    "type": "pitfall",
+    "content": "【易错根因】内积与正交：常见错误是把正交与线性无关等同（正交必无关，无关不一定正交）。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0122",
+    "kp_code": "LINEAR_ALGEBRA-ORT-018",
+    "type": "context",
+    "content": "【知识定位】内积与正交属于「内积与正交」模块，是本课程的知识链起点。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0123",
+    "kp_code": "LINEAR_ALGEBRA-ORT-019",
+    "type": "definition",
+    "content": "【定义】施密特正交化：把线性无关组 α1..αs 化为正交组：β1=α1，βk=αk-Σ[(αk,βi)/(βi,βi)]βi，再单位化得标准正交组。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0124",
+    "kp_code": "LINEAR_ALGEBRA-ORT-019",
+    "type": "formula",
+    "content": "【关键关系】施密特正交化：把线性无关组 α1..αs 化为正交组：β1=α1，βk=αk-Σ[(αk,βi)/(βi,βi)]βi，再单位化得标准正交组"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0125",
+    "kp_code": "LINEAR_ALGEBRA-ORT-019",
+    "type": "criteria",
+    "content": "【考核要点】施密特正交化：能对给定向量组做施密特正交化。；能进一步单位化得到标准正交基。；能说明正交化不改变张成的子空间。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0126",
+    "kp_code": "LINEAR_ALGEBRA-ORT-019",
+    "type": "method",
+    "content": "【解题步骤】施密特正交化：第1步 能对给定向量组做施密特正交化。；第2步 能进一步单位化得到标准正交基。；第3步 能说明正交化不改变张成的子空间。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0127",
+    "kp_code": "LINEAR_ALGEBRA-ORT-019",
+    "type": "example",
+    "content": "【例题】把 α1=(1,0)、α2=(1,1) 正交化。\n【参考答案】β1=(1,0)；β2=α2-(α2,β1)/(β1,β1)·β1=(1,1)-1·(1,0)=(0,1)。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0128",
+    "kp_code": "LINEAR_ALGEBRA-ORT-019",
+    "type": "pitfall",
+    "content": "【易错根因】施密特正交化：常见错误是正交化时漏乘投影系数或分母写成 ||βi|| 而非 (βi,βi)。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0129",
+    "kp_code": "LINEAR_ALGEBRA-ORT-019",
+    "type": "context",
+    "content": "【知识定位】施密特正交化属于「内积与正交」模块，学习前应先掌握：施密特正交化。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0130",
+    "kp_code": "LINEAR_ALGEBRA-ORT-020",
+    "type": "definition",
+    "content": "【定义】正交矩阵：Q 为正交矩阵指 Q^T Q=E，即列向量构成标准正交基；此时 Q^-1=Q^T，|Q|=±1，且保持向量长度与内积不变。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0131",
+    "kp_code": "LINEAR_ALGEBRA-ORT-020",
+    "type": "formula",
+    "content": "【关键关系】正交矩阵：Q 为正交矩阵指 Q^T Q=E，即列向量构成标准正交基"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0132",
+    "kp_code": "LINEAR_ALGEBRA-ORT-020",
+    "type": "criteria",
+    "content": "【考核要点】正交矩阵：能验证一个矩阵是否为正交矩阵。；能利用 Q^-1=Q^T 简化计算。；能说明正交变换保持长度不变。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0133",
+    "kp_code": "LINEAR_ALGEBRA-ORT-020",
+    "type": "method",
+    "content": "【解题步骤】正交矩阵：第1步 能验证一个矩阵是否为正交矩阵。；第2步 能利用 Q^-1=Q^T 简化计算。；第3步 能说明正交变换保持长度不变。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0134",
+    "kp_code": "LINEAR_ALGEBRA-ORT-020",
+    "type": "example",
+    "content": "【例题】若 Q 为正交矩阵，则 Q^-1 等于什么？\n【参考答案】Q^-1=Q^T。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0135",
+    "kp_code": "LINEAR_ALGEBRA-ORT-020",
+    "type": "pitfall",
+    "content": "【易错根因】正交矩阵：常见错误是把正交矩阵当作对称矩阵。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0136",
+    "kp_code": "LINEAR_ALGEBRA-ORT-020",
+    "type": "context",
+    "content": "【知识定位】正交矩阵属于「内积与正交」模块，学习前应先掌握：正交矩阵。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0137",
+    "kp_code": "LINEAR_ALGEBRA-SYS-021",
+    "type": "definition",
+    "content": "【定义】矩阵的秩与解的关系：Ax=b 有解 ⇔ r(A)=r(A|b)；有唯一解 ⇔ r(A)=r(A|b)=n；有无穷多解 ⇔ r(A)=r(A|b)<n；无解 ⇔ r(A)<r(A|b)。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0138",
+    "kp_code": "LINEAR_ALGEBRA-SYS-021",
+    "type": "formula",
+    "content": "【关键关系】矩阵的秩与解的关系：Ax=b 有解 ⇔ r(A)=r(A|b)"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0139",
+    "kp_code": "LINEAR_ALGEBRA-SYS-021",
+    "type": "criteria",
+    "content": "【考核要点】矩阵的秩与解的关系：能由秩判断方程组解的情况。；能求出含参数方程组的解并讨论参数。；能说明 r(A)≤min(m,n) 的含义。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0140",
+    "kp_code": "LINEAR_ALGEBRA-SYS-021",
+    "type": "method",
+    "content": "【解题步骤】矩阵的秩与解的关系：第1步 能由秩判断方程组解的情况。；第2步 能求出含参数方程组的解并讨论参数。；第3步 能说明 r(A)≤min(m,n) 的含义。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0141",
+    "kp_code": "LINEAR_ALGEBRA-SYS-021",
+    "type": "example",
+    "content": "【例题】3 元方程组 r(A)=r(A|b)=2，解的情况是什么？\n【参考答案】有无穷多解，自由变量个数 3-2=1。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0142",
+    "kp_code": "LINEAR_ALGEBRA-SYS-021",
+    "type": "pitfall",
+    "content": "【易错根因】矩阵的秩与解的关系：常见错误是只比较 r(A) 与未知数个数而忽略增广矩阵的秩。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0143",
+    "kp_code": "LINEAR_ALGEBRA-SYS-021",
+    "type": "context",
+    "content": "【知识定位】矩阵的秩与解的关系属于「线性方程组」模块，学习前应先掌握：初等变换与矩阵的秩、线性方程组的解的结构。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0144",
+    "kp_code": "LINEAR_ALGEBRA-MAT-022",
+    "type": "definition",
+    "content": "【定义】线性变换与矩阵表示：线性变换 T 满足 T(α+β)=T(α)+T(β)、T(kα)=kT(α)；在给定基下可用矩阵表示，不同基之间的矩阵相似。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0145",
+    "kp_code": "LINEAR_ALGEBRA-MAT-022",
+    "type": "formula",
+    "content": "【关键关系】线性变换与矩阵表示：线性变换 T 满足 T(α+β)=T(α)+T(β)、T(kα)=kT(α)"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0146",
+    "kp_code": "LINEAR_ALGEBRA-MAT-022",
+    "type": "criteria",
+    "content": "【考核要点】线性变换与矩阵表示：能写出线性变换在标准基下的矩阵。；能说明相似矩阵表示同一变换在不同基下的矩阵。；能判断一个映射是否为线性变换。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0147",
+    "kp_code": "LINEAR_ALGEBRA-MAT-022",
+    "type": "method",
+    "content": "【解题步骤】线性变换与矩阵表示：第1步 能写出线性变换在标准基下的矩阵。；第2步 能说明相似矩阵表示同一变换在不同基下的矩阵。；第3步 能判断一个映射是否为线性变换。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0148",
+    "kp_code": "LINEAR_ALGEBRA-MAT-022",
+    "type": "example",
+    "content": "【例题】T(x,y)=(x+y, x-y) 在标准基下的矩阵是什么？\n【参考答案】T(e1)=(1,1)，T(e2)=(1,-1)，矩阵为 [[1,1],[1,-1]]。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0149",
+    "kp_code": "LINEAR_ALGEBRA-MAT-022",
+    "type": "pitfall",
+    "content": "【易错根因】线性变换与矩阵表示：常见错误是把平移 T(x)=x+b（b≠0）误认为线性变换。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0150",
+    "kp_code": "LINEAR_ALGEBRA-MAT-022",
+    "type": "context",
+    "content": "【知识定位】线性变换与矩阵表示属于「矩阵」模块，学习前应先掌握：矩阵的运算、相似对角化。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0151",
+    "kp_code": "LINEAR_ALGEBRA-MAT-023",
+    "type": "definition",
+    "content": "【定义】矩阵的等价与相似：A 与 B 等价指存在可逆 P、Q 使 PAQ=B，等价 ⇔ 同型且秩相等；A 与 B 相似指存在可逆 P 使 P^-1 A P=B，相似必等价但反之不成立。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0152",
+    "kp_code": "LINEAR_ALGEBRA-MAT-023",
+    "type": "formula",
+    "content": "【关键关系】矩阵的等价与相似：A 与 B 等价指存在可逆 P、Q 使 PAQ=B，等价 ⇔ 同型且秩相等"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0153",
+    "kp_code": "LINEAR_ALGEBRA-MAT-023",
+    "type": "criteria",
+    "content": "【考核要点】矩阵的等价与相似：能区分等价、相似、合同的含义。；能由相似推出特征值、迹、行列式相同。；能举出等价但不相似的例子。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0154",
+    "kp_code": "LINEAR_ALGEBRA-MAT-023",
+    "type": "method",
+    "content": "【解题步骤】矩阵的等价与相似：第1步 能区分等价、相似、合同的含义。；第2步 能由相似推出特征值、迹、行列式相同。；第3步 能举出等价但不相似的例子。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0155",
+    "kp_code": "LINEAR_ALGEBRA-MAT-023",
+    "type": "example",
+    "content": "【例题】相似矩阵的迹与行列式是否相同？\n【参考答案】相同。相似保持特征多项式不变，故特征值、迹、行列式都相同。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0156",
+    "kp_code": "LINEAR_ALGEBRA-MAT-023",
+    "type": "pitfall",
+    "content": "【易错根因】矩阵的等价与相似：常见错误是把秩相同当作相似（如 [[1,0],[0,1]] 与 [[1,1],[0,1]] 秩都为 2 但不相似）。"
+  },
+  {
+    "chunk_code": "LINEAR_ALGEBRA-0157",
+    "kp_code": "LINEAR_ALGEBRA-MAT-023",
+    "type": "context",
+    "content": "【知识定位】矩阵的等价与相似属于「矩阵」模块，学习前应先掌握：伴随矩阵、相似对角化。"
+  }
+]

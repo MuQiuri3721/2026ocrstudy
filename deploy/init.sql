@@ -382,6 +382,7 @@ VALUES
 ('geography_junior','初中地理','junior','K12',59,531,76,0,'初中地理 · 全量知识包（59 知识点 / 531 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/geography_junior/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
 ('history_high','高中历史','high','K12',120,1080,204,0,'高中历史 · 全量知识包（120 知识点 / 1080 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/history_high/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
 ('history_junior','初中历史','junior','K12',134,1206,213,0,'初中历史 · 全量知识包（134 知识点 / 1206 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/history_junior/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
+('linear_algebra','线性代数','university','University',23,157,29,1,'线性代数 · 全量知识包（23 知识点 / 157 卡片）','自建原创（依据公开教学大纲整理，未摘录教材原文）','/app/data/knowledge/subjects/linear_algebra/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
 ('math_high','高中数学','high','K12',271,2439,389,1,'高中数学 · 全量知识包（271 知识点 / 2439 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/math_high/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
 ('math_junior','初中数学','junior','K12',315,2897,563,1,'初中数学 · 全量知识包（315 知识点 / 2897 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/math_junior/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
 ('math_primary','小学数学','primary','K12',294,2708,478,1,'小学数学 · 全量知识包（294 知识点 / 2708 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/math_primary/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),

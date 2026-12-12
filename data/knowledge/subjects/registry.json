@@ -2,7 +2,7 @@
   "version": "multi-subject-v1",
   "mode": "all_k12",
   "source": "e:\\kaifa\\软件创新大赛\\.cache\\cn-math",
-  "totalKnowledgePoints": 4533,
+  "totalKnowledgePoints": 4556,
   "subjects": [
     {
       "code": "analog_circuit",
@@ -382,6 +382,26 @@
       "p50Ms": 5.7325,
       "p95Ms": 7.6845,
       "indexBytes": 2469933,
+      "faissReady": true
+    },
+    {
+      "code": "linear_algebra",
+      "name": "线性代数",
+      "stage": "大学",
+      "category": "University",
+      "hasMathFormula": true,
+      "description": "线性代数（大学）共 23 个知识点，覆盖行列式、矩阵、向量组、方程组、特征值与二次型。",
+      "sourceLicense": "自建原创（依据公开教学大纲与经典教材章节体系整理，未摘录原文）",
+      "kpCount": 23,
+      "edgeCount": 29,
+      "taxonomyPath": "subjects/linear_algebra/taxonomy.json",
+      "chunksPath": "subjects/linear_algebra/chunks.json",
+      "indexPath": "subjects/linear_algebra/index/faiss.index",
+      "chunkCount": 157,
+      "vectorDim": 512,
+      "p50Ms": 14.1857,
+      "p95Ms": 17.6733,
+      "indexBytes": 321581,
       "faissReady": true
     },
     {

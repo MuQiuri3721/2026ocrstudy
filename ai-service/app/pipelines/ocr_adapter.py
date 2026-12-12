@@ -711,7 +711,9 @@ try:  # pragma: no cover - Pix2Tex 可选依赖，未装时空操作，覆盖在
             if crop.size == 0:
                 continue
             try:
-                block.latex = enhancer(crop)
+                from PIL import Image as _PILImage
+                pil_crop = _PILImage.fromarray(cv2.cvtColor(crop, cv2.COLOR_BGR2RGB))
+                block.latex = enhancer(pil_crop)
             except Exception as exc:
                 logger.debug("Pix2Tex 公式识别失败：%s", exc)
 except ImportError:

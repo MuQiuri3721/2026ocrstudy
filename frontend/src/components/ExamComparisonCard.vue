@@ -1,0 +1,165 @@
+<script setup lang="ts">
+import { computed, onMounted, ref, watch } from 'vue'
+import { api } from '@/api/client'
+import type { ExamComparisonResponse } from '@/types/domain'
+import { useSubjectStore } from '@/stores/subject'
+
+const subjectStore = useSubjectStore()
+const loading = ref(true)
+const data = ref<ExamComparisonResponse | null>(null)
+const error = ref('')
+
+const hasData = computed(() => (data.value?.examCount ?? 0) > 0)
+const exams = computed(() => data.value?.exams ?? [])
+
+function pct(v: number | undefined | null): string {
+  if (v === undefined || v === null || Number.isNaN(v)) return '—'
+  // 后端 accuracyRate 为 0–100，掌握度为 0–1，这里统一归一化
+  const ratio = v > 1 ? v / 100 : v
+  return `${Math.round(ratio * 100)}%`
+}
+
+function delta(v: number | undefined | null): string {
+  if (v === undefined || v === null || Number.isNaN(v)) return '—'
+  const sign = v > 0 ? '+' : ''
+  return `${sign}${(v * 100).toFixed(1)}%`
+}
+
+async function load() {
+  loading.value = true
+  error.value = ''
+  try {
+    data.value = await api.getExamComparison(subjectStore.activeSubject)
+  } catch (e) {
+    error.value = e instanceof Error ? e.message : '成长对比加载失败'
+  } finally {
+    loading.value = false
+  }
+}
+
+onMounted(load)
+watch(() => subjectStore.activeSubject, load)
+</script>
+
+<template>
+  <section class="paper-card panel-card exam-compare" v-loading="loading">
+    <div class="panel-head">
+      <div>
+        <h3 class="panel-title">多卷成长对比</h3>
+        <p class="panel-desc">同一学科下每次试卷的掌握度、正确率与错因结构横向对比，并给出考前冲刺建议</p>
+      </div>
+      <span v-if="data" class="field-caption num-tabular">共 {{ data.examCount }} 份 · 增长速率 {{ data.summary.growthVelocity }}</span>
+    </div>
+
+    <p v-if="error" class="field-caption">{{ error }}</p>
+    <p v-else-if="!loading && !hasData" class="field-caption">当前学科还没有可对比的试卷，先上传一份试试。</p>
+
+    <div v-else-if="hasData" class="compare-body">
+      <div class="compare-summary">
+        <div class="sum-item">
+          <span class="sum-label">正确率变化</span>
+          <strong class="sum-value" :class="{ up: data!.summary.accuracyDelta >= 0, down: data!.summary.accuracyDelta < 0 }">
+            {{ delta(data!.summary.accuracyDelta) }}
+          </strong>
+        </div>
+        <div class="sum-item">
+          <span class="sum-label">平均掌握度变化</span>
+          <strong class="sum-value" :class="{ up: data!.summary.avgMasteryDelta >= 0, down: data!.summary.avgMasteryDelta < 0 }">
+            {{ delta(data!.summary.avgMasteryDelta) }}
+          </strong>
+        </div>
+        <div class="sum-item">
+          <span class="sum-label">已攻克知识点</span>
+          <strong class="sum-value">{{ data!.summary.conqueredCount }}</strong>
+        </div>
+        <div class="sum-item">
+          <span class="sum-label">反复薄弱知识点</span>
+          <strong class="sum-value down">{{ data!.summary.recurringWeakCount }}</strong>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="compare-table num-tabular">
+          <thead>
+            <tr>
+              <th>试卷</th>
+              <th>日期</th>
+              <th>题量</th>
+              <th>正确率</th>
+              <th>平均掌握度</th>
+              <th>较上一卷</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="exam in exams" :key="exam.taskId">
+              <td class="exam-title">{{ exam.title }}</td>
+              <td>{{ exam.createdAt?.slice(0, 10) }}</td>
+              <td>{{ exam.questionCount }} 题</td>
+              <td>{{ pct(exam.accuracyRate) }}</td>
+              <td>
+                <div class="mini-bar-cell">
+                  <div class="bar-track" style="max-width: 90px">
+                    <div class="bar-fill" :style="{ width: `${Math.round(exam.avgMastery * 100)}%` }"></div>
+                  </div>
+                  <span>{{ pct(exam.avgMastery) }}</span>
+                </div>
+              </td>
+              <td :class="exam.masteryDeltaFromPrev >= 0 ? 'up' : 'down'">{{ delta(exam.masteryDeltaFromPrev) }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div v-if="data!.conqueredKps.length || data!.recurringWeakKps.length" class="kp-split">
+        <div v-if="data!.conqueredKps.length" class="kp-group">
+          <h4>已攻克</h4>
+          <span v-for="kp in data!.conqueredKps" :key="kp.kpCode" class="kp-chip">
+            {{ kp.kpName }} +{{ Math.round(kp.gain * 100) }}%
+          </span>
+        </div>
+        <div v-if="data!.recurringWeakKps.length" class="kp-group">
+          <h4>反复薄弱</h4>
+          <span v-for="kp in data!.recurringWeakKps" :key="kp.kpCode" class="kp-chip kp-chip--warn">
+            {{ kp.kpName }} ×{{ kp.appearances }}
+          </span>
+        </div>
+      </div>
+
+      <div v-if="data!.coachReport" class="coach-box">
+        <h4>{{ data!.coachReport.headline }}</h4>
+        <p class="field-caption">预期提升 {{ data!.coachReport.predictedGainRange }} · {{ data!.summary.focusRecommendation }}</p>
+        <ul v-if="data!.coachReport.examDayChecklist.length" class="coach-list">
+          <li v-for="(item, idx) in data!.coachReport.examDayChecklist" :key="idx">{{ item }}</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</template>
+
+<style scoped>
+.compare-body { display: flex; flex-direction: column; gap: 14px; }
+.compare-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.sum-item { background: var(--el-fill-color-lighter); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+.sum-label { font-size: 12px; color: var(--el-text-color-secondary); }
+.sum-value { font-size: 20px; }
+.sum-value.up, .up { color: #3f7d46; }
+.sum-value.down, .down { color: #b4462f; }
+.table-wrap { overflow-x: auto; }
+.compare-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.compare-table th, .compare-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--el-border-color-lighter); }
+.compare-table th { font-weight: 600; color: var(--el-text-color-secondary); font-size: 12px; }
+.exam-title { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mini-bar-cell { display: flex; align-items: center; gap: 8px; }
+.bar-track { flex: 1; height: 6px; background: var(--el-fill-color); border-radius: 3px; overflow: hidden; }
+.bar-fill { height: 100%; background: #6ea86f; }
+.kp-split { display: flex; flex-wrap: wrap; gap: 18px; }
+.kp-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.kp-group h4 { font-size: 12px; color: var(--el-text-color-secondary); margin: 0 4px 0 0; font-weight: 600; }
+.kp-chip--warn { background: #fbeee9; color: #b4462f; }
+.coach-box { border-left: 3px solid #3f7d46; padding: 8px 0 8px 12px; }
+.coach-box h4 { margin: 0 0 4px; font-size: 14px; }
+.coach-list { margin: 8px 0 0; padding-left: 18px; font-size: 12px; color: var(--el-text-color-regular); }
+@media (max-width: 768px) {
+  .compare-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>

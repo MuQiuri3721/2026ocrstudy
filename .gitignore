@@ -50,3 +50,6 @@ docs/plan/*.aux
 docs/plan/*.log
 docs/plan/*.out
 docs/plan/*.toc
+
+# 本地运行缓存
+.cache/

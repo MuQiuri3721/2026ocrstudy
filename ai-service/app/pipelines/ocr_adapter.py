@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import base64
 import logging
@@ -542,7 +542,7 @@ def make_baidu_requester(
 
     def _request(image_path: str) -> dict:
         img_b64 = _read_image_b64(image_path)
-        client_kwargs: dict[str, Any] = {"timeout": timeout}
+        client_kwargs: dict[str, Any] = {"timeout": timeout, "trust_env": False}
         if transport is not None:
             client_kwargs["transport"] = transport
         with httpx.Client(**client_kwargs) as client:
@@ -568,7 +568,7 @@ def make_umi_ocr_requester(
 
     def _request(image_path: str) -> dict:
         img_b64 = _read_image_b64(image_path)
-        client_kwargs: dict[str, Any] = {"timeout": timeout}
+        client_kwargs: dict[str, Any] = {"timeout": timeout, "trust_env": False}
         if transport is not None:
             client_kwargs["transport"] = transport
         with httpx.Client(**client_kwargs) as client:

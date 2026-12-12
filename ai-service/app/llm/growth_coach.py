@@ -1,4 +1,4 @@
-"""跨卷成长归因与考前冲刺教练：真实 LLM 结构化输出，离线按真实统计确定性降级。"""
+﻿"""跨卷成长归因与考前冲刺教练：真实 LLM 结构化输出，离线按真实统计确定性降级。"""
 from __future__ import annotations
 
 import json
@@ -40,7 +40,7 @@ def generate_growth_report(
         "messages": [{"role": "user", "content": prompt}],
     }
     headers = {"Authorization": f"Bearer {llm.api_key}"}
-    client_kwargs: dict[str, Any] = {"timeout": llm.timeout}
+    client_kwargs: dict[str, Any] = {"timeout": llm.timeout, "trust_env": False}
     if getattr(llm, "_transport", None) is not None:
         client_kwargs["transport"] = llm._transport
     try:

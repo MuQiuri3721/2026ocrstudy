@@ -15,6 +15,7 @@ import {
 } from 'lucide-vue-next'
 import echarts, { type EChartsType } from '@/utils/echarts'
 import { api } from '@/api/client'
+import StudyHeatmapCard from '@/components/StudyHeatmapCard.vue'
 import { useSubjectStore } from '@/stores/subject'
 // 抽屉体积较大，首屏不参与解析，点击时再按需加载
 const AdaptiveQuizDrawer = defineAsyncComponent(() => import('@/components/AdaptiveQuizDrawer.vue'))
@@ -368,6 +369,9 @@ onBeforeUnmount(() => {
           </table>
         </div>
       </section>
+
+      <!-- 三·五、近 90 天学习活跃度热力图（/analytics/study-heatmap） -->
+      <StudyHeatmapCard />
 
       <!-- 四、持久化 7 日个性化提分攻坚处方 -->
       <section class="paper-card panel-card plan-section">

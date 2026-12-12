@@ -1,4 +1,4 @@
-"""通用学科对话：支持「苏格拉底引导」与「直接讲解」两种模式。
+﻿"""通用学科对话：支持「苏格拉底引导」与「直接讲解」两种模式。
 
 两种模式的差别只在系统提示与是否允许剧透答案；
 检索、引用编号校验与离线降级逻辑共用，保证没有 API Key 时也能给出可用回复。
@@ -178,7 +178,7 @@ def generate_chat_reply(
         "messages": payload_messages,
     }
     headers = {"Authorization": f"Bearer {llm.api_key}"}
-    client_kwargs: dict[str, Any] = {"timeout": llm.timeout}
+    client_kwargs: dict[str, Any] = {"timeout": llm.timeout, "trust_env": False}
     if getattr(llm, "_transport", None) is not None:
         client_kwargs["transport"] = llm._transport
     try:

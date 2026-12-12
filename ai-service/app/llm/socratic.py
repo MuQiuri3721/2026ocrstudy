@@ -1,4 +1,4 @@
-"""苏格拉底式三阶启发导师引擎：严禁提前剧透答案，强锚定本学科知识卡片。"""
+﻿"""苏格拉底式三阶启发导师引擎：严禁提前剧透答案，强锚定本学科知识卡片。"""
 from __future__ import annotations
 
 import logging
@@ -80,7 +80,7 @@ def generate_socratic_hint(
         "messages": messages,
     }
     headers = {"Authorization": f"Bearer {llm.api_key}"}
-    client_kwargs: dict[str, Any] = {"timeout": llm.timeout}
+    client_kwargs: dict[str, Any] = {"timeout": llm.timeout, "trust_env": False}
     if getattr(llm, "_transport", None) is not None:
         client_kwargs["transport"] = llm._transport
     try:

@@ -1,4 +1,4 @@
-"""个性化画像导师评语引擎：真实 LLM 生成 3 条数据证据评语，离线走确定性高质量降级。"""
+﻿"""个性化画像导师评语引擎：真实 LLM 生成 3 条数据证据评语，离线走确定性高质量降级。"""
 from __future__ import annotations
 
 import json
@@ -42,7 +42,7 @@ def generate_profile_insight(
         "messages": [{"role": "user", "content": prompt}],
     }
     headers = {"Authorization": f"Bearer {llm.api_key}"}
-    client_kwargs: dict[str, Any] = {"timeout": llm.timeout}
+    client_kwargs: dict[str, Any] = {"timeout": llm.timeout, "trust_env": False}
     if getattr(llm, "_transport", None) is not None:
         client_kwargs["transport"] = llm._transport
     try:

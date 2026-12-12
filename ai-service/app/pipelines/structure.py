@@ -91,14 +91,37 @@ def _merge_bbox(left: list[float], right: list[float]) -> list[float]:
     return [min(left[0], right[0]), min(left[1], right[1]), max(left[2], right[2]), max(left[3], right[3])]
 
 
+CONTINUATION_PREFIXES = ("所以", "因此", "从而", "即", "故", "则", "另", "又", "且", "由题意", "因为")
+
+
+def _is_answer_line(line: TextLine, stem_left: float, stem_height: float) -> bool:
+    """判断某一行是「学生作答」而不是题干续行。
+
+    可观测信号：作答通常相对题号行左缩进（≥0.8 字高）、字号不小于印刷题干，
+    且不以「所以/因此/故」这类解题连接词开头（那更可能是解答步骤的续行）。
+    带题号的行一定是题干或步骤，直接排除。
+    """
+    if question_number(line.text) is not None:
+        return False
+    if line.text.strip().startswith(CONTINUATION_PREFIXES):
+        return False
+    if line.x1 - stem_left < 0.8 * line.height:
+        return False
+    return line.height >= 0.95 * stem_height
+
+
 def group_into_questions(lines: list[TextLine], page_width: float) -> list[dict]:
     """把文本行聚合为题目块。
 
     先按纵向间距聚类，再按题号连续性判定新题起点；题号不递增的块
     （例如解答步骤里的「1.」）会并入上一题。题号在跨栏时保持递增，
     避免右栏顶部的步骤号被误判为新题。
+
+    首个题号出现之前的行（标题、姓名学号、说明）归入 `preamble`，
+    不再被错误地当成第一题。
     """
     questions: list[dict] = []
+    preamble: list[TextLine] = []
     last_number = 0
 
     for index, (x_min, x_max) in enumerate(detect_columns(lines, page_width)):
@@ -118,25 +141,40 @@ def group_into_questions(lines: list[TextLine], page_width: float) -> list[dict]
                         "column": index,
                         "bbox": _bbox(cluster),
                         "text": "\n".join(l.text for l in cluster),
+                        "answer": "",
                         "confidence": round(sum(l.confidence for l in cluster) / len(cluster), 3),
                     }
                 )
+                _split_answer(questions[-1], cluster)
             elif questions:
                 target = questions[-1]
                 target["bbox"] = _merge_bbox(target["bbox"], _bbox(cluster))
                 target["text"] = target["text"] + "\n" + "\n".join(l.text for l in cluster)
+                _split_answer(target, cluster)
             else:
-                questions.append(
-                    {
-                        "qid": f"Q{len(questions) + 1}",
-                        "column": index,
-                        "bbox": _bbox(cluster),
-                        "text": "\n".join(l.text for l in cluster),
-                        "confidence": round(sum(l.confidence for l in cluster) / len(cluster), 3),
-                    }
-                )
+                preamble.extend(cluster)
 
+    if questions and preamble:
+        questions[0]["preamble"] = "\n".join(l.text for l in preamble)
     return questions
+
+
+def _split_answer(question: dict, cluster: list[TextLine]) -> None:
+    """把簇里符合「作答特征」的行从题干挪到 answer。"""
+    if not cluster:
+        return
+    stem_lines = cluster
+    stem_left = min(l.x1 for l in stem_lines)
+    heights = sorted(l.height for l in stem_lines)
+    stem_height = heights[len(heights) // 2]
+    answers = [l.text for l in cluster[1:] if _is_answer_line(l, stem_left, stem_height)]
+    if not answers:
+        return
+    kept = [cluster[0].text] + [
+        l.text for l in cluster[1:] if not _is_answer_line(l, stem_left, stem_height)
+    ]
+    question["text"] = "\n".join(kept)
+    question["answer"] = (question.get("answer") or "") + "\n".join(answers)
 
 
 def analyze_page(lines: list[TextLine], page_width: float) -> dict:

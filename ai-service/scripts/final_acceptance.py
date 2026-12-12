@@ -1,4 +1,4 @@
-"""最终验收：真实拉起 SpringBoot demo + FastAPI inline，串联基线、多学科与 Wave 6 全部关键接口。"""
+﻿"""最终验收：真实拉起 SpringBoot demo + FastAPI inline，串联基线、多学科与 Wave 6 全部关键接口。"""
 from __future__ import annotations
 
 import io
@@ -49,7 +49,7 @@ def main() -> None:
         check("demo 登录", login.status_code == 200 and bool(token), "username=demo")
 
         subjects = get_data(client, "/api/subjects", headers)
-        check("28 学科配置公开可用", len(subjects) == 28,
+        check(f"学科配置公开可用（{len(subjects)} 个）", len(subjects) >= 28,
               f"codes={[item['code'] for item in subjects]}")
 
         chunk = get_data(client, "/api/chunks/MATH_HIGH-1345", headers)

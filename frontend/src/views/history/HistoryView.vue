@@ -7,6 +7,7 @@ import { Download, ExternalLink, Printer, RefreshCw, Trash2 } from 'lucide-vue-n
 import { api } from '@/api/client'
 import type { ParseTaskItem, TaskStatus } from '@/types/domain'
 import { triggerMarkdownDownload } from '@/utils/markdownExport'
+import ExamComparisonCard from '@/components/ExamComparisonCard.vue'
 import { useSubjectStore } from '@/stores/subject'
 
 const router = useRouter()
@@ -151,6 +152,8 @@ onMounted(loadTasks)
         </div>
         <div v-if="!filtered.length" class="empty-cell">暂无匹配的试卷解析任务</div>
       </div>
+
+      <ExamComparisonCard />
     </div>
   </div>
 </template>

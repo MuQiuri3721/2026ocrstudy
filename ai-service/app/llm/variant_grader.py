@@ -1,4 +1,4 @@
-"""变式题真批改引擎：真实 LLM 逐行批改，离线走关键概念 + 数值重合度确定性评分。"""
+﻿"""变式题真批改引擎：真实 LLM 逐行批改，离线走关键概念 + 数值重合度确定性评分。"""
 from __future__ import annotations
 
 import json
@@ -46,7 +46,7 @@ def grade_variant(
         "messages": [{"role": "user", "content": prompt}],
     }
     headers = {"Authorization": f"Bearer {llm.api_key}"}
-    client_kwargs: dict[str, Any] = {"timeout": llm.timeout}
+    client_kwargs: dict[str, Any] = {"timeout": llm.timeout, "trust_env": False}
     if getattr(llm, "_transport", None) is not None:
         client_kwargs["transport"] = llm._transport
     try:

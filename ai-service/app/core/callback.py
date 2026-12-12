@@ -28,7 +28,7 @@ def post_callback(payload: dict, trace_id: str | None = None, max_retries: int =
 
     for attempt in range(max_retries):
         try:
-            with httpx.Client(timeout=timeout) as client:
+            with httpx.Client(timeout=timeout, trust_env=False) as client:
                 response = client.post(settings.java_callback_url, content=body, headers=headers)
             if response.status_code < 500:
                 if response.is_success:

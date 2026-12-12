@@ -120,6 +120,12 @@ def start_java() -> subprocess.Popen:
         "AI_SERVICE_BASE_URL": f"http://127.0.0.1:{AI_PORT}",
         "INTERNAL_SIGN_SECRET": SIGN_SECRET,
     })
+    # 沙盒里 %TEMP% 不可写，Tomcat 建临时目录会 AccessDenied；指到仓库内可写目录
+    tmp_dir = BACKEND_DIR.parent / ".cache" / "tmp"
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    java_opts = env.get("JAVA_TOOL_OPTIONS", "")
+    if "java.io.tmpdir" not in java_opts:
+        env["JAVA_TOOL_OPTIONS"] = (java_opts + f" -Djava.io.tmpdir={tmp_dir}").strip()
     log = LOG_JAVA.open("w", encoding="utf-8")
     command = (
         "mvn -q spring-boot:run "

@@ -58,7 +58,7 @@ class LlmClient:
             "messages": [{"role": "user", "content": prompt}],
         }
         headers = {"Authorization": f"Bearer {self.api_key}"}
-        client_kwargs: dict = {"timeout": self.timeout}
+        client_kwargs: dict = {"timeout": self.timeout, "trust_env": False}
         if self._transport is not None:
             client_kwargs["transport"] = self._transport
         with httpx.Client(**client_kwargs) as client:

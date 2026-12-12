@@ -129,7 +129,10 @@ class OfflinePipeline:
                 precise_stats["checked"] += len(vlm_boxes)
                 precise_stats["adopted"] += adopted
             boxes = [
-                QuestionBox(item_q["qid"], *[int(v) for v in item_q["bbox"]])
+                QuestionBox(
+                item_q["qid"],
+                *_expand_box(item_q["bbox"], pre.masked.shape[1], pre.masked.shape[0]),
+            )
                 for item_q in normalized
             ]
             detections_page = {
@@ -200,7 +203,7 @@ class OfflinePipeline:
                 "bbox": question["bbox"],
                 "bboxCoord": "processed",
                 "stem": question["text"],
-                "answerText": None,
+                "answerText": question.get("answer") or None,
                 "markType": _mark_type(detections.get(question["qid"])),
                 "score": _mark_score(detections.get(question["qid"])),
                 "fullScore": 6,
@@ -466,6 +469,20 @@ def _fill_root_causes(
         entry["rootCauseChain"] = trace_root_causes(
             entry["kpCode"], mastery, prerequisites, threshold=0.65, max_depth=3
         )
+
+
+
+def _expand_box(bbox, page_width: int, page_height: int) -> tuple[int, int, int, int]:
+    """批改痕迹常画在题目框右侧或下方，检测时向外扩一圈，避免红勾红叉落在框外。"""
+    x1, y1, x2, y2 = (float(v) for v in bbox)
+    pad_x = page_width * 0.08
+    pad_y = page_height * 0.06
+    return (
+        max(0, int(x1 - pad_x)),
+        max(0, int(y1)),
+        min(page_width, int(x2 + pad_x)),
+        min(page_height, int(y2 + pad_y)),
+    )
 
 
 def _mark_type(mark: str | None) -> str:

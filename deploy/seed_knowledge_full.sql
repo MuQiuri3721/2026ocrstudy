@@ -1,4 +1,4 @@
--- 知阅启思 全量知识图谱（24 学科包）
+-- 知阅启思 全量知识图谱（按 registry 动态导出全部学科包）
 -- 由 ai-service/scripts/export_knowledge_sql.py 自动生成，请勿手工编辑
 SET NAMES utf8mb4;
 
@@ -1225,6 +1225,39 @@ INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_wei
 ('cnc_p491','chinese_primary','primary','古诗《泊船瓜洲》','六年级下册 第8单元 古诗词诵读·泊船瓜洲',1.1),
 ('cnc_p492','chinese_primary','primary','古诗《游园不值》','六年级下册 第8单元 古诗词诵读·泊船瓜洲',1.1),
 ('cnc_p493','chinese_primary','primary','词《卜算子·送鲍浩然之浙东》','六年级下册 第8单元 古诗词诵读·泊船瓜洲',1.1),
+('COLLEGE_MATH-LIM-001','college_math','大学','数列极限','极限与连续',1.4),
+('COLLEGE_MATH-LIM-002','college_math','大学','函数极限与无穷小','极限与连续',1.2),
+('COLLEGE_MATH-LIM-003','college_math','大学','两个重要极限','极限与连续',1.2),
+('COLLEGE_MATH-LIM-004','college_math','大学','函数的连续性','极限与连续',1.4),
+('COLLEGE_MATH-LIM-005','college_math','大学','间断点分类','极限与连续',1.2),
+('COLLEGE_MATH-DER-006','college_math','大学','导数的定义与可导性','导数与微分',1.2),
+('COLLEGE_MATH-DER-007','college_math','大学','求导法则','导数与微分',1.4),
+('COLLEGE_MATH-DER-008','college_math','大学','高阶导数','导数与微分',1.2),
+('COLLEGE_MATH-DER-009','college_math','大学','微分与近似','导数与微分',1.2),
+('COLLEGE_MATH-DER-010','college_math','大学','隐函数与参数方程求导','导数与微分',1.4),
+('COLLEGE_MATH-MVT-011','college_math','大学','罗尔定理','中值定理与应用',1.2),
+('COLLEGE_MATH-MVT-012','college_math','大学','拉格朗日中值定理','中值定理与应用',1.2),
+('COLLEGE_MATH-MVT-013','college_math','大学','洛必达法则','中值定理与应用',1.4),
+('COLLEGE_MATH-MVT-014','college_math','大学','单调性与极值','中值定理与应用',1.2),
+('COLLEGE_MATH-MVT-015','college_math','大学','凹凸性与拐点','中值定理与应用',1.2),
+('COLLEGE_MATH-MVT-016','college_math','大学','渐近线','中值定理与应用',1.4),
+('COLLEGE_MATH-INT-017','college_math','大学','原函数与不定积分','不定积分',1.2),
+('COLLEGE_MATH-INT-018','college_math','大学','换元积分法','不定积分',1.2),
+('COLLEGE_MATH-INT-019','college_math','大学','分部积分法','不定积分',1.4),
+('COLLEGE_MATH-INT-020','college_math','大学','有理函数积分','不定积分',1.2),
+('COLLEGE_MATH-DEF-021','college_math','大学','定积分的定义与性质','定积分',1.2),
+('COLLEGE_MATH-DEF-022','college_math','大学','牛顿-莱布尼茨公式','定积分',1.4),
+('COLLEGE_MATH-DEF-023','college_math','大学','变限积分求导','定积分',1.2),
+('COLLEGE_MATH-DEF-024','college_math','大学','定积分的应用','定积分',1.2),
+('COLLEGE_MATH-DEF-025','college_math','大学','反常积分','定积分',1.4),
+('COLLEGE_MATH-SER-026','college_math','大学','常数项级数的收敛判别','级数',1.2),
+('COLLEGE_MATH-SER-027','college_math','大学','幂级数的收敛域','级数',1.2),
+('COLLEGE_MATH-SER-028','college_math','大学','泰勒展开','级数',1.4),
+('COLLEGE_MATH-MUL-029','college_math','大学','偏导数与全微分','多元微分',1.2),
+('COLLEGE_MATH-MUL-030','college_math','大学','多元函数的极值','多元微分',1.2),
+('COLLEGE_MATH-DBL-031','college_math','大学','二重积分的计算','二重积分',1.4),
+('COLLEGE_MATH-ODE-032','college_math','大学','可分离变量方程','微分方程',1.2),
+('COLLEGE_MATH-ODE-033','college_math','大学','一阶线性微分方程','微分方程',1.2),
 ('COLLEGE_PHYSICS-MECH-001','college_physics','大学','质点运动学','力学',1.3),
 ('COLLEGE_PHYSICS-MECH-002','college_physics','大学','牛顿运动定律与受力分析','力学',1.1),
 ('COLLEGE_PHYSICS-MECH-003','college_physics','大学','动量定理与动量守恒','力学',1.1),
@@ -1471,7 +1504,8 @@ INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_wei
 ('cne_h058','english_high','high','写保护海报句','必修第二册 第2单元 Wildlife Protection',1.1),
 ('cne_h059','english_high','high','互联网','必修第二册 第3单元 The Internet',1.1),
 ('cne_h060','english_high','high','在线行为','必修第二册 第3单元 The Internet',1.1),
-('cne_h061','english_high','high','现在完成时的被动语态','必修第二册 第3单元 The Internet',1.1),
+('cne_h061','english_high','high','现在完成时的被动语态','必修第二册 第3单元 The Internet',1.1);
+INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VALUES
 ('cne_h062','english_high','high','since 与现在完成时','必修第二册 第3单元 The Internet',1.1),
 ('cne_h063','english_high','high','谈论网络安全','必修第二册 第3单元 The Internet',1.1),
 ('cne_h064','english_high','high','读网络短文','必修第二册 第3单元 The Internet',1.1),
@@ -1504,8 +1538,7 @@ INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_wei
 ('cne_h091','english_high','high','善行','必修第三册 第2单元 Morals and Virtues',1.1),
 ('cne_h092','english_high','high','不定式作定语和宾语','必修第三册 第2单元 Morals and Virtues',1.1),
 ('cne_h093','english_high','high','不定式作目的状语','必修第三册 第2单元 Morals and Virtues',1.1),
-('cne_h094','english_high','high','评价行为','必修第三册 第2单元 Morals and Virtues',1.1);
-INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VALUES
+('cne_h094','english_high','high','评价行为','必修第三册 第2单元 Morals and Virtues',1.1),
 ('cne_h095','english_high','high','读善行短文','必修第三册 第2单元 Morals and Virtues',1.1),
 ('cne_h096','english_high','high','写评论句','必修第三册 第2单元 Morals and Virtues',1.1),
 ('cne_h097','english_high','high','多元文化','必修第三册 第3单元 Diverse Cultures',1.1),
@@ -1972,7 +2005,8 @@ INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_wei
 ('cne_p015','english_primary','primary','介绍身体部位','三年级下册 第2单元 My words and actions',1.1),
 ('cne_p016','english_primary','primary','读懂五官介绍','三年级下册 第2单元 My words and actions',1.1),
 ('cne_p043','english_primary','primary','短元音 o','三年级下册 第3单元 Tools and senses for learning',1.1),
-('cne_p066','english_primary','primary','o-e 的读音','三年级下册 第3单元 Tools and senses for learning',1.1),
+('cne_p066','english_primary','primary','o-e 的读音','三年级下册 第3单元 Tools and senses for learning',1.1);
+INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VALUES
 ('cne_p058','english_primary','primary','教室物品','三年级下册 第3单元 Tools and senses for learning',1.1),
 ('cne_p063','english_primary','primary','书包里的文具','三年级下册 第3单元 Tools and senses for learning',1.1),
 ('cne_p059','english_primary','primary','Let''s 建议句','三年级下册 第3单元 Tools and senses for learning',1.1),
@@ -2005,8 +2039,7 @@ INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_wei
 ('cne_p083','english_primary','primary','读懂家人职业','四年级上册 第1单元 Helping at home',1.1),
 ('cne_p209','english_primary','primary','家务活动','四年级上册 第1单元 Helping at home',1.1),
 ('cne_p210','english_primary','primary','帮忙做家务','四年级上册 第1单元 Helping at home',1.1),
-('cne_p211','english_primary','primary','读懂快乐家庭介绍','四年级上册 第1单元 Helping at home',1.1);
-INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VALUES
+('cne_p211','english_primary','primary','读懂快乐家庭介绍','四年级上册 第1单元 Helping at home',1.1),
 ('cne_p067','english_primary','primary','描述朋友','四年级上册 第2单元 My friends',1.1),
 ('cne_p068','english_primary','primary','He has 与 I have','四年级上册 第2单元 My friends',1.1),
 ('cne_p069','english_primary','primary','介绍朋友','四年级上册 第2单元 My friends',1.1),
@@ -2473,7 +2506,8 @@ INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_wei
 ('cnh_h089','history_high','high','古代的生产工具与劳作','选必二 第二单元 生产工具与劳作方式 第4课',1.1),
 ('cnh_h090','history_high','high','工业革命与技术变革','选必二 第二单元 生产工具与劳作方式 第5课',1.1),
 ('cnh_h091','history_high','high','工厂制度与劳作方式的变化','选必二 第二单元 生产工具与劳作方式 第5课',1.1),
-('cnh_h092','history_high','high','现代科技进步与人类社会发展','选必二 第二单元 生产工具与劳作方式 第6课',1.1),
+('cnh_h092','history_high','high','现代科技进步与人类社会发展','选必二 第二单元 生产工具与劳作方式 第6课',1.1);
+INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VALUES
 ('cnh_h093','history_high','high','古代的商业贸易','选必二 第三单元 商业贸易与日常生活 第7课',1.1),
 ('cnh_h094','history_high','high','世界市场的形成与近代商业贸易','选必二 第三单元 商业贸易与日常生活 第8课',1.1),
 ('cnh_h095','history_high','high','近代商业制度与消费生活的变化','选必二 第三单元 商业贸易与日常生活 第8课',1.1),
@@ -2506,8 +2540,7 @@ INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_wei
 ('cnh_j002','history_junior','junior','原始农业与史前社会','七年级上册 第1单元 史前时期：原始社会与中华文明的起源',1.1),
 ('cnh_j003','history_junior','junior','中华文明的起源','七年级上册 第1单元 史前时期：原始社会与中华文明的起源',1.1),
 ('cnh_j004','history_junior','junior','夏商西周王朝的更替','七年级上册 第2单元 夏商周时期：奴隶制王朝的更替和向封建社会的过渡',1.1),
-('cnh_j005','history_junior','junior','动荡变化中的春秋时期','七年级上册 第2单元 夏商周时期：奴隶制王朝的更替和向封建社会的过渡',1.1);
-INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VALUES
+('cnh_j005','history_junior','junior','动荡变化中的春秋时期','七年级上册 第2单元 夏商周时期：奴隶制王朝的更替和向封建社会的过渡',1.1),
 ('cnh_j006','history_junior','junior','战国时期的社会变革','七年级上册 第2单元 夏商周时期：奴隶制王朝的更替和向封建社会的过渡',1.1),
 ('cnh_j007','history_junior','junior','百家争鸣','七年级上册 第2单元 夏商周时期：奴隶制王朝的更替和向封建社会的过渡',1.1),
 ('cnh_j008','history_junior','junior','夏商周时期的科技与文化','七年级上册 第2单元 夏商周时期：奴隶制王朝的更替和向封建社会的过渡',1.1),
@@ -2974,7 +3007,8 @@ INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_wei
 ('cnm_064','math_junior','junior','垂线','七下 第七章 相交线与平行线 7.1.2',1.2),
 ('cnm_065','math_junior','junior','垂线段最短与点到直线的距离','七下 第七章 相交线与平行线 7.1.2',1.2),
 ('cnm_066','math_junior','junior','同位角、内错角、同旁内角','七下 第七章 相交线与平行线 7.1.3',1.1),
-('cnm_067','math_junior','junior','平行线与平行公理','七下 第七章 相交线与平行线 7.2.1',1.3),
+('cnm_067','math_junior','junior','平行线与平行公理','七下 第七章 相交线与平行线 7.2.1',1.3);
+INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VALUES
 ('cnm_068','math_junior','junior','平行线的判定','七下 第七章 相交线与平行线 7.2.2',1.2),
 ('cnm_069','math_junior','junior','平行线的性质','七下 第七章 相交线与平行线 7.2.3',1.2),
 ('cnm_070','math_junior','junior','平行线判定与性质的综合应用','七下 第七章 相交线与平行线 7.2.3',1.2),
@@ -3007,8 +3041,7 @@ INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_wei
 ('cnm_097','math_junior','junior','一元一次不等式的解法','七下 第十一章 不等式与不等式组 11.2',1.1),
 ('cnm_098','math_junior','junior','一元一次不等式的应用','七下 第十一章 不等式与不等式组 11.2',1.1),
 ('cnm_099','math_junior','junior','一元一次不等式组的解法','七下 第十一章 不等式与不等式组 11.3',1.1),
-('cnm_100','math_junior','junior','不等式组的应用','七下 第十一章 不等式与不等式组 11.3',1.1);
-INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VALUES
+('cnm_100','math_junior','junior','不等式组的应用','七下 第十一章 不等式与不等式组 11.3',1.1),
 ('cnm_101','math_junior','junior','综合与实践：低碳生活','七下 第十一章 不等式与不等式组 综合与实践',1.2),
 ('cnm_300','math_junior','junior','统计活动的基本过程','七下 第十二章 数据的收集、整理与描述 12.1',1.1),
 ('cnm_102','math_junior','junior','全面调查与抽样调查','七下 第十二章 数据的收集、整理与描述 12.1.1',1.1),
@@ -3475,7 +3508,8 @@ INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_wei
 ('cnm_p252','math_primary','primary','逆向用加法解决问题','一年级上册 第5单元 20以内的进位加法',1.2),
 ('cnm_p253','math_primary','primary','用加减法解决问题','一年级上册 第2单元 6～10的认识和加、减法',1.2),
 ('cnm_p254','math_primary','primary','拼一拼','一年级上册 第3单元 认识立体图形',1.1),
-('cnm_p255','math_primary','primary','七巧板','一年级下册 第1单元 认识平面图形',1.1),
+('cnm_p255','math_primary','primary','七巧板','一年级下册 第1单元 认识平面图形',1.1);
+INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VALUES
 ('cnm_p256','math_primary','primary','解决含有多余信息的问题','一年级下册 第2单元 20以内的退位减法',1.1),
 ('cnm_p257','math_primary','primary','读法和写法','一年级下册 第3单元 100以内数的认识',1.1),
 ('cnm_p258','math_primary','primary','100的认识','一年级下册 第3单元 100以内数的认识',1.1),
@@ -3508,8 +3542,7 @@ INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_wei
 ('cnm_p285','math_primary','primary','年历设计师','三年级下册 综合与实践 年、月、日的秘密',1.1),
 ('cnm_p286','math_primary','primary','整时、半时','一年级下册 综合与实践 时间的初步认识',1.1),
 ('cnm_p287','math_primary','primary','读钟面上的时刻','二年级下册 综合与实践 时间在哪里',1.1),
-('cnm_p288','math_primary','primary','数墙','一年级下册 第7单元 数学广场',1.1);
-INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VALUES
+('cnm_p288','math_primary','primary','数墙','一年级下册 第7单元 数学广场',1.1),
 ('cnm_p289','math_primary','primary','组算式','一年级下册 综合与实践 20 以内数的加减法（二）',1.1),
 ('cnm_p290','math_primary','primary','20以内加减法表的整理','一年级上册 第6单元 20 以内数的加减法（一）',1.1),
 ('cnm_p291','math_primary','primary','长短、高矮的比较','一年级下册 综合与实践 长度的比较与测量',1.1),
@@ -3976,7 +4009,8 @@ INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_wei
 ('cnp_009','physics_junior','junior','跨学科实践：制作隔音房间模型','八上 第二章 声现象 2.5',1.2),
 ('cnp_010','physics_junior','junior','温度','八上 第三章 物态变化 3.1',1.2),
 ('cnp_011','physics_junior','junior','熔化和凝固','八上 第三章 物态变化 3.2',1.2),
-('cnp_012','physics_junior','junior','汽化和液化','八上 第三章 物态变化 3.3',1.2),
+('cnp_012','physics_junior','junior','汽化和液化','八上 第三章 物态变化 3.3',1.2);
+INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VALUES
 ('cnp_013','physics_junior','junior','升华和凝华','八上 第三章 物态变化 3.4',1.2),
 ('cnp_014','physics_junior','junior','跨学科实践：探索厨房中的物态变化问题','八上 第三章 物态变化 3.5',1.2),
 ('cnp_015','physics_junior','junior','光的直线传播','八上 第四章 光现象 4.1',1.2),
@@ -4009,8 +4043,7 @@ INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_wei
 ('cnp_042','physics_junior','junior','阿基米德原理','八下 第十章 浮力 10.2',1.1),
 ('cnp_043','physics_junior','junior','物体的浮沉条件及应用','八下 第十章 浮力 10.3',1.1),
 ('cnp_044','physics_junior','junior','跨学科实践：制作微型密度计','八下 第十章 浮力 10.4',1.2),
-('cnp_045','physics_junior','junior','功','八下 第十一章 功和机械能 11.1',1.2);
-INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VALUES
+('cnp_045','physics_junior','junior','功','八下 第十一章 功和机械能 11.1',1.2),
 ('cnp_046','physics_junior','junior','功率','八下 第十一章 功和机械能 11.2',1.1),
 ('cnp_047','physics_junior','junior','动能和势能','八下 第十一章 功和机械能 11.3',1.2),
 ('cnp_048','physics_junior','junior','机械能及其转化','八下 第十一章 功和机械能 11.4',1.2),
@@ -4477,7 +4510,8 @@ INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_wei
 ('cns_p201','science_primary','primary','地球的公转','六年级上册 第3单元 地球的运动',1.1),
 ('cns_p246','science_primary','primary','四季变化','六年级上册 第3单元 地球的运动',1.1),
 ('cns_p202','science_primary','primary','时间在流逝','六年级上册 第4单元 计量时间',1.1),
-('cns_p203','science_primary','primary','用水计量时间','六年级上册 第4单元 计量时间',1.1),
+('cns_p203','science_primary','primary','用水计量时间','六年级上册 第4单元 计量时间',1.1);
+INSERT IGNORE INTO knowledge_point(code, subject, stage, name, chapter, exam_weight) VALUES
 ('cns_p247','science_primary','primary','做个水钟','六年级上册 第4单元 计量时间',1.1),
 ('cns_p248','science_primary','primary','改进水钟','六年级上册 第4单元 计量时间',1.1),
 ('cns_p204','science_primary','primary','机械摆钟','六年级上册 第4单元 计量时间',1.1),
@@ -6201,6 +6235,42 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnc_p491','cnc_p492','hard'),
 ('cnc_p492','cnc_p493','hard'),
 ('cnc_p489','cnc_p493','hard'),
+('COLLEGE_MATH-LIM-001','COLLEGE_MATH-LIM-002','hard'),
+('COLLEGE_MATH-LIM-001','COLLEGE_MATH-LIM-003','hard'),
+('COLLEGE_MATH-LIM-002','COLLEGE_MATH-LIM-003','hard'),
+('COLLEGE_MATH-LIM-003','COLLEGE_MATH-LIM-004','hard'),
+('COLLEGE_MATH-LIM-004','COLLEGE_MATH-LIM-005','hard'),
+('COLLEGE_MATH-LIM-005','COLLEGE_MATH-DER-006','hard'),
+('COLLEGE_MATH-DER-006','COLLEGE_MATH-DER-007','hard'),
+('COLLEGE_MATH-DER-007','COLLEGE_MATH-DER-008','hard'),
+('COLLEGE_MATH-DER-007','COLLEGE_MATH-DER-009','hard'),
+('COLLEGE_MATH-DER-007','COLLEGE_MATH-DER-010','hard'),
+('COLLEGE_MATH-LIM-004','COLLEGE_MATH-MVT-011','hard'),
+('COLLEGE_MATH-MVT-011','COLLEGE_MATH-MVT-012','hard'),
+('COLLEGE_MATH-LIM-002','COLLEGE_MATH-MVT-013','hard'),
+('COLLEGE_MATH-LIM-003','COLLEGE_MATH-MVT-013','hard'),
+('COLLEGE_MATH-MVT-013','COLLEGE_MATH-MVT-014','hard'),
+('COLLEGE_MATH-MVT-014','COLLEGE_MATH-MVT-015','hard'),
+('COLLEGE_MATH-MVT-014','COLLEGE_MATH-MVT-016','hard'),
+('COLLEGE_MATH-DER-007','COLLEGE_MATH-INT-017','hard'),
+('COLLEGE_MATH-INT-017','COLLEGE_MATH-INT-018','hard'),
+('COLLEGE_MATH-INT-017','COLLEGE_MATH-INT-019','hard'),
+('COLLEGE_MATH-INT-018','COLLEGE_MATH-INT-020','hard'),
+('COLLEGE_MATH-INT-017','COLLEGE_MATH-DEF-021','hard'),
+('COLLEGE_MATH-DEF-022','COLLEGE_MATH-DEF-022','hard'),
+('COLLEGE_MATH-DEF-023','COLLEGE_MATH-DEF-023','hard'),
+('COLLEGE_MATH-DEF-023','COLLEGE_MATH-DEF-024','hard'),
+('COLLEGE_MATH-DEF-023','COLLEGE_MATH-DEF-025','hard'),
+('COLLEGE_MATH-LIM-001','COLLEGE_MATH-SER-026','hard'),
+('COLLEGE_MATH-SER-028','COLLEGE_MATH-SER-027','hard'),
+('COLLEGE_MATH-DER-007','COLLEGE_MATH-SER-028','hard'),
+('COLLEGE_MATH-DER-008','COLLEGE_MATH-SER-028','hard'),
+('COLLEGE_MATH-DER-007','COLLEGE_MATH-MUL-029','hard'),
+('COLLEGE_MATH-DBL-031','COLLEGE_MATH-MUL-030','hard'),
+('COLLEGE_MATH-DBL-031','COLLEGE_MATH-DBL-031','hard'),
+('COLLEGE_MATH-ODE-032','COLLEGE_MATH-DBL-031','hard'),
+('COLLEGE_MATH-INT-017','COLLEGE_MATH-ODE-032','hard'),
+('COLLEGE_MATH-ODE-033','COLLEGE_MATH-ODE-033','hard'),
 ('COLLEGE_PHYSICS-MECH-001','COLLEGE_PHYSICS-MECH-002','hard'),
 ('COLLEGE_PHYSICS-MECH-002','COLLEGE_PHYSICS-MECH-003','hard'),
 ('COLLEGE_PHYSICS-MECH-002','COLLEGE_PHYSICS-MECH-004','hard'),
@@ -6479,7 +6549,8 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cne_h060','cne_h061','hard'),
 ('cne_h061','cne_h062','hard'),
 ('cne_h062','cne_h063','hard'),
-('cne_h063','cne_h064','hard'),
+('cne_h063','cne_h064','hard');
+INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cne_h064','cne_h065','hard'),
 ('cne_h065','cne_h066','hard'),
 ('cne_h066','cne_h067','hard'),
@@ -6515,8 +6586,7 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cne_h096','cne_h097','hard'),
 ('cne_h097','cne_h098','hard'),
 ('cne_h098','cne_h099','hard'),
-('cne_h099','cne_h100','hard');
-INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
+('cne_h099','cne_h100','hard'),
 ('cne_h100','cne_h101','hard'),
 ('cne_h101','cne_h102','hard'),
 ('cne_h102','cne_h103','hard'),
@@ -6980,7 +7050,8 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cne_j022','cne_j257','hard'),
 ('cne_j024','cne_j256','hard'),
 ('cne_j004','cne_j256','hard'),
-('cne_j190','cne_j191','hard'),
+('cne_j190','cne_j191','hard');
+INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cne_j193','cne_j194','hard'),
 ('cne_j194','cne_j195','hard'),
 ('cne_j192','cne_j195','hard'),
@@ -7016,8 +7087,7 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cne_j239','cne_j240','hard'),
 ('cne_j237','cne_j240','hard'),
 ('cne_j240','cne_j241','hard'),
-('cne_j241','cne_j242','hard');
-INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
+('cne_j241','cne_j242','hard'),
 ('cne_j188','cne_j242','hard'),
 ('cne_j242','cne_j243','hard'),
 ('cne_j004','cne_j243','hard'),
@@ -7481,7 +7551,8 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cng_h062','cng_h063','hard'),
 ('cng_h063','cng_h064','hard'),
 ('cng_h063','cng_h065','hard'),
-('cng_h064','cng_h065','hard'),
+('cng_h064','cng_h065','hard');
+INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cng_h063','cng_h066','hard'),
 ('cng_h065','cng_h066','hard'),
 ('cng_h064','cng_h067','hard'),
@@ -7517,8 +7588,7 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cng_h081','cng_h082','hard'),
 ('cng_h082','cng_h083','hard'),
 ('cng_h025','cng_h084','hard'),
-('cng_h075','cng_h084','hard');
-INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
+('cng_h075','cng_h084','hard'),
 ('cng_h083','cng_h084','hard'),
 ('cng_h084','cng_h085','hard'),
 ('cng_h085','cng_h086','hard'),
@@ -7982,7 +8052,8 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnh_j072','cnh_j073','hard'),
 ('cnh_j070','cnh_j073','hard'),
 ('cnh_j073','cnh_j074','hard'),
-('cnh_j074','cnh_j075','hard'),
+('cnh_j074','cnh_j075','hard');
+INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnh_j075','cnh_j076','hard'),
 ('cnh_j073','cnh_j076','hard'),
 ('cnh_j076','cnh_j077','hard'),
@@ -8018,8 +8089,7 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnh_j097','cnh_j098','hard'),
 ('cnh_j095','cnh_j098','hard'),
 ('cnh_j098','cnh_j099','hard'),
-('cnh_j023','cnh_j099','hard');
-INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
+('cnh_j023','cnh_j099','hard'),
 ('cnh_j099','cnh_j100','hard'),
 ('cnh_j100','cnh_j101','hard'),
 ('cnh_j101','cnh_j102','hard'),
@@ -8483,7 +8553,8 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnm_002','cnm_010','hard'),
 ('cnm_010','cnm_011','hard'),
 ('cnm_010','cnm_012','hard'),
-('cnm_011','cnm_013','hard'),
+('cnm_011','cnm_013','hard');
+INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnm_012','cnm_013','hard'),
 ('cnm_008','cnm_014','hard'),
 ('cnm_014','cnm_015','hard'),
@@ -8519,8 +8590,7 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnm_035','cnm_036','hard'),
 ('cnm_036','cnm_037','hard'),
 ('cnm_029','cnm_037','hard'),
-('cnm_036','cnm_038','hard');
-INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
+('cnm_036','cnm_038','hard'),
 ('cnm_030','cnm_038','hard'),
 ('cnm_029','cnm_039','hard'),
 ('cnm_039','cnm_040','hard'),
@@ -8984,7 +9054,8 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnm_268','cnm_270','hard'),
 ('cnm_180','cnm_270','hard'),
 ('cnm_120','cnm_270','hard'),
-('cnm_270','cnm_271','hard'),
+('cnm_270','cnm_271','hard');
+INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnm_269','cnm_271','hard'),
 ('cnm_126','cnm_271','hard'),
 ('cnm_271','cnm_272','hard'),
@@ -9020,8 +9091,7 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnm_286','cnm_287','hard'),
 ('cnm_287','cnm_289','hard'),
 ('cnm_288','cnm_289','hard'),
-('cnm_287','cnm_310','hard');
-INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
+('cnm_287','cnm_310','hard'),
 ('cnm_287','cnm_311','hard'),
 ('cnm_285','cnm_313','hard'),
 ('cnm_105','cnm_313','hard'),
@@ -9485,7 +9555,8 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnm_p024','cnm_p281','hard'),
 ('cnm_p044','cnm_p282','hard'),
 ('cnm_p046','cnm_p282','hard'),
-('cnm_p078','cnm_p283','hard'),
+('cnm_p078','cnm_p283','hard');
+INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnm_p077','cnm_p283','hard'),
 ('cnm_p093','cnm_p284','hard'),
 ('cnm_p091','cnm_p285','hard'),
@@ -9521,8 +9592,7 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnd_j013','cnd_j014','hard'),
 ('cnd_j014','cnd_j015','hard'),
 ('cnd_j016','cnd_j017','hard'),
-('cnd_j006','cnd_j021','hard');
-INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
+('cnd_j006','cnd_j021','hard'),
 ('cnd_j021','cnd_j022','hard'),
 ('cnd_j023','cnd_j024','hard'),
 ('cnd_j025','cnd_j107','hard'),
@@ -9986,7 +10056,8 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnp_h053','cnp_h067','hard'),
 ('cnp_h055','cnp_h067','hard'),
 ('cnp_h067','cnp_h068','hard'),
-('cnp_h068','cnp_h069','hard'),
+('cnp_h068','cnp_h069','hard');
+INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnp_h069','cnp_h070','hard'),
 ('cnp_h070','cnp_h071','hard'),
 ('cnp_h069','cnp_h071','hard'),
@@ -10022,8 +10093,7 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnp_h067','cnp_h084','hard'),
 ('cnp_h083','cnp_h085','hard'),
 ('cnp_h055','cnp_h085','hard'),
-('cnp_h084','cnp_h085','hard');
-INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
+('cnp_h084','cnp_h085','hard'),
 ('cnp_h085','cnp_h086','hard'),
 ('cnp_h018','cnp_h086','hard'),
 ('cnp_h086','cnp_h087','hard'),
@@ -10487,7 +10557,8 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnz_h070','cnz_h071','hard'),
 ('cnz_h071','cnz_h072','hard'),
 ('cnz_h071','cnz_h073','hard'),
-('cnz_h072','cnz_h073','hard'),
+('cnz_h072','cnz_h073','hard');
+INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnz_h067','cnz_h074','hard'),
 ('cnz_h073','cnz_h074','hard'),
 ('cnz_h067','cnz_h075','hard'),
@@ -10523,8 +10594,7 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cnz_h093','cnz_h094','hard'),
 ('cnz_h094','cnz_h095','hard'),
 ('cnz_h090','cnz_h096','hard'),
-('cnz_h095','cnz_h096','hard');
-INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
+('cnz_h095','cnz_h096','hard'),
 ('cnz_h096','cnz_h097','hard'),
 ('cnz_h096','cnz_h098','hard'),
 ('cnz_h097','cnz_h098','hard'),
@@ -10988,7 +11058,8 @@ INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cns_p221','cns_p258','hard'),
 ('cns_p258','cns_p222','hard'),
 ('cns_p221','cns_p222','hard'),
-('cns_p222','cns_p259','hard'),
+('cns_p222','cns_p259','hard');
+INSERT IGNORE INTO kp_dependency(prerequisite_id, topic_id, edge_type) VALUES
 ('cns_p122','cns_p259','hard'),
 ('cns_p259','cns_p260','hard');
 
@@ -21978,6 +22049,265 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CHINESE_PRIMARY-4444','cnc_p493','「词《卜算子·送鲍浩然之浙东》」典型题（standard）：「若到江南赶上春」的下一句是哪一句？ 参考答案：A。解析：赶上了江南的春天，就千万和春天待在一起。更尽一杯酒是王维的诗。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_PRIMARY-4445','cnc_p493','「词《卜算子·送鲍浩然之浙东》」典型题（standard）：这首词的作者是谁？ 参考答案：B。解析：送鲍浩然去浙东的是王观。王维写的是《送元二使安西》，两首送别不要记成一个人。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('CHINESE_PRIMARY-4446','cnc_p493','「词《卜算子·送鲍浩然之浙东》」课标要求（古诗文积累）：诵读优秀诗文，注意通过语气和节奏体会情感，背诵本学段古诗，分辨容易记混的字句。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
+('COLLEGE_MATH-0001','COLLEGE_MATH-LIM-001','【定义】数列极限：数列 a_n 的极限为 A 指：任给 ε>0，存在 N，当 n>N 时 |a_n-A|<ε。收敛数列必有界，且极限唯一；子列收敛方向必须一致。','definition','college_math'),
+('COLLEGE_MATH-0002','COLLEGE_MATH-LIM-001','【考核要点】数列极限：能用 ε-N 定义说明给定数列的极限。；能用夹逼准则求 n 项和型数列的极限。；能由子列极限不同判定数列发散。','criteria','college_math'),
+('COLLEGE_MATH-0003','COLLEGE_MATH-LIM-001','【解题步骤】数列极限：第1步 能用 ε-N 定义说明给定数列的极限。；第2步 能用夹逼准则求 n 项和型数列的极限。；第3步 能由子列极限不同判定数列发散。','method','college_math'),
+('COLLEGE_MATH-0004','COLLEGE_MATH-LIM-001','【例题】数列 a_n=(-1)^n 是否有极限？
+【参考答案】无。偶数子列极限为 1，奇数子列为 -1，两个子列极限不同，故原数列发散。','example','college_math'),
+('COLLEGE_MATH-0005','COLLEGE_MATH-LIM-001','【易错根因】数列极限：常见错误是只看前若干项就断言收敛，忽略子列方向必须一致这一必要条件。','pitfall','college_math'),
+('COLLEGE_MATH-0006','COLLEGE_MATH-LIM-001','【知识定位】数列极限属于「极限与连续」模块，是本课程的知识链起点。','context','college_math'),
+('COLLEGE_MATH-0007','COLLEGE_MATH-LIM-002','【定义】函数极限与无穷小：x→x0 时 f(x)→A 指：任给 ε>0，存在 δ>0，当 0<|x-x0|<δ 时 |f(x)-A|<ε。极限存在与函数在该点的取值无关；无穷小是极限为 0 的变量。','definition','college_math'),
+('COLLEGE_MATH-0008','COLLEGE_MATH-LIM-002','【考核要点】函数极限与无穷小：能判断分段函数在分界点处的极限是否存在。；能区分「极限存在」与「在该点连续」「在该点有定义」。；能利用无穷小的等价替换简化极限计算。','criteria','college_math'),
+('COLLEGE_MATH-0009','COLLEGE_MATH-LIM-002','【解题步骤】函数极限与无穷小：第1步 能判断分段函数在分界点处的极限是否存在。；第2步 能区分「极限存在」与「在该点连续」「在该点有定义」。；第3步 能利用无穷小的等价替换简化极限计算。','method','college_math'),
+('COLLEGE_MATH-0010','COLLEGE_MATH-LIM-002','【例题】f(x)=(x^2-1)/(x-1) 在 x→1 时的极限是多少？
+【参考答案】约去公因子后 f(x)=x+1，x→1 时极限为 2；注意 f(1) 本身无定义，但不影响极限。','example','college_math'),
+('COLLEGE_MATH-0011','COLLEGE_MATH-LIM-002','【易错根因】函数极限与无穷小：常见错误是直接把 x=1 代入得到 0/0 就判定「极限不存在」。','pitfall','college_math'),
+('COLLEGE_MATH-0012','COLLEGE_MATH-LIM-002','【知识定位】函数极限与无穷小属于「极限与连续」模块，学习前应先掌握：数列极限。','context','college_math'),
+('COLLEGE_MATH-0013','COLLEGE_MATH-LIM-003','【定义】两个重要极限：lim(x→0) sin x/x = 1，lim(x→∞)(1+1/x)^x = e。前者用于含三角函数的 0/0 型，后者用于 1^∞ 型；使用时必须把表达式凑成标准形式。','definition','college_math'),
+('COLLEGE_MATH-0014','COLLEGE_MATH-LIM-003','【关键关系】两个重要极限：lim(x→0) sin x/x = 1，lim(x→∞)(1+1/x)^x = e','formula','college_math'),
+('COLLEGE_MATH-0015','COLLEGE_MATH-LIM-003','【考核要点】两个重要极限：能把 sin(kx)/x 型极限化为标准形式。；能把 1^∞ 型极限化为 e 的指数形式。；能说明等价无穷小替换的适用条件（乘除可换、加减慎用）。','criteria','college_math'),
+('COLLEGE_MATH-0016','COLLEGE_MATH-LIM-003','【解题步骤】两个重要极限：第1步 能把 sin(kx)/x 型极限化为标准形式。；第2步 能把 1^∞ 型极限化为 e 的指数形式。；第3步 能说明等价无穷小替换的适用条件（乘除可换、加减慎用）。','method','college_math'),
+('COLLEGE_MATH-0017','COLLEGE_MATH-LIM-003','【例题】求 lim(x→0) (1+2x)^(1/x)。
+【参考答案】改写为 [(1+2x)^(1/(2x))]^2，内层极限为 e，故结果为 e^2。','example','college_math'),
+('COLLEGE_MATH-0018','COLLEGE_MATH-LIM-003','【易错根因】两个重要极限：常见错误是在加减式中随意用等价无穷小替换，导致主部被消掉。','pitfall','college_math'),
+('COLLEGE_MATH-0019','COLLEGE_MATH-LIM-003','【知识定位】两个重要极限属于「极限与连续」模块，学习前应先掌握：数列极限、函数极限与无穷小。','context','college_math'),
+('COLLEGE_MATH-0020','COLLEGE_MATH-LIM-004','【定义】函数的连续性：f 在 x0 连续指 lim(x→x0)f(x)=f(x0)，即左极限、右极限、函数值三者相等。闭区间上连续函数具有有界性、最值性、介值性与零点存在性。','definition','college_math'),
+('COLLEGE_MATH-0021','COLLEGE_MATH-LIM-004','【关键关系】函数的连续性：f 在 x0 连续指 lim(x→x0)f(x)=f(x0)，即左极限、右极限、函数值三者相等','formula','college_math'),
+('COLLEGE_MATH-0022','COLLEGE_MATH-LIM-004','【考核要点】函数的连续性：能判断分段函数在分界点是否连续并求出参数。；能用零点存在定理证明方程有根。；能叙述闭区间连续函数的四条基本性质。','criteria','college_math'),
+('COLLEGE_MATH-0023','COLLEGE_MATH-LIM-004','【解题步骤】函数的连续性：第1步 能判断分段函数在分界点是否连续并求出参数。；第2步 能用零点存在定理证明方程有根。；第3步 能叙述闭区间连续函数的四条基本性质。','method','college_math'),
+('COLLEGE_MATH-0024','COLLEGE_MATH-LIM-004','【例题】f(x)=sin x / x (x≠0)，f(0)=a，要使 f 在 0 处连续，a 应为多少？
+【参考答案】由重要极限 lim(x→0) sin x/x = 1，故 a=1。','example','college_math'),
+('COLLEGE_MATH-0025','COLLEGE_MATH-LIM-004','【易错根因】函数的连续性：常见错误是只验证了极限存在就断定连续，漏掉「函数值等于极限值」。','pitfall','college_math'),
+('COLLEGE_MATH-0026','COLLEGE_MATH-LIM-004','【知识定位】函数的连续性属于「极限与连续」模块，学习前应先掌握：两个重要极限。','context','college_math'),
+('COLLEGE_MATH-0027','COLLEGE_MATH-LIM-005','【定义】间断点分类：第一类间断点左右极限都存在：可去间断点（左右极限相等但不等于函数值）与跳跃间断点（左右极限不等）；第二类间断点至少一侧极限不存在（无穷、振荡）。','definition','college_math'),
+('COLLEGE_MATH-0028','COLLEGE_MATH-LIM-005','【考核要点】间断点分类：能求出给定函数的间断点并分类。；能通过补充定义把可去间断点变为连续。；能说明无穷间断点与振荡间断点的判别依据。','criteria','college_math'),
+('COLLEGE_MATH-0029','COLLEGE_MATH-LIM-005','【解题步骤】间断点分类：第1步 能求出给定函数的间断点并分类。；第2步 能通过补充定义把可去间断点变为连续。；第3步 能说明无穷间断点与振荡间断点的判别依据。','method','college_math'),
+('COLLEGE_MATH-0030','COLLEGE_MATH-LIM-005','【例题】f(x)=1/x 在 x=0 处属于哪类间断点？
+【参考答案】x→0+ 时 f→+∞，x→0- 时 f→-∞，极限不存在，属第二类（无穷）间断点。','example','college_math'),
+('COLLEGE_MATH-0031','COLLEGE_MATH-LIM-005','【易错根因】间断点分类：常见错误是把「函数无定义」直接等同于「可去间断点」。','pitfall','college_math'),
+('COLLEGE_MATH-0032','COLLEGE_MATH-LIM-005','【知识定位】间断点分类属于「极限与连续」模块，学习前应先掌握：函数的连续性。','context','college_math'),
+('COLLEGE_MATH-0033','COLLEGE_MATH-DER-006','【定义】导数的定义与可导性：f''(x0)=lim(Δx→0)[f(x0+Δx)-f(x0)]/Δx，几何上是切线斜率。可导必连续，连续不一定可导（如 |x| 在 0 处）。','definition','college_math'),
+('COLLEGE_MATH-0034','COLLEGE_MATH-DER-006','【关键关系】导数的定义与可导性：f''(x0)=lim(Δx→0)[f(x0+Δx)-f(x0)]/Δx，几何上是切线斜率','formula','college_math'),
+('COLLEGE_MATH-0035','COLLEGE_MATH-DER-006','【考核要点】导数的定义与可导性：能用定义式计算分段点处的导数。；能判断绝对值型函数在尖点处的可导性。；能说明「可导⇒连续」的逆命题不成立并举反例。','criteria','college_math'),
+('COLLEGE_MATH-0036','COLLEGE_MATH-DER-006','【解题步骤】导数的定义与可导性：第1步 能用定义式计算分段点处的导数。；第2步 能判断绝对值型函数在尖点处的可导性。；第3步 能说明「可导⇒连续」的逆命题不成立并举反例。','method','college_math'),
+('COLLEGE_MATH-0037','COLLEGE_MATH-DER-006','【例题】f(x)=|x| 在 x=0 处是否可导？
+【参考答案】左导数为 -1，右导数为 1，左右导数不等，故不可导（但连续）。','example','college_math'),
+('COLLEGE_MATH-0038','COLLEGE_MATH-DER-006','【易错根因】导数的定义与可导性：常见错误是看到图形连续就认为可导，忽略尖点处左右导数需相等。','pitfall','college_math'),
+('COLLEGE_MATH-0039','COLLEGE_MATH-DER-006','【知识定位】导数的定义与可导性属于「导数与微分」模块，学习前应先掌握：间断点分类。','context','college_math'),
+('COLLEGE_MATH-0040','COLLEGE_MATH-DER-007','【定义】求导法则：四则运算：(u±v)''=u''±v''，(uv)''=u''v+uv''，(u/v)''=(u''v-uv'')/v^2；复合函数链式法则 dy/dx=dy/du·du/dx，是求导的核心工具。','definition','college_math'),
+('COLLEGE_MATH-0041','COLLEGE_MATH-DER-007','【关键关系】求导法则：四则运算：(u±v)''=u''±v''，(uv)''=u''v+uv''，(u/v)''=(u''v-uv'')/v^2','formula','college_math'),
+('COLLEGE_MATH-0042','COLLEGE_MATH-DER-007','【考核要点】求导法则：能对由初等函数复合而成的函数逐层求导。；能处理含根式、分式、三角与指数混合的函数。；能识别并避免链式法则漏乘内层导数。','criteria','college_math'),
+('COLLEGE_MATH-0043','COLLEGE_MATH-DER-007','【解题步骤】求导法则：第1步 能对由初等函数复合而成的函数逐层求导。；第2步 能处理含根式、分式、三角与指数混合的函数。；第3步 能识别并避免链式法则漏乘内层导数。','method','college_math'),
+('COLLEGE_MATH-0044','COLLEGE_MATH-DER-007','【例题】求 y=ln(sin x) 的导数。
+【参考答案】外层 ln 的导数为 1/sin x，内层 sin x 的导数为 cos x，故 y''=cos x/sin x=cot x。','example','college_math'),
+('COLLEGE_MATH-0045','COLLEGE_MATH-DER-007','【易错根因】求导法则：常见错误是只对外层求导而漏乘内层导数。','pitfall','college_math'),
+('COLLEGE_MATH-0046','COLLEGE_MATH-DER-007','【知识定位】求导法则属于「导数与微分」模块，学习前应先掌握：导数的定义与可导性。','context','college_math'),
+('COLLEGE_MATH-0047','COLLEGE_MATH-DER-008','【定义】高阶导数：二阶导数是导数的导数，记 f''''(x)；n 阶导数常用归纳法或莱布尼茨公式 (uv)^(n)=ΣC(n,k)u^(k)v^(n-k) 求解。','definition','college_math'),
+('COLLEGE_MATH-0048','COLLEGE_MATH-DER-008','【关键关系】高阶导数：n 阶导数常用归纳法或莱布尼茨公式 (uv)^(n)=ΣC(n,k)u^(k)v^(n-k) 求解','formula','college_math'),
+('COLLEGE_MATH-0049','COLLEGE_MATH-DER-008','【考核要点】高阶导数：能求常见函数（e^x、sin x、x^n）的 n 阶导数通式。；能用莱布尼茨公式求乘积的高阶导数。；能说明二阶导数的物理意义（加速度、凹凸性）。','criteria','college_math'),
+('COLLEGE_MATH-0050','COLLEGE_MATH-DER-008','【解题步骤】高阶导数：第1步 能求常见函数（e^x、sin x、x^n）的 n 阶导数通式。；第2步 能用莱布尼茨公式求乘积的高阶导数。；第3步 能说明二阶导数的物理意义（加速度、凹凸性）。','method','college_math'),
+('COLLEGE_MATH-0051','COLLEGE_MATH-DER-008','【例题】求 y=x·e^x 的 n 阶导数。
+【参考答案】由莱布尼茨公式，y^(n)=e^x(x+n)。','example','college_math'),
+('COLLEGE_MATH-0052','COLLEGE_MATH-DER-008','【易错根因】高阶导数：常见错误是求乘积高阶导数时逐项展开却忘记组合系数 C(n,k)。','pitfall','college_math'),
+('COLLEGE_MATH-0053','COLLEGE_MATH-DER-008','【知识定位】高阶导数属于「导数与微分」模块，学习前应先掌握：求导法则。','context','college_math'),
+('COLLEGE_MATH-0054','COLLEGE_MATH-DER-009','【定义】微分与近似：dy=f''(x)dx 是函数增量的线性主部；f(x0+Δx)≈f(x0)+f''(x0)Δx 用于近似计算，误差是 o(Δx)。','definition','college_math'),
+('COLLEGE_MATH-0055','COLLEGE_MATH-DER-009','【关键关系】微分与近似：dy=f''(x)dx 是函数增量的线性主部','formula','college_math'),
+('COLLEGE_MATH-0056','COLLEGE_MATH-DER-009','【考核要点】微分与近似：能写出函数的微分表达式。；能用微分做一阶近似并估计误差。；能说明「可微⇔可导」在一元函数中成立。','criteria','college_math'),
+('COLLEGE_MATH-0057','COLLEGE_MATH-DER-009','【解题步骤】微分与近似：第1步 能写出函数的微分表达式。；第2步 能用微分做一阶近似并估计误差。；第3步 能说明「可微⇔可导」在一元函数中成立。','method','college_math'),
+('COLLEGE_MATH-0058','COLLEGE_MATH-DER-009','【例题】用微分近似计算 √(1.02)。
+【参考答案】取 f(x)=√x，x0=1，Δx=0.02，f''(1)=0.5，故 √1.02≈1+0.5×0.02=1.01。','example','college_math'),
+('COLLEGE_MATH-0059','COLLEGE_MATH-DER-009','【易错根因】微分与近似：常见错误是近似时忽略了 Δx 必须足够小这一前提。','pitfall','college_math'),
+('COLLEGE_MATH-0060','COLLEGE_MATH-DER-009','【知识定位】微分与近似属于「导数与微分」模块，学习前应先掌握：求导法则。','context','college_math'),
+('COLLEGE_MATH-0061','COLLEGE_MATH-DER-010','【定义】隐函数与参数方程求导：隐函数 F(x,y)=0 两边对 x 求导，把 y 看作 x 的函数，再解出 y''；参数方程 x=φ(t)、y=ψ(t) 的导数为 dy/dx=ψ''(t)/φ''(t)。','definition','college_math'),
+('COLLEGE_MATH-0062','COLLEGE_MATH-DER-010','【关键关系】隐函数与参数方程求导：隐函数 F(x,y)=0 两边对 x 求导，把 y 看作 x 的函数，再解出 y''','formula','college_math'),
+('COLLEGE_MATH-0063','COLLEGE_MATH-DER-010','【考核要点】隐函数与参数方程求导：能对给定隐函数方程求 dy/dx。；能对参数方程求一阶与二阶导数。；能说明参数方程二阶导数需再除以 φ''(t)。','criteria','college_math'),
+('COLLEGE_MATH-0064','COLLEGE_MATH-DER-010','【解题步骤】隐函数与参数方程求导：第1步 能对给定隐函数方程求 dy/dx。；第2步 能对参数方程求一阶与二阶导数。；第3步 能说明参数方程二阶导数需再除以 φ''(t)。','method','college_math'),
+('COLLEGE_MATH-0065','COLLEGE_MATH-DER-010','【例题】由 x^2+y^2=1 求 dy/dx。
+【参考答案】两边对 x 求导得 2x+2y·y''=0，故 y''=-x/y。','example','college_math'),
+('COLLEGE_MATH-0066','COLLEGE_MATH-DER-010','【易错根因】隐函数与参数方程求导：常见错误是参数方程求二阶导数时直接对一阶结果再对 t 求导，漏除以 x''(t)。','pitfall','college_math'),
+('COLLEGE_MATH-0067','COLLEGE_MATH-DER-010','【知识定位】隐函数与参数方程求导属于「导数与微分」模块，学习前应先掌握：求导法则。','context','college_math'),
+('COLLEGE_MATH-0068','COLLEGE_MATH-MVT-011','【定义】罗尔定理：若 f 在 [a,b] 连续、(a,b) 可导，且 f(a)=f(b)，则存在 ξ∈(a,b) 使 f''(ξ)=0。它是拉格朗日中值定理的特例。','definition','college_math'),
+('COLLEGE_MATH-0069','COLLEGE_MATH-MVT-011','【关键关系】罗尔定理：若 f 在 [a,b] 连续、(a,b) 可导，且 f(a)=f(b)，则存在 ξ∈(a,b) 使 f''(ξ)=0','formula','college_math'),
+('COLLEGE_MATH-0070','COLLEGE_MATH-MVT-011','【考核要点】罗尔定理：能验证罗尔定理的三个条件。；能用罗尔定理证明方程根的个数。；能构造辅助函数把结论转化为罗尔定理形式。','criteria','college_math'),
+('COLLEGE_MATH-0071','COLLEGE_MATH-MVT-011','【解题步骤】罗尔定理：第1步 能验证罗尔定理的三个条件。；第2步 能用罗尔定理证明方程根的个数。；第3步 能构造辅助函数把结论转化为罗尔定理形式。','method','college_math'),
+('COLLEGE_MATH-0072','COLLEGE_MATH-MVT-011','【例题】证明方程 x^3-3x+1=0 在 (0,1) 内至少有一个根。
+【参考答案】令 f(x)=x^3-3x+1，f(0)=1>0，f(1)=-1<0，由零点定理存在根；注意此题用零点定理而非罗尔定理。','example','college_math'),
+('COLLEGE_MATH-0073','COLLEGE_MATH-MVT-011','【易错根因】罗尔定理：常见错误是条件验证不全（漏掉端点相等或开区间可导）就下结论。','pitfall','college_math'),
+('COLLEGE_MATH-0074','COLLEGE_MATH-MVT-011','【知识定位】罗尔定理属于「中值定理与应用」模块，学习前应先掌握：函数的连续性。','context','college_math'),
+('COLLEGE_MATH-0075','COLLEGE_MATH-MVT-012','【定义】拉格朗日中值定理：若 f 在 [a,b] 连续、(a,b) 可导，则存在 ξ 使 f(b)-f(a)=f''(ξ)(b-a)。它是用导数研究函数整体性质（单调、不等式）的桥梁。','definition','college_math'),
+('COLLEGE_MATH-0076','COLLEGE_MATH-MVT-012','【关键关系】拉格朗日中值定理：若 f 在 [a,b] 连续、(a,b) 可导，则存在 ξ 使 f(b)-f(a)=f''(ξ)(b-a)','formula','college_math'),
+('COLLEGE_MATH-0077','COLLEGE_MATH-MVT-012','【考核要点】拉格朗日中值定理：能写出中值定理的结论并说明几何意义。；能用中值定理证明不等式。；能由 f''≡0 推出 f 为常数。','criteria','college_math'),
+('COLLEGE_MATH-0078','COLLEGE_MATH-MVT-012','【解题步骤】拉格朗日中值定理：第1步 能写出中值定理的结论并说明几何意义。；第2步 能用中值定理证明不等式。；第3步 能由 f''≡0 推出 f 为常数。','method','college_math'),
+('COLLEGE_MATH-0079','COLLEGE_MATH-MVT-012','【例题】证明当 x>0 时 ln(1+x)<x。
+【参考答案】令 f(t)=ln(1+t)，在 [0,x] 上用拉格朗日中值定理：ln(1+x)-ln1=x/(1+ξ)，ξ∈(0,x)，故 ln(1+x)=x/(1+ξ)<x。','example','college_math'),
+('COLLEGE_MATH-0080','COLLEGE_MATH-MVT-012','【易错根因】拉格朗日中值定理：常见错误是直接对不等式两端求导比较，忽略需要先构造合适函数。','pitfall','college_math'),
+('COLLEGE_MATH-0081','COLLEGE_MATH-MVT-012','【知识定位】拉格朗日中值定理属于「中值定理与应用」模块，学习前应先掌握：罗尔定理。','context','college_math');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('COLLEGE_MATH-0082','COLLEGE_MATH-MVT-013','【定义】洛必达法则：对 0/0 或 ∞/∞ 型未定式，若 lim f''/g'' 存在，则 lim f/g=lim f''/g''。使用前必须先确认是未定式，且导数之比的极限存在或为无穷。','definition','college_math'),
+('COLLEGE_MATH-0083','COLLEGE_MATH-MVT-013','【关键关系】洛必达法则：对 0/0 或 ∞/∞ 型未定式，若 lim f''/g'' 存在，则 lim f/g=lim f''/g''','formula','college_math'),
+('COLLEGE_MATH-0084','COLLEGE_MATH-MVT-013','【考核要点】洛必达法则：能判断极限是否属于 0/0 或 ∞/∞ 型。；能对含指数、对数、三角的未定式连续使用洛必达。；能把 0·∞、∞-∞ 型化为标准未定式。','criteria','college_math'),
+('COLLEGE_MATH-0085','COLLEGE_MATH-MVT-013','【解题步骤】洛必达法则：第1步 能判断极限是否属于 0/0 或 ∞/∞ 型。；第2步 能对含指数、对数、三角的未定式连续使用洛必达。；第3步 能把 0·∞、∞-∞ 型化为标准未定式。','method','college_math'),
+('COLLEGE_MATH-0086','COLLEGE_MATH-MVT-013','【例题】求 lim(x→0)(e^x-1-x)/x^2。
+【参考答案】两次洛必达：分子 e^x-1 → e^x，分母 2x → 2，极限为 1/2。','example','college_math'),
+('COLLEGE_MATH-0087','COLLEGE_MATH-MVT-013','【易错根因】洛必达法则：常见错误是对非未定式（如 1/0）使用洛必达，得到错误结果。','pitfall','college_math'),
+('COLLEGE_MATH-0088','COLLEGE_MATH-MVT-013','【知识定位】洛必达法则属于「中值定理与应用」模块，学习前应先掌握：函数极限与无穷小、两个重要极限。','context','college_math'),
+('COLLEGE_MATH-0089','COLLEGE_MATH-MVT-014','【定义】单调性与极值：f''>0 单调递增、f''<0 单调递减；f''=0 且两侧变号的点为极值点，需用第一或第二充分条件判定。','definition','college_math'),
+('COLLEGE_MATH-0090','COLLEGE_MATH-MVT-014','【关键关系】单调性与极值：f''=0 且两侧变号的点为极值点，需用第一或第二充分条件判定','formula','college_math'),
+('COLLEGE_MATH-0091','COLLEGE_MATH-MVT-014','【考核要点】单调性与极值：能由导数符号写出单调区间。；能求出函数的极值点与极值。；能区分「驻点」与「极值点」。','criteria','college_math'),
+('COLLEGE_MATH-0092','COLLEGE_MATH-MVT-014','【解题步骤】单调性与极值：第1步 能由导数符号写出单调区间。；第2步 能求出函数的极值点与极值。；第3步 能区分「驻点」与「极值点」。','method','college_math'),
+('COLLEGE_MATH-0093','COLLEGE_MATH-MVT-014','【例题】求 f(x)=x^3-3x 的极值。
+【参考答案】f''(x)=3x^2-3=3(x-1)(x+1)，x=-1 处取极大值 f(-1)=2，x=1 处取极小值 f(1)=-2。','example','college_math'),
+('COLLEGE_MATH-0094','COLLEGE_MATH-MVT-014','【易错根因】单调性与极值：常见错误是把 f''=0 的点全部当作极值点，忽略导数不变号的情况（如 x^3 在 0 处）。','pitfall','college_math'),
+('COLLEGE_MATH-0095','COLLEGE_MATH-MVT-014','【知识定位】单调性与极值属于「中值定理与应用」模块，学习前应先掌握：洛必达法则。','context','college_math'),
+('COLLEGE_MATH-0096','COLLEGE_MATH-MVT-015','【定义】凹凸性与拐点：f''''>0 曲线凹（下凸），f''''<0 曲线凸（上凸）；f'''' 变号的点为拐点。拐点处不一定 f''''=0（如 x^(1/3) 在 0 处）。','definition','college_math'),
+('COLLEGE_MATH-0097','COLLEGE_MATH-MVT-015','【关键关系】凹凸性与拐点：拐点处不一定 f''''=0（如 x^(1/3) 在 0 处）','formula','college_math'),
+('COLLEGE_MATH-0098','COLLEGE_MATH-MVT-015','【考核要点】凹凸性与拐点：能由二阶导数判断凹凸区间。；能求出曲线的拐点。；能说明拐点与极值点的区别。','criteria','college_math'),
+('COLLEGE_MATH-0099','COLLEGE_MATH-MVT-015','【解题步骤】凹凸性与拐点：第1步 能由二阶导数判断凹凸区间。；第2步 能求出曲线的拐点。；第3步 能说明拐点与极值点的区别。','method','college_math'),
+('COLLEGE_MATH-0100','COLLEGE_MATH-MVT-015','【例题】求 y=x^3 的凹凸区间与拐点。
+【参考答案】y''''=6x，x>0 时 y''''>0 凹，x<0 时 y''''<0 凸，拐点为 (0,0)。','example','college_math'),
+('COLLEGE_MATH-0101','COLLEGE_MATH-MVT-015','【易错根因】凹凸性与拐点：常见错误是把 f''''=0 的点直接判定为拐点，忽略还需两侧变号。','pitfall','college_math'),
+('COLLEGE_MATH-0102','COLLEGE_MATH-MVT-015','【知识定位】凹凸性与拐点属于「中值定理与应用」模块，学习前应先掌握：单调性与极值。','context','college_math'),
+('COLLEGE_MATH-0103','COLLEGE_MATH-MVT-016','【定义】渐近线：水平渐近线：lim(x→±∞)f(x)=b；铅直渐近线：lim(x→a)f(x)=∞；斜渐近线：k=lim f(x)/x，b=lim[f(x)-kx]。','definition','college_math'),
+('COLLEGE_MATH-0104','COLLEGE_MATH-MVT-016','【关键关系】渐近线：水平渐近线：lim(x→±∞)f(x)=b','formula','college_math'),
+('COLLEGE_MATH-0105','COLLEGE_MATH-MVT-016','【考核要点】渐近线：能求出三类渐近线。；能判断函数在无穷远处是否趋于某一直线。；能说明铅直渐近线只可能出现在无定义点或区间端点。','criteria','college_math'),
+('COLLEGE_MATH-0106','COLLEGE_MATH-MVT-016','【解题步骤】渐近线：第1步 能求出三类渐近线。；第2步 能判断函数在无穷远处是否趋于某一直线。；第3步 能说明铅直渐近线只可能出现在无定义点或区间端点。','method','college_math'),
+('COLLEGE_MATH-0107','COLLEGE_MATH-MVT-016','【例题】求 y=(x^2+1)/x 的渐近线。
+【参考答案】y=x+1/x；x→0 时 y→∞ 得铅直渐近线 x=0，x→∞ 时 y-x=1/x→0 得斜渐近线 y=x。','example','college_math'),
+('COLLEGE_MATH-0108','COLLEGE_MATH-MVT-016','【易错根因】渐近线：常见错误是只检查水平渐近线，漏掉斜渐近线。','pitfall','college_math'),
+('COLLEGE_MATH-0109','COLLEGE_MATH-MVT-016','【知识定位】渐近线属于「中值定理与应用」模块，学习前应先掌握：单调性与极值。','context','college_math'),
+('COLLEGE_MATH-0110','COLLEGE_MATH-INT-017','【定义】原函数与不定积分：若 F''(x)=f(x)，则 F 是 f 的原函数，∫f(x)dx=F(x)+C。原函数存在定理：连续函数必有原函数。','definition','college_math'),
+('COLLEGE_MATH-0111','COLLEGE_MATH-INT-017','【关键关系】原函数与不定积分：若 F''(x)=f(x)，则 F 是 f 的原函数，∫f(x)dx=F(x)+C','formula','college_math'),
+('COLLEGE_MATH-0112','COLLEGE_MATH-INT-017','【考核要点】原函数与不定积分：能写出基本积分表中的常见结果。；能说明不定积分结果中常数 C 的必要性。；能判断含跳跃间断点的函数是否有原函数。','criteria','college_math'),
+('COLLEGE_MATH-0113','COLLEGE_MATH-INT-017','【解题步骤】原函数与不定积分：第1步 能写出基本积分表中的常见结果。；第2步 能说明不定积分结果中常数 C 的必要性。；第3步 能判断含跳跃间断点的函数是否有原函数。','method','college_math'),
+('COLLEGE_MATH-0114','COLLEGE_MATH-INT-017','【例题】求 ∫(3x^2+2x)dx。
+【参考答案】逐项积分得 x^3+x^2+C。','example','college_math'),
+('COLLEGE_MATH-0115','COLLEGE_MATH-INT-017','【易错根因】原函数与不定积分：常见错误是求导验证时忘记对常数项求导为 0 的核对。','pitfall','college_math'),
+('COLLEGE_MATH-0116','COLLEGE_MATH-INT-017','【知识定位】原函数与不定积分属于「不定积分」模块，学习前应先掌握：求导法则。','context','college_math'),
+('COLLEGE_MATH-0117','COLLEGE_MATH-INT-018','【定义】换元积分法：第一类换元（凑微分）：∫f(φ(x))φ''(x)dx=∫f(u)du；第二类换元：令 x=φ(t) 消去根式或三角式。换元后必须回代。','definition','college_math'),
+('COLLEGE_MATH-0118','COLLEGE_MATH-INT-018','【关键关系】换元积分法：第一类换元（凑微分）：∫f(φ(x))φ''(x)dx=∫f(u)du','formula','college_math'),
+('COLLEGE_MATH-0119','COLLEGE_MATH-INT-018','【考核要点】换元积分法：能用凑微分求复合函数积分。；能用三角代换处理含 √(a^2-x^2) 的积分。；能在换元后正确回代原变量。','criteria','college_math'),
+('COLLEGE_MATH-0120','COLLEGE_MATH-INT-018','【解题步骤】换元积分法：第1步 能用凑微分求复合函数积分。；第2步 能用三角代换处理含 √(a^2-x^2) 的积分。；第3步 能在换元后正确回代原变量。','method','college_math'),
+('COLLEGE_MATH-0121','COLLEGE_MATH-INT-018','【例题】求 ∫x·e^(x^2)dx。
+【参考答案】令 u=x^2，du=2xdx，原式=(1/2)∫e^u du=(1/2)e^(x^2)+C。','example','college_math'),
+('COLLEGE_MATH-0122','COLLEGE_MATH-INT-018','【易错根因】换元积分法：常见错误是换元后忘记乘 du 带来的系数，或忘记回代。','pitfall','college_math'),
+('COLLEGE_MATH-0123','COLLEGE_MATH-INT-018','【知识定位】换元积分法属于「不定积分」模块，学习前应先掌握：原函数与不定积分。','context','college_math'),
+('COLLEGE_MATH-0124','COLLEGE_MATH-INT-019','【定义】分部积分法：∫u dv=uv-∫v du，适用于被积函数为「多项式×指数/三角/对数」的情形；选择 u 的顺序通常按「反对幂指三」。','definition','college_math'),
+('COLLEGE_MATH-0125','COLLEGE_MATH-INT-019','【关键关系】分部积分法：∫u dv=uv-∫v du，适用于被积函数为「多项式×指数/三角/对数」的情形','formula','college_math'),
+('COLLEGE_MATH-0126','COLLEGE_MATH-INT-019','【考核要点】分部积分法：能正确选择 u 与 dv 化难为易。；能对含 ln x、arctan x 的积分使用分部积分。；能说明循环积分（如 e^x sin x）的处理方式。','criteria','college_math'),
+('COLLEGE_MATH-0127','COLLEGE_MATH-INT-019','【解题步骤】分部积分法：第1步 能正确选择 u 与 dv 化难为易。；第2步 能对含 ln x、arctan x 的积分使用分部积分。；第3步 能说明循环积分（如 e^x sin x）的处理方式。','method','college_math'),
+('COLLEGE_MATH-0128','COLLEGE_MATH-INT-019','【例题】求 ∫x·ln x dx。
+【参考答案】取 u=ln x，dv=xdx，则 =x^2/2·ln x-∫x/2 dx=x^2/2·ln x-x^2/4+C。','example','college_math'),
+('COLLEGE_MATH-0129','COLLEGE_MATH-INT-019','【易错根因】分部积分法：常见错误是把多项式选作 u、把 ln x 选作 dv，导致越积越复杂。','pitfall','college_math'),
+('COLLEGE_MATH-0130','COLLEGE_MATH-INT-019','【知识定位】分部积分法属于「不定积分」模块，学习前应先掌握：原函数与不定积分。','context','college_math'),
+('COLLEGE_MATH-0131','COLLEGE_MATH-INT-020','【定义】有理函数积分：真分式先做部分分式分解，按分母的因式类型拆成 A/(x-a) 与 (Bx+C)/(x^2+px+q)，再逐项积分；假分式先做多项式除法。','definition','college_math'),
+('COLLEGE_MATH-0132','COLLEGE_MATH-INT-020','【考核要点】有理函数积分：能把真分式分解为部分分式。；能处理含重因式与不可约二次因式的情形。；能对假分式先做除法化为真分式。','criteria','college_math'),
+('COLLEGE_MATH-0133','COLLEGE_MATH-INT-020','【解题步骤】有理函数积分：第1步 能把真分式分解为部分分式。；第2步 能处理含重因式与不可约二次因式的情形。；第3步 能对假分式先做除法化为真分式。','method','college_math'),
+('COLLEGE_MATH-0134','COLLEGE_MATH-INT-020','【例题】求 ∫1/(x^2-1)dx。
+【参考答案】分解为 1/2[1/(x-1)-1/(x+1)]，积分得 (1/2)ln|(x-1)/(x+1)|+C。','example','college_math'),
+('COLLEGE_MATH-0135','COLLEGE_MATH-INT-020','【易错根因】有理函数积分：常见错误是分解系数求解时漏掉重因式的幂次项。','pitfall','college_math'),
+('COLLEGE_MATH-0136','COLLEGE_MATH-INT-020','【知识定位】有理函数积分属于「不定积分」模块，学习前应先掌握：换元积分法。','context','college_math'),
+('COLLEGE_MATH-0137','COLLEGE_MATH-DEF-021','【定义】定积分的定义与性质：定积分是分割、近似、求和、取极限的黎曼和极限，几何上是曲边梯形面积（带符号）；具有线性、区间可加、保号与估值性质。','definition','college_math'),
+('COLLEGE_MATH-0138','COLLEGE_MATH-DEF-021','【考核要点】定积分的定义与性质：能把定积分写成黎曼和极限形式。；能利用奇偶性简化对称区间上的积分。；能用估值定理估计积分范围。','criteria','college_math'),
+('COLLEGE_MATH-0139','COLLEGE_MATH-DEF-021','【解题步骤】定积分的定义与性质：第1步 能把定积分写成黎曼和极限形式。；第2步 能利用奇偶性简化对称区间上的积分。；第3步 能用估值定理估计积分范围。','method','college_math'),
+('COLLEGE_MATH-0140','COLLEGE_MATH-DEF-021','【例题】计算 ∫(-1)^1 x^3 dx。
+【参考答案】被积函数为奇函数且区间对称，积分值为 0。','example','college_math'),
+('COLLEGE_MATH-0141','COLLEGE_MATH-DEF-021','【易错根因】定积分的定义与性质：常见错误是忽略「带符号面积」，把 x 轴下方的部分也当作正面积。','pitfall','college_math'),
+('COLLEGE_MATH-0142','COLLEGE_MATH-DEF-021','【知识定位】定积分的定义与性质属于「定积分」模块，学习前应先掌握：原函数与不定积分。','context','college_math'),
+('COLLEGE_MATH-0143','COLLEGE_MATH-DEF-022','【定义】牛顿-莱布尼茨公式：若 F 是 f 在 [a,b] 上的原函数且 f 连续，则 ∫(a,b)f(x)dx=F(b)-F(a)。它把定积分计算转化为求原函数。','definition','college_math'),
+('COLLEGE_MATH-0144','COLLEGE_MATH-DEF-022','【关键关系】牛顿-莱布尼茨公式：若 F 是 f 在 [a,b] 上的原函数且 f 连续，则 ∫(a,b)f(x)dx=F(b)-F(a)','formula','college_math'),
+('COLLEGE_MATH-0145','COLLEGE_MATH-DEF-022','【考核要点】牛顿-莱布尼茨公式：能用公式计算基本定积分。；能处理需要先换元再代入上下限的定积分。；能说明公式成立需要 f 在区间上连续（或可积且 F 连续）。','criteria','college_math'),
+('COLLEGE_MATH-0146','COLLEGE_MATH-DEF-022','【解题步骤】牛顿-莱布尼茨公式：第1步 能用公式计算基本定积分。；第2步 能处理需要先换元再代入上下限的定积分。；第3步 能说明公式成立需要 f 在区间上连续（或可积且 F 连续）。','method','college_math'),
+('COLLEGE_MATH-0147','COLLEGE_MATH-DEF-022','【例题】计算 ∫(0,1) x·e^(x^2) dx。
+【参考答案】令 u=x^2，上下限变为 0→1，原式=(1/2)(e-1)。','example','college_math'),
+('COLLEGE_MATH-0148','COLLEGE_MATH-DEF-022','【易错根因】牛顿-莱布尼茨公式：常见错误是换元后仍用原变量上下限，导致结果错误。','pitfall','college_math'),
+('COLLEGE_MATH-0149','COLLEGE_MATH-DEF-022','【知识定位】牛顿-莱布尼茨公式属于「定积分」模块，学习前应先掌握：牛顿-莱布尼茨公式。','context','college_math'),
+('COLLEGE_MATH-0150','COLLEGE_MATH-DEF-023','【定义】变限积分求导：Φ(x)=∫(a,x)f(t)dt，则 Φ''(x)=f(x)；若上限为 u(x)，则 Φ''(x)=f(u(x))·u''(x)。','definition','college_math'),
+('COLLEGE_MATH-0151','COLLEGE_MATH-DEF-023','【关键关系】变限积分求导：Φ(x)=∫(a,x)f(t)dt，则 Φ''(x)=f(x)','formula','college_math'),
+('COLLEGE_MATH-0152','COLLEGE_MATH-DEF-023','【考核要点】变限积分求导：能对上下限含变量的积分求导。；能处理上下限均为函数的情形。；能用变限积分构造辅助函数证明不等式。','criteria','college_math'),
+('COLLEGE_MATH-0153','COLLEGE_MATH-DEF-023','【解题步骤】变限积分求导：第1步 能对上下限含变量的积分求导。；第2步 能处理上下限均为函数的情形。；第3步 能用变限积分构造辅助函数证明不等式。','method','college_math'),
+('COLLEGE_MATH-0154','COLLEGE_MATH-DEF-023','【例题】求 d/dx ∫(0,x^2) sin t dt。
+【参考答案】由链式法则结果为 sin(x^2)·2x。','example','college_math'),
+('COLLEGE_MATH-0155','COLLEGE_MATH-DEF-023','【易错根因】变限积分求导：常见错误是只写 sin(x^2)，漏乘上限的导数 2x。','pitfall','college_math'),
+('COLLEGE_MATH-0156','COLLEGE_MATH-DEF-023','【知识定位】变限积分求导属于「定积分」模块，学习前应先掌握：变限积分求导。','context','college_math'),
+('COLLEGE_MATH-0157','COLLEGE_MATH-DEF-024','【定义】定积分的应用：平面图形面积 A=∫|f-g|dx；旋转体体积 V=π∫f^2 dx（绕 x 轴）或 2π∫x·f dx（柱壳法）；弧长 L=∫√(1+f''^2)dx。','definition','college_math'),
+('COLLEGE_MATH-0158','COLLEGE_MATH-DEF-024','【关键关系】定积分的应用：平面图形面积 A=∫|f-g|dx','formula','college_math'),
+('COLLEGE_MATH-0159','COLLEGE_MATH-DEF-024','【考核要点】定积分的应用：能求两曲线围成图形的面积。；能用圆盘法或柱壳法求旋转体体积。；能根据图形选择积分变量（对 x 或对 y）。','criteria','college_math'),
+('COLLEGE_MATH-0160','COLLEGE_MATH-DEF-024','【解题步骤】定积分的应用：第1步 能求两曲线围成图形的面积。；第2步 能用圆盘法或柱壳法求旋转体体积。；第3步 能根据图形选择积分变量（对 x 或对 y）。','method','college_math'),
+('COLLEGE_MATH-0161','COLLEGE_MATH-DEF-024','【例题】求 y=x^2 与 y=x 围成的面积。
+【参考答案】交点为 0 与 1，面积=∫(0,1)(x-x^2)dx=1/2-1/3=1/6。','example','college_math'),
+('COLLEGE_MATH-0162','COLLEGE_MATH-DEF-024','【易错根因】定积分的应用：常见错误是求面积时忘记取绝对值，导致上下关系颠倒时出现负值。','pitfall','college_math'),
+('COLLEGE_MATH-0163','COLLEGE_MATH-DEF-024','【知识定位】定积分的应用属于「定积分」模块，学习前应先掌握：变限积分求导。','context','college_math'),
+('COLLEGE_MATH-0164','COLLEGE_MATH-DEF-025','【定义】反常积分：无穷区间或瑕点处的积分称为反常积分，用极限定义；∫(1,∞)1/x^p dx 当 p>1 收敛、p≤1 发散。','definition','college_math'),
+('COLLEGE_MATH-0165','COLLEGE_MATH-DEF-025','【关键关系】反常积分：∫(1,∞)1/x^p dx 当 p>1 收敛、p≤1 发散','formula','college_math'),
+('COLLEGE_MATH-0166','COLLEGE_MATH-DEF-025','【考核要点】反常积分：能用极限定义判断反常积分收敛性。；能识别瑕点位置并分段处理。；能记住 p 积分与 1/x^p 的收敛判据。','criteria','college_math'),
+('COLLEGE_MATH-0167','COLLEGE_MATH-DEF-025','【解题步骤】反常积分：第1步 能用极限定义判断反常积分收敛性。；第2步 能识别瑕点位置并分段处理。；第3步 能记住 p 积分与 1/x^p 的收敛判据。','method','college_math'),
+('COLLEGE_MATH-0168','COLLEGE_MATH-DEF-025','【例题】判断 ∫(1,∞)1/x^2 dx 是否收敛。
+【参考答案】原函数为 -1/x，上限趋于无穷时值为 1，故收敛且值为 1。','example','college_math'),
+('COLLEGE_MATH-0169','COLLEGE_MATH-DEF-025','【易错根因】反常积分：常见错误是直接套牛顿-莱布尼茨公式而不检查被积函数在区间上是否连续。','pitfall','college_math'),
+('COLLEGE_MATH-0170','COLLEGE_MATH-DEF-025','【知识定位】反常积分属于「定积分」模块，学习前应先掌握：变限积分求导。','context','college_math'),
+('COLLEGE_MATH-0171','COLLEGE_MATH-SER-026','【定义】常数项级数的收敛判别：级数收敛的必要条件是通项趋于 0；正项级数可用比较、比值、根值判别法；交错级数用莱布尼茨判别法（单调递减且趋于 0）。','definition','college_math'),
+('COLLEGE_MATH-0172','COLLEGE_MATH-SER-026','【考核要点】常数项级数的收敛判别：能判断通项是否趋于 0。；能用比值判别法判断正项级数收敛性。；能判断交错级数是条件收敛还是绝对收敛。','criteria','college_math'),
+('COLLEGE_MATH-0173','COLLEGE_MATH-SER-026','【解题步骤】常数项级数的收敛判别：第1步 能判断通项是否趋于 0。；第2步 能用比值判别法判断正项级数收敛性。；第3步 能判断交错级数是条件收敛还是绝对收敛。','method','college_math'),
+('COLLEGE_MATH-0174','COLLEGE_MATH-SER-026','【例题】判断级数 Σ1/n^2 是否收敛。
+【参考答案】p=2>1，p 级数收敛。','example','college_math'),
+('COLLEGE_MATH-0175','COLLEGE_MATH-SER-026','【易错根因】常数项级数的收敛判别：常见错误是仅凭通项趋于 0 就断定级数收敛（调和级数反例）。','pitfall','college_math'),
+('COLLEGE_MATH-0176','COLLEGE_MATH-SER-026','【知识定位】常数项级数的收敛判别属于「级数」模块，学习前应先掌握：数列极限。','context','college_math'),
+('COLLEGE_MATH-0177','COLLEGE_MATH-SER-027','【定义】幂级数的收敛域：幂级数 Σa_n(x-x0)^n 的收敛半径 R=lim|a_n/a_{n+1}|；在 (-R,R) 内绝对收敛，端点需单独判别。','definition','college_math'),
+('COLLEGE_MATH-0178','COLLEGE_MATH-SER-027','【关键关系】幂级数的收敛域：幂级数 Σa_n(x-x0)^n 的收敛半径 R=lim|a_n/a_{n+1}|','formula','college_math'),
+('COLLEGE_MATH-0179','COLLEGE_MATH-SER-027','【考核要点】幂级数的收敛域：能求出幂级数的收敛半径。；能分别判别两个端点的收敛性。；能写出收敛域（含端点情形）。','criteria','college_math'),
+('COLLEGE_MATH-0180','COLLEGE_MATH-SER-027','【解题步骤】幂级数的收敛域：第1步 能求出幂级数的收敛半径。；第2步 能分别判别两个端点的收敛性。；第3步 能写出收敛域（含端点情形）。','method','college_math'),
+('COLLEGE_MATH-0181','COLLEGE_MATH-SER-027','【例题】求 Σx^n/n 的收敛域。
+【参考答案】R=1；x=1 时为调和级数发散，x=-1 时为交错调和级数收敛，故收敛域为 [-1,1)。','example','college_math'),
+('COLLEGE_MATH-0182','COLLEGE_MATH-SER-027','【易错根因】幂级数的收敛域：常见错误是只写开区间 (-R,R)，漏判端点。','pitfall','college_math'),
+('COLLEGE_MATH-0183','COLLEGE_MATH-SER-027','【知识定位】幂级数的收敛域属于「级数」模块，学习前应先掌握：泰勒展开。','context','college_math'),
+('COLLEGE_MATH-0184','COLLEGE_MATH-SER-028','【定义】泰勒展开：f(x)=Σf^(n)(x0)(x-x0)^n/n!+余项；麦克劳林展开是 x0=0 的情形。常用展开：e^x、sin x、ln(1+x)、(1+x)^α。','definition','college_math'),
+('COLLEGE_MATH-0185','COLLEGE_MATH-SER-028','【关键关系】泰勒展开：f(x)=Σf^(n)(x0)(x-x0)^n/n!+余项','formula','college_math'),
+('COLLEGE_MATH-0186','COLLEGE_MATH-SER-028','【考核要点】泰勒展开：能写出常见函数的麦克劳林展开式。；能用展开式求极限或近似值。；能说明展开阶数与余项的关系。','criteria','college_math'),
+('COLLEGE_MATH-0187','COLLEGE_MATH-SER-028','【解题步骤】泰勒展开：第1步 能写出常见函数的麦克劳林展开式。；第2步 能用展开式求极限或近似值。；第3步 能说明展开阶数与余项的关系。','method','college_math'),
+('COLLEGE_MATH-0188','COLLEGE_MATH-SER-028','【例题】写出 e^x 的麦克劳林展开式并求 e 的近似值（取前三项）。
+【参考答案】e^x=1+x+x^2/2!+…；取 x=1 得 1+1+0.5=2.5。','example','college_math'),
+('COLLEGE_MATH-0189','COLLEGE_MATH-SER-028','【易错根因】泰勒展开：常见错误是展开时漏掉阶乘分母，或把展开点与自变量混淆。','pitfall','college_math'),
+('COLLEGE_MATH-0190','COLLEGE_MATH-SER-028','【知识定位】泰勒展开属于「级数」模块，学习前应先掌握：求导法则、高阶导数。','context','college_math'),
+('COLLEGE_MATH-0191','COLLEGE_MATH-MUL-029','【定义】偏导数与全微分：z=f(x,y) 对 x 的偏导数把 y 视为常数；全微分 dz=f_x dx+f_y dy，可微的充分条件是偏导数连续。','definition','college_math'),
+('COLLEGE_MATH-0192','COLLEGE_MATH-MUL-029','【关键关系】偏导数与全微分：z=f(x,y) 对 x 的偏导数把 y 视为常数','formula','college_math'),
+('COLLEGE_MATH-0193','COLLEGE_MATH-MUL-029','【考核要点】偏导数与全微分：能求二元函数的两个偏导数。；能写出全微分表达式。；能说明偏导数存在不保证连续或可微。','criteria','college_math'),
+('COLLEGE_MATH-0194','COLLEGE_MATH-MUL-029','【解题步骤】偏导数与全微分：第1步 能求二元函数的两个偏导数。；第2步 能写出全微分表达式。；第3步 能说明偏导数存在不保证连续或可微。','method','college_math'),
+('COLLEGE_MATH-0195','COLLEGE_MATH-MUL-029','【例题】求 z=x^2y+e^y 的偏导数。
+【参考答案】z_x=2xy，z_y=x^2+e^y。','example','college_math'),
+('COLLEGE_MATH-0196','COLLEGE_MATH-MUL-029','【易错根因】偏导数与全微分：常见错误是求偏导时把另一个变量也当作变量处理。','pitfall','college_math'),
+('COLLEGE_MATH-0197','COLLEGE_MATH-MUL-029','【知识定位】偏导数与全微分属于「多元微分」模块，学习前应先掌握：求导法则。','context','college_math'),
+('COLLEGE_MATH-0198','COLLEGE_MATH-MUL-030','【定义】多元函数的极值：驻点满足 f_x=f_y=0；用二阶判别式 A=f_xx，B=f_xy，C=f_yy，AC-B^2>0 且 A>0 为极小、A<0 为极大，AC-B^2<0 为鞍点。','definition','college_math'),
+('COLLEGE_MATH-0199','COLLEGE_MATH-MUL-030','【关键关系】多元函数的极值：驻点满足 f_x=f_y=0','formula','college_math'),
+('COLLEGE_MATH-0200','COLLEGE_MATH-MUL-030','【考核要点】多元函数的极值：能求出二元函数的驻点。；能用二阶判别式判定极值类型。；能区分条件极值与无条件极值（拉格朗日乘数法）。','criteria','college_math'),
+('COLLEGE_MATH-0201','COLLEGE_MATH-MUL-030','【解题步骤】多元函数的极值：第1步 能求出二元函数的驻点。；第2步 能用二阶判别式判定极值类型。；第3步 能区分条件极值与无条件极值（拉格朗日乘数法）。','method','college_math'),
+('COLLEGE_MATH-0202','COLLEGE_MATH-MUL-030','【例题】求 f(x,y)=x^2+y^2-2x 的极小值。
+【参考答案】f_x=2x-2=0，f_y=2y=0 得驻点 (1,0)，f(1,0)=-1，且 A=2>0、AC-B^2=4>0，为极小值。','example','college_math'),
+('COLLEGE_MATH-0203','COLLEGE_MATH-MUL-030','【易错根因】多元函数的极值：常见错误是只解出驻点就断言是极值，未做二阶判别。','pitfall','college_math'),
+('COLLEGE_MATH-0204','COLLEGE_MATH-MUL-030','【知识定位】多元函数的极值属于「多元微分」模块，学习前应先掌握：二重积分的计算。','context','college_math'),
+('COLLEGE_MATH-0205','COLLEGE_MATH-DBL-031','【定义】二重积分的计算：二重积分可化为累次积分：先对 y 后对 x（X 型区域）或先对 x 后对 y（Y 型区域）；极坐标下 dxdy=r dr dθ。','definition','college_math'),
+('COLLEGE_MATH-0206','COLLEGE_MATH-DBL-031','【关键关系】二重积分的计算：极坐标下 dxdy=r dr dθ','formula','college_math'),
+('COLLEGE_MATH-0207','COLLEGE_MATH-DBL-031','【考核要点】二重积分的计算：能画出积分区域并确定积分次序。；能交换积分次序简化计算。；能在圆域上使用极坐标计算。','criteria','college_math'),
+('COLLEGE_MATH-0208','COLLEGE_MATH-DBL-031','【解题步骤】二重积分的计算：第1步 能画出积分区域并确定积分次序。；第2步 能交换积分次序简化计算。；第3步 能在圆域上使用极坐标计算。','method','college_math'),
+('COLLEGE_MATH-0209','COLLEGE_MATH-DBL-031','【例题】计算 ∫∫_D (x^2+y^2)dxdy，D 为单位圆。
+【参考答案】极坐标下为 ∫(0,2π)∫(0,1) r^2·r dr dθ=2π·(1/4)=π/2。','example','college_math'),
+('COLLEGE_MATH-0210','COLLEGE_MATH-DBL-031','【易错根因】二重积分的计算：常见错误是极坐标下漏乘雅可比因子 r。','pitfall','college_math'),
+('COLLEGE_MATH-0211','COLLEGE_MATH-DBL-031','【知识定位】二重积分的计算属于「二重积分」模块，学习前应先掌握：二重积分的计算、可分离变量方程。','context','college_math'),
+('COLLEGE_MATH-0212','COLLEGE_MATH-ODE-032','【定义】可分离变量方程：形如 dy/dx=f(x)g(y) 的方程，分离变量得 dy/g(y)=f(x)dx，两边积分；注意 g(y)=0 的常数解可能被漏掉。','definition','college_math'),
+('COLLEGE_MATH-0213','COLLEGE_MATH-ODE-032','【关键关系】可分离变量方程：形如 dy/dx=f(x)g(y) 的方程，分离变量得 dy/g(y)=f(x)dx，两边积分','formula','college_math'),
+('COLLEGE_MATH-0214','COLLEGE_MATH-ODE-032','【考核要点】可分离变量方程：能把方程分离为两个变量的积分。；能求出通解并代入初值求特解。；能识别并补回被除掉的常数解。','criteria','college_math'),
+('COLLEGE_MATH-0215','COLLEGE_MATH-ODE-032','【解题步骤】可分离变量方程：第1步 能把方程分离为两个变量的积分。；第2步 能求出通解并代入初值求特解。；第3步 能识别并补回被除掉的常数解。','method','college_math'),
+('COLLEGE_MATH-0216','COLLEGE_MATH-ODE-032','【例题】求 dy/dx=xy 的通解。
+【参考答案】分离得 dy/y=x dx，积分得 ln|y|=x^2/2+C，即 y=Ce^(x^2/2)。','example','college_math'),
+('COLLEGE_MATH-0217','COLLEGE_MATH-ODE-032','【易错根因】可分离变量方程：常见错误是两边除以 y 时漏掉 y=0 这一特解。','pitfall','college_math'),
+('COLLEGE_MATH-0218','COLLEGE_MATH-ODE-032','【知识定位】可分离变量方程属于「微分方程」模块，学习前应先掌握：原函数与不定积分。','context','college_math'),
+('COLLEGE_MATH-0219','COLLEGE_MATH-ODE-033','【定义】一阶线性微分方程：y''+P(x)y=Q(x) 的通解 y=e^(-∫Pdx)[∫Q·e^(∫Pdx)dx+C]，也可用积分因子法。','definition','college_math'),
+('COLLEGE_MATH-0220','COLLEGE_MATH-ODE-033','【关键关系】一阶线性微分方程：y''+P(x)y=Q(x) 的通解 y=e^(-∫Pdx)[∫Q·e^(∫Pdx)dx+C]，也可用积分因子法','formula','college_math'),
+('COLLEGE_MATH-0221','COLLEGE_MATH-ODE-033','【考核要点】一阶线性微分方程：能识别一阶线性标准形式。；能用通解公式或积分因子求解。；能处理 Q(x)=0 的齐次情形。','criteria','college_math'),
+('COLLEGE_MATH-0222','COLLEGE_MATH-ODE-033','【解题步骤】一阶线性微分方程：第1步 能识别一阶线性标准形式。；第2步 能用通解公式或积分因子求解。；第3步 能处理 Q(x)=0 的齐次情形。','method','college_math'),
+('COLLEGE_MATH-0223','COLLEGE_MATH-ODE-033','【例题】求 y''+y=e^x 的通解。
+【参考答案】P=1，Q=e^x，积分因子 e^x，通解 y=e^(-x)[∫e^(2x)dx+C]=e^x/2+Ce^(-x)。','example','college_math'),
+('COLLEGE_MATH-0224','COLLEGE_MATH-ODE-033','【易错根因】一阶线性微分方程：常见错误是公式中积分因子的指数符号写反。','pitfall','college_math'),
+('COLLEGE_MATH-0225','COLLEGE_MATH-ODE-033','【知识定位】一阶线性微分方程属于「微分方程」模块，学习前应先掌握：一阶线性微分方程。','context','college_math'),
 ('COLLEGE_PHYSICS-0001','COLLEGE_PHYSICS-MECH-001','【定义】质点运动学：位置矢量 r(t) 对时间求导得速度 v = dr/dt，再求导得加速度 a = dv/dt；匀加速直线运动满足 v = v0 + at、x = v0t + ½at²、v² − v0² = 2ax。','definition','college_physics'),
 ('COLLEGE_PHYSICS-0002','COLLEGE_PHYSICS-MECH-001','【关键关系】质点运动学：位置矢量 r(t) 对时间求导得速度 v = dr/dt，再求导得加速度 a = dv/dt','formula','college_physics'),
 ('COLLEGE_PHYSICS-0003','COLLEGE_PHYSICS-MECH-001','【考核要点】质点运动学：能由运动方程求速度与加速度。；能处理抛体运动的分解。；能区分平均速度与瞬时速度。','criteria','college_physics'),
@@ -22070,8 +22400,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('COLLEGE_PHYSICS-0079','COLLEGE_PHYSICS-THERM-012','【考核要点】等值过程与循环效率：能计算四种等值过程的功与热量。；能计算卡诺循环效率。；能画出 p-V 图并判断净功。','criteria','college_physics'),
 ('COLLEGE_PHYSICS-0080','COLLEGE_PHYSICS-THERM-012','【解题步骤】等值过程与循环效率：第1步 能计算四种等值过程的功与热量。；第2步 能计算卡诺循环效率。；第3步 能画出 p-V 图并判断净功。','method','college_physics'),
 ('COLLEGE_PHYSICS-0081','COLLEGE_PHYSICS-THERM-012','【例题】高温热源 500 K、低温 300 K 的卡诺热机效率是多少？
-【参考答案】η = 1 − 300/500 = 40%。','example','college_physics');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+【参考答案】η = 1 − 300/500 = 40%。','example','college_physics'),
 ('COLLEGE_PHYSICS-0082','COLLEGE_PHYSICS-THERM-012','【易错根因】等值过程与循环效率：常见错误是把实际热机效率也套用卡诺公式。','pitfall','college_physics'),
 ('COLLEGE_PHYSICS-0083','COLLEGE_PHYSICS-THERM-012','【知识定位】等值过程与循环效率属于「热学」模块，学习前应先掌握：热力学第一定律。','context','college_physics'),
 ('COLLEGE_PHYSICS-0084','COLLEGE_PHYSICS-THERM-013','【定义】热力学第二定律与熵：第二定律有开尔文表述与克劳修斯表述，二者等价；熵变 dS = dQ_rev/T，孤立系统熵不减少，可逆过程熵变为零。','definition','college_physics'),
@@ -22379,7 +22708,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CS_408-0043','CS408-DS-008','树：树是数据结构课程的核心考点，需掌握逻辑结构、存储实现、基本操作复杂度与典型应用。','definition','cs_408'),
 ('CS_408-0044','CS408-DS-008','树的掌握标准：能准确解释树的定义、组成与适用边界。；能完成与树相关的典型计算、推导或协议过程分析。；能识别树的常见错误并给出排查思路。','criteria','cs_408'),
 ('CS_408-0045','CS408-DS-008','树属于数据结构模块，位于「数据结构」。学习前建议先掌握：线性表；再进入树的典型题型。','context','cs_408'),
-('CS_408-0046','CS408-DS-008','树的掌握路径：1. 能准确解释树的定义、组成与适用边界。；2. 能完成与树相关的典型计算、推导或协议过程分析。；3. 能识别树的常见错误并给出排查思路。','method','cs_408'),
+('CS_408-0046','CS408-DS-008','树的掌握路径：1. 能准确解释树的定义、组成与适用边界。；2. 能完成与树相关的典型计算、推导或协议过程分析。；3. 能识别树的常见错误并给出排查思路。','method','cs_408');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('CS_408-0047','CS408-DS-008','树的易错根因：树的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。','pitfall','cs_408'),
 ('CS_408-0048','CS408-DS-008','树例题：请说明树的核心机制，并给出一个典型应用场景。 参考答案：围绕数据结构的基本原理说明树的关键步骤与适用条件。','example','cs_408'),
 ('CS_408-0049','CS408-DS-009','二叉树：二叉树是数据结构课程的核心考点，需掌握逻辑结构、存储实现、基本操作复杂度与典型应用。','definition','cs_408'),
@@ -22604,8 +22934,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CS_408-0268','CS408-CO-021','流水线的掌握路径：1. 能准确解释流水线的定义、组成与适用边界。；2. 能完成与流水线相关的典型计算、推导或协议过程分析。；3. 能识别流水线的常见错误并给出排查思路。','method','cs_408'),
 ('CS_408-0269','CS408-CO-021','流水线的易错根因：流水线的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。','pitfall','cs_408'),
 ('CS_408-0270','CS408-CO-021','流水线例题：请说明流水线的核心机制，并给出一个典型应用场景。 参考答案：围绕计算机组成原理的基本原理说明流水线的关键步骤与适用条件。','example','cs_408'),
-('CS_408-0271','CS408-CO-022','指令周期：指令周期是计算机组成原理的核心考点，需掌握硬件组成、数据表示、时序与性能分析方法。','definition','cs_408');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('CS_408-0271','CS408-CO-022','指令周期：指令周期是计算机组成原理的核心考点，需掌握硬件组成、数据表示、时序与性能分析方法。','definition','cs_408'),
 ('CS_408-0272','CS408-CO-022','指令周期的掌握标准：能准确解释指令周期的定义、组成与适用边界。；能完成与指令周期相关的典型计算、推导或协议过程分析。；能识别指令周期的常见错误并给出排查思路。','criteria','cs_408'),
 ('CS_408-0273','CS408-CO-022','指令周期属于计算机组成原理模块，位于「计算机组成原理」。学习前建议先掌握：指令格式、CPU；再进入指令周期的典型题型。','context','cs_408'),
 ('CS_408-0274','CS408-CO-022','指令周期的掌握路径：1. 能准确解释指令周期的定义、组成与适用边界。；2. 能完成与指令周期相关的典型计算、推导或协议过程分析。；3. 能识别指令周期的常见错误并给出排查思路。','method','cs_408'),
@@ -22880,7 +23209,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('CS_408-0543','CS408-NET-019','网络安全属于计算机网络模块，位于「计算机网络」。学习前建议先掌握：应用层；再进入网络安全的典型题型。','context','cs_408'),
 ('CS_408-0544','CS408-NET-019','网络安全的掌握路径：1. 能准确解释网络安全的定义、组成与适用边界。；2. 能完成与网络安全相关的典型计算、推导或协议过程分析。；3. 能识别网络安全的常见错误并给出排查思路。','method','cs_408'),
 ('CS_408-0545','CS408-NET-019','网络安全的易错根因：网络安全的常见错误是混淆适用条件与边界，需要结合前置知识逐步验证。','pitfall','cs_408'),
-('CS_408-0546','CS408-NET-019','网络安全例题：请说明网络安全的核心机制，并给出一个典型应用场景。 参考答案：围绕计算机网络的基本原理说明网络安全的关键步骤与适用条件。','example','cs_408'),
+('CS_408-0546','CS408-NET-019','网络安全例题：请说明网络安全的核心机制，并给出一个典型应用场景。 参考答案：围绕计算机网络的基本原理说明网络安全的关键步骤与适用条件。','example','cs_408');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('CS_408-0547','CS408-NET-020','加密：加密是计算机网络的核心考点，需掌握协议分层、报文交互与可靠性/性能分析。','definition','cs_408'),
 ('CS_408-0548','CS408-NET-020','加密的掌握标准：能准确解释加密的定义、组成与适用边界。；能完成与加密相关的典型计算、推导或协议过程分析。；能识别加密的常见错误并给出排查思路。','criteria','cs_408'),
 ('CS_408-0549','CS408-NET-020','加密属于计算机网络模块，位于「计算机网络」。学习前建议先掌握：网络安全；再进入加密的典型题型。','context','cs_408'),
@@ -23136,8 +23466,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('DIGITAL_CIRCUIT-0193','DIGITAL_CIRCUIT-SEQ-031','【解题步骤】寄存器：第1步 能说明并行寄存器与移位寄存器的结构差别。；第2步 能写出 74LS194 在四种工作模式下的控制端取值。；第3步 能用移位寄存器实现串并转换。','method','digital_circuit'),
 ('DIGITAL_CIRCUIT-0194','DIGITAL_CIRCUIT-SEQ-031','【例题】74LS194 要实现「右移」，S1、S0 应取什么？
 【参考答案】S1S0=01 为右移（数据从 DS R 端串入）。','example','digital_circuit'),
-('DIGITAL_CIRCUIT-0195','DIGITAL_CIRCUIT-SEQ-031','【易错根因】寄存器：常见错误是记混 194 的模式编码，把左移与右移的控制字写反。','pitfall','digital_circuit');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('DIGITAL_CIRCUIT-0195','DIGITAL_CIRCUIT-SEQ-031','【易错根因】寄存器：常见错误是记混 194 的模式编码，把左移与右移的控制字写反。','pitfall','digital_circuit'),
 ('DIGITAL_CIRCUIT-0196','DIGITAL_CIRCUIT-SEQ-031','【知识定位】寄存器属于「时序逻辑」模块，学习前应先掌握：D 触发器。','context','digital_circuit'),
 ('DIGITAL_CIRCUIT-0197','DIGITAL_CIRCUIT-SEQ-032','【定义】计数器：计数器按进位方式分同步/异步，按模值分二进制/十进制/任意模；同步计数器所有触发器同一时钟，速度快于异步（行波）计数器。','definition','digital_circuit'),
 ('DIGITAL_CIRCUIT-0198','DIGITAL_CIRCUIT-SEQ-032','【考核要点】计数器：能画出模 8 同步加法计数器的状态图。；能说明异步计数器为何存在逐级延迟。；能计算 n 位二进制计数器的模值与最大计数值。','criteria','digital_circuit'),
@@ -23426,7 +23755,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_HIGH-0184','cne_h037','语言与文字的掌握路径：1. 能选出单词或短语的中文意思；2. 能根据中文选出英文单词或短语','method','english_high'),
 ('ENGLISH_HIGH-0185','cne_h037','语言与文字的易错点自检：对照掌握标准逐条核对——能选出单词或短语的中文意思；能根据中文选出英文单词或短语。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_high'),
 ('ENGLISH_HIGH-0186','cne_h038','前缀和后缀：能根据常见前后缀判断派生词的意思。','definition','english_high'),
-('ENGLISH_HIGH-0187','cne_h038','前缀和后缀的掌握标准：能选出单词或短语的中文意思；能根据中文选出英文单词或短语','criteria','english_high'),
+('ENGLISH_HIGH-0187','cne_h038','前缀和后缀的掌握标准：能选出单词或短语的中文意思；能根据中文选出英文单词或短语','criteria','english_high');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('ENGLISH_HIGH-0188','cne_h038','前缀和后缀属于词汇模块，位于「必修第一册 第5单元 Languages Around the World」。学习前建议先掌握：语言与文字；再进入前缀和后缀的典型题型。','context','english_high'),
 ('ENGLISH_HIGH-0189','cne_h038','前缀和后缀的掌握路径：1. 能选出单词或短语的中文意思；2. 能根据中文选出英文单词或短语','method','english_high'),
 ('ENGLISH_HIGH-0190','cne_h038','前缀和后缀的易错点自检：对照掌握标准逐条核对——能选出单词或短语的中文意思；能根据中文选出英文单词或短语。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_high'),
@@ -23651,8 +23981,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_HIGH-0409','cne_h082','节日的掌握路径：1. 能选出单词或短语的中文意思；2. 能根据中文选出英文单词或短语','method','english_high'),
 ('ENGLISH_HIGH-0410','cne_h082','节日的易错点自检：对照掌握标准逐条核对——能选出单词或短语的中文意思；能根据中文选出英文单词或短语。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_high'),
 ('ENGLISH_HIGH-0411','cne_h083','庆祝方式：认读 celebrate、origin、lunar 和 decorate。','definition','english_high'),
-('ENGLISH_HIGH-0412','cne_h083','庆祝方式的掌握标准：能选出单词或短语的中文意思；能根据中文选出英文单词或短语','criteria','english_high');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('ENGLISH_HIGH-0412','cne_h083','庆祝方式的掌握标准：能选出单词或短语的中文意思；能根据中文选出英文单词或短语','criteria','english_high'),
 ('ENGLISH_HIGH-0413','cne_h083','庆祝方式属于词汇模块，位于「必修第三册 第1单元 Festivals and Celebrations」。学习前建议先掌握：节日；再进入庆祝方式的典型题型。','context','english_high'),
 ('ENGLISH_HIGH-0414','cne_h083','庆祝方式的掌握路径：1. 能选出单词或短语的中文意思；2. 能根据中文选出英文单词或短语','method','english_high'),
 ('ENGLISH_HIGH-0415','cne_h083','庆祝方式的易错点自检：对照掌握标准逐条核对——能选出单词或短语的中文意思；能根据中文选出英文单词或短语。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_high'),
@@ -23927,7 +24256,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_HIGH-0684','cne_h137','读公园短文的掌握路径：1. 能根据短文选出与文字一致的信息；2. 能选出和写作要点一致的句子','method','english_high'),
 ('ENGLISH_HIGH-0685','cne_h137','读公园短文的易错点自检：对照掌握标准逐条核对——能根据短文选出与文字一致的信息；能选出和写作要点一致的句子。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_high'),
 ('ENGLISH_HIGH-0686','cne_h138','写参观说明：能按要点选出参观说明中的句子。','definition','english_high'),
-('ENGLISH_HIGH-0687','cne_h138','写参观说明的掌握标准：能根据短文选出与文字一致的信息；能选出和写作要点一致的句子','criteria','english_high'),
+('ENGLISH_HIGH-0687','cne_h138','写参观说明的掌握标准：能根据短文选出与文字一致的信息；能选出和写作要点一致的句子','criteria','english_high');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('ENGLISH_HIGH-0688','cne_h138','写参观说明属于读写模块，位于「选择性必修第一册 第3单元 Fascinating Parks」。学习前建议先掌握：读公园短文；再进入写参观说明的典型题型。','context','english_high'),
 ('ENGLISH_HIGH-0689','cne_h138','写参观说明的掌握路径：1. 能根据短文选出与文字一致的信息；2. 能选出和写作要点一致的句子','method','english_high'),
 ('ENGLISH_HIGH-0690','cne_h138','写参观说明的易错点自检：对照掌握标准逐条核对——能根据短文选出与文字一致的信息；能选出和写作要点一致的句子。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_high'),
@@ -24152,8 +24482,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_HIGH-0909','cne_h182','急救的掌握路径：1. 能选出单词或短语的中文意思；2. 能根据中文选出英文单词或短语','method','english_high'),
 ('ENGLISH_HIGH-0910','cne_h182','急救的易错点自检：对照掌握标准逐条核对——能选出单词或短语的中文意思；能根据中文选出英文单词或短语。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_high'),
 ('ENGLISH_HIGH-0911','cne_h183','伤情处理：认读 wound、swelling、pressure 和 ambulance。','definition','english_high'),
-('ENGLISH_HIGH-0912','cne_h183','伤情处理的掌握标准：能选出单词或短语的中文意思；能根据中文选出英文单词或短语','criteria','english_high');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('ENGLISH_HIGH-0912','cne_h183','伤情处理的掌握标准：能选出单词或短语的中文意思；能根据中文选出英文单词或短语','criteria','english_high'),
 ('ENGLISH_HIGH-0913','cne_h183','伤情处理属于词汇模块，位于「选择性必修第二册 第5单元 First Aid」。学习前建议先掌握：急救；再进入伤情处理的典型题型。','context','english_high'),
 ('ENGLISH_HIGH-0914','cne_h183','伤情处理的掌握路径：1. 能选出单词或短语的中文意思；2. 能根据中文选出英文单词或短语','method','english_high'),
 ('ENGLISH_HIGH-0915','cne_h183','伤情处理的易错点自检：对照掌握标准逐条核对——能选出单词或短语的中文意思；能根据中文选出英文单词或短语。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_high'),
@@ -24428,7 +24757,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_HIGH-1184','cne_h237','写游览说明的掌握路径：1. 能根据短文选出与文字一致的信息；2. 能选出和写作要点一致的句子','method','english_high'),
 ('ENGLISH_HIGH-1185','cne_h237','写游览说明的易错点自检：对照掌握标准逐条核对——能根据短文选出与文字一致的信息；能选出和写作要点一致的句子。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_high'),
 ('ENGLISH_HIGH-1186','cne_h238','海洋：认读 ocean、voyage、harbour 和 tide。','definition','english_high'),
-('ENGLISH_HIGH-1187','cne_h238','海洋的掌握标准：能选出单词或短语的中文意思；能根据中文选出英文单词或短语','criteria','english_high'),
+('ENGLISH_HIGH-1187','cne_h238','海洋的掌握标准：能选出单词或短语的中文意思；能根据中文选出英文单词或短语','criteria','english_high');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('ENGLISH_HIGH-1188','cne_h238','海洋属于词汇模块，位于「选择性必修第四册 第3单元 Sea Exploration」。学习前建议先掌握：写游览说明；再进入海洋的典型题型。','context','english_high'),
 ('ENGLISH_HIGH-1189','cne_h238','海洋的掌握路径：1. 能选出单词或短语的中文意思；2. 能根据中文选出英文单词或短语','method','english_high'),
 ('ENGLISH_HIGH-1190','cne_h238','海洋的易错点自检：对照掌握标准逐条核对——能选出单词或短语的中文意思；能根据中文选出英文单词或短语。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_high'),
@@ -24653,8 +24983,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_HIGH-1409','cne_h029','「写运动简讯」典型题（standard）：哪一句适合提醒读者注意伤病？ 参考答案：A。解析：if you feel an injury 是在提醒。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_HIGH-1410','cne_h029','「写运动简讯」典型题（standard）：附加问句想确认读者已经看过通知，哪一句正确？ 参考答案：B。解析：have 的否定附加问句是 haven''t you。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_HIGH-1411','cne_h029','「写运动简讯」课标要求（读写）：能根据要点选择或补全邮件、海报或报道中的句子，使人称、时态和要点一致。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
-('ENGLISH_HIGH-1412','cne_h030','「自然灾害」典型题（basic）：哪个单词的意思是「地震」？ 参考答案：D。解析：earthquake 的意思是地震。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('ENGLISH_HIGH-1412','cne_h030','「自然灾害」典型题（basic）：哪个单词的意思是「地震」？ 参考答案：D。解析：earthquake 的意思是地震。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_HIGH-1413','cne_h030','「自然灾害」典型题（standard）：选择表示「飓风」的单词。 参考答案：B。解析：表示飓风的单词是 hurricane。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_HIGH-1414','cne_h030','「自然灾害」典型题（standard）：哪个单词的意思是「干旱」？ 参考答案：C。解析：drought 的意思是干旱。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_HIGH-1415','cne_h030','「自然灾害」课标要求（词汇）：能在语篇中理解与文化遗产、野生动物、历史传统、节日、道德、多元文化、太空探索和金钱价值有关的词汇。词表以课标附录为准，本条为转述。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
@@ -24929,7 +25258,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_HIGH-1684','cne_h098','「文化习俗」典型题（basic）：哪个单词的意思是「服饰」？ 参考答案：D。解析：costume 的意思是服饰。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_HIGH-1685','cne_h098','「文化习俗」典型题（standard）：选择表示「信仰」的单词。 参考答案：B。解析：表示信仰的单词是 belief。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_HIGH-1686','cne_h098','「文化习俗」典型题（standard）：哪个单词的意思是「问候语」？ 参考答案：C。解析：greeting 的意思是问候语。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('ENGLISH_HIGH-1687','cne_h098','「文化习俗」课标要求（词汇）：能在语篇中理解与文化遗产、野生动物、历史传统、节日、道德、多元文化、太空探索和金钱价值有关的词汇。词表以课标附录为准，本条为转述。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
+('ENGLISH_HIGH-1687','cne_h098','「文化习俗」课标要求（词汇）：能在语篇中理解与文化遗产、野生动物、历史传统、节日、道德、多元文化、太空探索和金钱价值有关的词汇。词表以课标附录为准，本条为转述。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('ENGLISH_HIGH-1688','cne_h099','「间接引语」典型题（basic）：He said, I am tired. 改成间接引语，哪一句正确？ 参考答案：A。解析：said 是过去式，间接引语里 I am 改成 he was。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_HIGH-1689','cne_h099','「间接引语」典型题（standard）：Tom said, We saw a festival yesterday. 哪一句正确？ 参考答案：C。解析：saw 往前推一步用 had seen，yesterday 改为 the day before。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_HIGH-1690','cne_h099','「间接引语」典型题（standard）：把 May I use your pen? 转述给别人，哪一句合适？ 参考答案：D。解析：请求用 asked if，may 改为 could。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -25154,8 +25484,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_HIGH-1909','cne_h154','「科学结论」典型题（standard）：选择表示「样本」的单词。 参考答案：B。解析：表示样本的单词是 sample。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_HIGH-1910','cne_h154','「科学结论」典型题（standard）：哪个单词的意思是「方法」？ 参考答案：C。解析：method 的意思是方法。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_HIGH-1911','cne_h154','「科学结论」课标要求（词汇）：能在语篇中理解与科学研究、跨文化交流、饮食、长途旅行和急救有关的词汇。词表以课标附录为准，本条为转述。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
-('ENGLISH_HIGH-1912','cne_h155','「虚拟语气」典型题（basic）：与现在事实相反：如果我是你，我会先核对数据。哪一句正确？ 参考答案：A。解析：与现在相反，从句用 were，主句用 would 加原形。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('ENGLISH_HIGH-1912','cne_h155','「虚拟语气」典型题（basic）：与现在事实相反：如果我是你，我会先核对数据。哪一句正确？ 参考答案：A。解析：与现在相反，从句用 were，主句用 would 加原形。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_HIGH-1913','cne_h155','「虚拟语气」典型题（standard）：哪一句是与现在事实相反的虚拟？ 参考答案：C。解析：knew 配 would help，表示现在并不知道。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_HIGH-1914','cne_h155','「虚拟语气」典型题（standard）：If I ___ a larger sample, I would trust the result. 横线处填哪一个？ 参考答案：D。解析：从句用 had，主句用 would trust。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_HIGH-1915','cne_h155','「虚拟语气」课标要求（语法）：能使用虚拟语气表达与现在、过去或将来事实相反的假设，以及 wish、if only、as if 和表示建议、命令、要求的从句。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
@@ -25430,7 +25759,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_HIGH-2184','cne_h223','「写赏析句」典型题（basic）：要点：第一首更难朗诵、朋友也想试长诗、意象安静但节奏强。哪一句三个要点都有？ 参考答案：A。解析：三个要点都要出现。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_HIGH-2185','cne_h223','「写赏析句」典型题（standard）：哪一句适合作为赏析的第一句？ 参考答案：C。解析：赏析可以先概括意象和节奏。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_HIGH-2186','cne_h223','「写赏析句」典型题（standard）：哪一句的比较是清楚的？ 参考答案：D。解析：than she did last year 代替 recited。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('ENGLISH_HIGH-2187','cne_h223','「写赏析句」课标要求（读写）：能根据要点选择概要、申请、步骤说明或观点短文中的句子，使逻辑和人称一致。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
+('ENGLISH_HIGH-2187','cne_h223','「写赏析句」课标要求（读写）：能根据要点选择概要、申请、步骤说明或观点短文中的句子，使逻辑和人称一致。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('ENGLISH_HIGH-2188','cne_h224','「科幻作品」典型题（basic）：哪个单词的意思是「小说」？ 参考答案：B。解析：fiction 的意思是小说。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_HIGH-2189','cne_h224','「科幻作品」典型题（standard）：选择表示「克隆体」的单词。 参考答案：D。解析：表示克隆体的单词是 clone。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_HIGH-2190','cne_h224','「科幻作品」典型题（standard）：哪个单词的意思是「外星人」？ 参考答案：A。解析：alien 的意思是外星人。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -25655,8 +25985,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_JUNIOR-0078','cne_j015','be 动词一般疑问句属于语法模块，位于「七年级上册 第1单元 You and Me」。学习前建议先掌握：形容词性物主代词、be 动词 am、is、are；再进入be 动词一般疑问句的典型题型。','context','english_junior'),
 ('ENGLISH_JUNIOR-0079','cne_j015','be 动词一般疑问句的掌握路径：1. 能选出语法正确的词或句子；2. 能在句子里用对这个句型','method','english_junior'),
 ('ENGLISH_JUNIOR-0080','cne_j015','be 动词一般疑问句的易错点自检：对照掌握标准逐条核对——能选出语法正确的词或句子；能在句子里用对这个句型。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_junior'),
-('ENGLISH_JUNIOR-0081','cne_j006','读自我介绍：读一段自我介绍，找出姓名和身份。','definition','english_junior');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('ENGLISH_JUNIOR-0081','cne_j006','读自我介绍：读一段自我介绍，找出姓名和身份。','definition','english_junior'),
 ('ENGLISH_JUNIOR-0082','cne_j006','读自我介绍的掌握标准：能根据短文选出与文字一致的信息；能选出和短文意思一致的句子','criteria','english_junior'),
 ('ENGLISH_JUNIOR-0083','cne_j006','读自我介绍属于读写模块，位于「七年级上册 第1单元 You and Me」。学习前建议先掌握：问候与自我介绍；再进入读自我介绍的典型题型。','context','english_junior'),
 ('ENGLISH_JUNIOR-0084','cne_j006','读自我介绍的掌握路径：1. 能根据短文选出与文字一致的信息；2. 能选出和短文意思一致的句子','method','english_junior'),
@@ -25931,7 +26260,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_JUNIOR-0353','cne_j060','说明规则属于日常表达模块，位于「七年级下册 第2单元 No Rules, No Order」。学习前建议先掌握：must 与 have to；再进入说明规则的典型题型。','context','english_junior'),
 ('ENGLISH_JUNIOR-0354','cne_j060','说明规则的掌握路径：1. 能选出符合情境的英文句子；2. 能读懂这个功能句在问什么或在说什么','method','english_junior'),
 ('ENGLISH_JUNIOR-0355','cne_j060','说明规则的易错点自检：对照掌握标准逐条核对——能选出符合情境的英文句子；能读懂这个功能句在问什么或在说什么。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_junior'),
-('ENGLISH_JUNIOR-0356','cne_j061','读校规：读几条校规，判断能做和不能做的事。','definition','english_junior'),
+('ENGLISH_JUNIOR-0356','cne_j061','读校规：读几条校规，判断能做和不能做的事。','definition','english_junior');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('ENGLISH_JUNIOR-0357','cne_j061','读校规的掌握标准：能根据短文选出与文字一致的信息；能选出和短文意思一致的句子','criteria','english_junior'),
 ('ENGLISH_JUNIOR-0358','cne_j061','读校规属于读写模块，位于「七年级下册 第2单元 No Rules, No Order」。学习前建议先掌握：说明规则；再进入读校规的典型题型。','context','english_junior'),
 ('ENGLISH_JUNIOR-0359','cne_j061','读校规的掌握路径：1. 能根据短文选出与文字一致的信息；2. 能选出和短文意思一致的句子','method','english_junior'),
@@ -26156,8 +26486,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_JUNIOR-0578','cne_j151','could 表示请求属于语法模块，位于「八年级上册 第2单元 Home Sweet Home」。学习前建议先掌握：家务、情态动词 can；再进入could 表示请求的典型题型。','context','english_junior'),
 ('ENGLISH_JUNIOR-0579','cne_j151','could 表示请求的掌握路径：1. 能选出语法正确的词或句子；2. 能在句子里用对这个句型','method','english_junior'),
 ('ENGLISH_JUNIOR-0580','cne_j151','could 表示请求的易错点自检：对照掌握标准逐条核对——能选出语法正确的词或句子；能在句子里用对这个句型。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_junior'),
-('ENGLISH_JUNIOR-0581','cne_j152','礼貌提出请求：能请求别人做家务，并礼貌应答。','definition','english_junior');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('ENGLISH_JUNIOR-0581','cne_j152','礼貌提出请求：能请求别人做家务，并礼貌应答。','definition','english_junior'),
 ('ENGLISH_JUNIOR-0582','cne_j152','礼貌提出请求的掌握标准：能选出符合情境的英文句子；能读懂这个功能句在问什么或在说什么','criteria','english_junior'),
 ('ENGLISH_JUNIOR-0583','cne_j152','礼貌提出请求属于日常表达模块，位于「八年级上册 第2单元 Home Sweet Home」。学习前建议先掌握：could 表示请求；再进入礼貌提出请求的典型题型。','context','english_junior'),
 ('ENGLISH_JUNIOR-0584','cne_j152','礼貌提出请求的掌握路径：1. 能选出符合情境的英文句子；2. 能读懂这个功能句在问什么或在说什么','method','english_junior'),
@@ -26432,7 +26761,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_JUNIOR-0853','cne_j159','过去进行时属于语法模块，位于「八年级下册 第5单元 Nature''s Temper」。学习前建议先掌握：暴风雨、现在进行时的构成、was 与 were；再进入过去进行时的典型题型。','context','english_junior'),
 ('ENGLISH_JUNIOR-0854','cne_j159','过去进行时的掌握路径：1. 能选出语法正确的词或句子；2. 能在句子里用对这个句型','method','english_junior'),
 ('ENGLISH_JUNIOR-0855','cne_j159','过去进行时的易错点自检：对照掌握标准逐条核对——能选出语法正确的词或句子；能在句子里用对这个句型。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_junior'),
-('ENGLISH_JUNIOR-0856','cne_j160','when 与 while：能用 when 连接一个短暂动作，用 while 连接一段正在进行的动作。','definition','english_junior'),
+('ENGLISH_JUNIOR-0856','cne_j160','when 与 while：能用 when 连接一个短暂动作，用 while 连接一段正在进行的动作。','definition','english_junior');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('ENGLISH_JUNIOR-0857','cne_j160','when 与 while的掌握标准：能选出语法正确的词或句子；能在句子里用对这个句型','criteria','english_junior'),
 ('ENGLISH_JUNIOR-0858','cne_j160','when 与 while属于语法模块，位于「八年级下册 第5单元 Nature''s Temper」。学习前建议先掌握：过去进行时；再进入when 与 while的典型题型。','context','english_junior'),
 ('ENGLISH_JUNIOR-0859','cne_j160','when 与 while的掌握路径：1. 能选出语法正确的词或句子；2. 能在句子里用对这个句型','method','english_junior'),
@@ -26657,8 +26987,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_JUNIOR-1078','cne_j207','读产品介绍属于读写模块，位于「九年级上册 待核」。学习前建议先掌握：询问由什么制成、一般现在时被动语态；再进入读产品介绍的典型题型。','context','english_junior'),
 ('ENGLISH_JUNIOR-1079','cne_j207','读产品介绍的掌握路径：1. 能根据短文选出与文字一致的信息；2. 能选出和短文意思一致的句子','method','english_junior'),
 ('ENGLISH_JUNIOR-1080','cne_j207','读产品介绍的易错点自检：对照掌握标准逐条核对——能根据短文选出与文字一致的信息；能选出和短文意思一致的句子。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_junior'),
-('ENGLISH_JUNIOR-1081','cne_j208','发明物：认读 inventor、mention、website 和 daily。','definition','english_junior');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('ENGLISH_JUNIOR-1081','cne_j208','发明物：认读 inventor、mention、website 和 daily。','definition','english_junior'),
 ('ENGLISH_JUNIOR-1082','cne_j208','发明物的掌握标准：能选出单词的中文意思；能根据中文选出英文单词','criteria','english_junior'),
 ('ENGLISH_JUNIOR-1083','cne_j208','发明物属于词汇模块，位于「九年级上册 第5单元 Power of Ideas」。学习前建议先掌握：读产品介绍；再进入发明物的典型题型。','context','english_junior'),
 ('ENGLISH_JUNIOR-1084','cne_j208','发明物的掌握路径：1. 能选出单词的中文意思；2. 能根据中文选出英文单词','method','english_junior'),
@@ -26933,7 +27262,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_JUNIOR-1353','cne_j006','「读自我介绍」课标要求（读写）：能读懂与教材话题有关的简短文章，找出人物、时间、地点、事件和原因。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('ENGLISH_JUNIOR-1354','cne_j007','「家庭成员」典型题（basic）：哪个单词的意思是「家庭」？ 参考答案：A。解析：family 的意思是家庭。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_JUNIOR-1355','cne_j007','「家庭成员」典型题（standard）：选择表示「姐姐或妹妹」的单词。 参考答案：C。解析：表示姐姐或妹妹的单词是 sister。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('ENGLISH_JUNIOR-1356','cne_j007','「家庭成员」典型题（standard）：哪个单词的意思是「哥哥或弟弟」？ 参考答案：D。解析：brother 的意思是哥哥或弟弟。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('ENGLISH_JUNIOR-1356','cne_j007','「家庭成员」典型题（standard）：哪个单词的意思是「哥哥或弟弟」？ 参考答案：D。解析：brother 的意思是哥哥或弟弟。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('ENGLISH_JUNIOR-1357','cne_j007','「家庭成员」课标要求（词汇）：能在语境中理解与姓名、家庭、学校、食物、衣物、动物、天气和场所有关的核心词汇。三级词表以课标附录为准，本条为转述。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('ENGLISH_JUNIOR-1358','cne_j024','「do 与 does」典型题（basic）：___ you play chess? 横线处填哪一个？ 参考答案：B。解析：you 用 Do。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_JUNIOR-1359','cne_j024','「do 与 does」典型题（standard）：他不踢足球。哪一句正确？ 参考答案：D。解析：doesn''t 后面用动词原形 play。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -27158,8 +27488,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_JUNIOR-1578','cne_j247','「名词性物主代词」典型题（basic）：— Is this your ball? — Yes, it''s ____. 参考答案：D。解析：it''s 后面单独用 mine。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_JUNIOR-1579','cne_j247','「名词性物主代词」典型题（standard）：The red bag is ____. 红包是她的。 参考答案：B。解析：句末单独用 hers。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_JUNIOR-1580','cne_j247','「名词性物主代词」典型题（standard）：哪一句正确？ 参考答案：B。解析：theirs = their club。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('ENGLISH_JUNIOR-1581','cne_j247','「名词性物主代词」课标要求（语法）：能区分可数名词与不可数名词，使用名词复数、指示代词和形容词性物主代词。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('ENGLISH_JUNIOR-1581','cne_j247','「名词性物主代词」课标要求（语法）：能区分可数名词与不可数名词，使用名词复数、指示代词和形容词性物主代词。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('ENGLISH_JUNIOR-1582','cne_j050','「频度副词」典型题（basic）：他每天都锻炼。哪一个词最合适？ 参考答案：D。解析：每天都做用 always。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_JUNIOR-1583','cne_j050','「频度副词」典型题（standard）：I usually do my homework at 7. usually 的意思是什么？ 参考答案：B。解析：usually 是通常。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_JUNIOR-1584','cne_j050','「频度副词」典型题（standard）：频度从高到低，哪一组顺序正确？ 参考答案：C。解析：always 最高，never 最低。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -27434,7 +27763,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_JUNIOR-1853','cne_j128','「读未来预测」课标要求（读写）：能读懂与教材话题有关的简短文章，找出人物、时间、地点、事件和原因。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('ENGLISH_JUNIOR-1854','cne_j138','「建议用词」典型题（basic）：哪个单词的意思是「建议」？ 参考答案：D。解析：advice 的意思是建议。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_JUNIOR-1855','cne_j138','「建议用词」典型题（standard）：选择表示「心烦的」的单词。 参考答案：B。解析：表示心烦的的单词是 upset。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('ENGLISH_JUNIOR-1856','cne_j138','「建议用词」典型题（standard）：哪个单词的意思是「粗心的」？ 参考答案：C。解析：careless 的意思是粗心的。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('ENGLISH_JUNIOR-1856','cne_j138','「建议用词」典型题（standard）：哪个单词的意思是「粗心的」？ 参考答案：C。解析：careless 的意思是粗心的。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('ENGLISH_JUNIOR-1857','cne_j138','「建议用词」课标要求（词汇）：能在语境中理解与习惯、比较、计划、健康、家务、故事和旅行经历有关的词汇。三级词表以课标附录为准，本条为转述。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('ENGLISH_JUNIOR-1858','cne_j139','「if 条件状语从句」典型题（basic）：如果明天下雨，我就待在家里。哪一句正确？ 参考答案：A。解析：if 从句用 rains，主句用 will stay。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_JUNIOR-1859','cne_j139','「if 条件状语从句」典型题（standard）：if 条件从句表示将来时，动词常用哪一种时态？ 参考答案：C。解析：条件从句里通常不用 will。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -27659,8 +27989,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_JUNIOR-2078','cne_j201','「used to 表示过去习惯」典型题（basic）：我以前怕黑。哪一句正确？ 参考答案：C。解析：used to be。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_JUNIOR-2079','cne_j201','「used to 表示过去习惯」典型题（standard）：used to 表示什么？ 参考答案：A。解析：used to 把过去和现在作对比。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_JUNIOR-2080','cne_j201','「used to 表示过去习惯」典型题（standard）：你以前弹钢琴吗？哪一句正确？ 参考答案：B。解析：疑问句里用 Did you use to。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('ENGLISH_JUNIOR-2081','cne_j201','「used to 表示过去习惯」课标要求（语法）：能用一般过去时叙述过去的事情，包括 was、were、规则动词 -ed 和常见不规则动词，以及 Did 提问。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('ENGLISH_JUNIOR-2081','cne_j201','「used to 表示过去习惯」课标要求（语法）：能用一般过去时叙述过去的事情，包括 was、were、规则动词 -ed 和常见不规则动词，以及 Did 提问。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('ENGLISH_JUNIOR-2082','cne_j202','「比较过去和现在」典型题（basic）：想说以前怕黑，现在不怕了，哪一句合适？ 参考答案：D。解析：used to be，but I am not now。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_JUNIOR-2083','cne_j202','「比较过去和现在」典型题（standard）：What did you use to do after school? 这句在问什么？ 参考答案：B。解析：did you use to do 问过去的习惯。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_JUNIOR-2084','cne_j202','「比较过去和现在」典型题（standard）：想说分数比以前高，哪一句合适？ 参考答案：C。解析：higher than it used to be。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -27935,7 +28264,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_PRIMARY-0040','cne_p035','家庭成员的易错点自检：对照掌握标准逐条核对——能选出单词的中文意思；能根据中文选出英文单词。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_primary'),
 ('ENGLISH_PRIMARY-0041','cne_p036','Who is 询问是谁：用 Who is he 或 Who is she 询问，并用 He is、She is 介绍家人。','definition','english_primary'),
 ('ENGLISH_PRIMARY-0042','cne_p036','Who is 询问是谁的掌握标准：能选出语法正确的词或句子；能在句子里用对这个句型','criteria','english_primary'),
-('ENGLISH_PRIMARY-0043','cne_p036','Who is 询问是谁属于语法模块，位于「三年级上册 第2单元 Different families」。学习前建议先掌握：家庭成员、be 动词 am；再进入Who is 询问是谁的典型题型。','context','english_primary'),
+('ENGLISH_PRIMARY-0043','cne_p036','Who is 询问是谁属于语法模块，位于「三年级上册 第2单元 Different families」。学习前建议先掌握：家庭成员、be 动词 am；再进入Who is 询问是谁的典型题型。','context','english_primary');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('ENGLISH_PRIMARY-0044','cne_p036','Who is 询问是谁的掌握路径：1. 能选出语法正确的词或句子；2. 能在句子里用对这个句型','method','english_primary'),
 ('ENGLISH_PRIMARY-0045','cne_p036','Who is 询问是谁的易错点自检：对照掌握标准逐条核对——能选出语法正确的词或句子；能在句子里用对这个句型。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_primary'),
 ('ENGLISH_PRIMARY-0046','cne_p014','This is 与 That is：用 This is 指近处，用 That is 指远处。','definition','english_primary'),
@@ -28160,8 +28490,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_PRIMARY-0265','cne_p048','短元音 u的易错点自检：对照掌握标准逐条核对——能根据字母或读音选出正确的一项；能把字母、发音和例词对上。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_primary'),
 ('ENGLISH_PRIMARY-0266','cne_p071','u-e 的读音：能认出 u-e 的读音，例如 use、cute、tube、huge。','definition','english_primary'),
 ('ENGLISH_PRIMARY-0267','cne_p071','u-e 的读音的掌握标准：能根据字母或读音选出正确的一项；能把字母、发音和例词对上','criteria','english_primary'),
-('ENGLISH_PRIMARY-0268','cne_p071','u-e 的读音属于语音模块，位于「三年级下册 第4单元 Healthy food」。学习前建议先掌握：短元音 u、英语字母表；再进入u-e 的读音的典型题型。','context','english_primary');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('ENGLISH_PRIMARY-0268','cne_p071','u-e 的读音属于语音模块，位于「三年级下册 第4单元 Healthy food」。学习前建议先掌握：短元音 u、英语字母表；再进入u-e 的读音的典型题型。','context','english_primary'),
 ('ENGLISH_PRIMARY-0269','cne_p071','u-e 的读音的掌握路径：1. 能根据字母或读音选出正确的一项；2. 能把字母、发音和例词对上','method','english_primary'),
 ('ENGLISH_PRIMARY-0270','cne_p071','u-e 的读音的易错点自检：对照掌握标准逐条核对——能根据字母或读音选出正确的一项；能把字母、发音和例词对上。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_primary'),
 ('ENGLISH_PRIMARY-0271','cne_p020','食物：认读 bread、egg、rice 和 milk。','definition','english_primary'),
@@ -28436,7 +28765,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_PRIMARY-0540','cne_p220','季节里的活动的易错点自检：对照掌握标准逐条核对——能选出季节活动词的意思；能把活动和季节粗略对应。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_primary'),
 ('ENGLISH_PRIMARY-0541','cne_p221','读懂旅行卡片：读季节旅行卡片，找出季节、穿着和活动（Part C Project）。','definition','english_primary'),
 ('ENGLISH_PRIMARY-0542','cne_p221','读懂旅行卡片的掌握标准：能根据卡片选出季节和活动；能选出和卡片一致的句子','criteria','english_primary'),
-('ENGLISH_PRIMARY-0543','cne_p221','读懂旅行卡片属于读写模块，位于「四年级上册 第6单元 Changing for the seasons」。学习前建议先掌握：季节里的活动、谈论穿着；再进入读懂旅行卡片的典型题型。','context','english_primary'),
+('ENGLISH_PRIMARY-0543','cne_p221','读懂旅行卡片属于读写模块，位于「四年级上册 第6单元 Changing for the seasons」。学习前建议先掌握：季节里的活动、谈论穿着；再进入读懂旅行卡片的典型题型。','context','english_primary');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('ENGLISH_PRIMARY-0544','cne_p221','读懂旅行卡片的掌握路径：1. 能根据卡片选出季节和活动；2. 能选出和卡片一致的句子','method','english_primary'),
 ('ENGLISH_PRIMARY-0545','cne_p221','读懂旅行卡片的易错点自检：对照掌握标准逐条核对——能根据卡片选出季节和活动；能选出和卡片一致的句子。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_primary'),
 ('ENGLISH_PRIMARY-0546','cne_p151','规则用词：认读 quietly、talk、keep 和 desk。','definition','english_primary'),
@@ -28661,8 +28991,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_PRIMARY-0765','cne_p177','询问感受并建议的易错点自检：对照掌握标准逐条核对——能选出符合情境的英文句子；能读懂这个功能句在问什么或在说什么。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_primary'),
 ('ENGLISH_PRIMARY-0766','cne_p121','能力动词：认读 sing、dance、draw 和 swim。','definition','english_primary'),
 ('ENGLISH_PRIMARY-0767','cne_p121','能力动词的掌握标准：能选出单词的中文意思；能根据中文选出英文单词','criteria','english_primary'),
-('ENGLISH_PRIMARY-0768','cne_p121','能力动词属于词汇模块，位于「五年级上册 第3单元 Work and play」。学习前建议先掌握：询问感受并建议；再进入能力动词的典型题型。','context','english_primary');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('ENGLISH_PRIMARY-0768','cne_p121','能力动词属于词汇模块，位于「五年级上册 第3单元 Work and play」。学习前建议先掌握：询问感受并建议；再进入能力动词的典型题型。','context','english_primary'),
 ('ENGLISH_PRIMARY-0769','cne_p121','能力动词的掌握路径：1. 能选出单词的中文意思；2. 能根据中文选出英文单词','method','english_primary'),
 ('ENGLISH_PRIMARY-0770','cne_p121','能力动词的易错点自检：对照掌握标准逐条核对——能选出单词的中文意思；能根据中文选出英文单词。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_primary'),
 ('ENGLISH_PRIMARY-0771','cne_p122','can 表示能力：用 can 加动词原形表示会做某事。','definition','english_primary'),
@@ -28937,7 +29266,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_PRIMARY-1040','cne_p149','Whose 与正在做的事的易错点自检：对照掌握标准逐条核对——能选出符合情境的英文句子；能读懂这个功能句在问什么或在说什么。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_primary'),
 ('ENGLISH_PRIMARY-1041','cne_p150','读懂正在做的事：读现在进行时的短文，找出谁正在做什么。','definition','english_primary'),
 ('ENGLISH_PRIMARY-1042','cne_p150','读懂正在做的事的掌握标准：能根据短文选出与文字一致的信息；能选出和短文意思一致的句子','criteria','english_primary'),
-('ENGLISH_PRIMARY-1043','cne_p150','读懂正在做的事属于读写模块，位于「五年级下册 第5单元 Whose dog is it」。学习前建议先掌握：Whose 与正在做的事、现在进行时；再进入读懂正在做的事的典型题型。','context','english_primary'),
+('ENGLISH_PRIMARY-1043','cne_p150','读懂正在做的事属于读写模块，位于「五年级下册 第5单元 Whose dog is it」。学习前建议先掌握：Whose 与正在做的事、现在进行时；再进入读懂正在做的事的典型题型。','context','english_primary');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('ENGLISH_PRIMARY-1044','cne_p150','读懂正在做的事的掌握路径：1. 能根据短文选出与文字一致的信息；2. 能选出和短文意思一致的句子','method','english_primary'),
 ('ENGLISH_PRIMARY-1045','cne_p150','读懂正在做的事的易错点自检：对照掌握标准逐条核对——能根据短文选出与文字一致的信息；能选出和短文意思一致的句子。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_primary'),
 ('ENGLISH_PRIMARY-1046','cne_p270','安静做事用词：认读 quietly、loudly、keep、clean、turn、right 等与安静做事、公共秩序有关的词。','definition','english_primary'),
@@ -29162,8 +29492,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_PRIMARY-1265','cne_p181','形容词比较级的易错点自检：对照掌握标准逐条核对——能选出语法正确的词或句子；能在句子里用对这个句型。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_primary'),
 ('ENGLISH_PRIMARY-1266','cne_p182','用 than 比较：用比较级加 than 对两者进行比较。','definition','english_primary'),
 ('ENGLISH_PRIMARY-1267','cne_p182','用 than 比较的掌握标准：能选出语法正确的词或句子；能在句子里用对这个句型','criteria','english_primary'),
-('ENGLISH_PRIMARY-1268','cne_p182','用 than 比较属于语法模块，位于「六年级下册 第1单元 How tall are you」。学习前建议先掌握：形容词比较级；再进入用 than 比较的典型题型。','context','english_primary');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('ENGLISH_PRIMARY-1268','cne_p182','用 than 比较属于语法模块，位于「六年级下册 第1单元 How tall are you」。学习前建议先掌握：形容词比较级；再进入用 than 比较的典型题型。','context','english_primary'),
 ('ENGLISH_PRIMARY-1269','cne_p182','用 than 比较的掌握路径：1. 能选出语法正确的词或句子；2. 能在句子里用对这个句型','method','english_primary'),
 ('ENGLISH_PRIMARY-1270','cne_p182','用 than 比较的易错点自检：对照掌握标准逐条核对——能选出语法正确的词或句子；能在句子里用对这个句型。任一条不成立，先回到定义与前置知识，再做题。','pitfall','english_primary'),
 ('ENGLISH_PRIMARY-1271','cne_p183','询问身高：用 How tall are you? 和 How heavy are you? 询问身高、体重。','definition','english_primary'),
@@ -29438,7 +29767,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_PRIMARY-1540','cne_p015','「介绍身体部位」典型题（basic）：指着自己的眼睛，应说哪一句？ 参考答案：A。解析：眼睛是 eye。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_PRIMARY-1541','cne_p015','「介绍身体部位」典型题（standard）：Look at me. This is my face. 这句在看什么？ 参考答案：C。解析：face 是脸。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_PRIMARY-1542','cne_p015','「介绍身体部位」典型题（standard）：想请对方看自己的鼻子，应说哪一句？ 参考答案：D。解析：鼻子是 nose。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('ENGLISH_PRIMARY-1543','cne_p015','「介绍身体部位」课标要求（日常表达）：能用简单句型询问和表达颜色、位置、喜好、家庭、时间和价格。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
+('ENGLISH_PRIMARY-1543','cne_p015','「介绍身体部位」课标要求（日常表达）：能用简单句型询问和表达颜色、位置、喜好、家庭、时间和价格。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('ENGLISH_PRIMARY-1544','cne_p016','「读懂五官介绍」典型题（basic）：文字：This is my face. It is red. 脸是什么颜色？ 参考答案：B。解析：文字写 It is red。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_PRIMARY-1545','cne_p016','「读懂五官介绍」典型题（standard）：文字：Look at my eye. It is blue. 蓝色的是什么？ 参考答案：D。解析：eye 是眼睛，颜色是 blue。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_PRIMARY-1546','cne_p016','「读懂五官介绍」典型题（standard）：文字：This is my mouth. 哪一句是文字里有的？ 参考答案：A。解析：文字写的是 mouth。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -29663,8 +29993,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_PRIMARY-1765','cne_p093','「It is 描述天气」典型题（standard）：It is sunny in Beijing. 北京的天气怎么样？ 参考答案：A。解析：sunny 是晴朗。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_PRIMARY-1766','cne_p093','「It is 描述天气」典型题（standard）：哪一句表示「今天很热」？ 参考答案：B。解析：热是 hot。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_PRIMARY-1767','cne_p093','「It is 描述天气」课标要求（语法）：能在句子中运用 am、is、are，构成简单的肯定句，并与 I、you、he、she、it、they 搭配。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
-('ENGLISH_PRIMARY-1768','cne_p094','「谈论天气并给建议」典型题（basic）：外面很冷，应说哪一句？ 参考答案：D。解析：冷是 cold。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('ENGLISH_PRIMARY-1768','cne_p094','「谈论天气并给建议」典型题（basic）：外面很冷，应说哪一句？ 参考答案：D。解析：冷是 cold。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_PRIMARY-1769','cne_p094','「谈论天气并给建议」典型题（standard）：Can I go outside? 这句是在问什么？ 参考答案：B。解析：go outside 是出去。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_PRIMARY-1770','cne_p094','「谈论天气并给建议」典型题（standard）：It is hot. Have some water. 这句建议做什么？ 参考答案：C。解析：Have some water 是喝些水。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_PRIMARY-1771','cne_p094','「谈论天气并给建议」课标要求（日常表达）：能用简单句型询问和表达颜色、位置、喜好、家庭、时间和价格。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
@@ -29939,7 +30268,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_PRIMARY-2040','cne_p114','「have 与 on Mondays」典型题（basic）：I ____ Chinese on Mondays. 横线上应填哪个词？ 参考答案：D。解析：I 后面用 have。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_PRIMARY-2041','cne_p114','「have 与 on Mondays」典型题（standard）：Do you often read books? 肯定回答应选哪一句？ 参考答案：B。解析：Do you 的肯定回答是 Yes, I do。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_PRIMARY-2042','cne_p114','「have 与 on Mondays」典型题（standard）：What do you have on Fridays? 这句是在问什么？ 参考答案：C。解析：What do you have on Fridays 问星期五的课。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('ENGLISH_PRIMARY-2043','cne_p114','「have 与 on Mondays」课标要求（语法）：能运用频度副词、序数词和 in、on、at 表达作息、日期和月份。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
+('ENGLISH_PRIMARY-2043','cne_p114','「have 与 on Mondays」课标要求（语法）：能运用频度副词、序数词和 in、on、at 表达作息、日期和月份。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('ENGLISH_PRIMARY-2044','cne_p115','「周末活动」典型题（basic）：哪个单词的意思是「洗」？ 参考答案：A。解析：wash 的意思是洗。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_PRIMARY-2045','cne_p115','「周末活动」典型题（standard）：选择表示「读」的单词。 参考答案：C。解析：表示读的单词是 read。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_PRIMARY-2046','cne_p115','「周末活动」典型题（standard）：哪个单词的意思是「玩」？ 参考答案：D。解析：play 的意思是玩。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -30164,8 +30494,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('ENGLISH_PRIMARY-2265','cne_p189','「不规则动词过去式」典型题（standard）：哪一句是正确的？ 参考答案：A。解析：过去去了某地说 went。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_PRIMARY-2266','cne_p189','「不规则动词过去式」典型题（standard）：eat 的过去式是哪一个？ 参考答案：B。解析：eat 的过去式是 ate。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_PRIMARY-2267','cne_p189','「不规则动词过去式」课标要求（语法）：能运用一般过去时谈论已经发生的事情，包括规则动词 -ed 和常见不规则动词。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
-('ENGLISH_PRIMARY-2268','cne_p186','「Did 提问」典型题（basic）：____ you clean your room? 问过去的事，横线上应填哪个词？ 参考答案：D。解析：问过去用 Did。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('ENGLISH_PRIMARY-2268','cne_p186','「Did 提问」典型题（basic）：____ you clean your room? 问过去的事，横线上应填哪个词？ 参考答案：D。解析：问过去用 Did。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_PRIMARY-2269','cne_p186','「Did 提问」典型题（standard）：哪一句是正确的？ 参考答案：B。解析：Did 后面用动词原形 wash。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_PRIMARY-2270','cne_p186','「Did 提问」典型题（standard）：I did not stay at home. 这句的意思是？ 参考答案：C。解析：did not stay 表示过去没有待着。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('ENGLISH_PRIMARY-2271','cne_p186','「Did 提问」课标要求（语法）：能运用一般过去时谈论已经发生的事情，包括规则动词 -ed 和常见不规则动词。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
@@ -30440,7 +30769,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('GEOGRAPHY_HIGH-0065','cng_h013','水平气压梯度力与风的易错点自检：对照掌握标准逐条核对——能说出作用于风的力及方向，判断高空风与近地面风向；能根据等压线分布判断风向与风力大小。任一条不成立，先回到定义与前置知识，再做题。','pitfall','geography_high'),
 ('GEOGRAPHY_HIGH-0066','cng_h014','水循环的类型与环节：水循环是水在水圈、大气圈、岩石圈和生物圈之间不断运动的过程，主要环节有蒸发、水汽输送、降水、地表径流、下渗、地下径流和植物蒸腾。按范围分为海陆间循环、陆地内循环和海上内循环。海陆间循环使海洋与陆地的水相互交换，意义最大。','definition','geography_high'),
 ('GEOGRAPHY_HIGH-0067','cng_h014','水循环的类型与环节的掌握标准：能说出水循环的主要环节；能区分三种水循环类型并判断实例属于哪一类','criteria','geography_high'),
-('GEOGRAPHY_HIGH-0068','cng_h014','水循环的类型与环节属于自然地理基础模块，位于「必修一 第三章 地球上的水 3.1」。学习前建议先掌握：地球的外部圈层、太阳辐射及其对地球的影响、水平气压梯度力与风；再进入水循环的类型与环节的典型题型。','context','geography_high'),
+('GEOGRAPHY_HIGH-0068','cng_h014','水循环的类型与环节属于自然地理基础模块，位于「必修一 第三章 地球上的水 3.1」。学习前建议先掌握：地球的外部圈层、太阳辐射及其对地球的影响、水平气压梯度力与风；再进入水循环的类型与环节的典型题型。','context','geography_high');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('GEOGRAPHY_HIGH-0069','cng_h014','水循环的类型与环节的掌握路径：1. 能说出水循环的主要环节；2. 能区分三种水循环类型并判断实例属于哪一类','method','geography_high'),
 ('GEOGRAPHY_HIGH-0070','cng_h014','水循环的类型与环节的易错点自检：对照掌握标准逐条核对——能说出水循环的主要环节；能区分三种水循环类型并判断实例属于哪一类。任一条不成立，先回到定义与前置知识，再做题。','pitfall','geography_high'),
 ('GEOGRAPHY_HIGH-0071','cng_h015','水循环的地理意义：水循环使各种水体不断更新，维持全球水量平衡，把海洋的水汽和热量输送到陆地，也联系大气圈、水圈、生物圈和岩石圈，塑造地表形态。人类通过修建水库、植树造林、城市建设改变水循环的某些环节。路面硬化使下渗减少、地表径流增多，植树造林则增加下渗和蒸腾，削减径流。','definition','geography_high'),
@@ -30665,8 +30995,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('GEOGRAPHY_HIGH-0290','cng_h058','昼夜交替与地方时的易错点自检：对照掌握标准逐条核对——能说出晨昏线的特征并判断昼夜半球；能由经度差计算两地的地方时。任一条不成立，先回到定义与前置知识，再做题。','pitfall','geography_high'),
 ('GEOGRAPHY_HIGH-0291','cng_h059','时区、区时与日界线：全球按经度每 15° 划分一个时区，共 24 个，以 0° 经线为中央经线的是中时区。每个时区采用中央经线的地方时作为区时，相邻时区相差 1 小时，东早西晚；北京时间是东八区的区时。国际日界线大致沿 180° 经线，自东向西越过时日期加一天，自西向东越过时日期减一天。','definition','geography_high'),
 ('GEOGRAPHY_HIGH-0292','cng_h059','时区、区时与日界线的掌握标准：能计算两个时区之间的区时差；能判断越过国际日界线后日期的变化','criteria','geography_high'),
-('GEOGRAPHY_HIGH-0293','cng_h059','时区、区时与日界线属于自然地理基础模块，位于「选必一 第一章 地球的运动 1.2」。学习前建议先掌握：昼夜交替与地方时；再进入时区、区时与日界线的典型题型。','context','geography_high');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('GEOGRAPHY_HIGH-0293','cng_h059','时区、区时与日界线属于自然地理基础模块，位于「选必一 第一章 地球的运动 1.2」。学习前建议先掌握：昼夜交替与地方时；再进入时区、区时与日界线的典型题型。','context','geography_high'),
 ('GEOGRAPHY_HIGH-0294','cng_h059','时区、区时与日界线的掌握路径：1. 能计算两个时区之间的区时差；2. 能判断越过国际日界线后日期的变化','method','geography_high'),
 ('GEOGRAPHY_HIGH-0295','cng_h059','时区、区时与日界线的易错点自检：对照掌握标准逐条核对——能计算两个时区之间的区时差；能判断越过国际日界线后日期的变化。任一条不成立，先回到定义与前置知识，再做题。','pitfall','geography_high'),
 ('GEOGRAPHY_HIGH-0296','cng_h060','水平运动物体的方向偏转：地球自转使水平运动的物体发生偏转：北半球向右偏，南半球向左偏，赤道上没有偏向，纬度越高偏向越明显。偏向只改变物体的运动方向，不改变速率。大气、洋流的运动方向和河流两岸的冲刷程度，都受它的影响。','definition','geography_high'),
@@ -30941,7 +31270,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('GEOGRAPHY_HIGH-0565','cng_h113','环境污染与国家安全的易错点自检：对照掌握标准逐条核对——能说出环境污染影响国家安全的途径；能提出防治污染的综合措施。任一条不成立，先回到定义与前置知识，再做题。','pitfall','geography_high'),
 ('GEOGRAPHY_HIGH-0566','cng_h114','生态保护与国家安全：生态安全是指生态系统保持完整稳定，能持续提供服务。森林减少、湿地萎缩、生物多样性下降会削弱涵养水源、防风固沙、调节气候等功能，加剧水旱灾害和粮食安全风险。保护生态要划定生态保护红线，建立以国家公园为主体的自然保护地体系，开展退耕还林还草和湿地保护，防控外来物种入侵，并优先就地保护生物多样性。','definition','geography_high'),
 ('GEOGRAPHY_HIGH-0567','cng_h114','生态保护与国家安全的掌握标准：能说出生态破坏对国家安全的影响；能说出生态保护的主要措施','criteria','geography_high'),
-('GEOGRAPHY_HIGH-0568','cng_h114','生态保护与国家安全属于资源环境与国家安全模块，位于「选必三 第三章 环境安全与国家安全 3.3」。学习前建议先掌握：环境安全对国家安全的影响、环境污染与国家安全；再进入生态保护与国家安全的典型题型。','context','geography_high'),
+('GEOGRAPHY_HIGH-0568','cng_h114','生态保护与国家安全属于资源环境与国家安全模块，位于「选必三 第三章 环境安全与国家安全 3.3」。学习前建议先掌握：环境安全对国家安全的影响、环境污染与国家安全；再进入生态保护与国家安全的典型题型。','context','geography_high');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('GEOGRAPHY_HIGH-0569','cng_h114','生态保护与国家安全的掌握路径：1. 能说出生态破坏对国家安全的影响；2. 能说出生态保护的主要措施','method','geography_high'),
 ('GEOGRAPHY_HIGH-0570','cng_h114','生态保护与国家安全的易错点自检：对照掌握标准逐条核对——能说出生态破坏对国家安全的影响；能说出生态保护的主要措施。任一条不成立，先回到定义与前置知识，再做题。','pitfall','geography_high'),
 ('GEOGRAPHY_HIGH-0571','cng_h115','全球气候变化及其影响：近百年来全球气温总体上升，主要原因是化石燃料燃烧、毁林等人类活动使大气中二氧化碳等温室气体浓度增加，增强了温室效应。全球变暖会使冰川融化、海平面上升，极端天气增多，降水和农业格局改变，威胁沿海低地、岛国和生态系统，也加剧粮食、水资源和移民等安全风险。','definition','geography_high'),
@@ -31166,8 +31496,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('GEOGRAPHY_HIGH-0790','cng_h049','「服务业区位变化」典型题（challenge）：互联网使客服呼叫中心可以布局在远离客户的城市，其主要区位考虑是？ 参考答案：B。解析：呼叫中心通过通信联系客户，距离不再是限制，企业更关注成本和通信条件。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('GEOGRAPHY_HIGH-0791','cng_h049','「服务业区位变化」课标要求（人文地理基础）：结合实例分析农业、工业和服务业的区位因素及其变化。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('GEOGRAPHY_HIGH-0792','cng_h050','「区域发展对交通运输布局的影响」典型题（basic）：山区修建铁路、公路，线路常沿河谷延伸，主要因为？ 参考答案：D。解析：沿河谷修路坡度较缓，开挖和桥隧工程较少，建设成本较低。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('GEOGRAPHY_HIGH-0793','cng_h050','「区域发展对交通运输布局的影响」典型题（standard）：与经济落后地区相比，经济发达地区的交通网通常？ 参考答案：B。解析：经济发达地区产业集中，运输需求量大，资金充足，交通网密度和类型都更完善。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('GEOGRAPHY_HIGH-0793','cng_h050','「区域发展对交通运输布局的影响」典型题（standard）：与经济落后地区相比，经济发达地区的交通网通常？ 参考答案：B。解析：经济发达地区产业集中，运输需求量大，资金充足，交通网密度和类型都更完善。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('GEOGRAPHY_HIGH-0794','cng_h050','「区域发展对交通运输布局的影响」典型题（challenge）：青藏铁路穿越多年冻土区时，常用桥梁代替路基，主要目的是？ 参考答案：C。解析：冻土反复冻融会使路基变形，以桥代路能保护冻土并保证线路稳定。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('GEOGRAPHY_HIGH-0795','cng_h050','「区域发展对交通运输布局的影响」课标要求（人文地理基础）：结合实例说明区域发展对交通运输布局的影响，以及交通运输布局对区域发展的影响。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('GEOGRAPHY_HIGH-0796','cng_h051','「交通运输方式及其选择」典型题（basic）：运输石油和天然气最适宜的运输方式是？ 参考答案：A。解析：管道适合运输液体和气体，连续、损耗小、运量大。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -31442,7 +31771,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('GEOGRAPHY_HIGH-1065','cng_h118','「国家战略与政策」典型题（standard）：我国实行严格的耕地保护制度，主要是为了？ 参考答案：B。解析：耕地是粮食生产的基础，保护耕地就是保护粮食安全的根基。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('GEOGRAPHY_HIGH-1066','cng_h118','「国家战略与政策」典型题（challenge）：要同时降低企业碳排放和保持经济活力，较合理的政策组合是？ 参考答案：C。解析：标准提供约束，碳交易提供市场激励，补贴降低转型成本，组合使用才能兼顾减排与发展。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('GEOGRAPHY_HIGH-1067','cng_h118','「国家战略与政策」课标要求（资源环境与国家安全）：了解走向生态文明、国家资源环境战略与政策，以及国际合作和公民可采取的行动。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
-('GEOGRAPHY_HIGH-1068','cng_h119','「资源环境领域的国际合作」典型题（basic）：旨在保护臭氧层的国际协议是？ 参考答案：A。解析：《蒙特利尔议定书》要求逐步淘汰消耗臭氧层的物质。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('GEOGRAPHY_HIGH-1068','cng_h119','「资源环境领域的国际合作」典型题（basic）：旨在保护臭氧层的国际协议是？ 参考答案：A。解析：《蒙特利尔议定书》要求逐步淘汰消耗臭氧层的物质。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('GEOGRAPHY_HIGH-1069','cng_h119','「资源环境领域的国际合作」典型题（standard）：下列公民行动中，有助于国家资源环境安全的是？ 参考答案：C。解析：节约资源、减少污染是每个公民都可做到的环保行动。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('GEOGRAPHY_HIGH-1070','cng_h119','「资源环境领域的国际合作」典型题（challenge）：关于《巴黎协定》，下列说法正确的是？ 参考答案：D。解析：《巴黎协定》是应对气候变化的国际协定，采取各国自主提出减排贡献的方式，并体现共同但有区别的责任；保护臭氧层的是《蒙特利尔议定书》。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('GEOGRAPHY_HIGH-1071','cng_h119','「资源环境领域的国际合作」课标要求（资源环境与国家安全）：了解走向生态文明、国家资源环境战略与政策，以及国际合作和公民可采取的行动。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
@@ -31667,8 +31997,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('GEOGRAPHY_JUNIOR-0219','cng_j044','自然灾害与防灾减灾的掌握路径：1. 能说出本课的位置、分布或基本国情；2. 能把自然或人文特征对应到教材中的典型事实','method','geography_junior'),
 ('GEOGRAPHY_JUNIOR-0220','cng_j044','自然灾害与防灾减灾的易错点自检：对照掌握标准逐条核对——能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。','pitfall','geography_junior'),
 ('GEOGRAPHY_JUNIOR-0221','cng_j045','环境保护与发展：知道生态文明建设和可持续发展的基本要求。','definition','geography_junior'),
-('GEOGRAPHY_JUNIOR-0222','cng_j045','环境保护与发展的掌握标准：能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实','criteria','geography_junior');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('GEOGRAPHY_JUNIOR-0222','cng_j045','环境保护与发展的掌握标准：能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实','criteria','geography_junior'),
 ('GEOGRAPHY_JUNIOR-0223','cng_j045','环境保护与发展属于中国地理模块，位于「八年级上册 第5单元 建设美丽中国」。学习前建议先掌握：自然灾害与防灾减灾；再进入环境保护与发展的典型题型。','context','geography_junior'),
 ('GEOGRAPHY_JUNIOR-0224','cng_j045','环境保护与发展的掌握路径：1. 能说出本课的位置、分布或基本国情；2. 能把自然或人文特征对应到教材中的典型事实','method','geography_junior'),
 ('GEOGRAPHY_JUNIOR-0225','cng_j045','环境保护与发展的易错点自检：对照掌握标准逐条核对——能说出本课的位置、分布或基本国情；能把自然或人文特征对应到教材中的典型事实。任一条不成立，先回到定义与前置知识，再做题。','pitfall','geography_junior'),
@@ -31943,7 +32272,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('GEOGRAPHY_JUNIOR-0494','cng_j050','「北京」典型题（challenge）：北京的水资源紧张，可行的措施包括？ 参考答案：C。解析：开源节流并重，是缺水城市的共同选择。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('GEOGRAPHY_JUNIOR-0495','cng_j050','「北京」课标要求（中国地理）：认识北方地区的自然特征与农业，以及东北三省、黄土高原和北京的区域特点。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('GEOGRAPHY_JUNIOR-0496','cng_j051','「南方地区的自然特征与农业」典型题（basic）：南方地区位于秦岭—淮河以南、青藏高原以东，气候以什么为主？ 参考答案：A。解析：夏季高温多雨，冬季温和少雨。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('GEOGRAPHY_JUNIOR-0497','cng_j051','「南方地区的自然特征与农业」典型题（standard）：南方地区红壤较广，土壤特点是？ 参考答案：C。解析：高温多雨使养分淋溶，红壤需要改良。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('GEOGRAPHY_JUNIOR-0497','cng_j051','「南方地区的自然特征与农业」典型题（standard）：南方地区红壤较广，土壤特点是？ 参考答案：C。解析：高温多雨使养分淋溶，红壤需要改良。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('GEOGRAPHY_JUNIOR-0498','cng_j051','「南方地区的自然特征与农业」典型题（challenge）：长江中下游有“鱼米之乡”之称，因为？ 参考答案：D。解析：河网密、热量足，农业和渔业都发达。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('GEOGRAPHY_JUNIOR-0499','cng_j051','「南方地区的自然特征与农业」课标要求（中国地理）：认识南方地区的自然特征与农业，以及长江三角洲、香港澳门和台湾的区域特点。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('GEOGRAPHY_JUNIOR-0500','cng_j052','「长江三角洲地区」典型题（basic）：长江三角洲位于？ 参考答案：B。解析：长江与沿海交汇，包括上海、江苏南部和浙江北部等。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -32168,8 +32498,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('HISTORY_HIGH-0188','cnh_h038','新时代中国特色社会主义的伟大成就属于中国现代史模块，位于「必修一 第十一单元 中国特色社会主义新时代 第30课」。学习前建议先掌握：中国特色社会主义进入新时代；再进入新时代中国特色社会主义的伟大成就的典型题型。','context','history_high'),
 ('HISTORY_HIGH-0189','cnh_h038','新时代中国特色社会主义的伟大成就的掌握路径：1. 能说出新时代的主要成就；2. 能说明脱贫攻坚与创新驱动对发展的意义','method','history_high'),
 ('HISTORY_HIGH-0190','cnh_h038','新时代中国特色社会主义的伟大成就的易错点自检：对照掌握标准逐条核对——能说出新时代的主要成就；能说明脱贫攻坚与创新驱动对发展的意义。任一条不成立，先回到定义与前置知识，再做题。','pitfall','history_high'),
-('HISTORY_HIGH-0191','cnh_h039','古代东方文明的产生与早期发展：大河流域最早孕育了古代东方文明。两河流域的苏美尔人发明楔形文字，古巴比伦国王颁布《汉谟拉比法典》；古埃及法老被视为神的化身，掌握全国大权，并留下金字塔和象形文字；古代印度形成婆罗门、刹帝利、吠舍、首陀罗的种姓制度，婆罗门教与佛教相继兴起。这些文明多以君主专制和神权结合为特点。','definition','history_high');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('HISTORY_HIGH-0191','cnh_h039','古代东方文明的产生与早期发展：大河流域最早孕育了古代东方文明。两河流域的苏美尔人发明楔形文字，古巴比伦国王颁布《汉谟拉比法典》；古埃及法老被视为神的化身，掌握全国大权，并留下金字塔和象形文字；古代印度形成婆罗门、刹帝利、吠舍、首陀罗的种姓制度，婆罗门教与佛教相继兴起。这些文明多以君主专制和神权结合为特点。','definition','history_high'),
 ('HISTORY_HIGH-0192','cnh_h039','古代东方文明的产生与早期发展的掌握标准：能说出两河流域、古埃及、古印度的主要成就与特点；能说明古代东方文明君主专制与神权结合的共同特征','criteria','history_high'),
 ('HISTORY_HIGH-0193','cnh_h039','古代东方文明的产生与早期发展属于世界古代史模块，位于「必修二 第一单元 古代文明的产生与发展 第1课」。学习前建议先掌握：新时代中国特色社会主义的伟大成就；再进入古代东方文明的产生与早期发展的典型题型。','context','history_high'),
 ('HISTORY_HIGH-0194','cnh_h039','古代东方文明的产生与早期发展的掌握路径：1. 能说出两河流域、古埃及、古印度的主要成就与特点；2. 能说明古代东方文明君主专制与神权结合的共同特征','method','history_high'),
@@ -32444,7 +32773,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('HISTORY_HIGH-0463','cnh_h093','古代的商业贸易属于经济与社会生活模块，位于「选必二 第三单元 商业贸易与日常生活 第7课」。学习前建议先掌握：辽宋夏金元的经济、社会与文化、现代科技进步与人类社会发展；再进入古代的商业贸易的典型题型。','context','history_high'),
 ('HISTORY_HIGH-0464','cnh_h093','古代的商业贸易的掌握路径：1. 能说出中国古代商业发展的阶段性特点；2. 能说明国家政策对古代商业的影响','method','history_high'),
 ('HISTORY_HIGH-0465','cnh_h093','古代的商业贸易的易错点自检：对照掌握标准逐条核对——能说出中国古代商业发展的阶段性特点；能说明国家政策对古代商业的影响。任一条不成立，先回到定义与前置知识，再做题。','pitfall','history_high'),
-('HISTORY_HIGH-0466','cnh_h094','世界市场的形成与近代商业贸易：新航路开辟后，欧洲贸易中心由地中海转向大西洋沿岸，荷、英设立东印度公司，殖民贸易和大西洋三角贸易发展。十八、十九世纪工业革命使商品、资本更快流动，蒸汽轮船、铁路、电报与苏伊士运河的开通，把各地连成一体，世界市场最终形成，英国推行自由贸易，中国等东方国家被卷入其中。','definition','history_high'),
+('HISTORY_HIGH-0466','cnh_h094','世界市场的形成与近代商业贸易：新航路开辟后，欧洲贸易中心由地中海转向大西洋沿岸，荷、英设立东印度公司，殖民贸易和大西洋三角贸易发展。十八、十九世纪工业革命使商品、资本更快流动，蒸汽轮船、铁路、电报与苏伊士运河的开通，把各地连成一体，世界市场最终形成，英国推行自由贸易，中国等东方国家被卷入其中。','definition','history_high');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('HISTORY_HIGH-0467','cnh_h094','世界市场的形成与近代商业贸易的掌握标准：能说出新航路后国际贸易格局的变化；能说明工业革命对世界市场形成的推动','criteria','history_high'),
 ('HISTORY_HIGH-0468','cnh_h094','世界市场的形成与近代商业贸易属于经济与社会生活模块，位于「选必二 第三单元 商业贸易与日常生活 第8课」。学习前建议先掌握：全球联系的初步建立与世界格局的演变、影响世界的工业革命、古代的商业贸易；再进入世界市场的形成与近代商业贸易的典型题型。','context','history_high'),
 ('HISTORY_HIGH-0469','cnh_h094','世界市场的形成与近代商业贸易的掌握路径：1. 能说出新航路后国际贸易格局的变化；2. 能说明工业革命对世界市场形成的推动','method','history_high'),
@@ -32669,8 +32999,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('HISTORY_HIGH-0688','cnh_h022','「戊戌变法与义和团运动」课标要求（中国近代史）：认识鸦片战争以来列强侵华、中国社会性质变化的过程，了解太平天国、洋务运动、戊戌变法、义和团运动等在探索国家出路中的表现与局限。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('HISTORY_HIGH-0689','cnh_h023','「辛亥革命」典型题（basic）：辛亥革命的最大历史功绩是？ 参考答案：A。解析：辛亥革命推翻了清朝，终结帝制，但没有完成反帝反封建任务。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('HISTORY_HIGH-0690','cnh_h023','「辛亥革命」典型题（standard）：从1840年鸦片战争爆发到1912年清帝宣布退位，共经过多少年？ 参考答案：72。解析：1912减去1840等于72年。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('HISTORY_HIGH-0691','cnh_h023','「辛亥革命」典型题（challenge）：武昌起义后短短两个月内，十几个省宣布脱离清政府独立。这一现象说明？ 参考答案：D。解析：各省迅速响应，说明清朝已陷入孤立。当时各省独立后并未形成统一政权。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('HISTORY_HIGH-0691','cnh_h023','「辛亥革命」典型题（challenge）：武昌起义后短短两个月内，十几个省宣布脱离清政府独立。这一现象说明？ 参考答案：D。解析：各省迅速响应，说明清朝已陷入孤立。当时各省独立后并未形成统一政权。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('HISTORY_HIGH-0692','cnh_h023','「辛亥革命」课标要求（中国近代史）：了解辛亥革命、新文化运动与五四运动、中国共产党成立、国民革命、土地革命、抗日战争和人民解放战争的主要历程，认识中国共产党领导中国人民取得民族独立与人民解放的历史意义。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('HISTORY_HIGH-0693','cnh_h024','「北洋军阀统治时期的政治、经济与文化」典型题（basic）：1915年陈独秀创办《青年杂志》，后改名为？ 参考答案：B。解析：《新青年》是新文化运动的主要阵地。《民报》是同盟会机关报。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('HISTORY_HIGH-0694','cnh_h024','「北洋军阀统治时期的政治、经济与文化」典型题（standard）：民国初年，民族工业出现“短暂春天”的原因之一是？ 参考答案：D。解析：一战期间欧洲列强忙于战争，对华经济压力减小，加之实业救国热潮，民族工业获得发展。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -32945,7 +33274,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('HISTORY_HIGH-0963','cnh_h091','「工厂制度与劳作方式的变化」典型题（challenge）：材料：1833年英国通过《工厂法》，规定禁止纺织厂雇用9岁以下儿童，并限制未成年工人的劳动时间。这说明？ 参考答案：D。解析：工厂法反映了早期工业化中劳动者处境恶劣、社会舆论和工人运动迫使国家介入。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('HISTORY_HIGH-0964','cnh_h091','「工厂制度与劳作方式的变化」课标要求（经济与社会生活）：了解古代生产工具与劳作方式、工业革命与工厂制度以及现代科技进步，认识生产工具变革对社会发展的推动作用。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('HISTORY_HIGH-0965','cnh_h092','「现代科技进步与人类社会发展」典型题（basic）：第三次科技革命的重要标志之一是？ 参考答案：B。解析：二战后计算机、原子能、空间技术等成为科技革命的代表。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('HISTORY_HIGH-0966','cnh_h092','「现代科技进步与人类社会发展」典型题（standard）：现代信息技术的发展对劳作方式的影响是？ 参考答案：D。解析：信息技术使生产自动化，也催生了大量新型服务业岗位。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('HISTORY_HIGH-0966','cnh_h092','「现代科技进步与人类社会发展」典型题（standard）：现代信息技术的发展对劳作方式的影响是？ 参考答案：D。解析：信息技术使生产自动化，也催生了大量新型服务业岗位。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('HISTORY_HIGH-0967','cnh_h092','「现代科技进步与人类社会发展」典型题（challenge）：材料：二十世纪后期，自动化生产线和计算机控制使许多工厂所需工人减少，同时软件、数据服务和物流行业吸纳了大量就业。这一变化说明？ 参考答案：A。解析：一些传统岗位减少，新的行业创造了新的就业，说明技术变革会重塑产业结构。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('HISTORY_HIGH-0968','cnh_h092','「现代科技进步与人类社会发展」课标要求（经济与社会生活）：了解古代生产工具与劳作方式、工业革命与工厂制度以及现代科技进步，认识生产工具变革对社会发展的推动作用。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('HISTORY_HIGH-0969','cnh_h093','「古代的商业贸易」典型题（basic）：唐代长安城的商业交易主要集中在？ 参考答案：C。解析：唐代坊市分离，居民区称坊，商业区称市，并有时间限制。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -33170,8 +33500,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('HISTORY_JUNIOR-0108','cnh_j022','隋朝统一与灭亡属于中国古代史模块，位于「七年级下册 第1单元 隋唐时期：繁荣与开放的时代」。学习前建议先掌握：从考古发现看中华文明的起源与形成、北朝政治和北方民族大交融；再进入隋朝统一与灭亡的典型题型。','context','history_junior'),
 ('HISTORY_JUNIOR-0109','cnh_j022','隋朝统一与灭亡的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实','method','history_junior'),
 ('HISTORY_JUNIOR-0110','cnh_j022','隋朝统一与灭亡的易错点自检：对照掌握标准逐条核对——能说出本课的时间、人物或地点；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。','pitfall','history_junior'),
-('HISTORY_JUNIOR-0111','cnh_j023','唐朝建立与“贞观之治”：知道唐朝建立和贞观之治。','definition','history_junior');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('HISTORY_JUNIOR-0111','cnh_j023','唐朝建立与“贞观之治”：知道唐朝建立和贞观之治。','definition','history_junior'),
 ('HISTORY_JUNIOR-0112','cnh_j023','唐朝建立与“贞观之治”的掌握标准：能说出本课的时间、人物或地点；能判断与教材表述相符的史实','criteria','history_junior'),
 ('HISTORY_JUNIOR-0113','cnh_j023','唐朝建立与“贞观之治”属于中国古代史模块，位于「七年级下册 第1单元 隋唐时期：繁荣与开放的时代」。学习前建议先掌握：隋朝统一与灭亡；再进入唐朝建立与“贞观之治”的典型题型。','context','history_junior'),
 ('HISTORY_JUNIOR-0114','cnh_j023','唐朝建立与“贞观之治”的掌握路径：1. 能说出本课的时间、人物或地点；2. 能判断与教材表述相符的史实','method','history_junior'),
@@ -33446,7 +33775,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('HISTORY_JUNIOR-0383','cnh_j077','加快改革开放和社会主义现代化建设步伐属于中国现代史模块，位于「八年级下册 第4单元 中国特色社会主义迈向21世纪」。学习前建议先掌握：社会主义初级阶段基本路线；再进入加快改革开放和社会主义现代化建设步伐的典型题型。','context','history_junior'),
 ('HISTORY_JUNIOR-0384','cnh_j077','加快改革开放和社会主义现代化建设步伐的掌握路径：1. 能说出本课的关键年代和基本史实；2. 能把政策或事件与教材中的时间对应起来','method','history_junior'),
 ('HISTORY_JUNIOR-0385','cnh_j077','加快改革开放和社会主义现代化建设步伐的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来。任一条不成立，先回到定义与前置知识，再做题。','pitfall','history_junior'),
-('HISTORY_JUNIOR-0386','cnh_j078','中国特色社会主义事业取得新成就：知道十五大、香港回归和澳门回归。','definition','history_junior'),
+('HISTORY_JUNIOR-0386','cnh_j078','中国特色社会主义事业取得新成就：知道十五大、香港回归和澳门回归。','definition','history_junior');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('HISTORY_JUNIOR-0387','cnh_j078','中国特色社会主义事业取得新成就的掌握标准：能说出本课的关键年代和基本史实；能把政策或事件与教材中的时间对应起来','criteria','history_junior'),
 ('HISTORY_JUNIOR-0388','cnh_j078','中国特色社会主义事业取得新成就属于中国现代史模块，位于「八年级下册 第4单元 中国特色社会主义迈向21世纪」。学习前建议先掌握：加快改革开放和社会主义现代化建设步伐；再进入中国特色社会主义事业取得新成就的典型题型。','context','history_junior'),
 ('HISTORY_JUNIOR-0389','cnh_j078','中国特色社会主义事业取得新成就的掌握路径：1. 能说出本课的关键年代和基本史实；2. 能把政策或事件与教材中的时间对应起来','method','history_junior'),
@@ -33671,8 +34001,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('HISTORY_JUNIOR-0608','cnh_j122','苏联的社会主义建设属于世界现代史模块，位于「九年级下册 第3单元 第一次世界大战和战后初期的世界」。学习前建议先掌握：《凡尔赛条约》和《九国公约》、列宁与十月革命；再进入苏联的社会主义建设的典型题型。','context','history_junior'),
 ('HISTORY_JUNIOR-0609','cnh_j122','苏联的社会主义建设的掌握路径：1. 能说出本课的关键年代、组织或事件；2. 能判断与教材表述相符的史实','method','history_junior'),
 ('HISTORY_JUNIOR-0610','cnh_j122','苏联的社会主义建设的易错点自检：对照掌握标准逐条核对——能说出本课的关键年代、组织或事件；能判断与教材表述相符的史实。任一条不成立，先回到定义与前置知识，再做题。','pitfall','history_junior'),
-('HISTORY_JUNIOR-0611','cnh_j123','亚非拉民族民主运动的高涨：知道甘地的非暴力不合作和这一时期的民族运动。','definition','history_junior');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('HISTORY_JUNIOR-0611','cnh_j123','亚非拉民族民主运动的高涨：知道甘地的非暴力不合作和这一时期的民族运动。','definition','history_junior'),
 ('HISTORY_JUNIOR-0612','cnh_j123','亚非拉民族民主运动的高涨的掌握标准：能说出本课的关键年代、组织或事件；能判断与教材表述相符的史实','criteria','history_junior'),
 ('HISTORY_JUNIOR-0613','cnh_j123','亚非拉民族民主运动的高涨属于世界现代史模块，位于「九年级下册 第3单元 第一次世界大战和战后初期的世界」。学习前建议先掌握：苏联的社会主义建设、《凡尔赛条约》和《九国公约》；再进入亚非拉民族民主运动的高涨的典型题型。','context','history_junior'),
 ('HISTORY_JUNIOR-0614','cnh_j123','亚非拉民族民主运动的高涨的掌握路径：1. 能说出本课的关键年代、组织或事件；2. 能判断与教材表述相符的史实','method','history_junior'),
@@ -33947,7 +34276,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('HISTORY_JUNIOR-0883','cnh_j054','「五四运动」典型题（basic）：五四运动爆发于？ 参考答案：D。解析：北京学生在天安门前集会游行。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('HISTORY_JUNIOR-0884','cnh_j054','「五四运动」典型题（standard）：五四运动中的口号包括？ 参考答案：B。解析：学生要求惩办卖国贼，拒绝在和约上签字。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('HISTORY_JUNIOR-0885','cnh_j054','「五四运动」典型题（challenge）：五四运动后期，哪一支力量成为主力？ 参考答案：C。解析：6月以后，上海等地工人罢工，运动中心转到上海。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('HISTORY_JUNIOR-0886','cnh_j054','「五四运动」课标要求（中国近代史）：知道辛亥革命、五四运动、中国共产党诞生、国共合作、井冈山道路和长征的基本史实。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
+('HISTORY_JUNIOR-0886','cnh_j054','「五四运动」课标要求（中国近代史）：知道辛亥革命、五四运动、中国共产党诞生、国共合作、井冈山道路和长征的基本史实。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('HISTORY_JUNIOR-0887','cnh_j055','「中国共产党诞生」典型题（basic）：中共一大开幕的地点是？ 参考答案：A。解析：1921年7月，会议先在上海召开，后转移到浙江嘉兴南湖。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('HISTORY_JUNIOR-0888','cnh_j055','「中国共产党诞生」典型题（standard）：中共一大选举的中央局书记是？ 参考答案：C。解析：陈独秀被选为中央局书记。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('HISTORY_JUNIOR-0889','cnh_j055','「中国共产党诞生」典型题（challenge）：1922年中共二大的重要贡献是？ 参考答案：D。解析：二大第一次提出彻底的反帝反封建的民主革命纲领。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -34172,8 +34502,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('HISTORY_JUNIOR-1108','cnh_j110','「第一国际和巴黎公社」典型题（standard）：巴黎公社的性质是？ 参考答案：B。解析：公社仅存在72天，5月被镇压。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('HISTORY_JUNIOR-1109','cnh_j110','「第一国际和巴黎公社」典型题（challenge）：巴黎公社失败的直接原因是？ 参考答案：C。解析：5月下旬流血周之后，公社失败。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('HISTORY_JUNIOR-1110','cnh_j110','「第一国际和巴黎公社」课标要求（世界近代史）：知道文艺复兴、新航路开辟、早期殖民掠夺，以及英、美、法资产阶级革命和第一次工业革命、马克思主义诞生的基本史实。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
-('HISTORY_JUNIOR-1111','cnh_j111','「唱响“国际歌”」典型题（basic）：《国际歌》的词作者是？ 参考答案：A。解析：鲍狄埃是巴黎公社委员，在公社失败后写下歌词。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('HISTORY_JUNIOR-1111','cnh_j111','「唱响“国际歌”」典型题（basic）：《国际歌》的词作者是？ 参考答案：A。解析：鲍狄埃是巴黎公社委员，在公社失败后写下歌词。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('HISTORY_JUNIOR-1112','cnh_j111','「唱响“国际歌”」典型题（standard）：《国际歌》直接关联的历史事件是？ 参考答案：C。解析：歌词表达了公社战士的理想。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('HISTORY_JUNIOR-1113','cnh_j111','「唱响“国际歌”」典型题（challenge）：活动课唱响《国际歌》，应当先弄清？ 参考答案：D。解析：把歌曲放回1871年巴黎公社的历史中，才能理解歌词。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('HISTORY_JUNIOR-1114','cnh_j111','「唱响“国际歌”」课标要求（世界近代史）：知道文艺复兴、新航路开辟、早期殖民掠夺，以及英、美、法资产阶级革命和第一次工业革命、马克思主义诞生的基本史实。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
@@ -34448,7 +34777,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_HIGH-0177','cnm_h036','奇偶性与图象的掌握标准：能由对称性写出另一点的函数值；能判断既奇又偶的函数','criteria','math_high'),
 ('MATH_HIGH-0178','cnm_h036','奇偶性与图象属于数与代数模块，位于「高一 第三章 函数的概念与性质 3.2」。学习前建议先掌握：函数的奇偶性；再进入奇偶性与图象的典型题型。','context','math_high'),
 ('MATH_HIGH-0179','cnm_h036','奇偶性与图象的掌握路径：1. 能由对称性写出另一点的函数值；2. 能判断既奇又偶的函数','method','math_high'),
-('MATH_HIGH-0180','cnm_h036','奇偶性与图象的易错点自检：对照掌握标准逐条核对——能由对称性写出另一点的函数值；能判断既奇又偶的函数。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_high'),
+('MATH_HIGH-0180','cnm_h036','奇偶性与图象的易错点自检：对照掌握标准逐条核对——能由对称性写出另一点的函数值；能判断既奇又偶的函数。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_high');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MATH_HIGH-0181','cnm_h037','幂函数：能区分五个基本幂函数在第一象限的增减，并计算整数点的函数值。','definition','math_high'),
 ('MATH_HIGH-0182','cnm_h037','幂函数的掌握标准：能说出 y=x、y=x²、y=x³、y=√x、y=1/x 哪几个递增；能计算这些函数在正整数处的值','criteria','math_high'),
 ('MATH_HIGH-0183','cnm_h037','幂函数属于数与代数模块，位于「高一 第三章 函数的概念与性质 3.3」。学习前建议先掌握：函数的单调性；再进入幂函数的典型题型。','context','math_high'),
@@ -34673,8 +35003,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_HIGH-0402','cnm_h081','向量加法的掌握标准：能计算两个坐标向量的和；能说出加法满足交换律','criteria','math_high'),
 ('MATH_HIGH-0403','cnm_h081','向量加法属于图形与几何模块，位于「高二 第六章 平面向量及其应用 6.2」。学习前建议先掌握：相等向量与共线向量；再进入向量加法的典型题型。','context','math_high'),
 ('MATH_HIGH-0404','cnm_h081','向量加法的掌握路径：1. 能计算两个坐标向量的和；2. 能说出加法满足交换律','method','math_high'),
-('MATH_HIGH-0405','cnm_h081','向量加法的易错点自检：对照掌握标准逐条核对——能计算两个坐标向量的和；能说出加法满足交换律。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_high');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MATH_HIGH-0405','cnm_h081','向量加法的易错点自检：对照掌握标准逐条核对——能计算两个坐标向量的和；能说出加法满足交换律。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_high'),
 ('MATH_HIGH-0406','cnm_h082','向量减法：知道 a−b=a+(−b)，会在坐标下做减法。','definition','math_high'),
 ('MATH_HIGH-0407','cnm_h082','向量减法的掌握标准：能计算坐标向量的差；能说出减去一个向量等于加上它的相反向量','criteria','math_high'),
 ('MATH_HIGH-0408','cnm_h082','向量减法属于图形与几何模块，位于「高二 第六章 平面向量及其应用 6.2」。学习前建议先掌握：向量加法；再进入向量减法的典型题型。','context','math_high'),
@@ -34949,7 +35278,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_HIGH-0677','cnm_h136','事件的关系与运算的掌握标准：能说出并事件和交事件的含义；能计算有限样本空间中对立事件的样本点数','criteria','math_high'),
 ('MATH_HIGH-0678','cnm_h136','事件的关系与运算属于统计与概率模块，位于「高二 第十章 概率 10.1」。学习前建议先掌握：随机事件、交集；再进入事件的关系与运算的典型题型。','context','math_high'),
 ('MATH_HIGH-0679','cnm_h136','事件的关系与运算的掌握路径：1. 能说出并事件和交事件的含义；2. 能计算有限样本空间中对立事件的样本点数','method','math_high'),
-('MATH_HIGH-0680','cnm_h136','事件的关系与运算的易错点自检：对照掌握标准逐条核对——能说出并事件和交事件的含义；能计算有限样本空间中对立事件的样本点数。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_high'),
+('MATH_HIGH-0680','cnm_h136','事件的关系与运算的易错点自检：对照掌握标准逐条核对——能说出并事件和交事件的含义；能计算有限样本空间中对立事件的样本点数。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_high');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MATH_HIGH-0681','cnm_h137','古典概型：在有限且等可能的样本空间里，用事件的样本点数除以总数求概率。','definition','math_high'),
 ('MATH_HIGH-0682','cnm_h137','古典概型的掌握标准：能判断是否等可能；能用组合数计算抽取的概率','criteria','math_high'),
 ('MATH_HIGH-0683','cnm_h137','古典概型属于统计与概率模块，位于「高二 第十章 概率 10.1」。学习前建议先掌握：事件的关系与运算；再进入古典概型的典型题型。','context','math_high'),
@@ -35174,8 +35504,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_HIGH-0902','cnm_h181','圆与圆的位置关系的掌握标准：能计算圆心距；能用圆心距和半径判断位置关系','criteria','math_high'),
 ('MATH_HIGH-0903','cnm_h181','圆与圆的位置关系属于图形与几何模块，位于「选必一 第二章 直线和圆的方程 2.5」。学习前建议先掌握：圆的标准方程；再进入圆与圆的位置关系的典型题型。','context','math_high'),
 ('MATH_HIGH-0904','cnm_h181','圆与圆的位置关系的掌握路径：1. 能计算圆心距；2. 能用圆心距和半径判断位置关系','method','math_high'),
-('MATH_HIGH-0905','cnm_h181','圆与圆的位置关系的易错点自检：对照掌握标准逐条核对——能计算圆心距；能用圆心距和半径判断位置关系。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_high');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MATH_HIGH-0905','cnm_h181','圆与圆的位置关系的易错点自检：对照掌握标准逐条核对——能计算圆心距；能用圆心距和半径判断位置关系。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_high'),
 ('MATH_HIGH-0906','cnm_h182','直线与圆的简单应用：航线、管道是否与圆形区域相交，可以化成直线与圆的位置关系。','definition','math_high'),
 ('MATH_HIGH-0907','cnm_h182','直线与圆的简单应用的掌握标准：能把圆形区域写成圆的方程；能用距离与半径比较得出结论','criteria','math_high'),
 ('MATH_HIGH-0908','cnm_h182','直线与圆的简单应用属于图形与几何模块，位于「选必一 第二章 直线和圆的方程 2.5」。学习前建议先掌握：直线与圆的位置关系、直线被圆截得的弦；再进入直线与圆的简单应用的典型题型。','context','math_high'),
@@ -35450,7 +35779,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_HIGH-1177','cnm_h236','组合的概念的掌握标准：能区分组合和排列；能计算很小的组合个数','criteria','math_high'),
 ('MATH_HIGH-1178','cnm_h236','组合的概念属于统计与概率模块，位于「选必三 第六章 计数原理 6.2」。学习前建议先掌握：排列的概念；再进入组合的概念的典型题型。','context','math_high'),
 ('MATH_HIGH-1179','cnm_h236','组合的概念的掌握路径：1. 能区分组合和排列；2. 能计算很小的组合个数','method','math_high'),
-('MATH_HIGH-1180','cnm_h236','组合的概念的易错点自检：对照掌握标准逐条核对——能区分组合和排列；能计算很小的组合个数。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_high'),
+('MATH_HIGH-1180','cnm_h236','组合的概念的易错点自检：对照掌握标准逐条核对——能区分组合和排列；能计算很小的组合个数。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_high');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MATH_HIGH-1181','cnm_h237','组合数公式：组合数 C(n,k)=n!/(k!(n−k)!)，也等于排列数除以 k 的阶乘。','definition','math_high'),
 ('MATH_HIGH-1182','cnm_h237','组合数公式的掌握标准：能计算组合数；知道 C(n,0)=1','criteria','math_high'),
 ('MATH_HIGH-1183','cnm_h237','组合数公式属于统计与概率模块，位于「选必三 第六章 计数原理 6.2」。学习前建议先掌握：组合的概念、排列数公式；再进入组合数公式的典型题型。','context','math_high'),
@@ -35675,8 +36005,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_HIGH-1402','cnm_h012','「充分条件与必要条件」典型题（standard）：「x=1」是「x²=1」的什么条件？ 参考答案：A。解析：x=1 能推出 x²=1；但 x²=1 时 x 还可能是 −1，所以不是必要。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_HIGH-1403','cnm_h012','「充分条件与必要条件」课标要求（数与代数）：理解充分条件、必要条件、充要条件的意义，能判断两个命题之间的推出关系。（公开转述，待核）','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_HIGH-1404','cnm_h013','「充要条件」典型题（basic）：对实数 x，「x²=4」是「x=2 或 x=−2」的什么条件？ 参考答案：C。解析：两边互相推出：平方等于 4 正好就是这两个实数。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('MATH_HIGH-1405','cnm_h013','「充要条件」典型题（standard）：若 p 是 q 的充要条件，则「p 推出 q」记 1、「q 推出 p」也记 1。两件都成立时，把两个数相加得多少？ 参考答案：2。解析：充要表示两个方向都能推出，1+1=2。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MATH_HIGH-1405','cnm_h013','「充要条件」典型题（standard）：若 p 是 q 的充要条件，则「p 推出 q」记 1、「q 推出 p」也记 1。两件都成立时，把两个数相加得多少？ 参考答案：2。解析：充要表示两个方向都能推出，1+1=2。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_HIGH-1406','cnm_h013','「充要条件」典型题（standard）：「x>1」是「x≥1」的什么条件？ 参考答案：B。解析：x>1 能推出 x≥1；x≥1 还包括 x=1，推不出 x>1。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_HIGH-1407','cnm_h013','「充要条件」课标要求（数与代数）：理解充分条件、必要条件、充要条件的意义，能判断两个命题之间的推出关系。（公开转述，待核）','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_HIGH-1408','cnm_h014','「全称量词与存在量词」典型题（basic）：命题「所有实数的平方都大于或等于 0」的量词是？ 参考答案：D。解析：「所有」是全称量词。这个命题是真命题。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -35951,7 +36280,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_HIGH-1677','cnm_h081','「向量加法」典型题（standard）：向量 (5，−1) 与 (−2，1) 的和的横坐标是多少？ 参考答案：3。解析：5−2=3。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_HIGH-1678','cnm_h081','「向量加法」典型题（standard）：向量加法可以用？ 参考答案：B。解析：首尾相接是三角形法则，共起点作平行四边形也可以。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_HIGH-1679','cnm_h081','「向量加法」课标要求（图形与几何）：掌握向量加法、减法和数乘运算及其几何意义，理解向量共线的条件。（公开转述，待核）','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
-('MATH_HIGH-1680','cnm_h082','「向量减法」典型题（basic）：向量 (5，1) 减去 (2，3)，差的横坐标是多少？ 参考答案：3。解析：坐标分别相减，5−2=3。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('MATH_HIGH-1680','cnm_h082','「向量减法」典型题（basic）：向量 (5，1) 减去 (2，3)，差的横坐标是多少？ 参考答案：3。解析：坐标分别相减，5−2=3。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MATH_HIGH-1681','cnm_h082','「向量减法」典型题（standard）：a=(4，4)，求 a−a 的模。 参考答案：0。解析：任何向量减自身都是零向量，模是 0。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_HIGH-1682','cnm_h082','「向量减法」典型题（standard）：a−b 等于？ 参考答案：C。解析：减法定义为加上相反向量，不是长度直接相减。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_HIGH-1683','cnm_h082','「向量减法」课标要求（图形与几何）：掌握向量加法、减法和数乘运算及其几何意义，理解向量共线的条件。（公开转述，待核）','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
@@ -36176,8 +36506,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_HIGH-1902','cnm_h137','「古典概型」典型题（standard）：古典概型要求样本点？ 参考答案：B。解析：不等可能时不能用「个数除以个数」。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_HIGH-1903','cnm_h137','「古典概型」课标要求（统计与概率）：理解古典概型，掌握概率的基本性质，会用互斥事件的加法公式。（公开转述，待核）','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_HIGH-1904','cnm_h138','「概率的加法」典型题（basic）：A、B 互斥，P(A)=1/4，P(B)=1/5。P(A∪B) 是多少？ 参考答案：9/20。解析：互斥时概率相加，1/4+1/5=9/20。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('MATH_HIGH-1905','cnm_h138','「概率的加法」典型题（standard）：对立事件的概率是 1/5。原事件的概率是多少？ 参考答案：4/5。解析：对立事件概率之和为 1，原事件是 4/5。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MATH_HIGH-1905','cnm_h138','「概率的加法」典型题（standard）：对立事件的概率是 1/5。原事件的概率是多少？ 参考答案：4/5。解析：对立事件概率之和为 1，原事件是 4/5。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_HIGH-1906','cnm_h138','「概率的加法」典型题（standard）：互斥事件的概率可以直接相加，因为？ 参考答案：C。解析：互斥和独立不是一回事。这里用的是交集为空。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_HIGH-1907','cnm_h138','「概率的加法」课标要求（统计与概率）：理解古典概型，掌握概率的基本性质，会用互斥事件的加法公式。（公开转述，待核）','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_HIGH-1908','cnm_h139','「互斥与对立」典型题（basic）：对立一定互斥吗？ 参考答案：A。解析：对立事件不能同时发生，所以互斥，并且还要盖住整个样本空间。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -36452,7 +36781,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_HIGH-2177','cnm_h206','「等差数列的应用」典型题（standard）：每月存款比上个月多 10 元，第 1 个月存 100 元。第 4 个月存多少元？ 参考答案：130。解析：a_4=100+3×10=130。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_HIGH-2178','cnm_h206','「等差数列的应用」典型题（standard）：每天比前一天多走固定的步数，总步数适合用什么求和？ 参考答案：C。解析：每天增加的量固定，是等差数列。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_HIGH-2179','cnm_h206','「等差数列的应用」课标要求（数与代数）：理解等差数列的概念，掌握通项公式与前 n 项和公式，了解等差数列与一次函数的关系，能解决简单问题。（公开转述，待核）','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
-('MATH_HIGH-2180','cnm_h207','「等比数列的概念」典型题（basic）：等比数列 2，6，18，54 的公比是多少？ 参考答案：3。解析：后一项除以前一项：6/2=3。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('MATH_HIGH-2180','cnm_h207','「等比数列的概念」典型题（basic）：等比数列 2，6，18，54 的公比是多少？ 参考答案：3。解析：后一项除以前一项：6/2=3。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MATH_HIGH-2181','cnm_h207','「等比数列的概念」典型题（standard）：首项是 3，公比是 −2。第 2 项是多少？ 参考答案：-6。解析：3×(−2)=−6。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_HIGH-2182','cnm_h207','「等比数列的概念」典型题（standard）：等比数列的各项可以有 0 吗？ 参考答案：D。解析：若某一项是 0，下一项与它的比不能是固定的非零常数。教材要求公比不为 0，各项也不为 0。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_HIGH-2183','cnm_h207','「等比数列的概念」课标要求（数与代数）：理解等比数列的概念，掌握通项公式与前 n 项和公式，了解等比数列与指数函数的关系，能解决简单问题。（公开转述，待核）','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
@@ -36677,8 +37007,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_HIGH-2402','cnm_h262','「样本相关系数」典型题（standard）：r 等于 0 说明什么？ 参考答案：C。解析：r=0 只否定线性关系，不能由此推出没有任何别的关系。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_HIGH-2403','cnm_h262','「样本相关系数」课标要求（统计与概率）：结合实例了解样本相关系数的统计含义，会比较多组成对数据的相关性强弱。（公开转述，待核）','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_HIGH-2404','cnm_h263','「比较相关性的强弱」典型题（basic）：两个样本相关系数是 −3/5 和 1/5。表示线性相关更强的那个绝对值是多少？ 参考答案：3/5。解析：|−3/5|=3/5，大于 1/5。负号只说明方向相反。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('MATH_HIGH-2405','cnm_h263','「比较相关性的强弱」典型题（standard）：r=0.8 和 r=−0.8 的线性相关强弱是否相同？ 参考答案：C。解析：符号表示正负相关，绝对值才表示强弱。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MATH_HIGH-2405','cnm_h263','「比较相关性的强弱」典型题（standard）：r=0.8 和 r=−0.8 的线性相关强弱是否相同？ 参考答案：C。解析：符号表示正负相关，绝对值才表示强弱。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_HIGH-2406','cnm_h263','「比较相关性的强弱」典型题（standard）：|−4/5| 等于多少？ 参考答案：4/5。解析：绝对值是 4/5。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_HIGH-2407','cnm_h263','「比较相关性的强弱」课标要求（统计与概率）：结合实例了解样本相关系数的统计含义，会比较多组成对数据的相关性强弱。（公开转述，待核）','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_HIGH-2408','cnm_h264','「一元线性回归模型」典型题（basic）：一元线性回归模型的基本形式是什么？ 参考答案：B。解析：观测点在直线附近波动，波动用随机误差表示。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -36953,7 +37282,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_JUNIOR-0238','cnm_048','销售与利润问题属于数与代数模块，位于「七上 第五章 一元一次方程 5.3」。学习前建议先掌握：列一元一次方程解应用题的步骤；再进入销售与利润问题的典型题型。','context','math_junior'),
 ('MATH_JUNIOR-0239','cnm_048','销售与利润问题的掌握路径：1. 能区分售价、进价和利润；2. 能用方程求解折扣或进价','method','math_junior'),
 ('MATH_JUNIOR-0240','cnm_048','销售与利润问题的易错点自检：对照掌握标准逐条核对——能区分售价、进价和利润；能用方程求解折扣或进价。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_junior'),
-('MATH_JUNIOR-0241','cnm_049','分段计费与方案选择：用方程比较不同付费方案，寻找使方案费用相等的临界点。','definition','math_junior'),
+('MATH_JUNIOR-0241','cnm_049','分段计费与方案选择：用方程比较不同付费方案，寻找使方案费用相等的临界点。','definition','math_junior');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MATH_JUNIOR-0242','cnm_049','分段计费与方案选择的掌握标准：能列出各方案费用的代数式；会通过方程找临界点','criteria','math_junior'),
 ('MATH_JUNIOR-0243','cnm_049','分段计费与方案选择属于数与代数模块，位于「七上 第五章 一元一次方程 5.3」。学习前建议先掌握：列一元一次方程解应用题的步骤、解释代数式的实际意义；再进入分段计费与方案选择的典型题型。','context','math_junior'),
 ('MATH_JUNIOR-0244','cnm_049','分段计费与方案选择的掌握路径：1. 能列出各方案费用的代数式；2. 会通过方程找临界点','method','math_junior'),
@@ -37178,8 +37508,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_JUNIOR-0463','cnm_093','三元一次方程组属于数与代数模块，位于「七下 第十章 二元一次方程组 10.4」。学习前建议先掌握：代入消元法、加减消元法；再进入三元一次方程组的典型题型。','context','math_junior'),
 ('MATH_JUNIOR-0464','cnm_093','三元一次方程组的掌握路径：1. 能选择消元顺序；2. 能正确求解简单三元方程组','method','math_junior'),
 ('MATH_JUNIOR-0465','cnm_093','三元一次方程组的易错点自检：对照掌握标准逐条核对——能选择消元顺序；能正确求解简单三元方程组。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_junior'),
-('MATH_JUNIOR-0466','cnm_094','不等式及其解集：用不等号表示大小关系的式子叫不等式，使不等式成立的未知数的值叫解，所有解的集合叫解集。','definition','math_junior');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MATH_JUNIOR-0466','cnm_094','不等式及其解集：用不等号表示大小关系的式子叫不等式，使不等式成立的未知数的值叫解，所有解的集合叫解集。','definition','math_junior'),
 ('MATH_JUNIOR-0467','cnm_094','不等式及其解集的掌握标准：能用不等式表示不等关系；能区分解与解集','criteria','math_junior'),
 ('MATH_JUNIOR-0468','cnm_094','不等式及其解集属于数与代数模块，位于「七下 第十一章 不等式与不等式组 11.1.1」。学习前建议先掌握：有理数的大小比较、方程与方程的解；再进入不等式及其解集的典型题型。','context','math_junior'),
 ('MATH_JUNIOR-0469','cnm_094','不等式及其解集的掌握路径：1. 能用不等式表示不等关系；2. 能区分解与解集','method','math_junior'),
@@ -37454,7 +37783,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_JUNIOR-0738','cnm_138','等腰三角形的判定属于图形与几何模块，位于「八上 第十五章 轴对称 15.3」。学习前建议先掌握：等腰三角形的性质；再进入等腰三角形的判定的典型题型。','context','math_junior'),
 ('MATH_JUNIOR-0739','cnm_138','等腰三角形的判定的掌握路径：1. 能叙述判定；2. 能用判定证明线段相等','method','math_junior'),
 ('MATH_JUNIOR-0740','cnm_138','等腰三角形的判定的易错点自检：对照掌握标准逐条核对——能叙述判定；能用判定证明线段相等。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_junior'),
-('MATH_JUNIOR-0741','cnm_139','等边三角形的性质与判定：等边三角形三边相等、三角均为 60°；三边相等、三角相等或有一个角为 60° 的等腰三角形是等边三角形。','definition','math_junior'),
+('MATH_JUNIOR-0741','cnm_139','等边三角形的性质与判定：等边三角形三边相等、三角均为 60°；三边相等、三角相等或有一个角为 60° 的等腰三角形是等边三角形。','definition','math_junior');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MATH_JUNIOR-0742','cnm_139','等边三角形的性质与判定的掌握标准：能说出性质与判定；能用于求角与证明','criteria','math_junior'),
 ('MATH_JUNIOR-0743','cnm_139','等边三角形的性质与判定属于图形与几何模块，位于「八上 第十五章 轴对称 15.3」。学习前建议先掌握：等腰三角形的判定；再进入等边三角形的性质与判定的典型题型。','context','math_junior'),
 ('MATH_JUNIOR-0744','cnm_139','等边三角形的性质与判定的掌握路径：1. 能说出性质与判定；2. 能用于求角与证明','method','math_junior'),
@@ -37679,8 +38009,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_JUNIOR-0963','cnm_183','平行四边形的性质属于图形与几何模块，位于「八下 第二十一章 四边形 21.2」。学习前建议先掌握：多边形及其对角线、综合运用全等判定与规范书写；再进入平行四边形的性质的典型题型。','context','math_junior'),
 ('MATH_JUNIOR-0964','cnm_183','平行四边形的性质的掌握路径：1. 能叙述并证明性质；2. 能用性质求边角','method','math_junior'),
 ('MATH_JUNIOR-0965','cnm_183','平行四边形的性质的易错点自检：对照掌握标准逐条核对——能叙述并证明性质；能用性质求边角。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_junior'),
-('MATH_JUNIOR-0966','cnm_184','平行四边形的判定：两组对边分别平行（相等）、一组对边平行且相等、对角线互相平分、两组对角分别相等的四边形是平行四边形。','definition','math_junior');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MATH_JUNIOR-0966','cnm_184','平行四边形的判定：两组对边分别平行（相等）、一组对边平行且相等、对角线互相平分、两组对角分别相等的四边形是平行四边形。','definition','math_junior'),
 ('MATH_JUNIOR-0967','cnm_184','平行四边形的判定的掌握标准：能叙述各判定；能选择合适的判定证明','criteria','math_junior'),
 ('MATH_JUNIOR-0968','cnm_184','平行四边形的判定属于图形与几何模块，位于「八下 第二十一章 四边形 21.2」。学习前建议先掌握：平行四边形的性质、平行线的判定；再进入平行四边形的判定的典型题型。','context','math_junior'),
 ('MATH_JUNIOR-0969','cnm_184','平行四边形的判定的掌握路径：1. 能叙述各判定；2. 能选择合适的判定证明','method','math_junior'),
@@ -37955,7 +38284,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_JUNIOR-1238','cnm_233','待定系数法求二次函数解析式属于数与代数模块，位于「九上 第二十六章 二次函数 26.2」。学习前建议先掌握：y=ax²+bx+c 的图象与性质、三元一次方程组；再进入待定系数法求二次函数解析式的典型题型。','context','math_junior'),
 ('MATH_JUNIOR-1239','cnm_233','待定系数法求二次函数解析式的掌握路径：1. 能选择合适的形式；2. 能列方程（组）求系数','method','math_junior'),
 ('MATH_JUNIOR-1240','cnm_233','待定系数法求二次函数解析式的易错点自检：对照掌握标准逐条核对——能选择合适的形式；能列方程（组）求系数。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_junior'),
-('MATH_JUNIOR-1241','cnm_234','二次函数与一元二次方程：抛物线与 x 轴交点的横坐标是对应一元二次方程的根，交点个数由判别式决定。','definition','math_junior'),
+('MATH_JUNIOR-1241','cnm_234','二次函数与一元二次方程：抛物线与 x 轴交点的横坐标是对应一元二次方程的根，交点个数由判别式决定。','definition','math_junior');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MATH_JUNIOR-1242','cnm_234','二次函数与一元二次方程的掌握标准：能由交点求方程的根；能由 Δ 判断交点个数','criteria','math_junior'),
 ('MATH_JUNIOR-1243','cnm_234','二次函数与一元二次方程属于数与代数模块，位于「九上 第二十六章 二次函数 26.3」。学习前建议先掌握：y=ax²+bx+c 的图象与性质、根的判别式、一次函数与一元一次方程；再进入二次函数与一元二次方程的典型题型。','context','math_junior'),
 ('MATH_JUNIOR-1244','cnm_234','二次函数与一元二次方程的掌握路径：1. 能由交点求方程的根；2. 能由 Δ 判断交点个数','method','math_junior'),
@@ -38180,8 +38510,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_JUNIOR-1463','cnm_278','解直角三角形属于图形与几何模块，位于「九下 第三十二章 锐角三角函数」。学习前建议先掌握：特殊角的三角函数值与计算；再进入解直角三角形的典型题型。','context','math_junior'),
 ('MATH_JUNIOR-1464','cnm_278','解直角三角形的掌握路径：1. 能选用恰当的三角函数；2. 能完整求出所有元素','method','math_junior'),
 ('MATH_JUNIOR-1465','cnm_278','解直角三角形的易错点自检：对照掌握标准逐条核对——能选用恰当的三角函数；能完整求出所有元素。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_junior'),
-('MATH_JUNIOR-1466','cnm_279','仰角、俯角与方向角问题：把仰角、俯角、方向角问题转化为直角三角形求解。','definition','math_junior');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MATH_JUNIOR-1466','cnm_279','仰角、俯角与方向角问题：把仰角、俯角、方向角问题转化为直角三角形求解。','definition','math_junior'),
 ('MATH_JUNIOR-1467','cnm_279','仰角、俯角与方向角问题的掌握标准：能画图标注仰角俯角；能构造直角三角形求高度或距离','criteria','math_junior'),
 ('MATH_JUNIOR-1468','cnm_279','仰角、俯角与方向角问题属于图形与几何模块，位于「九下 第三十二章 锐角三角函数」。学习前建议先掌握：解直角三角形；再进入仰角、俯角与方向角问题的典型题型。','context','math_junior'),
 ('MATH_JUNIOR-1469','cnm_279','仰角、俯角与方向角问题的掌握路径：1. 能画图标注仰角俯角；2. 能构造直角三角形求高度或距离','method','math_junior'),
@@ -38456,7 +38785,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_JUNIOR-1738','cnm_041','「一元一次方程的概念」典型题（advanced）：关于 x 的方程 ax+b=0 是一元一次方程，a、b 需要满足什么条件？ 参考答案：C。解析：标准形式 ax+b=0 要求未知数的系数 a≠0，否则 x 项消失；b 可以是 0。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_JUNIOR-1739','cnm_041','「一元一次方程的概念」课标要求（数与代数）：掌握等式的基本性质；能解一元一次方程和可化为一元一次方程的分式方程。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_JUNIOR-1740','cnm_042','「移项与合并同类项解方程」典型题（basic）：解方程 2x-5=9。（只填 x 的值） 参考答案：7。解析：移项得 2x=9+5=14，系数化为 1 得 x=7。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('MATH_JUNIOR-1741','cnm_042','「移项与合并同类项解方程」典型题（standard）：解方程 3x+2=x-6。（只填 x 的值） 参考答案：-4。解析：移项得 3x-x=-6-2，合并得 2x=-8，系数化为 1 得 x=-4。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('MATH_JUNIOR-1741','cnm_042','「移项与合并同类项解方程」典型题（standard）：解方程 3x+2=x-6。（只填 x 的值） 参考答案：-4。解析：移项得 3x-x=-6-2，合并得 2x=-8，系数化为 1 得 x=-4。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MATH_JUNIOR-1742','cnm_042','「移项与合并同类项解方程」典型题（standard）：解方程 2x+3=5x-4，结果写成最简分数。（只填 x 的值） 参考答案：7/3。解析：移项得 2x-5x=-4-3，即 -3x=-7，所以 x=7/3。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_JUNIOR-1743','cnm_042','「移项与合并同类项解方程」课标要求（数与代数）：掌握等式的基本性质；能解一元一次方程和可化为一元一次方程的分式方程。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_JUNIOR-1744','cnm_043','「含括号的一元一次方程」典型题（basic）：解方程 3(x-1)=9。（只填 x 的值） 参考答案：4。解析：去括号得 3x-3=9，移项得 3x=12，所以 x=4。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -38681,8 +39011,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_JUNIOR-1963','cnm_092','「方程组应用的常见类型」课标要求（数与代数）：掌握消元法，能解二元一次方程组。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_JUNIOR-1964','cnm_093','「三元一次方程组」典型题（basic）：解 {x+y=3, y+z=5, x+z=4}。（依次写 x、y、z 的值，用逗号隔开） 参考答案：1，2，3。解析：三式相加：2(x+y+z)=12，x+y+z=6。分别减去各式：z=6-3=3，x=6-5=1，y=6-4=2。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_JUNIOR-1965','cnm_093','「三元一次方程组」典型题（standard）：解方程组 {x+y+z=12, x-y=1, y-z=1}。（依次写 x、y、z 的值，用逗号隔开） 参考答案：5，4，3。解析：由 x=y+1，z=y-1，代入 x+y+z=12：(y+1)+y+(y-1)=12，3y=12，y=4，x=5，z=3。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('MATH_JUNIOR-1966','cnm_093','「三元一次方程组」典型题（standard）：解方程组 {2x+y-z=6, x-y+z=0, x+y+z=6}。（依次写 x、y、z 的值，用逗号隔开） 参考答案：2，3，1。解析：第一式加第二式：3x=6，x=2。第三式减第二式：2y=6，y=3。代入第三式：z=6-2-3=1。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MATH_JUNIOR-1966','cnm_093','「三元一次方程组」典型题（standard）：解方程组 {2x+y-z=6, x-y+z=0, x+y+z=6}。（依次写 x、y、z 的值，用逗号隔开） 参考答案：2，3，1。解析：第一式加第二式：3x=6，x=2。第三式减第二式：2y=6，y=3。代入第三式：z=6-2-3=1。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_JUNIOR-1967','cnm_093','「三元一次方程组」课标要求（数与代数）：能解简单的三元一次方程组。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_JUNIOR-1968','cnm_094','「不等式及其解集」典型题（basic）：x 取哪些整数时 x<3 成立（x 为正整数）？（多个答案用逗号隔开） 参考答案：1，2。解析：x 为正整数且小于 3，所以 x 可取 1 和 2。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_JUNIOR-1969','cnm_094','「不等式及其解集」典型题（standard）：关于不等式 x>2，下列说法正确的是 参考答案：C。解析：x=2 不满足 x>2，所以不是解；它有无数个解；x=3 只是其中一个解；所有解的集合 x>2 才是解集。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -38957,7 +39286,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_JUNIOR-2238','cnm_148','「完全平方公式」典型题（standard）：用完全平方公式计算 99^2。 参考答案：9801。解析：99^2=(100-1)^2=10000-200+1=9801。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_JUNIOR-2239','cnm_148','「完全平方公式」典型题（advanced）：已知 a+b=5，ab=6，求 a^2+b^2 的值。 参考答案：13。解析：a^2+b^2=(a+b)^2-2ab=25-12=13。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_JUNIOR-2240','cnm_148','「完全平方公式」课标要求（数与代数）：理解乘法公式(a+b)(a-b)=a²-b²，(a±b)²=a²±2ab+b²，了解公式的几何背景，能利用公式进行简单的计算和推理。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
-('MATH_JUNIOR-2241','cnm_149','「乘法公式的综合运用」典型题（basic）：计算 (a+b+c)(a+b-c)。 参考答案：C。解析：把 a+b 看作整体，原式=[(a+b)+c][(a+b)-c]=(a+b)²-c²。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('MATH_JUNIOR-2241','cnm_149','「乘法公式的综合运用」典型题（basic）：计算 (a+b+c)(a+b-c)。 参考答案：C。解析：把 a+b 看作整体，原式=[(a+b)+c][(a+b)-c]=(a+b)²-c²。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MATH_JUNIOR-2242','cnm_149','「乘法公式的综合运用」典型题（standard）：先化简，再求值：(x+2)^2-(x+1)(x-1)，其中 x=1/2。 参考答案：7。解析：原式=x²+4x+4-(x²-1)=4x+5，x=1/2 时为 2+5=7。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_JUNIOR-2243','cnm_149','「乘法公式的综合运用」典型题（advanced）：已知 (a+b)^2=25，(a-b)^2=9，求 ab 的值。 参考答案：4。解析：两式相减：(a+b)^2-(a-b)^2=4ab=25-9=16，所以 ab=4。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_JUNIOR-2244','cnm_149','「乘法公式的综合运用」课标要求（数与代数）：理解乘法公式(a+b)(a-b)=a²-b²，(a±b)²=a²±2ab+b²，了解公式的几何背景，能利用公式进行简单的计算和推理。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
@@ -39182,8 +39512,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_JUNIOR-2463','cnm_202','「一次函数的图象与画法」课标要求（数与代数）：能画一次函数的图象，根据图象和表达式y=kx+b（k≠0）探索并理解k>0和k<0时图象的变化情况；理解正比例函数。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_JUNIOR-2464','cnm_203','「一次函数的性质」典型题（basic）：一次函数 y=-4x+2 中，y 随 x 的增大而（ ） 参考答案：C。解析：k=-4<0，所以 y 随 x 的增大而减小。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_JUNIOR-2465','cnm_203','「一次函数的性质」典型题（standard）：y=-3x+1 的增减性及经过的象限？ 参考答案：y 随 x 增大而减小；经过一、二、四象限。解析：k=-3<0，所以 y 随 x 增大而减小；b=1>0，图象与 y 轴交于正半轴，再结合 k<0，图象经过一、二、四象限。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('MATH_JUNIOR-2466','cnm_203','「一次函数的性质」典型题（standard）：一次函数 y=kx+b 的图象经过一、二、四象限，则（ ） 参考答案：B。解析：图象经过一、二、四象限，说明直线从左上到右下，k<0；与 y 轴交点在正半轴，b>0。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MATH_JUNIOR-2466','cnm_203','「一次函数的性质」典型题（standard）：一次函数 y=kx+b 的图象经过一、二、四象限，则（ ） 参考答案：B。解析：图象经过一、二、四象限，说明直线从左上到右下，k<0；与 y 轴交点在正半轴，b>0。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_JUNIOR-2467','cnm_203','「一次函数的性质」课标要求（数与代数）：能画一次函数的图象，根据图象和表达式y=kx+b（k≠0）探索并理解k>0和k<0时图象的变化情况；理解正比例函数。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_JUNIOR-2468','cnm_204','「一次函数图象的平移」典型题（basic）：y=2x 向上平移 3 个单位的解析式？ 参考答案：y=2x+3。解析：直线向上平移 3 个单位，在常数项上加 3，得 y=2x+3。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_JUNIOR-2469','cnm_204','「一次函数图象的平移」典型题（standard）：将直线 y=3x+2 向下平移 5 个单位，得到的直线解析式是（ ） 参考答案：C。解析：向下平移 5 个单位，在原式上减 5：y=3x+2-5=3x-3，k 不变。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -39458,7 +39787,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_JUNIOR-2738','cnm_263','「切线长定理」课标要求（图形与几何）：探索并证明切线长定理：过圆外一点的两条切线长相等。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_JUNIOR-2739','cnm_264','「三角形的内切圆」典型题（basic）：三角形内切圆的圆心（内心）是 参考答案：B。解析：内切圆圆心到三边距离相等，所以在三个内角的平分线上，是三条角平分线的交点。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_JUNIOR-2740','cnm_264','「三角形的内切圆」典型题（standard）：直角边 3、4 的直角三角形内切圆半径？ 参考答案：1。解析：斜边为 5，直角三角形内切圆半径 r=(a+b-c)/2=(3+4-5)/2=1。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('MATH_JUNIOR-2741','cnm_264','「三角形的内切圆」典型题（standard）：直角边分别为 5、12 的直角三角形，求它的内切圆半径。 参考答案：2。解析：斜边=13，r=(5+12-13)/2=2。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('MATH_JUNIOR-2741','cnm_264','「三角形的内切圆」典型题（standard）：直角边分别为 5、12 的直角三角形，求它的内切圆半径。 参考答案：2。解析：斜边=13，r=(5+12-13)/2=2。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MATH_JUNIOR-2742','cnm_264','「三角形的内切圆」课标要求（图形与几何）：了解三角形的内心与外心。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_JUNIOR-2743','cnm_264','「三角形的内切圆」课标要求（图形与几何）：能用尺规作图：过不在同一直线上的三点作圆；作三角形的外接圆、内切圆；作圆的内接正方形和内接正六边形。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_JUNIOR-2744','cnm_265','「三角形的外接圆」典型题（basic）：直角三角形外接圆圆心在哪里？ 参考答案：C。解析：直角所对的弦是直径，所以斜边是外接圆的直径，圆心在斜边中点。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -39683,8 +40013,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_PRIMARY-0066','cnm_p014','认识长方体、正方体、圆柱和球：能辨认长方体、正方体、圆柱和球，说出它们摸起来的大致特点。','definition','math_primary'),
 ('MATH_PRIMARY-0067','cnm_p014','认识长方体、正方体、圆柱和球的掌握标准：能从实物中指出这四种立体图形；知道球容易滚动、长方体有平平的面','criteria','math_primary'),
 ('MATH_PRIMARY-0068','cnm_p014','认识长方体、正方体、圆柱和球属于图形与几何模块，位于「一年级上册 第3单元 认识立体图形」。学习前建议先掌握：1到5各数的认识；再进入认识长方体、正方体、圆柱和球的典型题型。','context','math_primary'),
-('MATH_PRIMARY-0069','cnm_p014','认识长方体、正方体、圆柱和球的掌握路径：1. 能从实物中指出这四种立体图形；2. 知道球容易滚动、长方体有平平的面','method','math_primary');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MATH_PRIMARY-0069','cnm_p014','认识长方体、正方体、圆柱和球的掌握路径：1. 能从实物中指出这四种立体图形；2. 知道球容易滚动、长方体有平平的面','method','math_primary'),
 ('MATH_PRIMARY-0070','cnm_p014','认识长方体、正方体、圆柱和球的易错点自检：对照掌握标准逐条核对——能从实物中指出这四种立体图形；知道球容易滚动、长方体有平平的面。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_primary'),
 ('MATH_PRIMARY-0071','cnm_p015','上下前后左右：会用上、下、前、后、左、右描述物体的相对位置。','definition','math_primary'),
 ('MATH_PRIMARY-0072','cnm_p015','上下前后左右的掌握标准：能用上下前后左右说出物体在哪里；知道换一个观察的人，左右可能不一样','criteria','math_primary'),
@@ -39959,7 +40288,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_PRIMARY-0341','cnm_p060','简单的变化规律：能发现一列数每次增加或减少相同的数，并写出后面的数。暂挂「复习与关联·应用提升」，新版目录未单列变化规律，待核。','definition','math_primary'),
 ('MATH_PRIMARY-0342','cnm_p060','简单的变化规律的掌握标准：能说出规律是每次加几或减几；能按规律写出下一个数','criteria','math_primary'),
 ('MATH_PRIMARY-0343','cnm_p060','简单的变化规律属于数与代数模块，位于「二年级下册 第5单元 复习与关联」。学习前建议先掌握：10以内的加法、数数、数的组成；再进入简单的变化规律的典型题型。','context','math_primary'),
-('MATH_PRIMARY-0344','cnm_p060','简单的变化规律的掌握路径：1. 能说出规律是每次加几或减几；2. 能按规律写出下一个数','method','math_primary'),
+('MATH_PRIMARY-0344','cnm_p060','简单的变化规律的掌握路径：1. 能说出规律是每次加几或减几；2. 能按规律写出下一个数','method','math_primary');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MATH_PRIMARY-0345','cnm_p060','简单的变化规律的易错点自检：对照掌握标准逐条核对——能说出规律是每次加几或减几；能按规律写出下一个数。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_primary'),
 ('MATH_PRIMARY-0346','cnm_p221','观察简单的立体积木：用小正方体搭简单的立体积木，能说出从正面、侧面、上面看到的形状，并数出所用小正方体的个数。','definition','math_primary'),
 ('MATH_PRIMARY-0347','cnm_p221','观察简单的立体积木的掌握标准：能辨认从不同方向看到的形状；能根据看到的形状数出小正方体的个数','criteria','math_primary'),
@@ -40184,8 +40514,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_PRIMARY-0566','cnm_p086','两位数乘两位数：会用竖式计算两位数乘两位数。','definition','math_primary'),
 ('MATH_PRIMARY-0567','cnm_p086','两位数乘两位数的掌握标准：能先用个位去乘，再用十位去乘；能把两部分积加起来','criteria','math_primary'),
 ('MATH_PRIMARY-0568','cnm_p086','两位数乘两位数属于数与代数模块，位于「四年级上册 第3单元 多位数乘两位数」。学习前建议先掌握：笔算乘法；再进入两位数乘两位数的典型题型。','context','math_primary'),
-('MATH_PRIMARY-0569','cnm_p086','两位数乘两位数的掌握路径：1. 能先用个位去乘，再用十位去乘；2. 能把两部分积加起来','method','math_primary');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MATH_PRIMARY-0569','cnm_p086','两位数乘两位数的掌握路径：1. 能先用个位去乘，再用十位去乘；2. 能把两部分积加起来','method','math_primary'),
 ('MATH_PRIMARY-0570','cnm_p086','两位数乘两位数的易错点自检：对照掌握标准逐条核对——能先用个位去乘，再用十位去乘；能把两部分积加起来。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_primary'),
 ('MATH_PRIMARY-0571','cnm_p087','两位数乘法的应用：能用两位数乘法解决总价、总数问题。','definition','math_primary'),
 ('MATH_PRIMARY-0572','cnm_p087','两位数乘法的应用的掌握标准：能找到每份数和份数；能列出乘法并计算','criteria','math_primary'),
@@ -40460,7 +40789,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_PRIMARY-0841','cnm_p135','积的近似数：能先算出小数乘法的精确积，再按要求保留一定的小数位数。','definition','math_primary'),
 ('MATH_PRIMARY-0842','cnm_p135','积的近似数的掌握标准：能算出小数乘法的积；能把积保留到指定的位数','criteria','math_primary'),
 ('MATH_PRIMARY-0843','cnm_p135','积的近似数属于数与代数模块，位于「五年级上册 第8单元 复习与关联」。学习前建议先掌握：小数乘小数、求小数的近似数；再进入积的近似数的典型题型。','context','math_primary'),
-('MATH_PRIMARY-0844','cnm_p135','积的近似数的掌握路径：1. 能算出小数乘法的积；2. 能把积保留到指定的位数','method','math_primary'),
+('MATH_PRIMARY-0844','cnm_p135','积的近似数的掌握路径：1. 能算出小数乘法的积；2. 能把积保留到指定的位数','method','math_primary');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MATH_PRIMARY-0845','cnm_p135','积的近似数的易错点自检：对照掌握标准逐条核对——能算出小数乘法的积；能把积保留到指定的位数。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_primary'),
 ('MATH_PRIMARY-0846','cnm_p143','方程的意义：知道方程是含有未知数的等式。','definition','math_primary'),
 ('MATH_PRIMARY-0847','cnm_p143','方程的意义的掌握标准：能判断一个式子是不是方程；能说出方程里必须有未知数并且相等','criteria','math_primary'),
@@ -40685,8 +41015,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_PRIMARY-1066','cnm_p192','圆的面积：会用半径乘半径再乘圆周率求圆的面积。','definition','math_primary'),
 ('MATH_PRIMARY-1067','cnm_p192','圆的面积的掌握标准：能说出圆的面积用半径计算；能算出简单的圆面积','criteria','math_primary'),
 ('MATH_PRIMARY-1068','cnm_p192','圆的面积属于图形与几何模块，位于「六年级上册 第4单元 圆」。学习前建议先掌握：圆的周长、长方形和正方形的面积；再进入圆的面积的典型题型。','context','math_primary'),
-('MATH_PRIMARY-1069','cnm_p192','圆的面积的掌握路径：1. 能说出圆的面积用半径计算；2. 能算出简单的圆面积','method','math_primary');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MATH_PRIMARY-1069','cnm_p192','圆的面积的掌握路径：1. 能说出圆的面积用半径计算；2. 能算出简单的圆面积','method','math_primary'),
 ('MATH_PRIMARY-1070','cnm_p192','圆的面积的易错点自检：对照掌握标准逐条核对——能说出圆的面积用半径计算；能算出简单的圆面积。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_primary'),
 ('MATH_PRIMARY-1071','cnm_p193','扇形的认识：认识扇形是由圆心角的两条半径和一段弧围成的图形。','definition','math_primary'),
 ('MATH_PRIMARY-1072','cnm_p193','扇形的认识的掌握标准：能指出扇形的两条半径；能比较圆心角较大时扇形也较大','criteria','math_primary'),
@@ -40961,7 +41290,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_PRIMARY-1341','cnm_p272','连环画分享会：能用连环画讲简单的乘除或加减故事，并写出对应的算式。','definition','math_primary'),
 ('MATH_PRIMARY-1342','cnm_p272','连环画分享会的掌握标准：能给故事配上合适的算式；能看连环画说出用乘法还是除法','criteria','math_primary'),
 ('MATH_PRIMARY-1343','cnm_p272','连环画分享会属于综合与实践模块，位于「二年级下册 综合与实践 数学连环画」。学习前建议先掌握：数量间的乘除关系、选择一种运算解决问题；再进入连环画分享会的典型题型。','context','math_primary'),
-('MATH_PRIMARY-1344','cnm_p272','连环画分享会的掌握路径：1. 能给故事配上合适的算式；2. 能看连环画说出用乘法还是除法','method','math_primary'),
+('MATH_PRIMARY-1344','cnm_p272','连环画分享会的掌握路径：1. 能给故事配上合适的算式；2. 能看连环画说出用乘法还是除法','method','math_primary');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MATH_PRIMARY-1345','cnm_p272','连环画分享会的易错点自检：对照掌握标准逐条核对——能给故事配上合适的算式；能看连环画说出用乘法还是除法。任一条不成立，先回到定义与前置知识，再做题。','pitfall','math_primary'),
 ('MATH_PRIMARY-1346','cnm_p273','我的时间小书：会记录一天里各件事用的时间，整理成「时间小书」，并进行简单加减或换算。','definition','math_primary'),
 ('MATH_PRIMARY-1347','cnm_p273','我的时间小书的掌握标准：能记录两件事各用多少分；能算出合计或相差的时间','criteria','math_primary'),
@@ -41186,8 +41516,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_PRIMARY-1566','cnm_p023','「认识平面图形」典型题（challenge）：下面哪一个是平行四边形？ 参考答案：A。解析：平行四边形有 4 条边，对边斜斜的，不是圆，也不是三角形。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_PRIMARY-1567','cnm_p023','「认识平面图形」课标要求（图形与几何）：通过实物和模型辨认简单的立体图形和平面图形，能对图形分类，会用简单图形拼图。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_PRIMARY-1568','cnm_p024','「图形的拼组」典型题（basic）：两个完全一样的三角形，有时可以拼成一个四边形。这种拼法用到的图形是什么？ 参考答案：A。解析：拼之前用的是三角形。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('MATH_PRIMARY-1569','cnm_p024','「图形的拼组」典型题（standard）：把一个长方形沿对角线剪开，可以得到几个三角形？ 参考答案：2。解析：一个长方形能剪成 2 个三角形。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MATH_PRIMARY-1569','cnm_p024','「图形的拼组」典型题（standard）：把一个长方形沿对角线剪开，可以得到几个三角形？ 参考答案：2。解析：一个长方形能剪成 2 个三角形。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_PRIMARY-1570','cnm_p024','「图形的拼组」典型题（challenge）：用 4 个同样的小正方形拼成一个大正方形。大正方形每条边由几个小正方形的边拼成？ 参考答案：2。解析：2 个小正方形并排，每条边由 2 条小边拼成。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_PRIMARY-1571','cnm_p024','「图形的拼组」课标要求（图形与几何）：通过实物和模型辨认简单的立体图形和平面图形，能对图形分类，会用简单图形拼图。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_PRIMARY-1572','cnm_p025','「十几减9」典型题（basic）：破十法是先把十几分成 10 和几。算 13－9，先把 13 分成 10 和几？ 参考答案：A。解析：13 是 10 和 3，所以先分成 10 和 3。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -41462,7 +41791,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_PRIMARY-1841','cnm_p226','「认识几分之几」典型题（standard）：把一根绳子平均分成 10 段，用去 7 段。用去的是这根绳子的几分之几？ 参考答案：7/10。解析：10 段里用去 7 段，是 7/10。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_PRIMARY-1842','cnm_p226','「认识几分之几」典型题（challenge）：一块蛋糕平均切成 6 块，吃了 1 块。还剩下这块蛋糕的几分之几？ 参考答案：5/6。解析：剩下 5 块，是 5/6。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_PRIMARY-1843','cnm_p226','「认识几分之几」课标要求（数与代数）：结合具体情境，初步认识小数和分数，感悟分数单位；会同分母分数的加减法和一位小数的加减法。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
-('MATH_PRIMARY-1844','cnm_p227','「简单的分数大小比较」典型题（basic）：3/7 和 2/7 哪个大？ 参考答案：C。解析：分母相同，分子大的分数大，3/7 更大。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('MATH_PRIMARY-1844','cnm_p227','「简单的分数大小比较」典型题（basic）：3/7 和 2/7 哪个大？ 参考答案：C。解析：分母相同，分子大的分数大，3/7 更大。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MATH_PRIMARY-1845','cnm_p227','「简单的分数大小比较」典型题（standard）：4/9、1/9、5/9 中最大的是哪个？ 参考答案：C。解析：分母相同，分子 5 最大，所以 5/9 最大。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_PRIMARY-1846','cnm_p227','「简单的分数大小比较」典型题（challenge）：同样大的两张饼，一张平均分成 4 份、一张平均分成 8 份。各取 1 份，1/4 比 1/8 大多少？ 参考答案：1/8。解析：1/4＝2/8，2/8－1/8＝1/8。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_PRIMARY-1847','cnm_p227','「简单的分数大小比较」课标要求（数与代数）：结合具体情境，初步认识小数和分数，感悟分数单位；会同分母分数的加减法和一位小数的加减法。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
@@ -41687,8 +42017,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_PRIMARY-2066','cnm_p125','「小数加减法」典型题（standard）：一本笔记本 3.5 元，一块橡皮 0.8 元。一共多少元？（用小数作答） 参考答案：4.3。解析：3.5＋0.8＝4.3（元）。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_PRIMARY-2067','cnm_p125','「小数加减法」典型题（challenge）：5 元买一支 1.25 元的笔和一块 0.8 元的橡皮。应找回多少元？（用小数作答） 参考答案：2.95。解析：先算买了 1.25＋0.8＝2.05（元），再算 5－2.05＝2.95（元）。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_PRIMARY-2068','cnm_p125','「小数加减法」课标要求（数与代数）：能进行简单的小数、分数四则运算和混合运算，感悟运算的一致性，发展运算能力和推理意识。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
-('MATH_PRIMARY-2069','cnm_p125','「小数加减法」课标要求（数与代数）：结合具体情境，初步认识小数和分数，感悟分数单位；会同分母分数的加减法和一位小数的加减法。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MATH_PRIMARY-2069','cnm_p125','「小数加减法」课标要求（数与代数）：结合具体情境，初步认识小数和分数，感悟分数单位；会同分母分数的加减法和一位小数的加减法。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_PRIMARY-2070','cnm_p126','「小数加减解决实际问题」典型题（basic）：妈妈带 10 元，买了 3.6 元的本子。还剩多少元？（用小数作答） 参考答案：6.4。解析：10－3.6＝6.4（元）。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_PRIMARY-2071','cnm_p126','「小数加减解决实际问题」典型题（standard）：小明身高 1.35 米，小华比他高 0.08 米。小华身高多少米？（用小数作答） 参考答案：1.43。解析：1.35＋0.08＝1.43（米）。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_PRIMARY-2072','cnm_p126','「小数加减解决实际问题」典型题（challenge）：一瓶油 5 升，先倒出 1.6 升，又倒出 0.8 升。还剩多少升？（用小数作答） 参考答案：2.6。解析：一共倒出 1.6＋0.8＝2.4（升），还剩 5－2.4＝2.6（升）。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -41963,7 +42292,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_PRIMARY-2341','cnm_p184','「分数除法的应用」课标要求（数与代数）：在实际情境中理解比和比例以及按比例分配的含义，能解决简单的问题。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_PRIMARY-2342','cnm_p201','「认识负数」典型题（basic）：负数表示的是什么？ 参考答案：A。解析：收入可以用正数，支出可以用负数。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_PRIMARY-2343','cnm_p201','「认识负数」典型题（standard）：温度从零上 3 度降到零下 2 度。下降了多少度？ 参考答案：5。解析：从＋3 到 －2，下降 3＋2＝5（度）。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('MATH_PRIMARY-2344','cnm_p201','「认识负数」典型题（challenge）：某天最高气温 5℃，最低气温 －3℃。这一天的温差是多少摄氏度？ 参考答案：8。解析：温差是最高减最低：5－(－3)＝8。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('MATH_PRIMARY-2344','cnm_p201','「认识负数」典型题（challenge）：某天最高气温 5℃，最低气温 －3℃。这一天的温差是多少摄氏度？ 参考答案：8。解析：温差是最高减最低：5－(－3)＝8。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MATH_PRIMARY-2345','cnm_p201','「认识负数」课标要求（综合与实践）：在熟悉的情境中了解具有相反意义的数量，知道负数在情境中表达的具体意义，感悟这些负数可以表达与正数意义相反的量，进一步发展数感。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_PRIMARY-2346','cnm_p202','「用负数表示相反意义的量」典型题（basic）：小明收入 8 元记作＋8 元，支出 5 元记作－5 元。他先收入 8 元，又支出 5 元，结余多少元？ 参考答案：3。解析：＋8＋(－5)＝3。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_PRIMARY-2347','cnm_p202','「用负数表示相反意义的量」典型题（standard）：电梯从起点上升 12 层，又下降 5 层。现在比起点高多少层？ 参考答案：7。解析：12－5＝7。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -42188,8 +42518,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MATH_PRIMARY-2566','cnm_p264','「平均分（等分）」课标要求（数与代数）：在具体情境中，了解四则运算的意义，感悟运算之间的关系。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_PRIMARY-2567','cnm_p264','「平均分（等分）」课标要求（数与代数）：探索乘法和除法的算理与算法，会简单的整数乘除法。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_PRIMARY-2568','cnm_p265','「认识线段」典型题（basic）：直尺上两个刻度点之间的那一段，可以看成什么？ 参考答案：A。解析：有两个端点的一段是线段。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('MATH_PRIMARY-2569','cnm_p265','「认识线段」典型题（standard）：一条线段用直尺量，从 0 到 5。它长多少厘米？ 参考答案：5。解析：从一端到另一端是 5 厘米。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MATH_PRIMARY-2569','cnm_p265','「认识线段」典型题（standard）：一条线段用直尺量，从 0 到 5。它长多少厘米？ 参考答案：5。解析：从一端到另一端是 5 厘米。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_PRIMARY-2570','cnm_p265','「认识线段」典型题（challenge）：下面哪一句说得对？ 参考答案：A。解析：线段有两个端点，能量出长度。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MATH_PRIMARY-2571','cnm_p265','「认识线段」课标要求（图形与几何）：结合生活实际，体会建立统一度量单位的重要性，认识长度单位米、厘米。能估测一些物体的长度，并进行测量。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MATH_PRIMARY-2572','cnm_p265','「认识线段」课标要求（图形与几何）：在图形认识与测量的过程中，形成初步的空间观念和量感。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
@@ -42464,7 +42793,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MORALITY_JUNIOR-0133','cnd_j026','把青春变化看成成长的邀约属于生命安全与健康教育模块，位于「七年级下册 第1单元 珍惜青春时光」，是本知识链的入门起点。','context','morality_junior'),
 ('MORALITY_JUNIOR-0134','cnd_j026','把青春变化看成成长的邀约的掌握路径：1. 能把身体或想法上的变化说成可以学习新的承担，而不是比谁更早成熟。；2. 能指出只喊口号或否认变化，还没有回应这次邀约。','method','morality_junior'),
 ('MORALITY_JUNIOR-0135','cnd_j026','把青春变化看成成长的邀约的易错根因：把身体和想法上的变化看成可以学习承担的邀约，可以单独成立，不必先掌握情绪调节或异性交往中的边界。','pitfall','morality_junior'),
-('MORALITY_JUNIOR-0136','cnd_j027','交往中不写死性别并守住身体边界：青春正当时框：男生女生；学会自我保护。男生女生交往时，兴趣、能力和家务不按性别写死；玩笑和靠近要停在对方愿意的地方。不愿意的身体接触应离开，并告诉可信任的成年人。这是对自己和他人的尊重与安全做法。是否构成违法由具体事实和法律判断，本点不把道德上的体贴写成某条处罚，也不把拒绝体贴说成违法。 不考违法认定与年龄细则。','definition','morality_junior'),
+('MORALITY_JUNIOR-0136','cnd_j027','交往中不写死性别并守住身体边界：青春正当时框：男生女生；学会自我保护。男生女生交往时，兴趣、能力和家务不按性别写死；玩笑和靠近要停在对方愿意的地方。不愿意的身体接触应离开，并告诉可信任的成年人。这是对自己和他人的尊重与安全做法。是否构成违法由具体事实和法律判断，本点不把道德上的体贴写成某条处罚，也不把拒绝体贴说成违法。 不考违法认定与年龄细则。','definition','morality_junior');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MORALITY_JUNIOR-0137','cnd_j027','交往中不写死性别并守住身体边界的掌握标准：能指出按性别规定兴趣或分工是刻板印象，并换一种看能力与意愿的做法。；能在不愿意的靠近出现时离开并告诉可信任的人，而不是继续忍受或自行跟踪对方。','criteria','morality_junior'),
 ('MORALITY_JUNIOR-0138','cnd_j027','交往中不写死性别并守住身体边界属于生命安全与健康教育模块，位于「七年级下册 第1单元 珍惜青春时光」。学习前建议先掌握：把青春变化看成成长的邀约；再进入交往中不写死性别并守住身体边界的典型题型。','context','morality_junior'),
 ('MORALITY_JUNIOR-0139','cnd_j027','交往中不写死性别并守住身体边界的掌握路径：1. 能指出按性别规定兴趣或分工是刻板印象，并换一种看能力与意愿的做法。；2. 能在不愿意的靠近出现时离开并告诉可信任的人，而不是继续忍受或自行跟踪对方。','method','morality_junior'),
@@ -42689,8 +43019,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MORALITY_JUNIOR-0358','cnd_j069','多党合作和政治协商是基本政治制度属于国情教育模块，位于「八年级下册 第3单元 认识国家制度」。学习前建议先掌握：人民代表大会制度是根本政治制度；再进入多党合作和政治协商是基本政治制度的典型题型。','context','morality_junior'),
 ('MORALITY_JUNIOR-0359','cnd_j069','多党合作和政治协商是基本政治制度的掌握路径：1. 能说明这项制度是基本政治制度，不是根本政治制度，也不等于轮流执政。；2. 能把政治协商与全国人大及其常委会的国家立法权分开。','method','morality_junior'),
 ('MORALITY_JUNIOR-0360','cnd_j069','多党合作和政治协商是基本政治制度的易错根因：判断多党合作是基本政治制度、参政不是轮流执政、协商不行使国家立法权，题面自足，不必先掌握人民代表大会的具体职权。','pitfall','morality_junior'),
-('MORALITY_JUNIOR-0361','cnd_j070','民族区域自治与基层群众自治各有范围：我国的政治制度框：民族区域自治制度；基层群众自治制度。民族区域自治制度是基本政治制度：在国家统一领导下，各少数民族聚居的地方实行区域自治，自治地方不脱离国家。基层群众自治制度也是基本政治制度：居民委员会、村民委员会是基层群众性自治组织，不是国家机关，也不是民族自治地方的自治机关。两项制度都不是根本政治制度。 居委会、村委会是基层群众性自治组织、不是国家机关，据已打开的宪法国家机构页。民族区域自治只写国家统一领导下、自治地方不脱离国家，不写具体自治权。题目不写条号。该核对不等于教材原文，课标 verbatim 仍为 false。','definition','morality_junior');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MORALITY_JUNIOR-0361','cnd_j070','民族区域自治与基层群众自治各有范围：我国的政治制度框：民族区域自治制度；基层群众自治制度。民族区域自治制度是基本政治制度：在国家统一领导下，各少数民族聚居的地方实行区域自治，自治地方不脱离国家。基层群众自治制度也是基本政治制度：居民委员会、村民委员会是基层群众性自治组织，不是国家机关，也不是民族自治地方的自治机关。两项制度都不是根本政治制度。 居委会、村委会是基层群众性自治组织、不是国家机关，据已打开的宪法国家机构页。民族区域自治只写国家统一领导下、自治地方不脱离国家，不写具体自治权。题目不写条号。该核对不等于教材原文，课标 verbatim 仍为 false。','definition','morality_junior'),
 ('MORALITY_JUNIOR-0362','cnd_j070','民族区域自治与基层群众自治各有范围的掌握标准：能说明民族区域自治是在国家统一领导下的基本政治制度，不是脱离国家。；能说明居委会、村委会不是国家机关，也不能被说成民族自治机关。','criteria','morality_junior'),
 ('MORALITY_JUNIOR-0363','cnd_j070','民族区域自治与基层群众自治各有范围属于国情教育模块，位于「八年级下册 第3单元 认识国家制度」。学习前建议先掌握：人民代表大会制度是根本政治制度；再进入民族区域自治与基层群众自治各有范围的典型题型。','context','morality_junior'),
 ('MORALITY_JUNIOR-0364','cnd_j070','民族区域自治与基层群众自治各有范围的掌握路径：1. 能说明民族区域自治是在国家统一领导下的基本政治制度，不是脱离国家。；2. 能说明居委会、村委会不是国家机关，也不能被说成民族自治机关。','method','morality_junior'),
@@ -42965,7 +43294,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MORALITY_JUNIOR-0633','cnd_j021','「探问人生目标是追问自己愿长期投入什么」典型题（challenge）：家人希望小周将来从医，他自己还想再了解。探问人生目标时，他怎样对待这个希望更合适？ 参考答案：A。解析：把它当作需要了解的一个方向，同时问自己是否愿意为它长期学习。家人的希望可以进入探问，但不能代替他自己的追问。不再问、一概拒绝了解、先答应再沉默，都使探问停在别人的话上。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MORALITY_JUNIOR-0634','cnd_j021','「探问人生目标是追问自己愿长期投入什么」课标要求（生命安全与健康教育）：第四学段学习主题：生命安全与健康教育。这里只记下主题名称，供知识点推断对齐，不是教育部 PDF 的逐条内容要求。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MORALITY_JUNIOR-0635','cnd_j022','「树立不损害人且能指引行动的人生目标」典型题（basic）：小周把目标写成“无论如何都要考到全班第一”。为了这个名次，他准备藏起同学的复习资料。哪一种改写更接近正确的人生目标？ 参考答案：C。解析：把目标改成把自己会的内容学扎实，名次是结果，不能靠妨碍同学来换。正确的目标要能指引自己的学习，而不是损害别人。藏资料、借走不还、拉低别人，都是在用别人的损失垫高名次。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('MORALITY_JUNIOR-0636','cnd_j022','「树立不损害人且能指引行动的人生目标」典型题（standard）：小周曾把目标定为“成为科学家”。了解之后，他发现自己更愿意做社区里的动手维修，并想改写目标。这能说明什么？ 参考答案：A。解析：认识变了就可以调整目标，调整是把方向说清楚，不是人生失败。原来的想法可以留下了解的过程。把修改看成从未认真、看成失责、或只许改成更体面的名称，都把目标冻结成一句不能再问的话。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('MORALITY_JUNIOR-0636','cnd_j022','「树立不损害人且能指引行动的人生目标」典型题（standard）：小周曾把目标定为“成为科学家”。了解之后，他发现自己更愿意做社区里的动手维修，并想改写目标。这能说明什么？ 参考答案：A。解析：认识变了就可以调整目标，调整是把方向说清楚，不是人生失败。原来的想法可以留下了解的过程。把修改看成从未认真、看成失责、或只许改成更体面的名称，都把目标冻结成一句不能再问的话。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MORALITY_JUNIOR-0637','cnd_j022','「树立不损害人且能指引行动的人生目标」典型题（challenge）：小周写下“让身边的人过得更好”，但接下来一周没有任何行动。同学说这句话已经够正确。若要它成为能树立起来的目标，还缺什么？ 参考答案：B。解析：写出这一周自己能做的一件具体事，例如帮邻居把旧物送到回收点。正确的方向要落到可做的行动上，否则只是一句愿望。写得更长、只等重大场合、看别人是否称赞，都还没有让这个目标指引他的下一步。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MORALITY_JUNIOR-0638','cnd_j022','「树立不损害人且能指引行动的人生目标」课标要求（生命安全与健康教育）：第四学段学习主题：生命安全与健康教育。这里只记下主题名称，供知识点推断对齐，不是教育部 PDF 的逐条内容要求。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MORALITY_JUNIOR-0639','cnd_j023','「积极的人生态度是看见困难后仍做自己能做的事」典型题（basic）：小周竞选落选，对同学说“积极就是告诉自己我根本没有失落”。哪一种理解更接近积极的人生态度？ 参考答案：D。解析：可以承认失落，同时问自己下一件还能做的班级事务是什么。积极态度保留感受，也保留行动。假装没有失落、退出以后所有的事、等到心情自动变好，都没有把态度落到还能做的一步上。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -43190,8 +43520,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MORALITY_JUNIOR-0858','cnd_j074','「不同国家机关的性质不能互换」课标要求（国情教育）：第四学段学习主题：国情教育。这里只记下主题名称，供知识点推断对齐，不是教育部 PDF 的逐条内容要求。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MORALITY_JUNIOR-0859','cnd_j075','「全国人大选举特定国家机构负责人」典型题（basic）：模拟活动中，小周说：“国务院是最高国家行政机关，开会就可以选举国家主席。”哪一种理解更准确？ 参考答案：C。解析：中华人民共和国主席由全国人民代表大会选举，不是由国务院选举。最高行政机关不能代行这项职权。会议多少不能改变选举主体。选举国家主席也不是国务院的日常行政决定。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MORALITY_JUNIOR-0860','cnd_j075','「全国人大选举特定国家机构负责人」典型题（standard）：小周主张：“最高人民法院院长由最高人民检察院选举，检察长再由法院选举，互相选才算监督。”哪一种理解更准确？ 参考答案：A。解析：最高人民法院院长和最高人民检察院检察长都由全国人民代表大会选举。人民法院和人民检察院不能互相代替这项职权。互相选举并不等于全国人大选举。机关的重要性也不能改换选举主体。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('MORALITY_JUNIOR-0861','cnd_j075','「全国人大选举特定国家机构负责人」典型题（challenge）：小周说：“中央军委实行常委会负责制，所以军委主席由军委常委会选举；全国人大只选举国家主席。”哪一种判断更准确？ 参考答案：B。解析：中央军事委员会主席由全国人民代表大会选举。中央军委实行主席负责制，不是常委会负责制，也不能由常委会自行产生军委主席。主席负责制不是自己选举自己。这项职权在闭会后也不交给国务院，而且全国人大选举的对象不只有国家主席。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MORALITY_JUNIOR-0861','cnd_j075','「全国人大选举特定国家机构负责人」典型题（challenge）：小周说：“中央军委实行常委会负责制，所以军委主席由军委常委会选举；全国人大只选举国家主席。”哪一种判断更准确？ 参考答案：B。解析：中央军事委员会主席由全国人民代表大会选举。中央军委实行主席负责制，不是常委会负责制，也不能由常委会自行产生军委主席。主席负责制不是自己选举自己。这项职权在闭会后也不交给国务院，而且全国人大选举的对象不只有国家主席。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MORALITY_JUNIOR-0862','cnd_j075','「全国人大选举特定国家机构负责人」课标要求（国情教育）：第四学段学习主题：国情教育。这里只记下主题名称，供知识点推断对齐，不是教育部 PDF 的逐条内容要求。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MORALITY_JUNIOR-0863','cnd_j076','「国家主席的产生、地位和职权」典型题（basic）：模拟人事安排时，小周说：“国家副主席由国务院任命，主席觉得合适就可以生效。”哪一种理解更准确？ 参考答案：D。解析：国家副主席和中华人民共和国主席都由全国人民代表大会选举，不是由国务院任命，也不是主席个人挑选后即生效。协助工作并不改变产生方式。最高行政机关没有这项任命权。对外宣布也不能省略全国人大的选举。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MORALITY_JUNIOR-0864','cnd_j076','「国家主席的产生、地位和职权」典型题（standard）：采访中有人请国家主席不根据全国人大或常委会的决定，当场宣布任免一位国家机关负责人。哪一种理解更准确？ 参考答案：B。解析：国家主席根据全国人民代表大会或它的常委会的决定任免。采访中的宣布不能代替这一决定。任免也不因为涉及职务，就变成可以不依决定的行政行为。说出职务名称，同样没有完成法定决定。主席因此也不会变成国务院。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -43466,7 +43795,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MORALITY_PRIMARY-0143','cnd_p029','快乐儿童节属于公民与国家模块，位于「一年级下册 第4单元 争做中国好儿童」。学习前建议先掌握：学做家务活；再进入快乐儿童节的典型题型。','context','morality_primary'),
 ('MORALITY_PRIMARY-0144','cnd_p029','快乐儿童节的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民','method','morality_primary'),
 ('MORALITY_PRIMARY-0145','cnd_p029','快乐儿童节的易错点自检：对照掌握标准逐条核对——能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民。任一条不成立，先回到定义与前置知识，再做题。','pitfall','morality_primary'),
-('MORALITY_PRIMARY-0146','cnd_p030','光荣的少先队：理解并践行「光荣的少先队」一课的基本要求，落实公民与国家方面的正确做法。','definition','morality_primary'),
+('MORALITY_PRIMARY-0146','cnd_p030','光荣的少先队：理解并践行「光荣的少先队」一课的基本要求，落实公民与国家方面的正确做法。','definition','morality_primary');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MORALITY_PRIMARY-0147','cnd_p030','光荣的少先队的掌握标准：能说出与本课相关的基本常识；能说明自己可以怎样做一名好学生或小公民','criteria','morality_primary'),
 ('MORALITY_PRIMARY-0148','cnd_p030','光荣的少先队属于公民与国家模块，位于「一年级下册 第4单元 争做中国好儿童」。学习前建议先掌握：快乐儿童节；再进入光荣的少先队的典型题型。','context','morality_primary'),
 ('MORALITY_PRIMARY-0149','cnd_p030','光荣的少先队的掌握路径：1. 能说出与本课相关的基本常识；2. 能说明自己可以怎样做一名好学生或小公民','method','morality_primary'),
@@ -43691,8 +44021,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MORALITY_PRIMARY-0368','cnd_p074','公共场所的文明素养属于社会规则模块，位于「三年级上册 第4单元 公共生活靠大家」。学习前建议先掌握：让我们的学校更美好、我们小点儿声；再进入公共场所的文明素养的典型题型。','context','morality_primary'),
 ('MORALITY_PRIMARY-0369','cnd_p074','公共场所的文明素养的掌握路径：1. 能说出公共场合应遵守的规则；2. 能判断违反规则的行为并改正','method','morality_primary'),
 ('MORALITY_PRIMARY-0370','cnd_p074','公共场所的文明素养的易错点自检：对照掌握标准逐条核对——能说出公共场合应遵守的规则；能判断违反规则的行为并改正。任一条不成立，先回到定义与前置知识，再做题。','pitfall','morality_primary'),
-('MORALITY_PRIMARY-0371','cnd_p075','我们都是热心人：理解并践行「我们都是热心人」一课的基本要求，落实社会规则方面的正确做法。','definition','morality_primary');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MORALITY_PRIMARY-0371','cnd_p075','我们都是热心人：理解并践行「我们都是热心人」一课的基本要求，落实社会规则方面的正确做法。','definition','morality_primary'),
 ('MORALITY_PRIMARY-0372','cnd_p075','我们都是热心人的掌握标准：能说出公共场合应遵守的规则；能判断违反规则的行为并改正','criteria','morality_primary'),
 ('MORALITY_PRIMARY-0373','cnd_p075','我们都是热心人属于社会规则模块，位于「三年级上册 第4单元 公共生活靠大家」。学习前建议先掌握：公共场所的文明素养；再进入我们都是热心人的典型题型。','context','morality_primary'),
 ('MORALITY_PRIMARY-0374','cnd_p075','我们都是热心人的掌握路径：1. 能说出公共场合应遵守的规则；2. 能判断违反规则的行为并改正','method','morality_primary'),
@@ -43967,7 +44296,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MORALITY_PRIMARY-0643','cnd_p129','弘扬优秀家风属于家庭与亲情模块，位于「五年级下册 第1单元 我们一家人」。学习前建议先掌握：让我们的家更美好、弘扬家庭美德；再进入弘扬优秀家风的典型题型。','context','morality_primary'),
 ('MORALITY_PRIMARY-0644','cnd_p129','弘扬优秀家风的掌握路径：1. 能说出关爱家人、分担家务的做法；2. 能在情境中选择体贴家人的行为','method','morality_primary'),
 ('MORALITY_PRIMARY-0645','cnd_p129','弘扬优秀家风的易错点自检：对照掌握标准逐条核对——能说出关爱家人、分担家务的做法；能在情境中选择体贴家人的行为。任一条不成立，先回到定义与前置知识，再做题。','pitfall','morality_primary'),
-('MORALITY_PRIMARY-0646','cnd_p130','我们的公共生活：理解并践行「我们的公共生活」一课的基本要求，落实社会规则方面的正确做法。','definition','morality_primary'),
+('MORALITY_PRIMARY-0646','cnd_p130','我们的公共生活：理解并践行「我们的公共生活」一课的基本要求，落实社会规则方面的正确做法。','definition','morality_primary');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MORALITY_PRIMARY-0647','cnd_p130','我们的公共生活的掌握标准：能说出公共场合应遵守的规则；能判断违反规则的行为并改正','criteria','morality_primary'),
 ('MORALITY_PRIMARY-0648','cnd_p130','我们的公共生活属于社会规则模块，位于「五年级下册 第2单元 公共生活靠大家」。学习前建议先掌握：弘扬优秀家风、人人爱护公物；再进入我们的公共生活的典型题型。','context','morality_primary'),
 ('MORALITY_PRIMARY-0649','cnd_p130','我们的公共生活的掌握路径：1. 能说出公共场合应遵守的规则；2. 能判断违反规则的行为并改正','method','morality_primary'),
@@ -44192,8 +44522,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MORALITY_PRIMARY-0868','cnd_p019','「错了就要改」典型题（basic）：做错了事，应该怎么做？ 参考答案：C。解析：做错了事要勇于承认、及时改正，才能不断进步。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MORALITY_PRIMARY-0869','cnd_p019','「错了就要改」典型题（standard）：小红向同学借的书不小心被弄皱了，她应该怎么做？ 参考答案：C。解析：弄坏了别人的东西，要诚恳道歉并想办法补救。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MORALITY_PRIMARY-0870','cnd_p019','「错了就要改」典型题（challenge）：关于“错了就要改”，下面哪种说法是正确的？ 参考答案：B。解析：人人都会犯错，关键是知错能改，不是故意的错误也要吸取教训。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('MORALITY_PRIMARY-0871','cnd_p019','「错了就要改」课标要求（生活与安全）：养成规律作息、卫生饮食、安全出行等基本生活习惯，知道遇到危险要告诉信任的大人。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MORALITY_PRIMARY-0871','cnd_p019','「错了就要改」课标要求（生活与安全）：养成规律作息、卫生饮食、安全出行等基本生活习惯，知道遇到危险要告诉信任的大人。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MORALITY_PRIMARY-0872','cnd_p020','「我们有精神」典型题（basic）：想让自己更有精神，下面哪种做法是对的？ 参考答案：A。解析：充足睡眠、适当锻炼和良好的姿势，能让人精神饱满。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MORALITY_PRIMARY-0873','cnd_p020','「我们有精神」典型题（standard）：早晨到校见到老师和同学，怎样能让大家看到你的好精神？ 参考答案：A。解析：昂首微笑、响亮问好，能传递积极向上的好精神。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MORALITY_PRIMARY-0874','cnd_p020','「我们有精神」典型题（challenge）：关于“有精神”，下面哪种说法是正确的？ 参考答案：D。解析：精神状态与睡眠、运动、心情等有关，不是靠喊叫或衣着表现的。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -44468,7 +44797,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MORALITY_PRIMARY-1143','cnd_p087','「学会表达」课标要求（社会规则）：理解生活离不开规则，诚信交往，正确处理同伴冲突，文明消费。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MORALITY_PRIMARY-1144','cnd_p088','「同学要互助」典型题（basic）：同学之间互相帮助，最主要体现了什么？ 参考答案：A。解析：互助的本质是真诚关心他人，而不是交换或炫耀。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MORALITY_PRIMARY-1145','cnd_p088','「同学要互助」典型题（standard）：同学向你借作业“抄一抄”，你应该怎么办？ 参考答案：B。解析：帮助别人要帮到点子上，抄作业只会害了同学，帮他弄懂才是真帮忙。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('MORALITY_PRIMARY-1146','cnd_p088','「同学要互助」典型题（challenge）：有人说“帮助别人会耽误自己的学习，不如各顾各的”。下列看法正确的是？ 参考答案：A。解析：在讲题、互助中，帮助者也能巩固知识、获得快乐，所以互助是双赢。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('MORALITY_PRIMARY-1146','cnd_p088','「同学要互助」典型题（challenge）：有人说“帮助别人会耽误自己的学习，不如各顾各的”。下列看法正确的是？ 参考答案：A。解析：在讲题、互助中，帮助者也能巩固知识、获得快乐，所以互助是双赢。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('MORALITY_PRIMARY-1147','cnd_p088','「同学要互助」课标要求（学校生活）：参与班级事务，遵守班规，关爱同学，为集体作贡献。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MORALITY_PRIMARY-1148','cnd_p089','「待人要诚信」典型题（basic）：“诚信”的意思是？ 参考答案：D。解析：诚信就是诚实、守信用，言行一致。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MORALITY_PRIMARY-1149','cnd_p089','「待人要诚信」典型题（standard）：你答应帮同学辅导作业，但突然有事去不了，该怎么办？ 参考答案：A。解析：实在做不到时，及时坦诚说明并补救，也是对别人负责、讲诚信。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -44693,8 +45023,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('MORALITY_PRIMARY-1368','cnd_p144','「了解国家机构」典型题（basic）：我国的最高国家权力机关是？ 参考答案：A。解析：全国人民代表大会是最高国家权力机关，国务院是最高国家行政机关。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MORALITY_PRIMARY-1369','cnd_p144','「了解国家机构」典型题（standard）：小红对社区的一项公共设施有改进建议，她应该怎么做？ 参考答案：C。解析：公民可以通过合法渠道向国家机关或人大代表反映意见，参与国家和社会事务管理。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MORALITY_PRIMARY-1370','cnd_p144','「了解国家机构」典型题（challenge）：关于国家机构的分工，下面说法正确的是？ 参考答案：C。解析：全国人大制定法律，国务院是行政机关，人民法院审判，人民检察院是法律监督机关。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('MORALITY_PRIMARY-1371','cnd_p144','「了解国家机构」课标要求（公民与国家）：知道法律与宪法的基本作用，了解公民权利义务和国家机构，依法保护自己，做守法小公民；了解近代以来中华民族奋斗与国家发展的基本史实。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('MORALITY_PRIMARY-1371','cnd_p144','「了解国家机构」课标要求（公民与国家）：知道法律与宪法的基本作用，了解公民权利义务和国家机构，依法保护自己，做守法小公民；了解近代以来中华民族奋斗与国家发展的基本史实。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('MORALITY_PRIMARY-1372','cnd_p145','「未成年人需特殊保护」典型题（basic）：在我国法律中，未成年人是指？ 参考答案：C。解析：我国法律规定，未满十八周岁的公民是未成年人。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MORALITY_PRIMARY-1373','cnd_p145','「未成年人需特殊保护」典型题（standard）：放学路上，几个高年级同学拦住你要钱。比较恰当的做法是？ 参考答案：D。解析：面对侵害要保证自身安全，及时求助老师、家长或警察，不能私自忍让或冲动对抗。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('MORALITY_PRIMARY-1374','cnd_p145','「未成年人需特殊保护」典型题（challenge）：法律为什么要对未成年人给予特殊保护？ 参考答案：C。解析：特殊保护是因为未成年人身心尚未成熟、容易受到侵害，并不意味着可以不守法。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -44969,7 +45298,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('PHYSICS_HIGH-0212','cnp_h043','人造卫星的运行规律的掌握标准：会由 GMm/r² = mv²/r = mω²r = m4π²r/T² = ma 推出各量与 r 的关系；能比较不同轨道卫星的 v、ω、T、a；知道地球同步卫星的特点','criteria','physics_high'),
 ('PHYSICS_HIGH-0213','cnp_h043','人造卫星的运行规律属于运动和相互作用模块，位于「必修二 第七章 万有引力与宇宙航行 7.4」。学习前建议先掌握：万有引力理论的成就、宇宙速度、圆周运动的描述；再进入人造卫星的运行规律的典型题型。','context','physics_high'),
 ('PHYSICS_HIGH-0214','cnp_h043','人造卫星的运行规律的掌握路径：1. 会由 GMm/r² = mv²/r = mω²r = m4π²r/T² = ma 推出各量与 r 的关系；2. 能比较不同轨道卫星的 v、ω、T、a；3. 知道地球同步卫星的特点','method','physics_high'),
-('PHYSICS_HIGH-0215','cnp_h043','人造卫星的运行规律的易错点自检：对照掌握标准逐条核对——会由 GMm/r² = mv²/r = mω²r = m4π²r/T² = ma 推出各量与 r 的关系；能比较不同轨道卫星的 v、ω、T、a；知道地球同步卫星的特点。任一条不成立，先回到定义与前置知识，再做题。','pitfall','physics_high'),
+('PHYSICS_HIGH-0215','cnp_h043','人造卫星的运行规律的易错点自检：对照掌握标准逐条核对——会由 GMm/r² = mv²/r = mω²r = m4π²r/T² = ma 推出各量与 r 的关系；能比较不同轨道卫星的 v、ω、T、a；知道地球同步卫星的特点。任一条不成立，先回到定义与前置知识，再做题。','pitfall','physics_high');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('PHYSICS_HIGH-0216','cnp_h044','相对论时空观与牛顿力学的局限性：狭义相对论的两个基本假设是相对性原理与光速不变原理，由此得到时间延缓和长度收缩效应；牛顿力学只适用于宏观物体的低速运动，不能用于微观高速的情形。','definition','physics_high'),
 ('PHYSICS_HIGH-0217','cnp_h044','相对论时空观与牛顿力学的局限性的掌握标准：能说出光速不变原理和牛顿力学的适用范围；能定性说明时间延缓、长度收缩；会用 l = l₀√(1 − v²/c²) 做简单计算','criteria','physics_high'),
 ('PHYSICS_HIGH-0218','cnp_h044','相对论时空观与牛顿力学的局限性属于物质模块，位于「必修二 第七章 万有引力与宇宙航行 7.5」。学习前建议先掌握：牛顿第二定律、平均速度和瞬时速度；再进入相对论时空观与牛顿力学的局限性的典型题型。','context','physics_high'),
@@ -45194,8 +45524,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('PHYSICS_HIGH-0437','cnp_h088','电磁波的发现及应用的掌握标准：知道电磁波的预言和证实及电磁场的物质性；会用 c = λf 计算电磁波的波长或频率；能按波长排列电磁波谱并举例应用','criteria','physics_high'),
 ('PHYSICS_HIGH-0438','cnp_h088','电磁波的发现及应用属于运动和相互作用模块，位于「必修三 第十三章 电磁感应与电磁波初步 13.4」。学习前建议先掌握：电磁感应现象及应用、磁场与磁感线；再进入电磁波的发现及应用的典型题型。','context','physics_high'),
 ('PHYSICS_HIGH-0439','cnp_h088','电磁波的发现及应用的掌握路径：1. 知道电磁波的预言和证实及电磁场的物质性；2. 会用 c = λf 计算电磁波的波长或频率；3. 能按波长排列电磁波谱并举例应用','method','physics_high'),
-('PHYSICS_HIGH-0440','cnp_h088','电磁波的发现及应用的易错点自检：对照掌握标准逐条核对——知道电磁波的预言和证实及电磁场的物质性；会用 c = λf 计算电磁波的波长或频率；能按波长排列电磁波谱并举例应用。任一条不成立，先回到定义与前置知识，再做题。','pitfall','physics_high');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('PHYSICS_HIGH-0440','cnp_h088','电磁波的发现及应用的易错点自检：对照掌握标准逐条核对——知道电磁波的预言和证实及电磁场的物质性；会用 c = λf 计算电磁波的波长或频率；能按波长排列电磁波谱并举例应用。任一条不成立，先回到定义与前置知识，再做题。','pitfall','physics_high'),
 ('PHYSICS_HIGH-0441','cnp_h089','能量量子化：知道黑体辐射的实验规律，了解普朗克提出的能量子假设 ε = hν：物体辐射或吸收的能量只能是某一最小单位的整数倍；初步了解微观世界的量子化特征。','definition','physics_high'),
 ('PHYSICS_HIGH-0442','cnp_h089','能量量子化的掌握标准：知道能量子 ε = hν 及普朗克常量的意义；知道黑体辐射强度随温度升高的变化规律；会用 ε = hν 估算光子的能量和光子数','criteria','physics_high'),
 ('PHYSICS_HIGH-0443','cnp_h089','能量量子化属于物质模块，位于「必修三 第十三章 电磁感应与电磁波初步 13.5」。学习前建议先掌握：电磁波的发现及应用；再进入能量量子化的典型题型。','context','physics_high'),
@@ -45470,7 +45799,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('PHYSICS_HIGH-0712','cnp_h143','实验：利用传感器制作简单的自动控制装置的掌握标准：能画出光控或温控自动控制装置的基本电路；知道电磁继电器用弱电控制强电；会通过调节电阻调整触发的阈值','criteria','physics_high'),
 ('PHYSICS_HIGH-0713','cnp_h143','实验：利用传感器制作简单的自动控制装置属于跨学科实践模块，位于「选必二 第五章 传感器 5.3」。学习前建议先掌握：常见传感器的工作原理及应用、闭合电路的欧姆定律；再进入实验：利用传感器制作简单的自动控制装置的典型题型。','context','physics_high'),
 ('PHYSICS_HIGH-0714','cnp_h143','实验：利用传感器制作简单的自动控制装置的掌握路径：1. 能画出光控或温控自动控制装置的基本电路；2. 知道电磁继电器用弱电控制强电；3. 会通过调节电阻调整触发的阈值','method','physics_high'),
-('PHYSICS_HIGH-0715','cnp_h143','实验：利用传感器制作简单的自动控制装置的易错点自检：对照掌握标准逐条核对——能画出光控或温控自动控制装置的基本电路；知道电磁继电器用弱电控制强电；会通过调节电阻调整触发的阈值。任一条不成立，先回到定义与前置知识，再做题。','pitfall','physics_high'),
+('PHYSICS_HIGH-0715','cnp_h143','实验：利用传感器制作简单的自动控制装置的易错点自检：对照掌握标准逐条核对——能画出光控或温控自动控制装置的基本电路；知道电磁继电器用弱电控制强电；会通过调节电阻调整触发的阈值。任一条不成立，先回到定义与前置知识，再做题。','pitfall','physics_high');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('PHYSICS_HIGH-0716','cnp_h144','分子动理论的基本内容：分子动理论的基本内容：物质由大量分子组成，分子直径的数量级约为 10⁻¹⁰ m；阿伏伽德罗常数 N_A = 6.02×10²³ mol⁻¹；分子在永不停息地做无规则运动；分子间同时存在引力和斥力，在 r0 处二力相等。','definition','physics_high'),
 ('PHYSICS_HIGH-0717','cnp_h144','分子动理论的基本内容的掌握标准：知道分子大小的数量级和阿伏伽德罗常数；会用摩尔质量、N_A 计算分子数和分子体积；能说明分子力随分子间距离变化的规律','criteria','physics_high'),
 ('PHYSICS_HIGH-0718','cnp_h144','分子动理论的基本内容属于物质模块，位于「选必三 第一章 分子动理论 1.1」，是本知识链的入门起点。','context','physics_high'),
@@ -45695,8 +46025,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('PHYSICS_HIGH-0937','cnp_h013','「静摩擦力」典型题（standard）：重 40 N 的木块放在水平桌面上，最大静摩擦力为 12 N，木块与桌面间的动摩擦因数为 0.25。现用 15 N 的水平力推静止的木块，木块受到的摩擦力大小是多少 N？（只填数值） 参考答案：10。解析：15 N 大于最大静摩擦力 12 N，木块被推动，受到的是滑动摩擦力：f = μN = 0.25 × 40 = 10 N。不能认为摩擦力等于推力 15 N。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('PHYSICS_HIGH-0938','cnp_h013','「静摩擦力」典型题（standard）：手握住重 5 N 的瓶子，使瓶子竖直悬空静止。手握得更紧一些，瓶子仍静止，此时瓶子受到的静摩擦力怎样变化？ 参考答案：A。解析：瓶子静止，竖直方向静摩擦力与重力平衡，大小始终等于 5 N。握得更紧只会使最大静摩擦力增大，不会改变此时的静摩擦力大小。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('PHYSICS_HIGH-0939','cnp_h013','「静摩擦力」课标要求（运动和相互作用）：认识重力、弹力与摩擦力。通过实验，了解胡克定律。知道滑动摩擦和静摩擦现象，能用动摩擦因数计算滑动摩擦力的大小。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
-('PHYSICS_HIGH-0940','cnp_h014','「滑动摩擦力」典型题（basic）：质量为 5 kg 的木箱在水平地面上滑动，木箱与地面间的动摩擦因数为 0.2，g 取 10 m/s²，木箱受到的滑动摩擦力是多少 N？（只填数值） 参考答案：10。解析：水平面上 N = mg = 50 N，f = μN = 0.2 × 50 = 10 N。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('PHYSICS_HIGH-0940','cnp_h014','「滑动摩擦力」典型题（basic）：质量为 5 kg 的木箱在水平地面上滑动，木箱与地面间的动摩擦因数为 0.2，g 取 10 m/s²，木箱受到的滑动摩擦力是多少 N？（只填数值） 参考答案：10。解析：水平面上 N = mg = 50 N，f = μN = 0.2 × 50 = 10 N。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('PHYSICS_HIGH-0941','cnp_h014','「滑动摩擦力」典型题（standard）：质量为 22 kg 的物体在水平地面上，受与水平方向成 37° 斜向上的 100 N 拉力作用做匀速直线运动，g 取 10 m/s²，sin37° = 0.6，cos37° = 0.8。物体与地面间的动摩擦因数是多少？（只填数值） 参考答案：0.5。解析：竖直方向 N = mg - F sin37° = 220 - 60 = 160 N；水平方向 f = F cos37° = 80 N；μ = f/N = 80/160 = 0.5。若误用 N = mg = 220 N，会得到 μ ≈ 0.36。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('PHYSICS_HIGH-0942','cnp_h014','「滑动摩擦力」典型题（standard）：把物体轻放在以恒定速度向右运动的水平传送带上，刚放上去的瞬间物体相对传送带滑动，此时物体受到的摩擦力是哪一个？ 参考答案：B。解析：物体相对传送带向左滑动，所以滑动摩擦力方向向右，与物体将要运动的方向相同，使物体加速。滑动摩擦力方向与“相对运动”方向相反，不一定与运动方向相反；此时有相对滑动，不是静摩擦力。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('PHYSICS_HIGH-0943','cnp_h014','「滑动摩擦力」课标要求（运动和相互作用）：认识重力、弹力与摩擦力。通过实验，了解胡克定律。知道滑动摩擦和静摩擦现象，能用动摩擦因数计算滑动摩擦力的大小。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
@@ -45971,7 +46300,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('PHYSICS_HIGH-1212','cnp_h077','「家庭电路与安全用电」课标要求（能量）：能分析和解决家庭电路中的简单问题，能将安全用电和节约用电的知识应用于生活实际。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('PHYSICS_HIGH-1213','cnp_h078','「电动势」典型题（basic）：关于电源的电动势，下列说法正确的是哪一个？ 参考答案：D。解析：电动势由电源本身决定，是非静电力移送单位正电荷做的功；只有开路时路端电压才等于电动势。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('PHYSICS_HIGH-1214','cnp_h078','「电动势」典型题（standard）：一节干电池的电动势为 1.5 V，这表示什么？ 参考答案：A。解析：E = W/q，表示移送 1 C 电荷时转化的电能为 1.5 J，与时间无关；接入电路后有内阻压降，路端电压小于 1.5 V，外电路消耗的电能还要比 1.5 J 少。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('PHYSICS_HIGH-1215','cnp_h078','「电动势」典型题（standard）：电动势为 12 V 的蓄电池向外供电，通过的电流恒为 5 A，持续 2 min，电池内非静电力共做功多少 J？（只填数值） 参考答案：7200。解析：q = It = 5 × 120 = 600 C，W = Eq = 12 × 600 = 7200 J。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('PHYSICS_HIGH-1215','cnp_h078','「电动势」典型题（standard）：电动势为 12 V 的蓄电池向外供电，通过的电流恒为 5 A，持续 2 min，电池内非静电力共做功多少 J？（只填数值） 参考答案：7200。解析：q = It = 5 × 120 = 600 C，W = Eq = 12 × 600 = 7200 J。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('PHYSICS_HIGH-1216','cnp_h078','「电动势」课标要求（能量）：理解闭合电路欧姆定律。会测量电源的电动势和内阻。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('PHYSICS_HIGH-1217','cnp_h079','「闭合电路的欧姆定律」典型题（basic）：电源电动势 E = 6 V，内阻 r = 1 Ω，外电路只有一个 R = 5 Ω 的电阻，电路中的电流是多少 A？（只填数值） 参考答案：1。解析：I = E/(R + r) = 6/(5 + 1) = 1 A。若忘记加内阻，会得到 1.2 A。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('PHYSICS_HIGH-1218','cnp_h079','「闭合电路的欧姆定律」典型题（standard）：电池未接入电路时两端电压为 3 V。接入 5.5 Ω 的电阻后，路端电压变为 2.75 V，电池的内阻是多少 Ω？（只填数值） 参考答案：0.5。解析：E = 3 V；I = U/R = 2.75/5.5 = 0.5 A；内电压 = 3 − 2.75 = 0.25 V；r = 0.25/0.5 = 0.5 Ω。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -46196,8 +46526,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('PHYSICS_HIGH-1437','cnp_h130','「互感和自感」典型题（standard）：两个完全相同的灯泡 A、B：A 与线圈 L 串联，B 与定值电阻 R 串联，两支路并联后接到电源。L 的直流电阻与 R 相等。闭合开关的瞬间及稳定后，下列说法正确的是哪一个？ 参考答案：B。解析：闭合瞬间 L 产生自感电动势阻碍电流增大，A 支路电流逐渐增大；B 支路只有电阻，电流立即达到稳定值。稳定后自感消失，L 只相当于电阻，与 R 相等，两灯一样亮。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('PHYSICS_HIGH-1438','cnp_h130','「互感和自感」典型题（standard）：一个自感系数为 2 H 的线圈，通过的电流在 0.01 s 内由 0.5 A 均匀减小到 0，线圈中自感电动势的大小是多少 V？（只填数值） 参考答案：100。解析：E = LΔI/Δt = 2 × 0.5 ÷ 0.01 = 100 V。自感电动势的大小与电流变化的快慢成正比，而不是与电流大小成正比。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('PHYSICS_HIGH-1439','cnp_h130','「互感和自感」课标要求（运动和相互作用）：通过实验，了解自感现象和涡流现象。能举例说明自感现象和涡流现象在生产生活中的应用。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
-('PHYSICS_HIGH-1440','cnp_h131','「交变电流的产生」典型题（basic）：矩形线圈在匀强磁场中绕垂直于磁场的轴匀速转动。线圈转到中性面位置（线圈平面与磁场垂直）时，下列说法正确的是哪一个？ 参考答案：D。解析：中性面处线圈平面与磁场垂直，磁通量最大，但此时线圈边的速度与磁感线平行，不切割磁感线，Φ 的变化率为零，e = 0；线圈每经过一次中性面，电流方向改变一次。磁通量最大处恰是电动势为零处，二者不要混为一谈。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('PHYSICS_HIGH-1440','cnp_h131','「交变电流的产生」典型题（basic）：矩形线圈在匀强磁场中绕垂直于磁场的轴匀速转动。线圈转到中性面位置（线圈平面与磁场垂直）时，下列说法正确的是哪一个？ 参考答案：D。解析：中性面处线圈平面与磁场垂直，磁通量最大，但此时线圈边的速度与磁感线平行，不切割磁感线，Φ 的变化率为零，e = 0；线圈每经过一次中性面，电流方向改变一次。磁通量最大处恰是电动势为零处，二者不要混为一谈。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('PHYSICS_HIGH-1441','cnp_h131','「交变电流的产生」典型题（standard）：一个 N = 50 匝的矩形线圈，面积 S = 0.01 m²，在 B = 0.4 T 的匀强磁场中绕垂直于磁场的轴以 ω = 100 rad/s 匀速转动。求感应电动势的峰值 Em（单位 V，只填数值）。 参考答案：20。解析：Em = NBSω = 50 × 0.4 × 0.01 × 100 = 20 V。漏掉匝数 N 会得到 0.4 V。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('PHYSICS_HIGH-1442','cnp_h131','「交变电流的产生」典型题（advanced）：其他条件不变，仅把矩形线圈在匀强磁场中的转速增大为原来的 2 倍，则产生的正弦交变电动势的峰值 Em 和周期 T 的变化是哪一个？ 参考答案：A。解析：Em = NBSω，ω = 2πn，转速加倍则 ω 加倍，Em 加倍；周期 T = 2π/ω，变为原来的一半。Em 与 ω 成正比，不是平方关系。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('PHYSICS_HIGH-1443','cnp_h131','「交变电流的产生」课标要求（运动和相互作用）：通过实验，认识交变电流。能用公式和图像描述正弦交变电流。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
@@ -46472,7 +46801,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('PHYSICS_JUNIOR-0061','cnp_013','升华和凝华：知道升华和凝华，升华吸热、凝华放热；能用六种物态变化解释雪、霜、雾、露和水循环等现象。','definition','physics_junior'),
 ('PHYSICS_JUNIOR-0062','cnp_013','升华和凝华的掌握标准：能区分升华与凝华；能判断霜、雾、露、雪等现象对应的物态变化；能说出六种物态变化的吸放热','criteria','physics_junior'),
 ('PHYSICS_JUNIOR-0063','cnp_013','升华和凝华属于物质模块，位于「八上 第三章 物态变化 3.4」。学习前建议先掌握：熔化和凝固、汽化和液化；再进入升华和凝华的典型题型。','context','physics_junior'),
-('PHYSICS_JUNIOR-0064','cnp_013','升华和凝华的掌握路径：1. 能区分升华与凝华；2. 能判断霜、雾、露、雪等现象对应的物态变化；3. 能说出六种物态变化的吸放热','method','physics_junior'),
+('PHYSICS_JUNIOR-0064','cnp_013','升华和凝华的掌握路径：1. 能区分升华与凝华；2. 能判断霜、雾、露、雪等现象对应的物态变化；3. 能说出六种物态变化的吸放热','method','physics_junior');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('PHYSICS_JUNIOR-0065','cnp_013','升华和凝华的易错点自检：对照掌握标准逐条核对——能区分升华与凝华；能判断霜、雾、露、雪等现象对应的物态变化；能说出六种物态变化的吸放热。任一条不成立，先回到定义与前置知识，再做题。','pitfall','physics_junior'),
 ('PHYSICS_JUNIOR-0066','cnp_014','跨学科实践：探索厨房中的物态变化问题：在厨房情境中观察和解释蒸、煮、冷冻、解冻等过程中的物态变化，提出节能、安全的改进办法。','definition','physics_junior'),
 ('PHYSICS_JUNIOR-0067','cnp_014','跨学科实践：探索厨房中的物态变化问题的掌握标准：能用物态变化解释厨房中的常见现象；能提出与物态变化有关的安全或节能建议','criteria','physics_junior'),
@@ -46697,8 +47027,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('PHYSICS_JUNIOR-0286','cnp_058','热机的效率：知道燃料的热值，会用 Q放 = mq 计算；知道热机效率是用来做有用功的能量与燃料完全燃烧放出能量之比，了解提高热机效率的途径。','definition','physics_junior'),
 ('PHYSICS_JUNIOR-0287','cnp_058','热机的效率的掌握标准：会用 Q = mq 计算燃料放出的热量；知道热值是燃料的特性；会计算热机效率','criteria','physics_junior'),
 ('PHYSICS_JUNIOR-0288','cnp_058','热机的效率属于能量模块，位于「九全 第十四章 内能的利用 14.3」。学习前建议先掌握：热机、热量 比热容；再进入热机的效率的典型题型。','context','physics_junior'),
-('PHYSICS_JUNIOR-0289','cnp_058','热机的效率的掌握路径：1. 会用 Q = mq 计算燃料放出的热量；2. 知道热值是燃料的特性；3. 会计算热机效率','method','physics_junior');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('PHYSICS_JUNIOR-0289','cnp_058','热机的效率的掌握路径：1. 会用 Q = mq 计算燃料放出的热量；2. 知道热值是燃料的特性；3. 会计算热机效率','method','physics_junior'),
 ('PHYSICS_JUNIOR-0290','cnp_058','热机的效率的易错点自检：对照掌握标准逐条核对——会用 Q = mq 计算燃料放出的热量；知道热值是燃料的特性；会计算热机效率。任一条不成立，先回到定义与前置知识，再做题。','pitfall','physics_junior'),
 ('PHYSICS_JUNIOR-0291','cnp_059','跨学科实践：制作简易热机模型：利用内能做功的原理设计并制作简易热机模型（如蒸汽小船、热气流风车），分析其中的能量转化和提高效率的方法。','definition','physics_junior'),
 ('PHYSICS_JUNIOR-0292','cnp_059','跨学科实践：制作简易热机模型的掌握标准：能说出简易热机模型中的能量转化；能提出提高模型效率的改进办法','criteria','physics_junior'),
@@ -46973,7 +47302,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('PHYSICS_JUNIOR-0561','cnp_022','「凸透镜成像的规律」课标要求（实验探究）：探究凸透镜成像的规律。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('PHYSICS_JUNIOR-0562','cnp_023','「眼睛和眼镜」典型题（basic）：近视眼应该配戴什么透镜矫正？ 参考答案：D。解析：近视眼晶状体太厚、折光能力太强，像成在视网膜前方，用发散的凹透镜矫正。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('PHYSICS_JUNIOR-0563','cnp_023','「眼睛和眼镜」典型题（standard）：远视眼看近处物体时，像成在什么位置？ 参考答案：C。解析：远视眼晶状体折光能力太弱，近处物体的像成在视网膜后方，用凸透镜矫正。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('PHYSICS_JUNIOR-0564','cnp_023','「眼睛和眼镜」典型题（standard）：长时间近距离看手机，容易使晶状体怎样变化而形成近视？ 参考答案：A。解析：长时间看近处，睫状体疲劳，晶状体变厚、折光能力变强，远处物体的像成在视网膜前。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('PHYSICS_JUNIOR-0564','cnp_023','「眼睛和眼镜」典型题（standard）：长时间近距离看手机，容易使晶状体怎样变化而形成近视？ 参考答案：A。解析：长时间看近处，睫状体疲劳，晶状体变厚、折光能力变强，远处物体的像成在视网膜前。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('PHYSICS_JUNIOR-0565','cnp_023','「眼睛和眼镜」课标要求（运动和相互作用）：了解凸透镜对光的会聚作用和凹透镜对光的发散作用。探究并了解凸透镜成像的规律。了解凸透镜成像规律的应用。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('PHYSICS_JUNIOR-0566','cnp_023','「眼睛和眼镜」课标要求（跨学科实践）：能运用所学知识指导和规范个人行为，践行低碳生活，具有节能环保意识。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('PHYSICS_JUNIOR-0567','cnp_024','「跨学科实践：制作望远镜」典型题（basic）：由两个凸透镜组成的望远镜，靠近眼睛的透镜叫什么？ 参考答案：B。解析：靠近眼睛的是目镜，靠近被观察物体的是物镜。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -47198,8 +47528,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('PHYSICS_JUNIOR-0786','cnp_070','「电流与电压、电阻的关系」课标要求（能量）：知道电压、电流和电阻。探究电流与电压、电阻的关系，理解欧姆定律。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('PHYSICS_JUNIOR-0787','cnp_070','「电流与电压、电阻的关系」课标要求（实验探究）：探究电流与电压、电阻的关系。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('PHYSICS_JUNIOR-0788','cnp_071','「欧姆定律」典型题（basic）：一个 10 Ω 的电阻两端电压为 3 V，通过它的电流是多少 A？（只填数值） 参考答案：0.3。解析：I = U/R = 3 ÷ 10 = 0.3 A。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('PHYSICS_JUNIOR-0789','cnp_071','「欧姆定律」典型题（standard）：关于 R = U/I，下列说法正确的是哪一个？ 参考答案：D。解析：R = U/I 只是计算电阻的方法，电阻由材料、长度、横截面积和温度决定。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('PHYSICS_JUNIOR-0789','cnp_071','「欧姆定律」典型题（standard）：关于 R = U/I，下列说法正确的是哪一个？ 参考答案：D。解析：R = U/I 只是计算电阻的方法，电阻由材料、长度、横截面积和温度决定。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('PHYSICS_JUNIOR-0790','cnp_071','「欧姆定律」典型题（standard）：某导体两端加 4 V 电压时电流为 0.2 A，当它两端电压为 0 时，它的电阻是多少？ 参考答案：C。解析：R = 4 ÷ 0.2 = 20 Ω；电阻与电压无关，电压为 0 时仍为 20 Ω。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('PHYSICS_JUNIOR-0791','cnp_071','「欧姆定律」课标要求（能量）：知道电压、电流和电阻。探究电流与电压、电阻的关系，理解欧姆定律。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('PHYSICS_JUNIOR-0792','cnp_072','「电阻的测量」典型题（basic）：伏安法测电阻的原理是什么？ 参考答案：A。解析：用电压表测 U、电流表测 I，由 R = U/I 求电阻。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -47474,7 +47803,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('POLITICS_HIGH-0171','cnz_h035','巩固和发展实体经济：实体经济是国民经济的根基，农业、制造业以及与之配套的生产活动是创造物质财富的主要领域。巩固和发展实体经济，就是让资金、人才和技术更多流向这些领域，防止经济脱实向虚。虚拟经济可以服务实体经济，但不能喧宾夺主，代替实体经济成为发展的着力点。','definition','politics_high'),
 ('POLITICS_HIGH-0172','cnz_h035','巩固和发展实体经济的掌握标准：能说明实体经济是国民经济的根基。；能说明巩固实体经济是为了防止脱实向虚，虚拟经济应当服务实体经济。','criteria','politics_high'),
 ('POLITICS_HIGH-0173','cnz_h035','巩固和发展实体经济属于经济与社会模块，位于「必修二 第三课 我国的经济发展」。学习前建议先掌握：新发展理念、供给侧结构性改革；再进入巩固和发展实体经济的典型题型。','context','politics_high'),
-('POLITICS_HIGH-0174','cnz_h035','巩固和发展实体经济的掌握路径：1. 能说明实体经济是国民经济的根基。；2. 能说明巩固实体经济是为了防止脱实向虚，虚拟经济应当服务实体经济。','method','politics_high'),
+('POLITICS_HIGH-0174','cnz_h035','巩固和发展实体经济的掌握路径：1. 能说明实体经济是国民经济的根基。；2. 能说明巩固实体经济是为了防止脱实向虚，虚拟经济应当服务实体经济。','method','politics_high');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('POLITICS_HIGH-0175','cnz_h035','巩固和发展实体经济的易错点自检：对照掌握标准逐条核对——能说明实体经济是国民经济的根基。；能说明巩固实体经济是为了防止脱实向虚，虚拟经济应当服务实体经济。。任一条不成立，先回到定义与前置知识，再做题。','pitfall','politics_high'),
 ('POLITICS_HIGH-0176','cnz_h036','推动高质量发展：高质量发展，是能够更好满足人民日益增长的美好生活需要的发展，也是体现新发展理念的发展。它要求质量第一、效益优先，把主要依靠规模扩张转向依靠创新、结构优化和效率提升。高质量发展不是不要合理的速度，而是不把速度本身当成唯一目标。','definition','politics_high'),
 ('POLITICS_HIGH-0177','cnz_h036','推动高质量发展的掌握标准：能说明高质量发展是体现新发展理念、更好满足人民需要的发展。；能说明它要求质量第一、效益优先，速度不是唯一目标。','criteria','politics_high'),
@@ -47699,8 +48029,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('POLITICS_HIGH-0396','cnz_h080','世界的物质统一性：世界的真正统一性在于它的物质性，而不是统一于某种精神或某一种具体的物质形态，因此不存在超自然的精神主宰。物质是不依赖于人的意识、并能为人的意识所反映的客观实在。规律是事物本身固有的本质联系，人可以认识和利用规律，但不能创造或消灭规律。','definition','politics_high'),
 ('POLITICS_HIGH-0397','cnz_h080','世界的物质统一性的掌握标准：能说明世界统一于物质，物质是可被意识反映的客观实在；能说明规律客观，人可以认识利用但不能创造或消灭规律','criteria','politics_high'),
 ('POLITICS_HIGH-0398','cnz_h080','世界的物质统一性属于哲学与文化模块，位于「必修四 第二课 探究世界的本质」。学习前建议先掌握：哲学的基本问题、马克思主义哲学；再进入世界的物质统一性的典型题型。','context','politics_high'),
-('POLITICS_HIGH-0399','cnz_h080','世界的物质统一性的掌握路径：1. 能说明世界统一于物质，物质是可被意识反映的客观实在；2. 能说明规律客观，人可以认识利用但不能创造或消灭规律','method','politics_high');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('POLITICS_HIGH-0399','cnz_h080','世界的物质统一性的掌握路径：1. 能说明世界统一于物质，物质是可被意识反映的客观实在；2. 能说明规律客观，人可以认识利用但不能创造或消灭规律','method','politics_high'),
 ('POLITICS_HIGH-0400','cnz_h080','世界的物质统一性的易错点自检：对照掌握标准逐条核对——能说明世界统一于物质，物质是可被意识反映的客观实在；能说明规律客观，人可以认识利用但不能创造或消灭规律。任一条不成立，先回到定义与前置知识，再做题。','pitfall','politics_high'),
 ('POLITICS_HIGH-0401','cnz_h081','一切从实际出发：一切从实际出发、实事求是，是指从客观存在的事物出发，找出其中固有的规律，作为行动的向导。它要求先调查实际情况，使主观认识符合客观实际，而不是从愿望、本本或外地的现成经验出发。客观情况变化以后，原来的判断和做法也要随之调整。','definition','politics_high'),
 ('POLITICS_HIGH-0402','cnz_h081','一切从实际出发的掌握标准：能说明一切从实际出发就是按客观实际及其规律办事；能把从实际出发和从主观愿望或现成本本出发区分开','criteria','politics_high'),
@@ -47975,7 +48304,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('POLITICS_HIGH-0671','cnz_h135','人民调解与行政调解：人民调解是人民调解委员会主持的群众自治性活动，用来化解平等主体之间的民间纠纷。调解协议主要靠当事人自愿履行，不具有当然的强制执行力。行政调解由行政机关主持，同样以当事人自愿为基础。调解的特点是自愿、方式灵活、不收费或成本低。调解不是判决，调解不成的，还可以依法选择其他途径。','definition','politics_high'),
 ('POLITICS_HIGH-0672','cnz_h135','人民调解与行政调解的掌握标准：能区分人民调解的群众自治性和由行政机关主持的行政调解。；能说明调解坚持自愿、方式灵活、不收费或成本低，人民调解协议没有当然的强制执行力。','criteria','politics_high'),
 ('POLITICS_HIGH-0673','cnz_h135','人民调解与行政调解属于法律与生活模块，位于「选必二 第九课 纠纷的多元解决方式」。学习前建议先掌握：民法的基本原则、公平竞争与依法经营；再进入人民调解与行政调解的典型题型。','context','politics_high'),
-('POLITICS_HIGH-0674','cnz_h135','人民调解与行政调解的掌握路径：1. 能区分人民调解的群众自治性和由行政机关主持的行政调解。；2. 能说明调解坚持自愿、方式灵活、不收费或成本低，人民调解协议没有当然的强制执行力。','method','politics_high'),
+('POLITICS_HIGH-0674','cnz_h135','人民调解与行政调解的掌握路径：1. 能区分人民调解的群众自治性和由行政机关主持的行政调解。；2. 能说明调解坚持自愿、方式灵活、不收费或成本低，人民调解协议没有当然的强制执行力。','method','politics_high');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('POLITICS_HIGH-0675','cnz_h135','人民调解与行政调解的易错点自检：对照掌握标准逐条核对——能区分人民调解的群众自治性和由行政机关主持的行政调解。；能说明调解坚持自愿、方式灵活、不收费或成本低，人民调解协议没有当然的强制执行力。。任一条不成立，先回到定义与前置知识，再做题。','pitfall','politics_high'),
 ('POLITICS_HIGH-0676','cnz_h136','仲裁：仲裁分为劳动人事争议仲裁和民商事经济仲裁，两类规则不能混用。民商事经济仲裁常用于解决合同等财产权益纠纷；有有效仲裁协议的，实行或裁或审、一裁终局，一般不再就同一纠纷起诉，裁决作出后也不得就同一纠纷再次仲裁或起诉。劳动人事争议仲裁用于解决劳动争议，是提起诉讼前的通常途径，不是一裁终局。','definition','politics_high'),
 ('POLITICS_HIGH-0677','cnz_h136','仲裁的掌握标准：能区分劳动人事争议仲裁和民商事经济仲裁各自解决的争议。；能说明或裁或审、一裁终局主要适用于民商事仲裁，劳动仲裁不是一裁终局。','criteria','politics_high'),
@@ -48200,8 +48530,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('POLITICS_HIGH-0896','cnz_h033','「新发展理念」典型题（challenge）：一地只强调做大总量，忽视差距、资源消耗和成果共享。这为什么不符合新发展理念？ 参考答案：B。解析：新发展理念用创新、协调、绿色、开放、共享共同回答怎样实现以人民为中心的发展。只做大总量，等于拆散了这个整体。五条之间也不是互相取消的关系。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('POLITICS_HIGH-0897','cnz_h033','「新发展理念」课标要求（经济与社会）：阐释以人民为中心的发展思想和创新、协调、绿色、开放、共享的新发展理念，解释经济发展方式的转变和供给侧结构性改革，评析经济发展中践行社会责任的实例。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('POLITICS_HIGH-0898','cnz_h034','「供给侧结构性改革」典型题（basic）：供给侧结构性改革的着眼点是？ 参考答案：D。解析：改革从供给质量入手，让供给结构适应需求。只刺激需求、压缩一切生产或取消价格，都不是这一改革的着眼点。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('POLITICS_HIGH-0899','cnz_h034','「供给侧结构性改革」典型题（standard）：某种产品大量积压，同时适用的优质产品又供给不足。更符合这一改革的做法是？ 参考答案：B。解析：积压说明有无效供给，优质产品不足说明有效供给不够，应当调整结构。继续增产低端产品、只压需求或关掉有效生产者，都与提高供给质量相反。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('POLITICS_HIGH-0899','cnz_h034','「供给侧结构性改革」典型题（standard）：某种产品大量积压，同时适用的优质产品又供给不足。更符合这一改革的做法是？ 参考答案：B。解析：积压说明有无效供给，优质产品不足说明有效供给不够，应当调整结构。继续增产低端产品、只压需求或关掉有效生产者，都与提高供给质量相反。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('POLITICS_HIGH-0900','cnz_h034','「供给侧结构性改革」典型题（challenge）：为什么说这一改革不是简单地刺激需求，也不是不要需求？ 参考答案：C。解析：需求仍然是供给要适应的对象，但单靠刺激需求解决不了供给错位。改革是贯彻新发展理念的举措，要区别无效供给和有效供给，不是平均削减。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('POLITICS_HIGH-0901','cnz_h034','「供给侧结构性改革」课标要求（经济与社会）：阐释以人民为中心的发展思想和创新、协调、绿色、开放、共享的新发展理念，解释经济发展方式的转变和供给侧结构性改革，评析经济发展中践行社会责任的实例。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('POLITICS_HIGH-0902','cnz_h035','「巩固和发展实体经济」典型题（basic）：国民经济的根基是？ 参考答案：A。解析：实体经济创造物质财富，是国民经济的根基。脱离生产的炒作和投机不能代替农业、制造业等实体部门。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -48476,7 +48805,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('POLITICS_HIGH-1171','cnz_h102','「发展中国特色社会主义文化」典型题（standard）：文化自信对发展中国特色社会主义文化有什么意义？ 参考答案：B。解析：发展中国特色社会主义文化，以文化自信为精神状态。自信不能代替发展本身，也不指向外来文化的全部内容，发展不能没有这种精神状态。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('POLITICS_HIGH-1172','cnz_h102','「发展中国特色社会主义文化」典型题（challenge）：辨识文化现象时，只看是否新奇，不问是否符合社会主义先进文化的方向。问题在哪里？ 参考答案：C。解析：发展中国特色社会主义文化，要在马克思主义指导下辨识文化现象。只看新奇，就失去了导向。这不能推出可以放弃领导权，也不能否定继承革命文化；百花齐放也不是不加辨别。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('POLITICS_HIGH-1173','cnz_h102','「发展中国特色社会主义文化」课标要求（哲学与文化）：辨识各种文化现象，领悟优秀文化作品的影响力和感召力；展示中国特色社会主义文化自信。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
-('POLITICS_HIGH-1174','cnz_h103','「文化创新」典型题（basic）：文化创新的源泉和动力是什么？ 参考答案：A。解析：社会实践是文化创新的源泉和动力。奇想、原样抄录和全盘照搬都没有立足实践，也不是创新。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('POLITICS_HIGH-1174','cnz_h103','「文化创新」典型题（basic）：文化创新的源泉和动力是什么？ 参考答案：A。解析：社会实践是文化创新的源泉和动力。奇想、原样抄录和全盘照搬都没有立足实践，也不是创新。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('POLITICS_HIGH-1175','cnz_h103','「文化创新」典型题（standard）：为什么面向世界、博采众长的同时，还要保持民族特色？ 参考答案：C。解析：面向世界是吸收有益成果，主体仍是本民族文化，所以要保持特色。特色不是拒绝借鉴；博采众长不是照搬；创新也不能只要传统、不面向世界。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('POLITICS_HIGH-1176','cnz_h103','「文化创新」典型题（challenge）：创造性转化的道理已经清楚，却没有体现在当代的文化产品和文化生活里。这表明什么？ 参考答案：D。解析：文化创新要把创造性转化落实到当代文化产品和文化生活中。停留在道理上，创新就还没有完成。这不表示可以不要新产品，也不表示源泉是书本，面向世界也不能代替继承传统。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('POLITICS_HIGH-1177','cnz_h103','「文化创新」课标要求（哲学与文化）：辨识各种文化现象，领悟优秀文化作品的影响力和感召力；展示中国特色社会主义文化自信。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
@@ -48705,8 +49035,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('PROGRAMMING-0020','PROGRAMMING-BASE-004','【考核要点】运算符与表达式：能写出表达式的求值顺序。；能利用短路求值避免空指针。；能区分 = 与 ==。','criteria','programming'),
 ('PROGRAMMING-0021','PROGRAMMING-BASE-004','【解题步骤】运算符与表达式：第1步 能写出表达式的求值顺序。；第2步 能利用短路求值避免空指针。；第3步 能区分 = 与 ==。','method','programming'),
 ('PROGRAMMING-0022','PROGRAMMING-BASE-004','【例题】表达式 7/2 与 7%2 的结果分别是什么？
-【参考答案】3 和 1（整数除法截断）。','example','programming');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+【参考答案】3 和 1（整数除法截断）。','example','programming'),
 ('PROGRAMMING-0023','PROGRAMMING-BASE-004','【易错根因】运算符与表达式：常见错误是在 if 条件里把 == 写成 =，导致赋值后恒为真。','pitfall','programming'),
 ('PROGRAMMING-0024','PROGRAMMING-BASE-004','【知识定位】运算符与表达式属于「程序基础」模块，学习前应先掌握：基本数据类型与取值范围。','context','programming'),
 ('PROGRAMMING-0025','PROGRAMMING-BASE-005','【定义】输入输出与格式化：printf 用格式符 %d %f %s %c %p 控制输出，scanf 需传地址且返回值是成功读入的项数；缓冲区残留的换行符常导致读字符异常。','definition','programming'),
@@ -49015,7 +49344,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('SCIENCE_PRIMARY-0064','cns_p014','做个「时间胶囊」的掌握路径：1. 能说出生物的主要特征或生命活动；2. 能把特征和生活环境、功能联系起来','method','science_primary'),
 ('SCIENCE_PRIMARY-0065','cns_p014','做个「时间胶囊」的易错点自检：对照掌握标准逐条核对——能说出生物的主要特征或生命活动；能把特征和生活环境、功能联系起来。任一条不成立，先回到定义与前置知识，再做题。','pitfall','science_primary'),
 ('SCIENCE_PRIMARY-0066','cns_p015','保护我们的感官：知道感官的重要，学会保护眼睛、耳朵等感官。官方目录无同名独立课，作为单元内概念保留。','definition','science_primary'),
-('SCIENCE_PRIMARY-0067','cns_p015','保护我们的感官的掌握标准：能说出生物的主要特征或生命活动；能把特征和生活环境、功能联系起来','criteria','science_primary'),
+('SCIENCE_PRIMARY-0067','cns_p015','保护我们的感官的掌握标准：能说出生物的主要特征或生命活动；能把特征和生活环境、功能联系起来','criteria','science_primary');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('SCIENCE_PRIMARY-0068','cns_p015','保护我们的感官属于生命科学模块，位于「一年级上册 第2单元 我们自己」。学习前建议先掌握：通过感官来发现；再进入保护我们的感官的典型题型。','context','science_primary'),
 ('SCIENCE_PRIMARY-0069','cns_p015','保护我们的感官的掌握路径：1. 能说出生物的主要特征或生命活动；2. 能把特征和生活环境、功能联系起来','method','science_primary'),
 ('SCIENCE_PRIMARY-0070','cns_p015','保护我们的感官的易错点自检：对照掌握标准逐条核对——能说出生物的主要特征或生命活动；能把特征和生活环境、功能联系起来。任一条不成立，先回到定义与前置知识，再做题。','pitfall','science_primary'),
@@ -49240,8 +49570,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('SCIENCE_PRIMARY-0289','cns_p064','测量降水量的掌握路径：1. 能描述地球或天体的基本特征和变化；2. 能用模型或观测记录解释简单现象','method','science_primary'),
 ('SCIENCE_PRIMARY-0290','cns_p064','测量降水量的易错点自检：对照掌握标准逐条核对——能描述地球或天体的基本特征和变化；能用模型或观测记录解释简单现象。任一条不成立，先回到定义与前置知识，再做题。','pitfall','science_primary'),
 ('SCIENCE_PRIMARY-0291','cns_p065','观测风：用风向标测风向，根据现象判断风力大小。','definition','science_primary'),
-('SCIENCE_PRIMARY-0292','cns_p065','观测风的掌握标准：能描述地球或天体的基本特征和变化；能用模型或观测记录解释简单现象','criteria','science_primary');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('SCIENCE_PRIMARY-0292','cns_p065','观测风的掌握标准：能描述地球或天体的基本特征和变化；能用模型或观测记录解释简单现象','criteria','science_primary'),
 ('SCIENCE_PRIMARY-0293','cns_p065','观测风属于地球与宇宙科学模块，位于「三年级上册 第1单元 天气」。学习前建议先掌握：测量降水量、我们周围的空气；再进入观测风的典型题型。','context','science_primary'),
 ('SCIENCE_PRIMARY-0294','cns_p065','观测风的掌握路径：1. 能描述地球或天体的基本特征和变化；2. 能用模型或观测记录解释简单现象','method','science_primary'),
 ('SCIENCE_PRIMARY-0295','cns_p065','观测风的易错点自检：对照掌握标准逐条核对——能描述地球或天体的基本特征和变化；能用模型或观测记录解释简单现象。任一条不成立，先回到定义与前置知识，再做题。','pitfall','science_primary'),
@@ -49516,7 +49845,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('SCIENCE_PRIMARY-0564','cns_p109','呼吸的变化的掌握路径：1. 能说出生物的主要特征或生命活动；2. 能把特征和生活环境、功能联系起来','method','science_primary'),
 ('SCIENCE_PRIMARY-0565','cns_p109','呼吸的变化的易错点自检：对照掌握标准逐条核对——能说出生物的主要特征或生命活动；能把特征和生活环境、功能联系起来。任一条不成立，先回到定义与前置知识，再做题。','pitfall','science_primary'),
 ('SCIENCE_PRIMARY-0566','cns_p225','测量肺活量：知道肺活量是什么，并会记录测量结果。','definition','science_primary'),
-('SCIENCE_PRIMARY-0567','cns_p225','测量肺活量的掌握标准：能说出生物的主要特征或生命活动；能把特征和生活环境、功能联系起来','criteria','science_primary'),
+('SCIENCE_PRIMARY-0567','cns_p225','测量肺活量的掌握标准：能说出生物的主要特征或生命活动；能把特征和生活环境、功能联系起来','criteria','science_primary');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('SCIENCE_PRIMARY-0568','cns_p225','测量肺活量属于生命科学模块，位于「四年级上册 第2单元 呼吸与消化」。学习前建议先掌握：呼吸的变化；再进入测量肺活量的典型题型。','context','science_primary'),
 ('SCIENCE_PRIMARY-0569','cns_p225','测量肺活量的掌握路径：1. 能说出生物的主要特征或生命活动；2. 能把特征和生活环境、功能联系起来','method','science_primary'),
 ('SCIENCE_PRIMARY-0570','cns_p225','测量肺活量的易错点自检：对照掌握标准逐条核对——能说出生物的主要特征或生命活动；能把特征和生活环境、功能联系起来。任一条不成立，先回到定义与前置知识，再做题。','pitfall','science_primary'),
@@ -49741,8 +50071,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('SCIENCE_PRIMARY-0789','cns_p144','各种各样的工具的掌握路径：1. 能说出工具、结构或作品要解决的问题；2. 能按设计、制作、测试、改进的顺序完成任务','method','science_primary'),
 ('SCIENCE_PRIMARY-0790','cns_p144','各种各样的工具的易错点自检：对照掌握标准逐条核对——能说出工具、结构或作品要解决的问题；能按设计、制作、测试、改进的顺序完成任务。任一条不成立，先回到定义与前置知识，再做题。','pitfall','science_primary'),
 ('SCIENCE_PRIMARY-0791','cns_p145','独轮车省力的秘密：认识杠杆的支点、用力点、阻力点，知道什么时候省力。','definition','science_primary'),
-('SCIENCE_PRIMARY-0792','cns_p145','独轮车省力的秘密的掌握标准：能说出工具、结构或作品要解决的问题；能按设计、制作、测试、改进的顺序完成任务','criteria','science_primary');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('SCIENCE_PRIMARY-0792','cns_p145','独轮车省力的秘密的掌握标准：能说出工具、结构或作品要解决的问题；能按设计、制作、测试、改进的顺序完成任务','criteria','science_primary'),
 ('SCIENCE_PRIMARY-0793','cns_p145','独轮车省力的秘密属于技术与工程模块，位于「五年级上册 第2单元 工具与技术」。学习前建议先掌握：各种各样的工具；再进入独轮车省力的秘密的典型题型。','context','science_primary'),
 ('SCIENCE_PRIMARY-0794','cns_p145','独轮车省力的秘密的掌握路径：1. 能说出工具、结构或作品要解决的问题；2. 能按设计、制作、测试、改进的顺序完成任务','method','science_primary'),
 ('SCIENCE_PRIMARY-0795','cns_p145','独轮车省力的秘密的易错点自检：对照掌握标准逐条核对——能说出工具、结构或作品要解决的问题；能按设计、制作、测试、改进的顺序完成任务。任一条不成立，先回到定义与前置知识，再做题。','pitfall','science_primary'),
@@ -50017,7 +50346,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('SCIENCE_PRIMARY-1064','cns_p190','制订健康生活计划的掌握路径：1. 能说出生物的主要特征或生命活动；2. 能把特征和生活环境、功能联系起来','method','science_primary'),
 ('SCIENCE_PRIMARY-1065','cns_p190','制订健康生活计划的易错点自检：对照掌握标准逐条核对——能说出生物的主要特征或生命活动；能把特征和生活环境、功能联系起来。任一条不成立，先回到定义与前置知识，再做题。','pitfall','science_primary'),
 ('SCIENCE_PRIMARY-1066','cns_p191','怎样能看到物体：知道光源，知道物体发出或反射的光进入眼睛才能看到物体。','definition','science_primary'),
-('SCIENCE_PRIMARY-1067','cns_p191','怎样能看到物体的掌握标准：能说出物体或现象的主要特征；能用观察或实验的结果解释简单现象','criteria','science_primary'),
+('SCIENCE_PRIMARY-1067','cns_p191','怎样能看到物体的掌握标准：能说出物体或现象的主要特征；能用观察或实验的结果解释简单现象','criteria','science_primary');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('SCIENCE_PRIMARY-1068','cns_p191','怎样能看到物体属于物质科学模块，位于「六年级上册 第2单元 光」。学习前建议先掌握：制订健康生活计划；再进入怎样能看到物体的典型题型。','context','science_primary'),
 ('SCIENCE_PRIMARY-1069','cns_p191','怎样能看到物体的掌握路径：1. 能说出物体或现象的主要特征；2. 能用观察或实验的结果解释简单现象','method','science_primary'),
 ('SCIENCE_PRIMARY-1070','cns_p191','怎样能看到物体的易错点自检：对照掌握标准逐条核对——能说出物体或现象的主要特征；能用观察或实验的结果解释简单现象。任一条不成立，先回到定义与前置知识，再做题。','pitfall','science_primary'),
@@ -50242,8 +50572,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('SCIENCE_PRIMARY-1289','cns_p221','发现变化中的新物质的掌握路径：1. 能说出物体或现象的主要特征；2. 能用观察或实验的结果解释简单现象','method','science_primary'),
 ('SCIENCE_PRIMARY-1290','cns_p221','发现变化中的新物质的易错点自检：对照掌握标准逐条核对——能说出物体或现象的主要特征；能用观察或实验的结果解释简单现象。任一条不成立，先回到定义与前置知识，再做题。','pitfall','science_primary'),
 ('SCIENCE_PRIMARY-1291','cns_p258','变化中伴随的现象：认识变化中可能伴随的现象，知道发光发热不一定说明产生了新物质。','definition','science_primary'),
-('SCIENCE_PRIMARY-1292','cns_p258','变化中伴随的现象的掌握标准：能说出物体或现象的主要特征；能用观察或实验的结果解释简单现象','criteria','science_primary');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('SCIENCE_PRIMARY-1292','cns_p258','变化中伴随的现象的掌握标准：能说出物体或现象的主要特征；能用观察或实验的结果解释简单现象','criteria','science_primary'),
 ('SCIENCE_PRIMARY-1293','cns_p258','变化中伴随的现象属于物质科学模块，位于「六年级下册 第4单元 物质的变化」。学习前建议先掌握：发现变化中的新物质；再进入变化中伴随的现象的典型题型。','context','science_primary'),
 ('SCIENCE_PRIMARY-1294','cns_p258','变化中伴随的现象的掌握路径：1. 能说出物体或现象的主要特征；2. 能用观察或实验的结果解释简单现象','method','science_primary'),
 ('SCIENCE_PRIMARY-1295','cns_p258','变化中伴随的现象的易错点自检：对照掌握标准逐条核对——能说出物体或现象的主要特征；能用观察或实验的结果解释简单现象。任一条不成立，先回到定义与前置知识，再做题。','pitfall','science_primary'),
@@ -50518,7 +50847,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('SCIENCE_PRIMARY-1564','cns_p068','「水珠从哪里来」典型题（standard）：冬天，教室窗户玻璃的哪一面会出现小水珠？ 参考答案：D。解析：室内暖湿的水蒸气遇到冷玻璃凝结在内侧。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('SCIENCE_PRIMARY-1565','cns_p068','「水珠从哪里来」典型题（challenge）：清晨草叶上的露珠是怎样形成的？ 参考答案：A。解析：夜晚气温降低，水蒸气凝结成露。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('SCIENCE_PRIMARY-1566','cns_p068','「水珠从哪里来」课标要求（物质科学）：说出冰、水、水蒸气在状态和体积等方面的区别，知道三者虽然状态不同，但都是同一种物质；观察并描述水沸腾或结冰的现象；了解一般状况下，水沸腾和结冰时的温度，知道温度是影响水沸腾和结冰的重要因素；描述加热或冷却时常见物质发生的状态变化，如水结冰、冰熔化、水蒸发和水蒸气凝结；描述一定量的不同物质在一定量水中的溶解情况。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
-('SCIENCE_PRIMARY-1567','cns_p070','「水沸腾了」典型题（basic）：在通常情况下，水沸腾时的温度约是多少？ 参考答案：D。解析：标准大气压下水的沸点是 100℃。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('SCIENCE_PRIMARY-1567','cns_p070','「水沸腾了」典型题（basic）：在通常情况下，水沸腾时的温度约是多少？ 参考答案：D。解析：标准大气压下水的沸点是 100℃。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('SCIENCE_PRIMARY-1568','cns_p070','「水沸腾了」典型题（standard）：水沸腾后继续加热，温度会怎样？ 参考答案：B。解析：沸腾时继续吸热，但温度保持不变。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('SCIENCE_PRIMARY-1569','cns_p070','「水沸腾了」典型题（challenge）：壶嘴冒出的「白气」是什么？ 参考答案：C。解析：水蒸气看不见，白气是凝结成的小水滴。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('SCIENCE_PRIMARY-1570','cns_p070','「水沸腾了」课标要求（物质科学）：说出冰、水、水蒸气在状态和体积等方面的区别，知道三者虽然状态不同，但都是同一种物质；观察并描述水沸腾或结冰的现象；了解一般状况下，水沸腾和结冰时的温度，知道温度是影响水沸腾和结冰的重要因素；描述加热或冷却时常见物质发生的状态变化，如水结冰、冰熔化、水蒸发和水蒸气凝结；描述一定量的不同物质在一定量水中的溶解情况。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
@@ -50743,8 +51073,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('SCIENCE_PRIMARY-1789','cns_p115','「声音的强弱」典型题（challenge）：用力敲鼓时，鼓面上的纸屑跳得怎样？ 参考答案：D。解析：振幅大，纸屑跳得高。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('SCIENCE_PRIMARY-1790','cns_p115','「声音的强弱」课标要求（物质科学）：知道电源、导线、用电器和开关是构成电路的必要元件；说明形成电路的条件，切断闭合回路是控制电流的一种方法；知道有些材料是导体，容易导电；有些材料是绝缘体，不容易导电；列举电的重要用途，知道雷电、高压电、家庭电路中的交流电会对人体产生伤害，知道安全用电的常识；举例说明声音因物体的振动而产生；知道声音有高低和强弱之分，声音高低和强弱的变化是由于振动的变化引起的；制作能产生不同高低、强弱声音的简易装置。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('SCIENCE_PRIMARY-1791','cns_p116','「声音的高低」典型题（basic）：声音的高低与什么有关？ 参考答案：B。解析：振动越快，声音越高。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('SCIENCE_PRIMARY-1792','cns_p116','「声音的高低」典型题（standard）：粗细不同、松紧相同的橡皮筋，拨动哪根发出的声音更高？ 参考答案：D。解析：细的振动快，音调高。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('SCIENCE_PRIMARY-1792','cns_p116','「声音的高低」典型题（standard）：粗细不同、松紧相同的橡皮筋，拨动哪根发出的声音更高？ 参考答案：D。解析：细的振动快，音调高。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('SCIENCE_PRIMARY-1793','cns_p116','「声音的高低」典型题（challenge）：如图，甲、乙、丙、丁四个相同的玻璃瓶装了不同量的水，用小棒敲瓶身，哪个瓶声音最高？ 参考答案：A。解析：敲瓶身时，水越少，瓶子振动越快，音越高。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('SCIENCE_PRIMARY-1794','cns_p116','「声音的高低」课标要求（物质科学）：知道电源、导线、用电器和开关是构成电路的必要元件；说明形成电路的条件，切断闭合回路是控制电流的一种方法；知道有些材料是导体，容易导电；有些材料是绝缘体，不容易导电；列举电的重要用途，知道雷电、高压电、家庭电路中的交流电会对人体产生伤害，知道安全用电的常识；举例说明声音因物体的振动而产生；知道声音有高低和强弱之分，声音高低和强弱的变化是由于振动的变化引起的；制作能产生不同高低、强弱声音的简易装置。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('SCIENCE_PRIMARY-1795','cns_p226','「乐器的声音变化」典型题（basic）：吸管排箫里，哪根吸管吹出的音最高？ 参考答案：D。解析：空气柱越短，振动越快，音越高。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
@@ -51019,7 +51348,8 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('SCIENCE_PRIMARY-2064','cns_p172','「增加船的载重量」典型题（standard）：放垫圈时，应该怎样放？ 参考答案：D。解析：均匀放置船更稳定。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('SCIENCE_PRIMARY-2065','cns_p172','「增加船的载重量」典型题（challenge）：两只同样的铝箔船，一只船舷 2 厘米高，另一只 4 厘米高，哪只能装更多垫圈？ 参考答案：A。解析：船舷高，船能下沉更深而不进水，排开的水更多。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('SCIENCE_PRIMARY-2066','cns_p172','「增加船的载重量」课标要求（技术与工程）：定义简单工程问题，包括材料、时间或成本等限制条件，提出验收标准；利用示意图、影像、文字或实物等多种方式，阐明自己的创意，初步认识设计方案中各影响因素间的关系；基于有说服力的论证，认同或质疑某些设计方案，并初步判断其可行性和合理性；利用工具制作简单的实物模型，根据实际反馈结果进行改进并展示。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
-('SCIENCE_PRIMARY-2067','cns_p173','「给船装上动力」典型题（basic）：帆船靠什么向前行驶？ 参考答案：C。解析：风吹帆产生推力。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
+('SCIENCE_PRIMARY-2067','cns_p173','「给船装上动力」典型题（basic）：帆船靠什么向前行驶？ 参考答案：C。解析：风吹帆产生推力。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
+INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
 ('SCIENCE_PRIMARY-2068','cns_p173','「给船装上动力」典型题（standard）：想让帆船行驶得更快，可以怎样做？ 参考答案：A。解析：帆面积大，受到的风力大。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('SCIENCE_PRIMARY-2069','cns_p173','「给船装上动力」典型题（challenge）：小船装上动力后总在水面打转，可能是什么原因？ 参考答案：B。解析：推力偏向一侧，船会转圈。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('SCIENCE_PRIMARY-2070','cns_p173','「给船装上动力」课标要求（技术与工程）：定义简单工程问题，包括材料、时间或成本等限制条件，提出验收标准；利用示意图、影像、文字或实物等多种方式，阐明自己的创意，初步认识设计方案中各影响因素间的关系；基于有说服力的论证，认同或质疑某些设计方案，并初步判断其可行性和合理性；利用工具制作简单的实物模型，根据实际反馈结果进行改进并展示。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
@@ -51244,8 +51574,7 @@ INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VA
 ('SCIENCE_PRIMARY-2289','cns_p212','「多种多样的动物」典型题（challenge）：下面哪种动物属于爬行动物？ 参考答案：A。解析：蜥蜴体表有鳞片、用肺呼吸、在陆地产卵。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('SCIENCE_PRIMARY-2290','cns_p212','「多种多样的动物」课标要求（生命科学）：根据化石资料，举例说出已灭绝的生物；描述和比较灭绝生物与当今某些生物的相似之处；关注野生动物和濒危植物的保护，拒绝濒危动植物及其产品贸易，认识到保护生物多样性的重要性。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('SCIENCE_PRIMARY-2291','cns_p213','「相貌各异的我们」典型题（basic）：孩子长得像父母，这种现象叫什么？ 参考答案：C。解析：亲代特征传给子代叫遗传。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
-('SCIENCE_PRIMARY-2292','cns_p213','「相貌各异的我们」典型题（standard）：下面哪一项是可以遗传的特征？ 参考答案：A。解析：卷舌能力由遗传决定。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）');
-INSERT IGNORE INTO kp_chunk(chunk_code, kp_code, content, chunk_type, source) VALUES
+('SCIENCE_PRIMARY-2292','cns_p213','「相貌各异的我们」典型题（standard）：下面哪一项是可以遗传的特征？ 参考答案：A。解析：卷舌能力由遗传决定。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('SCIENCE_PRIMARY-2293','cns_p213','「相貌各异的我们」典型题（challenge）：「一母生九子，九子各不同」说明了什么？ 参考答案：B。解析：同一父母的孩子也有差异。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),
 ('SCIENCE_PRIMARY-2294','cns_p213','「相貌各异的我们」课标要求（生命科学）：根据化石资料，举例说出已灭绝的生物；描述和比较灭绝生物与当今某些生物的相似之处；关注野生动物和濒危植物的保护，拒绝濒危动植物及其产品贸易，认识到保护生物多样性的重要性。','curriculum','国家课程标准原文（cn-math-taxonomy 整理）'),
 ('SCIENCE_PRIMARY-2295','cns_p214','「古代生物的多样性」典型题（basic）：研究古代生物最重要的证据是什么？ 参考答案：D。解析：化石记录了古代生物。','example','cn-math-taxonomy 题库（对齐人教版 / 统编版教材）'),

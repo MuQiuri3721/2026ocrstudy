@@ -1,4 +1,4 @@
-"""工科科目专用卡片生成器：按「定义/关键关系/考核要点/解题步骤/例题/易错根因/知识定位」出卡。
+﻿"""工科科目专用卡片生成器：按「定义/关键关系/考核要点/解题步骤/例题/易错根因/知识定位」出卡。
 
 与通用 generate_cards.py 的区别：不套「X 的掌握标准：……」句式，公式类知识点单独出「关键关系」卡，
 便于检索时按公式参数命中。
@@ -12,7 +12,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SUBJECTS_ROOT = PROJECT_ROOT / "data" / "knowledge" / "subjects"
 
-ENGINEERING = ("digital_circuit", "analog_circuit", "college_physics", "programming")
+ENGINEERING = ("digital_circuit", "analog_circuit", "college_physics", "programming", "college_math")
 
 FORMULA_MARKS = ("=", "≈", "⊕", "≥", "≤")
 

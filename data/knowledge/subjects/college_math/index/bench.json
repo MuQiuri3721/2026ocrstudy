@@ -1,0 +1,10 @@
+{
+  "subject": "college_math",
+  "chunks": 225,
+  "dim": 512,
+  "rounds": 200,
+  "p50Ms": 16.8111,
+  "p95Ms": 22.3329,
+  "indexBytes": 460845,
+  "faiss": true
+}

@@ -371,6 +371,7 @@ VALUES
 ('chinese_high','高中语文','high','K12',144,1296,183,0,'高中语文 · 全量知识包（144 知识点 / 1296 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/chinese_high/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
 ('chinese_junior','初中语文','junior','K12',189,1701,224,0,'初中语文 · 全量知识包（189 知识点 / 1701 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/chinese_junior/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
 ('chinese_primary','小学语文','primary','K12',494,4446,656,0,'小学语文 · 全量知识包（494 知识点 / 4446 卡片）','CC BY-NC 4.0（cn-math-taxonomy）','/app/data/knowledge/subjects/chinese_primary/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
+('college_math','高等数学','university','University',33,225,36,1,'高等数学 · 全量知识包（33 知识点 / 225 卡片）','自建原创（依据公开教学大纲整理，未摘录教材原文）','/app/data/knowledge/subjects/college_math/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
 ('college_physics','大学物理','university','University',45,310,38,1,'大学物理 · 全量知识包（45 知识点 / 310 卡片）','自建原创（依据公开教学大纲整理，未摘录教材原文）','/app/data/knowledge/subjects/college_physics/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
 ('cs_408','计算机专业基础 408','university','University',96,576,114,1,'计算机专业基础 408 · 全量知识包（96 知识点 / 576 卡片）','Apache-2.0（自建原创）','/app/data/knowledge/subjects/cs_408/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),
 ('digital_circuit','数字电子技术','university','University',45,283,62,1,'数字电子技术 · 全量知识包（45 知识点 / 283 卡片）','自建原创（依据公开教学大纲整理，未摘录教材原文）','/app/data/knowledge/subjects/digital_circuit/index/faiss.index','v1','^[0-9]{1,2}[.、．]',1),

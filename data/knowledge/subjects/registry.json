@@ -2,7 +2,7 @@
   "version": "multi-subject-v1",
   "mode": "all_k12",
   "source": "e:\\kaifa\\软件创新大赛\\.cache\\cn-math",
-  "totalKnowledgePoints": 4500,
+  "totalKnowledgePoints": 4533,
   "subjects": [
     {
       "code": "analog_circuit",
@@ -162,6 +162,26 @@
       "p50Ms": 5.8774,
       "p95Ms": 7.5154,
       "indexBytes": 9105453,
+      "faissReady": true
+    },
+    {
+      "code": "college_math",
+      "name": "高等数学",
+      "stage": "大学",
+      "category": "University",
+      "hasMathFormula": true,
+      "description": "高等数学（大学）共 33 个知识点，覆盖极限、微分、积分、级数、多元与微分方程。",
+      "sourceLicense": "自建原创（依据公开教学大纲与经典教材章节体系整理，未摘录原文）",
+      "kpCount": 33,
+      "edgeCount": 36,
+      "taxonomyPath": "subjects/college_math/taxonomy.json",
+      "chunksPath": "subjects/college_math/chunks.json",
+      "indexPath": "subjects/college_math/index/faiss.index",
+      "chunkCount": 225,
+      "vectorDim": 512,
+      "p50Ms": 16.8111,
+      "p95Ms": 22.3329,
+      "indexBytes": 460845,
       "faissReady": true
     },
     {

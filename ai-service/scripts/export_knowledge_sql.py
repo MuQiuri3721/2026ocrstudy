@@ -1,4 +1,4 @@
-"""把 24 个学科包导出为数据库初始化 SQL。
+﻿"""把 24 个学科包导出为数据库初始化 SQL。
 
 生成：
 1. deploy/seed_knowledge_full.sql：知识点、先修边、知识卡片全量入库；
@@ -22,7 +22,7 @@ STAGE_CODE = {
 }
 STAGE_CN = {"primary": "小学", "junior": "初中", "high": "高中", "university": "大学"}
 BATCH = 500
-UNIVERSITY_SUBJECTS = {"cs_408", "digital_circuit", "analog_circuit", "college_physics", "programming"}
+UNIVERSITY_SUBJECTS = {"cs_408", "digital_circuit", "analog_circuit", "college_physics", "programming", "college_math"}
 UNIVERSITY_LICENSE = "自建原创（依据公开教学大纲整理，未摘录教材原文）"
 
 

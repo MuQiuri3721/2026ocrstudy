@@ -45,13 +45,27 @@ function renderCompareChart() {
   const exams = comparison.value.exams
   chart.setOption({
     tooltip: { trigger: 'axis' },
-    legend: { top: 0, right: 0, textStyle: { fontSize: 12, color: '#52525B' } },
-    grid: { top: 38, right: 44, bottom: 38, left: 46 },
+    // 窄屏下顶部右侧图例会顶到画布边缘，改为底部居中并缩小字号
+    legend: {
+      bottom: 0,
+      left: 'center',
+      itemWidth: 14,
+      itemGap: 12,
+      textStyle: { fontSize: 11, color: '#52525B' }
+    },
+    grid: { top: 34, right: 40, bottom: 46, left: 44 },
     xAxis: {
       type: 'category',
       data: exams.map((e) => (e.title.length > 10 ? `${e.title.slice(0, 10)}…` : e.title)),
       axisLine: { lineStyle: { color: '#E4E4E7' } },
-      axisLabel: { color: '#52525B', fontSize: 11 }
+      // 窄屏下旋转标签会压到图例，改为固定宽度截断，悬停 tooltip 仍显示完整卷名
+      axisLabel: {
+        interval: 0,
+        fontSize: 9,
+        width: 56,
+        overflow: 'truncate',
+        color: '#52525B'
+      }
     },
     yAxis: [
       {
@@ -267,16 +281,19 @@ onBeforeUnmount(() => {
   flex-direction: column;
   gap: 30px;
   margin-top: 34px;
+  min-width: 0;
 }
 
-/* 与看板其他区带同构：一条墨线起头，不再单独套卡片 */
+/* 与看板其他区带同构：一条墨线起头，不再单独套卡片；内边距保证文字不贴边 */
 .heatmap-card,
 .compare-card {
-  padding: 16px 0 0;
+  padding: 16px 16px 4px;
   border-top: 1.5px solid var(--ink-primary);
   border-radius: 0;
   background: transparent;
   box-shadow: none;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .card-head {
@@ -284,28 +301,40 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   align-items: flex-start;
   gap: 14px;
+  row-gap: 10px;
   flex-wrap: wrap;
   margin-bottom: 14px;
+}
+
+.card-head > div:first-child {
+  min-width: 0;
+  flex: 1 1 260px;
 }
 
 .card-title {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 7px;
   margin: 0;
   font-size: 16px;
+  line-height: 1.4;
+  min-width: 0;
 }
 
 .card-sub {
   margin: 4px 0 0;
   font-size: 12.5px;
+  line-height: 1.6;
   color: var(--ink-muted);
+  overflow-wrap: anywhere;
 }
 
 .hm-stats {
   display: flex;
   align-items: center;
-  gap: 14px;
+  flex-wrap: wrap;
+  gap: 8px 14px;
   font-size: 12px;
   color: var(--ink-secondary);
 }
@@ -378,6 +407,7 @@ onBeforeUnmount(() => {
 
 .delta-badges {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
@@ -420,14 +450,17 @@ onBeforeUnmount(() => {
   border-radius: var(--radius-md);
   border: 1px solid var(--border-hairline);
   background: var(--bg-canvas);
+  min-width: 0;
 }
 
 .kp-box-head {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
   font-size: 12.5px;
   font-weight: 700;
+  line-height: 1.5;
   margin-bottom: 10px;
 }
 
@@ -447,14 +480,23 @@ onBeforeUnmount(() => {
 
 .kp-row {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  align-items: center;
-  gap: 8px;
+  align-items: flex-start;
+  gap: 6px 8px;
   font-size: 12.5px;
-  padding: 7px 10px;
+  line-height: 1.55;
+  padding: 8px 12px;
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
   border-radius: 6px;
+  min-width: 0;
+}
+
+.kp-row > div {
+  min-width: 0;
+  flex: 1 1 55%;
+  overflow-wrap: anywhere;
 }
 
 .kp-sub {
@@ -462,6 +504,8 @@ onBeforeUnmount(() => {
   font-size: 11px;
   font-family: var(--font-mono);
   color: var(--ink-muted);
+  display: inline-block;
+  overflow-wrap: anywhere;
 }
 
 .gain-tag {
@@ -469,6 +513,7 @@ onBeforeUnmount(() => {
   font-weight: 600;
   color: var(--jade);
   white-space: nowrap;
+  margin-left: auto;
 }
 
 .risk-tag {
@@ -476,6 +521,7 @@ onBeforeUnmount(() => {
   font-weight: 600;
   color: var(--vermilion);
   white-space: nowrap;
+  margin-left: auto;
 }
 
 .kp-empty {
@@ -489,13 +535,14 @@ onBeforeUnmount(() => {
   border-radius: var(--radius-md);
   border: 1px solid var(--border-strong);
   background: var(--bg-surface);
+  min-width: 0;
 }
 
 .coach-top {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 10px;
+  align-items: flex-start;
+  gap: 8px 10px;
   flex-wrap: wrap;
   margin-bottom: 8px;
 }
@@ -503,10 +550,14 @@ onBeforeUnmount(() => {
 .coach-title {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
   font-size: 13.5px;
   font-weight: 700;
+  line-height: 1.55;
   color: var(--ink-primary);
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .gain-range {
@@ -527,5 +578,26 @@ onBeforeUnmount(() => {
   font-size: 12.5px;
   color: var(--ink-secondary);
   line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 560px) {
+  .heatmap-card,
+  .compare-card {
+    padding: 14px 14px 4px;
+  }
+
+  .kp-box,
+  .coach-box {
+    padding: 12px 14px;
+  }
+
+  .kp-row {
+    padding: 8px 10px;
+  }
+
+  .hm-stats {
+    gap: 6px 12px;
+  }
 }
 </style>

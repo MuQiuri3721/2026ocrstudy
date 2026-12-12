@@ -89,6 +89,9 @@ python -m venv .venv
 # 方式 2A：单进程 Inline 模式（零 Redis，推荐本地真卷实测）
 # 在 ai-service/.env 中配置 OCR_PROVIDER=auto（推荐：按「百度云 → Umi-OCR → PaddleOCR → RapidOCR → mock」自动回退；
 # 本机装有 PaddleOCR 时解析为 Paddle，Docker 镜像内自动落 RapidOCR），也可显式指定单个引擎
+# 本地联调：让 AI 服务能找到 Java 落盘的上传文件
+# demo(H2) 后端用 backend/data/demo；常规后端用 backend/data（否则 AI 会回退空白页，任务成功但 0 题）
+$env:DATA_DIR='..\backend\data\demo'
 # 并按需填入 VLM_API_KEY / LLM_API_KEY（推荐阿里云百炼 1 个 Key 同时跑 qwen-vl-ocr + qwen-plus）
 $env:INLINE_EXEC_MODE='true'
 $env:OCR_PROVIDER='auto'

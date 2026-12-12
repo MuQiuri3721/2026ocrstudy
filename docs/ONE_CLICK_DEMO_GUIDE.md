@@ -11,15 +11,21 @@
 ```
 
 脚本会自动完成以下检查与拉起动作：
-1. 检查 `backend\target\zhiyue-backend-0.1.0.jar`（若不存在自动执行 `mvn -DskipTests package`）；
+1. 检查 `backend\target\zhiyue-backend-0.1.0.jar`：不存在或 `src\main` 有源码比 JAR 新时，自动执行 `mvn -DskipTests package`，避免改完代码仍跑旧包；
 2. 在独立窗口拉起 **SpringBoot 实时后端**（`--spring.profiles.active=demo`，端口 `8080`，内存限制 `256 MB`）；
-3. 若检测到 `ai-service\.venv`，自动拉起 **FastAPI AI 服务**（`INLINE_EXEC_MODE=true`，端口 `8000`；若配置了 `ai-service\.env` 的百炼密钥将自动启用真实 `qwen-vl-ocr` + `qwen-plus`，无密钥自动走本地离线 RapidOCR + 确定性降级）；
-4. 在独立窗口拉起 **Vue 3 前端开发服务器**（端口 `5173`）；
-5. 等待服务就绪后自动在默认浏览器打开 `http://127.0.0.1:5173`。
+3. 若检测到 `ai-service\.venv`，自动拉起 **FastAPI AI 服务**（`INLINE_EXEC_MODE=true`、`DATA_DIR` 自动指向 `backend\data\demo`，端口 `8000`；若配置了 `ai-service\.env` 的百炼密钥将自动启用真实 `qwen-vl-ocr` + `qwen-plus`，无密钥自动走本地离线 RapidOCR + 确定性降级）；
+4. 若系统/用户环境变量里配置了 `MINERU_EXE`（或当前终端已设置），自动启用精档 MinerU；未检测到则精档自动回退 OCR + VLM 精读；
+5. 在独立窗口拉起 **Vue 3 前端开发服务器**（端口 `5173`；缺少 `node_modules` 时先自动 `npm install`）；
+6. 轮询等待后端与 AI 真正就绪（最长 90 秒）后再打开 `http://127.0.0.1:5173`，不再依赖固定 sleep。
 
 > 若只需启动「Java 后端 + Vue 前端」（最轻 2 进程，全套演示功能均可用），可附加 `-SkipAi` 参数：
 > ```powershell
 > .\start_demo.ps1 -SkipAi
+> ```
+>
+> 录屏或远程桌面场景不想自动弹浏览器时，可附加 `-NoBrowser`：
+> ```powershell
+> .\start_demo.ps1 -NoBrowser
 > ```
 
 ## 二、演示账号与模式说明
@@ -45,3 +51,5 @@
 ```powershell
 .\start_demo.ps1 -Stop
 ```
+
+`-Stop` 会按 `.demo_pids.json` 结束 PowerShell 包装进程及其子进程（java/uvicorn/node），不会残留端口占用。

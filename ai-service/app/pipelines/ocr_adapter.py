@@ -673,3 +673,59 @@ def build_configured_adapter(
         return local()
 
     return MockDemoAdapter()
+
+
+# ---------- 自定义训练扩展点（用户自行 fine-tune 后挂入） ----------
+
+# Pix2Tex 公式引擎：pip install pix2tex 后自动可用，OcrBlock.latex 被填充
+def enhance_formula_blocks(image: np.ndarray, blocks: list[OcrBlock]) -> None:
+    """对包含数理符号的 OcrBlock 跑 Pix2Tex 填充 block.latex；未安装时空操作。"""
+
+
+try:  # pragma: no cover - Pix2Tex 可选依赖，未装时空操作，覆盖在空函数分支
+    from pix2tex.cli import LatexOCR as _Pix2TexLatexOCR
+    _pix2tex_instance: Any | None = None
+
+    def _get_pix2tex() -> Any | None:
+        global _pix2tex_instance
+        if _pix2tex_instance is None:
+            try:
+                _pix2tex_instance = _Pix2TexLatexOCR()
+                logger.info("Pix2Tex 公式引擎加载成功")
+            except Exception as exc:
+                logger.warning("Pix2Tex 加载失败：%s", exc)
+        return _pix2tex_instance
+
+    def enhance_formula_blocks(image: np.ndarray, blocks: list[OcrBlock]) -> None:  # noqa: F811
+        enhancer = _get_pix2tex()
+        if enhancer is None:
+            return
+        h, w = image.shape[:2]
+        for block in blocks:
+            if block.latex or not has_formula_hint(block.text):
+                continue
+            x1, y1, x2, y2 = [int(max(0, min(v, w if i % 2 == 0 else h))) for i, v in enumerate(block.bbox)]
+            if x2 - x1 < 10 or y2 - y1 < 5:
+                continue
+            crop = image[y1:y2, x1:x2]
+            if crop.size == 0:
+                continue
+            try:
+                block.latex = enhancer(crop)
+            except Exception as exc:
+                logger.debug("Pix2Tex 公式识别失败：%s", exc)
+except ImportError:
+    pass
+
+
+def paddleocr_rec_model_override() -> str | None:
+    """返回自定义 fine-tune 的 rec 模型路径，或 None 用 PaddleOCR 默认。
+
+    扩展点：用 PPOCRLabel 标注手写体数据 + PaddleOCR tools/train.py fine-tune 后，
+    把 rec.pdparams 放到 data/.custom_models/ 并设 env CUSTOM_HTR_REC=1 即自动替换。
+    """
+    custom = Path(__file__).resolve().parents[2] / "data/.custom_models/rec.pdparams"
+    if custom.exists() and os.environ.get("CUSTOM_HTR_REC", "") == "1":
+        logger.info("使用自定义 fine-tune 的手写体识别模型：%s", custom)
+        return str(custom)
+    return None

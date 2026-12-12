@@ -29,7 +29,7 @@ from app.pipelines.ocr_adapter import (
     get_adapter,
 )
 from app.pipelines.pdf_loader import load_pdf
-from app.pipelines.preprocess import preprocess
+from app.pipelines.preprocess import preprocess, detect_document_quad
 from app.pipelines.structure import TextLine, analyze_page
 from app.pipelines.subject_templates import DEMO_BBOXES, demo_questions, subject_label
 from app.pipelines.vlm_fallback import precise_read_questions
@@ -82,10 +82,14 @@ class OfflinePipeline:
         first_layout = "single_column"
 
         # 预处理只做一次（脱敏图、矫正图后面都要复用），避免精档重复算
-        prepared_pages = [
-            (idx, page_no, raw_image, preprocess(raw_image, do_warp=False))
-            for idx, (page_no, raw_image) in enumerate(raw_pages)
-        ]
+        # 自适应透视矫正：先 detect_document_quad，发现明显纸张四边形 (>30% 整图)
+        # 就开启 warp；标准印刷体/扫描件不会触发，避免无谓变换引入噪声
+        prepared_pages = []
+        for idx, (page_no, raw_image) in enumerate(raw_pages):
+            enable_warp = detect_document_quad(raw_image) is not None
+            prepared_pages.append(
+                (idx, page_no, raw_image, preprocess(raw_image, do_warp=enable_warp))
+            )
 
         # MinerU 模型加载约 60 秒，多页必须一次性进同一个进程，否则每页都要重付一次
         mineru_results: dict[int, object] = {}
@@ -347,6 +351,13 @@ class OfflinePipeline:
                     parsed = self.adapter.parse(raw_path_str)
             finally:
                 tmp_path.unlink(missing_ok=True)
+
+        # Pix2Tex 公式增强（条件导入，未安装时空操作）
+        try:
+            from app.pipelines.ocr_adapter import enhance_formula_blocks
+            enhance_formula_blocks(processed_image, parsed.blocks)
+        except ImportError:
+            pass
 
         blocks = list(parsed.blocks)
         vlm_stats: dict = {"checked": 0, "adopted": 0, "review_flagged": 0}

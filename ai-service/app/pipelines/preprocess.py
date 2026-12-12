@@ -113,10 +113,15 @@ def denoise(image: np.ndarray) -> np.ndarray:
 def mask_pii(
     image: np.ndarray,
     header_ratio: float = 0.08,
-    side_ratio: float = 0.03,
+    side_ratio: float = 0.10,
     fill: int = 255,
 ) -> tuple[np.ndarray, list[MaskBox]]:
-    """遮盖页眉姓名/学号与右侧密封线，返回脱敏图与遮盖框。"""
+    """遮盖页眉姓名/学号与右侧密封线竖条，返回脱敏图与遮盖框。
+
+    side_ratio 从 0.03 调至 0.10：密封线区域（"密封线内不要答题"）垂直排列
+    在图像最右 8–10% 区域，遮罩后 PaddleOCR 不再把单字（密/封/线/内...）
+    拆成独立 block 粘进题目 cluster，同时也符合脱敏目标。
+    """
     height, width = image.shape[:2]
     masked = image.copy()
     boxes: list[MaskBox] = []

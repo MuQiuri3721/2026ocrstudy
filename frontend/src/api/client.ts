@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { toast } from 'vue-sonner'
 import type {
   AdaptiveQuizResponse,
   ApiResponse,
@@ -92,6 +93,35 @@ http.interceptors.request.use((config) => {
   }
   return config
 })
+
+// 令牌失效（例如后端重建库后旧 JWT 指向不存在的用户）时统一处理：
+// 清掉本地会话并回到登录页，避免每个并发请求各弹一条 401 提示。
+let redirectingToLogin = false
+http.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const status = Number(error?.response?.status ?? 0)
+    const url = String(error?.config?.url ?? '')
+    const isAuthEntry = url.includes('/auth/login') || url.includes('/auth/register')
+    if (status === 401 && !isAuthEntry && !redirectingToLogin) {
+      redirectingToLogin = true
+      localStorage.removeItem('zhiyue_token')
+      localStorage.removeItem('zhiyue_profile')
+      localStorage.setItem('zhiyue_demo_mode_v2', 'false')
+      localStorage.removeItem('zhiyue_demo_mode')
+      sessionStorage.setItem('zhiyue_auth_expired', '1')
+      toast.error('登录状态已过期，请重新登录')
+      window.setTimeout(() => {
+        if (window.location.pathname !== '/login') {
+          window.location.replace('/login')
+        } else {
+          redirectingToLogin = false
+        }
+      }, 120)
+    }
+    return Promise.reject(error)
+  }
+)
 
 // 演示模式可变内存态，保证上传、校对、重跑、FSRS 复习、删除全部真实闭环
 const demoTasks = structuredClone(DEMO_TASKS)

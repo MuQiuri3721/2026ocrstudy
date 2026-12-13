@@ -10,6 +10,7 @@ const router = useRouter()
 const auth = useAuthStore()
 
 const mode = ref<'login' | 'register'>('login')
+const sessionExpired = ref(false)
 const submitting = ref(false)
 const sendingCode = ref(false)
 const captchaId = ref('')
@@ -159,6 +160,10 @@ function enterDemo() {
 
 onMounted(() => {
   refreshCaptcha()
+  if (sessionStorage.getItem('zhiyue_auth_expired') === '1') {
+    sessionStorage.removeItem('zhiyue_auth_expired')
+    sessionExpired.value = true
+  }
 })
 
 onBeforeUnmount(() => {
@@ -230,6 +235,8 @@ onBeforeUnmount(() => {
           <button type="button" :class="{ active: mode === 'login' }" @click="mode = 'login'">账号登录</button>
           <button type="button" :class="{ active: mode === 'register' }" @click="mode = 'register'">手机号注册</button>
         </div>
+
+        <p v-if="sessionExpired" class="session-expired">登录状态已过期，请重新登录</p>
 
         <form v-if="mode === 'login'" class="auth-form" @submit.prevent="handleLogin">
           <div class="form-item">
@@ -485,6 +492,16 @@ onBeforeUnmount(() => {
   background: transparent;
   border-bottom: 1px solid var(--border-hairline);
   margin-bottom: 20px;
+}
+
+.session-expired {
+  margin: 0 0 14px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  background: #fdf2f2;
+  color: #b42318;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 .auth-tabs button {

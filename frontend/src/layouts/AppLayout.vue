@@ -70,19 +70,17 @@ const navGroups = computed(() => [
 
 const currentPath = computed(() => route.path)
 
-<<<<<<< HEAD
 /* 移动端底部主导航：4 个高频入口 + 更多 */
+const folderNavItems = computed(() =>
+  navGroups.value.flatMap((g) => g.items.map((it) => ({ label: it.label, path: it.path })))
+)
+
 const mobileTabs = [
   { path: '/dashboard', label: '看板', icon: BarChart3 },
   { path: '/upload', label: '上传', icon: FileUp },
   { path: '/task/latest', matchPrefix: '/task/', label: '归因', icon: Sparkles },
   { path: '/review', label: '复习', icon: Clock3 }
 ]
-=======
-const folderNavItems = computed(() =>
-  navGroups.value.flatMap((g) => g.items.map((it) => ({ label: it.label, path: it.path })))
-)
->>>>>>> fe/main
 
 function isActive(item: { path: string; matchPrefix?: string }): boolean {
   if (item.matchPrefix) return currentPath.value.startsWith(item.matchPrefix)
@@ -163,46 +161,12 @@ watch(() => auth.demoMode, syncSubjects)
           <button type="button" class="catalog-link" @click="catalogOpen = true">
             <Layers :size="11" />{{ subjectStore.packs.length }} 个知识包
           </button>
-<<<<<<< HEAD
-          <button v-if="auth.demoMode" type="button" class="demo-chip" @click="toggleMode">演示数据 · 切实时</button>
-        </div>
-        <el-select
-          :model-value="subjectStore.activeSubject"
-          size="small"
-          class="subject-el-select"
-          placeholder="选择学科"
-          @update:model-value="(val: string) => subjectStore.setActiveSubject(val)"
-        >
-          <el-option value="all" label="全学段 · 多学科聚合" />
-          <el-option-group v-for="[stage, items] in subjectStore.groupedPacks" :key="stage" :label="stage">
-            <el-option
-              v-for="pack in items"
-              :key="pack.code"
-              :value="pack.code"
-              :label="`${pack.name} (${pack.kpCount}点)`"
-            />
-          </el-option-group>
-        </el-select>
-        <div v-if="auth.demoMode" class="demo-hint">离线演示含 7 个完整示范包 · 24 学科全量请登录实时后端</div>
-      </div>
-
-      <nav class="nav-list">
-        <template v-for="(group, gi) in navGroups" :key="group.label">
-          <div class="nav-group-label" :class="{ 'nav-group-label--sep': gi > 0 }">{{ group.label }}</div>
-          <router-link
-            v-for="item in group.items"
-            :key="item.path"
-            :to="item.path"
-            class="nav-item"
-            :class="{ active: isActive(item) }"
-=======
           <el-select
             :model-value="subjectStore.activeSubject"
             size="small"
             class="subject-el-select"
             placeholder="选择学科"
             @update:model-value="(val: string) => subjectStore.setActiveSubject(val)"
->>>>>>> fe/main
           >
             <el-option value="all" label="全学段 · 多学科聚合" />
             <el-option-group v-for="[stage, items] in subjectStore.groupedPacks" :key="stage" :label="stage">
@@ -264,7 +228,6 @@ watch(() => auth.demoMode, syncSubjects)
       </div>
     </main>
 
-<<<<<<< HEAD
     <!-- 移动端底部主导航 -->
     <nav class="mobile-tabbar no-print">
       <router-link
@@ -317,10 +280,7 @@ watch(() => auth.demoMode, syncSubjects)
     </el-drawer>
 
     <EvalAuditDrawer v-model="auditOpen" />
-=======
         <FolderNav :items="folderNavItems" label="菜单" :light="!isNight" />
-<EvalAuditDrawer v-model="auditOpen" />
->>>>>>> fe/main
     <SubjectCatalogDrawer v-model="catalogOpen" />
     <CommandPalette
       v-model="cmdOpen"
@@ -453,76 +413,7 @@ watch(() => auth.demoMode, syncSubjects)
   color: var(--ink-muted);
 }
 
-<<<<<<< HEAD
-/* 学科切换：去掉卡片外壳，只留一条细分隔线 */
-.subject-switcher {
-  padding: 0 4px 13px;
-  border-bottom: 1px solid var(--border-hairline);
-}
-
-.switcher-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 7px;
-}
-
-.switcher-label {
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--ink-subtle);
-}
-
-.catalog-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  border: none;
-  background: transparent;
-  color: var(--ink-muted);
-  font-size: 11px;
-  font-weight: 500;
-  cursor: pointer;
-  padding: 0;
-}
-
-.demo-chip {
-  margin-left: auto;
-  border: 1px solid rgba(201, 122, 58, 0.35);
-  background: rgba(201, 122, 58, 0.08);
-  color: #a45a1f;
-  font-size: 10px;
-  line-height: 1.4;
-  padding: 1px 6px;
-  border-radius: 999px;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.demo-chip:hover {
-  background: rgba(201, 122, 58, 0.16);
-}
-
-.catalog-link:hover {
-  color: var(--ink-primary);
-  text-decoration: underline;
-}
-
-.subject-el-select {
-  width: 100%;
-}
-
-.demo-hint {
-  margin-top: 7px;
-  font-size: 10.5px;
-  line-height: 1.5;
-  color: var(--ink-subtle);
-}
-
-.nav-list {
-=======
 .topbar__meta {
->>>>>>> fe/main
   flex: 1;
   min-width: 0;
   display: flex;
@@ -649,167 +540,6 @@ watch(() => auth.demoMode, syncSubjects)
   transition: border-color 0.15s ease, color 0.15s ease;
 }
 
-<<<<<<< HEAD
-/* ============ 移动端（≤768px）============ */
-.mobile-tabbar {
-  display: none;
-}
-
-:global(.mobile-more .el-drawer) {
-  border-radius: 22px 22px 0 0 !important;
-  border: none !important;
-}
-
-:global(.more-sheet) {
-  padding: 0 6px 10px;
-}
-
-:global(.more-sheet__handle) {
-  width: 38px;
-  height: 4px;
-  border-radius: 99px;
-  background: var(--border-strong);
-  margin: 0 auto 16px;
-}
-
-:global(.more-grid) {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-}
-
-:global(.more-item) {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 14px 6px;
-  border: 1px solid var(--border-hairline);
-  border-radius: 14px;
-  background: var(--bg-surface);
-  color: var(--ink-secondary);
-  font-size: 12px;
-  font-family: var(--font-sans);
-  cursor: pointer;
-}
-
-:global(.more-item.active) {
-  background: var(--ink-primary);
-  border-color: var(--ink-primary);
-  color: var(--ink-inverse);
-}
-
-:global(.more-actions) {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border-hairline);
-}
-
-:global(.more-action) {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 11px 12px;
-  border: none;
-  border-radius: 12px;
-  background: transparent;
-  color: var(--ink-secondary);
-  font-size: 13px;
-  font-family: var(--font-sans);
-  cursor: pointer;
-  text-align: left;
-}
-
-:global(.more-action:active) {
-  background: var(--bg-surface-muted);
-}
-
-@media (max-width: 768px) {
-  .app-shell {
-    display: block;
-  }
-  .sidebar {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    width: 100%;
-    padding: 10px 12px 8px;
-    gap: 8px;
-    background: var(--bg-sidebar);
-    border-right: none;
-    border-bottom: 1px solid var(--border-hairline);
-  }
-  .brand {
-    padding: 0 2px;
-  }
-  .brand-name {
-    font-size: 15px;
-  }
-  .subject-switcher {
-    padding: 0 0 4px;
-    border-bottom: none;
-  }
-  .switcher-head {
-    margin-bottom: 4px;
-  }
-  .nav-list,
-  .sidebar-bottom,
-  .cmd-trigger {
-    display: none;
-  }
-  .main-canvas {
-    height: auto;
-    min-height: 0;
-    overflow: visible;
-    padding-bottom: calc(68px + env(safe-area-inset-bottom));
-  }
-  .mobile-tabbar {
-    display: flex;
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 40;
-    background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-top: 1px solid var(--border-hairline);
-    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
-  }
-  .tabbar-item {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    padding: 6px 0;
-    border: none;
-    border-radius: 12px;
-    background: transparent;
-    color: var(--ink-muted);
-    font-size: 10.5px;
-    font-family: var(--font-sans);
-    text-decoration: none;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .tabbar-item.active {
-    color: var(--ink-primary);
-    font-weight: 600;
-  }
-}
-
-@media (max-width: 900px) {
-  .app-shell {
-    flex-direction: column;
-    height: auto;
-    min-height: 100vh;
-    overflow: visible;
-=======
 .menu-toggle:hover {
   border-color: var(--border-strong);
   color: var(--ink-primary);
@@ -977,7 +707,6 @@ watch(() => auth.demoMode, syncSubjects)
 @media (max-width: 1180px) {
   .cmd-trigger {
     width: 150px;
->>>>>>> fe/main
   }
   .topbar__subject {
     display: none;
@@ -1121,4 +850,22 @@ watch(() => auth.demoMode, syncSubjects)
   border-color: rgba(243, 239, 230, 0.14);
   color: rgba(243, 239, 230, 0.55);
 }
+/* ===== 从 AI 侧合入：移动端底部 tabbar / 更多抽屉 ===== */
+.demo-chip {
+  margin-left: auto;
+  border: 1px solid rgba(201, 122, 58, 0.35);
+  background: rgba(201, 122, 58, 0.08);
+  color: #a45a1f;
+  font-size: 10px;
+  line-height: 1.4;
+  padding: 1px 6px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.demo-chip:hover {
+  background: rgba(201, 122, 58, 0.16);
+}
+
 </style>

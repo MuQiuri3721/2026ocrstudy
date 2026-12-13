@@ -266,6 +266,7 @@ public class TaskService {
         TaskStatusMachine.assertTransit(status, TaskStatusMachine.RETRIEVING);
 
         int retryCount = task.getRetryCount() == null ? 0 : task.getRetryCount();
+        int previousProgress = task.getProgress() == null ? 0 : task.getProgress();
         applyStatus(task, TaskStatusMachine.RETRIEVING, TaskStatusMachine.RETRIEVING, 50,
                 retryCount + 1, true);
 
@@ -273,7 +274,17 @@ public class TaskService {
         try {
             dispatch(task, file, "agent_only");
         } catch (BizException ex) {
-            markFailed(task, ex.getMessage());
+            // 重新归因失败时恢复原有状态，避免把一次可用的结果降级为 FAILED。
+            // 这里绕过状态机断言：RETRIEVING -> SUCCEEDED 不是合法迁移，但回滚必须允许。
+            LambdaUpdateWrapper<ParseTask> restore = new LambdaUpdateWrapper<ParseTask>()
+                    .eq(ParseTask::getId, task.getId())
+                    .set(ParseTask::getStatus, status)
+                    .set(ParseTask::getStage, status)
+                    .set(ParseTask::getProgress, previousProgress)
+                    .set(ParseTask::getRetryCount, retryCount);
+            taskMapper.update(null, restore);
+            task.setStatus(status);
+            task.setStage(status);
             throw ex;
         }
         return toResponse(task);

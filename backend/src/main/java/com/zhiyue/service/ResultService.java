@@ -1,5 +1,7 @@
 package com.zhiyue.service;
 
+import com.zhiyue.common.JsonText;
+
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.zhiyue.common.BizException;
 import com.zhiyue.entity.AnalysisResult;
@@ -121,8 +123,8 @@ public class ResultService {
             QuestionAnalysis analysis = analysisByQuestion.get(question.getId());
             if (analysis != null) {
                 markdown.append("- 归因：").append(analysis.getErrorType()).append("\n")
-                        .append("- 引用：").append(analysis.getCitationsJson()).append("\n")
-                        .append("- 先修根因：").append(analysis.getRootCauseChain()).append("\n");
+                        .append("- 引用：").append(JsonText.citations(analysis.getCitationsJson())).append("\n")
+                        .append("- 先修根因：").append(JsonText.rootCause(analysis.getRootCauseChain())).append("\n");
             }
             markdown.append("\n");
         }

@@ -1,5 +1,7 @@
 package com.zhiyue.service;
 
+import com.zhiyue.common.JsonText;
+
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.zhiyue.common.BizException;
 import com.zhiyue.common.UserContext;
@@ -716,7 +718,7 @@ public class ObsidianVaultService {
         if (qa != null) {
             md.append("## 双校验错因归因\n\n")
                     .append("- 错因分类：`").append(errType).append("`\n")
-                    .append("- 归因与引用：`").append(qa.getCitationsJson() == null ? "[]" : qa.getCitationsJson()).append("`\n\n");
+                    .append("- 归因与引用：`").append(JsonText.citations(qa.getCitationsJson())).append("`\n\n");
         }
 
         if (!variants.isEmpty()) {

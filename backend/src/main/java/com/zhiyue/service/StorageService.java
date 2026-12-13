@@ -87,7 +87,7 @@ public class StorageService {
 
         FileRecord record = new FileRecord();
         record.setUserId(userId);
-        record.setOriginalName(file.getOriginalFilename());
+        record.setOriginalName(safeName(file.getOriginalFilename(), ext));
         record.setStoragePath(month + "/" + fileName);
         record.setExt(ext);
         record.setMime(mime);
@@ -109,6 +109,21 @@ public class StorageService {
     /**
      * 安全解析预览图路径：只允许落在上传目录或数据目录内，拒绝路径穿越。
      */
+
+    /** 原始文件名只用于展示：去掉路径分隔符并截断，避免超长名撞穿库列或落盘路径。 */
+    static String safeName(String original, String ext) {
+        String name = (original == null || original.isBlank()) ? "unnamed." + ext : original;
+        name = name.replace('\\', '_').replace('/', '_').trim();
+        if (name.isBlank()) {
+            name = "unnamed." + ext;
+        }
+        if (name.length() > 120) {
+            String tail = name.substring(name.length() - 20);
+            name = name.substring(0, 100) + tail;
+        }
+        return name;
+    }
+
     public Path resolvePreview(String relativePath) {
         if (relativePath == null || relativePath.isBlank()) {
             throw new BizException(404, "图片不存在");

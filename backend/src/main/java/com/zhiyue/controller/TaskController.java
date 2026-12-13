@@ -40,7 +40,9 @@ public class TaskController {
                                                 @RequestParam(required = false) String status,
                                                 @RequestParam(required = false) String subject) {
         requireLogin();
-        return ApiResponse.ok(taskService.list(page, Math.min(size, 50), status, subject));
+        int safePage = Math.max(1, page);
+        int safeSize = Math.max(1, Math.min(size, 50));
+        return ApiResponse.ok(taskService.list(safePage, safeSize, status, subject));
     }
 
     @GetMapping("/{id}")

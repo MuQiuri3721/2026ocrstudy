@@ -1,4 +1,4 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
@@ -17,7 +17,8 @@ import {
   Search,
   Upload
 } from 'lucide-vue-next'
-import echarts, { type EChartsType } from '@/utils/echarts'
+import type { EChartsType } from '@/utils/echarts'
+import { initChart } from '@/utils/chart'
 import { api } from '@/api/client'
 import { useSubjectStore } from '@/stores/subject'
 import { triggerBlobDownload } from '@/utils/obsidianVault'
@@ -385,7 +386,7 @@ function jumpToWikilink(targetTitle: string) {
 function renderGraph() {
   if (!graphEl.value || !vaultGraph.value) return
   if (!graphChart) {
-    graphChart = echarts.init(graphEl.value, undefined, { renderer: 'canvas' })
+    graphChart = initChart(graphEl.value, graphChart)
     graphChart.on('click', (params: { dataType?: string; data?: unknown }) => {
       const node = (params?.data ?? null) as { path?: string; name?: string } | null
       if (node?.path) {
@@ -631,22 +632,22 @@ onBeforeUnmount(() => {
 
     <section v-if="vault" class="vault-strip num-tabular">
       <div class="vault-cell">
-        <div class="vault-label"><span class="vault-no">01</span>笔记文件</div>
+        <div class="vault-label">笔记文件</div>
         <div class="vault-val">{{ vault.totalFiles }}<span class="vault-unit">篇</span></div>
         <div class="vault-foot">{{ groupedFiles.length }} 个目录分组</div>
       </div>
       <div class="vault-cell">
-        <div class="vault-label"><span class="vault-no">02</span>双向链接</div>
+        <div class="vault-label">双向链接</div>
         <div class="vault-val">{{ vault.totalWikilinks }}<span class="vault-unit">条</span></div>
         <div class="vault-foot">平均每篇 {{ linkDensity }} 条出链</div>
       </div>
       <div class="vault-cell">
-        <div class="vault-label"><span class="vault-no">03</span>批注回流</div>
+        <div class="vault-label">批注回流</div>
         <div class="vault-val">{{ userNotes.length }}<span class="vault-unit">条</span></div>
         <div class="vault-foot">个人复盘批注已入库</div>
       </div>
       <div class="vault-cell">
-        <div class="vault-label"><span class="vault-no">04</span>知识包</div>
+        <div class="vault-label">知识包</div>
         <div class="vault-val">{{ subjectStore.packs.length }}<span class="vault-unit">个</span></div>
         <div class="vault-foot">当前视角 {{ subjectStore.activeLabel }}</div>
       </div>
@@ -998,12 +999,6 @@ onBeforeUnmount(() => {
   font-size: 12px;
   font-weight: 500;
   color: var(--ink-muted);
-}
-
-.vault-no {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--ink-subtle);
 }
 
 .vault-val {

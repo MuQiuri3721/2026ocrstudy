@@ -1,4 +1,4 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { toast } from 'vue-sonner'
 import { ArrowUp, MessageSquarePlus, Trash2 } from 'lucide-vue-next'
@@ -8,6 +8,7 @@ import { useSubjectStore } from '@/stores/subject'
 import MathText from '@/components/MathText.vue'
 import AsciiWave from '@/components/AsciiWave.vue'
 import CitationDrawer from '@/components/CitationDrawer.vue'
+import ThoughtLine from '@/components/design/ThoughtLine.vue'
 import type { ChatMode, ChatTurn, ServerChatMessage, ServerChatThread } from '@/types/domain'
 
 interface ChatThread {
@@ -256,6 +257,7 @@ async function send() {
       citations: reply.citations,
       model: reply.model,
       grounded: reply.grounded,
+      tier: reply.tier,
       createdAt: Date.now()
     })
     if (!auth.demoMode && thread.serverId) {
@@ -361,6 +363,11 @@ onMounted(async () => {
                 <span v-if="m.role === 'assistant' && m.mode" class="msg-mode">
                   {{ m.mode === 'socratic' ? '苏格拉底引导' : '直接讲解' }}
                 </span>
+                <span
+                  v-if="m.role === 'assistant' && m.tier"
+                  class="msg-tier"
+                  :title="`本题判定为 ${m.tier.label}，按该层级控制讲解深度`"
+                >{{ m.tier.code }} · {{ m.tier.label }}</span>
                 <span v-if="m.role === 'assistant' && m.model" class="msg-model">{{ m.model }}</span>
               </div>
               <div class="msg-body">
@@ -390,6 +397,17 @@ onMounted(async () => {
               <AsciiWave compact />
             </div>
           </template>
+        </div>
+
+        <div v-if="thinking" class="thought">
+          <ThoughtLine
+            label="正在检索知识包并组织回答…"
+            done-label="想好了"
+            :steps="['检索相关考点与原文', '比对你的错题记录', '组织讲解路径']"
+            :working="thinking"
+            :font-size="12.5"
+            collapsible
+          />
         </div>
 
         <div class="composer">
@@ -664,6 +682,15 @@ onMounted(async () => {
   font-size: 10px;
   color: var(--ink-subtle);
 }
+.msg-tier {
+  font-size: 10px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent-wash, #eef3f9);
+  color: var(--ink-muted, #4b5b70);
+  border: 1px solid rgba(29, 59, 99, 0.18);
+  letter-spacing: 0.02em;
+}
 
 .msg-body {
   max-width: 780px;
@@ -824,5 +851,10 @@ onMounted(async () => {
     padding-left: 0;
     min-height: 60vh;
   }
+}
+
+.thought {
+  padding: 0 2px 10px;
+  color: var(--ink-secondary);
 }
 </style>

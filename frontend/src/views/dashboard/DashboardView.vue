@@ -4,7 +4,7 @@ import { useRouter } from 'vue-router'
 import echarts, { type EChartsType } from '@/utils/echarts'
 import { ArrowRight, Clock3, FileText, FileUp, GitBranch } from 'lucide-vue-next'
 import { api } from '@/api/client'
-import type { LearnerProfileOverview, MasteryOverview, MasteryTrendPoint, PrerequisiteGraph as PrereqGraphData } from '@/types/domain'
+import type { KpPrediction, KpPredictionItem, LearnerProfileOverview, MasteryOverview, MasteryTrendPoint, PrerequisiteGraph as PrereqGraphData, WhatIfResult } from '@/types/domain'
 import { useSubjectStore } from '@/stores/subject'
 import MathText from '@/components/MathText.vue'
 import PrerequisiteGraph from '@/components/PrerequisiteGraph.vue'
@@ -17,6 +17,44 @@ const loading = ref(true)
 const overview = ref<MasteryOverview | null>(null)
 const trend = ref<MasteryTrendPoint[]>([])
 const profile = ref<LearnerProfileOverview | null>(null)
+
+// P1-5 / P2-6：可校准预测 + What-if 沙盘（从夜色版回迁，样式改用纸墨 token）
+const prediction = ref<KpPrediction | null>(null)
+const whatIf = ref<WhatIfResult | null>(null)
+const whatIfCode = ref('')
+const whatIfLoading = ref(false)
+
+const pct = (v: number | null | undefined) => `${Math.round((v ?? 0) * 1000) / 10}%`
+
+const intervalStyle = (item: KpPredictionItem) => ({
+  left: `${Math.max(0, Math.min(100, item.lower * 100))}%`,
+  width: `${Math.max(1, Math.min(100, (item.upper - item.lower) * 100))}%`
+})
+
+async function loadPrediction() {
+  try {
+    prediction.value = await api.getPrediction(subjectStore.activeSubject)
+  } catch {
+    prediction.value = null
+  }
+}
+
+async function selectPrediction(item: KpPredictionItem) {
+  if (whatIfCode.value === item.kpCode) {
+    whatIfCode.value = ''
+    whatIf.value = null
+    return
+  }
+  whatIfCode.value = item.kpCode
+  whatIfLoading.value = true
+  try {
+    whatIf.value = await api.getWhatIf(item.kpCode)
+  } catch {
+    whatIf.value = null
+  } finally {
+    whatIfLoading.value = false
+  }
+}
 
 const todayLabel = computed(() => {
   const now = new Date()
@@ -234,9 +272,15 @@ async function loadDashboard() {
 }
 
 watch(() => subjectStore.activeSubject, loadDashboard)
+watch(() => subjectStore.activeSubject, () => {
+  whatIf.value = null
+  whatIfCode.value = ''
+  void loadPrediction()
+})
 
 onMounted(async () => {
   await loadDashboard()
+  void loadPrediction()
   window.addEventListener('resize', handleResize)
 })
 
@@ -461,6 +505,92 @@ onBeforeUnmount(() => {
         </tbody>
         </table>
       </div>
+    </section>
+
+    <section class="chart-box prediction-card">
+      <div class="box-head">
+        <div>
+          <h2 class="editorial-title box-title">可校准预测 · 下次答对概率</h2>
+          <p class="box-sub">
+            不只给一个掌握度数字，还给「区间 + 把握度」；点左侧任一知识点，可模拟「把先修补到
+            {{ pct(0.8) }}」后掌握度会到多少。
+          </p>
+        </div>
+        <div v-if="prediction" class="calib-chip num-tabular" :title="prediction.calibration.note">
+          <span class="calib-label">校准误差 ECE</span>
+          <span class="calib-ece">{{ prediction.calibration.samples ? pct(prediction.calibration.ece) : '—' }}</span>
+          <span class="calib-samples">{{ prediction.calibration.samples }} 条历史样本</span>
+        </div>
+      </div>
+
+      <div v-if="prediction && prediction.items.length" class="prediction-grid">
+        <ul class="prediction-list">
+          <li
+            v-for="item in prediction.items.slice(0, 4)"
+            :key="item.kpCode"
+            :class="{ active: whatIfCode === item.kpCode }"
+            @click="selectPrediction(item)"
+          >
+            <div class="pred-head">
+              <span class="pred-name">{{ item.name }}</span>
+              <span class="pred-level">{{ item.level }}</span>
+            </div>
+            <div class="interval-track">
+              <span class="interval-range" :style="intervalStyle(item)" />
+              <span class="interval-dot" :style="{ left: `${Math.min(99, item.mastery * 100)}%` }" />
+            </div>
+            <div class="pred-meta num-tabular">
+              掌握度 {{ pct(item.mastery) }} · 区间 {{ pct(item.lower) }}–{{ pct(item.upper) }} · 把握度 {{ pct(item.confidence) }}
+            </div>
+          </li>
+        </ul>
+
+        <div v-loading="whatIfLoading" class="whatif-panel">
+          <template v-if="whatIf">
+            <div class="whatif-head">
+              <span class="whatif-title">{{ whatIf.name }}</span>
+              <span class="whatif-gain num-tabular">+{{ pct(whatIf.gain) }}</span>
+            </div>
+            <div class="whatif-projection num-tabular">
+              <span class="whatif-now">{{ pct(whatIf.current) }}</span>
+              <ArrowRight :size="16" class="whatif-arrow" />
+              <span class="whatif-after">{{ pct(whatIf.projected) }}</span>
+              <span class="whatif-note">若先修补到 {{ pct(whatIf.targetLevel) }}</span>
+            </div>
+            <table v-if="whatIf.steps.length" class="editorial-table num-tabular whatif-table">
+              <thead>
+                <tr>
+                  <th>先修知识点</th>
+                  <th>当前</th>
+                  <th>缺口</th>
+                  <th style="text-align: right">预计贡献</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="step in whatIf.steps" :key="step.kpCode">
+                  <td>
+                    <div class="kp-name">{{ step.name }}</div>
+                    <div class="kp-code">{{ step.kpCode }}</div>
+                  </td>
+                  <td>{{ pct(step.mastery) }}</td>
+                  <td>{{ pct(step.gap) }}</td>
+                  <td style="text-align: right" class="whatif-contrib">+{{ pct(step.contribution) }}</td>
+                </tr>
+              </tbody>
+            </table>
+            <p v-else class="whatif-empty-tip">该知识点的上游先修已达到目标水平，没有可再压缩的缺口。</p>
+            <p class="whatif-assumption">{{ whatIf.assumption }}</p>
+          </template>
+          <div v-else class="whatif-placeholder">
+            <GitBranch :size="18" />
+            <p>点左侧任一知识点，模拟「把它的先修补到 {{ pct(0.8) }}」后，它的掌握度会到多少。</p>
+            <p class="whatif-placeholder-sub">这不是重训模型，是按固定传导系数折算的可解释近似，每一步贡献都会列出来。</p>
+          </div>
+        </div>
+      </div>
+      <p v-else class="pred-empty">
+        还没有足够的答题样本做校准预测。完成一次试卷归因后，这里会给出每个知识点的「区间 + 把握度」，并能模拟「把先修补到 80%」后的变化。
+      </p>
     </section>
 
     <GrowthAnalyticsSection :subject="subjectStore.activeSubject" />
@@ -821,6 +951,231 @@ onBeforeUnmount(() => {
   .charts-row {
     grid-template-columns: 1fr;
     gap: 30px;
+  }
+}
+
+/* ===== 可校准预测 / 反事实沙盘（纸墨 token） ===== */
+.prediction-card {
+  padding: 22px 24px 24px;
+}
+
+.calib-chip {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-hairline);
+  border-radius: 999px;
+  background: var(--bg-surface-muted);
+}
+
+.calib-label {
+  font-size: 11px;
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+}
+
+.calib-ece {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.calib-samples {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.pred-empty {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink-muted);
+}
+
+.prediction-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 26px;
+  margin-top: 16px;
+}
+
+.prediction-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.prediction-list li {
+  padding: 11px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.prediction-list li + li {
+  margin-top: 2px;
+}
+
+.prediction-list li:hover,
+.prediction-list li.active {
+  background: var(--bg-surface-muted);
+  border-color: var(--border-hairline);
+}
+
+.pred-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pred-name {
+  font-size: 13.5px;
+  color: var(--ink-primary);
+}
+
+.pred-level {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.interval-track {
+  position: relative;
+  height: 4px;
+  margin: 9px 0 7px;
+  border-radius: 999px;
+  background: var(--border-hairline);
+}
+
+.interval-range {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: rgba(23, 24, 26, 0.28);
+}
+
+.interval-dot {
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--ink-primary);
+  transform: translateY(-50%);
+}
+
+.pred-meta {
+  font-size: 11px;
+  color: var(--ink-muted);
+  letter-spacing: 0.01em;
+}
+
+.whatif-panel {
+  border-left: 1px solid var(--border-hairline);
+  padding-left: 24px;
+  min-height: 220px;
+}
+
+.whatif-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.whatif-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.whatif-gain {
+  font-size: 13px;
+  color: var(--jade);
+}
+
+.whatif-projection {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 10px 0 14px;
+}
+
+.whatif-now {
+  font-size: 17px;
+  color: var(--ink-muted);
+}
+
+.whatif-arrow {
+  color: var(--ink-muted);
+}
+
+.whatif-after {
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.whatif-note {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.whatif-table {
+  width: 100%;
+}
+
+.whatif-contrib {
+  color: var(--jade);
+}
+
+.whatif-assumption {
+  margin: 12px 0 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.whatif-empty-tip {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.whatif-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--ink-muted);
+}
+
+.whatif-placeholder p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.whatif-placeholder-sub {
+  font-size: 11.5px;
+  opacity: 0.85;
+}
+
+@media (max-width: 960px) {
+  .prediction-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .whatif-panel {
+    border-left: none;
+    padding-left: 0;
+    border-top: 1px solid var(--border-hairline);
+    padding-top: 16px;
   }
 }
 </style>

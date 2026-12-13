@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import echarts, { type EChartsType } from '@/utils/echarts'
+import type { EChartsType } from '@/utils/echarts'
+import { CHART_INK, autoResize, initChart } from '@/utils/chart'
 import { AlertTriangle, CheckCircle2, Flame, Sparkles, TrendingUp } from 'lucide-vue-next'
 import { api } from '@/api/client'
 import type { ExamComparisonResponse, StudyHeatmapCell, StudyHeatmapResponse } from '@/types/domain'
@@ -41,33 +42,30 @@ const heatmapWeeks = computed<StudyHeatmapCell[][]>(() => {
 
 function renderCompareChart() {
   if (!chartRef.value || !comparison.value?.exams.length) return
-  if (!chart) chart = echarts.init(chartRef.value)
+  chart = initChart(chartRef.value, chart)
   const exams = comparison.value.exams
   chart.setOption({
+    animationDelay: 90,
     tooltip: { trigger: 'axis' },
-    legend: { top: 0, right: 0, textStyle: { fontSize: 12, color: '#52525B' } },
-    grid: { top: 38, right: 44, bottom: 38, left: 46 },
+    legend: { top: 0, left: 0 },
+    grid: { top: 26, right: 44, bottom: 38, left: 46 },
     xAxis: {
       type: 'category',
       data: exams.map((e) => (e.title.length > 10 ? `${e.title.slice(0, 10)}…` : e.title)),
-      axisLine: { lineStyle: { color: '#E4E4E7' } },
-      axisLabel: { color: '#52525B', fontSize: 11 }
+      axisLabel: { fontSize: 11 }
     },
     yAxis: [
       {
         type: 'value',
-        name: '正确率%',
         min: 0,
         max: 100,
-        axisLabel: { formatter: '{value}%', color: '#71717A', fontSize: 11 },
-        splitLine: { lineStyle: { color: '#F4F4F5', type: 'dashed' } }
+        axisLabel: { formatter: '{value}%' }
       },
       {
         type: 'value',
-        name: '掌握度%',
         min: 0,
         max: 100,
-        axisLabel: { formatter: '{value}%', color: '#71717A', fontSize: 11 },
+        axisLabel: { formatter: '{value}%' },
         splitLine: { show: false }
       }
     ],
@@ -75,18 +73,25 @@ function renderCompareChart() {
       {
         name: '试卷正确率',
         type: 'bar',
-        barMaxWidth: 28,
-        itemStyle: { color: 'rgba(44, 44, 47, 0.16)', borderColor: '#2C2C2F', borderWidth: 1, borderRadius: [4, 4, 0, 0] },
+        barMaxWidth: 26,
+        itemStyle: {
+          color: 'rgba(23,24,26,0.10)',
+          borderColor: CHART_INK.ink,
+          borderWidth: 1,
+          borderRadius: [2, 2, 0, 0]
+        },
+        emphasis: { itemStyle: { color: 'rgba(23,24,26,0.18)' } },
         data: exams.map((e) => e.accuracyRate)
       },
       {
         name: '综合掌握度',
         type: 'line',
         yAxisIndex: 1,
-        smooth: 0.25,
-        symbolSize: 8,
-        lineStyle: { width: 2.5, color: '#18181B' },
-        itemStyle: { color: '#18181B' },
+        showSymbol: false,
+        symbolSize: 6,
+        lineStyle: { width: 2.2, color: CHART_INK.vermilion },
+        itemStyle: { color: CHART_INK.vermilion },
+        emphasis: { focus: 'series' },
         data: exams.map((e) => Math.round(e.avgMastery * 100))
       }
     ]
@@ -109,6 +114,8 @@ async function loadData() {
   }
 }
 
+let stopObserve: (() => void) | null = null
+
 function handleResize() {
   chart?.resize()
 }
@@ -117,9 +124,11 @@ watch(() => props.subject, loadData)
 onMounted(() => {
   void loadData()
   window.addEventListener('resize', handleResize)
+  stopObserve = autoResize(chartRef.value, handleResize)
 })
 onBeforeUnmount(() => {
   window.removeEventListener('resize', handleResize)
+  stopObserve?.()
   chart?.dispose()
 })
 </script>

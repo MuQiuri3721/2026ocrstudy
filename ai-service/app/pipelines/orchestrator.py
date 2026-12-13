@@ -369,6 +369,31 @@ class OfflinePipeline:
             TextLine(block.text, *block.bbox, confidence=block.confidence)
             for block in blocks
         ]
+        # 小字号题号在整页 OCR 里常被丢掉，这里对左侧窄条放大一次补回锚点
+        try:
+            from app.pipelines.number_recovery import attach_numbers, recover_anchors
+            from app.pipelines.structure import question_number
+
+            # 只有「题号序列出现断号」时才值得再跑一遍左侧窄条：
+            # 合成卷题号连续，跑一次纯属浪费；真卷常有 Q5/Q7 被 OCR 吞掉。
+            detected = sorted(
+                {num for num in (question_number(line.text) for line in lines) if num}
+            )
+            has_gap = any(
+                detected[index + 1] - detected[index] > 1 for index in range(len(detected) - 1)
+            )
+            anchors = (
+                recover_anchors(processed_image, self.adapter, processed_image.shape[1])
+                if has_gap
+                else []
+            )
+            if anchors:
+                lines, recovered = attach_numbers(lines, anchors, processed_image.shape[1])
+                if recovered:
+                    vlm_stats = {**vlm_stats, "numbers_recovered": recovered}
+        except Exception as exc:  # 补号失败不影响主流程
+            logger.debug("题号找回失败：%s", exc)
+
         page = analyze_page(lines, page_width=processed_image.shape[1])
         return page["questions"], page["layout"], vlm_stats
 

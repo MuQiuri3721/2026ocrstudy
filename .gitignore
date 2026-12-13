@@ -60,3 +60,6 @@ data/samples/papers/capture/
 
 # �ⲿ���ݼ�������󣬰������أ�
 data/external/
+
+# 本地临时文件
+tmp*

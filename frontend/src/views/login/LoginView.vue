@@ -5,6 +5,8 @@ import { toast } from 'vue-sonner'
 import { ArrowRight, RefreshCw } from 'lucide-vue-next'
 import { api } from '@/api/client'
 import { useAuthStore } from '@/stores/auth'
+import { useMagnetic, useTilt } from '@/composables/useMotion'
+import CursorGrid from '@/components/vue-bits/CursorGrid.vue'
 
 const router = useRouter()
 const auth = useAuthStore()
@@ -161,6 +163,12 @@ function enterDemo() {
   router.push('/dashboard')
 }
 
+const cardRef = ref<HTMLElement | null>(null)
+const demoBtnRef = ref<HTMLElement | null>(null)
+
+useTilt(() => cardRef.value, 2.2)
+useMagnetic(() => demoBtnRef.value, 0.14)
+
 onMounted(() => {
   refreshCaptcha()
   if (sessionStorage.getItem('zhiyue_auth_expired') === '1') {
@@ -177,16 +185,35 @@ onBeforeUnmount(() => {
 <template>
   <div class="login-page">
     <section class="showcase-panel">
+      <div class="hero-bg" aria-hidden="true" />
+      <CursorGrid
+        class="hero-cursor"
+        aria-hidden="true"
+        :cell-size="48"
+        :radius="200"
+        falloff="smooth"
+        grid-style="crosses"
+        :grid-opacity="0.5"
+        :spotlight="0.85"
+        :fill-opacity="0.05"
+        :edge-fade="0.4"
+        :fade-duration="950"
+        :hold-time="500"
+        :click-pulse="true"
+        :light-mode="true"
+        color="#B42318"
+        grid-color="rgba(23,24,26,0.18)"
+      />
       <div class="showcase-inner">
         <div class="brand-lockup">
-          <span class="brand-mark">知</span>
+          <span class="brand-mark seal">知<span class="seal-ripple" aria-hidden="true" /></span>
           <span class="brand-name">知阅启思</span>
           <span class="brand-tag">纸本 · 双链 · 可溯源</span>
         </div>
 
         <h1 class="hero-headline">
-          让每一份课程文档与试卷，<br />
-          成为可溯源的认知诊断档案。
+          <span class="line-mask"><span class="line" style="--i: 0">让每一份课程文档与试卷，</span></span>
+          <span class="line-mask"><span class="line" style="--i: 1">成为可溯源的认知诊断档案。</span></span>
         </h1>
         <p class="hero-lead">
           融合 OpenCV 脱敏矫正、双栏结构化识别、可插拔多学科分片知识库与引用双校验引擎，
@@ -195,21 +222,18 @@ onBeforeUnmount(() => {
 
         <div class="feature-list">
           <div class="feat-item">
-            <span class="feat-no">01</span>
             <div>
               <div class="feat-title">页眉隐私脱敏 · 11 表 SQL 强隔离</div>
               <div class="feat-desc">上传自动剥离 EXIF 并遮盖密封线与姓名学号，轻量零 PyTorch 容器基线。</div>
             </div>
           </div>
           <div class="feat-item">
-            <span class="feat-no">02</span>
             <div>
               <div class="feat-title">引用 ID 闭合 + 语义支撑双校验</div>
               <div class="feat-desc">每条归因角标均可回跳课标原文知识卡片，低支撑自动重试或降级拒答。</div>
             </div>
           </div>
           <div class="feat-item">
-            <span class="feat-no">03</span>
             <div>
               <div class="feat-title">确定性掌握度 · 先修图谱 BFS 溯源</div>
               <div class="feat-desc">贝叶斯平滑与指数滑动精确追踪学情，沿交互式先修链直击薄弱根因。</div>
@@ -228,7 +252,7 @@ onBeforeUnmount(() => {
     </section>
 
     <section class="auth-panel">
-      <div class="auth-card paper-card">
+      <div ref="cardRef" class="auth-card paper-card tilt" data-spotlight>
         <div class="auth-head">
           <h2>{{ mode === 'login' ? '登录研学工作台' : '创建个人隔离账号' }}</h2>
           <p>{{ mode === 'login' ? '输入账号进入个人错题与学情档案' : '手机号 + 短信验证码完成注册，邮箱可选' }}</p>
@@ -250,7 +274,7 @@ onBeforeUnmount(() => {
             <label>密码</label>
             <el-input v-model="loginForm.password" type="password" show-password placeholder="请输入密码" size="large" />
           </div>
-          <el-button type="primary" size="large" native-type="submit" :loading="submitting" class="submit-btn">
+          <el-button type="primary" size="large" native-type="submit" :loading="submitting" class="submit-btn sheen">
             登录研学工作台
             <ArrowRight :size="15" style="margin-left: 6px" />
           </el-button>
@@ -311,14 +335,14 @@ onBeforeUnmount(() => {
             <el-input v-model="regForm.password" type="password" show-password placeholder="至少 8 位字符" />
           </div>
 
-          <el-button type="primary" size="large" native-type="submit" :loading="submitting" class="submit-btn">
+          <el-button type="primary" size="large" native-type="submit" :loading="submitting" class="submit-btn sheen">
             创建隔离账号并登录
           </el-button>
         </form>
 
         <div class="divider"><span>或免配置立即评审体验</span></div>
 
-        <button type="button" class="demo-entry-btn" @click="enterDemo">
+        <button ref="demoBtnRef" type="button" class="demo-entry-btn magnetic" @click="enterDemo">
           <div>
             <div class="demo-entry-title">一键进入离线完整演示模式</div>
             <div class="demo-entry-sub">内置高中数学 / 高中物理 / 计算机 408 多学科试卷与先修图</div>
@@ -362,15 +386,21 @@ onBeforeUnmount(() => {
 .brand-mark {
   width: 30px;
   height: 30px;
-  border-radius: 7px;
-  background: var(--ink-primary);
-  color: var(--ink-inverse);
+  border-radius: var(--radius-xs);
+  background: var(--vermilion);
+  color: #FBF4ED;
   font-family: var(--font-serif);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 16px;
+  line-height: 1;
+  padding-top: 1px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 250, 245, 0.32),
+    0 1px 2px rgba(180, 35, 24, 0.24);
+  transform: rotate(-3deg);
 }
 
 .brand-name {
@@ -422,14 +452,6 @@ onBeforeUnmount(() => {
   gap: 14px;
   padding: 15px 0;
   border-bottom: 1px solid var(--border-hairline);
-}
-
-.feat-no {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  line-height: 1.95;
-  color: var(--ink-subtle);
-  flex-shrink: 0;
 }
 
 .feat-title {
@@ -654,5 +676,132 @@ onBeforeUnmount(() => {
   .showcase-panel {
     display: none;
   }
+}
+/* ============ 扉页动效：纸墨语气 ============ */
+.showcase-panel {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: -18% -12%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-bg::before,
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(52px);
+}
+
+.hero-bg::before {
+  width: 48%;
+  height: 54%;
+  left: 2%;
+  top: 6%;
+  background: radial-gradient(circle, rgba(180, 35, 24, 0.1), transparent 70%);
+  animation: ink-drift 22s ease-in-out infinite alternate;
+}
+
+.hero-bg::after {
+  width: 42%;
+  height: 48%;
+  right: 4%;
+  bottom: 4%;
+  background: radial-gradient(circle, rgba(6, 118, 71, 0.09), transparent 70%);
+  animation: ink-drift 29s ease-in-out infinite alternate-reverse;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image: repeating-linear-gradient(90deg, var(--border-hairline) 0 1px, transparent 1px 96px);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 16%, #000 84%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 16%, #000 84%, transparent);
+}
+
+.showcase-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.brand-lockup {
+  animation: fade-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.brand-mark.seal {
+  position: relative;
+  animation: seal-stamp 0.95s cubic-bezier(0.2, 1.2, 0.35, 1) both;
+}
+
+.seal-ripple {
+  position: absolute;
+  inset: -2px;
+  border: 1px solid var(--vermilion);
+  border-radius: inherit;
+  animation: seal-ripple 1.6s ease-out 0.4s both;
+}
+
+.hero-lead {
+  animation: fade-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 0.38s;
+}
+
+.feature-list .feat-item {
+  animation: fade-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.feature-list .feat-item:nth-child(1) {
+  animation-delay: 0.5s;
+}
+
+.feature-list .feat-item:nth-child(2) {
+  animation-delay: 0.58s;
+}
+
+.feature-list .feat-item:nth-child(3) {
+  animation-delay: 0.66s;
+}
+
+.metric-strip {
+  animation: fade-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 0.8s;
+}
+
+.auth-card {
+  animation: card-fade 0.7s ease both;
+  animation-delay: 0.14s;
+}
+
+.auth-card:focus-within {
+  transform: none !important;
+}
+
+@keyframes card-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.hero-cursor {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.9;
+}
+
+.showcase-inner {
+  position: relative;
+  z-index: 2;
 }
 </style>

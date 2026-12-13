@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import echarts, { type EChartsType } from '@/utils/echarts'
+import type { EChartsType } from '@/utils/echarts'
+import { CHART_INK, autoResize, initChart } from '@/utils/chart'
 import { AlertTriangle, CheckCircle2, Flame, Sparkles, TrendingUp } from 'lucide-vue-next'
 import { api } from '@/api/client'
 import type { ExamComparisonResponse, StudyHeatmapCell, StudyHeatmapResponse } from '@/types/domain'
@@ -41,47 +42,30 @@ const heatmapWeeks = computed<StudyHeatmapCell[][]>(() => {
 
 function renderCompareChart() {
   if (!chartRef.value || !comparison.value?.exams.length) return
-  if (!chart) chart = echarts.init(chartRef.value)
+  chart = initChart(chartRef.value, chart)
   const exams = comparison.value.exams
   chart.setOption({
+    animationDelay: 90,
     tooltip: { trigger: 'axis' },
-    // 窄屏下顶部右侧图例会顶到画布边缘，改为底部居中并缩小字号
-    legend: {
-      bottom: 0,
-      left: 'center',
-      itemWidth: 14,
-      itemGap: 12,
-      textStyle: { fontSize: 11, color: '#52525B' }
-    },
-    grid: { top: 34, right: 40, bottom: 46, left: 44 },
+    legend: { top: 0, left: 0 },
+    grid: { top: 26, right: 44, bottom: 38, left: 46 },
     xAxis: {
       type: 'category',
       data: exams.map((e) => (e.title.length > 10 ? `${e.title.slice(0, 10)}…` : e.title)),
-      axisLine: { lineStyle: { color: '#E4E4E7' } },
-      // 窄屏下旋转标签会压到图例，改为固定宽度截断，悬停 tooltip 仍显示完整卷名
-      axisLabel: {
-        interval: 0,
-        fontSize: 9,
-        width: 56,
-        overflow: 'truncate',
-        color: '#52525B'
-      }
+      axisLabel: { fontSize: 11 }
     },
     yAxis: [
       {
         type: 'value',
-        name: '正确率%',
         min: 0,
         max: 100,
-        axisLabel: { formatter: '{value}%', color: '#71717A', fontSize: 11 },
-        splitLine: { lineStyle: { color: '#F4F4F5', type: 'dashed' } }
+        axisLabel: { formatter: '{value}%' }
       },
       {
         type: 'value',
-        name: '掌握度%',
         min: 0,
         max: 100,
-        axisLabel: { formatter: '{value}%', color: '#71717A', fontSize: 11 },
+        axisLabel: { formatter: '{value}%' },
         splitLine: { show: false }
       }
     ],
@@ -89,18 +73,25 @@ function renderCompareChart() {
       {
         name: '试卷正确率',
         type: 'bar',
-        barMaxWidth: 28,
-        itemStyle: { color: 'rgba(44, 44, 47, 0.16)', borderColor: '#2C2C2F', borderWidth: 1, borderRadius: [4, 4, 0, 0] },
+        barMaxWidth: 26,
+        itemStyle: {
+          color: 'rgba(23,24,26,0.10)',
+          borderColor: CHART_INK.ink,
+          borderWidth: 1,
+          borderRadius: [2, 2, 0, 0]
+        },
+        emphasis: { itemStyle: { color: 'rgba(23,24,26,0.18)' } },
         data: exams.map((e) => e.accuracyRate)
       },
       {
         name: '综合掌握度',
         type: 'line',
         yAxisIndex: 1,
-        smooth: 0.25,
-        symbolSize: 8,
-        lineStyle: { width: 2.5, color: '#18181B' },
-        itemStyle: { color: '#18181B' },
+        showSymbol: false,
+        symbolSize: 6,
+        lineStyle: { width: 2.2, color: CHART_INK.vermilion },
+        itemStyle: { color: CHART_INK.vermilion },
+        emphasis: { focus: 'series' },
         data: exams.map((e) => Math.round(e.avgMastery * 100))
       }
     ]
@@ -123,6 +114,8 @@ async function loadData() {
   }
 }
 
+let stopObserve: (() => void) | null = null
+
 function handleResize() {
   chart?.resize()
 }
@@ -131,9 +124,11 @@ watch(() => props.subject, loadData)
 onMounted(() => {
   void loadData()
   window.addEventListener('resize', handleResize)
+  stopObserve = autoResize(chartRef.value, handleResize)
 })
 onBeforeUnmount(() => {
   window.removeEventListener('resize', handleResize)
+  stopObserve?.()
   chart?.dispose()
 })
 </script>
@@ -281,19 +276,16 @@ onBeforeUnmount(() => {
   flex-direction: column;
   gap: 30px;
   margin-top: 34px;
-  min-width: 0;
 }
 
-/* 与看板其他区带同构：一条墨线起头，不再单独套卡片；内边距保证文字不贴边 */
+/* 与看板其他区带同构：一条墨线起头，不再单独套卡片 */
 .heatmap-card,
 .compare-card {
-  padding: 16px 16px 4px;
+  padding: 16px 0 0;
   border-top: 1.5px solid var(--ink-primary);
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-  min-width: 0;
-  max-width: 100%;
 }
 
 .card-head {
@@ -301,40 +293,28 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   align-items: flex-start;
   gap: 14px;
-  row-gap: 10px;
   flex-wrap: wrap;
   margin-bottom: 14px;
-}
-
-.card-head > div:first-child {
-  min-width: 0;
-  flex: 1 1 260px;
 }
 
 .card-title {
   display: inline-flex;
   align-items: center;
-  flex-wrap: wrap;
   gap: 7px;
   margin: 0;
   font-size: 16px;
-  line-height: 1.4;
-  min-width: 0;
 }
 
 .card-sub {
   margin: 4px 0 0;
   font-size: 12.5px;
-  line-height: 1.6;
   color: var(--ink-muted);
-  overflow-wrap: anywhere;
 }
 
 .hm-stats {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 14px;
+  gap: 14px;
   font-size: 12px;
   color: var(--ink-secondary);
 }
@@ -407,7 +387,6 @@ onBeforeUnmount(() => {
 
 .delta-badges {
   display: flex;
-  flex-wrap: wrap;
   gap: 8px;
 }
 
@@ -450,17 +429,14 @@ onBeforeUnmount(() => {
   border-radius: var(--radius-md);
   border: 1px solid var(--border-hairline);
   background: var(--bg-canvas);
-  min-width: 0;
 }
 
 .kp-box-head {
   display: inline-flex;
   align-items: center;
-  flex-wrap: wrap;
   gap: 6px;
   font-size: 12.5px;
   font-weight: 700;
-  line-height: 1.5;
   margin-bottom: 10px;
 }
 
@@ -480,23 +456,14 @@ onBeforeUnmount(() => {
 
 .kp-row {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: 6px 8px;
+  align-items: center;
+  gap: 8px;
   font-size: 12.5px;
-  line-height: 1.55;
-  padding: 8px 12px;
+  padding: 7px 10px;
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
   border-radius: 6px;
-  min-width: 0;
-}
-
-.kp-row > div {
-  min-width: 0;
-  flex: 1 1 55%;
-  overflow-wrap: anywhere;
 }
 
 .kp-sub {
@@ -504,8 +471,6 @@ onBeforeUnmount(() => {
   font-size: 11px;
   font-family: var(--font-mono);
   color: var(--ink-muted);
-  display: inline-block;
-  overflow-wrap: anywhere;
 }
 
 .gain-tag {
@@ -513,7 +478,6 @@ onBeforeUnmount(() => {
   font-weight: 600;
   color: var(--jade);
   white-space: nowrap;
-  margin-left: auto;
 }
 
 .risk-tag {
@@ -521,7 +485,6 @@ onBeforeUnmount(() => {
   font-weight: 600;
   color: var(--vermilion);
   white-space: nowrap;
-  margin-left: auto;
 }
 
 .kp-empty {
@@ -535,14 +498,13 @@ onBeforeUnmount(() => {
   border-radius: var(--radius-md);
   border: 1px solid var(--border-strong);
   background: var(--bg-surface);
-  min-width: 0;
 }
 
 .coach-top {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: 8px 10px;
+  align-items: center;
+  gap: 10px;
   flex-wrap: wrap;
   margin-bottom: 8px;
 }
@@ -550,14 +512,10 @@ onBeforeUnmount(() => {
 .coach-title {
   display: inline-flex;
   align-items: center;
-  flex-wrap: wrap;
   gap: 6px;
   font-size: 13.5px;
   font-weight: 700;
-  line-height: 1.55;
   color: var(--ink-primary);
-  min-width: 0;
-  overflow-wrap: anywhere;
 }
 
 .gain-range {
@@ -578,26 +536,5 @@ onBeforeUnmount(() => {
   font-size: 12.5px;
   color: var(--ink-secondary);
   line-height: 1.55;
-  overflow-wrap: anywhere;
-}
-
-@media (max-width: 560px) {
-  .heatmap-card,
-  .compare-card {
-    padding: 14px 14px 4px;
-  }
-
-  .kp-box,
-  .coach-box {
-    padding: 12px 14px;
-  }
-
-  .kp-row {
-    padding: 8px 10px;
-  }
-
-  .hm-stats {
-    gap: 6px 12px;
-  }
 }
 </style>

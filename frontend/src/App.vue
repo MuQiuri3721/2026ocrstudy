@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { Toaster } from 'vue-sonner'
+import { useCardSpotlight } from '@/composables/useMotion'
+
+useCardSpotlight()
 </script>
 
 <template>
@@ -15,5 +18,9 @@ import { Toaster } from 'vue-sonner'
       }
     }"
   />
-  <router-view />
+  <router-view v-slot="{ Component, route }">
+    <transition name="page" mode="out-in">
+      <component :is="Component" :key="route.path" />
+    </transition>
+  </router-view>
 </template>

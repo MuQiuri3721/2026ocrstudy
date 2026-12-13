@@ -12,22 +12,13 @@ export default defineConfig({
   server: {
     port: 5173,
     watch: {
-      // 编辑器保存时的临时目录会触发 Windows EBUSY，直接忽略掉
-      ignored: ['**/.*.tmpdir/**', '**/*.tmp', '**/.tmp/**']
+      // DSH / 部分编辑器的「原子写」会先建 .<file>.<pid>.<uuid>.tmpdir 目录再改名，
+      // chokidar 一旦监视到临时文件就抛 EBUSY，会把整个 dev server 直接搞挂。
+      ignored: ['**/.*.tmpdir/**', '**/*.tmp', '**/node_modules/**', '**/.git/**']
     },
     proxy: {
       '/api': {
         target: 'http://localhost:8080',
-        changeOrigin: true
-      }
-    }
-  },
-  // 生产构建本地预览（npm run preview）同样需要把 /api 转发到后端
-  preview: {
-    port: 5173,
-    proxy: {
-      '/api': {
-        target: 'http://127.0.0.1:8080',
         changeOrigin: true
       }
     }

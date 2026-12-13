@@ -13,7 +13,8 @@ import {
   Sparkles,
   Target
 } from 'lucide-vue-next'
-import echarts, { type EChartsType } from '@/utils/echarts'
+import type { EChartsType } from '@/utils/echarts'
+import { CHART_INK, autoResize, initChart } from '@/utils/chart'
 import { api } from '@/api/client'
 import StudyHeatmapCard from '@/components/StudyHeatmapCard.vue'
 import { useSubjectStore } from '@/stores/subject'
@@ -56,22 +57,17 @@ async function toggleDay(dayKey: string) {
 
 function renderRadar() {
   if (!radarEl.value || !profile.value) return
-  if (!radarChart) radarChart = echarts.init(radarEl.value)
+  radarChart = initChart(radarEl.value, radarChart)
   const dims = profile.value.dimensions
   radarChart.setOption({
-    tooltip: {
-      trigger: 'item',
-      backgroundColor: '#18181B',
-      borderWidth: 0,
-      textStyle: { color: '#FAFAFA', fontSize: 12 }
-    },
+    tooltip: { trigger: 'item' },
     radar: {
       radius: '66%',
       splitNumber: 4,
-      axisName: { color: '#4A4A4C', fontSize: 12, fontWeight: 600 },
-      splitLine: { lineStyle: { color: '#E4E4E7' } },
-      splitArea: { areaStyle: { color: ['#FFFFFF', '#F8F9FA'] } },
-      axisLine: { lineStyle: { color: '#E4E4E7' } },
+      axisName: { color: CHART_INK.inkSoft, fontSize: 12 },
+      splitLine: { lineStyle: { color: CHART_INK.hairline } },
+      splitArea: { areaStyle: { color: ['rgba(23,24,26,0.012)', 'rgba(23,24,26,0.035)'] } },
+      axisLine: { lineStyle: { color: CHART_INK.hairline } },
       indicator: dims.map((d) => ({ name: d.name, max: 100 }))
     },
     series: [
@@ -79,10 +75,14 @@ function renderRadar() {
         name: '五维认知评估',
         type: 'radar',
         symbol: 'circle',
-        symbolSize: 6,
-        lineStyle: { color: '#2C2C2F', width: 2 },
-        itemStyle: { color: '#2C2C2F' },
-        areaStyle: { color: 'rgba(23, 24, 26, 0.10)' },
+        symbolSize: 5,
+        lineStyle: { color: CHART_INK.vermilion, width: 1.8 },
+        itemStyle: { color: CHART_INK.vermilion, borderColor: '#FFFFFF', borderWidth: 1.5 },
+        areaStyle: { color: 'rgba(180,35,24,0.075)' },
+        emphasis: {
+          lineStyle: { width: 2.4 },
+          areaStyle: { color: 'rgba(180,35,24,0.14)' }
+        },
         data: [{ value: dims.map((d) => d.score), name: profile.value.archetype.title }]
       }
     ]
@@ -105,6 +105,8 @@ async function loadAll() {
   }
 }
 
+let stopObserve: (() => void) | null = null
+
 function handleResize() {
   radarChart?.resize()
 }
@@ -114,9 +116,11 @@ watch(() => subjectStore.activeSubject, loadAll)
 onMounted(() => {
   loadAll()
   window.addEventListener('resize', handleResize)
+  stopObserve = autoResize(radarEl.value, handleResize)
 })
 onBeforeUnmount(() => {
   window.removeEventListener('resize', handleResize)
+  stopObserve?.()
   radarChart?.dispose()
   radarChart = null
 })

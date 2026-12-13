@@ -6,6 +6,7 @@ import {
   BarChart3,
   BookMarked,
   Brain,
+  ChevronDown,
   Clock3,
   FileUp,
   Layers,
@@ -22,11 +23,14 @@ import {
 import { api } from '@/api/client'
 import { useAuthStore } from '@/stores/auth'
 import { useSubjectStore } from '@/stores/subject'
+import GradualBlur from '@/components/vue-bits/GradualBlur.vue'
 import EvalAuditDrawer from '@/components/EvalAuditDrawer.vue'
 import SubjectCatalogDrawer from '@/components/SubjectCatalogDrawer.vue'
 import CommandPalette from '@/components/CommandPalette.vue'
+import FolderNav from '@/components/design/FolderNav.vue'
 
 const route = useRoute()
+const isNight = computed(() => route.path.startsWith('/dashboard'))
 const router = useRouter()
 const auth = useAuthStore()
 const subjectStore = useSubjectStore()
@@ -34,6 +38,14 @@ const auditOpen = ref(false)
 const catalogOpen = ref(false)
 const cmdOpen = ref(false)
 const moreOpen = ref(false)
+
+/* 顶部菜单收起 / 展开 */
+const menuCollapsed = ref(localStorage.getItem('zhiyue_topbar_collapsed') === '1')
+
+function toggleMenu() {
+  menuCollapsed.value = !menuCollapsed.value
+  localStorage.setItem('zhiyue_topbar_collapsed', menuCollapsed.value ? '1' : '0')
+}
 
 const navGroups = computed(() => [
   {
@@ -58,6 +70,7 @@ const navGroups = computed(() => [
 
 const currentPath = computed(() => route.path)
 
+<<<<<<< HEAD
 /* 移动端底部主导航：4 个高频入口 + 更多 */
 const mobileTabs = [
   { path: '/dashboard', label: '看板', icon: BarChart3 },
@@ -65,6 +78,11 @@ const mobileTabs = [
   { path: '/task/latest', matchPrefix: '/task/', label: '归因', icon: Sparkles },
   { path: '/review', label: '复习', icon: Clock3 }
 ]
+=======
+const folderNavItems = computed(() =>
+  navGroups.value.flatMap((g) => g.items.map((it) => ({ label: it.label, path: it.path })))
+)
+>>>>>>> fe/main
 
 function isActive(item: { path: string; matchPrefix?: string }): boolean {
   if (item.matchPrefix) return currentPath.value.startsWith(item.matchPrefix)
@@ -124,29 +142,28 @@ watch(() => auth.demoMode, syncSubjects)
 
 <template>
   <div class="app-shell">
-    <aside class="sidebar no-print">
-      <div class="brand" @click="router.push('/dashboard')">
-        <div class="brand-seal">知</div>
-        <div class="brand-text">
-          <div class="brand-name">知阅启思</div>
-          <div class="brand-en">研学工作台</div>
+    <header class="topbar no-print" :class="{ 'is-collapsed': menuCollapsed, 'topbar--dark': isNight }">
+      <!-- 第一行：品牌 / 搜索 / 状态 / 用户 / 收起按钮 -->
+      <div class="topbar__bar">
+        <div class="brand" @click="router.push('/dashboard')">
+          <div class="brand-seal">知</div>
+          <div class="brand-text">
+            <div class="brand-name">知阅启思</div>
+            <div class="brand-en">研学工作台</div>
+          </div>
         </div>
-      </div>
 
-      <!-- Ctrl+K 快捷命令入口 -->
-      <button type="button" class="cmd-trigger" @click="cmdOpen = true">
-        <Search :size="13" />
-        <span class="cmd-trigger__text">快捷搜索与切换...</span>
-        <kbd class="cmd-trigger__kbd">Ctrl K</kbd>
-      </button>
+        <button type="button" class="cmd-trigger" @click="cmdOpen = true">
+          <Search :size="13" />
+          <span class="cmd-trigger__text">快捷搜索与切换...</span>
+          <kbd class="cmd-trigger__kbd">Ctrl K</kbd>
+        </button>
 
-      <!-- 多学段 × 多学科切换器（使用现代 Element Select 替代原生 select） -->
-      <div class="subject-switcher">
-        <div class="switcher-head">
-          <span class="switcher-label">学科视角</span>
+        <div class="topbar__meta">
           <button type="button" class="catalog-link" @click="catalogOpen = true">
             <Layers :size="11" />{{ subjectStore.packs.length }} 个知识包
           </button>
+<<<<<<< HEAD
           <button v-if="auth.demoMode" type="button" class="demo-chip" @click="toggleMode">演示数据 · 切实时</button>
         </div>
         <el-select
@@ -178,43 +195,76 @@ watch(() => auth.demoMode, syncSubjects)
             :to="item.path"
             class="nav-item"
             :class="{ active: isActive(item) }"
+=======
+          <el-select
+            :model-value="subjectStore.activeSubject"
+            size="small"
+            class="subject-el-select"
+            placeholder="选择学科"
+            @update:model-value="(val: string) => subjectStore.setActiveSubject(val)"
+>>>>>>> fe/main
           >
-            <component :is="item.icon" :size="16" class="nav-item__icon" />
-            <span class="nav-item__title">{{ item.label }}</span>
-          </router-link>
-        </template>
-      </nav>
+            <el-option value="all" label="全学段 · 多学科聚合" />
+            <el-option-group v-for="[stage, items] in subjectStore.groupedPacks" :key="stage" :label="stage">
+              <el-option
+                v-for="pack in items"
+                :key="pack.code"
+                :value="pack.code"
+                :label="`${pack.name} (${pack.kpCount}点)`"
+              />
+            </el-option-group>
+          </el-select>
+        </div>
 
-      <div class="sidebar-bottom">
-        <button type="button" class="side-action" @click="auditOpen = true">
-          <ShieldCheck :size="14" class="side-action__icon" />
-          <span>评测与防幻觉审计</span>
-        </button>
-
-        <button type="button" class="side-action" :class="{ 'side-action--live': !auth.demoMode }" @click="toggleMode">
-          <Wifi v-if="!auth.demoMode" :size="14" class="side-action__icon" />
-          <WifiOff v-else :size="14" class="side-action__icon" />
-          <span>{{ auth.demoMode ? '离线演示模式' : '实时后端 (/api)' }}</span>
-          <span class="status-dot" :class="{ live: !auth.demoMode }" />
-        </button>
-
-        <div class="user-card">
-          <div class="user-avatar">{{ (auth.profile?.nickname || '学').slice(0, 1) }}</div>
-          <div class="user-info">
-            <div class="user-name">{{ auth.profile?.nickname || '演示学生' }}</div>
-            <div class="user-meta">{{ subjectStore.activeLabel }}</div>
-          </div>
-          <button type="button" class="logout-btn" title="退出登录" @click="handleLogout">
-            <LogOut :size="14" />
+        <div class="topbar__actions">
+          <button type="button" class="pill-btn" @click="auditOpen = true">
+            <ShieldCheck :size="12" />
+            <span>评测审计</span>
           </button>
+
+          <button
+            type="button"
+            class="pill-btn"
+            :class="{ 'pill-btn--live': !auth.demoMode }"
+            @click="toggleMode"
+          >
+            <Wifi v-if="!auth.demoMode" :size="12" />
+            <WifiOff v-else :size="12" />
+            <span>{{ auth.demoMode ? '离线演示' : '实时后端' }}</span>
+            <i class="status-dot" :class="{ live: !auth.demoMode }" />
+          </button>
+
+          <div class="user-card">
+            <div class="user-avatar">{{ (auth.profile?.nickname || '学').slice(0, 1) }}</div>
+            <div class="user-name">{{ auth.profile?.nickname || '演示学生' }}</div>
+            <button type="button" class="logout-btn" title="退出登录" @click="handleLogout">
+              <LogOut :size="13" />
+            </button>
+          </div>
+
+
         </div>
       </div>
-    </aside>
 
-    <main class="main-canvas">
+</header>
+
+    <main class="main-canvas" :class="{ 'main-canvas--night': isNight }">
       <router-view :key="`${auth.demoMode ? 'demo' : 'live'}-${subjectStore.activeSubject}`" />
+      <div class="canvas-fade" aria-hidden="true">
+        <GradualBlur
+          position="bottom"
+          target="parent"
+          height="3.4rem"
+          :strength="1.5"
+          :layers="4"
+          curve="ease-out"
+          :z-index="6"
+          :tint="isNight ? '#100F12' : '#F7F7F4'"
+        />
+      </div>
     </main>
 
+<<<<<<< HEAD
     <!-- 移动端底部主导航 -->
     <nav class="mobile-tabbar no-print">
       <router-link
@@ -267,6 +317,10 @@ watch(() => auth.demoMode, syncSubjects)
     </el-drawer>
 
     <EvalAuditDrawer v-model="auditOpen" />
+=======
+        <FolderNav :items="folderNavItems" label="菜单" :light="!isNight" />
+<EvalAuditDrawer v-model="auditOpen" />
+>>>>>>> fe/main
     <SubjectCatalogDrawer v-model="catalogOpen" />
     <CommandPalette
       v-model="cmdOpen"
@@ -279,71 +333,96 @@ watch(() => auth.demoMode, syncSubjects)
 <style scoped>
 .app-shell {
   display: flex;
+  flex-direction: column;
   height: 100vh;
   width: 100%;
   overflow: hidden;
-  background: var(--bg-canvas);
+  background-color: var(--bg-canvas);
+  background-image: var(--paper-grain);
+  background-attachment: fixed;
 }
 
-.sidebar {
-  width: 240px;
+/* ============ 顶部菜单栏 ============ */
+.topbar {
+  position: relative;
+  z-index: 20;
   flex-shrink: 0;
   background: var(--bg-sidebar);
-  border-right: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.topbar__bar {
   display: flex;
-  flex-direction: column;
-  padding: 20px 14px 16px;
+  align-items: center;
   gap: 14px;
+  height: 56px;
+  padding: 0 20px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 0 4px;
+  gap: 9px;
   cursor: pointer;
+  flex-shrink: 0;
 }
 
+/* 朱文印章：替掉“黑方块 + 一个字”，让它像个真物件 */
 .brand-seal {
   width: 28px;
   height: 28px;
-  border-radius: 7px;
-  background: var(--ink-primary);
-  color: var(--ink-inverse);
+  border-radius: var(--radius-xs);
+  background: var(--vermilion);
+  color: #fbf4ed;
   font-family: var(--font-serif);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 15px;
+  line-height: 1;
+  padding-top: 1px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 250, 245, 0.32),
+    0 1px 2px rgba(180, 35, 24, 0.24);
+  transform: rotate(-3deg);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.brand:hover .brand-seal {
+  transform: rotate(0deg);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
 }
 
 .brand-name {
   font-family: var(--font-serif);
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.01em;
   color: var(--ink-primary);
-  line-height: 1.2;
+  line-height: 1.15;
 }
 
 .brand-en {
-  font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
+  font-size: 10px;
+  letter-spacing: 0.04em;
   color: var(--ink-subtle);
-  margin-top: 1px;
 }
 
 .cmd-trigger {
   display: flex;
   align-items: center;
   gap: 7px;
-  width: 100%;
-  padding: 0 11px;
-  min-height: 32px;
-  border-radius: 999px;
+  width: 196px;
+  padding: 0 10px;
+  min-height: 30px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border-hairline);
   background: var(--bg-surface);
   color: var(--ink-muted);
@@ -374,6 +453,7 @@ watch(() => auth.demoMode, syncSubjects)
   color: var(--ink-muted);
 }
 
+<<<<<<< HEAD
 /* 学科切换：去掉卡片外壳，只留一条细分隔线 */
 .subject-switcher {
   padding: 0 4px 13px;
@@ -440,117 +520,61 @@ watch(() => auth.demoMode, syncSubjects)
 }
 
 .nav-list {
+=======
+.topbar__meta {
+>>>>>>> fe/main
   flex: 1;
+  min-width: 0;
   display: flex;
-  flex-direction: column;
-  gap: 1px;
-  overflow-y: auto;
+  justify-content: flex-end;
+  padding-right: 4px;
 }
 
-.nav-group-label {
-  font-size: 11px;
-  font-weight: 500;
+.topbar__subject {
+  font-size: 11.5px;
   color: var(--ink-subtle);
-  padding: 0 12px 6px;
-  margin-top: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.nav-group-label:first-child {
-  margin-top: 0;
-}
-
-.nav-group-label--sep {
-  padding-top: 12px;
-  border-top: 1px solid var(--border-hairline);
-  margin-top: 14px;
-}
-
-.nav-item {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 8px 12px;
-  border-radius: 999px;
-  text-decoration: none;
-  color: var(--ink-secondary);
-  font-size: 13.5px;
-  font-weight: 500;
-  transition: background-color 0.14s ease, color 0.14s ease;
-}
-
-.nav-item:hover {
-  background: var(--bg-sidebar-hover);
-  color: var(--ink-primary);
-}
-
-.nav-item.active {
-  background: var(--ink-primary);
-  color: var(--ink-inverse);
-  font-weight: 500;
-}
-
-.nav-item.active:hover {
-  background: var(--ink-primary);
-  color: var(--ink-inverse);
-}
-
-.nav-item__icon {
-  color: var(--ink-muted);
-  flex-shrink: 0;
-}
-
-.nav-item.active .nav-item__icon {
-  color: var(--ink-inverse);
-}
-
-.sidebar-bottom {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border-hairline);
-}
-
-.side-action {
+.topbar__actions {
   display: flex;
   align-items: center;
   gap: 8px;
-  width: 100%;
-  padding: 7px 12px;
-  border-radius: 999px;
-  border: none;
-  background: transparent;
-  color: var(--ink-secondary);
-  font-size: 12.5px;
-  font-weight: 500;
-  font-family: var(--font-sans);
-  cursor: pointer;
-  text-align: left;
-  transition: background-color 0.14s ease, color 0.14s ease;
 }
 
-.side-action:hover {
-  background: var(--bg-sidebar-hover);
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 27px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  color: var(--ink-muted);
+  font-size: 11.5px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.pill-btn:hover {
+  border-color: var(--border-strong);
   color: var(--ink-primary);
 }
 
-.side-action__icon {
-  color: var(--ink-muted);
-  flex-shrink: 0;
-}
-
-.side-action--live {
+.pill-btn--live {
   color: var(--jade);
-}
-
-.side-action--live .side-action__icon {
-  color: var(--jade);
+  border-color: var(--jade-border);
+  background: var(--jade-soft);
 }
 
 .status-dot {
-  margin-left: auto;
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
   background: var(--amber);
 }
@@ -562,20 +586,19 @@ watch(() => auth.demoMode, syncSubjects)
 .user-card {
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 10px 4px 0;
-  margin-top: 4px;
-  border-top: 1px solid var(--border-hairline);
+  gap: 8px;
+  padding-left: 10px;
+  border-left: 1px solid var(--border-hairline);
 }
 
 .user-avatar {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   background: var(--bg-surface-muted);
   color: var(--ink-primary);
   font-family: var(--font-serif);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   display: flex;
   align-items: center;
@@ -583,32 +606,20 @@ watch(() => auth.demoMode, syncSubjects)
   flex-shrink: 0;
 }
 
-.user-info {
-  flex: 1;
-  min-width: 0;
-}
-
 .user-name {
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--ink-primary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.user-meta {
-  font-size: 11px;
-  color: var(--ink-muted);
+  max-width: 96px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .logout-btn {
-  width: 26px;
-  height: 26px;
-  border-radius: 6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
   border: none;
   background: transparent;
   color: var(--ink-muted);
@@ -623,14 +634,22 @@ watch(() => auth.demoMode, syncSubjects)
   color: var(--vermilion);
 }
 
-.main-canvas {
-  flex: 1;
-  min-width: 0;
-  height: 100vh;
-  overflow-y: auto;
-  background: var(--bg-canvas);
+.menu-toggle {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.15s ease, color 0.15s ease;
 }
 
+<<<<<<< HEAD
 /* ============ 移动端（≤768px）============ */
 .mobile-tabbar {
   display: none;
@@ -790,76 +809,316 @@ watch(() => auth.demoMode, syncSubjects)
     height: auto;
     min-height: 100vh;
     overflow: visible;
+=======
+.menu-toggle:hover {
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+}
+
+.menu-toggle svg {
+  transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.menu-toggle svg.is-up {
+  transform: rotate(180deg);
+}
+
+/* 第二行：横向菜单，收起时高度归零 */
+.topbar__menu {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 44px;
+  padding: 0 20px;
+  border-top: 1px solid var(--border-hairline);
+  overflow: hidden;
+  transition:
+    height 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.24s ease;
+}
+
+.topbar.is-collapsed .topbar__menu {
+  height: 0;
+  opacity: 0;
+  border-top-color: transparent;
+}
+
+.menu-inner {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.menu-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.menu-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 8px;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--ink-subtle);
+  white-space: nowrap;
+}
+
+.menu-group::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  background: var(--vermilion);
+  flex-shrink: 0;
+}
+
+.menu-group--sep {
+  margin-left: 10px;
+  padding-left: 13px;
+  border-left: 1px solid var(--border-hairline);
+}
+
+.menu-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: var(--radius-sm);
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.menu-item:hover {
+  background: var(--bg-sidebar-hover);
+  color: var(--ink-primary);
+}
+
+.menu-item.active {
+  background: var(--ink-primary);
+  color: var(--ink-inverse);
+}
+
+.menu-item__icon {
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.menu-item.active .menu-item__icon {
+  color: var(--ink-inverse);
+}
+
+.subject-switcher {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.catalog-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.catalog-link:hover {
+  color: var(--ink-primary);
+  text-decoration: underline;
+}
+
+.subject-el-select {
+  width: 186px;
+}
+
+/* ============ 画布 ============ */
+.main-canvas.main-canvas--night {
+  background-color: #0a0910 !important;
+  background-image: none !important;
+}
+
+.main-canvas {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  /* 让 KaTeX 的 MathML 无障碍层等绝对定位节点被收进滚动容器，
+     否则它们会撑高 <html>，滚轮一动整页就露出白底 */
+  position: relative;
+  background: transparent;
+}
+
+/* 画布底边渐进模糊：内容滑出视口前先化进纸里 */
+.canvas-fade {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+@media (max-width: 1180px) {
+  .cmd-trigger {
+    width: 150px;
+>>>>>>> fe/main
   }
-  .sidebar {
-    width: 100%;
-    height: auto;
-    padding: 12px 14px 10px;
+  .topbar__subject {
+    display: none;
+  }
+  .subject-el-select {
+    width: 156px;
+  }
+}
+
+@media (max-width: 980px) {
+  .brand-text,
+  .catalog-link {
+    display: none;
+  }
+  .pill-btn span {
+    display: none;
+  }
+  .pill-btn {
+    padding: 0 8px;
+  }
+  .topbar__bar {
     gap: 10px;
-    border-right: none;
-    border-bottom: 1px solid var(--border-hairline);
+    padding: 0 14px;
   }
-  .brand-seal {
-    width: 24px;
-    height: 24px;
-    font-size: 13px;
-    border-radius: 6px;
+  .topbar__menu {
+    padding: 0 14px;
   }
-  .brand-name {
-    font-size: 15px;
-  }
-  .brand-en,
-  .cmd-trigger,
-  .nav-group-label,
-  .demo-hint {
+  .user-name {
     display: none;
   }
-  .subject-switcher {
-    padding: 0 0 8px;
-  }
-  .nav-list {
-    flex-direction: row;
-    overflow-x: auto;
-    gap: 4px;
-    padding-bottom: 2px;
-  }
-  .nav-item {
-    flex-shrink: 0;
-    white-space: nowrap;
-    padding: 7px 11px;
-    font-size: 12.5px;
-  }
-  .nav-item__icon {
-    width: 14px;
-    height: 14px;
-  }
-  .sidebar-bottom {
-    flex-direction: row;
-    align-items: center;
-    gap: 6px;
-    padding-top: 8px;
-    overflow-x: auto;
-  }
-  .side-action {
-    width: auto;
-    flex-shrink: 0;
-    white-space: nowrap;
-    padding: 6px 10px;
-    font-size: 11.5px;
-  }
-  .user-card {
-    flex-shrink: 0;
-    margin-top: 0;
-    padding: 0 0 0 4px;
-    border-top: none;
-  }
-  .user-info {
-    display: none;
-  }
-  .main-canvas {
-    height: auto;
-    min-height: 0;
-    overflow: visible;
-  }
+}
+
+/* 顶栏第一行：知识包 + 学科选择器 */
+.topbar__meta {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.topbar__meta .subject-el-select {
+  width: 196px;
+}
+
+.topbar {
+  flex-wrap: nowrap;
+}
+
+/* ===== 看板页：顶栏转深色，与夜空接上 ===== */
+.topbar--dark {
+  background: rgba(10, 9, 16, 0.9);
+  border-bottom-color: rgba(243, 239, 230, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.topbar--dark .brand-name {
+  color: var(--nv-paper, #f3efe6);
+}
+
+.topbar--dark .brand-en {
+  color: rgba(243, 239, 230, 0.45);
+}
+
+.topbar--dark .cmd-trigger {
+  background: rgba(243, 239, 230, 0.06);
+  border-color: rgba(243, 239, 230, 0.12);
+  color: rgba(243, 239, 230, 0.62);
+}
+
+.topbar--dark .cmd-trigger:hover {
+  background: rgba(243, 239, 230, 0.1);
+  color: rgba(243, 239, 230, 0.9);
+}
+
+.topbar--dark .cmd-trigger__kbd {
+  border-color: rgba(243, 239, 230, 0.16);
+  color: rgba(243, 239, 230, 0.5);
+}
+
+.topbar--dark .catalog-link {
+  color: rgba(243, 239, 230, 0.62);
+}
+
+.topbar--dark .pill-btn {
+  background: rgba(243, 239, 230, 0.05);
+  border-color: rgba(243, 239, 230, 0.12);
+  color: rgba(243, 239, 230, 0.72);
+}
+
+.topbar--dark .pill-btn:hover {
+  border-color: rgba(243, 239, 230, 0.24);
+  color: #f3efe6;
+}
+
+.topbar--dark .user-card {
+  border-left-color: rgba(243, 239, 230, 0.12);
+  color: #f3efe6;
+}
+
+.topbar--dark .user-card__meta {
+  color: rgba(243, 239, 230, 0.45);
+}
+
+.topbar--dark :deep(.subject-el-select .el-select__wrapper) {
+  background: rgba(243, 239, 230, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(243, 239, 230, 0.12);
+}
+
+.topbar--dark :deep(.subject-el-select .el-select__placeholder),
+.topbar--dark :deep(.subject-el-select .el-select__selected-item) {
+  color: rgba(243, 239, 230, 0.78);
+}
+
+.topbar--dark :deep(.subject-el-select .el-select__wrapper) {
+  background-color: rgba(243, 239, 230, 0.06) !important;
+  box-shadow: inset 0 0 0 1px rgba(243, 239, 230, 0.14) !important;
+}
+
+.topbar--dark :deep(.subject-el-select .el-select__placeholder),
+.topbar--dark :deep(.subject-el-select .el-select__placeholder span),
+.topbar--dark :deep(.subject-el-select .el-select__selected-item) {
+  color: rgba(243, 239, 230, 0.82) !important;
+}
+
+.topbar--dark :deep(.subject-el-select .el-select__caret) {
+  color: rgba(243, 239, 230, 0.5) !important;
+}
+
+.topbar--dark :deep(.subject-el-select:hover .el-select__wrapper) {
+  box-shadow: inset 0 0 0 1px rgba(243, 239, 230, 0.26) !important;
+}
+
+.topbar--dark .user-card__name {
+  color: #f3efe6;
+}
+
+.topbar--dark .cmd-trigger__kbd {
+  background: rgba(243, 239, 230, 0.08);
+  border-color: rgba(243, 239, 230, 0.14);
+  color: rgba(243, 239, 230, 0.55);
 }
 </style>

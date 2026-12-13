@@ -196,7 +196,7 @@ body,
 }
 
 .el-button--default {
-  background-color: #FFFFFF !important;
+  background-color: var(--bg-surface) !important;
   border-color: var(--border-hairline) !important;
   color: var(--ink-primary) !important;
   box-shadow: var(--shadow-xs) !important;

@@ -385,7 +385,7 @@ onBeforeUnmount(() => {
   padding: 4px 10px;
   border-radius: 999px;
   border: 1px solid var(--jade-border);
-  background: #FFFFFF;
+  background: var(--bg-surface);
   color: var(--jade);
   font-family: var(--font-mono);
   font-size: 11.5px;

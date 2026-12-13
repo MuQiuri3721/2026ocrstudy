@@ -427,7 +427,7 @@ onMounted(async () => {
   padding: 28px 30px;
   border: 1px solid var(--el-border-color-lighter);
   border-radius: 10px;
-  background: #fff;
+  background: var(--bg-surface);
   text-align: center;
 }
 .report-empty__title {

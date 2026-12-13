@@ -221,7 +221,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleGlobalKey))
 .cmd-panel {
   width: 100%;
   max-width: 540px;
-  background: #ffffff;
+  background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
   border-radius: 14px;
   box-shadow: 0 24px 60px rgba(9, 9, 11, 0.16), 0 2px 8px rgba(9, 9, 11, 0.06);

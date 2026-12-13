@@ -160,7 +160,7 @@ function masteryColor(score: number): string {
 
 <style scoped>
 .prereq-shell {
-  background: #ffffff;
+  background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -231,7 +231,7 @@ function masteryColor(score: number): string {
   width: 186px;
   padding: 10px 12px;
   border-radius: 10px;
-  background: #ffffff;
+  background: var(--bg-surface);
   border: 1px solid var(--border-strong);
   box-shadow: 0 2px 8px rgba(9, 9, 11, 0.05);
   transition: box-shadow 0.16s ease, transform 0.16s ease;

@@ -4,14 +4,14 @@
    ========================================================================== */
 
 :root {
-  /* 纸面层级：暖白纸 → 纯白卡片 → 浅灰凹槽 */
-  --bg-canvas: #F7F7F4;
-  --bg-surface: #FFFFFF;
-  --bg-surface-muted: #F2F2EE;
-  --bg-surface-inset: #ECEBE6;
-  --bg-sidebar: #FFFFFF;
-  --bg-sidebar-hover: rgba(23, 24, 26, 0.045);
-  --bg-sidebar-active: #F2F2EE;
+  /* 灰阶层级：浅灰画布 → 灰白卡片 → 更深的凹槽（不用纯白，避免“毕设感”） */
+  --bg-canvas: #ECEDEF;
+  --bg-surface: #F6F7F8;
+  --bg-surface-muted: #ECEEF1;
+  --bg-surface-inset: #E2E4E8;
+  --bg-sidebar: #EFF0F3;
+  --bg-sidebar-hover: rgba(23, 24, 26, 0.05);
+  --bg-sidebar-active: #E4E6EA;
 
   /* 墨色文字层级（暖灰，不用冷 Zinc） */
   --ink-primary: #17181A;
@@ -42,8 +42,8 @@
   --slate-blue: #17181A;
 
   /* 用 6% 墨色内描边替代投影，只有浮层保留一层柔影 */
-  --border-hairline: #E7E6E1;
-  --border-strong: #D6D5CF;
+  --border-hairline: #DCDEE3;
+  --border-strong: #C9CCD2;
   --border-focus: #17181A;
 
   --shadow-xs: 0 0 0 1px rgba(23, 24, 26, 0.06);
@@ -76,7 +76,8 @@
   --el-text-color-regular: var(--ink-secondary);
   --el-text-color-secondary: var(--ink-muted);
   --el-border-color: var(--border-hairline);
-  --el-border-color-light: #F0EFEA;
+  --el-border-color-light: #E6E8EC;
+  --el-fill-color-blank: var(--bg-surface);
   --el-bg-color: var(--bg-surface);
   --el-bg-color-page: var(--bg-canvas);
   --el-border-radius-base: 14px;

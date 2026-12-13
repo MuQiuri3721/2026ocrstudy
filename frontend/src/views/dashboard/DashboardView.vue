@@ -838,8 +838,11 @@ onBeforeUnmount(() => {
 
 .chart-box,
 .table-card {
-  padding: 16px 0 0;
-  border-top: 1.5px solid var(--ink-primary);
+  padding: 18px 20px 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 18px;
+  box-shadow: 0 1px 2px rgba(23, 24, 26, 0.03);
 }
 
 .trend-box {

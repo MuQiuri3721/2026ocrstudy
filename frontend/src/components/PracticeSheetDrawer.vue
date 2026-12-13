@@ -283,7 +283,7 @@ watch(
 
 /* 朴素黑白 A4 纸质预览 */
 .a4-paper {
-  background: #ffffff;
+  background: var(--bg-surface);
   color: #111111;
   border: 1px solid #d4d4d8;
   border-radius: 4px;

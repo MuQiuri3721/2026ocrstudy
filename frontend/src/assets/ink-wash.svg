@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <filter id="bleed" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.0035 0.0085" numOctaves="4" seed="11" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="170" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+    </filter>
+    <radialGradient id="field" cx="44%" cy="36%" r="82%">
+      <stop offset="0%" stop-color="#1D1D20"/>
+      <stop offset="55%" stop-color="#141416"/>
+      <stop offset="100%" stop-color="#09090A"/>
+    </radialGradient>
+    <radialGradient id="verm" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#B42318" stop-opacity="0.9"/>
+      <stop offset="58%" stop-color="#8C1A12" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#8C1A12" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="wash" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F5F2EA" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#F5F2EA" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="520" fill="url(#field)"/>
+  <g filter="url(#bleed)">
+    <ellipse cx="330" cy="330" rx="330" ry="165" fill="url(#verm)"/>
+    <ellipse cx="1210" cy="150" rx="380" ry="190" fill="url(#wash)"/>
+    <ellipse cx="830" cy="470" rx="460" ry="150" fill="url(#verm)" opacity="0.5"/>
+    <path d="M-60 130 C 260 40 440 200 720 124 C 1000 48 1180 178 1660 96" stroke="#F5F2EA" stroke-opacity="0.09" stroke-width="24" fill="none"/>
+    <path d="M-60 282 C 220 210 520 344 830 258 C 1140 172 1390 292 1660 232" stroke="#B42318" stroke-opacity="0.2" stroke-width="36" fill="none"/>
+  </g>
+  <g filter="url(#grain)" opacity="0.16">
+    <rect width="1600" height="520" fill="#000"/>
+  </g>
+</svg>

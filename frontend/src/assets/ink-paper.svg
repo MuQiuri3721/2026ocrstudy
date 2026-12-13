@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620">
+  <defs>
+    <filter id="bleed" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.005 0.011" numOctaves="4" seed="23" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="130" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <radialGradient id="verm" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#B42318" stop-opacity="0.55"/>
+      <stop offset="58%" stop-color="#B42318" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#B42318" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="graph" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#17181A" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#17181A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g filter="url(#bleed)">
+    <ellipse cx="235" cy="250" rx="250" ry="160" fill="url(#verm)"/>
+    <ellipse cx="700" cy="440" rx="270" ry="180" fill="url(#graph)"/>
+    <ellipse cx="530" cy="110" rx="190" ry="100" fill="url(#verm)" opacity="0.65"/>
+    <path d="M-40 470 C 200 400 420 520 690 450 C 820 418 860 432 940 410" stroke="#B42318" stroke-opacity="0.18" stroke-width="26" fill="none"/>
+  </g>
+</svg>

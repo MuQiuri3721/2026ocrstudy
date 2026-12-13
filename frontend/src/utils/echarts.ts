@@ -4,6 +4,7 @@ import {
   AxisPointerComponent,
   GridComponent,
   LegendComponent,
+  MarkLineComponent,
   RadarComponent,
   TooltipComponent
 } from 'echarts/components'
@@ -19,6 +20,7 @@ echarts.use([
   GridComponent,
   TooltipComponent,
   LegendComponent,
+  MarkLineComponent,
   RadarComponent,
   AxisPointerComponent,
   CanvasRenderer

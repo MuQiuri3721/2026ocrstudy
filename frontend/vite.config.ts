@@ -11,6 +11,11 @@ export default defineConfig({
   },
   server: {
     port: 5173,
+    watch: {
+      // DSH / 部分编辑器的「原子写」会先建 .<file>.<pid>.<uuid>.tmpdir 目录再改名，
+      // chokidar 一旦监视到临时文件就抛 EBUSY，会把整个 dev server 直接搞挂。
+      ignored: ['**/.*.tmpdir/**', '**/*.tmp', '**/node_modules/**', '**/.git/**']
+    },
     proxy: {
       '/api': {
         target: 'http://localhost:8080',

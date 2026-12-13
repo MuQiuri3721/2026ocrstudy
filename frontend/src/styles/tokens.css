@@ -50,15 +50,20 @@
   --shadow-card: 0 0 0 1px rgba(23, 24, 26, 0.06);
   --shadow-float: 0 10px 30px rgba(23, 24, 26, 0.12);
 
-  /* 药丸几何：控件全圆角，卡片 28–32px */
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 28px;
-  --radius-xl: 32px;
+  /* 印刷几何：档案例册式的小圆角，药丸只留给状态徽章 */
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-pill: 999px;
+
+  /* 极淡纸纤维：叠在画布上，压掉纯平 SaaS 的塑料感 */
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.035'/%3E%3C/svg%3E");
 
   /* 字体：正文无衬线，标题走宋体，数字用等宽 */
-  --font-sans: "Inter", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei UI", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --font-sans: "Inter", "HarmonyOS Sans SC", "PingFang SC", "Noto Sans SC", "Microsoft YaHei UI", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-serif: "Source Han Serif SC", "Source Han Serif CN", "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", "SimSun", serif;
   --font-mono: "JetBrains Mono", "Cascadia Code", "Consolas", ui-monospace, monospace;
 
   /* Element Plus 变量覆写 */
@@ -79,7 +84,7 @@
   --el-border-color-light: #F0EFEA;
   --el-bg-color: var(--bg-surface);
   --el-bg-color-page: var(--bg-canvas);
-  --el-border-radius-base: 14px;
+  --el-border-radius-base: 8px;
   --el-font-family: var(--font-sans);
   --el-box-shadow-light: var(--shadow-float);
 }

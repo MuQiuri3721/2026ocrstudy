@@ -868,4 +868,28 @@ watch(() => auth.demoMode, syncSubjects)
   background: rgba(201, 122, 58, 0.16);
 }
 
+
+/* 用户区挤压修正 */
+.topbar .user-card {
+  min-width: 0;
+  flex: none;
+}
+
+.topbar .user-name {
+  min-width: 0;
+  max-width: 132px;
+}
+
+.topbar .logout-btn {
+  flex: none;
+}
+
+.topbar--dark .user-avatar {
+  background: rgba(243, 239, 230, 0.12);
+  color: #f3efe6;
+}
+
+.topbar--dark .logout-btn {
+  color: rgba(243, 239, 230, 0.55);
+}
 </style>

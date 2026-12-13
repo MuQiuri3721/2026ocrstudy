@@ -52,15 +52,20 @@ const place = () => {
 
 let dragging = false
 let moved = false
+/* 拖动结束后浏览器仍会补发一次 click，必须吞掉，否则松手瞬间会把菜单切回收起 */
+let suppressClick = false
 let startX = 0
 let startY = 0
 let originX = 0
 let originY = 0
 
+const DRAG_THRESHOLD = 8 // 触屏抖动余量：4px 太敏感，轻点也会被判成拖动
+
 const onDown = (e: PointerEvent) => {
   if (e.button !== 0) return
   dragging = true
   moved = false
+  suppressClick = false
   startX = e.clientX
   startY = e.clientY
   originX = pos.value.x
@@ -73,7 +78,7 @@ const onMove = (e: PointerEvent) => {
   if (!dragging) return
   const dx = e.clientX - startX
   const dy = e.clientY - startY
-  if (!moved && Math.hypot(dx, dy) < 4) return
+  if (!moved && Math.hypot(dx, dy) < DRAG_THRESHOLD) return
   moved = true
   e.preventDefault()
   pos.value = clampPos(originX + dx, originY + dy)
@@ -84,10 +89,15 @@ const onUp = () => {
   window.removeEventListener('pointercancel', onUp)
   if (!dragging) return
   dragging = false
-  if (moved) localStorage.setItem('zhiyue_folder_nav', JSON.stringify(pos.value))
-  window.setTimeout(() => {
-    moved = false
-  }, 0)
+  if (moved) {
+    localStorage.setItem('zhiyue_folder_nav', JSON.stringify(pos.value))
+    suppressClick = true
+    // 兜底释放：某些浏览器拖动后不补发 click，避免长时间吞点击
+    window.setTimeout(() => {
+      suppressClick = false
+    }, 350)
+  }
+  moved = false
 }
 
 const onContextMenu = () => {
@@ -152,6 +162,14 @@ const fanShift = computed(() => {
   return over > 0 ? -over : 0
 })
 
+const onFolderClick = () => {
+  if (suppressClick) {
+    suppressClick = false
+    return
+  }
+  open.value = !open.value
+}
+
 const go = (path: string) => {
   if (moved) return
   open.value = false
@@ -209,7 +227,7 @@ onBeforeUnmount(() => window.removeEventListener('pointerdown', onDocPointer))
       class="fnav__folder"
       :aria-expanded="expanded"
       @pointerdown="onDown"
-      @click="!moved && (open = !open)"
+      @click="onFolderClick"
     >
       <span class="fnav__back" aria-hidden="true" />
       <span class="fnav__paper" aria-hidden="true" />

@@ -112,7 +112,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="page-container is-fill" v-loading="loading">
+  <div class="page-container" v-loading="loading">
     <header class="page-header">
       <div>
         <div class="page-header__eyebrow">FSRS 间隔复习 · 记忆循环</div>
@@ -242,7 +242,7 @@ onBeforeUnmount(() => {
   color: var(--ink-secondary);
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  padding: 6px 12px;
+  padding: 8px 14px;
   border-radius: 10px;
 }
 
@@ -290,34 +290,10 @@ onBeforeUnmount(() => {
 .review-stage {
   max-width: 880px;
   margin: 0 auto;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  min-height: 0;
 }
 
 .flashcard {
-  padding: 26px 30px 30px;
-  flex: 0 0 auto;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-}
-
-/* 进度条：纸墨化 + 提高对比度 */
-.progress-badge :deep(.el-progress) {
-  line-height: 1;
-}
-
-.progress-badge :deep(.el-progress-bar__outer) {
-  background: var(--bg-surface-inset);
-  border-radius: 999px;
-}
-
-.progress-badge :deep(.el-progress-bar__inner) {
-  background: var(--ink-primary);
-  border-radius: 999px;
+  padding: 28px 32px 32px;
 }
 
 .card-meta {

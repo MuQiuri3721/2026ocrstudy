@@ -10,7 +10,6 @@ import '@vue-flow/controls/dist/style.css'
 import 'splitpanes/dist/splitpanes.css'
 import 'vue-sonner/style.css'
 import '@/styles/main.css'
-import '@/styles/motion.css'
 import App from './App.vue'
 import router from './router'
 

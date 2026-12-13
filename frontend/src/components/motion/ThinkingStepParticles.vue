@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RotateCcw } from 'lucide-vue-next'
+import { useCanvasVisibility } from '@/composables/useCanvasVisibility'
 
 const props = withDefaults(
   defineProps<{
@@ -15,7 +16,11 @@ const props = withDefaults(
 const canvasRef = ref<HTMLCanvasElement | null>(null)
 const activeStage = ref(0)
 let rafId = 0
+let lastDraw = 0
 let stageTimer: number | null = null
+const { isVisible } = useCanvasVisibility(canvasRef, () => {
+  if (!rafId) rafId = window.requestAnimationFrame(draw)
+})
 
 interface Particle {
   x: number
@@ -91,27 +96,36 @@ function computeTargets(stage: number) {
   })
 }
 
-function draw() {
+function draw(now = 0) {
+  rafId = 0
+  if (!isVisible.value) return
+  if (now && now - lastDraw < 33) {
+    rafId = window.requestAnimationFrame(draw)
+    return
+  }
+  lastDraw = now
   const canvas = canvasRef.value
   if (!canvas) return
   const ctx = canvas.getContext('2d')
   if (!ctx) return
   ctx.clearRect(0, 0, W, H)
 
-  const now = performance.now() * 0.003
+  const tNow = now * 0.003
   for (let i = 0; i < particles.length; i++) {
     const p = particles[i]
-    p.x += (p.tx - p.x) * 0.14
-    p.y += (p.ty - p.y) * 0.14
-    const jitterX = Math.sin(now + i) * 0.45
-    const jitterY = Math.cos(now * 1.1 + i) * 0.45
+    p.x += (p.tx - p.x) * 0.18
+    p.y += (p.ty - p.y) * 0.18
+    const jitterX = Math.sin(tNow + i) * 0.45
+    const jitterY = Math.cos(tNow * 1.1 + i) * 0.45
     ctx.beginPath()
     ctx.fillStyle = p.color
     ctx.globalAlpha = 0.88
     ctx.arc(p.x + jitterX, p.y + jitterY, p.r, 0, Math.PI * 2)
     ctx.fill()
   }
-  rafId = window.requestAnimationFrame(draw)
+  if (isVisible.value) {
+    rafId = window.requestAnimationFrame(draw)
+  }
 }
 
 function startCycle() {
@@ -154,7 +168,7 @@ watch(
 onMounted(() => {
   const canvas = canvasRef.value
   if (canvas) {
-    const dpr = window.devicePixelRatio || 1
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
     canvas.width = W * dpr
     canvas.height = H * dpr
     const ctx = canvas.getContext('2d')

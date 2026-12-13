@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { useCanvasVisibility } from '@/composables/useCanvasVisibility'
 
 const props = withDefaults(
   defineProps<{
@@ -14,7 +15,9 @@ const props = withDefaults(
 
 const canvasRef = ref<HTMLCanvasElement | null>(null)
 let rafId = 0
+let scheduleFn: (() => void) | null = null
 let ro: ResizeObserver | null = null
+const { isVisible } = useCanvasVisibility(canvasRef, () => scheduleFn?.())
 
 interface Grain {
   x: number
@@ -42,7 +45,7 @@ onMounted(() => {
 
   const resize = () => {
     const rect = canvas.getBoundingClientRect()
-    const dpr = Math.min(window.devicePixelRatio || 1, 2)
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
     w = Math.max(100, rect.width)
     h = Math.max(80, rect.height)
     canvas.width = Math.round(w * dpr)
@@ -74,8 +77,17 @@ onMounted(() => {
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   let t = 0
+  let lastDraw = 0
 
-  const tick = () => {
+  const tick = (now = 0) => {
+    rafId = 0
+    if (!isVisible.value) return
+    const minInterval = props.converge || props.processing ? 16 : 33
+    if (now && now - lastDraw < minInterval) {
+      rafId = requestAnimationFrame(tick)
+      return
+    }
+    lastDraw = now
     ctx.clearRect(0, 0, w, h)
     const cx = w * 0.5
     const cy = h * 0.44
@@ -115,13 +127,17 @@ onMounted(() => {
     }
     ctx.globalAlpha = 1
 
-    if (!reduced) {
-      t += 0.016
+    if (!reduced && isVisible.value) {
+      t += props.converge || props.processing ? 0.016 : 0.03
       rafId = requestAnimationFrame(tick)
     }
   }
 
-  tick()
+  scheduleFn = () => {
+    if (!rafId && !reduced) rafId = requestAnimationFrame(tick)
+  }
+
+  tick(0)
 })
 
 onBeforeUnmount(() => {

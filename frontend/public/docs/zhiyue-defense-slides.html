@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="知阅启思多模态全学科课程文档智能研学平台 16:9 软件创新大赛答辩交互式路演稿。" />
+<title>知阅启思 · 软件创新大赛答辩路演稿</title>
+<style>
+  /* Hallmark v2.0.0 | theme: zhiyue-ocean-deck (custom) | critique: fixed 1920x1080 16:9 competition pitch deck with real live metrics */
+  :root {
+    --stage-bg: #0c1420;
+    --stage-glow: #17273b;
+    --slide-bg: #121d2b;
+    --surface: #19283a;
+    --surface-2: #21344a;
+    --border: #2e4663;
+    --ink: #edf4fb;
+    --ink-muted: #98b1ca;
+    --ink-subtle: #718ca8;
+    --accent: #4ba3e3;
+    --accent-soft: rgba(75, 163, 227, 0.16);
+    --teal: #3da599;
+    --teal-soft: rgba(61, 165, 153, 0.16);
+    --coral: #d96b76;
+    --coral-soft: rgba(217, 107, 118, 0.16);
+    --ochre: #d4a24c;
+    --ochre-soft: rgba(212, 162, 76, 0.16);
+    --font-display: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+    --font-sans: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    overflow-x: clip;
+    background: var(--stage-bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+  }
+
+  /* Fixed 16:9 Stage (1920x1080 scaled uniformly) */
+  .deck-viewport {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at 50% 25%, var(--stage-glow) 0%, var(--stage-bg) 72%);
+  }
+
+  .stage {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 1920px;
+    height: 1080px;
+    transform: translate(-50%, -50%);
+    transform-origin: center center;
+    background: var(--slide-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 88px 104px 104px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: opacity 280ms ease-out, transform 320ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .js-deck .slide:not(.active) {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px);
+  }
+
+  .js-deck .slide.active {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .slide-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 24px;
+    margin-bottom: 36px;
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 76px;
+    line-height: 1.14;
+    font-weight: 700;
+    color: var(--ink);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+
+  h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 46px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ink);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+
+  h3 {
+    margin: 0 0 12px;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  p {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.65;
+    color: var(--ink-muted);
+  }
+
+  .slide-num {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    color: var(--ink-subtle);
+  }
+
+  .hero-wrap {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+    gap: 64px;
+    align-items: center;
+  }
+
+  .hero-lead {
+    margin-top: 28px;
+    font-size: 26px;
+    line-height: 1.65;
+    color: var(--ink-muted);
+    max-width: 960px;
+  }
+
+  .kpi-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .kpi-box {
+    padding: 28px;
+    border-radius: 16px;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .kpi-val {
+    font-family: var(--font-mono);
+    font-size: 44px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .kpi-val.is-teal { color: var(--teal); }
+  .kpi-val.is-ochre { color: var(--ochre); }
+
+  .kpi-label {
+    font-size: 18px;
+    color: var(--ink-muted);
+  }
+
+  .grid-2 {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    align-items: stretch;
+  }
+
+  .grid-3 {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    align-items: stretch;
+  }
+
+  .card {
+    padding: 36px;
+    border-radius: 16px;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .card.is-accent { border-color: var(--accent); }
+  .card.is-teal { border-color: var(--teal); }
+  .card.is-coral { border-color: var(--coral); }
+
+  .badge {
+    align-self: flex-start;
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-size: 16px;
+    font-weight: 600;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .badge.is-teal { background: var(--teal-soft); color: var(--teal); }
+  .badge.is-coral { background: var(--coral-soft); color: var(--coral); }
+  .badge.is-ochre { background: var(--ochre-soft); color: var(--ochre); }
+
+  ul.clean-list {
+    margin: 0;
+    padding-left: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    font-size: 22px;
+    line-height: 1.55;
+    color: var(--ink-muted);
+  }
+  ul.clean-list strong { color: var(--ink); }
+
+  .code-sample {
+    padding: 20px 24px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 19px;
+    line-height: 1.7;
+  }
+
+  .pipeline-row {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    align-items: center;
+  }
+
+  .pipe-step {
+    padding: 32px 24px;
+    border-radius: 16px;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    height: 360px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .pipe-idx {
+    font-family: var(--font-mono);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  /* Bottom HUD inside stage */
+  .stage-hud {
+    position: absolute;
+    left: 104px;
+    right: 104px;
+    bottom: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    z-index: 20;
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 4px;
+    border-radius: 99px;
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    width: 100%;
+    height: 100%;
+    background: var(--accent);
+    transform-origin: left center;
+    transform: scaleX(0.125);
+    transition: transform 260ms ease-out;
+  }
+
+  .hud-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hud-btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 150ms ease-out, transform 150ms ease-out;
+  }
+  .hud-btn:hover:not(:disabled) { border-color: var(--accent); }
+  .hud-btn:active:not(:disabled) { transform: scale(0.96); }
+  .hud-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .hud-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .hud-counter {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    color: var(--ink-muted);
+    min-width: 72px;
+    text-align: center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+  <div id="stage" class="stage" role="region" aria-label="知阅启思答辩演示文稿">
+
+    <!-- Slide 1: Cover -->
+    <section class="slide active" data-slide="1">
+      <div class="hero-wrap">
+        <div>
+          <h1>知阅启思<br />多模态全学科智能研学平台</h1>
+          <span class="badge" style="margin-top: 20px">2026 全国大学生软件创新大赛答辩路演</span>
+          <p class="hero-lead">
+            融合 OpenCV 隐私脱敏矫正、双栏结构化识别、30 学科分片 FAISS 检索与引用双校验引擎，把纸质试卷精准转化为可溯源的认知诊断档案、先修根因图谱与 FSRS 抗遗忘闭环。
+          </p>
+        </div>
+        <div class="kpi-col">
+          <div class="kpi-box">
+            <span class="kpi-val">30</span>
+            <span class="kpi-label">全学段学科分片知识包</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-val is-teal">&lt; 1ms</span>
+            <span class="kpi-label">FAISS IndexFlatIP 召回</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-val is-ochre">0.00%</span>
+            <span class="kpi-label">引用 ID 闭合违规率</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-val">11 / 11</span>
+            <span class="kpi-label">全栈实时端到端实测通过</span>
+          </div>
+        </div>
+      </div>
+      <div style="height: 24px"></div>
+    </section>
+
+    <!-- Slide 2: Problem & Positioning -->
+    <section class="slide" data-slide="2">
+      <div class="slide-head">
+        <h2>行业痛点与「知阅启思」的破局路径</h2>
+        <span class="slide-num">02 / 08</span>
+      </div>
+      <div class="grid-3">
+        <div class="card is-coral">
+          <h3>痛点 01：拍照搜题只给答案</h3>
+          <p>传统搜题工具把整张卷子拆散成孤立单题，既无法识别红笔批改痕迹，也无法追踪跨次考试的薄弱根因演化。</p>
+        </div>
+        <div class="card is-coral">
+          <h3>痛点 02：通用大模型易产生幻觉</h3>
+          <p>直接把题图丢给通用 VLM，容易编造课标定义与错误推导，且上传原图存在学生姓名、学号与 EXIF 隐私外泄风险。</p>
+        </div>
+        <div class="card is-teal">
+          <h3>破局：可溯源 + 确定性研学闭环</h3>
+          <p>先脱敏矫正、再分片检索权威知识卡、再执行引用 ID 与语义双校验，最终落入先修图谱、FSRS 复习与 Obsidian 双向知识库。</p>
+        </div>
+      </div>
+      <div style="height: 24px"></div>
+    </section>
+
+    <!-- Slide 3: Full-Stack Architecture -->
+    <section class="slide" data-slide="3">
+      <div class="slide-head">
+        <h2>四端解耦工程架构与双核心护栏</h2>
+        <span class="slide-num">03 / 08</span>
+      </div>
+      <div class="pipeline-row">
+        <div class="pipe-step">
+          <span class="pipe-idx">01</span>
+          <div>
+            <h3>Vue 3 交互工作台</h3>
+            <p>深海岩蓝 Bento 看板、弹性卷帘对比、8 向低置信题框微调与离线完整演示双模式。</p>
+          </div>
+        </div>
+        <div class="pipe-step">
+          <span class="pipe-idx">02</span>
+          <div>
+            <h3>Spring Boot 业务网关</h3>
+            <p>JWT 鉴权、11 表 userId 强隔离、8 态任务状态机与 PARTIAL 免 OCR 断点续跑。</p>
+          </div>
+        </div>
+        <div class="pipe-step">
+          <span class="pipe-idx">03</span>
+          <div>
+            <h3>Celery 双队列推理</h3>
+            <p>queue:vision 执行 OpenCV 脱敏与 PP-OCRv5 切题；queue:agent 执行 FAISS 召回与归因。</p>
+          </div>
+        </div>
+        <div class="pipe-step">
+          <span class="pipe-idx">04</span>
+          <div>
+            <h3>知识与记忆闭环</h3>
+            <p>MySQL 持久化、FSRS 抗遗忘队列、贝叶斯掌握度快照与 Obsidian Vault 双向回流。</p>
+          </div>
+        </div>
+      </div>
+      <div style="height: 24px"></div>
+    </section>
+
+    <!-- Slide 4: Vision & Real Gaokao Test -->
+    <section class="slide" data-slide="4">
+      <div class="slide-head">
+        <h2>核心技术 01：隐私脱敏与真实高考卷结构化切题</h2>
+        <span class="slide-num">04 / 08</span>
+      </div>
+      <div class="grid-2">
+        <div class="card is-accent">
+          <h3>全链路隐私边界与双栏切分</h3>
+          <span class="badge">视觉前处理护栏</span>
+          <ul class="clean-list">
+            <li><strong>上传即脱敏</strong>：Magic Number 校验、EXIF 剥离重编码，外呼前由 OpenCV 遮盖页眉姓名与左侧密封线。</li>
+            <li><strong>双栏版面检测</strong>：通过竖向空白投影识别单双栏试卷，左侧窄条放大找回小字号题号。</li>
+            <li><strong>HSV 红笔判错</strong>：自动提取教师红笔勾叉与部分得分，低置信题目触发 VLM 复核与 8 向人工微调。</li>
+          </ul>
+        </div>
+        <div class="card is-teal">
+          <h3>2023 上海春季高考数学真卷（584 KB PDF）</h3>
+          <span class="badge is-teal">外部真卷零适配实测</span>
+          <div class="code-sample">
+            任务状态：SUCCEEDED (100%)<br />
+            切出题数：16 道真题 / 16 条归因全入库<br />
+            Q1 (0.890)：已知集合 A={1,2}, B={1,a}，且 A=B<br />
+            Q2 (0.832)：已知向量 a=(3,4), b=(1,2)，求 a-2b<br />
+            Q3 (0.953)：若不等式 |x-1|≤2，求实数 x 范围<br />
+            Q4 (0.942)：圆 C 一般方程 x²+2x+y²=0，求半径
+          </div>
+        </div>
+      </div>
+      <div style="height: 24px"></div>
+    </section>
+
+    <!-- Slide 5: FAISS & Dual Verification -->
+    <section class="slide" data-slide="5">
+      <div class="slide-head">
+        <h2>核心技术 02：30 学科分片检索与引用双校验</h2>
+        <span class="slide-num">05 / 08</span>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>bge-small-zh ONNX + FAISS IndexFlatIP</h3>
+          <span class="badge">轻量零 PyTorch 检索层</span>
+          <ul class="clean-list">
+            <li><strong>30 个全学段知识包</strong>：覆盖小学、初中、高中全科及大学高数、线代、计算机 408 与模电/数电。</li>
+            <li><strong>毫秒级分片召回</strong>：按学科构建独立向量索引，单次检索耗时低于 1ms，避免跨学科噪声污染。</li>
+            <li><strong>热插拔扩展</strong>：新增学科仅需导入标准化知识点与先修边配置，无需修改核心代码。</li>
+          </ul>
+        </div>
+        <div class="card is-coral">
+          <h3>引用 ID 闭合 + 语义支撑下界双校验</h3>
+          <span class="badge is-coral">零幻觉归因护栏</span>
+          <ul class="clean-list">
+            <li><strong>ID 闭合校验</strong>：归因输出的每个 `[chunkCode]` 必须严格属于本轮召回集合，违规率实测 0.00%。</li>
+            <li><strong>语义支撑下界</strong>：逐条计算归因论断与课标原文的余弦相似度，低于阈值自动重试或降级拒答。</li>
+            <li><strong>原文一键溯源</strong>：前端点击任意引用角标即滑出权威课标知识卡片抽屉，并支持 9 色荧光笔划词标注。</li>
+          </ul>
+        </div>
+      </div>
+      <div style="height: 24px"></div>
+    </section>
+
+    <!-- Slide 6: Deterministic Mastery & What-if -->
+    <section class="slide" data-slide="6">
+      <div class="slide-head">
+        <h2>核心技术 03：确定性掌握度、可校准预测与先修沙盘</h2>
+        <span class="slide-num">06 / 08</span>
+      </div>
+      <div class="grid-3">
+        <div class="card is-accent">
+          <h3>贝叶斯平滑掌握度</h3>
+          <span class="badge">确定性评估</span>
+          <p>拒绝大模型随口打分，基于历史作答证据量、错因权重与时间衰减计算确定性掌握度，确保每次变化可复现、可解释。</p>
+        </div>
+        <div class="card is-teal">
+          <h3>可校准预测区间与 ECE</h3>
+          <span class="badge is-teal">区间校准</span>
+          <p>对每个薄弱考点输出掌握度上下界区间与把握度等级，避免小样本误判，并实时追踪校准误差 ECE。</p>
+        </div>
+        <div class="card is-ochre">
+          <h3>What-if 先修提分沙盘</h3>
+          <span class="badge is-ochre">反事实推演</span>
+          <p>沿有向先修图向上 BFS 溯源 ≤3 层，实测模拟补齐「导数的运算」后，「导数与函数单调性」掌握度可由 42% 跃升至 57.3%（+15.3%）。</p>
+        </div>
+      </div>
+      <div style="height: 24px"></div>
+    </section>
+
+    <!-- Slide 7: Study Loop & Live Verification -->
+    <section class="slide" data-slide="7">
+      <div class="slide-head">
+        <h2>研学闭环体验与全栈实测验收</h2>
+        <span class="slide-num">07 / 08</span>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>从「改错」到「长期记住」</h3>
+          <span class="badge">全场景研学闭环</span>
+          <ul class="clean-list">
+            <li><strong>AI 学科导师</strong>：支持「轻提示 / 苏格拉底引导 / 深度拆解」三档思维滑块与 5 阶段粒子推理呈现。</li>
+            <li><strong>FSRS 间隔复习</strong>：错题自动入队，支持牌堆切换、键盘流（空格翻面 + 1-4 评分）与动态稳定性曲线重排。</li>
+            <li><strong>Obsidian 双向同步</strong>：整包导出 61.7 KB 双链 Vault，并支持个人手写复盘批注反向回流落库。</li>
+          </ul>
+        </div>
+        <div class="card is-teal">
+          <h3>四端联调 100% 核心链路跑通</h3>
+          <span class="badge is-teal">真实后端验收数据</span>
+          <div class="code-sample">
+            前端单测：Vitest 7/7 文件 · 32/32 全绿<br />
+            端到端 E2E：11/11 全通过（56s 单页闭环）<br />
+            实时接口：15/15 核心业务接口 HTTP 200<br />
+            导出产物：5584 字 MD / 23.6 KB 复习卷 PDF<br />
+            浏览器审计：8 条核心路由 0 报错 / 0 溢出
+          </div>
+        </div>
+      </div>
+      <div style="height: 24px"></div>
+    </section>
+
+    <!-- Slide 8: Ending -->
+    <section class="slide" data-slide="8">
+      <div class="hero-wrap">
+        <div>
+          <h1>感谢各位评委老师<br />欢迎现场提问与体验</h1>
+          <span class="badge is-teal" style="margin-top: 20px">工程交付与未来演进</span>
+          <p class="hero-lead">
+            支持在线四端全栈运行与离线零依赖演示模式无缝切换，下一阶段将持续推进 GPU 加速 OCR 推理、多模态手写公式精读与校园端私有化部署。
+          </p>
+        </div>
+        <div class="card is-accent">
+          <span class="badge">现场演示快速导航</span>
+          <ul class="clean-list">
+            <li><strong>学情诊断看板</strong>：区间包络演进 + 90 天热力图</li>
+            <li><strong>试卷归因台</strong>：弹性卷帘对比 + 8 向微调 + 先修图</li>
+            <li><strong>AI 学科导师</strong>：三档思维深度 + 课标角标溯源</li>
+            <li><strong>双链知识库</strong>：扇形目录卡 + 卡组变形 + Vault 导出</li>
+          </ul>
+        </div>
+      </div>
+      <div style="height: 24px"></div>
+    </section>
+
+    <!-- Bottom HUD -->
+    <div class="stage-hud">
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+      <div class="hud-controls">
+        <button id="prevBtn" type="button" class="hud-btn">上一页</button>
+        <span id="counter" class="hud-counter">1 / 8</span>
+        <button id="nextBtn" type="button" class="hud-btn">下一页</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const stage = document.getElementById('stage');
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const counter = document.getElementById('counter');
+  const progressFill = document.getElementById('progressFill');
+  let index = 0;
+  stage.classList.add('js-deck');
+
+  function fitStage() {
+    const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080) * 0.96;
+    stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+  }
+
+  function show(next) {
+    index = Math.max(0, Math.min(slides.length - 1, next));
+    slides.forEach((s, i) => s.classList.toggle('active', i === index));
+    counter.textContent = `${index + 1} / ${slides.length}`;
+    progressFill.style.transform = `scaleX(${(index + 1) / slides.length})`;
+    prevBtn.disabled = index === 0;
+    nextBtn.disabled = index === slides.length - 1;
+  }
+
+  prevBtn.addEventListener('click', () => show(index - 1));
+  nextBtn.addEventListener('click', () => show(index + 1));
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      e.preventDefault();
+      show(index + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      show(index - 1);
+    } else if (e.key === 'Home') {
+      show(0);
+    } else if (e.key === 'End') {
+      show(slides.length - 1);
+    }
+  });
+
+  window.addEventListener('resize', fitStage);
+  fitStage();
+  show(0);
+</script>
+</body>
+</html>

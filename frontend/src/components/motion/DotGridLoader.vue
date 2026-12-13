@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { useCanvasVisibility } from '@/composables/useCanvasVisibility'
 
 const props = withDefaults(
   defineProps<{
@@ -14,6 +15,8 @@ const props = withDefaults(
 
 const canvasRef = ref<HTMLCanvasElement | null>(null)
 let rafId = 0
+let scheduleFn: (() => void) | null = null
+const { isVisible } = useCanvasVisibility(canvasRef, () => scheduleFn?.())
 
 onMounted(() => {
   const canvas = canvasRef.value
@@ -21,7 +24,7 @@ onMounted(() => {
   const ctx = canvas.getContext('2d')
   if (!ctx) return
 
-  const dpr = Math.min(window.devicePixelRatio || 1, 2)
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
   const w = props.size
   const h = props.size
   canvas.width = Math.round(w * dpr)
@@ -33,8 +36,16 @@ onMounted(() => {
   const pad = 4
   const step = (w - pad * 2) / Math.max(1, n - 1)
   let t = 0
+  let lastDraw = 0
 
-  const render = () => {
+  const render = (now = 0) => {
+    rafId = 0
+    if (!isVisible.value) return
+    if (now && now - lastDraw < 33) {
+      rafId = requestAnimationFrame(render)
+      return
+    }
+    lastDraw = now
     ctx.clearRect(0, 0, w, h)
 
     // Two smoothly orbiting focal hotspots
@@ -64,13 +75,17 @@ onMounted(() => {
     }
     ctx.globalAlpha = 1
 
-    if (!reducedMotion) {
-      t += 0.025
+    if (!reducedMotion && isVisible.value) {
+      t += 0.042
       rafId = requestAnimationFrame(render)
     }
   }
 
-  render()
+  scheduleFn = () => {
+    if (!rafId && !reducedMotion) rafId = requestAnimationFrame(render)
+  }
+
+  render(0)
 })
 
 onBeforeUnmount(() => {

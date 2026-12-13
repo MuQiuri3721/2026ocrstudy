@@ -24,6 +24,8 @@ export default defineConfig({
     }
   },
   build: {
+    target: 'es2020',
+    cssCodeSplit: true,
     emptyOutDir: true,
     rollupOptions: {
       output: {
@@ -33,7 +35,9 @@ export default defineConfig({
         manualChunks: {
           'vue-vendor': ['vue', 'vue-router', 'pinia'],
           'element-plus': ['element-plus'],
-          'katex': ['katex']
+          'katex': ['katex'],
+          'icons': ['lucide-vue-next'],
+          'vue-flow': ['@vue-flow/core', '@vue-flow/background', '@vue-flow/controls']
         }
       }
     }

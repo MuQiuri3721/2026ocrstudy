@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { useCanvasVisibility } from '@/composables/useCanvasVisibility'
 
 const props = withDefaults(
   defineProps<{
@@ -16,8 +17,10 @@ const props = withDefaults(
 
 const canvasRef = ref<HTMLCanvasElement | null>(null)
 let rafId = 0
+let scheduleFn: (() => void) | null = null
 let pointerX = -999
 let pointerY = -999
+const { isVisible } = useCanvasVisibility(canvasRef, () => scheduleFn?.())
 
 interface Particle {
   ring: number
@@ -74,7 +77,7 @@ onMounted(() => {
   const ctx = canvas.getContext('2d')
   if (!ctx) return
 
-  const dpr = Math.min(window.devicePixelRatio || 1, 2)
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
   const w = props.size
   const h = props.size
   canvas.width = Math.round(w * dpr)
@@ -83,20 +86,31 @@ onMounted(() => {
 
   const particles = createParticles()
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const cx = w / 2
+  const cy = h / 2
+  const baseR = w * 0.36
+  const coreGrad = ctx.createRadialGradient(cx, cy, 1, cx, cy, baseR * 0.95)
+  coreGrad.addColorStop(0, 'rgba(56, 189, 248, 0.24)')
+  coreGrad.addColorStop(0.55, 'rgba(47, 148, 234, 0.07)')
+  coreGrad.addColorStop(1, 'rgba(20, 30, 43, 0)')
+
   let t = 0
+  let lastDraw = 0
 
-  const renderFrame = () => {
+  const renderFrame = (now = 0) => {
+    rafId = 0
+    if (!isVisible.value) return
+    const minInterval = pointerX > -500 ? 16 : 33
+    if (now && now - lastDraw < minInterval) {
+      rafId = requestAnimationFrame(renderFrame)
+      return
+    }
+    lastDraw = now
+
     ctx.clearRect(0, 0, w, h)
-    const cx = w / 2
-    const cy = h / 2
-    const baseR = w * 0.36
 
-    // Subtle core glow
-    const grad = ctx.createRadialGradient(cx, cy, 1, cx, cy, baseR * 0.95)
-    grad.addColorStop(0, 'rgba(56, 189, 248, 0.24)')
-    grad.addColorStop(0.55, 'rgba(47, 148, 234, 0.07)')
-    grad.addColorStop(1, 'rgba(20, 30, 43, 0)')
-    ctx.fillStyle = grad
+    // Pre-cached core glow
+    ctx.fillStyle = coreGrad
     ctx.beginPath()
     ctx.arc(cx, cy, baseR * 0.95, 0, Math.PI * 2)
     ctx.fill()
@@ -143,13 +157,17 @@ onMounted(() => {
     }
     ctx.globalAlpha = 1
 
-    if (!reducedMotion) {
-      t += 0.018
+    if (!reducedMotion && isVisible.value) {
+      t += pointerX > -500 ? 0.018 : 0.032
       rafId = requestAnimationFrame(renderFrame)
     }
   }
 
-  renderFrame()
+  scheduleFn = () => {
+    if (!rafId && !reducedMotion) rafId = requestAnimationFrame(renderFrame)
+  }
+
+  renderFrame(0)
 })
 
 onBeforeUnmount(() => {

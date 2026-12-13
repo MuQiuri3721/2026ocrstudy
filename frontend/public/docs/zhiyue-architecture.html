@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="知阅启思多模态全学科智能研学平台交互式系统架构图，涵盖隐私脱敏边界、双队列视觉流水线与引用双校验护栏。" />
+<title>知阅启思 · 全链路系统架构图</title>
+<style>
+  /* Hallmark v2.0.0 | theme: zhiyue-deep-slate (custom) | critique: clean 9-node interactive SVG architecture with 2 coral guardrails */
+  :root {
+    --bg: #111a26;
+    --surface: #182536;
+    --surface-2: #1f3045;
+    --border: #2c435d;
+    --ink: #e8f1fa;
+    --ink-muted: #93acc6;
+    --ink-subtle: #6f8ba8;
+    --accent: #4ba3e3;
+    --accent-soft: rgba(75, 163, 227, 0.16);
+    --teal: #3da599;
+    --coral: #d96b76;
+    --coral-soft: rgba(217, 107, 118, 0.18);
+    --print-bg: #f4f7fb;
+    --print-ink: #122033;
+    --font-sans: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", Consolas, monospace;
+  }
+
+  [data-theme="print"] {
+    --bg: #f4f7fb;
+    --surface: #fcfdff;
+    --surface-2: #eaf0f7;
+    --border: #c5d3e3;
+    --ink: #122033;
+    --ink-muted: #455970;
+    --ink-subtle: #5f7690;
+    --accent: #1d57b8;
+    --accent-soft: rgba(29, 87, 184, 0.12);
+    --teal: #11756b;
+    --coral: #bd2542;
+    --coral-soft: rgba(189, 37, 66, 0.12);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+
+  .shell {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 28px 28px 40px;
+  }
+
+  header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+
+  .subtitle {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  button {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 150ms ease-out, transform 150ms ease-out;
+  }
+  button.btn-primary {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button:active:not(:disabled) { transform: scale(0.96); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 312px;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .canvas-card {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+
+  svg.arch {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .node-g {
+    cursor: pointer;
+    transition: opacity 150ms ease-out;
+  }
+  .node-g:hover rect.box {
+    stroke: var(--accent);
+    stroke-width: 2;
+  }
+  .node-g.is-selected rect.box {
+    stroke: var(--accent);
+    stroke-width: 2.5;
+  }
+
+  .inspector {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    position: sticky;
+    top: 20px;
+  }
+
+  .ins-title {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  .ins-role {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 600;
+    background: var(--accent-soft);
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .ins-role.is-focal {
+    background: var(--coral-soft);
+    color: var(--coral);
+  }
+
+  .ins-desc {
+    margin: 0 0 16px;
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.65;
+  }
+
+  .ins-block {
+    padding: 12px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+
+  .ins-label {
+    font-size: 11px;
+    color: var(--ink-subtle);
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+
+  .ins-code {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink);
+    word-break: break-all;
+  }
+
+  .legend {
+    display: flex;
+    gap: 16px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--ink-muted);
+    flex-wrap: wrap;
+  }
+  .leg-item { display: inline-flex; align-items: center; gap: 8px; }
+  .leg-dot { width: 10px; height: 10px; border-radius: 3px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+
+  @media (max-width: 980px) {
+    .workspace { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .controls, .inspector { display: none; }
+    .workspace { grid-template-columns: 1fr; }
+    body { background: var(--print-bg); color: var(--print-ink); }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div>
+      <h1>知阅启思系统架构图</h1>
+      <p class="subtitle">点击任意架构节点查看对应源码路径、数据契约与性能 SLA</p>
+    </div>
+    <div class="controls">
+      <button type="button" id="themeBtn">切换白底打印版</button>
+      <button type="button" class="btn-primary" onclick="window.print()">导出 PDF</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <div class="canvas-card">
+      <svg class="arch" viewBox="0 0 960 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="知阅启思系统架构图">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ink-subtle)" />
+          </marker>
+          <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--accent)" />
+          </marker>
+          <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--teal)" />
+          </marker>
+        </defs>
+
+        <rect x="16" y="16" width="928" height="114" rx="12" fill="none" stroke="var(--border)" stroke-dasharray="5 5" />
+        <text x="30" y="38" fill="var(--ink-subtle)" font-size="11.5" font-weight="600">交互表现层（Vue 3 / TypeScript / ECharts / Vue Flow）</text>
+
+        <rect x="16" y="150" width="928" height="236" rx="12" fill="none" stroke="var(--border)" stroke-dasharray="5 5" />
+        <text x="30" y="172" fill="var(--ink-subtle)" font-size="11.5" font-weight="600">核心调度与多模态推理层（FastAPI / Celery 双队列 / 隐私与双校验护栏）</text>
+
+        <rect x="16" y="406" width="928" height="136" rx="12" fill="none" stroke="var(--border)" stroke-dasharray="5 5" />
+        <text x="30" y="428" fill="var(--ink-subtle)" font-size="11.5" font-weight="600">持久化与知识闭环层（11 表强隔离 / 分片 FAISS / Obsidian 双向同步）</text>
+
+        <path d="M 270 84 L 348 84" stroke="var(--accent)" stroke-width="1.8" fill="none" marker-end="url(#arrow-accent)" />
+        <path d="M 610 84 L 688 84" stroke="var(--accent)" stroke-width="1.8" fill="none" marker-end="url(#arrow-accent)" />
+        <path d="M 150 118 L 150 192" stroke="var(--accent)" stroke-width="1.8" fill="none" marker-end="url(#arrow-accent)" />
+        <path d="M 270 236 L 348 236" stroke="var(--ink-subtle)" stroke-width="1.8" fill="none" marker-end="url(#arrow)" />
+        <path d="M 610 236 L 688 236" stroke="var(--ink-subtle)" stroke-width="1.8" fill="none" marker-end="url(#arrow)" />
+        <path d="M 480 280 L 480 310" stroke="var(--teal)" stroke-width="1.8" fill="none" marker-end="url(#arrow-teal)" />
+        <path d="M 610 342 L 688 260" stroke="var(--teal)" stroke-width="1.8" fill="none" marker-end="url(#arrow-teal)" />
+        <path d="M 150 280 L 150 444" stroke="var(--ink-subtle)" stroke-width="1.6" fill="none" marker-end="url(#arrow)" />
+        <path d="M 480 374 L 480 444" stroke="var(--teal)" stroke-width="1.8" fill="none" marker-end="url(#arrow-teal)" />
+        <path d="M 810 280 L 810 444" stroke="var(--accent)" stroke-width="1.8" fill="none" marker-end="url(#arrow-accent)" />
+
+        <g class="node-g is-selected" data-id="frontend">
+          <rect class="box" x="34" y="50" width="236" height="68" rx="10" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.5" />
+          <text x="50" y="76" fill="var(--ink)" font-size="13.5" font-weight="700">1. 多模态研学工作台</text>
+          <text x="50" y="98" fill="var(--ink-muted)" font-size="11.5">弹性卷帘、8向题框、荧光标注</text>
+        </g>
+
+        <g class="node-g" data-id="analytics">
+          <rect class="box" x="350" y="50" width="260" height="68" rx="10" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.5" />
+          <text x="366" y="76" fill="var(--ink)" font-size="13.5" font-weight="700">2. 学情诊断与认知画像</text>
+          <text x="366" y="98" fill="var(--ink-muted)" font-size="11.5">区间包络演进、先修沙盘、7日处方</text>
+        </g>
+
+        <g class="node-g" data-id="fsrs">
+          <rect class="box" x="690" y="50" width="236" height="68" rx="10" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.5" />
+          <text x="706" y="76" fill="var(--ink)" font-size="13.5" font-weight="700">3. AI 导师与 FSRS 复习</text>
+          <text x="706" y="98" fill="var(--ink-muted)" font-size="11.5">三档思维深度、4档抗遗忘牌堆</text>
+        </g>
+
+        <g class="node-g" data-id="privacy">
+          <rect class="box" x="34" y="194" width="236" height="86" rx="10" fill="var(--surface-2)" stroke="var(--coral)" stroke-width="2" />
+          <text x="50" y="220" fill="var(--coral)" font-size="11" font-weight="700">核心护栏 01：隐私边界</text>
+          <text x="50" y="242" fill="var(--ink)" font-size="13.5" font-weight="700">4. 网关与 OpenCV 脱敏</text>
+          <text x="50" y="264" fill="var(--ink-muted)" font-size="11.5">EXIF 剥离与页眉密封线遮盖</text>
+        </g>
+
+        <g class="node-g" data-id="vision">
+          <rect class="box" x="350" y="194" width="260" height="86" rx="10" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.5" />
+          <text x="366" y="220" fill="var(--accent)" font-size="11" font-weight="700">Celery queue:vision</text>
+          <text x="366" y="242" fill="var(--ink)" font-size="13.5" font-weight="700">5. 双栏结构化与红笔判错</text>
+          <text x="366" y="264" fill="var(--ink-muted)" font-size="11.5">X轴投影切分、HSV 判错与 VLM 复核</text>
+        </g>
+
+        <g class="node-g" data-id="faiss">
+          <rect class="box" x="350" y="312" width="260" height="62" rx="10" fill="var(--surface-2)" stroke="var(--teal)" stroke-width="1.6" />
+          <text x="366" y="338" fill="var(--ink)" font-size="13" font-weight="700">6. 分片 FAISS 知识卡片召回</text>
+          <text x="366" y="358" fill="var(--ink-muted)" font-size="11.5">bge-small-zh ONNX，IndexFlatIP &lt; 1ms</text>
+        </g>
+
+        <g class="node-g" data-id="guard">
+          <rect class="box" x="690" y="194" width="236" height="86" rx="10" fill="var(--surface-2)" stroke="var(--coral)" stroke-width="2" />
+          <text x="706" y="220" fill="var(--coral)" font-size="11" font-weight="700">核心护栏 02：零幻觉归因</text>
+          <text x="706" y="242" fill="var(--ink)" font-size="13.5" font-weight="700">7. 引用 ID + 语义双校验</text>
+          <text x="706" y="264" fill="var(--ink-muted)" font-size="11.5">DeepSeek 归因，引用违规率 0.00%</text>
+        </g>
+
+        <g class="node-g" data-id="storage">
+          <rect class="box" x="34" y="446" width="286" height="78" rx="10" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.5" />
+          <text x="50" y="474" fill="var(--ink)" font-size="13.5" font-weight="700">8. 11 表用户隔离与 8 态状态机</text>
+          <text x="50" y="496" fill="var(--ink-muted)" font-size="11.5">全链路 traceId，支持 PARTIAL 免 OCR 续跑</text>
+        </g>
+
+        <g class="node-g" data-id="vault">
+          <rect class="box" x="350" y="446" width="576" height="78" rx="10" fill="var(--surface-2)" stroke="var(--teal)" stroke-width="1.6" />
+          <text x="366" y="474" fill="var(--ink)" font-size="13.5" font-weight="700">9. 多学科知识包 + Obsidian 双向知识库 + 确定性掌握度回流</text>
+          <text x="366" y="496" fill="var(--ink-muted)" font-size="11.5">先修图谱 BFS 溯源、贝叶斯平滑掌握度与个人复盘批注增量回流</text>
+        </g>
+      </svg>
+
+      <div class="legend">
+        <span class="leg-item"><i class="leg-dot" style="background: var(--accent)"></i>主业务请求流</span>
+        <span class="leg-item"><i class="leg-dot" style="background: var(--teal)"></i>知识召回与双链回流</span>
+        <span class="leg-item"><i class="leg-dot" style="background: var(--coral)"></i>隐私与零幻觉双核心护栏</span>
+      </div>
+    </div>
+
+    <aside class="inspector" aria-live="polite">
+      <h2 id="insTitle" class="ins-title">1. 多模态研学工作台</h2>
+      <span id="insTag" class="ins-role">交互表现层</span>
+      <p id="insDesc" class="ins-desc">
+        提供深海岩蓝工程级 B 端界面，集成弹性弯曲卷帘对比（原图 vs 脱敏矫正图）、8 向手柄低置信题框微调与 9 色荧光笔划词标注。
+      </p>
+      <div class="ins-block">
+        <div class="ins-label">对应源码位置</div>
+        <div id="insPath" class="ins-code">frontend/src/views/task/TaskDetailView.vue<br />frontend/src/components/ImageBboxViewer.vue</div>
+      </div>
+      <div class="ins-block">
+        <div class="ins-label">关键指标与工程约束</div>
+        <div id="insSla" class="ins-code">0 控制台报错；0 横向溢出；支持离线完整演示模式与实时后端无缝切换</div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+  const NODES = {
+    frontend: {
+      tag: '交互表现层',
+      focal: false,
+      title: '1. 多模态研学工作台',
+      desc: '提供深海岩蓝工程级 B 端界面，集成弹性弯曲卷帘对比（原图 vs 脱敏矫正图）、8 向手柄低置信题框微调与 9 色荧光笔划词标注。',
+      path: 'frontend/src/views/task/TaskDetailView.vue\nfrontend/src/components/ImageBboxViewer.vue',
+      sla: '0 控制台报错；0 横向溢出；支持离线演示与实时后端双模式'
+    },
+    analytics: {
+      tag: '交互表现层',
+      focal: false,
+      title: '2. 学情诊断与认知画像',
+      desc: '将掌握度演化（区间包络 + 75% 稳健基线）、高杠杆薄弱考点排行、五维认知雷达与 90 天热力图收拢为紧凑 Bento 看板。',
+      path: 'frontend/src/views/dashboard/DashboardView.vue\nfrontend/src/views/profile/ProfileView.vue',
+      sla: 'ECharts 按需 Tree-Shaking；首屏 1440×900 零冗余堆叠'
+    },
+    fsrs: {
+      tag: '交互表现层',
+      focal: false,
+      title: '3. AI 导师与 FSRS 复习',
+      desc: 'AI 导师支持「轻提示 / 苏格拉底引导 / 深度拆解」三档讲解深度与 5 阶段粒子推理可视化；错题自动进入 FSRS 4 档抗遗忘复习牌堆。',
+      path: 'frontend/src/views/chat/ChatView.vue\nfrontend/src/views/review/ReviewView.vue',
+      sla: '键盘流（空格翻面 + 1-4 评分）；稳定性 S 与难度 D 实时更新'
+    },
+    privacy: {
+      tag: '核心护栏 01：隐私边界',
+      focal: true,
+      title: '4. 网关与 OpenCV 脱敏',
+      desc: '上传后立即执行 Magic Number 校验、EXIF 剥离重编码与 SHA256 幂等建单；调用任何外部 OCR/VLM 前由 OpenCV 自动遮盖页眉姓名与左侧密封线学号。',
+      path: 'backend/app/services/desensitize.py\nbackend/app/routers/upload.py',
+      sla: '原始敏感区域零外泄；HMAC-SHA256 签名投递异步队列'
+    },
+    vision: {
+      tag: '视觉异步管线',
+      focal: false,
+      title: '5. 双栏结构化与红笔判错',
+      desc: '通过 X 轴投影检测识别单双栏试卷，自动透视矫正并切分题框，结合 HSV 红笔色域提取判错结果，低置信度题目自动触发 VLM 复核。',
+      path: 'backend/app/workers/vision_tasks.py\nbackend/app/services/ocr_pipeline.py',
+      sla: '单页端到端 P95 ≤ 30s；零 PyTorch 轻量容器基线'
+    },
+    faiss: {
+      tag: '向量检索层',
+      focal: false,
+      title: '6. 分片 FAISS 知识卡片召回',
+      desc: '按学科分片构建独立 FAISS IndexFlatIP 向量索引，使用轻量 bge-small-zh ONNX 模型编码题干与错因，毫秒级精准召回权威课标知识卡。',
+      path: 'backend/app/services/retriever.py\nbackend/data/knowledge_packs/',
+      sla: 'FAISS IndexFlatIP < 1ms；支持多学段知识包热插拔'
+    },
+    guard: {
+      tag: '核心护栏 02：零幻觉归因',
+      focal: true,
+      title: '7. 引用 ID + 语义双校验',
+      desc: '对 DeepSeek 生成的归因结论与 3 道变式题执行引用 ID 闭合校验 + 语义相似度下界校验，低支撑自动重试或降级拒答，确保每条角标可点击回跳原文。',
+      path: 'backend/app/services/attribution_guard.py\nfrontend/src/components/CitationDrawer.vue',
+      sla: '引用 ID 违规率 0.00%；支持免 OCR 人工校对后快速重算'
+    },
+    storage: {
+      tag: '持久化层',
+      focal: false,
+      title: '8. 11 表用户隔离与 8 态状态机',
+      desc: '完整追踪 CREATED → QUEUED → PARSING → RETRIEVING → GENERATING → SUCCEEDED / PARTIAL / FAILED 8 态流水线，支持 PARTIAL 断点续跑。',
+      path: 'backend/app/models/\nfrontend/src/views/history/HistoryView.vue',
+      sla: '全链路 traceId 可观测；个人数据按 userId 强隔离'
+    },
+    vault: {
+      tag: '知识闭环层',
+      focal: false,
+      title: '9. 多学科知识包 + Obsidian 双向同步',
+      desc: '将错题原子卡、MOC 总图与先修链关系导出为标准 Obsidian Vault（.zip 或本地增量同步），并支持将学生手写复盘批注反向回流落库。',
+      path: 'frontend/src/views/knowledge/KnowledgeView.vue\nfrontend/src/utils/obsidianVault.ts',
+      sla: '贝叶斯平滑确定性掌握度；先修图谱 ≤3 层 BFS 根因溯源'
+    }
+  };
+
+  const els = document.querySelectorAll('.node-g');
+  const tagEl = document.getElementById('insTag');
+  const titleEl = document.getElementById('insTitle');
+  const descEl = document.getElementById('insDesc');
+  const pathEl = document.getElementById('insPath');
+  const slaEl = document.getElementById('insSla');
+
+  els.forEach((g) => {
+    g.addEventListener('click', () => {
+      els.forEach((n) => n.classList.remove('is-selected'));
+      g.classList.add('is-selected');
+      const d = NODES[g.dataset.id];
+      if (!d) return;
+      tagEl.textContent = d.tag;
+      tagEl.className = d.focal ? 'ins-role is-focal' : 'ins-role';
+      titleEl.textContent = d.title;
+      descEl.textContent = d.desc;
+      pathEl.innerHTML = d.path.replace(/\n/g, '<br />');
+      slaEl.textContent = d.sla;
+    });
+  });
+
+  const themeBtn = document.getElementById('themeBtn');
+  themeBtn.addEventListener('click', () => {
+    const isPrint = document.documentElement.getAttribute('data-theme') === 'print';
+    if (isPrint) {
+      document.documentElement.removeAttribute('data-theme');
+      themeBtn.textContent = '切换白底打印版';
+    } else {
+      document.documentElement.setAttribute('data-theme', 'print');
+      themeBtn.textContent = '切换深海岩蓝版';
+    }
+  });
+</script>
+</body>
+</html>

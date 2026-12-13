@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import type { EChartsType } from '@/utils/echarts'
-import { CHART_INK, autoResize, initChart } from '@/utils/chart'
+import { autoResize, initChart } from '@/utils/chart'
 import { AlertTriangle, CheckCircle2, Flame, Sparkles, TrendingUp } from 'lucide-vue-next'
 import { api } from '@/api/client'
 import type { ExamComparisonResponse, StudyHeatmapCell, StudyHeatmapResponse } from '@/types/domain'
@@ -40,32 +40,72 @@ const heatmapWeeks = computed<StudyHeatmapCell[][]>(() => {
   return weeks
 })
 
+const activityBreakdown = computed(() => {
+  const cells = heatmap.value?.cells || []
+  const sum = { tasks: 0, reviews: 0, snapshots: 0, checkins: 0, socratic: 0 }
+  for (const c of cells) {
+    sum.tasks += c.breakdown.tasks || 0
+    sum.reviews += c.breakdown.reviews || 0
+    sum.snapshots += c.breakdown.snapshots || 0
+    sum.checkins += c.breakdown.checkins || 0
+    sum.socratic += c.breakdown.socratic || 0
+  }
+  const total = Math.max(1, sum.tasks + sum.reviews + sum.snapshots + sum.checkins + sum.socratic)
+  return [
+    { label: '试卷解析', count: sum.tasks, pct: Math.round((sum.tasks / total) * 100), color: '#4BA3E3' },
+    { label: 'FSRS 复习', count: sum.reviews, pct: Math.round((sum.reviews / total) * 100), color: '#3DA599' },
+    { label: '掌握度快照', count: sum.snapshots, pct: Math.round((sum.snapshots / total) * 100), color: '#D4A24C' },
+    { label: '苏格拉底追问', count: sum.socratic, pct: Math.round((sum.socratic / total) * 100), color: '#818CF8' }
+  ]
+})
+
+function shortExamLabel(title: string): string {
+  const clean = title.replace(/\.(pdf|png|jpg|jpeg)$/i, '')
+  return clean.length > 12 ? `${clean.slice(0, 12)}…` : clean
+}
+
 function renderCompareChart() {
   if (!chartRef.value || !comparison.value?.exams.length) return
   chart = initChart(chartRef.value, chart)
   const exams = comparison.value.exams
   chart.setOption({
-    animationDelay: 90,
-    tooltip: { trigger: 'axis' },
-    legend: { top: 0, left: 0 },
-    grid: { top: 26, right: 44, bottom: 38, left: 46 },
+    animationDelay: 70,
+    tooltip: {
+      trigger: 'axis',
+      backgroundColor: 'rgba(15, 25, 39, 0.95)',
+      borderColor: '#2E4560',
+      textStyle: { color: '#E8F2FC', fontSize: 12 }
+    },
+    legend: {
+      top: 0,
+      right: 0,
+      itemWidth: 10,
+      itemHeight: 8,
+      textStyle: { color: '#93ACC6', fontSize: 11.5 }
+    },
+    grid: { top: 32, right: 38, bottom: 28, left: 40 },
     xAxis: {
       type: 'category',
-      data: exams.map((e) => (e.title.length > 10 ? `${e.title.slice(0, 10)}…` : e.title)),
-      axisLabel: { fontSize: 11 }
+      data: exams.map((e) => shortExamLabel(e.title)),
+      axisLine: { lineStyle: { color: '#293D54' } },
+      axisTick: { show: false },
+      axisLabel: { color: '#93ACC6', fontSize: 11, interval: 0 }
     },
     yAxis: [
       {
         type: 'value',
         min: 0,
         max: 100,
-        axisLabel: { formatter: '{value}%' }
+        splitNumber: 4,
+        axisLabel: { formatter: '{value}%', color: '#7390AC', fontSize: 10.5 },
+        splitLine: { lineStyle: { color: 'rgba(56, 84, 114, 0.35)', type: 'dashed' } }
       },
       {
         type: 'value',
         min: 0,
         max: 100,
-        axisLabel: { formatter: '{value}%' },
+        splitNumber: 4,
+        axisLabel: { formatter: '{value}%', color: '#7390AC', fontSize: 10.5 },
         splitLine: { show: false }
       }
     ],
@@ -73,24 +113,26 @@ function renderCompareChart() {
       {
         name: '试卷正确率',
         type: 'bar',
-        barMaxWidth: 24,
+        barMaxWidth: 38,
         itemStyle: {
-          color: 'rgba(56, 189, 248, 0.28)',
-          borderColor: '#38BDF8',
-          borderWidth: 1,
-          borderRadius: [3, 3, 0, 0]
+          color: 'rgba(75, 163, 227, 0.34)',
+          borderColor: '#4BA3E3',
+          borderWidth: 1.2,
+          borderRadius: [5, 5, 0, 0]
         },
-        emphasis: { itemStyle: { color: 'rgba(56, 189, 248, 0.48)' } },
+        emphasis: { itemStyle: { color: 'rgba(75, 163, 227, 0.56)' } },
         data: exams.map((e) => e.accuracyRate)
       },
       {
         name: '综合掌握度',
         type: 'line',
         yAxisIndex: 1,
+        smooth: 0.25,
         showSymbol: true,
-        symbolSize: 6,
-        lineStyle: { width: 2.2, color: '#F5B731' },
-        itemStyle: { color: '#F5B731' },
+        symbolSize: 7,
+        lineStyle: { width: 2.4, color: '#D4A24C' },
+        itemStyle: { color: '#141E2B', borderColor: '#D4A24C', borderWidth: 2 },
+        areaStyle: { color: 'rgba(212, 162, 76, 0.08)' },
         emphasis: { focus: 'series' },
         data: exams.map((e) => Math.round(e.avgMastery * 100))
       }
@@ -134,201 +176,267 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="growth-wrap" v-loading="loading">
-    <!-- 90 天学习贡献热力图 -->
-    <section v-if="heatmap" class="paper-card heatmap-card">
-      <div class="card-head">
-        <div>
-          <h2 class="editorial-title card-title">
-            <Flame :size="15" />近 {{ heatmap.days }} 天学习贡献热力图
-          </h2>
-          <p class="card-sub">聚合试卷解析、FSRS 复习、掌握度快照、7 日打卡与苏格拉底多轮追问的真实学习轨迹</p>
-        </div>
-        <div class="hm-stats num-tabular">
-          <span>总事件 <strong>{{ heatmap.totalEvents }}</strong></span>
-          <span>活跃 <strong>{{ heatmap.activeDays }}</strong> 天</span>
-          <span>当前连击 <strong>{{ heatmap.currentStreak }}</strong> 天</span>
-          <span>最长连击 <strong>{{ heatmap.longestStreak }}</strong> 天</span>
-        </div>
-      </div>
-
-      <div class="hm-grid-wrap">
-        <div class="hm-grid">
-          <div v-for="(week, wi) in heatmapWeeks" :key="wi" class="hm-col">
-            <div
-              v-for="cell in week"
-              :key="cell.date"
-              class="hm-cell"
-              :class="`lv-${cell.level}`"
-              :title="`${cell.date}：${cell.count} 次学习事件（试卷 ${cell.breakdown.tasks} / 复习 ${cell.breakdown.reviews} / 打卡 ${cell.breakdown.checkins} / 苏格拉底 ${cell.breakdown.socratic}）`"
-              @mouseenter="hoveredCell = cell"
-              @mouseleave="hoveredCell = null"
-            />
+  <div class="growth-bento" v-loading="loading">
+    <!-- 第一行：5:7 等高双栏（左：90天热力图 + 事件构成；右：多卷成长对比趋势图） -->
+    <div class="growth-top-row">
+      <section v-if="heatmap" class="sub-card heatmap-card">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title"><Flame :size="14" class="ico-blue" />近 {{ heatmap.days }} 天学习活跃轨迹</h3>
+            <p class="card-sub">
+              <template v-if="hoveredCell">
+                {{ hoveredCell.date }} · 共 {{ hoveredCell.count }} 次（试卷 {{ hoveredCell.breakdown.tasks }} / 复习 {{ hoveredCell.breakdown.reviews }} / 追问 {{ hoveredCell.breakdown.socratic }}）
+              </template>
+              <template v-else>悬停色块查看当日各维度学习贡献明细</template>
+            </p>
+          </div>
+          <div class="hm-legend">
+            <span>少</span>
+            <i class="hm-cell lv-0" />
+            <i class="hm-cell lv-1" />
+            <i class="hm-cell lv-2" />
+            <i class="hm-cell lv-3" />
+            <i class="hm-cell lv-4" />
+            <span>多</span>
           </div>
         </div>
-      </div>
 
-      <div class="hm-footer">
-        <span class="hm-hover-tip num-tabular">
-          <template v-if="hoveredCell">
-            {{ hoveredCell.date }} · 共 {{ hoveredCell.count }} 次活动（试卷 {{ hoveredCell.breakdown.tasks }} / 复习
-            {{ hoveredCell.breakdown.reviews }} / 快照 {{ hoveredCell.breakdown.snapshots }} / 打卡
-            {{ hoveredCell.breakdown.checkins }} / 苏格拉底 {{ hoveredCell.breakdown.socratic }}）
-          </template>
-          <template v-else>悬停任意色块查看当日各维度学习贡献明细</template>
-        </span>
-        <div class="hm-legend">
-          <span>少</span>
-          <i class="hm-cell lv-0" />
-          <i class="hm-cell lv-1" />
-          <i class="hm-cell lv-2" />
-          <i class="hm-cell lv-3" />
-          <i class="hm-cell lv-4" />
-          <span>多</span>
+        <div class="hm-kpi-strip num-tabular">
+          <div class="hm-kpi"><span>总事件</span><strong>{{ heatmap.totalEvents }}</strong></div>
+          <div class="hm-kpi"><span>活跃天</span><strong>{{ heatmap.activeDays }} 天</strong></div>
+          <div class="hm-kpi"><span>当前连击</span><strong class="c-blue">{{ heatmap.currentStreak }} 天</strong></div>
+          <div class="hm-kpi"><span>最长连击</span><strong class="c-teal">{{ heatmap.longestStreak }} 天</strong></div>
         </div>
-      </div>
-    </section>
 
-    <!-- 多份试卷横向成长对比 + AI 考前冲刺教练 -->
-    <section v-if="comparison && comparison.exams.length" class="paper-card compare-card">
-      <div class="card-head">
-        <div>
-          <h2 class="editorial-title card-title">
-            <TrendingUp :size="15" />多份试卷横向成长对比与考前冲刺归因
-          </h2>
-          <p class="card-sub">
-            共 {{ comparison.examCount }} 份归档试卷 · 成长态势：{{ growthVelocityLabel }} · 最佳卷：{{
-              comparison.summary.bestExamTitle
-            }}
-          </p>
-        </div>
-        <div class="delta-badges num-tabular">
-          <span class="delta-pill" :class="{ pos: comparison.summary.accuracyDelta >= 0 }">
-            正确率变化 {{ comparison.summary.accuracyDelta >= 0 ? '+' : '' }}{{ comparison.summary.accuracyDelta }}%
-          </span>
-          <span class="delta-pill" :class="{ pos: comparison.summary.avgMasteryDelta >= 0 }">
-            掌握度变化 {{ comparison.summary.avgMasteryDelta >= 0 ? '+' : ''
-            }}{{ Math.round(comparison.summary.avgMasteryDelta * 100) }}%
-          </span>
-        </div>
-      </div>
-
-      <div ref="chartRef" class="compare-chart" />
-
-      <div class="kp-split">
-        <div class="kp-box">
-          <div class="kp-box-head kp-box-head--ok">
-            <CheckCircle2 :size="14" />已攻克历史失分点（{{ comparison.conqueredKps.length }}）
+        <div class="hm-body">
+          <div class="hm-weekdays" aria-hidden="true">
+            <span>一</span>
+            <span>三</span>
+            <span>五</span>
+            <span>日</span>
           </div>
-          <div v-if="comparison.conqueredKps.length" class="kp-list">
-            <div v-for="c in comparison.conqueredKps" :key="c.kpCode" class="kp-row num-tabular">
-              <div>
-                <strong>{{ c.kpName }}</strong>
-                <span class="kp-sub">{{ c.kpCode }}</span>
+          <div class="hm-grid-wrap">
+            <div class="hm-grid">
+              <div v-for="(week, wi) in heatmapWeeks" :key="wi" class="hm-col">
+                <div
+                  v-for="cell in week"
+                  :key="cell.date"
+                  class="hm-cell"
+                  :class="`lv-${cell.level}`"
+                  :title="`${cell.date}：${cell.count} 次学习事件`"
+                  @mouseenter="hoveredCell = cell"
+                  @mouseleave="hoveredCell = null"
+                />
               </div>
-              <span class="gain-tag">
-                {{ Math.round(c.firstMastery * 100) }}% → {{ Math.round(c.latestMastery * 100) }}% (+{{
-                  Math.round(c.gain * 100)
-                }}%)
-              </span>
             </div>
           </div>
-          <div v-else class="kp-empty">持续上传阶段试卷后将自动识别已攻克考点。</div>
         </div>
 
-        <div class="kp-box">
-          <div class="kp-box-head kp-box-head--warn">
-            <AlertTriangle :size="14" />反复暴露顽固盲点（{{ comparison.recurringWeakKps.length }}）
-          </div>
-          <div v-if="comparison.recurringWeakKps.length" class="kp-list">
-            <div v-for="w in comparison.recurringWeakKps" :key="w.kpCode" class="kp-row num-tabular">
-              <div>
-                <strong>{{ w.kpName }}</strong>
-                <span class="kp-sub">{{ w.kpCode }}</span>
-              </div>
-              <span class="risk-tag">出现 {{ w.appearances }} 次 · 掌握度 {{ Math.round(w.latestMastery * 100) }}%</span>
+        <div class="breakdown-grid num-tabular">
+          <div v-for="b in activityBreakdown" :key="b.label" class="bd-item">
+            <div class="bd-head">
+              <span>{{ b.label }}</span>
+              <strong>{{ b.count }}</strong>
+            </div>
+            <div class="bd-track">
+              <div class="bd-fill" :style="{ width: `${Math.max(6, b.pct)}%`, background: b.color }" />
             </div>
           </div>
-          <div v-else class="kp-empty">当前暂无反复失分的顽固盲点。</div>
         </div>
+      </section>
+
+      <section v-if="comparison && comparison.exams.length" class="sub-card compare-card">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title"><TrendingUp :size="14" class="ico-teal" />多份试卷横向成长对比</h3>
+            <p class="card-sub">
+              共 {{ comparison.examCount }} 份归档 · {{ growthVelocityLabel }} · 最佳：{{ shortExamLabel(comparison.summary.bestExamTitle) }}
+            </p>
+          </div>
+          <div class="delta-badges num-tabular">
+            <span class="delta-pill" :class="{ pos: comparison.summary.accuracyDelta >= 0 }">
+              正确率 {{ comparison.summary.accuracyDelta >= 0 ? '+' : '' }}{{ comparison.summary.accuracyDelta }}%
+            </span>
+            <span class="delta-pill" :class="{ pos: comparison.summary.avgMasteryDelta >= 0 }">
+              掌握度 {{ comparison.summary.avgMasteryDelta >= 0 ? '+' : '' }}{{ Math.round(comparison.summary.avgMasteryDelta * 100) }}%
+            </span>
+          </div>
+        </div>
+
+        <div ref="chartRef" class="compare-chart" />
+      </section>
+    </div>
+
+    <!-- 第二行：3 列均衡归因卡（已攻克失分点 | 反复顽固盲点 | AI 考前冲刺教练） -->
+    <div v-if="comparison && comparison.exams.length" class="growth-bottom-row">
+      <div class="kp-box">
+        <div class="kp-box-head kp-box-head--ok">
+          <CheckCircle2 :size="14" />已攻克历史失分点（{{ comparison.conqueredKps.length }}）
+        </div>
+        <div v-if="comparison.conqueredKps.length" class="kp-list">
+          <div v-for="c in comparison.conqueredKps" :key="c.kpCode" class="kp-row num-tabular">
+            <div class="kp-main">
+              <strong>{{ c.kpName }}</strong>
+              <span class="kp-sub">{{ c.kpCode }}</span>
+            </div>
+            <span class="gain-tag">
+              {{ Math.round(c.firstMastery * 100) }}% → {{ Math.round(c.latestMastery * 100) }}%
+            </span>
+          </div>
+        </div>
+        <div v-else class="kp-empty">持续上传阶段试卷后将自动识别已攻克考点。</div>
       </div>
 
-      <div v-if="comparison.coachReport" class="coach-box">
+      <div class="kp-box">
+        <div class="kp-box-head kp-box-head--warn">
+          <AlertTriangle :size="14" />反复暴露顽固盲点（{{ comparison.recurringWeakKps.length }}）
+        </div>
+        <div v-if="comparison.recurringWeakKps.length" class="kp-list">
+          <div v-for="w in comparison.recurringWeakKps" :key="w.kpCode" class="kp-row num-tabular">
+            <div class="kp-main">
+              <strong>{{ w.kpName }}</strong>
+              <span class="kp-sub">{{ w.kpCode }}</span>
+            </div>
+            <span class="risk-tag">{{ w.appearances }} 次 · {{ Math.round(w.latestMastery * 100) }}%</span>
+          </div>
+        </div>
+        <div v-else class="kp-empty">当前暂无反复失分的顽固盲点。</div>
+      </div>
+
+      <div v-if="comparison.coachReport" class="kp-box coach-box">
         <div class="coach-top">
-          <div class="coach-title">
-            <Sparkles :size="14" />AI 跨卷考前冲刺教练：{{ comparison.coachReport.headline }}
+          <div class="kp-box-head kp-box-head--coach">
+            <Sparkles :size="14" />AI 考前冲刺建议
           </div>
-          <span class="gain-range num-tabular">预计提分空间 {{ comparison.coachReport.predictedGainRange }}</span>
+          <span class="gain-range num-tabular">{{ comparison.coachReport.predictedGainRange }}</span>
         </div>
+        <div class="coach-headline">{{ comparison.coachReport.headline }}</div>
         <ul class="checklist">
-          <li v-for="(item, idx) in comparison.coachReport.examDayChecklist" :key="idx">
+          <li v-for="(item, idx) in comparison.coachReport.examDayChecklist.slice(0, 3)" :key="idx">
             {{ item }}
           </li>
         </ul>
       </div>
-    </section>
+    </div>
   </div>
 </template>
 
 <style scoped>
-.growth-wrap {
+.growth-bento {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  margin-top: 14px;
+  margin-top: 10px;
 }
 
-.heatmap-card,
-.compare-card {
-  padding: 14px 16px 16px;
+.growth-top-row {
+  display: grid;
+  grid-template-columns: minmax(320px, 5fr) minmax(380px, 7fr);
+  gap: 14px;
+  align-items: stretch;
+}
+
+.growth-bottom-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+.sub-card {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 18px;
   border: 1px solid var(--border-hairline);
-  border-radius: 8px;
-  background: var(--bg-surface);
-  box-shadow: inset 0 1px 0 rgba(124, 212, 253, 0.08);
+  border-radius: 12px;
+  background: rgba(18, 29, 43, 0.72);
+  min-width: 0;
 }
 
 .card-head {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 14px;
+  gap: 10px;
   flex-wrap: wrap;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .card-title {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   margin: 0;
-  font-size: 16px;
-}
-
-.card-sub {
-  margin: 4px 0 0;
-  font-size: 12.5px;
-  color: var(--ink-muted);
-}
-
-.hm-stats {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-size: 12px;
-  color: var(--ink-secondary);
-}
-
-.hm-stats strong {
+  font-size: 14.5px;
+  font-weight: 700;
   color: var(--ink-primary);
 }
 
+.ico-blue { color: #4ba3e3; }
+.ico-teal { color: #3da599; }
+
+.card-sub {
+  margin: 3px 0 0;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.hm-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.hm-kpi {
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: rgba(13, 22, 34, 0.72);
+  border: 1px solid rgba(56, 86, 118, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hm-kpi span {
+  font-size: 10.5px;
+  color: var(--ink-subtle);
+}
+
+.hm-kpi strong {
+  font-size: 13.5px;
+  color: var(--ink-primary);
+}
+
+.c-blue { color: #67beff !important; }
+.c-teal { color: #54d6bc !important; }
+
+.hm-body {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.hm-weekdays {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 3px 0;
+  font-size: 10px;
+  color: var(--ink-subtle);
+  flex-shrink: 0;
+}
+
 .hm-grid-wrap {
+  flex: 1;
   overflow-x: auto;
-  padding: 4px 0;
 }
 
 .hm-grid {
-  display: flex;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(15px, 1fr);
   gap: 5px;
 }
 
@@ -339,95 +447,112 @@ onBeforeUnmount(() => {
 }
 
 .hm-cell {
-  width: 14px;
-  height: 14px;
-  border-radius: 3px;
-  display: inline-block;
+  width: 100%;
+  aspect-ratio: 1;
+  min-width: 14px;
+  max-width: 20px;
+  border-radius: 3.5px;
   border: 1px solid rgba(124, 212, 253, 0.08);
   transition: transform 0.12s ease;
 }
 
+.hm-legend .hm-cell {
+  width: 11px;
+  height: 11px;
+  min-width: 11px;
+}
+
 .hm-cell:hover {
-  transform: scale(1.18);
+  transform: scale(1.16);
 }
 
-.lv-0 {
-  background: #152130;
-}
-.lv-1 {
-  background: #1b3b5c;
-}
-.lv-2 {
-  background: #226096;
-}
-.lv-3 {
-  background: #2f94ea;
-}
-.lv-4 {
-  background: #38bdf8;
-}
-
-.hm-footer {
-  margin-top: 10px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  font-size: 11.5px;
-  color: var(--ink-muted);
-}
+.lv-0 { background: #152130; }
+.lv-1 { background: #1c3d5e; }
+.lv-2 { background: #26659e; }
+.lv-3 { background: #3690da; }
+.lv-4 { background: #56bdf8; }
 
 .hm-legend {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  font-size: 11px;
+  color: var(--ink-subtle);
+}
+
+.breakdown-grid {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(56, 86, 118, 0.32);
+}
+
+.bd-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bd-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.bd-head strong {
+  color: var(--ink-primary);
+}
+
+.bd-track {
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(56, 86, 118, 0.28);
+  overflow: hidden;
+}
+
+.bd-fill {
+  height: 100%;
+  border-radius: 99px;
 }
 
 .delta-badges {
   display: flex;
-  gap: 8px;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 
 .delta-pill {
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 12px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  font-size: 11.5px;
   font-weight: 600;
-  border: 1px solid var(--border-hairline);
-  background: var(--bg-canvas);
-  color: var(--ink-secondary);
+  border: 1px solid rgba(217, 107, 118, 0.35);
+  background: rgba(217, 107, 118, 0.12);
+  color: #f09aa3;
 }
 
 .delta-pill.pos {
-  border-color: var(--jade-border);
-  background: var(--jade-soft);
-  color: var(--jade);
+  border-color: rgba(61, 165, 153, 0.4);
+  background: rgba(61, 165, 153, 0.14);
+  color: #6ce0cc;
 }
 
 .compare-chart {
   width: 100%;
-  height: 250px;
-}
-
-.kp-split {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 14px;
-}
-
-@media (max-width: 900px) {
-  .kp-split {
-    grid-template-columns: 1fr;
-  }
+  flex: 1;
+  min-height: 250px;
 }
 
 .kp-box {
   padding: 14px 16px;
-  border-radius: var(--radius-md);
+  border-radius: 12px;
   border: 1px solid var(--border-hairline);
-  background: var(--bg-canvas);
+  background: rgba(18, 29, 43, 0.72);
+  display: flex;
+  flex-direction: column;
 }
 
 .kp-box-head {
@@ -439,101 +564,109 @@ onBeforeUnmount(() => {
   margin-bottom: 10px;
 }
 
-.kp-box-head--ok {
-  color: var(--jade);
-}
-
-.kp-box-head--warn {
-  color: var(--vermilion);
-}
+.kp-box-head--ok { color: #54d6bc; }
+.kp-box-head--warn { color: #f09aa3; }
+.kp-box-head--coach { color: #7cc4f5; margin-bottom: 0; }
 
 .kp-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
 }
 
 .kp-row {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   gap: 8px;
-  font-size: 12.5px;
   padding: 7px 10px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
-  border-radius: 6px;
+  border-radius: 8px;
+  background: rgba(13, 22, 34, 0.72);
+  border: 1px solid rgba(56, 86, 118, 0.32);
+  font-size: 12px;
+}
+
+.kp-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.kp-main strong {
+  color: var(--ink-primary);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .kp-sub {
-  margin-left: 6px;
-  font-size: 11px;
+  font-size: 10.5px;
+  color: var(--ink-subtle);
   font-family: var(--font-mono);
-  color: var(--ink-muted);
 }
 
 .gain-tag {
   font-size: 11.5px;
   font-weight: 600;
-  color: var(--jade);
+  color: #54d6bc;
   white-space: nowrap;
 }
 
 .risk-tag {
   font-size: 11.5px;
   font-weight: 600;
-  color: var(--vermilion);
+  color: #f09aa3;
   white-space: nowrap;
 }
 
 .kp-empty {
   font-size: 12px;
-  color: var(--ink-muted);
-}
-
-.coach-box {
-  margin-top: 14px;
-  padding: 14px 16px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-strong);
-  background: var(--bg-surface);
+  color: var(--ink-subtle);
+  padding: 8px 0;
 }
 
 .coach-top {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
   margin-bottom: 8px;
 }
 
-.coach-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--ink-primary);
+.gain-range {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: rgba(75, 163, 227, 0.16);
+  color: #8ccbf5;
 }
 
-.gain-range {
-  font-size: 12px;
-  font-weight: 700;
-  padding: 2px 9px;
-  border-radius: 999px;
-  background: var(--brand-indigo-soft);
-  color: var(--accent-indigo);
+.coach-headline {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-bottom: 8px;
+  line-height: 1.5;
 }
 
 .checklist {
   margin: 0;
-  padding-left: 18px;
+  padding-left: 16px;
   display: flex;
   flex-direction: column;
   gap: 5px;
-  font-size: 12.5px;
-  color: var(--ink-secondary);
-  line-height: 1.55;
+  font-size: 12px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+@media (max-width: 1100px) {
+  .growth-top-row,
+  .growth-bottom-row {
+    grid-template-columns: 1fr;
+  }
 }
 </style>

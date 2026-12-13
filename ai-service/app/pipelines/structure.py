@@ -49,7 +49,17 @@ _HEADER_TITLE_KEYWORDS = (
 )
 
 
+_SECTION_HEADER_RE = re.compile(
+    r"^\s*[一二三四五六七八九十]+\s*[、.．]\s*"
+    r"(?:选择题|填空题|解答题|计算题|证明题|判断题|简答题|阅读|作文|实验题|作图题|本题|本大题|每小题)"
+)
+
+
 def question_number(text: str) -> int | None:
+    # 「二、填空题」「九、阅读短文」是分区标题，不是第 2 题 / 第 9 题；
+    # 不排除的话整段会被吞进一个题块。
+    if text and _SECTION_HEADER_RE.match(text):
+        return None
     """从一行文本首提取题号（阿拉伯 / 中文 / 罗马数字）。"""
     if not text:
         return None
@@ -311,14 +321,11 @@ def group_into_questions(lines: list[TextLine], page_width: float) -> list[dict]
             # coarse cluster 判据：
             #   从无题号跳到有题号（密封线 → 真实题目）→ jumped_to_question=True → >= 也算新题
             #   同题内步骤号或题号递增 → 只有 > 才算新题
-            jumped_to_question = cluster_top_q is not None and all(
-                question_number(l.text) is None for l in _cluster_by_gap(column_lines)[
-                    _cluster_by_gap(column_lines).index(cluster)
-                ]
+            # 题号跳号（如 1,2,5）时允许 >=，否则必须严格递增；
+            # 旧实现会重新聚类再用 .index(cluster) 反查，真卷上会抛 ValueError is not in list
+            jumped_to_question = (
+                cluster_top_q is not None and cluster_top_q > last_number + 1
             )
-            # 简化：用「当前 cluster 之前最后一个 cluster 有没有题号」判断 jumped
-            # 这里不查 prev，直接用 coarse cluster 内部是否含题号 + 全局 last_number 来判
-            # _split_cluster_by_question 做二次切分
             sub_clusters = _split_cluster_by_question(cluster)
             for sub in sub_clusters:
                 number = question_number(sub[0].text)

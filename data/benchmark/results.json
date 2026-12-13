@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T15:37:01",
+  "generated_at": "2026-12-13T18:40:41",
   "mode": "fast",
   "pages": 10,
   "question_f1": 1.0,
@@ -12,8 +12,9 @@
     44
   ],
   "char_recall_avg": 0.9919,
-  "latency_p50_s": 1.7,
-  "latency_p95_s": 3.26,
+  "answer_recall_avg": 0.0,
+  "latency_p50_s": 1.31,
+  "latency_p95_s": 2.15,
   "rows": [
     {
       "id": "P01",
@@ -44,7 +45,8 @@
         "none"
       ],
       "char_recall": 0.992,
-      "latency_s": 2.99,
+      "answer_recall": 0.0,
+      "latency_s": 2.02,
       "image": "C:\\Users\\Cypress\\2026ocrstudy\\ocrstudy\\data\\samples\\papers\\P01_single_clear.png",
       "gt_boxes": [
         [
@@ -132,7 +134,8 @@
         "none"
       ],
       "char_recall": 0.9888,
-      "latency_s": 1.84,
+      "answer_recall": 0.0,
+      "latency_s": 1.52,
       "image": "C:\\Users\\Cypress\\2026ocrstudy\\ocrstudy\\data\\samples\\papers\\P02_double_standard.png",
       "gt_boxes": [
         [
@@ -240,7 +243,8 @@
         "none"
       ],
       "char_recall": 0.992,
-      "latency_s": 2.09,
+      "answer_recall": 0.0,
+      "latency_s": 1.6,
       "image": "C:\\Users\\Cypress\\2026ocrstudy\\ocrstudy\\data\\samples\\papers\\P03_perspective_tilt.png",
       "gt_boxes": [
         [
@@ -324,7 +328,8 @@
         "none"
       ],
       "char_recall": 0.992,
-      "latency_s": 0.91,
+      "answer_recall": 0.0,
+      "latency_s": 0.61,
       "image": "C:\\Users\\Cypress\\2026ocrstudy\\ocrstudy\\data\\samples\\papers\\P04_vignette_lighting.png",
       "gt_boxes": [
         [
@@ -408,7 +413,8 @@
         "none"
       ],
       "char_recall": 0.992,
-      "latency_s": 0.95,
+      "answer_recall": 0.0,
+      "latency_s": 0.63,
       "image": "C:\\Users\\Cypress\\2026ocrstudy\\ocrstudy\\data\\samples\\papers\\P05_header_seal_line.png",
       "gt_boxes": [
         [
@@ -492,7 +498,8 @@
         "none"
       ],
       "char_recall": 0.992,
-      "latency_s": 1.55,
+      "answer_recall": 0.0,
+      "latency_s": 1.17,
       "image": "C:\\Users\\Cypress\\2026ocrstudy\\ocrstudy\\data\\samples\\papers\\P06_red_stamp.png",
       "gt_boxes": [
         [
@@ -576,7 +583,8 @@
         "none"
       ],
       "char_recall": 0.992,
-      "latency_s": 1.2,
+      "answer_recall": 0.0,
+      "latency_s": 0.9,
       "image": "C:\\Users\\Cypress\\2026ocrstudy\\ocrstudy\\data\\samples\\papers\\P07_bw_scan.png",
       "gt_boxes": [
         [
@@ -660,7 +668,8 @@
         "none"
       ],
       "char_recall": 0.992,
-      "latency_s": 1.19,
+      "answer_recall": 0.0,
+      "latency_s": 0.93,
       "image": "C:\\Users\\Cypress\\2026ocrstudy\\ocrstudy\\data\\samples\\papers\\P08_red_marks_mix.png",
       "gt_boxes": [
         [
@@ -744,7 +753,8 @@
         "none"
       ],
       "char_recall": 0.992,
-      "latency_s": 2.37,
+      "answer_recall": 0.0,
+      "latency_s": 1.73,
       "image": "C:\\Users\\Cypress\\2026ocrstudy\\ocrstudy\\data\\samples\\papers\\P09_multipage.pdf",
       "gt_boxes": [
         [
@@ -832,7 +842,8 @@
         "none"
       ],
       "char_recall": 0.9944,
-      "latency_s": 1.97,
+      "answer_recall": 0.0,
+      "latency_s": 1.46,
       "image": "C:\\Users\\Cypress\\2026ocrstudy\\ocrstudy\\data\\samples\\papers\\P10_stress_combo.png",
       "gt_boxes": [
         [

@@ -1,0 +1,54 @@
+[
+  {
+    "page": "R01_gaozhong_jieda.png",
+    "size": "1563x2282",
+    "blocks": 46,
+    "layout": "single_column",
+    "questions": 2,
+    "qids": [
+      "Q16",
+      "Q17"
+    ]
+  },
+  {
+    "page": "R02_chuzhong_jihe.png",
+    "size": "500x689",
+    "blocks": 72,
+    "layout": "single_column",
+    "questions": 1,
+    "qids": [
+      "Q25"
+    ]
+  },
+  {
+    "page": "R03_univ_gaoshu.png",
+    "size": "500x723",
+    "blocks": 44,
+    "layout": "single_column",
+    "questions": 2,
+    "qids": [
+      "Q1",
+      "Q4"
+    ]
+  },
+  {
+    "page": "R04_xiaoxue_yuwen.png",
+    "size": "800x1066",
+    "blocks": 34,
+    "layout": "single_column",
+    "questions": 1,
+    "qids": [
+      "Q1"
+    ]
+  },
+  {
+    "page": "R05_chuzhong_tianxuan.png",
+    "size": "800x1061",
+    "blocks": 81,
+    "layout": "single_column",
+    "questions": 1,
+    "qids": [
+      "Q11"
+    ]
+  }
+]

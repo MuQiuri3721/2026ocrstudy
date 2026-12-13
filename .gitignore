@@ -57,3 +57,6 @@ docs/plan/*.toc
 
 # åŸºå‡†é€€åŒ–æ ·æœ¬ï¼ˆå¯ç”± tools/make_capture_samples.py é‡æ–°ç”Ÿæˆï¼‰
 data/samples/papers/capture/
+
+# Íâ²¿Êı¾İ¼¯£¨Ìå»ı´ó£¬°´ĞèÏÂÔØ£©
+data/external/

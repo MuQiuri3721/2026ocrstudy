@@ -1,0 +1,320 @@
+{
+  "version": 1,
+  "note": "作答为 CROHME 2019 真人笔迹，GT 取该笔迹的 LaTeX 标注",
+  "samples": [
+    {
+      "id": "P01",
+      "file": "real_hand\\P01_single_clear_real.png",
+      "format": "png",
+      "color": true,
+      "expect_warp": false,
+      "vignette": false,
+      "header": true,
+      "stamp": false,
+      "pages": [
+        {
+          "page_no": 1,
+          "image_size": [
+            1000,
+            1414
+          ],
+          "layout": "single_column",
+          "lines": [
+            {
+              "text": "1. 已知函数 f(x)=x^2-4x+3。",
+              "bbox_n": [
+                0.088,
+                0.165488,
+                0.409,
+                0.182461
+              ]
+            },
+            {
+              "text": "求单调区间与最小值。",
+              "bbox_n": [
+                0.088,
+                0.205092,
+                0.328,
+                0.222065
+              ]
+            },
+            {
+              "text": "2. 三角形 ABC 中，a=3，b=4。",
+              "bbox_n": [
+                0.088,
+                0.342291,
+                0.438,
+                0.359264
+              ]
+            },
+            {
+              "text": "C=60 度，求边 c 的长度。",
+              "bbox_n": [
+                0.088,
+                0.381895,
+                0.375,
+                0.398868
+              ]
+            },
+            {
+              "text": "3. 数列 {a_n}：a_1=1。",
+              "bbox_n": [
+                0.088,
+                0.519095,
+                0.343,
+                0.537482
+              ]
+            },
+            {
+              "text": "a_{n+1}=2a_n+1，求通项公式。",
+              "bbox_n": [
+                0.088,
+                0.558699,
+                0.445,
+                0.577086
+              ]
+            },
+            {
+              "text": "4. 求圆 x^2+y^2-4x+2y=0。",
+              "bbox_n": [
+                0.088,
+                0.695898,
+                0.414,
+                0.714286
+              ]
+            },
+            {
+              "text": "求圆心与半径。",
+              "bbox_n": [
+                0.088,
+                0.735502,
+                0.256,
+                0.752475
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "qid": "Q1",
+              "bbox_n": [
+                0.07,
+                0.148515,
+                0.93,
+                0.300566
+              ],
+              "mark": "wrong",
+              "studentAnswer": "x = \\frac { 4 \\pi i } { 3 } + 2 \\pi i n",
+              "referenceAnswer": "x = \\frac { 4 \\pi i } { 3 } + 2 \\pi i n",
+              "score": 0,
+              "fullScore": 6,
+              "inkSource": "CROHME2019:UN19_1046_em_663"
+            },
+            {
+              "qid": "Q2",
+              "bbox_n": [
+                0.07,
+                0.325318,
+                0.93,
+                0.477369
+              ],
+              "mark": "correct",
+              "studentAnswer": "y _ { 2 } ( x ) = t _ { 3 } ( x ) - t _ { 2 } ( x )",
+              "referenceAnswer": "y _ { 2 } ( x ) = t _ { 3 } ( x ) - t _ { 2 } ( x )",
+              "score": 6,
+              "fullScore": 6,
+              "inkSource": "CROHME2019:UN19_1011_em_156"
+            },
+            {
+              "qid": "Q3",
+              "bbox_n": [
+                0.07,
+                0.502122,
+                0.93,
+                0.654173
+              ],
+              "mark": "correct",
+              "studentAnswer": "A = \\sum \\limits _ { a } A ^ { a } t ^ { a }",
+              "referenceAnswer": "A = \\sum \\limits _ { a } A ^ { a } t ^ { a }",
+              "score": 6,
+              "fullScore": 6,
+              "inkSource": "CROHME2019:UN19wb_1119_em_1169"
+            },
+            {
+              "qid": "Q4",
+              "bbox_n": [
+                0.07,
+                0.678925,
+                0.93,
+                0.830976
+              ],
+              "mark": "wrong",
+              "studentAnswer": "8 \\cos \\theta",
+              "referenceAnswer": "8 \\cos \\theta",
+              "score": 0,
+              "fullScore": 6,
+              "inkSource": "CROHME2019:UN19_1004_em_49"
+            }
+          ],
+          "evaluate_marks": true
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "file": "real_hand\\P03_perspective_tilt_real.png",
+      "format": "png",
+      "color": true,
+      "expect_warp": true,
+      "vignette": false,
+      "header": true,
+      "stamp": false,
+      "pages": [
+        {
+          "page_no": 1,
+          "image_size": [
+            1000,
+            1414
+          ],
+          "layout": "single_column",
+          "lines": [
+            {
+              "text": "1. 已知函数 f(x)=x^2-4x+3。",
+              "bbox_n": [
+                0.088,
+                0.165488,
+                0.409,
+                0.182461
+              ]
+            },
+            {
+              "text": "求单调区间与最小值。",
+              "bbox_n": [
+                0.088,
+                0.205092,
+                0.328,
+                0.222065
+              ]
+            },
+            {
+              "text": "2. 三角形 ABC 中，a=3，b=4。",
+              "bbox_n": [
+                0.088,
+                0.342291,
+                0.438,
+                0.359264
+              ]
+            },
+            {
+              "text": "C=60 度，求边 c 的长度。",
+              "bbox_n": [
+                0.088,
+                0.381895,
+                0.375,
+                0.398868
+              ]
+            },
+            {
+              "text": "3. 数列 {a_n}：a_1=1。",
+              "bbox_n": [
+                0.088,
+                0.519095,
+                0.343,
+                0.537482
+              ]
+            },
+            {
+              "text": "a_{n+1}=2a_n+1，求通项公式。",
+              "bbox_n": [
+                0.088,
+                0.558699,
+                0.445,
+                0.577086
+              ]
+            },
+            {
+              "text": "4. 求圆 x^2+y^2-4x+2y=0。",
+              "bbox_n": [
+                0.088,
+                0.695898,
+                0.414,
+                0.714286
+              ]
+            },
+            {
+              "text": "求圆心与半径。",
+              "bbox_n": [
+                0.088,
+                0.735502,
+                0.256,
+                0.752475
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "qid": "Q1",
+              "bbox_n": [
+                0.07,
+                0.148515,
+                0.93,
+                0.300566
+              ],
+              "mark": "wrong",
+              "studentAnswer": "x = \\frac { 4 \\pi i } { 3 } + 2 \\pi i n",
+              "referenceAnswer": "x = \\frac { 4 \\pi i } { 3 } + 2 \\pi i n",
+              "score": 0,
+              "fullScore": 6,
+              "inkSource": "CROHME2019:UN19_1046_em_663"
+            },
+            {
+              "qid": "Q2",
+              "bbox_n": [
+                0.07,
+                0.325318,
+                0.93,
+                0.477369
+              ],
+              "mark": "correct",
+              "studentAnswer": "y _ { 2 } ( x ) = t _ { 3 } ( x ) - t _ { 2 } ( x )",
+              "referenceAnswer": "y _ { 2 } ( x ) = t _ { 3 } ( x ) - t _ { 2 } ( x )",
+              "score": 6,
+              "fullScore": 6,
+              "inkSource": "CROHME2019:UN19_1011_em_156"
+            },
+            {
+              "qid": "Q3",
+              "bbox_n": [
+                0.07,
+                0.502122,
+                0.93,
+                0.654173
+              ],
+              "mark": "correct",
+              "studentAnswer": "A = \\sum \\limits _ { a } A ^ { a } t ^ { a }",
+              "referenceAnswer": "A = \\sum \\limits _ { a } A ^ { a } t ^ { a }",
+              "score": 6,
+              "fullScore": 6,
+              "inkSource": "CROHME2019:UN19wb_1119_em_1169"
+            },
+            {
+              "qid": "Q4",
+              "bbox_n": [
+                0.07,
+                0.678925,
+                0.93,
+                0.830976
+              ],
+              "mark": "wrong",
+              "studentAnswer": "8 \\cos \\theta",
+              "referenceAnswer": "8 \\cos \\theta",
+              "score": 0,
+              "fullScore": 6,
+              "inkSource": "CROHME2019:UN19_1004_em_49"
+            }
+          ],
+          "evaluate_marks": true
+        }
+      ]
+    }
+  ]
+}

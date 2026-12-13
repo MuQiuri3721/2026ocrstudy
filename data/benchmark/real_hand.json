@@ -1,0 +1,160 @@
+{
+  "generated_at": "2026-12-13T16:25:24",
+  "mode": "fast",
+  "pages": 2,
+  "question_f1": 0.6667,
+  "question_precision": 1.0,
+  "question_recall": 0.5,
+  "layout_accuracy": 1.0,
+  "mark_accuracy": 1.0,
+  "mark_pairs": [
+    4,
+    4
+  ],
+  "char_recall_avg": 0.496,
+  "answer_recall_avg": 0.2279,
+  "latency_p50_s": 2.73,
+  "latency_p95_s": 4.65,
+  "rows": [
+    {
+      "id": "P01",
+      "file": "real_hand\\P01_single_clear_real.png",
+      "mode": "fast",
+      "error": null,
+      "gt_questions": 4,
+      "pred_questions": 4,
+      "matched": 4,
+      "avg_iou": 0.3344,
+      "layout_gt": "single_column",
+      "layout_pred": "single_column",
+      "layout_ok": true,
+      "marks": [
+        4,
+        4
+      ],
+      "marks_pred": [
+        "wrong",
+        "correct",
+        "correct",
+        "wrong"
+      ],
+      "marks_gt": [
+        "wrong",
+        "correct",
+        "correct",
+        "wrong"
+      ],
+      "char_recall": 0.992,
+      "answer_recall": 0.2279,
+      "latency_s": 3.44,
+      "image": "C:\\Users\\Cypress\\2026ocrstudy\\ocrstudy\\data\\samples\\papers\\real_hand\\P01_single_clear_real.png",
+      "gt_boxes": [
+        [
+          0.07,
+          0.148515,
+          0.93,
+          0.300566
+        ],
+        [
+          0.07,
+          0.325318,
+          0.93,
+          0.477369
+        ],
+        [
+          0.07,
+          0.502122,
+          0.93,
+          0.654173
+        ],
+        [
+          0.07,
+          0.678925,
+          0.93,
+          0.830976
+        ]
+      ],
+      "pred_boxes": [
+        [
+          0.088,
+          0.162,
+          0.397,
+          0.2878
+        ],
+        [
+          0.089,
+          0.3402,
+          0.545,
+          0.4576
+        ],
+        [
+          0.086,
+          0.5163,
+          0.431,
+          0.633
+        ],
+        [
+          0.088,
+          0.6938,
+          0.399,
+          0.8352
+        ]
+      ]
+    },
+    {
+      "id": "P03",
+      "file": "real_hand\\P03_perspective_tilt_real.png",
+      "mode": "fast",
+      "error": null,
+      "gt_questions": 4,
+      "pred_questions": 0,
+      "matched": 0,
+      "avg_iou": 0.0,
+      "layout_gt": "single_column",
+      "layout_pred": "single_column",
+      "layout_ok": true,
+      "marks": [
+        0,
+        0
+      ],
+      "marks_pred": [],
+      "marks_gt": [
+        "wrong",
+        "correct",
+        "correct",
+        "wrong"
+      ],
+      "char_recall": 0.0,
+      "answer_recall": 0.0,
+      "latency_s": 2.03,
+      "image": "C:\\Users\\Cypress\\2026ocrstudy\\ocrstudy\\data\\samples\\papers\\real_hand\\P03_perspective_tilt_real.png",
+      "gt_boxes": [
+        [
+          0.07,
+          0.148515,
+          0.93,
+          0.300566
+        ],
+        [
+          0.07,
+          0.325318,
+          0.93,
+          0.477369
+        ],
+        [
+          0.07,
+          0.502122,
+          0.93,
+          0.654173
+        ],
+        [
+          0.07,
+          0.678925,
+          0.93,
+          0.830976
+        ]
+      ],
+      "pred_boxes": []
+    }
+  ]
+}

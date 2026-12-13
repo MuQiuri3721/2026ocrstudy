@@ -60,3 +60,4 @@ data/samples/papers/capture/
 
 # 外部数据集（体积大，按需下载）
 data/external/
+cap-id.txt

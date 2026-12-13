@@ -67,8 +67,10 @@ public class AliyunSmsSender implements SmsSender {
         this.signName = signName;
         this.templateCode = templateCode;
         this.regionId = regionId;
-        this.endpoint = endpoint;
         this.api = (api == null || api.isBlank()) ? "dysms" : api.trim().toLowerCase();
+        this.endpoint = ("dypns".equals(this.api) && endpoint.contains("dysmsapi"))
+                ? "https://dypnsapi.aliyuncs.com/"
+                : endpoint;
         this.codeTtlSeconds = Math.max(60, codeTtlMinutes * 60);
         this.intervalSeconds = Math.max(60, intervalSeconds);
     }
@@ -117,7 +119,7 @@ public class AliyunSmsSender implements SmsSender {
         params.put("TemplateCode", templateCode);
         if ("dypns".equals(api)) {
             params.put("PhoneNumber", phone);
-            params.put("TemplateParam", mapper.writeValueAsString(Map.of("code", code)));
+            params.put("TemplateParam", mapper.writeValueAsString(Map.of("code", code, "min", String.valueOf(codeTtlSeconds / 60))));
             params.put("CodeLength", "6");
             params.put("ValidTime", String.valueOf(codeTtlSeconds));
             params.put("Interval", String.valueOf(intervalSeconds));

@@ -4,6 +4,9 @@ server:
 spring:
   application:
     name: zhiyue-backend
+  config:
+    # 从仓库根的 .env 读取密钥（本地/私有化部署用；CI 用真实环境变量覆盖）
+    import: optional:file:../.env[.properties],optional:file:./.env[.properties]
   datasource:
     url: jdbc:mariadb://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_DB:zhiyue_qisi}?useUnicode=true&characterEncoding=utf8&useSsl=false&allowPublicKeyRetrieval=true
     username: ${MYSQL_USER:root}

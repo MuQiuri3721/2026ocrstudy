@@ -104,3 +104,46 @@ SMS_PROVIDER=aliyun   # 重启后端
 | `application.yml` / `.env.example` | `ALIYUN_SMS_API` 等配置项 |
 
 换通道只改环境变量，不碰代码。
+
+## 附：实机验证记录（2026-12-13）
+
+### 已验证通过的配置
+
+```dotenv
+SMS_PROVIDER=aliyun
+ALIYUN_SMS_API=dypns
+ALIYUN_SMS_SIGN_NAME=\u6052\u521b\u8054\u4f17   # 恒创联众
+ALIYUN_SMS_TEMPLATE_CODE=100001
+```
+
+### 三个必须知道的坑
+
+1. **签名要写成 `\uXXXX` 转义**
+   `.env` 被 Spring 以 `[.properties]` 方式加载，properties 默认按 ISO-8859-1 解码，
+   直接写中文会变成乱码并报 `签名或者模版无效`。
+
+2. **dypns 与 dysms 的 endpoint 不同**
+   - dypns：`https://dypnsapi.aliyuncs.com/`，Action `SendSmsVerifyCode`
+   - dysms：`https://dysmsapi.aliyuncs.com/`
+   用错会报 `Specified api is not found, please check your url and method.`
+   `AliyunSmsSender` 已按 `app.sms.aliyun.api` 自动切换。
+
+3. **模板参数要带 `min`**
+   dypns 模板内容含 `${code}` 与 `${min}`，只传 code 会报 `isv.INVALID_PARAMETERS`。
+
+### 频控与额度
+
+| 限制 | 值 | 触发报错 |
+|---|---|---|
+| 同号重发间隔 | 60 秒 | `biz.FREQUENCY` / `check frequency failed` |
+| 单号每日上限 | 5 条 | 应用层 `SMS_DAILY_LIMIT` |
+| 计费 | 1000 次 39 元 / 按量约 0.05 元/条 | 余额不足会被拦 |
+
+### 端到端验证结果
+
+| 步骤 | 结果 |
+|---|---|
+| 图形验证码 -> 获取短信 | `POST /api/auth/code/sms` 返回 `{"code":0}`，手机真实收到 |
+| 短信验证码注册 | `POST /api/auth/register` 返回 JWT，userId=2 |
+| 验证码复用 | 400「短信验证码已过期，请重新获取」，一次性 |
+| 手机号登录 | `POST /api/auth/login {username:"182****9290"}` 登录成功 |

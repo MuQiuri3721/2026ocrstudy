@@ -90,11 +90,15 @@ def _norm(text: str) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--mode", default="fast", choices=["fast", "precise"])
+    parser.add_argument("--manifest", default="")
+    parser.add_argument("--out", default="")
+    parser.add_argument("--tag", default="")
     args = parser.parse_args()
 
     from app.pipelines.orchestrator import get_default_pipeline  # noqa: PLC0415
 
-    manifest = json.loads((SAMPLES_DIR / "manifest.json").read_text(encoding="utf-8"))
+    manifest_path = Path(args.manifest) if args.manifest else (SAMPLES_DIR / "manifest.json")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     pipeline = get_default_pipeline()
 
     rows: list[dict] = []
@@ -182,6 +186,18 @@ def main() -> int:
                 "marks_gt": [q.get("mark") for q in gt_questions],
                 "char_recall": round(similarity, 4),
                 "latency_s": round(latency, 2),
+                "image": str(path.resolve()),
+                "gt_boxes": [list(q.get("bbox_n") or []) for q in gt_questions],
+                "pred_boxes": [
+                    [
+                        round(min(q["bbox"][0], q["bbox"][2]) / (page_size[0] or 1), 4),
+                        round(min(q["bbox"][1], q["bbox"][3]) / (page_size[1] or 1), 4),
+                        round(max(q["bbox"][0], q["bbox"][2]) / (page_size[0] or 1), 4),
+                        round(max(q["bbox"][1], q["bbox"][3]) / (page_size[1] or 1), 4),
+                    ]
+                    for q in pred_questions
+                    if q.get("bbox") and q.get("bboxCoord") == "processed"
+                ],
             }
         )
         print(f"{sample['id']}: gt={len(gt_questions)} pred={len(pred_questions)} "
@@ -208,8 +224,9 @@ def main() -> int:
         "rows": rows,
     }
 
-    OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
-    OUT_JSON.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    out_json = Path(args.out) if args.out else OUT_JSON
+    out_json.parent.mkdir(parents=True, exist_ok=True)
+    out_json.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
 
     lines = [
         "# 视觉链路基准基线",
@@ -241,7 +258,8 @@ def main() -> int:
             f"{marks} | {row['latency_s']}s |"
         )
     lines += ["", "> 该基线用于对照后续改动，不作为对外效果承诺。"]
-    OUT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    if not args.tag:
+        OUT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     print(json.dumps({k: v for k, v in summary.items() if k != "rows"}, ensure_ascii=False, indent=2))
     return 0

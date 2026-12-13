@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>视觉基准人工核对</title>
+<style>
+:root{--ink:#15130f;--muted:#6c6459;--line:#d8d2c6;--paper:#faf7f0;--accent:#1f6feb;--bad:#c0392b;--ok:#1f7a4d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Serif SC","Songti SC",serif}
+header{position:sticky;top:0;z-index:9;display:flex;gap:16px;align-items:center;padding:12px 20px;background:#fffdf8;border-bottom:1px solid var(--line)}
+header h1{font-size:16px;margin:0;font-weight:600}
+header .meta{font-size:12px;color:var(--muted);font-family:ui-monospace,monospace}
+header .grow{flex:1}
+button{font:inherit;font-size:13px;padding:6px 14px;border:1px solid var(--ink);background:#fff;cursor:pointer;border-radius:2px}
+button.primary{background:var(--ink);color:#fff}
+main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;padding:20px}
+.stage{position:relative;border:1px solid var(--line);background:#fff;overflow:auto;max-height:calc(100vh - 140px)}
+.stage img{display:block;width:100%;height:auto}
+.box{position:absolute;border:2px solid var(--accent);pointer-events:none}
+.box.gt{border:1px dashed #9a9284}
+.box.hit{border-color:var(--ok)}
+.box.miss{border-color:var(--bad)}
+.tag{position:absolute;top:-20px;left:-2px;font:600 11px/1.4 ui-monospace,monospace;background:var(--accent);color:#fff;padding:1px 5px;white-space:nowrap}
+.tag.gt{background:#9a9284}
+.tag.miss{background:var(--bad)}
+aside{font-size:13px;line-height:1.7}
+aside h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td{padding:4px 6px;border-bottom:1px solid var(--line)}
+tr.cur{background:#fff3d6}
+.kbd{font-family:ui-monospace,monospace;border:1px solid var(--line);border-radius:3px;padding:0 4px;background:#fff}
+.pill{display:inline-block;font-size:11px;padding:1px 6px;border-radius:999px;border:1px solid var(--line)}
+</style></head>
+<body>
+<header>
+  <h1>视觉基准 · 人工核对</h1>
+  <span class="meta" id="meta"></span>
+  <span class="grow"></span>
+  <button id="btn-ok">1 确认</button>
+  <button id="btn-fix">2 需修正</button>
+  <button id="btn-drop">3 丢弃</button>
+  <button class="primary" id="btn-export">导出结果</button>
+</header>
+<main>
+  <div class="stage" id="stage"></div>
+  <aside>
+    <h2>本页题目</h2>
+    <table id="qtable"></table>
+    <p style="margin-top:16px;color:var(--muted)">
+      灰虚线=人工给的真值框，实线=系统检出。<span class="kbd">←</span><span class="kbd">→</span> 翻页，
+      <span class="kbd">1</span>/<span class="kbd">2</span>/<span class="kbd">3</span> 给当前页打标。
+    </p>
+  </aside>
+</main>
+<script>
+const DATA = {"generated_at": "2026-12-13T15:37:01", "mode": "fast", "rows": [{"file": "P01_single_clear.png", "image": "file:///C:/Users/Cypress/2026ocrstudy/ocrstudy/data/samples/papers/P01_single_clear.png", "pred_count": null, "seconds": null, "gt_boxes": [[0.07, 0.148515, 0.93, 0.300566], [0.07, 0.325318, 0.93, 0.477369], [0.07, 0.502122, 0.93, 0.654173], [0.07, 0.678925, 0.93, 0.830976]], "pred_boxes": [[0.088, 0.1627, 0.397, 0.2228], [0.088, 0.3402, 0.424, 0.401], [0.087, 0.5177, 0.429, 0.5792], [0.088, 0.6945, 0.399, 0.756]], "marks_gt": ["none", "none", "none", "none"], "marks_pred": ["none", "none", "none", "none"]}, {"file": "P02_double_standard.png", "image": "file:///C:/Users/Cypress/2026ocrstudy/ocrstudy/data/samples/papers/P02_double_standard.png", "pred_count": null, "seconds": null, "gt_boxes": [[0.06, 0.148515, 0.47, 0.388967], [0.06, 0.417256, 0.47, 0.657709], [0.06, 0.685997, 0.47, 0.92645], [0.53, 0.148515, 0.94, 0.388967], [0.53, 0.417256, 0.94, 0.657709], [0.53, 0.685997, 0.94, 0.92645]], "pred_boxes": [[0.078, 0.1627, 0.387, 0.2228], [0.078, 0.4328, 0.415, 0.4929], [0.076, 0.7001, 0.418, 0.7631], [0.545, 0.1627, 0.86, 0.2242], [0.546, 0.4335, 0.858, 0.4929], [0.545, 0.6994, 0.867, 0.7631]], "marks_gt": ["wrong", "correct", "half", "none", "none", "none"], "marks_pred": ["wrong", "correct", "half", "none", "none", "none"]}, {"file": "P03_perspective_tilt.png", "image": "file:///C:/Users/Cypress/2026ocrstudy/ocrstudy/data/samples/papers/P03_perspective_tilt.png", "pred_count": null, "seconds": null, "gt_boxes": [[0.07, 0.148515, 0.93, 0.300566], [0.07, 0.325318, 0.93, 0.477369], [0.07, 0.502122, 0.93, 0.654173], [0.07, 0.678925, 0.93, 0.830976]], "pred_boxes": [[0.0792, 0.1479, 0.355, 0.2018], [0.08, 0.3097, 0.38, 0.3618], [0.0775, 0.4679, 0.385, 0.5242], [0.0775, 0.6285, 0.3592, 0.6855]], "marks_gt": ["none", "none", "none", "none"], "marks_pred": ["none", "none", "none", "none"]}, {"file": "P04_vignette_lighting.png", "image": "file:///C:/Users/Cypress/2026ocrstudy/ocrstudy/data/samples/papers/P04_vignette_lighting.png", "pred_count": null, "seconds": null, "gt_boxes": [[0.07, 0.148515, 0.93, 0.300566], [0.07, 0.325318, 0.93, 0.477369], [0.07, 0.502122, 0.93, 0.654173], [0.07, 0.678925, 0.93, 0.830976]], "pred_boxes": [[0.088, 0.1627, 0.397, 0.2228], [0.088, 0.3402, 0.424, 0.401], [0.087, 0.5177, 0.429, 0.5792], [0.088, 0.6945, 0.399, 0.7553]], "marks_gt": ["none", "none", "none", "none"], "marks_pred": ["none", "none", "none", "none"]}, {"file": "P05_header_seal_line.png", "image": "file:///C:/Users/Cypress/2026ocrstudy/ocrstudy/data/samples/papers/P05_header_seal_line.png", "pred_count": null, "seconds": null, "gt_boxes": [[0.07, 0.148515, 0.93, 0.300566], [0.07, 0.325318, 0.93, 0.477369], [0.07, 0.502122, 0.93, 0.654173], [0.07, 0.678925, 0.93, 0.830976]], "pred_boxes": [[0.088, 0.1627, 0.397, 0.2228], [0.088, 0.3402, 0.424, 0.401], [0.087, 0.5177, 0.429, 0.5792], [0.088, 0.6945, 0.399, 0.756]], "marks_gt": ["none", "none", "none", "none"], "marks_pred": ["none", "none", "none", "none"]}, {"file": "P06_red_stamp.png", "image": "file:///C:/Users/Cypress/2026ocrstudy/ocrstudy/data/samples/papers/P06_red_stamp.png", "pred_count": null, "seconds": null, "gt_boxes": [[0.07, 0.148515, 0.93, 0.300566], [0.07, 0.325318, 0.93, 0.477369], [0.07, 0.502122, 0.93, 0.654173], [0.07, 0.678925, 0.93, 0.830976]], "pred_boxes": [[0.088, 0.1627, 0.397, 0.2228], [0.088, 0.3402, 0.424, 0.401], [0.085, 0.5156, 0.429, 0.5792], [0.086, 0.6917, 0.846, 0.9597]], "marks_gt": ["none", "none", "none", "none"], "marks_pred": ["none", "none", "none", "wrong"]}, {"file": "P07_bw_scan.png", "image": "file:///C:/Users/Cypress/2026ocrstudy/ocrstudy/data/samples/papers/P07_bw_scan.png", "pred_count": null, "seconds": null, "gt_boxes": [[0.07, 0.148515, 0.93, 0.300566], [0.07, 0.325318, 0.93, 0.477369], [0.07, 0.502122, 0.93, 0.654173], [0.07, 0.678925, 0.93, 0.830976]], "pred_boxes": [[0.088, 0.1627, 0.397, 0.2228], [0.088, 0.3402, 0.424, 0.401], [0.087, 0.5177, 0.429, 0.5792], [0.087, 0.6931, 0.399, 0.7553]], "marks_gt": ["none", "none", "none", "none"], "marks_pred": ["none", "none", "none", "none"]}, {"file": "P08_red_marks_mix.png", "image": "file:///C:/Users/Cypress/2026ocrstudy/ocrstudy/data/samples/papers/P08_red_marks_mix.png", "pred_count": null, "seconds": null, "gt_boxes": [[0.07, 0.148515, 0.93, 0.300566], [0.07, 0.325318, 0.93, 0.477369], [0.07, 0.502122, 0.93, 0.654173], [0.07, 0.678925, 0.93, 0.830976]], "pred_boxes": [[0.088, 0.1627, 0.397, 0.2228], [0.088, 0.3402, 0.424, 0.401], [0.085, 0.5156, 0.429, 0.5792], [0.086, 0.6917, 0.4, 0.7546]], "marks_gt": ["wrong", "correct", "half", "none"], "marks_pred": ["wrong", "correct", "half", "none"]}, {"file": "P09_multipage.pdf", "image": "file:///C:/Users/Cypress/2026ocrstudy/ocrstudy/data/samples/papers/P09_multipage.pdf", "pred_count": null, "seconds": null, "gt_boxes": [[0.07, 0.148515, 0.93, 0.300566], [0.07, 0.325318, 0.93, 0.477369], [0.07, 0.502122, 0.93, 0.654173], [0.07, 0.678925, 0.93, 0.830976]], "pred_boxes": [[0.0885, 0.1638, 0.3951, 0.2238], [0.0892, 0.3409, 0.4228, 0.4003], [0.0885, 0.518, 0.4288, 0.5779], [0.0877, 0.6941, 0.3981, 0.754]], "marks_gt": ["none", "none", "none", "none"], "marks_pred": ["none", "none", "none", "none"]}, {"file": "P10_stress_combo.png", "image": "file:///C:/Users/Cypress/2026ocrstudy/ocrstudy/data/samples/papers/P10_stress_combo.png", "pred_count": null, "seconds": null, "gt_boxes": [[0.06, 0.148515, 0.47, 0.388967], [0.06, 0.417256, 0.47, 0.657709], [0.06, 0.685997, 0.47, 0.92645], [0.53, 0.148515, 0.94, 0.388967], [0.53, 0.417256, 0.94, 0.657709], [0.53, 0.685997, 0.94, 0.92645]], "pred_boxes": [[0.07, 0.1479, 0.3458, 0.2018], [0.0692, 0.3927, 0.3708, 0.4473], [0.0692, 0.6364, 0.3767, 0.6921], [0.4883, 0.1473, 0.7717, 0.2036], [0.4892, 0.3915, 0.7692, 0.4473], [0.4892, 0.6358, 0.7758, 0.6915]], "marks_gt": ["wrong", "none", "half", "none", "none", "none"], "marks_pred": ["wrong", "none", "half", "none", "none", "none"]}]};
+let pageIndex = 0;
+const verdicts = JSON.parse(localStorage.getItem('zhiyue_review') || '{}');
+
+function qidList(row) { return (row.marks_gt || []).map((_, i) => 'Q' + (i + 1)); }
+
+function render() {
+  const row = DATA.rows[pageIndex];
+  document.getElementById('meta').textContent =
+    `${pageIndex + 1}/${DATA.rows.length} · ${row.file} · 题数 ${row.pred_count ?? '?'} · 用时 ${(row.seconds || 0).toFixed(2)}s`;
+  const stage = document.getElementById('stage');
+  stage.innerHTML = '';
+  const img = document.createElement('img');
+  img.src = row.image;
+  img.onload = () => drawBoxes(row, img);
+  stage.appendChild(img);
+
+  const tb = document.getElementById('qtable');
+  tb.innerHTML = '';
+  qidList(row).forEach((qid, i) => {
+    const tr = document.createElement('tr');
+    if (verdicts[row.file] && verdicts[row.file].focus === i) tr.className = 'cur';
+    const gt = (row.marks_gt || [])[i] ?? '-';
+    const pred = (row.marks_pred || [])[i] ?? '-';
+    const ok = gt === pred;
+    tr.innerHTML = `<td>${qid}</td><td>${gt}</td><td>${pred}</td>
+      <td><span class="pill" style="color:${ok ? 'var(--ok)' : 'var(--bad)'}">${ok ? '一致' : '不一致'}</span></td>`;
+    tb.appendChild(tr);
+  });
+}
+
+function drawBoxes(row, img) {
+  const stage = document.getElementById('stage');
+  const w = img.clientWidth, h = img.clientHeight;
+  (row.gt_boxes || []).forEach((b, i) => {
+    const [x1, y1, x2, y2] = b;
+    const d = document.createElement('div');
+    d.className = 'box gt';
+    d.style.cssText = `left:${x1 * w}px;top:${y1 * h}px;width:${(x2 - x1) * w}px;height:${(y2 - y1) * h}px`;
+    const t = document.createElement('div');
+    t.className = 'tag gt';
+    t.textContent = `GT Q${i + 1}`;
+    d.appendChild(t);
+    stage.appendChild(d);
+  });
+  (row.pred_boxes || []).forEach((b, i) => {
+    const [x1, y1, x2, y2] = b;
+    const d = document.createElement('div');
+    d.className = 'box hit';
+    d.style.cssText = `left:${x1 * w}px;top:${y1 * h}px;width:${(x2 - x1) * w}px;height:${(y2 - y1) * h}px`;
+    const t = document.createElement('div');
+    t.className = 'tag';
+    t.textContent = `P${i + 1}`;
+    d.appendChild(t);
+    stage.appendChild(d);
+  });
+}
+
+function mark(kind) {
+  const row = DATA.rows[pageIndex];
+  verdicts[row.file] = { verdict: kind, at: new Date().toISOString() };
+  localStorage.setItem('zhiyue_review', JSON.stringify(verdicts));
+  next();
+}
+
+function next() { if (pageIndex < DATA.rows.length - 1) { pageIndex += 1; render(); } }
+
+document.getElementById('btn-ok').onclick = () => mark('ok');
+document.getElementById('btn-fix').onclick = () => mark('fix');
+document.getElementById('btn-drop').onclick = () => mark('drop');
+document.getElementById('btn-export').onclick = () => {
+  const blob = new Blob([JSON.stringify(verdicts, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'labels_review.json';
+  a.click();
+};
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') next();
+  if (e.key === 'ArrowLeft') { pageIndex = Math.max(0, pageIndex - 1); render(); }
+  if (e.key === '1') mark('ok');
+  if (e.key === '2') mark('fix');
+  if (e.key === '3') mark('drop');
+});
+render();
+</script>
+</body></html>

@@ -54,3 +54,6 @@ docs/plan/*.toc
 
 # 本地运行缓存
 .cache/
+
+# 基准退化样本（可由 tools/make_capture_samples.py 重新生成）
+data/samples/papers/capture/

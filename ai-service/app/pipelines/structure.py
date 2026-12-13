@@ -139,24 +139,38 @@ def _is_answer_line(line: TextLine, stem_left: float, stem_height: float) -> boo
         return False
     if line.text.strip().startswith(CONTINUATION_PREFIXES):
         return False
-    if line.x1 - stem_left < 0.8 * line.height:
+    if line.x1 - stem_left < 0.5 * line.height:
         return False
-    return line.height >= 0.95 * stem_height
+    return line.height >= 0.9 * stem_height
 
 
-def _split_answer(question: dict, cluster: list[TextLine]) -> None:
-    """把簇里符合「作答特征」的行从题干挪到 answer。"""
+def _split_answer(question: dict, cluster: list[TextLine], allow_first: bool = False) -> str:
+    """把簇里符合「作答特征」的行从题干挪到 answer，返回应保留在题干的行文本。
+
+    allow_first=True 时连首行也参与判定：作答常因行距被切到独立的 sub-cluster，
+    这种簇只有一行，若仍按「首行必是题干」处理，作答就会粘回题干（历史 bug）。
+    """
     if not cluster:
-        return
+        return ""
     stem_left = min(l.x1 for l in cluster)
+    right_margin = max(l.x2 for l in cluster)
     heights = sorted(l.height for l in cluster)
     stem_height = heights[len(heights) // 2]
-    answers = [l.text for l in cluster[1:] if _is_answer_line(l, stem_left, stem_height)]
-    if not answers:
-        return
-    kept = [cluster[0].text] + [l.text for l in cluster[1:] if not _is_answer_line(l, stem_left, stem_height)]
-    question["text"] = "\n".join(kept)
-    question["answer"] = (question.get("answer") or "") + "\n".join(answers)
+    # 页边密封线之类的孤立字符：靠右到内容区 80% 以外，既不是题干也不是作答，直接丢弃
+    margin_ids = {id(l) for l in cluster if l.x1 > 0.8 * right_margin and len(l.text.strip()) <= 3}
+    candidates = cluster if allow_first else cluster[1:]
+    answer_lines = [
+        l for l in candidates
+        if id(l) not in margin_ids and _is_answer_line(l, stem_left, stem_height)
+    ]
+    if not answer_lines and not margin_ids:
+        return "\n".join(l.text for l in cluster)
+    answer_ids = {id(l) for l in answer_lines}
+    kept = [l.text for l in cluster if id(l) not in answer_ids and id(l) not in margin_ids]
+    moved = "\n".join(l.text for l in answer_lines)
+    if moved:
+        question["answer"] = (question.get("answer") or "") + ("\n" if question.get("answer") else "") + moved
+    return "\n".join(kept)
 
 
 def group_into_questions(lines: list[TextLine], page_width: float) -> list[dict]:
@@ -235,12 +249,15 @@ def group_into_questions(lines: list[TextLine], page_width: float) -> list[dict]
                             "confidence": round(sum(l.confidence for l in sub) / len(sub), 3),
                         }
                     )
-                    _split_answer(questions[-1], sub)
+                    kept = _split_answer(questions[-1], sub)
+                    if kept:
+                        questions[-1]["text"] = kept
                 elif questions:
                     target = questions[-1]
                     target["bbox"] = _merge_bbox(target["bbox"], _bbox(sub))
-                    target["text"] = target["text"] + "\n" + "\n".join(l.text for l in sub)
-                    _split_answer(target, sub)
+                    kept = _split_answer(target, sub, allow_first=True)
+                    if kept:
+                        target["text"] = target["text"] + "\n" + kept
                 else:
                     placeholder = len(questions) + 1
                     last_number = max(last_number, number if number is not None else 0)

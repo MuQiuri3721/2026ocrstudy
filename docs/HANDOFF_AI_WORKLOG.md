@@ -172,3 +172,58 @@
 - `R03` 第 6 题、`R04` 的 Q10（作文标题误判）。
 - 真实手写公式识别仍弱（CROHME 49.6%），中文手写行 92.9%——这是产品最真实的短板。
 - 已知体验缺陷：AI 离线时建任务直接 503 且错误里带内网地址（`http://127.0.0.1:8000/internal/tasks`），应改为可重试的排队态。
+
+## 14. 前端交付（视觉与交互）
+
+> 这一节记录 2026-12-13 那轮前端重做。代码已并入本仓库（合并提交 `922323d`），不是另一份副本。
+> 定位：**看板是深色「夜色」页，其余页面保持浅色「纸墨」**；两套皮肤共用同一份排版语言。
+
+### 14.1 设计系统（先行，不是事后调色）
+
+| 文件 | 作用 |
+|---|---|
+| `frontend/src/styles/tokens.css` | 纸墨 token：纸底 `#F7F7F4`、墨 `#17181A`、朱红 `#B42318`、玉 `#067647`、琥珀 `#B54708`、发丝线 `#E7E6E1`、圆角 3/6/10/14/18、`--paper-grain` 纸纤维 |
+| `frontend/src/styles/main.css` | 全局排版：`.page-container`（max 1280 / padding 30 34 56）、`.page-header`、`.section-label`、`.editorial-table`、Element Plus 覆写；补齐了原项目缺失的 `.box-head/.box-title/.box-sub/.table-card/.table-scroll` |
+| `frontend/src/styles/motion.css` | 动效层：`ink-drift / seal-stamp / line-rise / fade-rise / sheen-sweep`、`[data-spotlight]` 聚光、`.magnetic/.tilt/.hover-lift`、路由 `.page-enter/leave`；`prefers-reduced-motion` 全量降级 |
+| `frontend/src/composables/useMotion.ts` | `useCountUp / useMagnetic / useTilt / useCardSpotlight / useScramble` |
+| `frontend/src/utils/chart.ts` | ECharts 主题收口：`paperTheme` + `nightTheme`、`initChart()`（幂等）、`autoResize()`（ResizeObserver + rAF 合并）、`tooltipDot()`、`CHART_INK / NIGHT_INK` |
+
+### 14.2 壳层：顶栏取代左侧栏
+
+- `layouts/AppLayout.vue`：左侧栏整条删除，改为**一行顶栏**（品牌印章 / 搜索 Ctrl K / 学科选择 / 评测审计 / 离线·实时 / 用户 / 菜单）；
+  `.topbar` 高度 56，`.topbar--dark` 只在 `/dashboard` 生效（`isNight`）；`.main-canvas--night` 同步切换底色 `#100F12`。
+- `components/design/FolderNav.vue`：浮动的**文件夹式菜单**（132×88，可拖拽、`localStorage` 记位置、右键收起为边缘小标签、悬停展开药丸导航）。
+- `components/vue-bits/`：`CursorGrid`（登录页光标网格）、`GradualBlur`（底部渐隐）、`StarBorder`（描边流光按钮）。
+
+### 14.3 看板（深色页）
+
+- `views/dashboard/DashboardView.vue` + 4 个新组件：
+  - `Galaxy.vue`：星空背景（移植 ReactBits Galaxy 到 Vue，零依赖，`transparent` 模式叠在页面上）。
+  - `BendCarousel.vue`：**整页转盘**五屏 —— 今日摘要 / 错题成因 / 注意力分布 / 待攻克知识点（表格）/ 成长档案（内嵌 `GrowthAnalyticsSection`）；拖拽、滚轮、←→ 翻页，点边缘片直接定位。
+  - `ScrollVelocity.vue`：倾斜滚动的章节读数带。
+  - 手写的「灌墨数字」：超大数字化作
+柱状图（`--fill` + `clip-path` 两层文字），配 0/60 达标/100 标尺与指针；右侧朱红印章式「本轮诊断」卡配紫色硬阴影（撞色 `#E8433B / #7C5CFF / #E8D44D / #4FC3A1`）。
+  - 动作三行做成**错落阶梯**（`padding-left: 0 / 38 / 84px`，不是对齐网格）。
+- `utils/chart.ts` 提供 `nightTheme`，看板内所有 ECharts 自动走夜色配色。
+
+### 14.4 登录页
+
+- 左侧学术首屏（朱文印章 + 宋体大标题 + line-mask 逐行揭示 + 三条证据），右侧表单卡：`CursorGrid` 光标网格 + 卡片 3D 倾斜 + 磁吸按钮 + `sheen` 流光。
+
+### 14.5 图表统一（全站）
+
+- 五处图表（看板柱图/折线、成长对比、画像雷达、知识图谱）全部改为 `initChart()` + 主题，删掉各图自写的 Hex 与 `window.resize`；尺寸变化改由 `autoResize` 的 ResizeObserver 驱动（侧栏收起、分屏都能重排）。
+- 数据点 ≤3 时自动显示符号，图例只留「综合掌握度 + 最弱考点」，其余降为灰阶虚线/点线。
+
+### 14.6 验证与遗留
+
+- `npx vue-tsc --noEmit` **EXIT=0**；`/dashboard`、`/knowledge`、`/login` 均在真实浏览器核对过；合并后在 `http://localhost:5173` 实测顶栏 / 文件夹 / 星空 / 转盘 / 读数带全部就位。
+- 合并时保留了功能侧的增量：短信注册 UI（`LoginView` 取功能版）、`vite.config` 的 watch 忽略规则、预测卡 `.prediction-card`（模板保留，样式从旧版按选择器移植）、移动端 `mobile-tabbar` + 「更多」抽屉。
+- **遗留**：① 其余四页（上传 / 复习 / 知识库 / 画像）仍是旧版浅色，统一方案见下条；② 成长档案那一屏内部的卡片仍是浅色，在深色片里偏亮；③ `DataWheel.vue`（小转盘）已被 `ScrollVelocity` 取代，文件可删。
+
+### 14.7 其余四页的统一计划（未开工）
+
+1. 抽三个公共件：`PageHeader`（标题 + 一行元信息 + 右侧动作）、`SectionLabel`（细线 + 小标题 + 右注）、`Figure`（图 + 图注）。
+2. 三条硬规则：每页**只有一个** 72–120px 视觉锚；全页最多**一张**卡（其余用通栏细线 + 留白）；朱红只承载「问题 / 待办」，不做装饰。
+3. 深色专属元素（星空、撞色、转盘）不搬到浅色页；浅色页用纸质印刷语言：发丝线、图注、边注、编号。
+4. 顺序：上传页 → 复习页 → 知识库 → 画像（上传页最能体现「进度 / 解析」的叙事）。

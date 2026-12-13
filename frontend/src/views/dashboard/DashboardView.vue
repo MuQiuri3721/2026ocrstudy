@@ -1,4 +1,4 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
 import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import type { EChartsType } from '@/utils/echarts'
@@ -388,7 +388,8 @@ const deckSlides = computed(() => [
   { key: 'cause', label: '错题成因', accent: '#7C5CFF' },
   { key: 'trajectory', label: '掌握度轨迹', accent: '#E8D44D' },
   { key: 'table', label: '待攻克知识点', accent: '#4FC3A1' },
-  { key: 'growth', label: '成长档案', accent: '#F3EFE6' }
+  { key: 'pred', label: '可校准预测', accent: '#F3EFE6' },
+  { key: 'growth', label: '成长档案', accent: '#4FC3A1' }
 ])
 </script>
 
@@ -533,7 +534,7 @@ const deckSlides = computed(() => [
     <section v-if="overview" class="showcase">
       <header class="board__head">
         <span class="board__k">学情切片 · 整页转盘</span>
-        <em>拖拽 / 滚轮 / ← → 翻页，共 5 屏</em>
+        <em>拖拽 / 滚轮 / ← → 翻页，共 {{ deckSlides.length }} 屏</em>
       </header>
       <BendCarousel :slides="deckSlides">
       <template #summary>
@@ -652,94 +653,98 @@ const deckSlides = computed(() => [
     </div>
       </template>
 
+      <template #pred>
+        <div v-if="prediction && prediction.items.length" class="slide slide--pred">
+        <div class="box-head">
+          <div>
+            <h2 class="editorial-title box-title">可校准预测 · 下次答对概率</h2>
+            <p class="box-sub">
+              不只给一个掌握度数字，还给「区间 + 把握度」；右侧点开可模拟「把先修补到
+              {{ pct(0.8) }}」后掌握度会到多少。
+            </p>
+          </div>
+          <div class="calib-chip num-tabular" :title="prediction.calibration.note">
+            <span class="calib-label">校准误差 ECE</span>
+            <span class="calib-ece">{{ prediction.calibration.samples ? pct(prediction.calibration.ece) : '—' }}</span>
+            <span class="calib-samples">{{ prediction.calibration.samples }} 条历史样本</span>
+          </div>
+        </div>
+
+        <div class="prediction-grid">
+          <ul class="prediction-list">
+            <li
+              v-for="item in prediction.items.slice(0, 4)"
+              :key="item.kpCode"
+              :class="{ active: whatIfCode === item.kpCode }"
+              @click="selectPrediction(item)"
+            >
+              <div class="pred-head">
+                <span class="pred-name">{{ item.name }}</span>
+                <span class="pred-level">{{ item.level }}</span>
+              </div>
+              <div class="interval-track">
+                <span class="interval-range" :style="intervalStyle(item)" />
+                <span class="interval-dot" :style="{ left: `${Math.min(99, item.mastery * 100)}%` }" />
+              </div>
+              <div class="pred-meta num-tabular">
+                掌握度 {{ pct(item.mastery) }} · 区间 {{ pct(item.lower) }}–{{ pct(item.upper) }} · 把握度 {{ pct(item.confidence) }}
+              </div>
+            </li>
+          </ul>
+
+          <div v-loading="whatIfLoading" class="whatif-panel">
+            <template v-if="whatIf">
+              <div class="whatif-head">
+                <span class="whatif-title">{{ whatIf.name }}</span>
+                <span class="whatif-gain num-tabular">+{{ pct(whatIf.gain) }}</span>
+              </div>
+              <div class="whatif-projection num-tabular">
+                <span class="whatif-now">{{ pct(whatIf.current) }}</span>
+                <ArrowRight :size="16" class="whatif-arrow" />
+                <span class="whatif-after">{{ pct(whatIf.projected) }}</span>
+                <span class="whatif-note">若先修补到 {{ pct(whatIf.targetLevel) }}</span>
+              </div>
+              <table v-if="whatIf.steps.length" class="editorial-table num-tabular whatif-table">
+                <thead>
+                  <tr>
+                    <th>先修知识点</th>
+                    <th>当前</th>
+                    <th>缺口</th>
+                    <th style="text-align: right">预计贡献</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="step in whatIf.steps" :key="step.kpCode">
+                    <td>
+                      <div class="kp-name">{{ step.name }}</div>
+                      <div class="kp-code">{{ step.kpCode }}</div>
+                    </td>
+                    <td>{{ pct(step.mastery) }}</td>
+                    <td>{{ pct(step.gap) }}</td>
+                    <td style="text-align: right" class="whatif-contrib">+{{ pct(step.contribution) }}</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p v-else class="whatif-empty-tip">该知识点的上游先修已达到目标水平，没有可再压缩的缺口。</p>
+              <p class="whatif-assumption">{{ whatIf.assumption }}</p>
+            </template>
+            <div v-else class="whatif-placeholder">
+              <GitBranch :size="18" />
+              <p>点左侧任一知识点，模拟「把它的先修补到 {{ pct(0.8) }}」后，它的掌握度会到多少。</p>
+              <p class="whatif-placeholder-sub">这不是重训模型，是按固定传导系数折算的可解释近似，每一步贡献都会列出来。</p>
+            </div>
+          </div>
+        </div>
+        </div>
+        <div v-else class="slide slide--empty">
+          <p>还没有足够的答题样本做校准预测。完成一次试卷归因后，这里会给出每个知识点的「区间 + 把握度」，并能模拟「把先修补到 80%」后的变化。</p>
+        </div>
+      </template>
       <template #growth>
         <div class="slide slide--growth">
           <GrowthAnalyticsSection :subject="subjectStore.activeSubject" />
         </div>
       </template>      </BendCarousel>
-    </section>
-
-    <section v-if="prediction && prediction.items.length" class="table-card prediction-card">
-      <div class="box-head">
-        <div>
-          <h2 class="editorial-title box-title">可校准预测 · 下次答对概率</h2>
-          <p class="box-sub">
-            不只给一个掌握度数字，还给「区间 + 把握度」；右侧点开可模拟「把先修补到
-            {{ pct(0.8) }}」后掌握度会到多少。
-          </p>
-        </div>
-        <div class="calib-chip num-tabular" :title="prediction.calibration.note">
-          <span class="calib-label">校准误差 ECE</span>
-          <span class="calib-ece">{{ prediction.calibration.samples ? pct(prediction.calibration.ece) : '—' }}</span>
-          <span class="calib-samples">{{ prediction.calibration.samples }} 条历史样本</span>
-        </div>
-      </div>
-
-      <div class="prediction-grid">
-        <ul class="prediction-list">
-          <li
-            v-for="item in prediction.items.slice(0, 8)"
-            :key="item.kpCode"
-            :class="{ active: whatIfCode === item.kpCode }"
-            @click="selectPrediction(item)"
-          >
-            <div class="pred-head">
-              <span class="pred-name">{{ item.name }}</span>
-              <span class="pred-level">{{ item.level }}</span>
-            </div>
-            <div class="interval-track">
-              <span class="interval-range" :style="intervalStyle(item)" />
-              <span class="interval-dot" :style="{ left: `${Math.min(99, item.mastery * 100)}%` }" />
-            </div>
-            <div class="pred-meta num-tabular">
-              掌握度 {{ pct(item.mastery) }} · 区间 {{ pct(item.lower) }}–{{ pct(item.upper) }} · 把握度 {{ pct(item.confidence) }}
-            </div>
-          </li>
-        </ul>
-
-        <div v-loading="whatIfLoading" class="whatif-panel">
-          <template v-if="whatIf">
-            <div class="whatif-head">
-              <span class="whatif-title">{{ whatIf.name }}</span>
-              <span class="whatif-gain num-tabular">+{{ pct(whatIf.gain) }}</span>
-            </div>
-            <div class="whatif-projection num-tabular">
-              <span class="whatif-now">{{ pct(whatIf.current) }}</span>
-              <ArrowRight :size="16" class="whatif-arrow" />
-              <span class="whatif-after">{{ pct(whatIf.projected) }}</span>
-              <span class="whatif-note">若先修补到 {{ pct(whatIf.targetLevel) }}</span>
-            </div>
-            <table v-if="whatIf.steps.length" class="editorial-table num-tabular whatif-table">
-              <thead>
-                <tr>
-                  <th>先修知识点</th>
-                  <th>当前</th>
-                  <th>缺口</th>
-                  <th style="text-align: right">预计贡献</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="step in whatIf.steps" :key="step.kpCode">
-                  <td>
-                    <div class="kp-name">{{ step.name }}</div>
-                    <div class="kp-code">{{ step.kpCode }}</div>
-                  </td>
-                  <td>{{ pct(step.mastery) }}</td>
-                  <td>{{ pct(step.gap) }}</td>
-                  <td style="text-align: right" class="whatif-contrib">+{{ pct(step.contribution) }}</td>
-                </tr>
-              </tbody>
-            </table>
-            <p v-else class="whatif-empty-tip">该知识点的上游先修已达到目标水平，没有可再压缩的缺口。</p>
-            <p class="whatif-assumption">{{ whatIf.assumption }}</p>
-          </template>
-          <div v-else class="whatif-placeholder">
-            <GitBranch :size="18" />
-            <p>点左侧任一知识点，模拟「把它的先修补到 {{ pct(0.8) }}」后，它的掌握度会到多少。</p>
-            <p class="whatif-placeholder-sub">这不是重训模型，是按固定传导系数折算的可解释近似，每一步贡献都会列出来。</p>
-          </div>
-        </div>
-      </div>
     </section>
 
 
@@ -2892,6 +2897,53 @@ const deckSlides = computed(() => [
 
 .prediction-card :deep(.el-table__inner-wrapper::before) {
   display: none;
+}
+
+
+.slide--empty {
+  padding: 40px 26px;
+  color: rgba(243, 239, 230, 0.5);
+  align-content: center;
+}
+
+.slide--empty p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.8;
+  max-width: 34em;
+}
+
+.slide--pred {
+  padding: 20px 26px 18px;
+  overflow-y: auto;
+  align-content: start;
+}
+
+.slide--pred .prediction-card {
+  border-top: none;
+  padding: 0;
+}
+
+.slide--pred .box-title {
+  font-size: 15px;
+}
+
+.slide--pred .box-sub {
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.slide--pred .prediction-grid {
+  gap: 22px;
+  margin-top: 12px;
+}
+
+.slide--pred .prediction-list li {
+  padding: 9px 12px;
+}
+
+.slide--pred .pred-meta {
+  font-size: 10.5px;
 }
 
 </style>

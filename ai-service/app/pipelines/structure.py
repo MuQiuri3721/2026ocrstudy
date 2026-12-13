@@ -263,6 +263,41 @@ def _split_answer(question: dict, cluster: list[TextLine], allow_first: bool = F
     return "\n".join(kept)
 
 
+_NUMBER_LEFT_RATIO = 0.18   # 题号行左边界不超过页宽 18%
+_MAX_NUMBER_GAP = 6         # 允许题号跳跃（如 15 -> 16 正常，缺 1~5 个也接受）
+
+
+def _numbered_segments(lines: list[TextLine], page_width: float) -> list[list[TextLine]]:
+    """按「题号序列」切题：题号递增即为新题，不再依赖行距。
+
+    真实试卷里 11 与 12 常常只差 20px，行距判据完全失效；而题号本身是强信号。
+    返回按题号切好的段（首段包含页眉 preamble，交给调用方剥离）。
+    """
+    left_limit = page_width * _NUMBER_LEFT_RATIO
+    starts: list[int] = []
+    last = 0
+    for index, line in enumerate(lines):
+        number = question_number(line.text)
+        if number is None or number <= 0:
+            continue
+        if line.x1 > left_limit:
+            continue
+        if number <= last:
+            continue
+        if last and number - last > _MAX_NUMBER_GAP:
+            continue
+        starts.append(index)
+        last = number
+    if len(starts) < 2:
+        return []
+    boundaries = [0] + starts[1:]
+    segments: list[list[TextLine]] = []
+    for position, begin in enumerate(boundaries):
+        end = boundaries[position + 1] if position + 1 < len(boundaries) else len(lines)
+        segments.append(lines[begin:end])
+    return segments
+
+
 def group_into_questions(lines: list[TextLine], page_width: float) -> list[dict]:
     """把文本行聚合为题目块。
 
@@ -291,6 +326,9 @@ def group_into_questions(lines: list[TextLine], page_width: float) -> list[dict]
             continue
 
         coarse_clusters = _cluster_by_gap(column_lines)
+        numbered = _numbered_segments(column_lines, page_width)
+        if len(numbered) >= 2:
+            coarse_clusters = numbered
         for cluster in coarse_clusters:
             # 页边手写的 A/B/C/D 常常排在本簇第一行，不能只看 cluster[0]
             numbered_index = next(

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { Columns2, Eye, ShieldAlert, ZoomIn, ZoomOut } from 'lucide-vue-next'
+import { computed, onBeforeUnmount, reactive, ref } from 'vue'
+import { Columns2, Eye, Move, ShieldAlert, ZoomIn, ZoomOut } from 'lucide-vue-next'
 import type { DocPageItem, QuestionItem } from '@/types/domain'
 
 const props = defineProps<{
@@ -14,32 +14,184 @@ const emit = defineEmits<{
 }>()
 
 type ViewMode = 'compare' | 'processed' | 'raw'
+type HandleDir = 'nw' | 'n' | 'ne' | 'e' | 'se' | 's' | 'sw' | 'w'
+
 const viewMode = ref<ViewMode>('compare')
 const splitPercent = ref<number>(52)
 const showBboxes = ref<boolean>(true)
+const editBboxMode = ref<boolean>(false)
 const zoom = ref<number>(1)
+
+// A1: Curved Elastic Divider state
+const stageRef = ref<HTMLElement | null>(null)
+const draggingSplit = ref(false)
+const curveBend = ref(0) // -46..+46 SVG units
+let lastSplitX = 0
+let lastVelocity = 0
+let bendRaf = 0
+
+// A3: Local bbox override for interactive 8-handle resizing
+const bboxOverrides = reactive<Record<number, { x: number; y: number; w: number; h: number }>>({})
+const resizingState = ref<{
+  qid: number
+  dir: HandleDir
+  startX: number
+  startY: number
+  orig: { x: number; y: number; w: number; h: number }
+} | null>(null)
 
 const pageQuestions = computed(() => props.questions.filter((q) => q.pageNo === props.page.pageNo))
 
+function getBox(q: QuestionItem) {
+  return bboxOverrides[q.id] || q.bbox
+}
+
+const selectedQuestionObj = computed(
+  () => pageQuestions.value.find((q) => q.id === props.selectedQuestionId) || null
+)
+
+// A1: Dynamic quadratic Bezier curve path for the elastic compare divider
+const dividerCurvePath = computed(() => {
+  const x = splitPercent.value * 10 // 0..1000
+  const ctrlX = Math.max(0, Math.min(1000, x + curveBend.value))
+  return `M ${x} 0 Q ${ctrlX} 500 ${x} 1000`
+})
+
+const handleCenterX = computed(() => {
+  const x = splitPercent.value * 10
+  return (x + curveBend.value * 0.5) / 10
+})
+
+function relaxBend() {
+  if (Math.abs(curveBend.value) < 0.35 && !draggingSplit.value) {
+    curveBend.value = 0
+    return
+  }
+  curveBend.value *= 0.84
+  bendRaf = window.requestAnimationFrame(relaxBend)
+}
+
+function startSplitDrag(e: PointerEvent) {
+  if (viewMode.value !== 'compare') return
+  draggingSplit.value = true
+  lastSplitX = e.clientX
+  lastVelocity = 0
+  window.cancelAnimationFrame(bendRaf)
+  window.addEventListener('pointermove', onSplitMove)
+  window.addEventListener('pointerup', onSplitUp)
+}
+
+function onSplitMove(e: PointerEvent) {
+  if (!draggingSplit.value || !stageRef.value) return
+  const rect = stageRef.value.getBoundingClientRect()
+  const pct = Math.max(4, Math.min(96, ((e.clientX - rect.left) / rect.width) * 100))
+  const dx = e.clientX - lastSplitX
+  lastSplitX = e.clientX
+  lastVelocity = dx
+  splitPercent.value = Number(pct.toFixed(2))
+  curveBend.value = Math.max(-52, Math.min(52, dx * 2.4))
+}
+
+function onSplitUp() {
+  draggingSplit.value = false
+  window.removeEventListener('pointermove', onSplitMove)
+  window.removeEventListener('pointerup', onSplitUp)
+  // Flick gesture snaps smoothly toward edge
+  if (Math.abs(lastVelocity) > 18) {
+    splitPercent.value = lastVelocity > 0 ? 92 : 8
+  }
+  bendRaf = window.requestAnimationFrame(relaxBend)
+}
+
+// A3: 8 directional handles for selected bbox
+const handleSpecs: Array<{ dir: HandleDir; cursor: string; fx: number; fy: number }> = [
+  { dir: 'nw', cursor: 'nwse-resize', fx: 0, fy: 0 },
+  { dir: 'n', cursor: 'ns-resize', fx: 0.5, fy: 0 },
+  { dir: 'ne', cursor: 'nesw-resize', fx: 1, fy: 0 },
+  { dir: 'e', cursor: 'ew-resize', fx: 1, fy: 0.5 },
+  { dir: 'se', cursor: 'nwse-resize', fx: 1, fy: 1 },
+  { dir: 's', cursor: 'ns-resize', fx: 0.5, fy: 1 },
+  { dir: 'sw', cursor: 'nesw-resize', fx: 0, fy: 1 },
+  { dir: 'w', cursor: 'ew-resize', fx: 0, fy: 0.5 }
+]
+
+function startResizeBbox(q: QuestionItem, dir: HandleDir, e: PointerEvent) {
+  e.stopPropagation()
+  const cur = getBox(q)
+  resizingState.value = {
+    qid: q.id,
+    dir,
+    startX: e.clientX,
+    startY: e.clientY,
+    orig: { ...cur }
+  }
+  window.addEventListener('pointermove', onResizeMove)
+  window.addEventListener('pointerup', onResizeUp)
+}
+
+function onResizeMove(e: PointerEvent) {
+  const st = resizingState.value
+  if (!st || !stageRef.value) return
+  const rect = stageRef.value.getBoundingClientRect()
+  const dx = (e.clientX - st.startX) / rect.width
+  const dy = (e.clientY - st.startY) / rect.height
+  let { x, y, w, h } = st.orig
+  const minSize = 0.05
+
+  if (st.dir.includes('e')) w = Math.max(minSize, Math.min(1 - x, w + dx))
+  if (st.dir.includes('s')) h = Math.max(minSize, Math.min(1 - y, h + dy))
+  if (st.dir.includes('w')) {
+    const nx = Math.max(0, Math.min(x + w - minSize, x + dx))
+    w = w + (x - nx)
+    x = nx
+  }
+  if (st.dir.includes('n')) {
+    const ny = Math.max(0, Math.min(y + h - minSize, y + dy))
+    h = h + (y - ny)
+    y = ny
+  }
+
+  bboxOverrides[st.qid] = {
+    x: Number(x.toFixed(4)),
+    y: Number(y.toFixed(4)),
+    w: Number(w.toFixed(4)),
+    h: Number(h.toFixed(4))
+  }
+}
+
+function onResizeUp() {
+  resizingState.value = null
+  window.removeEventListener('pointermove', onResizeMove)
+  window.removeEventListener('pointerup', onResizeUp)
+}
+
 function boxColor(q: QuestionItem): { stroke: string; fill: string } {
   if (q.id === props.selectedQuestionId) {
-    return { stroke: '#1D3B63', fill: 'rgba(29, 59, 99, 0.14)' }
+    return { stroke: '#4BA3E3', fill: 'rgba(75, 163, 227, 0.16)' }
   }
   if (q.needsReview) {
-    return { stroke: '#B54708', fill: 'rgba(178, 106, 14, 0.12)' }
+    return { stroke: '#D4A24C', fill: 'rgba(212, 162, 76, 0.14)' }
   }
   if (q.markType === 'wrong') {
-    return { stroke: '#B42318', fill: 'rgba(198, 59, 43, 0.08)' }
+    return { stroke: '#D96B76', fill: 'rgba(217, 107, 118, 0.12)' }
   }
   if (q.markType === 'half') {
-    return { stroke: '#B54708', fill: 'rgba(178, 106, 14, 0.08)' }
+    return { stroke: '#D4A24C', fill: 'rgba(212, 162, 76, 0.10)' }
   }
-  return { stroke: '#1B7A58', fill: 'rgba(27, 122, 88, 0.06)' }
+  return { stroke: '#3DA599', fill: 'rgba(61, 165, 153, 0.08)' }
 }
 
 function adjustZoom(delta: number) {
   zoom.value = Number(Math.min(1.6, Math.max(0.8, zoom.value + delta)).toFixed(2))
 }
+
+onBeforeUnmount(() => {
+  window.cancelAnimationFrame(bendRaf)
+  window.removeEventListener('pointermove', onSplitMove)
+  window.removeEventListener('pointerup', onSplitUp)
+  window.removeEventListener('pointermove', onResizeMove)
+  window.removeEventListener('pointerup', onResizeUp)
+})
 </script>
 
 <template>
@@ -53,7 +205,7 @@ function adjustZoom(delta: number) {
           @click="viewMode = 'compare'"
         >
           <Columns2 :size="13" />
-          <span>对比</span>
+          <span>弹性卷帘</span>
         </button>
         <button
           type="button"
@@ -76,9 +228,19 @@ function adjustZoom(delta: number) {
       </div>
 
       <div class="toolbar-right">
+        <button
+          type="button"
+          class="bbox-edit-btn"
+          :class="{ active: editBboxMode }"
+          title="启用 8 向手柄微调选中题目的识别框"
+          @click="editBboxMode = !editBboxMode; if (editBboxMode) showBboxes = true"
+        >
+          <Move :size="12" />
+          <span>{{ editBboxMode ? '微调中' : '微调题框' }}</span>
+        </button>
         <label class="bbox-toggle">
           <input v-model="showBboxes" type="checkbox" />
-          <span>题目框选</span>
+          <span>题框</span>
         </label>
         <div class="zoom-group">
           <button type="button" class="icon-btn" title="缩小" @click="adjustZoom(-0.15)">
@@ -94,12 +256,12 @@ function adjustZoom(delta: number) {
 
     <div v-if="viewMode === 'compare'" class="curtain-control">
       <span class="curtain-tag">← 原图</span>
-      <input v-model.number="splitPercent" type="range" min="5" max="95" class="curtain-slider" />
+      <input v-model.number="splitPercent" type="range" min="4" max="96" class="curtain-slider" />
       <span class="curtain-tag curtain-tag--right">矫正脱敏 →</span>
     </div>
 
     <div class="stage-viewport">
-      <div class="stage-canvas" :style="{ width: `${Math.round(100 * zoom)}%` }">
+      <div ref="stageRef" class="stage-canvas" :style="{ width: `${Math.round(100 * zoom)}%` }">
         <!-- 底层图像 -->
         <img
           :src="viewMode === 'raw' ? page.rawImageUrl : page.processedImageUrl"
@@ -117,17 +279,57 @@ function adjustZoom(delta: number) {
           <img :src="page.rawImageUrl" alt="原始扫描件" class="paper-img" draggable="false" />
         </div>
 
-        <!-- 对比分割线 -->
+        <!-- A1: 弹性弯曲分割线（随拖动速度自然弯曲，轻甩吸附边缘） -->
+        <svg
+          v-if="viewMode === 'compare'"
+          class="elastic-divider-svg"
+          viewBox="0 0 1000 1000"
+          preserveAspectRatio="none"
+        >
+          <path
+            :d="dividerCurvePath"
+            fill="none"
+            stroke="rgba(75, 163, 227, 0.92)"
+            stroke-width="3.2"
+            filter="drop-shadow(0 0 6px rgba(75, 163, 227, 0.75))"
+          />
+        </svg>
+
         <div
           v-if="viewMode === 'compare'"
-          class="split-divider"
-          :style="{ left: `${splitPercent}%` }"
+          class="split-handle-hit"
+          :class="{ 'is-dragging': draggingSplit }"
+          :style="{ left: `${handleCenterX}%` }"
+          title="拖动对比（轻甩可滑向边缘）"
+          @pointerdown="startSplitDrag"
         >
           <span class="split-handle">⇔</span>
         </div>
 
-        <!-- 题目 bbox 交互叠加层 -->
+        <!-- 题目 bbox 交互叠加层 + A3 8向微调手柄与尺寸胶囊 -->
         <svg v-if="showBboxes && viewMode !== 'raw'" class="bbox-layer" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+          <!-- 对齐辅助线（微调时显示） -->
+          <g v-if="resizingState && selectedQuestionObj" class="align-guides">
+            <line
+              :x1="getBox(selectedQuestionObj).x * 1000"
+              y1="0"
+              :x2="getBox(selectedQuestionObj).x * 1000"
+              y2="1000"
+              stroke="rgba(94, 234, 212, 0.55)"
+              stroke-width="1.2"
+              stroke-dasharray="5 5"
+            />
+            <line
+              x1="0"
+              :y1="getBox(selectedQuestionObj).y * 1000"
+              x2="1000"
+              :y2="getBox(selectedQuestionObj).y * 1000"
+              stroke="rgba(94, 234, 212, 0.55)"
+              stroke-width="1.2"
+              stroke-dasharray="5 5"
+            />
+          </g>
+
           <g
             v-for="q in pageQuestions"
             :key="q.id"
@@ -135,10 +337,10 @@ function adjustZoom(delta: number) {
             @click="emit('selectQuestion', q.id)"
           >
             <rect
-              :x="q.bbox.x * 1000"
-              :y="q.bbox.y * 1000"
-              :width="q.bbox.w * 1000"
-              :height="q.bbox.h * 1000"
+              :x="getBox(q).x * 1000"
+              :y="getBox(q).y * 1000"
+              :width="getBox(q).w * 1000"
+              :height="getBox(q).h * 1000"
               rx="6"
               :fill="boxColor(q).fill"
               :stroke="boxColor(q).stroke"
@@ -146,16 +348,16 @@ function adjustZoom(delta: number) {
               :stroke-dasharray="q.needsReview ? '8 5' : undefined"
             />
             <rect
-              :x="q.bbox.x * 1000"
-              :y="Math.max(0, q.bbox.y * 1000 - 22)"
+              :x="getBox(q).x * 1000"
+              :y="Math.max(0, getBox(q).y * 1000 - 22)"
               width="58"
               height="20"
               rx="4"
               :fill="boxColor(q).stroke"
             />
             <text
-              :x="q.bbox.x * 1000 + 29"
-              :y="Math.max(14, q.bbox.y * 1000 - 8)"
+              :x="getBox(q).x * 1000 + 29"
+              :y="Math.max(14, getBox(q).y * 1000 - 8)"
               text-anchor="middle"
               font-size="12"
               font-weight="700"
@@ -164,6 +366,43 @@ function adjustZoom(delta: number) {
             >
               Q{{ q.qid }}
             </text>
+
+            <!-- A3: 8-direction handles + live dimension capsule -->
+            <g v-if="editBboxMode && q.id === selectedQuestionId">
+              <rect
+                :x="(getBox(q).x + getBox(q).w) * 1000 - 118"
+                :y="Math.max(2, getBox(q).y * 1000 - 22)"
+                width="118"
+                height="20"
+                rx="10"
+                fill="rgba(15, 25, 39, 0.92)"
+                stroke="#4BA3E3"
+                stroke-width="1.2"
+              />
+              <text
+                :x="(getBox(q).x + getBox(q).w) * 1000 - 59"
+                :y="Math.max(15, getBox(q).y * 1000 - 8)"
+                text-anchor="middle"
+                font-size="11"
+                font-weight="600"
+                fill="#DDF2FF"
+                font-family="Consolas, monospace"
+              >
+                {{ Math.round(getBox(q).w * 100) }}% × {{ Math.round(getBox(q).h * 100) }}%
+              </text>
+              <circle
+                v-for="h in handleSpecs"
+                :key="h.dir"
+                :cx="(getBox(q).x + getBox(q).w * h.fx) * 1000"
+                :cy="(getBox(q).y + getBox(q).h * h.fy) * 1000"
+                r="7.5"
+                fill="#0F1B2B"
+                stroke="#64C4FF"
+                stroke-width="2.4"
+                :style="{ cursor: h.cursor }"
+                @pointerdown="startResizeBbox(q, h.dir, $event)"
+              />
+            </g>
           </g>
         </svg>
       </div>
@@ -171,7 +410,7 @@ function adjustZoom(delta: number) {
 
     <div class="viewer-footer num-tabular">
       <span>第 {{ page.pageNo }} 页 · {{ page.layoutType === 'double_column' ? '双栏布局（X 轴投影检测）' : '单栏布局' }}</span>
-      <span>平均 OCR 置信度 {{ (page.avgConfidence * 100).toFixed(1) }}% · 点击任意题框联动右侧解析</span>
+      <span>平均 OCR 置信度 {{ (page.avgConfidence * 100).toFixed(1) }}% · {{ editBboxMode ? '拖动 8 向蓝点可实时微调题框' : '拖动卷帘对比 · 点击题框联动解析' }}</span>
     </div>
   </div>
 </template>
@@ -222,13 +461,35 @@ function adjustZoom(delta: number) {
 .mode-btn.active {
   background: var(--bg-surface);
   color: var(--brand-indigo);
-  box-shadow: 0 1px 3px rgba(24, 34, 48, 0.08);
+  box-shadow: 0 1px 3px rgba(24, 34, 48, 0.25);
 }
 
 .toolbar-right {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+}
+
+.bbox-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.bbox-edit-btn:hover,
+.bbox-edit-btn.active {
+  border-color: rgba(75, 163, 227, 0.7);
+  background: rgba(75, 163, 227, 0.16);
+  color: #e6f4ff;
 }
 
 .bbox-toggle {
@@ -290,7 +551,7 @@ function adjustZoom(delta: number) {
 }
 
 .curtain-tag--right {
-  color: var(--accent-indigo);
+  color: var(--brand-indigo);
   font-weight: 600;
 }
 
@@ -313,9 +574,9 @@ function adjustZoom(delta: number) {
 .stage-canvas {
   position: relative;
   margin: 0 auto;
-  background: #FFFFFF;
-  box-shadow: 0 8px 26px rgba(24, 34, 48, 0.14);
-  border-radius: 4px;
+  background: #ffffff;
+  box-shadow: 0 8px 26px rgba(10, 17, 27, 0.35);
+  border-radius: 6px;
   overflow: hidden;
   transition: width 0.15s ease;
 }
@@ -333,31 +594,46 @@ function adjustZoom(delta: number) {
   pointer-events: none;
 }
 
-.split-divider {
+.elastic-divider-svg {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: var(--brand-indigo);
-  transform: translateX(-50%);
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
+  z-index: 4;
+}
+
+.split-handle-hit {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 36px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  cursor: ew-resize;
+  z-index: 6;
+  touch-action: none;
 }
 
 .split-handle {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  background: var(--brand-indigo);
-  color: #FFFFFF;
+  background: linear-gradient(135deg, #4ba3e3, #3da599);
+  color: #ffffff;
   font-size: 12px;
+  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 8px rgba(29, 59, 99, 0.35);
+  box-shadow: 0 0 0 3px rgba(14, 24, 37, 0.55), 0 4px 14px rgba(75, 163, 227, 0.45);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.split-handle-hit:hover .split-handle,
+.split-handle-hit.is-dragging .split-handle {
+  transform: scale(1.16);
 }
 
 .bbox-layer {
@@ -365,6 +641,7 @@ function adjustZoom(delta: number) {
   inset: 0;
   width: 100%;
   height: 100%;
+  z-index: 3;
 }
 
 .bbox-item {

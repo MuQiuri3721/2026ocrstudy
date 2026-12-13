@@ -23,6 +23,11 @@ import { api } from '@/api/client'
 import { useSubjectStore } from '@/stores/subject'
 import { triggerBlobDownload } from '@/utils/obsidianVault'
 import SailingToc from '@/components/motion/SailingToc.vue'
+import GlassFolderCard, { type FolderCardItem } from '@/components/motion/GlassFolderCard.vue'
+import CollectionLayoutMorph, { type MorphCardItem } from '@/components/motion/CollectionLayoutMorph.vue'
+import StackedMetadataTags, { type MetadataTagItem } from '@/components/motion/StackedMetadataTags.vue'
+import NotesHighlighter from '@/components/motion/NotesHighlighter.vue'
+import GlassTabs from '@/components/motion/GlassTabs.vue'
 import { inlineToText, parseMarkdown, pickFrontmatter, type InlineSeg } from '@/utils/markdownBlocks'
 import { renderLatex } from '@/utils/mathRender'
 import MarkdownInline from '@/components/MarkdownInline.vue'
@@ -98,6 +103,64 @@ const groupedFiles = computed(() => {
 })
 
 const filteredCount = computed(() => groupedFiles.value.reduce((s, [, list]) => s + list.length, 0))
+
+const FOLDER_ACCENTS = ['#4BA3E3', '#3DA599', '#D96B76', '#D4A24C', '#818CF8']
+
+const folderCards = computed<FolderCardItem[]>(() =>
+  groupedFiles.value.slice(0, 4).map(([folder, list], idx) => ({
+    folder,
+    count: list.length,
+    previews: list.slice(0, 3).map((f) => displayTitle(f.title)),
+    accent: FOLDER_ACCENTS[idx % FOLDER_ACCENTS.length]
+  }))
+)
+
+const morphPackItems = computed<MorphCardItem[]>(() =>
+  subjectStore.packs.map((p) => ({
+    id: p.code,
+    title: p.name,
+    subtitle: `${p.stage} · ${p.category} · ${p.description}`,
+    badge: `${p.kpCount} 考点`,
+    meta: `${p.chunkCount} 卡片 · ${p.edgeCount} 先修边`,
+    active: subjectStore.activeSubject === p.code
+  }))
+)
+
+const studioTabOptions = computed(() => [
+  { value: 'tree', label: '笔记与双链' },
+  { value: 'graph', label: '知识星图' },
+  { value: 'sync', label: '同步与回流', badge: userNotes.value.length }
+])
+
+const activeStackedTags = computed<MetadataTagItem[]>(() =>
+  frontmatter.value.tags.map((t) => {
+    const tone = tagTone(t)
+    return {
+      label: `#${shortTag(t)}`,
+      tone:
+        tone === 'danger'
+          ? 'coral'
+          : tone === 'warn'
+            ? 'ochre'
+            : tone === 'ok'
+              ? 'teal'
+              : tone === 'ink'
+                ? 'blue'
+                : 'muted'
+    }
+  })
+)
+
+function selectFolderCard(folder: string) {
+  studioTab.value = 'tree'
+  folderState.value = { ...folderState.value, [folder]: true }
+  const hit = groupedFiles.value.find(([f]) => f === folder)?.[1]?.[0]
+  if (hit) selectedPath.value = hit.path
+}
+
+function selectSubjectPack(code: string) {
+  subjectStore.setActiveSubject(code)
+}
 
 /** 目录默认只展开当前阅读文件所在分组，搜索时全部展开，避免一屏 35 条把人看晕 */
 const folderState = ref<Record<string, boolean>>({})
@@ -662,19 +725,25 @@ onBeforeUnmount(() => {
       </div>
     </section>
 
+    <!-- D1: Glass Folder Cards 目录扇形入口 -->
+    <section v-if="folderCards.length" class="folder-deck">
+      <GlassFolderCard
+        v-for="fc in folderCards"
+        :key="fc.folder"
+        :item="fc"
+        :active="activeFile?.folder === fc.folder"
+        @select="selectFolderCard"
+      />
+    </section>
+
     <section class="studio">
       <div class="studio-head">
-        <div class="studio-tabs">
-          <button type="button" :class="{ active: studioTab === 'tree' }" @click="switchTab('tree')">
-            <FileText :size="13" />笔记与双链
-          </button>
-          <button type="button" :class="{ active: studioTab === 'graph' }" @click="switchTab('graph')">
-            <Network :size="13" />知识星图
-          </button>
-          <button type="button" :class="{ active: studioTab === 'sync' }" @click="switchTab('sync')">
-            <FolderSync :size="13" />同步与回流 ({{ userNotes.length }})
-          </button>
-        </div>
+        <GlassTabs
+          :model-value="studioTab"
+          :options="studioTabOptions"
+          size="sm"
+          @update:model-value="(v) => switchTab(v as 'tree' | 'graph' | 'sync')"
+        />
         <div v-if="studioTab === 'tree'" class="file-search">
           <Search :size="13" />
           <input v-model="fileQuery" type="text" placeholder="搜索笔记标题、路径或标签" />
@@ -730,16 +799,8 @@ onBeforeUnmount(() => {
             </div>
           </div>
 
-          <div v-if="frontmatter.tags.length" class="preview-tags">
-            <span
-              v-for="t in frontmatter.tags"
-              :key="t"
-              class="tag-chip"
-              :class="`tag-chip--${tagTone(t)}`"
-              :title="t"
-            >
-              #{{ shortTag(t) }}
-            </span>
+          <div v-if="activeStackedTags.length" class="preview-tags preview-tags--stacked">
+            <StackedMetadataTags :tags="activeStackedTags" />
           </div>
 
           <div class="note-actions">
@@ -765,6 +826,7 @@ onBeforeUnmount(() => {
           </div>
 
           <div class="preview-split">
+            <NotesHighlighter :key="activeFile.path">
             <article ref="previewBodyRef" class="preview-body">
               <template v-for="(b, bi) in displayBlocks" :key="bi">
                 <h1 v-if="b.type === 'heading' && b.level === 1" :id="b.anchor" class="md-h1">
@@ -808,6 +870,7 @@ onBeforeUnmount(() => {
                 <hr v-else-if="b.type === 'hr'" class="md-hr" />
               </template>
             </article>
+            </NotesHighlighter>
 
             <aside v-if="displayOutline.length" class="preview-toc">
               <SailingToc
@@ -919,37 +982,11 @@ onBeforeUnmount(() => {
     </section>
 
     <section class="packs">
-      <div class="packs-head">
-        <div>
-          <h2 class="section-title">学科分片知识包</h2>
-          <p class="section-sub">点击任意知识包即可切换全局研学视角，索引与先修图随之重算。</p>
-        </div>
-        <span class="packs-total num-tabular">{{ subjectStore.packs.length }} 个知识包 · 已启用</span>
-      </div>
-      <div class="pack-grid">
-        <button
-          v-for="pack in subjectStore.packs"
-          :key="pack.code"
-          type="button"
-          class="pack-card"
-          :class="{ active: subjectStore.activeSubject === pack.code }"
-          @click="subjectStore.setActiveSubject(pack.code)"
-        >
-          <div class="pack-top">
-            <span class="pack-stage">{{ pack.stage }}</span>
-            <span class="pack-cat">{{ pack.category }}</span>
-          </div>
-          <div class="pack-name">{{ pack.name }}</div>
-          <div class="pack-metrics num-tabular">
-            <span>{{ pack.kpCount }} 考点</span>
-            <span class="pack-dot">·</span>
-            <span>{{ pack.chunkCount }} 卡片</span>
-            <span class="pack-dot">·</span>
-            <span>{{ pack.edgeCount }} 先修边</span>
-          </div>
-          <p class="pack-desc">{{ pack.description }}</p>
-        </button>
-      </div>
+      <CollectionLayoutMorph
+        title="学科分片知识包（支持列表 / 卡片 / 卡组变形切换）"
+        :items="morphPackItems"
+        @select="selectSubjectPack"
+      />
     </section>
 
     <el-dialog v-model="kpGraphOpen" :title="kpGraphTitle" width="880px">
@@ -974,6 +1011,25 @@ onBeforeUnmount(() => {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
+}
+
+.folder-deck {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.preview-tags--stacked {
+  display: flex;
+  justify-content: flex-start;
+  padding: 6px 0 4px;
+}
+
+@media (max-width: 960px) {
+  .folder-deck {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* 账本式统计条，与学情看板保持同一视觉语法 */
@@ -1225,8 +1281,9 @@ onBeforeUnmount(() => {
 }
 
 .tree-file.active {
-  background: var(--ink-primary);
-  color: var(--ink-inverse);
+  background: rgba(75, 163, 227, 0.2);
+  color: #eef6ff;
+  box-shadow: inset 0 0 0 1px rgba(75, 163, 227, 0.45);
 }
 
 .tree-file__name {

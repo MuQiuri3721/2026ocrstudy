@@ -22,7 +22,9 @@ import { useSubjectStore } from '@/stores/subject'
 import BorderBeam from '@/components/motion/BorderBeam.vue'
 import DissolveUploadAura from '@/components/motion/DissolveUploadAura.vue'
 import DotGridLoader from '@/components/motion/DotGridLoader.vue'
+import DotWorkingIndicator from '@/components/motion/DotWorkingIndicator.vue'
 import ThinkingOrb from '@/components/motion/ThinkingOrb.vue'
+import TransferGlowOverlay from '@/components/motion/TransferGlowOverlay.vue'
 
 const router = useRouter()
 const subjectStore = useSubjectStore()
@@ -34,6 +36,7 @@ const pageRange = ref('1-2')
 const parseMode = ref<'fast' | 'precise'>('fast')
 const subject = ref(subjectStore.activeSubject === 'all' ? 'math_high' : subjectStore.activeSubject)
 const uploading = ref(false)
+const submitGlowOpen = ref(false)
 const activeTask = ref<ParseTaskItem | null>(null)
 let pollTimer: number | null = null
 
@@ -119,6 +122,7 @@ async function startPipeline() {
       parseMode: parseMode.value
     })
     activeTask.value = task
+    submitGlowOpen.value = true
     toast.success(`任务 ${task.taskNo} 已入队，实时轮询 8 态管线进度`)
 
     // 2 秒轮询任务 8 态状态机
@@ -288,14 +292,10 @@ onBeforeUnmount(() => {
             <div class="status-kicker">异步解析状态</div>
             <h2 class="editorial-title status-title">全链路可观测状态机</h2>
           </div>
-          <span
-            v-if="activeTask"
-            class="pill-badge num-tabular"
-            :class="activeTask.status === 'SUCCEEDED' ? 'pill-badge--jade' : activeTask.status === 'FAILED' ? 'pill-badge--vermilion' : 'pill-badge--indigo'"
-          >
-            {{ activeTask.status }} · {{ activeTask.progress }}%
-          </span>
-          <span v-else class="pill-badge pill-badge--muted">等待提交</span>
+          <DotWorkingIndicator
+            :state="!activeTask ? 'idle' : activeTask.status === 'SUCCEEDED' ? 'done' : activeTask.status === 'FAILED' ? 'error' : 'working'"
+            :label="activeTask ? `${activeTask.status} · ${activeTask.progress}%` : '等待提交'"
+          />
         </div>
 
         <div class="pipeline-motion-bar">
@@ -346,6 +346,14 @@ onBeforeUnmount(() => {
         </div>
       </section>
     </div>
+
+    <TransferGlowOverlay
+      :visible="submitGlowOpen"
+      step-one-text="正在剥离 EXIF 并投递脱敏队列…"
+      step-two-text="试卷解析任务已入队"
+      detail="右侧 8 态可观测状态机已自动开启实时追踪"
+      @done="submitGlowOpen = false"
+    />
   </div>
 </template>
 
@@ -764,96 +772,87 @@ onBeforeUnmount(() => {
   }
 }
 
-/* ===== 纸墨统一：去卡片化 ===== */
+/* ===== 深蓝工作台双栏卡片对齐 ===== */
 .upload-grid {
-  grid-template-columns: 1.18fr 0.82fr;
-  gap: 56px;
+  grid-template-columns: 1.2fr 0.95fr;
+  gap: 16px;
+  align-items: stretch;
 }
 
 .config-card,
 .status-card {
-  padding: 0;
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  border-radius: 0;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
 }
 
 .dropzone {
-  padding: 40px 24px;
-  border: 1px dashed rgba(56, 189, 248, 0.36);
+  flex: 1;
+  min-height: 210px;
+  padding: 32px 24px;
+  border: 1px dashed rgba(75, 163, 227, 0.36);
   border-radius: 8px;
   background: linear-gradient(180deg, rgba(47, 148, 234, 0.08), rgba(47, 148, 234, 0.01));
 }
 
 .dropzone:hover,
 .dropzone.filled {
-  border-color: #38bdf8;
+  border-color: #4ba3e3;
   background: rgba(47, 148, 234, 0.14);
 }
 
 .dropzone-icon {
-  color: var(--ink-muted);
+  color: #5faee3;
 }
 
 .dropzone-title {
-  font-family: var(--font-serif);
-  font-size: 16px;
+  font-family: var(--font-sans);
+  font-size: 15px;
   font-weight: 600;
 }
 
 .dropzone-sub {
   font-size: 11.5px;
-  color: var(--ink-subtle);
+  color: var(--ink-muted);
 }
 
 .config-card .form-row {
-  margin-top: 26px;
+  margin-top: 16px;
 }
 
 .config-card .form-group label {
-  font-size: 10.5px;
-  letter-spacing: 0.04em;
+  font-size: 11px;
   color: var(--ink-muted);
   margin-bottom: 6px;
 }
 
-.config-card :deep(.el-input__wrapper),
-.config-card :deep(.el-input-number .el-input__wrapper),
-.config-card :deep(.el-select__wrapper) {
-  background: transparent !important;
-  box-shadow: none !important;
-  border: 0 !important;
-  border-bottom: 1px solid var(--border-hairline) !important;
-  border-radius: 0 !important;
-  padding-left: 0 !important;
-}
-
-.config-card :deep(.el-input__wrapper.is-focus),
-.config-card :deep(.el-select__wrapper.is-focused) {
-  box-shadow: none !important;
-  border-bottom-color: var(--ink-primary) !important;
-}
-
 .status-head {
-  align-items: baseline;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 10px;
   padding-bottom: 10px;
-  border-bottom: 1.5px solid var(--ink-primary);
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border-hairline);
 }
 
 .status-kicker {
   font-size: 10px;
-  letter-spacing: 0.14em;
-  color: var(--vermilion);
+  letter-spacing: 0.08em;
+  color: #5faee3;
 }
 
 .status-title {
-  font-size: 18px;
+  font-size: 14.5px;
+  font-weight: 600;
+  margin: 2px 0 0;
+  color: var(--ink-primary);
 }
 
 .timeline {
-  margin-top: 0;
+  margin-top: 2px;
+  display: flex;
+  flex-direction: column;
   gap: 0;
 }
 
@@ -862,17 +861,22 @@ onBeforeUnmount(() => {
   grid-template-columns: 22px minmax(0, 1fr);
   gap: 10px;
   align-items: start;
-  padding: 13px 0;
+  padding: 10px 0;
   border: 0;
-  border-bottom: 1px solid var(--border-hairline);
+  border-bottom: 1px solid rgba(41, 61, 84, 0.55);
   border-radius: 0;
   background: transparent;
+}
+
+.timeline-step:last-child {
+  border-bottom: none;
+  padding-bottom: 2px;
 }
 
 .timeline-step.done,
 .timeline-step.active {
   background: transparent;
-  border-color: var(--border-hairline);
+  border-color: rgba(41, 61, 84, 0.55);
 }
 
 .step-dot {
@@ -888,39 +892,38 @@ onBeforeUnmount(() => {
 }
 
 .timeline-step.active .step-dot {
-  color: var(--vermilion);
+  color: #4ba3e3;
 }
 
 .step-title {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
 }
 
 .step-desc {
   font-size: 11px;
-  color: var(--ink-subtle);
+  color: var(--ink-muted);
 }
 
 .trace-strip {
   font-size: 10.5px;
   color: var(--ink-subtle);
+  margin-bottom: 6px;
 }
 
-/* 隐私提示：从"绿色卡片"改成朱线旁注 */
 .privacy-notice {
-  margin-top: 22px;
-  padding: 10px 0 10px 14px;
-  background: transparent;
-  border: 0;
-  border-left: 2px solid var(--vermilion);
-  border-radius: 0;
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: rgba(61, 165, 153, 0.08);
+  border: 1px solid rgba(61, 165, 153, 0.24);
+  border-radius: 7px;
   font-size: 11.5px;
-  line-height: 1.6;
-  color: var(--ink-muted);
+  line-height: 1.55;
+  color: var(--ink-secondary);
 }
 
 .privacy-icon {
-  color: var(--vermilion);
+  color: #3da599;
 }
 
 .privacy-notice strong {
@@ -928,7 +931,11 @@ onBeforeUnmount(() => {
   font-weight: 600;
 }
 
+.action-bar {
+  margin-top: 14px;
+}
+
 .config-card .form-row .form-group:first-child {
-  min-width: 210px;
+  min-width: 190px;
 }
 </style>

@@ -7,6 +7,7 @@ import { api } from '@/api/client'
 import { useAuthStore } from '@/stores/auth'
 import { useMagnetic, useTilt } from '@/composables/useMotion'
 import FlutedGlassBg from '@/components/motion/FlutedGlassBg.vue'
+import OtpVerificationInput from '@/components/motion/OtpVerificationInput.vue'
 
 const router = useRouter()
 const auth = useAuthStore()
@@ -15,6 +16,7 @@ const mode = ref<'login' | 'register'>('login')
 const sessionExpired = ref(false)
 const loginError = ref('')
 const submitting = ref(false)
+const smsCodeError = ref(false)
 const sendingCode = ref(false)
 const captchaId = ref('')
 const captchaImage = ref('')
@@ -129,8 +131,10 @@ async function handleRegister() {
     toast.warning('手机号格式不正确')
     return
   }
-  if (!regForm.smsCode.trim()) {
-    toast.warning('请填写手机收到的短信验证码')
+  if (!regForm.smsCode.trim() || regForm.smsCode.trim().length < 6) {
+    smsCodeError.value = true
+    window.setTimeout(() => { smsCodeError.value = false }, 550)
+    toast.warning('请填写完整的 6 位短信验证码')
     return
   }
   submitting.value = true
@@ -301,7 +305,7 @@ onBeforeUnmount(() => {
 
           <div class="form-item">
             <label>短信验证码</label>
-            <el-input v-model="regForm.smsCode" maxlength="6" placeholder="手机收到的 6 位数字" />
+            <OtpVerificationInput v-model="regForm.smsCode" :error="smsCodeError" />
           </div>
 
           <div class="form-item">

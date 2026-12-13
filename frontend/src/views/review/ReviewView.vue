@@ -9,6 +9,9 @@ import { useSubjectStore } from '@/stores/subject'
 import MathText from '@/components/MathText.vue'
 import CitationDrawer from '@/components/CitationDrawer.vue'
 import InteractiveGradientCard from '@/components/motion/InteractiveGradientCard.vue'
+import CardSwapDeck from '@/components/motion/CardSwapDeck.vue'
+import TactilePushButton from '@/components/motion/TactilePushButton.vue'
+import TransferGlowOverlay from '@/components/motion/TransferGlowOverlay.vue'
 
 const router = useRouter()
 const subjectStore = useSubjectStore()
@@ -20,6 +23,19 @@ const ratingBusy = ref(false)
 const lastResultMsg = ref('')
 const streak = ref(0)
 const ratedCount = ref(0)
+const clearGlowOpen = ref(false)
+const swappingCard = ref(false)
+
+const nextItemTitle = computed(() => queue.value[1]?.kpName || '')
+
+function skipCardToBottom() {
+  if (queue.value.length <= 1) return
+  swappingCard.value = true
+  const [first, ...rest] = queue.value
+  queue.value = [...rest, first]
+  showAnswer.value = false
+  window.setTimeout(() => { swappingCard.value = false }, 280)
+}
 
 const citationOpen = ref(false)
 const activeChunk = ref<string | null>(null)
@@ -30,11 +46,11 @@ const progressPct = computed(() =>
   totalToday.value === 0 ? 100 : Math.round((completedCount.value / totalToday.value) * 100)
 )
 
-const ratingChoices: Array<{ score: 1 | 2 | 3 | 4; label: string; hint: string; cls: string }> = [
-  { score: 1, label: '1 · 忘记 (Again)', hint: '10 分钟后重现', cls: 'rate-again' },
-  { score: 2, label: '2 · 困难 (Hard)', hint: '较短间隔巩固', cls: 'rate-hard' },
-  { score: 3, label: '3 · 良好 (Good)', hint: '标准记忆曲线', cls: 'rate-good' },
-  { score: 4, label: '4 · 简单 (Easy)', hint: '拉长复习周期', cls: 'rate-easy' }
+const ratingChoices: Array<{ score: 1 | 2 | 3 | 4; label: string; hint: string; cls: string; tone: 'coral' | 'ochre' | 'blue' | 'teal' }> = [
+  { score: 1, label: '1 · 忘记 (Again)', hint: '10 分钟后重现', cls: 'rate-again', tone: 'coral' },
+  { score: 2, label: '2 · 困难 (Hard)', hint: '较短间隔巩固', cls: 'rate-hard', tone: 'ochre' },
+  { score: 3, label: '3 · 良好 (Good)', hint: '标准记忆曲线', cls: 'rate-good', tone: 'blue' },
+  { score: 4, label: '4 · 简单 (Easy)', hint: '拉长复习周期', cls: 'rate-easy', tone: 'teal' }
 ]
 
 async function loadQueue() {
@@ -66,6 +82,9 @@ async function submitRating(score: 1 | 2 | 3 | 4) {
         : `FSRS 已更新：稳定性 S = ${res.newStability}，下次复习安排在 ${res.nextIntervalDays} 天后（${res.nextDueAt}）`
     toast.success(lastResultMsg.value)
     queue.value = await api.getTodayReviews(subjectStore.activeSubject)
+    if (queue.value.length === 0) {
+      clearGlowOpen.value = true
+    }
     showAnswer.value = false
   } catch (err) {
     toast.error(err instanceof Error ? err.message : '提交自评失败')
@@ -139,10 +158,17 @@ onBeforeUnmount(() => {
       <span>{{ lastResultMsg }}</span>
     </div>
 
-    <!-- 复习卡片主体 -->
+    <!-- 复习卡片主体（E1: CardSwapDeck 叠放牌堆切换） -->
     <div v-if="currentItem" class="review-stage">
-      <InteractiveGradientCard>
-        <article class="flashcard">
+      <CardSwapDeck
+        :card-key="currentItem.id"
+        :remaining="queue.length"
+        :next-title="nextItemTitle"
+        :swapping="swappingCard"
+        @skip="skipCardToBottom"
+      >
+        <InteractiveGradientCard>
+          <article class="flashcard">
         <div class="card-meta">
           <div class="meta-left">
             <span v-if="currentItem.subjectName" class="pill-badge pill-badge--jade">{{ currentItem.subjectName }}</span>
@@ -194,23 +220,22 @@ onBeforeUnmount(() => {
           <div class="rating-section">
             <div class="rating-prompt">请诚实评估本次回忆的提取流畅度（FSRS 将据此重排下次复习日期）：</div>
             <div class="rating-grid">
-              <button
+              <TactilePushButton
                 v-for="opt in ratingChoices"
                 :key="opt.score"
-                type="button"
-                class="rate-btn"
-                :class="opt.cls"
+                :tone="opt.tone"
                 :disabled="ratingBusy"
                 @click="submitRating(opt.score)"
               >
                 <span class="rate-title">{{ opt.label }}</span>
                 <span class="rate-hint">{{ opt.hint }}</span>
-              </button>
+              </TactilePushButton>
             </div>
           </div>
         </div>
-        </article>
-      </InteractiveGradientCard>
+          </article>
+        </InteractiveGradientCard>
+      </CardSwapDeck>
     </div>
 
     <!-- 全部复习完成空态 -->
@@ -225,6 +250,13 @@ onBeforeUnmount(() => {
     </div>
 
     <CitationDrawer v-model="citationOpen" :chunk-code="activeChunk" />
+    <TransferGlowOverlay
+      :visible="clearGlowOpen"
+      step-one-text="正在写入今日 FSRS 记忆稳定性快照…"
+      step-two-text="今日待复习错题已全部清空"
+      detail="记忆曲线已按间隔模型自动排期，保持当前节奏！"
+      @done="clearGlowOpen = false"
+    />
   </div>
 </template>
 

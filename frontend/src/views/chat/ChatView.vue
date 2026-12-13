@@ -10,8 +10,10 @@ import AsciiSharks from '@/components/ascii-sharks/AsciiSharks.vue'
 import type { AsciiSharksOptions } from '@/components/ascii-sharks/AsciiSharksEngine'
 import BorderBeam from '@/components/motion/BorderBeam.vue'
 import ThinkingOrb from '@/components/motion/ThinkingOrb.vue'
+import ReasoningEffortSlider, { type EffortLevel } from '@/components/motion/ReasoningEffortSlider.vue'
+import ThinkingStepParticles from '@/components/motion/ThinkingStepParticles.vue'
+import VoiceGlowBar from '@/components/motion/VoiceGlowBar.vue'
 import CitationDrawer from '@/components/CitationDrawer.vue'
-import ThoughtLine from '@/components/design/ThoughtLine.vue'
 import type { ChatMode, ChatTurn, ServerChatMessage, ServerChatThread } from '@/types/domain'
 
 interface ChatThread {
@@ -32,6 +34,7 @@ const subjectStore = useSubjectStore()
 const threads = ref<ChatThread[]>([])
 const activeId = ref('')
 const mode = ref<ChatMode>('socratic')
+const effort = ref<EffortLevel>('socratic')
 const draft = ref('')
 const thinking = ref(false)
 
@@ -187,6 +190,7 @@ async function removeThread(id: string) {
 
 function setMode(next: ChatMode) {
   mode.value = next
+  effort.value = next === 'direct' ? 'deep' : 'socratic'
   const thread = activeThread.value
   if (thread) {
     thread.mode = next
@@ -195,6 +199,16 @@ function setMode(next: ChatMode) {
     }
   }
   persist()
+}
+
+function onEffortChange(next: EffortLevel) {
+  effort.value = next
+  setMode(next === 'deep' ? 'direct' : 'socratic')
+}
+
+function onVoiceTranscript(text: string) {
+  draft.value = draft.value ? `${draft.value} ${text}` : text
+  nextTick(() => inputRef.value?.focus())
 }
 
 function scrollToBottom() {
@@ -440,27 +454,16 @@ onMounted(async () => {
         </div>
 
         <div v-if="thinking" class="thought">
-          <ThoughtLine
-            label="正在检索知识包并组织回答…"
-            done-label="想好了"
-            :steps="['检索相关考点与原文', '比对你的错题记录', '组织讲解路径']"
+          <ThinkingStepParticles
             :working="thinking"
-            :font-size="12.5"
-            collapsible
+            :steps="['检索课标原文', '匹配先修链', '校验引用闭合', '组织苏格拉底引导', '生成完毕']"
           />
         </div>
 
         <div class="composer">
           <BorderBeam :duration="thinking ? 2.8 : 7.5" color-from="#38BDF8" color-to="#2DD4BF" :border-width="1.3" />
           <div class="composer-top">
-            <div class="mode-toggle">
-              <button type="button" :class="{ active: mode === 'socratic' }" @click="setMode('socratic')">
-                苏格拉底引导
-              </button>
-              <button type="button" :class="{ active: mode === 'direct' }" @click="setMode('direct')">
-                直接讲解
-              </button>
-            </div>
+            <ReasoningEffortSlider :model-value="effort" @update:model-value="onEffortChange" />
             <span class="composer-subject">{{ activeLabel }}</span>
           </div>
           <textarea
@@ -472,7 +475,10 @@ onMounted(async () => {
             @keydown="onKeyDown"
           ></textarea>
           <div class="composer-foot">
-            <span class="kbd-hint"><kbd>Enter</kbd> 发送 · <kbd>Shift</kbd>+<kbd>Enter</kbd> 换行</span>
+            <div class="composer-foot-left">
+              <VoiceGlowBar @transcript="onVoiceTranscript" />
+              <span class="kbd-hint"><kbd>Enter</kbd> 发送 · <kbd>Shift</kbd>+<kbd>Enter</kbd> 换行</span>
+            </div>
             <el-button type="primary" :loading="thinking" :disabled="!draft.trim()" @click="send">
               发送<ArrowUp :size="14" style="margin-left: 4px" />
             </el-button>
@@ -997,6 +1003,12 @@ onMounted(async () => {
   justify-content: space-between;
   gap: 12px;
   margin-top: 8px;
+}
+
+.composer-foot-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .kbd-hint {

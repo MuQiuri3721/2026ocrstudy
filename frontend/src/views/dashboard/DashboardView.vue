@@ -20,6 +20,7 @@ import BoardBarList, { type BoardBarItem } from '@/components/board/BoardBarList
 import KpiSparkline from '@/components/board/KpiSparkline.vue'
 import BorderBeam from '@/components/motion/BorderBeam.vue'
 import DotGridLoader from '@/components/motion/DotGridLoader.vue'
+import GlassTabs from '@/components/motion/GlassTabs.vue'
 import PrerequisiteGraph from '@/components/PrerequisiteGraph.vue'
 import GrowthAnalyticsSection from '@/components/GrowthAnalyticsSection.vue'
 const PracticeSheetDrawer = defineAsyncComponent(() => import('@/components/PracticeSheetDrawer.vue'))
@@ -770,20 +771,19 @@ onBeforeUnmount(() => {
       </div>
     </section>
 
-    <!-- 底部深度分析区：单面板 Tab 切换（收拢预测沙盘与成长热力图，告别冗长堆叠） -->
+    <!-- 底部深度分析区：单面板 GlassTabs 液态透镜切换 -->
     <section class="panel deep-panel">
       <div class="deep-head">
-        <div class="seg-tabs">
-          <button type="button" :class="{ active: deepTab === 'rings' }" @click="deepTab = 'rings'">
-            学情闭环活动圆环
-          </button>
-          <button type="button" :class="{ active: deepTab === 'prediction' }" @click="deepTab = 'prediction'">
-            可校准预测与先修沙盘
-          </button>
-          <button type="button" :class="{ active: deepTab === 'growth' }" @click="deepTab = 'growth'">
-            90 天学习热力图与多卷对比
-          </button>
-        </div>
+        <GlassTabs
+          :model-value="deepTab"
+          :options="[
+            { value: 'rings', label: '学情闭环活动圆环' },
+            { value: 'prediction', label: '可校准预测与先修沙盘' },
+            { value: 'growth', label: '90 天学习热力图与多卷对比' }
+          ]"
+          size="sm"
+          @update:model-value="(v) => (deepTab = v as typeof deepTab)"
+        />
         <div v-if="deepTab === 'prediction' && prediction" class="calib-inline num-tabular" :title="prediction.calibration.note">
           <span>校准误差 ECE</span>
           <strong>{{ prediction.calibration.samples ? pct(prediction.calibration.ece) : '—' }}</strong>

@@ -37,6 +37,9 @@ import MathText from '@/components/MathText.vue'
 import PrerequisiteGraph from '@/components/PrerequisiteGraph.vue'
 import CitationDrawer from '@/components/CitationDrawer.vue'
 import QuestionReviewDrawer from '@/components/QuestionReviewDrawer.vue'
+import GlassTabs from '@/components/motion/GlassTabs.vue'
+import NotesHighlighter from '@/components/motion/NotesHighlighter.vue'
+import TransferGlowOverlay from '@/components/motion/TransferGlowOverlay.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -52,6 +55,13 @@ const variants = ref<VariantQuestionItem[]>([])
 const filterMode = ref<'all' | 'wrong' | 'review'>('all')
 const selectedQuestionId = ref<number | null>(null)
 const activeTab = ref<'diagnosis' | 'graph' | 'variants' | 'socratic'>('diagnosis')
+const reanalyzeGlow = ref(false)
+const detailTabOptions = computed(() => [
+  { value: 'diagnosis', label: '双校验归因与溯源' },
+  { value: 'graph', label: '先修链根因图谱' },
+  { value: 'variants', label: '变式微测', badge: selectedVariants.value.length },
+  { value: 'socratic', label: '苏格拉底启发' }
+])
 const revealedVariants = ref<Record<number, boolean>>({})
 const variantAnswers = ref<Record<number, string>>({})
 const variantPracticeState = ref<Record<number, VariantPracticeResponse>>({})
@@ -260,6 +270,7 @@ async function handleReanalyze() {
   reanalyzing.value = true
   try {
     await api.reanalyzeTask(task.value.id)
+    reanalyzeGlow.value = true
     toast.success('已按校对后文本直投 queue:agent 重新归因（跳过 OCR，零额外识别费）')
     window.setTimeout(() => {
       loadAll()
@@ -557,53 +568,49 @@ onBeforeUnmount(() => {
             </span>
           </div>
 
-          <!-- 诊断三标签：归因溯源 / 先修图 / 变式巩固 -->
-          <div class="sub-tabs">
-            <button type="button" :class="{ active: activeTab === 'diagnosis' }" @click="activeTab = 'diagnosis'">
-              <ShieldCheck :size="14" />双校验归因与溯源
-            </button>
-            <button type="button" :class="{ active: activeTab === 'graph' }" @click="activeTab = 'graph'">
-              <GitBranch :size="14" />先修链根因图谱
-            </button>
-            <button type="button" :class="{ active: activeTab === 'variants' }" @click="activeTab = 'variants'">
-              <Sparkles :size="14" />变式微测 ({{ selectedVariants.length }})
-            </button>
-            <button type="button" :class="{ active: activeTab === 'socratic' }" @click="activeTab = 'socratic'">
-              <Lightbulb :size="14" />苏格拉底启发
-            </button>
+          <!-- 诊断四标签：GlassTabs 液态透镜切换 -->
+          <div class="sub-tabs-glass">
+            <GlassTabs
+              :model-value="activeTab"
+              :options="detailTabOptions"
+              size="sm"
+              @update:model-value="(v) => (activeTab = v as typeof activeTab)"
+            />
           </div>
 
-          <!-- Tab 1: 归因与引用角标 -->
+          <!-- Tab 1: 归因与引用角标（集成 9 色荧光笔划词标注） -->
           <div v-if="activeTab === 'diagnosis'" class="tab-panel">
             <template v-if="selectedAnalysis">
               <div class="diag-banner">
                 <span class="pill-badge pill-badge--vermilion">{{ selectedAnalysis.errorType }}</span>
                 <span class="sim-chip num-tabular">
-                  语义支撑下界 {{ selectedAnalysis.minSupportSim.toFixed(3) }} · 引用 100% 闭合
+                  语义支撑下界 {{ selectedAnalysis.minSupportSim.toFixed(3) }} · 引用 100% 闭合 · 划选文字可荧光标色
                 </span>
               </div>
-              <div class="advice-box">
-                <MathText :content="selectedAnalysis.diagnosticAdvice" block />
-              </div>
-              <div class="claims-list">
-                <div v-for="(c, idx) in selectedAnalysis.claims" :key="c.claimId" class="claim-item">
-                  <div class="claim-no num-tabular">0{{ idx + 1 }}</div>
-                  <div class="claim-content">
-                    <MathText :content="c.text" />
-                    <div class="claim-refs">
-                      <button
-                        v-for="code in c.chunkCodes"
-                        :key="code"
-                        type="button"
-                        class="cite-btn"
-                        @click="openCitation(code, c.supportSim)"
-                      >
-                        <BookOpen :size="12" />[{{ code }}] 查看课标原文 · sim {{ c.supportSim.toFixed(2) }}
-                      </button>
+              <NotesHighlighter :key="selectedQuestion.id">
+                <div class="advice-box">
+                  <MathText :content="selectedAnalysis.diagnosticAdvice" block />
+                </div>
+                <div class="claims-list">
+                  <div v-for="(c, idx) in selectedAnalysis.claims" :key="c.claimId" class="claim-item">
+                    <div class="claim-no num-tabular">0{{ idx + 1 }}</div>
+                    <div class="claim-content">
+                      <MathText :content="c.text" />
+                      <div class="claim-refs">
+                        <button
+                          v-for="code in c.chunkCodes"
+                          :key="code"
+                          type="button"
+                          class="cite-btn"
+                          @click="openCitation(code, c.supportSim)"
+                        >
+                          <BookOpen :size="12" />[{{ code }}] 查看课标原文 · sim {{ c.supportSim.toFixed(2) }}
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
+              </NotesHighlighter>
             </template>
             <div v-else class="correct-placeholder">
               本题作答正确，无需错题归因。点击其他标红错题可查看双校验溯源与先修根因链。
@@ -819,12 +826,59 @@ onBeforeUnmount(() => {
 
     <CitationDrawer v-model="citationOpen" :chunk-code="activeChunkCode" :support-sim="activeSupportSim" />
     <QuestionReviewDrawer v-model="reviewOpen" :question="selectedQuestion" @saved="onQuestionSaved" />
+    <TransferGlowOverlay
+      :visible="reanalyzeGlow"
+      step-one-text="正在按校对文本重算先修根因…"
+      step-two-text="双校验归因队列已投递"
+      detail="跳过重复 OCR，直接刷新引用闭合与掌握度快照"
+      @done="reanalyzeGlow = false"
+    />
   </div>
 </template>
 
 <style scoped>
 .task-header {
   align-items: flex-start;
+}
+
+.sub-tabs-glass {
+  margin: 12px 0 10px;
+}
+
+/* A2: Elastic Panel Resize splitter */
+.workbench-split :deep(.splitpanes__splitter) {
+  position: relative;
+  width: 12px !important;
+  margin: 0 2px;
+  background: transparent !important;
+  border: none !important;
+  cursor: col-resize;
+  transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.workbench-split :deep(.splitpanes__splitter)::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3px;
+  height: 44px;
+  border-radius: 99px;
+  transform: translate(-50%, -50%);
+  background: rgba(98, 134, 170, 0.45);
+  transition:
+    height 0.26s cubic-bezier(0.34, 1.56, 0.64, 1),
+    width 0.22s ease,
+    background-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.workbench-split :deep(.splitpanes__splitter:hover)::before,
+.workbench-split :deep(.splitpanes__splitter:active)::before {
+  width: 5px;
+  height: 82px;
+  background: linear-gradient(180deg, #4ba3e3, #3da599);
+  box-shadow: 0 0 14px rgba(75, 163, 227, 0.55);
 }
 
 .task-header__main {

@@ -17,6 +17,8 @@ import { CHART_INK, autoResize, initChart } from '@/utils/chart'
 import { api } from '@/api/client'
 import StudyHeatmapCard from '@/components/StudyHeatmapCard.vue'
 import InteractiveGradientCard from '@/components/motion/InteractiveGradientCard.vue'
+import GlassTabs from '@/components/motion/GlassTabs.vue'
+import AvatarStatusPicker from '@/components/motion/AvatarStatusPicker.vue'
 import { useSubjectStore } from '@/stores/subject'
 import type { LearnerProfileOverview } from '@/types/domain'
 
@@ -166,6 +168,7 @@ onBeforeUnmount(() => {
               <div class="hero-title-line">
                 <h2 class="archetype-title">{{ profile.archetype.title }}</h2>
                 <span class="archetype-pill"><Brain :size="11" />元认知原型</span>
+                <AvatarStatusPicker />
                 <span v-if="profile.insight?.model" class="model-tag">{{ profile.insight.model }}</span>
               </div>
               <p class="archetype-tagline">{{ profile.archetype.tagline }}</p>
@@ -219,17 +222,16 @@ onBeforeUnmount(() => {
 
         <div class="panel">
           <div class="panel-head">
-            <div class="seg-tabs">
-              <button type="button" :class="{ active: rightTab === 'targets' }" @click="rightTab = 'targets'">
-                高杠杆靶点 ({{ leverageCount }})
-              </button>
-              <button type="button" :class="{ active: rightTab === 'dna' }" @click="rightTab = 'dna'">
-                错因基因 DNA
-              </button>
-              <button type="button" :class="{ active: rightTab === 'insights' }" @click="rightTab = 'insights'">
-                AI 导师证据评语
-              </button>
-            </div>
+            <GlassTabs
+              :model-value="rightTab"
+              :options="[
+                { value: 'targets', label: '高杠杆靶点', badge: leverageCount },
+                { value: 'dna', label: '错因基因 DNA' },
+                { value: 'insights', label: 'AI 导师证据评语' }
+              ]"
+              size="sm"
+              @update:model-value="(v) => (rightTab = v as typeof rightTab)"
+            />
             <button type="button" class="link-btn" @click="quizOpen = true">
               <PlayCircle :size="12" />靶向特训
             </button>
@@ -301,22 +303,18 @@ onBeforeUnmount(() => {
       <!-- 3. 底部统一 3 页签面板：7 日处方 / 90 天热力图 / 跨学科矩阵 -->
       <section class="panel bottom-panel">
         <div class="panel-head bottom-head">
-          <div class="seg-tabs">
-            <button type="button" :class="{ active: bottomTab === 'plan' }" @click="bottomTab = 'plan'">
-              7 日攻坚处方 ({{ completedCount }}/7)
-            </button>
-            <button type="button" :class="{ active: bottomTab === 'heatmap' }" @click="bottomTab = 'heatmap'">
-              近 90 天学习活跃度
-            </button>
-            <button
-              v-if="profile.subjectMatrix?.length"
-              type="button"
-              :class="{ active: bottomTab === 'matrix' }"
-              @click="bottomTab = 'matrix'"
-            >
-              跨学科能力矩阵 ({{ profile.subjectMatrix.length }})
-            </button>
-          </div>
+          <GlassTabs
+            :model-value="bottomTab"
+            :options="[
+              { value: 'plan', label: '7 日攻坚处方', badge: `${completedCount}/7` },
+              { value: 'heatmap', label: '近 90 天学习活跃度' },
+              ...(profile.subjectMatrix?.length
+                ? [{ value: 'matrix', label: '跨学科能力矩阵', badge: profile.subjectMatrix.length }]
+                : [])
+            ]"
+            size="sm"
+            @update:model-value="(v) => (bottomTab = v as typeof bottomTab)"
+          />
           <span v-if="bottomTab === 'plan'" class="plan-badge num-tabular">
             已完成 {{ completedCount }} / 7 天 · 连续 {{ streakDays }} 天
           </span>

@@ -8,6 +8,7 @@ import { api } from '@/api/client'
 import type { ParseTaskItem, TaskStatus } from '@/types/domain'
 import { triggerMarkdownDownload } from '@/utils/markdownExport'
 import ExamComparisonCard from '@/components/ExamComparisonCard.vue'
+import StackedMetadataTags, { type MetadataTagItem } from '@/components/motion/StackedMetadataTags.vue'
 import { useSubjectStore } from '@/stores/subject'
 
 const router = useRouter()
@@ -31,6 +32,19 @@ function statusMeta(st: TaskStatus): { label: string; cls: string } {
   if (st === 'PARTIAL') return { label: '部分完成', cls: 'pill-badge--amber' }
   if (st === 'FAILED') return { label: '失败', cls: 'pill-badge--vermilion' }
   return { label: st, cls: 'pill-badge--indigo' }
+}
+
+function rowTags(t: ParseTaskItem): MetadataTagItem[] {
+  const list: MetadataTagItem[] = [
+    { label: t.subjectName || subjectStore.getSubjectName(t.subject), tone: 'blue' },
+    { label: `P${t.pageRange}`, tone: 'muted' }
+  ]
+  if (t.wrongCount != null && t.wrongCount > 0) {
+    list.push({ label: `${t.wrongCount} 错题`, tone: 'coral' })
+  } else if (t.questionCount != null) {
+    list.push({ label: `${t.questionCount} 题`, tone: 'teal' })
+  }
+  return list
 }
 
 async function loadTasks() {
@@ -114,9 +128,7 @@ onMounted(loadTasks)
           <div class="col-info">
             <div class="file-title">
               <span class="file-title__name" :title="t.fileName">{{ t.fileName }}</span>
-              <span class="pill-badge pill-badge--indigo" style="font-size: 10.5px">
-                {{ t.subjectName || subjectStore.getSubjectName(t.subject) }}
-              </span>
+              <StackedMetadataTags :tags="rowTags(t)" />
             </div>
             <div class="file-sub">{{ t.taskNo }} · {{ t.createdAt }}</div>
             <div v-if="t.errorMsg" class="err-hint">{{ t.errorMsg }}</div>

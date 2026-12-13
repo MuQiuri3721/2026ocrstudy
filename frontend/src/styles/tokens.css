@@ -88,3 +88,19 @@
   --el-font-family: var(--font-sans);
   --el-box-shadow-light: var(--shadow-float);
 }
+
+/* ===== 兼容层：功能版沿用的语义别名（合并时旧 token 表被替换，这里补齐映射） ===== */
+:root {
+  --text-primary: var(--ink-primary);
+  --text-secondary: var(--ink-secondary);
+  --text-tertiary: var(--ink-muted);
+  --text-quaternary: var(--ink-subtle);
+  --surface: var(--bg-surface);
+  --surface-raised: var(--bg-surface);
+  --surface-sunken: var(--bg-surface-muted);
+  --border: var(--border-hairline);
+  --accent: var(--jade);
+  --accent-soft: var(--jade-soft);
+  --accent-border: var(--jade-border);
+  --accent-wash: #f2f6f0;
+}

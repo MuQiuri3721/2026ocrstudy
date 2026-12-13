@@ -2774,4 +2774,124 @@ const deckSlides = computed(() => [
 .whatif-panel { border-left: none; padding-left: 0; border-top: 1px solid var(--border-hairline); padding-top: 16px; }
 }
 
+
+/* 预测卡 · 夜色适配（这段样式来自功能版浅色稿，在深色看板上要整块转暗） */
+.prediction-card {
+  background: transparent;
+  border-top: 1px solid rgba(243, 239, 230, 0.14);
+  padding: 22px 0 4px;
+}
+
+.prediction-card .box-title {
+  color: #f3efe6;
+}
+
+.prediction-card .box-sub {
+  color: rgba(243, 239, 230, 0.5);
+}
+
+.calib-chip {
+  background: #f3efe6;
+  border: none;
+  border-radius: 999px;
+  padding: 6px 13px;
+}
+
+.calib-label {
+  color: rgba(23, 24, 26, 0.55);
+}
+
+.calib-ece {
+  color: #17181a;
+}
+
+.calib-samples {
+  color: rgba(23, 24, 26, 0.45);
+}
+
+.prediction-list li {
+  background: rgba(243, 239, 230, 0.04);
+  border: 1px solid rgba(243, 239, 230, 0.09);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.prediction-list li:hover {
+  background: rgba(243, 239, 230, 0.08);
+}
+
+.prediction-list li.active {
+  background: rgba(232, 67, 59, 0.12);
+  border-color: rgba(232, 67, 59, 0.45);
+}
+
+.pred-name {
+  color: #f3efe6;
+}
+
+.pred-level {
+  color: rgba(243, 239, 230, 0.5);
+}
+
+.interval-track {
+  background: rgba(243, 239, 230, 0.14);
+}
+
+.interval-range {
+  background: rgba(232, 67, 59, 0.6);
+}
+
+.interval-dot {
+  background: #f3efe6;
+}
+
+.pred-meta {
+  color: rgba(243, 239, 230, 0.52);
+}
+
+.whatif-panel {
+  border-left-color: rgba(243, 239, 230, 0.12);
+}
+
+.whatif-title {
+  color: #f3efe6;
+}
+
+.whatif-gain,
+.whatif-contrib {
+  color: #6ee7b7;
+}
+
+.whatif-now,
+.whatif-arrow {
+  color: rgba(243, 239, 230, 0.45);
+}
+
+.whatif-after {
+  color: #f3efe6;
+}
+
+.whatif-note,
+.whatif-assumption,
+.whatif-empty-tip,
+.whatif-placeholder,
+.whatif-placeholder-sub {
+  color: rgba(243, 239, 230, 0.5);
+}
+
+.prediction-card :deep(.el-table) {
+  --el-table-bg-color: transparent;
+  --el-table-tr-bg-color: transparent;
+  --el-table-header-bg-color: transparent;
+  --el-table-text-color: rgba(243, 239, 230, 0.88);
+  --el-table-header-text-color: rgba(243, 239, 230, 0.48);
+  --el-table-border-color: rgba(243, 239, 230, 0.1);
+  --el-table-row-hover-bg-color: rgba(243, 239, 230, 0.05);
+  background: transparent;
+}
+
+.prediction-card :deep(.el-table__inner-wrapper::before) {
+  display: none;
+}
+
 </style>

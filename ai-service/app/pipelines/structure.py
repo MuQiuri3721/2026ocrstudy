@@ -73,7 +73,10 @@ def _split_cluster_by_question(cluster: list[TextLine], gap_ratio: float = MIN_Q
     if len(cluster) <= 1:
         return [cluster]
     pieces: list[list[TextLine]] = [[cluster[0]]]
-    last_num = question_number(cluster[0].text)
+    last_num = next(
+        (question_number(line.text) for line in cluster if question_number(line.text) is not None),
+        None,
+    )
     last_bottom = cluster[0].y2
     for line in cluster[1:]:
         current_num = question_number(line.text)
@@ -89,14 +92,52 @@ def _split_cluster_by_question(cluster: list[TextLine], gap_ratio: float = MIN_Q
 
 
 def detect_columns(lines: list[TextLine], page_width: float) -> list[tuple[float, float]]:
-    """用 X 轴投影判断单栏/双栏，返回栏位区间。"""
+    """按 X 投影找真正的栏间空白（gutter），找不到就按单栏处理。
+
+    旧实现只看左右边缘是否各自有 25% 的行，选项 A/B/C/D 横向铺满 + 页边手写
+    时会被误判成双栏，整页题号都切不出来。现在要求：中间存在一条真正没有字
+    覆盖的竖向空白，且两侧行数都够，才算双栏。
+    """
     if not lines or page_width <= 0:
         return [(0.0, page_width)]
-    left = [l for l in lines if l.center_x < page_width * COLUMN_EDGE_RATIO]
-    right = [l for l in lines if l.center_x > page_width * (1 - COLUMN_EDGE_RATIO)]
-    threshold = max(COLUMN_MIN_LINES, int(len(lines) * 0.25))
-    if len(left) >= threshold and len(right) >= threshold:
-        return [(0.0, page_width / 2), (page_width / 2, page_width)]
+
+    bins = 200
+    cover = [0] * bins
+    for line in lines:
+        start = max(0, int(line.x1 / page_width * bins))
+        end = min(bins - 1, int(line.x2 / page_width * bins))
+        for index in range(start, end + 1):
+            cover[index] += 1
+
+    empty_threshold = max(1, int(len(lines) * 0.02))
+    min_side = max(3, int(len(lines) * 0.15))
+
+    best: tuple[int, float] | None = None
+    index = 0
+    while index < bins:
+        if cover[index] > empty_threshold:
+            index += 1
+            continue
+        end = index
+        while end < bins and cover[end] <= empty_threshold:
+            end += 1
+        gap_left = index / bins * page_width
+        gap_right = end / bins * page_width
+        gap_width_ratio = (gap_right - gap_left) / page_width
+        gap_center_ratio = ((gap_left + gap_right) / 2) / page_width
+        if 0.02 <= gap_width_ratio <= 0.18 and 0.25 <= gap_center_ratio <= 0.75:
+            middle = (gap_left + gap_right) / 2
+            left = [line for line in lines if line.center_x < middle]
+            right = [line for line in lines if line.center_x >= middle]
+            if len(left) >= min_side and len(right) >= min_side:
+                score = min(len(left), len(right))
+                if best is None or score > best[0]:
+                    best = (score, middle)
+        index = end
+
+    if best is not None:
+        middle = best[1]
+        return [(0.0, middle), (middle, page_width)]
     return [(0.0, page_width)]
 
 
@@ -241,7 +282,16 @@ def group_into_questions(lines: list[TextLine], page_width: float) -> list[dict]
 
         coarse_clusters = _cluster_by_gap(column_lines)
         for cluster in coarse_clusters:
-            cluster_top_q = question_number(cluster[0].text)
+            # 页边手写的 A/B/C/D 常常排在本簇第一行，不能只看 cluster[0]
+            numbered_index = next(
+                (i for i, line in enumerate(cluster) if question_number(line.text) is not None),
+                None,
+            )
+            cluster_top_q = (
+                question_number(cluster[numbered_index].text)
+                if numbered_index is not None
+                else None
+            )
 
             # 页码标题关键字过滤：跳过学年/学期/检测等纯标题行
             if cluster_top_q is None and any(kw in cluster[0].text for kw in _HEADER_TITLE_KEYWORDS):
@@ -253,6 +303,9 @@ def group_into_questions(lines: list[TextLine], page_width: float) -> list[dict]
                     preamble.extend(cluster)
                     continue
                 else:
+                    if numbered_index:
+                        preamble.extend(cluster[:numbered_index])
+                        cluster = cluster[numbered_index:]
                     seen_any_question = True
 
             # coarse cluster 判据：

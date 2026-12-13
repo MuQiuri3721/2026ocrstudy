@@ -22,6 +22,7 @@ import { initChart } from '@/utils/chart'
 import { api } from '@/api/client'
 import { useSubjectStore } from '@/stores/subject'
 import { triggerBlobDownload } from '@/utils/obsidianVault'
+import SailingToc from '@/components/motion/SailingToc.vue'
 import { inlineToText, parseMarkdown, pickFrontmatter, type InlineSeg } from '@/utils/markdownBlocks'
 import { renderLatex } from '@/utils/mathRender'
 import MarkdownInline from '@/components/MarkdownInline.vue'
@@ -65,12 +66,19 @@ let graphChart: EChartsType | null = null
 let resizeObserver: ResizeObserver | null = null
 
 const GRAPH_CATEGORIES = [
-  { key: 'moc', name: '00-MOC 总图', color: '#18181B' },
-  { key: 'exam', name: '01-试卷归档', color: '#2C2C2F' },
-  { key: 'mistake', name: '02-错题原子卡', color: '#B42318' },
-  { key: 'kp', name: '03-知识点星图', color: '#067647' },
-  { key: 'profile', name: '04-个人画像', color: '#B54708' }
+  { key: 'moc', name: '00-MOC 总图', color: '#38BDF8' },
+  { key: 'exam', name: '01-试卷归档', color: '#B25BF5' },
+  { key: 'mistake', name: '02-错题原子卡', color: '#F43F5E' },
+  { key: 'kp', name: '03-知识点星图', color: '#2DD4BF' },
+  { key: 'profile', name: '04-个人画像', color: '#F5B731' }
 ]
+
+const activeAnchor = ref('')
+
+function onTocSelect(anchor: string) {
+  activeAnchor.value = anchor
+  scrollToAnchor(anchor)
+}
 
 const activeFile = computed<ObsidianVaultFile | null>(() => {
   if (!vault.value?.files.length) return null
@@ -416,15 +424,15 @@ function renderGraph() {
       value: deg,
       symbolSize: Math.min(30, 9 + deg * 2.2),
       // 只在枢纽节点常显标签，其余靠悬停，避免标签糊成一团
-      label: { show: deg >= 3 },
-      itemStyle: { color: cfg.color, borderColor: '#FFFFFF', borderWidth: 1.5 }
+      label: { show: deg >= 3, color: '#D4E4F4' },
+      itemStyle: { color: cfg.color, borderColor: '#141E2B', borderWidth: 1.5 }
     }
   })
   const links = vaultGraph.value.edges.map((e) => ({
     source: e.source,
     target: e.target,
     lineStyle: {
-      color: e.relation === 'prerequisite' ? '#2C2C2F' : '#A3A29C',
+      color: e.relation === 'prerequisite' ? '#38BDF8' : '#4E6B8A',
       width: e.relation === 'prerequisite' ? 1.8 : 1,
       curveness: 0.12
     }
@@ -434,9 +442,10 @@ function renderGraph() {
     {
       animationDuration: 420,
       tooltip: {
-        backgroundColor: '#18181B',
-        borderWidth: 0,
-        textStyle: { color: '#FAFAFA', fontSize: 12 },
+        backgroundColor: 'rgba(18, 29, 43, 0.96)',
+        borderColor: '#314863',
+        borderWidth: 1,
+        textStyle: { color: '#EAF3FC', fontSize: 12 },
         formatter: (p: { dataType: string; name?: string; data?: { path?: string } }) =>
           p.dataType === 'node' ? `<strong>${p.name}</strong><br/>${p.data?.path || ''}（点击打开）` : ''
       },
@@ -450,7 +459,7 @@ function renderGraph() {
           zoom: 1.02,
           center: ['50%', '50%'],
           categories: catOrder.map((c) => ({ name: c.name, itemStyle: { color: c.color } })),
-          label: { position: 'bottom', fontSize: 10, color: '#4A4A4C', distance: 3 },
+          label: { position: 'bottom', fontSize: 10.5, color: '#C8DAEC', distance: 4 },
           labelLayout: { hideOverlap: true },
           emphasis: {
             focus: 'adjacency',
@@ -801,17 +810,11 @@ onBeforeUnmount(() => {
             </article>
 
             <aside v-if="displayOutline.length" class="preview-toc">
-              <div class="toc-label">本页目录</div>
-              <button
-                v-for="o in displayOutline"
-                :key="o.anchor"
-                type="button"
-                class="toc-item"
-                :class="`toc-item--h${o.level}`"
-                @click="scrollToAnchor(o.anchor)"
-              >
-                {{ o.text }}
-              </button>
+              <SailingToc
+                :items="displayOutline.map((o) => ({ id: o.anchor, text: o.text, level: o.level }))"
+                :active-id="activeAnchor || displayOutline[0]?.anchor || ''"
+                @select="onTocSelect"
+              />
             </aside>
           </div>
 
@@ -1404,15 +1407,15 @@ onBeforeUnmount(() => {
 }
 
 .note-action--primary {
-  border-color: var(--ink-primary);
-  background: var(--ink-primary);
-  color: var(--ink-inverse);
+  border-color: var(--brand-indigo);
+  background: var(--brand-indigo);
+  color: #ffffff;
 }
 
 .note-action--primary:hover {
-  border-color: #2c2c2f;
-  background: #2c2c2f;
-  color: var(--ink-inverse);
+  border-color: var(--brand-indigo-hover);
+  background: var(--brand-indigo-hover);
+  color: #ffffff;
 }
 
 .note-action:disabled {
@@ -1572,9 +1575,9 @@ onBeforeUnmount(() => {
 
 .md-p {
   margin: 0 0 11px;
-  font-size: 14px;
-  line-height: 2;
-  color: #33322f;
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: var(--ink-secondary);
   white-space: pre-line;
   word-break: break-word;
 }
@@ -1585,9 +1588,9 @@ onBeforeUnmount(() => {
 }
 
 .md-list li {
-  font-size: 14px;
-  line-height: 1.95;
-  color: #33322f;
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: var(--ink-secondary);
   margin-bottom: 4px;
 }
 

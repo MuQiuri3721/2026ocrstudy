@@ -131,10 +131,10 @@ function linkKind(value: string): string {
   padding: 1px 5px;
   border: 1px solid var(--border-hairline);
   border-radius: 5px;
-  background: #f7f6f2;
+  background: #131d2a;
   font-family: var(--font-mono);
   font-size: 0.86em;
-  color: #3f3e3a;
+  color: #7cd4fd;
 }
 
 .md-math {

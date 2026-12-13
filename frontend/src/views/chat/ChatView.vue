@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { toast } from 'vue-sonner'
-import { ArrowUp, MessageSquarePlus, Trash2 } from 'lucide-vue-next'
+import { ArrowUp, History, MessageSquarePlus, PanelLeftClose, Trash2, Waves } from 'lucide-vue-next'
 import { api } from '@/api/client'
 import { useAuthStore } from '@/stores/auth'
 import { useSubjectStore } from '@/stores/subject'
 import MathText from '@/components/MathText.vue'
-import AsciiWave from '@/components/AsciiWave.vue'
+import AsciiSharks from '@/components/ascii-sharks/AsciiSharks.vue'
+import type { AsciiSharksOptions } from '@/components/ascii-sharks/AsciiSharksEngine'
+import BorderBeam from '@/components/motion/BorderBeam.vue'
+import ThinkingOrb from '@/components/motion/ThinkingOrb.vue'
 import CitationDrawer from '@/components/CitationDrawer.vue'
 import ThoughtLine from '@/components/design/ThoughtLine.vue'
 import type { ChatMode, ChatTurn, ServerChatMessage, ServerChatThread } from '@/types/domain'
@@ -40,6 +43,16 @@ const activeChunk = ref<string | null>(null)
 
 const activeThread = computed(() => threads.value.find((t) => t.id === activeId.value) || null)
 const activeLabel = computed(() => subjectStore.activeLabel)
+const hasMessages = computed(() => Boolean(activeThread.value && activeThread.value.messages.length))
+const railOpen = ref(false)
+const sharksPaused = ref(false)
+const sharksOptions = computed<AsciiSharksOptions>(() => ({
+  theme: 'dark',
+  showComposer: false,
+  paused: sharksPaused.value,
+  speed: thinking.value ? 1.45 : 0.9,
+  fishCount: 28
+}))
 
 const starters = [
   '帮我拆解「带电粒子在匀强磁场中的圆周运动」这类题',
@@ -303,6 +316,11 @@ onMounted(async () => {
 
 <template>
   <div class="chat-page">
+    <div class="sharks-backdrop" :class="{ 'sharks-backdrop--ambient': hasMessages }" aria-hidden="true">
+      <AsciiSharks :options="sharksOptions" class="sharks-canvas" />
+      <div class="sharks-vignette" />
+    </div>
+
     <header class="chat-head">
       <div>
         <div class="page-header__eyebrow">学科对话 · {{ activeLabel }}</div>
@@ -310,15 +328,26 @@ onMounted(async () => {
       </div>
       <div class="chat-head__right">
         <span class="mode-tip">苏格拉底模式只推进下一步，不直接给答案</span>
-        <el-button @click="newThread">
-          <MessageSquarePlus :size="14" style="margin-right: 5px" />新对话
+        <el-button size="small" @click="railOpen = !railOpen">
+          <History :size="13" style="margin-right: 5px" />历史对话 ({{ threads.length }})
+        </el-button>
+        <el-button size="small" @click="sharksPaused = !sharksPaused">
+          <Waves :size="13" style="margin-right: 5px" />{{ sharksPaused ? '恢复深海动效' : '深海动效：开' }}
+        </el-button>
+        <el-button size="small" @click="newThread">
+          <MessageSquarePlus :size="13" style="margin-right: 5px" />新对话
         </el-button>
       </div>
     </header>
 
-    <div class="chat-shell">
-      <aside class="thread-rail">
-        <div class="rail-label">最近对话</div>
+    <div class="chat-shell" :class="{ 'chat-shell--rail-open': railOpen }">
+      <aside v-show="railOpen" class="thread-rail">
+        <div class="rail-head">
+          <span class="rail-label">最近对话</span>
+          <button type="button" class="rail-close-btn" title="收起历史对话" @click="railOpen = false">
+            <PanelLeftClose :size="14" />
+          </button>
+        </div>
         <div class="rail-list">
           <button
             v-for="t in threads"
@@ -343,21 +372,29 @@ onMounted(async () => {
 
       <section class="chat-main">
         <div ref="scrollRef" class="chat-scroll">
-          <div v-if="!activeThread || !activeThread.messages.length" class="chat-empty">
-            <AsciiWave />
-            <h2 class="empty-title">把不会的题直接丢进来</h2>
-            <p class="empty-sub">
-              默认「苏格拉底引导」：先问你一个关键问题，逼你自己迈出第一步；想要完整思路就切「直接讲解」。
-            </p>
-            <div class="starter-list">
-              <button v-for="s in starters" :key="s" type="button" class="starter" @click="useStarter(s)">
-                {{ s }}
-              </button>
+          <div v-if="!hasMessages" class="chat-empty">
+            <div class="empty-card">
+              <BorderBeam :duration="8" color-from="#38BDF8" color-to="#2DD4BF" :border-width="1.4" />
+              <div class="empty-card-head">
+                <ThinkingOrb :size="52" :speed="0.95" />
+                <div>
+                  <div class="empty-badge"><i class="live-pulse" />深海思维伴学引擎就绪</div>
+                  <h2 class="empty-title">把不会的题直接丢进来</h2>
+                </div>
+              </div>
+              <p class="empty-sub">
+                默认「苏格拉底引导」：先问你一个关键问题，逼你自己迈出第一步；想要完整思路就切「直接讲解」。
+              </p>
+              <div class="starter-list">
+                <button v-for="s in starters" :key="s" type="button" class="starter" @click="useStarter(s)">
+                  {{ s }}
+                </button>
+              </div>
             </div>
           </div>
 
           <template v-else>
-            <div v-for="(m, i) in activeThread.messages" :key="i" class="msg" :class="`msg--${m.role}`">
+            <div v-for="(m, i) in activeThread?.messages || []" :key="i" class="msg" :class="`msg--${m.role}`">
               <div class="msg-head">
                 <span class="msg-role">{{ m.role === 'user' ? '我' : 'AI 导师' }}</span>
                 <span v-if="m.role === 'assistant' && m.mode" class="msg-mode">
@@ -394,7 +431,10 @@ onMounted(async () => {
                 <span class="msg-role">AI 导师</span>
                 <span class="msg-mode">正在检索学科卡片</span>
               </div>
-              <AsciiWave compact />
+              <div class="thinking-orb-row">
+                <ThinkingOrb :size="48" :speed="1.8" />
+                <span class="thinking-orb-tip">180 粒子思维星环推理中 · 检索课标原文与先修链…</span>
+              </div>
             </div>
           </template>
         </div>
@@ -411,6 +451,7 @@ onMounted(async () => {
         </div>
 
         <div class="composer">
+          <BorderBeam :duration="thinking ? 2.8 : 7.5" color-from="#38BDF8" color-to="#2DD4BF" :border-width="1.3" />
           <div class="composer-top">
             <div class="mode-toggle">
               <button type="button" :class="{ active: mode === 'socratic' }" @click="setMode('socratic')">
@@ -446,52 +487,92 @@ onMounted(async () => {
 
 <style scoped>
 .chat-page {
+  position: relative;
   display: flex;
   flex-direction: column;
+  width: 100%;
   height: 100vh;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 30px 34px 22px;
+  padding: 16px 20px 16px;
+  overflow: hidden;
 }
 
 .chat-head {
+  position: relative;
+  z-index: 1;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
   flex-wrap: wrap;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--border-hairline);
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  background: rgba(14, 23, 34, 0.58);
+  backdrop-filter: blur(10px);
 }
 
 .chat-head__right {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .mode-tip {
   font-size: 11.5px;
-  color: var(--ink-subtle);
+  color: var(--ink-muted);
 }
 
 .chat-shell {
+  position: relative;
+  z-index: 1;
   display: grid;
-  grid-template-columns: 218px minmax(0, 1fr);
-  gap: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
   flex: 1;
   min-height: 0;
-  margin-top: 16px;
+  margin-top: 12px;
 }
 
-/* 左侧会话栏 */
+.chat-shell--rail-open {
+  grid-template-columns: 224px minmax(0, 1fr);
+}
+
+/* 左侧会话栏：默认收起，展开时以半透明磨砂玻璃浮在深海鲨鱼之上 */
 .thread-rail {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding-right: 16px;
-  border-right: 1px solid var(--border-hairline);
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 189, 248, 0.15);
+  background: rgba(14, 23, 34, 0.58);
+  backdrop-filter: blur(10px);
   min-height: 0;
+}
+
+.rail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.rail-close-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.rail-close-btn:hover {
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--ink-primary);
 }
 
 .rail-label {
@@ -514,24 +595,25 @@ onMounted(async () => {
   gap: 6px;
   width: 100%;
   padding: 8px 10px;
-  border: none;
-  border-radius: 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
   background: transparent;
   color: var(--ink-secondary);
   font-family: var(--font-sans);
   text-align: left;
   cursor: pointer;
-  transition: background-color 0.14s ease, color 0.14s ease;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
 }
 
 .thread-item:hover {
-  background: var(--bg-surface-muted);
+  background: rgba(56, 189, 248, 0.1);
   color: var(--ink-primary);
 }
 
 .thread-item.active {
-  background: var(--ink-primary);
-  color: var(--ink-inverse);
+  background: rgba(47, 148, 234, 0.24);
+  border-color: rgba(56, 189, 248, 0.44);
+  color: #ffffff;
 }
 
 .thread-title {
@@ -582,12 +664,53 @@ onMounted(async () => {
   color: var(--ink-subtle);
 }
 
-/* 主对话区 */
+/* 主对话区：无缝透出整屏深海鲨鱼 */
 .chat-main {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-height: 0;
-  padding-left: 22px;
+  padding: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.sharks-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.85;
+  transition: opacity 0.55s ease;
+  overflow: hidden;
+}
+
+.sharks-backdrop--ambient {
+  opacity: 0.24;
+}
+
+.sharks-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.sharks-canvas :deep(> *) {
+  width: 100%;
+  height: 100%;
+}
+
+.sharks-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 85% 75% at 50% 42%, transparent 32%, rgba(14, 23, 34, 0.82) 100%);
+  pointer-events: none;
+}
+
+.chat-scroll,
+.thought,
+.composer {
+  position: relative;
+  z-index: 1;
 }
 
 .chat-scroll {
@@ -600,16 +723,71 @@ onMounted(async () => {
 .chat-empty {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 34px 0 10px;
-  max-width: 560px;
+  justify-content: flex-end;
+  min-height: 100%;
+  padding: 20px 0 12px;
+}
+
+.empty-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 540px;
+  padding: 18px 20px;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 189, 248, 0.26);
+  background: rgba(17, 27, 40, 0.78);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 32px rgba(4, 10, 20, 0.42);
+}
+
+.empty-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.thinking-orb-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+}
+
+.thinking-orb-tip {
+  font-size: 12.5px;
+  color: #7cd4fd;
+}
+
+.empty-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  align-self: flex-start;
+  padding: 2px 9px;
+  border-radius: 4px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  font-size: 11px;
+  font-weight: 600;
+  color: #7cd4fd;
+}
+
+.live-pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.85);
 }
 
 .empty-title {
-  margin: 6px 0 0;
-  font-family: var(--font-serif);
-  font-size: 20px;
-  font-weight: 600;
+  margin: 2px 0 0;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 700;
   color: var(--ink-primary);
 }
 
@@ -686,17 +864,17 @@ onMounted(async () => {
   font-size: 10px;
   padding: 1px 7px;
   border-radius: 999px;
-  background: var(--accent-wash, #eef3f9);
-  color: var(--ink-muted, #4b5b70);
-  border: 1px solid rgba(29, 59, 99, 0.18);
+  background: rgba(47, 148, 234, 0.16);
+  color: #7cd4fd;
+  border: 1px solid rgba(56, 189, 248, 0.34);
   letter-spacing: 0.02em;
 }
 
 .msg-body {
   max-width: 780px;
-  font-size: 14px;
-  line-height: 1.9;
-  color: #33322f;
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: var(--ink-primary);
   white-space: pre-line;
 }
 
@@ -745,9 +923,14 @@ onMounted(async () => {
 
 /* 输入区 */
 .composer {
+  position: relative;
+  overflow: hidden;
   margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1.5px solid var(--ink-primary);
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-hairline);
+  background: rgba(18, 29, 43, 0.88);
+  backdrop-filter: blur(8px);
 }
 
 .composer-top {
@@ -779,8 +962,9 @@ onMounted(async () => {
 }
 
 .mode-toggle button.active {
-  background: var(--ink-primary);
-  color: var(--ink-inverse);
+  background: rgba(47, 148, 234, 0.28);
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.45);
 }
 
 .composer-subject {

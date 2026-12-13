@@ -305,7 +305,7 @@ function adjustZoom(delta: number) {
 .stage-viewport {
   flex: 1;
   overflow: auto;
-  background: #ECEEF2;
+  background: #131d2a;
   padding: 16px;
   min-height: 360px;
 }

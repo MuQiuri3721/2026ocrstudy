@@ -1057,7 +1057,7 @@ onBeforeUnmount(() => {
 .student-answer {
   margin-top: 12px;
   padding: 10px 14px;
-  background: #F5F7FA;
+  background: var(--bg-surface-muted);
   border-left: 3px solid var(--brand-indigo);
   border-radius: 0 8px 8px 0;
   font-size: 13.5px;
@@ -1140,8 +1140,8 @@ onBeforeUnmount(() => {
 .advice-box {
   padding: 12px 14px;
   border-radius: var(--radius-md);
-  background: #FCF9F2;
-  border: 1px solid #EBE2CE;
+  background: rgba(245, 183, 49, 0.1);
+  border: 1px solid rgba(245, 183, 49, 0.32);
   font-size: 13.5px;
   margin-bottom: 14px;
 }

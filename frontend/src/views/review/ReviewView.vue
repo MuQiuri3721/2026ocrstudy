@@ -8,6 +8,7 @@ import type { ReviewItem } from '@/types/domain'
 import { useSubjectStore } from '@/stores/subject'
 import MathText from '@/components/MathText.vue'
 import CitationDrawer from '@/components/CitationDrawer.vue'
+import InteractiveGradientCard from '@/components/motion/InteractiveGradientCard.vue'
 
 const router = useRouter()
 const subjectStore = useSubjectStore()
@@ -140,7 +141,8 @@ onBeforeUnmount(() => {
 
     <!-- 复习卡片主体 -->
     <div v-if="currentItem" class="review-stage">
-      <article class="paper-card flashcard">
+      <InteractiveGradientCard>
+        <article class="flashcard">
         <div class="card-meta">
           <div class="meta-left">
             <span v-if="currentItem.subjectName" class="pill-badge pill-badge--jade">{{ currentItem.subjectName }}</span>
@@ -207,7 +209,8 @@ onBeforeUnmount(() => {
             </div>
           </div>
         </div>
-      </article>
+        </article>
+      </InteractiveGradientCard>
     </div>
 
     <!-- 全部复习完成空态 -->

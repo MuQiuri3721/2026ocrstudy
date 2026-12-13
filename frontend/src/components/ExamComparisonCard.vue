@@ -22,7 +22,8 @@ function pct(v: number | undefined | null): string {
 function delta(v: number | undefined | null): string {
   if (v === undefined || v === null || Number.isNaN(v)) return '—'
   const sign = v > 0 ? '+' : ''
-  return `${sign}${(v * 100).toFixed(1)}%`
+  const pctVal = Math.abs(v) > 1 ? v : v * 100
+  return `${sign}${pctVal.toFixed(1)}%`
 }
 
 async function load() {
@@ -142,8 +143,8 @@ watch(() => subjectStore.activeSubject, load)
 .sum-item { background: var(--el-fill-color-lighter); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
 .sum-label { font-size: 12px; color: var(--el-text-color-secondary); }
 .sum-value { font-size: 20px; }
-.sum-value.up, .up { color: #3f7d46; }
-.sum-value.down, .down { color: #b4462f; }
+.sum-value.up, .up { color: var(--jade); }
+.sum-value.down, .down { color: var(--vermilion); }
 .table-wrap { overflow-x: auto; }
 .compare-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .compare-table th, .compare-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--el-border-color-lighter); }
@@ -151,12 +152,12 @@ watch(() => subjectStore.activeSubject, load)
 .exam-title { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mini-bar-cell { display: flex; align-items: center; gap: 8px; }
 .bar-track { flex: 1; height: 6px; background: var(--el-fill-color); border-radius: 3px; overflow: hidden; }
-.bar-fill { height: 100%; background: #6ea86f; }
+.bar-fill { height: 100%; background: #38bdf8; }
 .kp-split { display: flex; flex-wrap: wrap; gap: 18px; }
 .kp-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .kp-group h4 { font-size: 12px; color: var(--el-text-color-secondary); margin: 0 4px 0 0; font-weight: 600; }
-.kp-chip--warn { background: #fbeee9; color: #b4462f; }
-.coach-box { border-left: 3px solid #3f7d46; padding: 8px 0 8px 12px; }
+.kp-chip--warn { background: var(--vermilion-soft); color: var(--vermilion); }
+.coach-box { border-left: 3px solid var(--jade); padding: 8px 0 8px 12px; }
 .coach-box h4 { margin: 0 0 4px; font-size: 14px; }
 .coach-list { margin: 8px 0 0; padding-left: 18px; font-size: 12px; color: var(--el-text-color-regular); }
 @media (max-width: 768px) {

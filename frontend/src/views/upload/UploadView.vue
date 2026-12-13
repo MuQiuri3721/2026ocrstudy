@@ -19,11 +19,16 @@ import { api } from '@/api/client'
 import type { ParseTaskItem, TaskStatus } from '@/types/domain'
 import { buildDemoMathPaperFile } from '@/utils/samplePaperFile'
 import { useSubjectStore } from '@/stores/subject'
+import BorderBeam from '@/components/motion/BorderBeam.vue'
+import DissolveUploadAura from '@/components/motion/DissolveUploadAura.vue'
+import DotGridLoader from '@/components/motion/DotGridLoader.vue'
+import ThinkingOrb from '@/components/motion/ThinkingOrb.vue'
 
 const router = useRouter()
 const subjectStore = useSubjectStore()
 
 const selectedFile = ref<File | null>(null)
+const dropzoneHover = ref(false)
 const uploadedInfo = ref<{ fileId: number; pageCount: number; fileName: string } | null>(null)
 const pageRange = ref('1-2')
 const parseMode = ref<'fast' | 'precise'>('fast')
@@ -201,7 +206,19 @@ onBeforeUnmount(() => {
           </div>
         </div>
 
-        <label class="dropzone desktop-only" :class="{ filled: Boolean(selectedFile) }">
+        <label
+          class="dropzone desktop-only"
+          :class="{ filled: Boolean(selectedFile) }"
+          @mouseenter="dropzoneHover = true"
+          @mouseleave="dropzoneHover = false"
+          @dragenter="dropzoneHover = true"
+          @dragleave="dropzoneHover = false"
+          @drop="dropzoneHover = false"
+        >
+          <DissolveUploadAura
+            :converge="dropzoneHover || Boolean(selectedFile)"
+            :processing="Boolean(activeTask && activeTask.status !== 'SUCCEEDED')"
+          />
           <input type="file" accept=".jpg,.jpeg,.png,.pdf" class="file-input" @change="onFileChange" />
           <div class="dropzone-icon">
             <FileCheck2 v-if="selectedFile" :size="30" />
@@ -281,6 +298,18 @@ onBeforeUnmount(() => {
           <span v-else class="pill-badge pill-badge--muted">等待提交</span>
         </div>
 
+        <div class="pipeline-motion-bar">
+          <BorderBeam :duration="activeTask && activeTask.status !== 'SUCCEEDED' ? 3 : 8" color-from="#38BDF8" color-to="#2DD4BF" :border-width="1.2" />
+          <div class="pipeline-motion-visuals">
+            <ThinkingOrb :size="40" :speed="activeTask && activeTask.status !== 'SUCCEEDED' ? 1.8 : 0.75" />
+            <DotGridLoader :size="32" :grid="8" />
+          </div>
+          <div class="pipeline-motion-copy">
+            <strong>{{ activeTask ? (activeTask.status === 'SUCCEEDED' ? '全链路归因已完成' : '多模态引擎实时解析中…') : 'OCR + RAG 归因引擎待命' }}</strong>
+            <span>OpenCV 脱敏矫正 · 双栏结构化识别 · 引用闭合校验</span>
+          </div>
+        </div>
+
         <div v-if="activeTask" class="trace-strip num-tabular">
           <span>任务号：{{ activeTask.taskNo }}</span>
           <span>traceId：{{ activeTask.traceId }}</span>
@@ -330,10 +359,49 @@ onBeforeUnmount(() => {
 
 .config-card,
 .status-card {
-  padding: 24px;
+  padding: 20px;
+}
+
+.pipeline-motion-bar {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-hairline);
+  background: rgba(16, 26, 38, 0.85);
+}
+
+.pipeline-motion-visuals {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pipeline-motion-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pipeline-motion-copy strong {
+  font-size: 13px;
+  color: var(--ink-primary);
+}
+
+.pipeline-motion-copy span {
+  font-size: 11px;
+  color: var(--ink-muted);
 }
 
 .dropzone {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -345,6 +413,11 @@ onBeforeUnmount(() => {
   background: var(--bg-surface-muted);
   cursor: pointer;
   transition: all 0.18s ease;
+}
+
+.dropzone > *:not(.dissolve-aura) {
+  position: relative;
+  z-index: 1;
 }
 
 .dropzone:hover,
@@ -707,16 +780,16 @@ onBeforeUnmount(() => {
 }
 
 .dropzone {
-  padding: 44px 24px;
-  border: 1px dashed rgba(23, 24, 26, 0.22);
+  padding: 40px 24px;
+  border: 1px dashed rgba(56, 189, 248, 0.36);
   border-radius: 8px;
-  background: linear-gradient(180deg, rgba(23, 24, 26, 0.018), rgba(23, 24, 26, 0));
+  background: linear-gradient(180deg, rgba(47, 148, 234, 0.08), rgba(47, 148, 234, 0.01));
 }
 
 .dropzone:hover,
 .dropzone.filled {
-  border-color: var(--ink-primary);
-  background: rgba(23, 24, 26, 0.03);
+  border-color: #38bdf8;
+  background: rgba(47, 148, 234, 0.14);
 }
 
 .dropzone-icon {

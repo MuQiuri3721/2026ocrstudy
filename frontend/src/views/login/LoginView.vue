@@ -6,7 +6,7 @@ import { ArrowRight, RefreshCw } from 'lucide-vue-next'
 import { api } from '@/api/client'
 import { useAuthStore } from '@/stores/auth'
 import { useMagnetic, useTilt } from '@/composables/useMotion'
-import CursorGrid from '@/components/vue-bits/CursorGrid.vue'
+import FlutedGlassBg from '@/components/motion/FlutedGlassBg.vue'
 
 const router = useRouter()
 const auth = useAuthStore()
@@ -185,25 +185,7 @@ onBeforeUnmount(() => {
 <template>
   <div class="login-page">
     <section class="showcase-panel">
-      <div class="hero-bg" aria-hidden="true" />
-      <CursorGrid
-        class="hero-cursor"
-        aria-hidden="true"
-        :cell-size="48"
-        :radius="200"
-        falloff="smooth"
-        grid-style="crosses"
-        :grid-opacity="0.5"
-        :spotlight="0.85"
-        :fill-opacity="0.05"
-        :edge-fade="0.4"
-        :fade-duration="950"
-        :hold-time="500"
-        :click-pulse="true"
-        :light-mode="true"
-        color="#B42318"
-        grid-color="rgba(23,24,26,0.18)"
-      />
+      <FlutedGlassBg />
       <div class="showcase-inner">
         <div class="brand-lockup">
           <span class="brand-mark seal">知<span class="seal-ripple" aria-hidden="true" /></span>
@@ -358,85 +340,83 @@ onBeforeUnmount(() => {
 .login-page {
   min-height: 100vh;
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
-  background: var(--bg-surface);
+  grid-template-columns: 1.08fr 1fr;
+  background: var(--bg-canvas);
 }
 
-/* 左栏是纸本扉页：暖灰纸面 + 一条竖分隔，不放点阵与渐变装饰 */
 .showcase-panel {
-  background: var(--bg-surface-muted);
+  background: #101a27;
   border-right: 1px solid var(--border-hairline);
-  padding: 56px 60px;
+  padding: 44px 52px;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  position: relative;
+  overflow: hidden;
 }
 
 .showcase-inner {
-  max-width: 520px;
+  position: relative;
+  max-width: 500px;
 }
 
 .brand-lockup {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 32px;
+  margin-bottom: 24px;
 }
 
 .brand-mark {
   width: 30px;
   height: 30px;
-  border-radius: var(--radius-xs);
-  background: var(--vermilion);
-  color: #FBF4ED;
-  font-family: var(--font-serif);
+  border-radius: 6px;
+  background: linear-gradient(135deg, #38A8F8 0%, #1E6FC2 100%);
+  color: #ffffff;
+  font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1;
-  padding-top: 1px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 250, 245, 0.32),
-    0 1px 2px rgba(180, 35, 24, 0.24);
-  transform: rotate(-3deg);
+  box-shadow: 0 0 14px rgba(56, 168, 248, 0.4);
 }
 
 .brand-name {
-  font-family: var(--font-serif);
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   color: var(--ink-primary);
 }
 
 .brand-tag {
   font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  padding: 2px 9px;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--ink-muted);
-  border: 1px solid var(--border-strong);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--brand-indigo-soft);
+  color: var(--accent-indigo);
+  border: 1px solid var(--accent-indigo-border);
 }
 
 .hero-headline {
-  margin: 0 0 16px;
-  font-family: var(--font-serif);
-  font-size: 34px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.36;
+  margin: 0 0 12px;
+  font-family: var(--font-sans);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
   color: var(--ink-primary);
 }
 
 .hero-lead {
-  margin: 0 0 30px;
+  margin: 0 0 24px;
   max-width: 472px;
-  font-size: 13.5px;
-  line-height: 1.8;
+  font-size: 13px;
+  line-height: 1.7;
   color: var(--ink-muted);
 }
 
@@ -481,34 +461,35 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 40px 32px;
-  background: var(--bg-surface);
+  padding: 36px 28px;
+  background: #162230;
+  border-left: 1px solid var(--border-hairline);
 }
 
-/* 登录表单不再套卡片：直接落在白纸上 */
 .auth-card {
   width: 100%;
   max-width: 384px;
-  padding: 0;
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
+  padding: 24px 24px 22px;
+  background: #1c2939;
+  border: 1px solid #314863;
+  border-radius: 10px;
+  color: #eaf3fc;
+  box-shadow: 0 16px 40px rgba(4, 10, 20, 0.48);
 }
 
 .auth-head h2 {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: 23px;
-  font-weight: 600;
-  letter-spacing: 0;
-  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #ffffff;
 }
 
 .auth-head p {
-  margin: 5px 0 22px;
-  font-size: 12.5px;
-  color: var(--ink-muted);
+  margin: 5px 0 18px;
+  font-size: 12px;
+  color: #9eb4cc;
 }
 
 .auth-tabs {
@@ -518,16 +499,17 @@ onBeforeUnmount(() => {
   border-radius: 0;
   background: transparent;
   border-bottom: 1px solid var(--border-hairline);
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .session-expired {
   margin: 0 0 14px;
   padding: 9px 12px;
   border-radius: 6px;
-  background: #fdf2f2;
-  color: #b42318;
-  font-size: 13px;
+  background: rgba(244, 63, 94, 0.14);
+  border: 1px solid rgba(244, 63, 94, 0.35);
+  color: #fda4af;
+  font-size: 12.5px;
   line-height: 1.5;
 }
 
@@ -535,9 +517,10 @@ onBeforeUnmount(() => {
   margin: 12px 0 0;
   padding: 9px 12px;
   border-radius: 6px;
-  background: #fdf2f2;
-  color: #b42318;
-  font-size: 13px;
+  background: rgba(244, 63, 94, 0.14);
+  border: 1px solid rgba(244, 63, 94, 0.35);
+  color: #fda4af;
+  font-size: 12.5px;
   line-height: 1.5;
 }
 
@@ -556,9 +539,9 @@ onBeforeUnmount(() => {
 }
 
 .auth-tabs button.active {
-  color: var(--ink-primary);
+  color: #64d2ff;
   background: transparent;
-  box-shadow: inset 0 -2px 0 var(--ink-primary);
+  box-shadow: inset 0 -2px 0 #38bdf8;
 }
 
 .auth-form {
@@ -636,36 +619,37 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 13px 15px;
-  border-radius: 14px;
-  border: 1px solid var(--border-hairline);
-  background: var(--bg-surface-muted);
+  padding: 11px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  background: rgba(47, 148, 234, 0.12);
   color: var(--ink-primary);
   text-align: left;
   cursor: pointer;
   font-family: var(--font-sans);
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .demo-entry-btn:hover {
-  background: var(--bg-surface-inset);
-  border-color: var(--border-strong);
+  background: rgba(47, 148, 234, 0.22);
+  border-color: rgba(56, 189, 248, 0.6);
+  box-shadow: 0 0 14px rgba(47, 148, 234, 0.22);
 }
 
 .demo-entry-title {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
-  color: var(--accent-indigo);
+  color: #7cd4fd;
 }
 
 .demo-entry-sub {
-  font-size: 11.5px;
+  font-size: 11px;
   color: var(--ink-muted);
   margin-top: 2px;
 }
 
 .demo-arrow {
-  color: var(--accent-indigo);
+  color: #64d2ff;
   flex-shrink: 0;
 }
 
@@ -704,7 +688,7 @@ onBeforeUnmount(() => {
   height: 54%;
   left: 2%;
   top: 6%;
-  background: radial-gradient(circle, rgba(180, 35, 24, 0.1), transparent 70%);
+  background: radial-gradient(circle, rgba(47, 148, 234, 0.18), transparent 70%);
   animation: ink-drift 22s ease-in-out infinite alternate;
 }
 
@@ -713,7 +697,7 @@ onBeforeUnmount(() => {
   height: 48%;
   right: 4%;
   bottom: 4%;
-  background: radial-gradient(circle, rgba(6, 118, 71, 0.09), transparent 70%);
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.13), transparent 70%);
   animation: ink-drift 29s ease-in-out infinite alternate-reverse;
 }
 
@@ -739,7 +723,7 @@ onBeforeUnmount(() => {
 
 .brand-mark.seal {
   position: relative;
-  animation: seal-stamp 0.95s cubic-bezier(0.2, 1.2, 0.35, 1) both;
+  animation: seal-stamp 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .seal-ripple {
@@ -777,8 +761,7 @@ onBeforeUnmount(() => {
 }
 
 .auth-card {
-  animation: card-fade 0.7s ease both;
-  animation-delay: 0.14s;
+  opacity: 1;
 }
 
 .auth-card:focus-within {

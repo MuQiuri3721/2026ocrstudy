@@ -4,6 +4,7 @@ import { Toaster } from 'vue-sonner'
 
 <template>
   <Toaster
+    theme="dark"
     position="top-right"
     :duration="3200"
     rich-colors
@@ -11,7 +12,10 @@ import { Toaster } from 'vue-sonner'
     :toast-options="{
       style: {
         fontFamily: 'var(--font-sans)',
-        borderRadius: '10px'
+        borderRadius: '8px',
+        background: '#1D2C3D',
+        border: '1px solid #314863',
+        color: '#EAF3FC'
       }
     }"
   />

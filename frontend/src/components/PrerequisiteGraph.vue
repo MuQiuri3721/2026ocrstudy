@@ -60,13 +60,13 @@ const flowEdges = computed<Edge[]>(() =>
       type: 'smoothstep',
       animated: isHard,
       style: {
-        stroke: isHard ? '#2C2C2F' : '#A3A29C',
+        stroke: isHard ? '#38BDF8' : '#647D96',
         strokeWidth: isHard ? 2 : 1.5,
         strokeDasharray: isHard ? undefined : '5 4'
       },
       markerEnd: {
         type: MarkerType.ArrowClosed,
-        color: isHard ? '#2C2C2F' : '#A3A29C',
+        color: isHard ? '#38BDF8' : '#647D96',
         width: 18,
         height: 18
       }
@@ -86,9 +86,9 @@ watch(
 )
 
 function masteryColor(score: number): string {
-  if (score < 0.5) return '#B42318'
-  if (score < 0.72) return '#B54708'
-  return '#067647'
+  if (score < 0.5) return '#FB7185'
+  if (score < 0.72) return '#F5B731'
+  return '#2DD4BF'
 }
 </script>
 
@@ -113,7 +113,7 @@ function masteryColor(score: number): string {
         fit-view-on-init
         class="zhiyue-flow"
       >
-        <Background pattern-color="#D4D4D8" :gap="18" :size="1" />
+        <Background pattern-color="#293D54" :gap="18" :size="1" />
         <Controls position="bottom-right" :show-interactive="false" />
 
         <template #node-kp="{ data }">
@@ -224,31 +224,33 @@ function masteryColor(score: number): string {
 .flow-canvas {
   height: 290px;
   width: 100%;
-  background: #fafafa;
+  background: #131d2a;
 }
 
 .kp-node {
   width: 186px;
   padding: 10px 12px;
-  border-radius: 10px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-strong);
-  box-shadow: 0 2px 8px rgba(9, 9, 11, 0.05);
+  border-radius: 8px;
+  background: #1c2939;
+  border: 1px solid #314863;
+  box-shadow: 0 4px 14px rgba(4, 10, 20, 0.35);
   transition: box-shadow 0.16s ease, transform 0.16s ease;
 }
 
 .kp-node:hover {
-  box-shadow: 0 6px 18px rgba(9, 9, 11, 0.1);
+  box-shadow: 0 8px 22px rgba(4, 10, 20, 0.5);
 }
 
 .kp-node--root {
-  background: #fff1f2;
-  border: 1.5px solid #e11d48;
+  background: rgba(244, 63, 94, 0.14);
+  border: 1.5px solid #f43f5e;
+  box-shadow: 0 0 14px rgba(244, 63, 94, 0.22);
 }
 
 .kp-node--target {
-  background: #eef2ff;
-  border: 1.5px solid #4f46e5;
+  background: rgba(47, 148, 234, 0.16);
+  border: 1.5px solid #38bdf8;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.22);
 }
 
 .kp-node__top {
@@ -275,13 +277,13 @@ function masteryColor(score: number): string {
 }
 
 .kp-node__role.role--root {
-  background: #ffe4e6;
-  color: #be123c;
+  background: rgba(244, 63, 94, 0.22);
+  color: #fda4af;
 }
 
 .kp-node__role.role--target {
-  background: #e0e7ff;
-  color: #4338ca;
+  background: rgba(56, 189, 248, 0.2);
+  color: #7cd4fd;
 }
 
 .kp-node__name {
@@ -304,7 +306,7 @@ function masteryColor(score: number): string {
   flex: 1;
   height: 5px;
   border-radius: 999px;
-  background: rgba(9, 9, 11, 0.08);
+  background: #131d2a;
   overflow: hidden;
 }
 
@@ -317,5 +319,26 @@ function masteryColor(score: number): string {
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
+}
+
+:deep(.vue-flow__controls) {
+  background: #1c2939;
+  border: 1px solid #314863;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(4, 10, 20, 0.4);
+  overflow: hidden;
+}
+
+:deep(.vue-flow__controls-button) {
+  background: #1c2939;
+  border-bottom: 1px solid #293d54;
+  fill: #b4c7da;
+  color: #b4c7da;
+}
+
+:deep(.vue-flow__controls-button:hover) {
+  background: #25364a;
+  fill: #38bdf8;
+  color: #38bdf8;
 }
 </style>

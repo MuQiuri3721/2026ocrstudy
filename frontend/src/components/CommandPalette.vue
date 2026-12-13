@@ -210,8 +210,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleGlobalKey))
   position: fixed;
   inset: 0;
   z-index: 3000;
-  background: rgba(9, 9, 11, 0.32);
-  backdrop-filter: blur(4px);
+  background: rgba(7, 13, 22, 0.68);
+  backdrop-filter: blur(6px);
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -221,10 +221,10 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleGlobalKey))
 .cmd-panel {
   width: 100%;
   max-width: 540px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
-  border-radius: 14px;
-  box-shadow: 0 24px 60px rgba(9, 9, 11, 0.16), 0 2px 8px rgba(9, 9, 11, 0.06);
+  background: #1b2838;
+  border: 1px solid #314863;
+  border-radius: 10px;
+  box-shadow: 0 24px 60px rgba(4, 10, 20, 0.55), 0 0 0 1px rgba(56, 189, 248, 0.14);
   overflow: hidden;
 }
 

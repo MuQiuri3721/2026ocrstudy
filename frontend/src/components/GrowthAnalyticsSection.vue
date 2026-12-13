@@ -73,24 +73,24 @@ function renderCompareChart() {
       {
         name: '试卷正确率',
         type: 'bar',
-        barMaxWidth: 26,
+        barMaxWidth: 24,
         itemStyle: {
-          color: 'rgba(23,24,26,0.10)',
-          borderColor: CHART_INK.ink,
+          color: 'rgba(56, 189, 248, 0.28)',
+          borderColor: '#38BDF8',
           borderWidth: 1,
-          borderRadius: [2, 2, 0, 0]
+          borderRadius: [3, 3, 0, 0]
         },
-        emphasis: { itemStyle: { color: 'rgba(23,24,26,0.18)' } },
+        emphasis: { itemStyle: { color: 'rgba(56, 189, 248, 0.48)' } },
         data: exams.map((e) => e.accuracyRate)
       },
       {
         name: '综合掌握度',
         type: 'line',
         yAxisIndex: 1,
-        showSymbol: false,
+        showSymbol: true,
         symbolSize: 6,
-        lineStyle: { width: 2.2, color: CHART_INK.vermilion },
-        itemStyle: { color: CHART_INK.vermilion },
+        lineStyle: { width: 2.2, color: '#F5B731' },
+        itemStyle: { color: '#F5B731' },
         emphasis: { focus: 'series' },
         data: exams.map((e) => Math.round(e.avgMastery * 100))
       }
@@ -274,18 +274,17 @@ onBeforeUnmount(() => {
 .growth-wrap {
   display: flex;
   flex-direction: column;
-  gap: 30px;
-  margin-top: 34px;
+  gap: 14px;
+  margin-top: 14px;
 }
 
-/* 与看板其他区带同构：一条墨线起头，不再单独套卡片 */
 .heatmap-card,
 .compare-card {
-  padding: 16px 0 0;
-  border-top: 1.5px solid var(--ink-primary);
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--border-hairline);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  box-shadow: inset 0 1px 0 rgba(124, 212, 253, 0.08);
 }
 
 .card-head {
@@ -344,7 +343,7 @@ onBeforeUnmount(() => {
   height: 14px;
   border-radius: 3px;
   display: inline-block;
-  border: 1px solid rgba(24, 24, 27, 0.05);
+  border: 1px solid rgba(124, 212, 253, 0.08);
   transition: transform 0.12s ease;
 }
 
@@ -353,19 +352,19 @@ onBeforeUnmount(() => {
 }
 
 .lv-0 {
-  background: #f4f4f5;
+  background: #152130;
 }
 .lv-1 {
-  background: #e0e7ff;
+  background: #1b3b5c;
 }
 .lv-2 {
-  background: #a5b4fc;
+  background: #226096;
 }
 .lv-3 {
-  background: #6366f1;
+  background: #2f94ea;
 }
 .lv-4 {
-  background: #312e81;
+  background: #38bdf8;
 }
 
 .hm-footer {

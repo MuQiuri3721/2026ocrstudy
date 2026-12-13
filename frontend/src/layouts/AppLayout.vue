@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
 import {
@@ -12,6 +12,9 @@ import {
   LogOut,
   MessageSquare,
   Network,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Plus,
   Search,
   ShieldCheck,
   Sparkles,
@@ -24,7 +27,6 @@ import { useSubjectStore } from '@/stores/subject'
 import EvalAuditDrawer from '@/components/EvalAuditDrawer.vue'
 import SubjectCatalogDrawer from '@/components/SubjectCatalogDrawer.vue'
 import CommandPalette from '@/components/CommandPalette.vue'
-import FolderNav from '@/components/design/FolderNav.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -33,6 +35,7 @@ const subjectStore = useSubjectStore()
 const auditOpen = ref(false)
 const catalogOpen = ref(false)
 const cmdOpen = ref(false)
+const collapsed = ref(false)
 
 const navGroups = computed(() => [
   {
@@ -55,17 +58,46 @@ const navGroups = computed(() => [
   }
 ])
 
+const quickPacks = computed(() => subjectStore.packs.slice(0, 4))
 const currentPath = computed(() => route.path)
-
-/* 浮动文件夹菜单：与侧栏共用同一份导航数据（纸墨浅色皮肤） */
-const folderNavItems = computed(() =>
-  navGroups.value.flatMap((g) => g.items.map((it) => ({ label: it.label, path: it.path })))
-)
+const navListRef = ref<HTMLElement | null>(null)
+const hoverPill = ref({ y: 0, h: 32, visible: false })
 
 function isActive(item: { path: string; matchPrefix?: string }): boolean {
   if (item.matchPrefix) return currentPath.value.startsWith(item.matchPrefix)
   return currentPath.value === item.path
 }
+
+function syncFluidPill(targetEl?: HTMLElement | null) {
+  const list = navListRef.value
+  if (!list || collapsed.value) {
+    hoverPill.value.visible = false
+    return
+  }
+  const el = targetEl || (list.querySelector('.nav-item.active') as HTMLElement | null)
+  if (!el) {
+    hoverPill.value.visible = false
+    return
+  }
+  const listRect = list.getBoundingClientRect()
+  const elRect = el.getBoundingClientRect()
+  hoverPill.value = {
+    y: elRect.top - listRect.top + list.scrollTop,
+    h: elRect.height,
+    visible: true
+  }
+}
+
+function onNavEnter(e: MouseEvent) {
+  syncFluidPill(e.currentTarget as HTMLElement)
+}
+
+function onNavLeave() {
+  syncFluidPill()
+}
+
+watch(currentPath, () => nextTick(() => syncFluidPill()))
+watch(collapsed, () => nextTick(() => syncFluidPill()))
 
 function toggleMode() {
   if (auth.demoMode) {
@@ -93,105 +125,214 @@ async function syncSubjects() {
   subjectStore.setPacks(list)
 }
 
-onMounted(syncSubjects)
+onMounted(() => {
+  void syncSubjects()
+  nextTick(() => syncFluidPill())
+})
 watch(() => auth.demoMode, syncSubjects)
 </script>
 
 <template>
   <div class="app-shell">
-    <aside class="sidebar no-print">
-      <div class="brand" @click="router.push('/dashboard')">
-        <div class="brand-seal">知</div>
-        <div class="brand-text">
-          <div class="brand-name">知阅启思</div>
-          <div class="brand-en">研学工作台</div>
-        </div>
+    <!-- 单一可折叠侧边栏：展开 216px / 收起 58px，开关内置在左侧不遮挡主画布 -->
+    <aside class="sidebar no-print" :class="{ collapsed }">
+      <div class="side-head">
+        <button type="button" class="brand-btn" title="知阅启思 · 返回总览" @click="router.push('/dashboard')">
+          <span class="brand-seal">知</span>
+          <span v-if="!collapsed" class="brand-copy">
+            <strong>知阅启思</strong>
+            <span>{{ subjectStore.activeLabel }}</span>
+          </span>
+        </button>
+
+        <button
+          v-if="!collapsed"
+          type="button"
+          class="toggle-btn"
+          title="收起侧边栏"
+          @click="collapsed = true"
+        >
+          <PanelLeftClose :size="15" />
+        </button>
       </div>
 
-      <!-- Ctrl+K 快捷命令入口 -->
-      <button type="button" class="cmd-trigger" @click="cmdOpen = true">
-        <Search :size="13" />
-        <span class="cmd-trigger__text">快捷搜索与切换...</span>
-        <kbd class="cmd-trigger__kbd">Ctrl K</kbd>
+      <!-- 收起态：展开按钮直接位于左侧栏顶部，绝不悬浮遮挡主内容 -->
+      <button
+        v-if="collapsed"
+        type="button"
+        class="rail-btn rail-btn--toggle"
+        title="展开侧边栏"
+        @click="collapsed = false"
+      >
+        <PanelLeftOpen :size="16" />
       </button>
 
-      <!-- 多学段 × 多学科切换器（使用现代 Element Select 替代原生 select） -->
-      <div class="subject-switcher">
-        <div class="switcher-head">
-          <span class="switcher-label">学科视角</span>
-          <button type="button" class="catalog-link" @click="catalogOpen = true">
-            <Layers :size="11" />{{ subjectStore.packs.length }} 个知识包
-          </button>
-        </div>
-        <el-select
-          :model-value="subjectStore.activeSubject"
-          size="small"
-          class="subject-el-select"
-          placeholder="选择学科"
-          @update:model-value="(val: string) => subjectStore.setActiveSubject(val)"
-        >
-          <el-option value="all" label="全学段 · 多学科聚合" />
-          <el-option-group v-for="[stage, items] in subjectStore.groupedPacks" :key="stage" :label="stage">
-            <el-option
-              v-for="pack in items"
-              :key="pack.code"
-              :value="pack.code"
-              :label="`${pack.name} (${pack.kpCount}点)`"
-            />
-          </el-option-group>
-        </el-select>
-        <div v-if="auth.demoMode" class="demo-hint">离线演示含 7 个完整示范包 · 24 学科全量请登录实时后端</div>
-      </div>
+      <!-- 快捷搜索 -->
+      <button
+        v-if="!collapsed"
+        type="button"
+        class="cmd-trigger"
+        @click="cmdOpen = true"
+      >
+        <Search :size="13" />
+        <span class="cmd-trigger__text">搜索页面、错题或考点…</span>
+        <kbd class="cmd-trigger__kbd">⌘K</kbd>
+      </button>
+      <button
+        v-else
+        type="button"
+        class="rail-btn"
+        title="快捷搜索 (Ctrl+K)"
+        @click="cmdOpen = true"
+      >
+        <Search :size="16" />
+      </button>
 
-      <nav class="nav-list">
+      <!-- 导航列表 -->
+      <nav ref="navListRef" class="nav-scroll" @mouseleave="onNavLeave">
+        <span
+          v-show="hoverPill.visible && !collapsed"
+          class="nav-fluid-pill"
+          aria-hidden="true"
+          :style="{ transform: `translateY(${hoverPill.y}px)`, height: `${hoverPill.h}px` }"
+        />
+
         <template v-for="(group, gi) in navGroups" :key="group.label">
-          <div class="nav-group-label" :class="{ 'nav-group-label--sep': gi > 0 }">{{ group.label }}</div>
+          <div v-if="!collapsed" class="group-label" :class="{ 'group-label--sep': gi > 0 }">
+            {{ group.label }}
+          </div>
+          <div v-else-if="gi > 0" class="rail-sep" />
+
           <router-link
             v-for="item in group.items"
             :key="item.path"
             :to="item.path"
             class="nav-item"
-            :class="{ active: isActive(item) }"
+            :class="{ active: isActive(item), 'nav-item--icon': collapsed }"
+            :title="collapsed ? item.label : undefined"
+            @mouseenter="onNavEnter"
           >
-            <component :is="item.icon" :size="16" class="nav-item__icon" />
-            <span class="nav-item__title">{{ item.label }}</span>
+            <component :is="item.icon" :size="collapsed ? 17 : 15" class="nav-item__icon" />
+            <span v-if="!collapsed" class="nav-item__label">{{ item.label }}</span>
           </router-link>
+        </template>
+
+        <!-- 学科视角（展开态完整列表；收起态为知识包弹窗图标） -->
+        <template v-if="!collapsed">
+          <div class="group-label group-label--sep">学科视角</div>
+
+          <button
+            type="button"
+            class="pack-item"
+            :class="{ active: subjectStore.activeSubject === 'all' }"
+            @click="subjectStore.setActiveSubject('all')"
+          >
+            <Layers :size="13" class="pack-icon" />
+            <span class="pack-label">全学段聚合</span>
+            <span class="pack-count num-tabular">{{ subjectStore.packs.length }}</span>
+          </button>
+
+          <button
+            v-for="pack in quickPacks"
+            :key="pack.code"
+            type="button"
+            class="pack-item"
+            :class="{ active: subjectStore.activeSubject === pack.code }"
+            @click="subjectStore.setActiveSubject(pack.code)"
+          >
+            <span class="pack-dot" :class="{ active: subjectStore.activeSubject === pack.code }" />
+            <span class="pack-label">{{ pack.name }}</span>
+            <span class="pack-count num-tabular">{{ pack.kpCount }}</span>
+          </button>
+
+          <button type="button" class="pack-add-btn" @click="catalogOpen = true">
+            <Plus :size="13" />
+            <span>全部 {{ subjectStore.packs.length }} 个知识包</span>
+          </button>
+        </template>
+        <template v-else>
+          <div class="rail-sep" />
+          <button
+            type="button"
+            class="rail-btn"
+            :title="`切换学科知识包（当前：${subjectStore.activeLabel}）`"
+            @click="catalogOpen = true"
+          >
+            <Layers :size="16" />
+          </button>
         </template>
       </nav>
 
-      <div class="sidebar-bottom">
-        <button type="button" class="side-action" @click="auditOpen = true">
-          <ShieldCheck :size="14" class="side-action__icon" />
-          <span>评测与防幻觉审计</span>
-        </button>
-
-        <button type="button" class="side-action" :class="{ 'side-action--live': !auth.demoMode }" @click="toggleMode">
-          <Wifi v-if="!auth.demoMode" :size="14" class="side-action__icon" />
-          <WifiOff v-else :size="14" class="side-action__icon" />
-          <span>{{ auth.demoMode ? '离线演示模式' : '实时后端 (/api)' }}</span>
-          <span class="status-dot" :class="{ live: !auth.demoMode }" />
-        </button>
-
-        <div class="user-card">
-          <div class="user-avatar">{{ (auth.profile?.nickname || '学').slice(0, 1) }}</div>
-          <div class="user-info">
-            <div class="user-name">{{ auth.profile?.nickname || '演示学生' }}</div>
-            <div class="user-meta">{{ subjectStore.activeLabel }}</div>
+      <!-- 底部系统工具与用户信息 -->
+      <div class="side-foot">
+        <template v-if="!collapsed">
+          <div class="foot-actions">
+            <button type="button" class="foot-mini-btn" @click="auditOpen = true">
+              <ShieldCheck :size="13" />
+              <span>评测审计</span>
+            </button>
+            <button
+              type="button"
+              class="foot-mini-btn"
+              :class="{ live: !auth.demoMode }"
+              @click="toggleMode"
+            >
+              <Wifi v-if="!auth.demoMode" :size="13" />
+              <WifiOff v-else :size="13" />
+              <span>{{ auth.demoMode ? '离线演示' : '实时后端' }}</span>
+            </button>
           </div>
-          <button type="button" class="logout-btn" title="退出登录" @click="handleLogout">
-            <LogOut :size="14" />
+          <div class="user-row">
+            <div class="user-avatar">{{ (auth.profile?.nickname || '学').slice(0, 1) }}</div>
+            <div class="user-info">
+              <div class="user-name">{{ auth.profile?.nickname || '演示学生' }}</div>
+              <div class="user-meta">{{ subjectStore.activeLabel }}</div>
+            </div>
+            <button type="button" class="logout-btn" title="退出登录" @click="handleLogout">
+              <LogOut :size="14" />
+            </button>
+          </div>
+        </template>
+        <template v-else>
+          <button type="button" class="rail-btn" title="评测与防幻觉审计" @click="auditOpen = true">
+            <ShieldCheck :size="16" />
           </button>
-        </div>
+          <button
+            type="button"
+            class="rail-btn"
+            :class="{ live: !auth.demoMode }"
+            :title="auth.demoMode ? '离线演示模式（点击切换）' : '实时后端 (/api)'"
+            @click="toggleMode"
+          >
+            <Wifi v-if="!auth.demoMode" :size="16" />
+            <WifiOff v-else :size="16" />
+          </button>
+          <button
+            type="button"
+            class="rail-avatar"
+            :title="`${auth.profile?.nickname || '演示学生'} · 退出登录`"
+            @click="handleLogout"
+          >
+            {{ (auth.profile?.nickname || '学').slice(0, 1) }}
+          </button>
+        </template>
       </div>
     </aside>
 
+    <!-- 右侧悬浮圆角主画布 -->
     <main class="main-canvas">
-      <router-view :key="`${auth.demoMode ? 'demo' : 'live'}-${subjectStore.activeSubject}`" />
+      <div class="ambient-stage no-print" :style="{ left: collapsed ? '58px' : '216px' }" aria-hidden="true">
+        <span class="ambient-orb ambient-orb--a" />
+        <span class="ambient-orb ambient-orb--b" />
+        <span class="ambient-scan" />
+      </div>
+      <div class="main-canvas-inner">
+        <router-view :key="`${auth.demoMode ? 'demo' : 'live'}-${subjectStore.activeSubject}`" />
+      </div>
     </main>
 
     <EvalAuditDrawer v-model="auditOpen" />
     <SubjectCatalogDrawer v-model="catalogOpen" />
-    <FolderNav :items="folderNavItems" label="菜单" light />
     <CommandPalette
       v-model="cmdOpen"
       @open-audit="auditOpen = true"
@@ -206,58 +347,106 @@ watch(() => auth.demoMode, syncSubjects)
   height: 100vh;
   width: 100%;
   overflow: hidden;
-  background: var(--bg-canvas);
+  background: #0d1520;
 }
 
+/* 单一可折叠侧边栏（216px <-> 58px） */
 .sidebar {
-  width: 240px;
+  width: 216px;
   flex-shrink: 0;
-  background: var(--bg-sidebar);
-  border-right: 1px solid var(--border-hairline);
+  background: #0f1926;
   display: flex;
   flex-direction: column;
-  padding: 20px 14px 16px;
-  gap: 14px;
+  padding: 14px 12px 12px;
+  gap: 10px;
+  transition: width 0.22s cubic-bezier(0.16, 1, 0.3, 1), padding 0.22s ease;
+  overflow: hidden;
 }
 
-.brand {
+.sidebar.collapsed {
+  width: 58px;
+  padding: 14px 8px 12px;
+  align-items: center;
+}
+
+.side-head {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 0 4px;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.sidebar.collapsed .side-head {
+  justify-content: center;
+}
+
+.brand-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: none;
+  background: transparent;
+  padding: 2px;
   cursor: pointer;
+  min-width: 0;
+  text-align: left;
+  font-family: var(--font-sans);
 }
 
 .brand-seal {
-  width: 28px;
-  height: 28px;
-  border-radius: 7px;
-  background: var(--ink-primary);
-  color: var(--ink-inverse);
-  font-family: var(--font-serif);
-  font-weight: 600;
-  font-size: 15px;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #2f94ea 0%, #1d64b8 100%);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  box-shadow: 0 2px 10px rgba(47, 148, 234, 0.36);
 }
 
-.brand-name {
-  font-family: var(--font-serif);
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand-copy strong {
+  font-size: 14.5px;
+  font-weight: 700;
   color: var(--ink-primary);
   line-height: 1.2;
 }
 
-.brand-en {
+.brand-copy span {
   font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
   color: var(--ink-subtle);
-  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toggle-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.toggle-btn:hover {
+  background: rgba(75, 163, 227, 0.12);
+  color: var(--ink-primary);
 }
 
 .cmd-trigger {
@@ -265,140 +454,132 @@ watch(() => auth.demoMode, syncSubjects)
   align-items: center;
   gap: 7px;
   width: 100%;
-  padding: 0 11px;
-  min-height: 32px;
-  border-radius: 999px;
+  padding: 0 9px;
+  min-height: 30px;
+  border-radius: 7px;
   border: 1px solid var(--border-hairline);
-  background: var(--bg-surface);
+  background: rgba(13, 21, 32, 0.65);
   color: var(--ink-muted);
-  font-size: 12px;
+  font-size: 11.5px;
   font-family: var(--font-sans);
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  transition: border-color 0.15s ease, color 0.15s ease;
 }
 
 .cmd-trigger:hover {
   border-color: var(--border-strong);
-  background: var(--bg-surface-muted);
   color: var(--ink-primary);
 }
 
 .cmd-trigger__text {
   flex: 1;
   text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .cmd-trigger__kbd {
   font-family: var(--font-mono);
-  font-size: 10px;
-  padding: 1px 5px;
+  font-size: 9.5px;
+  padding: 1px 4px;
   border-radius: 4px;
-  background: var(--bg-surface-muted);
-  border: 1px solid var(--border-hairline);
-  color: var(--ink-muted);
+  background: rgba(75, 163, 227, 0.12);
+  color: #7cd4fd;
 }
 
-/* 学科切换：去掉卡片外壳，只留一条细分隔线 */
-.subject-switcher {
-  padding: 0 4px 13px;
-  border-bottom: 1px solid var(--border-hairline);
-}
-
-.switcher-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 7px;
-}
-
-.switcher-label {
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--ink-subtle);
-}
-
-.catalog-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  border: none;
-  background: transparent;
-  color: var(--ink-muted);
-  font-size: 11px;
-  font-weight: 500;
-  cursor: pointer;
-  padding: 0;
-}
-
-.catalog-link:hover {
-  color: var(--ink-primary);
-  text-decoration: underline;
-}
-
-.subject-el-select {
-  width: 100%;
-}
-
-.demo-hint {
-  margin-top: 7px;
-  font-size: 10.5px;
-  line-height: 1.5;
-  color: var(--ink-subtle);
-}
-
-.nav-list {
+/* 导航滚动区 */
+.nav-scroll {
+  position: relative;
   flex: 1;
+  width: 100%;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 1px;
-  overflow-y: auto;
+  gap: 2px;
 }
 
-.nav-group-label {
-  font-size: 11px;
-  font-weight: 500;
+.sidebar.collapsed .nav-scroll {
+  align-items: center;
+  gap: 5px;
+}
+
+.nav-fluid-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  border-radius: 7px;
+  background: rgba(75, 163, 227, 0.16);
+  border: 1px solid rgba(75, 163, 227, 0.3);
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), height 0.18s ease;
+}
+
+.group-label {
+  position: relative;
+  z-index: 1;
+  font-size: 10.5px;
+  font-weight: 600;
   color: var(--ink-subtle);
-  padding: 0 12px 6px;
-  margin-top: 12px;
+  padding: 4px 8px 3px;
 }
 
-.nav-group-label:first-child {
-  margin-top: 0;
+.group-label--sep {
+  margin-top: 8px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(41, 61, 84, 0.5);
 }
 
-.nav-group-label--sep {
-  padding-top: 12px;
-  border-top: 1px solid var(--border-hairline);
-  margin-top: 14px;
+.rail-sep {
+  width: 24px;
+  height: 1px;
+  background: rgba(41, 61, 84, 0.65);
+  margin: 4px 0;
 }
 
 .nav-item {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 8px 12px;
-  border-radius: 999px;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 9px;
+  border-radius: 7px;
+  border: 1px solid transparent;
   text-decoration: none;
   color: var(--ink-secondary);
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 500;
-  transition: background-color 0.14s ease, color 0.14s ease;
+  transition: color 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
 }
 
 .nav-item:hover {
-  background: var(--bg-sidebar-hover);
   color: var(--ink-primary);
 }
 
 .nav-item.active {
-  background: var(--ink-primary);
-  color: var(--ink-inverse);
-  font-weight: 500;
+  color: #ffffff;
+  font-weight: 600;
 }
 
-.nav-item.active:hover {
-  background: var(--ink-primary);
-  color: var(--ink-inverse);
+.nav-item--icon {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 9px;
+}
+
+.nav-item--icon:hover {
+  background: rgba(75, 163, 227, 0.1);
+}
+
+.nav-item--icon.active {
+  background: rgba(75, 163, 227, 0.2);
+  border-color: rgba(75, 163, 227, 0.38);
 }
 
 .nav-item__icon {
@@ -407,83 +588,207 @@ watch(() => auth.demoMode, syncSubjects)
 }
 
 .nav-item.active .nav-item__icon {
-  color: var(--ink-inverse);
+  color: #5faee3;
 }
 
-.sidebar-bottom {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border-hairline);
+.nav-item__label {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.side-action {
+/* 学科视角 */
+.pack-item {
   display: flex;
   align-items: center;
   gap: 8px;
   width: 100%;
-  padding: 7px 12px;
-  border-radius: 999px;
+  padding: 6px 9px;
+  border-radius: 7px;
   border: none;
   background: transparent;
   color: var(--ink-secondary);
-  font-size: 12.5px;
-  font-weight: 500;
+  font-size: 12px;
   font-family: var(--font-sans);
-  cursor: pointer;
   text-align: left;
+  cursor: pointer;
   transition: background-color 0.14s ease, color 0.14s ease;
 }
 
-.side-action:hover {
-  background: var(--bg-sidebar-hover);
+.pack-item:hover {
+  background: rgba(255, 255, 255, 0.04);
   color: var(--ink-primary);
 }
 
-.side-action__icon {
+.pack-item.active {
+  color: #7cd4fd;
+  font-weight: 600;
+}
+
+.pack-item.active .pack-count {
+  color: #7cd4fd;
+}
+
+.pack-icon {
   color: var(--ink-muted);
   flex-shrink: 0;
 }
 
-.side-action--live {
-  color: var(--jade);
-}
-
-.side-action--live .side-action__icon {
-  color: var(--jade);
-}
-
-.status-dot {
-  margin-left: auto;
-  width: 6px;
-  height: 6px;
+.pack-dot {
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
-  background: var(--amber);
+  background: #4e6b8a;
+  margin: 0 4px;
+  flex-shrink: 0;
 }
 
-.status-dot.live {
-  background: var(--jade);
+.pack-dot.active {
+  background: #4ba3e3;
+  box-shadow: 0 0 8px rgba(75, 163, 227, 0.85);
 }
 
-.user-card {
+.pack-label {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pack-count {
+  font-size: 11px;
+  color: var(--ink-subtle);
+}
+
+.pack-add-btn {
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 10px 4px 0;
-  margin-top: 4px;
-  border-top: 1px solid var(--border-hairline);
+  gap: 7px;
+  width: 100%;
+  padding: 6px 9px;
+  margin-top: 2px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: var(--ink-subtle);
+  font-size: 11.5px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+}
+
+.pack-add-btn:hover {
+  background: rgba(75, 163, 227, 0.08);
+  color: #5faee3;
+}
+
+/* 收起态图标按钮 */
+.rail-btn {
+  width: 38px;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.rail-btn:hover {
+  background: rgba(75, 163, 227, 0.12);
+  color: var(--ink-primary);
+}
+
+.rail-btn--toggle {
+  border-color: rgba(41, 61, 84, 0.7);
+  background: rgba(20, 30, 43, 0.65);
+  color: #7cd4fd;
+}
+
+.rail-btn.live {
+  color: var(--jade);
+}
+
+.rail-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(75, 163, 227, 0.34);
+  background: rgba(75, 163, 227, 0.16);
+  color: #7cd4fd;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* 底部工具与用户 */
+.side-foot {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(41, 61, 84, 0.55);
+}
+
+.sidebar.collapsed .side-foot {
+  align-items: center;
+  gap: 5px;
+}
+
+.foot-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.foot-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 6px;
+  border-radius: 6px;
+  border: 1px solid rgba(41, 61, 84, 0.65);
+  background: rgba(16, 26, 38, 0.6);
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: color 0.14s ease, border-color 0.14s ease;
+}
+
+.foot-mini-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+}
+
+.foot-mini-btn.live {
+  color: var(--jade);
+  border-color: rgba(45, 212, 191, 0.32);
+}
+
+.user-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 2px 0;
 }
 
 .user-avatar {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--bg-surface-muted);
-  color: var(--ink-primary);
-  font-family: var(--font-serif);
-  font-size: 13px;
-  font-weight: 600;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: rgba(75, 163, 227, 0.18);
+  border: 1px solid rgba(75, 163, 227, 0.34);
+  color: #7cd4fd;
+  font-size: 11.5px;
+  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -496,7 +801,7 @@ watch(() => auth.demoMode, syncSubjects)
 }
 
 .user-name {
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--ink-primary);
   white-space: nowrap;
@@ -505,8 +810,8 @@ watch(() => auth.demoMode, syncSubjects)
 }
 
 .user-meta {
-  font-size: 11px;
-  color: var(--ink-muted);
+  font-size: 10.5px;
+  color: var(--ink-subtle);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -530,12 +835,115 @@ watch(() => auth.demoMode, syncSubjects)
   color: var(--vermilion);
 }
 
+/* 悬浮圆角主画布 */
 .main-canvas {
+  position: relative;
   flex: 1;
   min-width: 0;
-  height: 100vh;
+  height: calc(100vh - 16px);
+  margin: 8px 8px 8px 0;
+  border-radius: 14px;
+  border: 1px solid rgba(46, 67, 92, 0.85);
   overflow-y: auto;
+  overflow-x: hidden;
   background: var(--bg-canvas);
+  box-shadow: 0 12px 36px rgba(3, 8, 16, 0.45);
+}
+
+.main-canvas-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.ambient-stage {
+  position: fixed;
+  top: 8px;
+  right: 8px;
+  bottom: 8px;
+  border-radius: 14px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  transition: left 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: 0.16;
+  will-change: transform;
+}
+
+.ambient-orb--a {
+  width: 440px;
+  height: 320px;
+  top: -110px;
+  right: 12%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.5) 0%, transparent 72%);
+  animation: oceanDriftA 20s ease-in-out infinite alternate;
+}
+
+.ambient-orb--b {
+  width: 380px;
+  height: 300px;
+  bottom: -100px;
+  left: 8%;
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.34) 0%, transparent 72%);
+  animation: oceanDriftB 26s ease-in-out infinite alternate;
+}
+
+.ambient-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -2px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 5%, rgba(56, 189, 248, 0.24) 50%, transparent 95%);
+  opacity: 0.45;
+  animation: telemetryScan 10s linear infinite;
+}
+
+@keyframes oceanDriftA {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-60px, 42px, 0) scale(1.12);
+  }
+}
+
+@keyframes oceanDriftB {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(70px, -36px, 0) scale(1.1);
+  }
+}
+
+@keyframes telemetryScan {
+  0% {
+    transform: translateY(-4vh);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.45;
+  }
+  88% {
+    opacity: 0.32;
+  }
+  100% {
+    transform: translateY(104vh);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-orb,
+  .ambient-scan {
+    animation: none !important;
+  }
 }
 
 @media (max-width: 900px) {
@@ -545,75 +953,38 @@ watch(() => auth.demoMode, syncSubjects)
     min-height: 100vh;
     overflow: visible;
   }
-  .sidebar {
+  .sidebar,
+  .sidebar.collapsed {
     width: 100%;
     height: auto;
-    padding: 12px 14px 10px;
-    gap: 10px;
-    border-right: none;
-    border-bottom: 1px solid var(--border-hairline);
+    padding: 10px 12px;
+    align-items: stretch;
   }
-  .brand-seal {
-    width: 24px;
-    height: 24px;
-    font-size: 13px;
-    border-radius: 6px;
-  }
-  .brand-name {
-    font-size: 15px;
-  }
-  .brand-en,
+  .toggle-btn,
+  .rail-btn--toggle,
   .cmd-trigger,
-  .nav-group-label,
-  .demo-hint {
+  .group-label {
     display: none;
   }
-  .subject-switcher {
-    padding: 0 0 8px;
-  }
-  .nav-list {
+  .nav-scroll {
     flex-direction: row;
     overflow-x: auto;
     gap: 4px;
-    padding-bottom: 2px;
   }
   .nav-item {
-    flex-shrink: 0;
-    white-space: nowrap;
-    padding: 7px 11px;
-    font-size: 12.5px;
-  }
-  .nav-item__icon {
-    width: 14px;
-    height: 14px;
-  }
-  .sidebar-bottom {
-    flex-direction: row;
-    align-items: center;
-    gap: 6px;
-    padding-top: 8px;
-    overflow-x: auto;
-  }
-  .side-action {
     width: auto;
     flex-shrink: 0;
     white-space: nowrap;
-    padding: 6px 10px;
-    font-size: 11.5px;
-  }
-  .user-card {
-    flex-shrink: 0;
-    margin-top: 0;
-    padding: 0 0 0 4px;
-    border-top: none;
-  }
-  .user-info {
-    display: none;
   }
   .main-canvas {
     height: auto;
-    min-height: 0;
+    margin: 0;
+    border-radius: 0;
+    border: none;
     overflow: visible;
+  }
+  .ambient-stage {
+    display: none;
   }
 }
 </style>

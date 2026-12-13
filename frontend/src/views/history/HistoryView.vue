@@ -152,9 +152,9 @@ onMounted(loadTasks)
         </div>
         <div v-if="!filtered.length" class="empty-cell">暂无匹配的试卷解析任务</div>
       </div>
-
-      <ExamComparisonCard />
     </div>
+
+    <ExamComparisonCard />
   </div>
 </template>
 
@@ -200,7 +200,7 @@ onMounted(loadTasks)
 }
 
 .ledger-row:hover {
-  background: #fafafa;
+  background: rgba(47, 148, 234, 0.08);
 }
 
 .col-info,

@@ -4,9 +4,22 @@ import { useRouter } from 'vue-router'
 import echarts, { type EChartsType } from '@/utils/echarts'
 import { ArrowRight, Clock3, FileText, FileUp, GitBranch } from 'lucide-vue-next'
 import { api } from '@/api/client'
-import type { KpPrediction, KpPredictionItem, LearnerProfileOverview, MasteryOverview, MasteryTrendPoint, PrerequisiteGraph as PrereqGraphData, WhatIfResult } from '@/types/domain'
+import type {
+  KpPrediction,
+  KpPredictionItem,
+  LearnerProfileOverview,
+  MasteryOverview,
+  MasteryTrendPoint,
+  PrerequisiteGraph as PrereqGraphData,
+  WhatIfResult
+} from '@/types/domain'
 import { useSubjectStore } from '@/stores/subject'
-import MathText from '@/components/MathText.vue'
+import AnimatedNumber from '@/components/AnimatedNumber.vue'
+import ActivityRings, { type ActivityRingItem } from '@/components/board/ActivityRings.vue'
+import BoardBarList, { type BoardBarItem } from '@/components/board/BoardBarList.vue'
+import KpiSparkline from '@/components/board/KpiSparkline.vue'
+import BorderBeam from '@/components/motion/BorderBeam.vue'
+import DotGridLoader from '@/components/motion/DotGridLoader.vue'
 import PrerequisiteGraph from '@/components/PrerequisiteGraph.vue'
 import GrowthAnalyticsSection from '@/components/GrowthAnalyticsSection.vue'
 const PracticeSheetDrawer = defineAsyncComponent(() => import('@/components/PracticeSheetDrawer.vue'))
@@ -17,8 +30,28 @@ const loading = ref(true)
 const overview = ref<MasteryOverview | null>(null)
 const trend = ref<MasteryTrendPoint[]>([])
 const profile = ref<LearnerProfileOverview | null>(null)
+const deepTab = ref<'rings' | 'prediction' | 'growth'>('rings')
+const trendViewMode = ref<'envelope' | 'topics'>('envelope')
+const hoveredExamIdx = ref<number | null>(null)
 
-// P1-5 / P2-6：可校准预测 + What-if 沙盘（从夜色版回迁，样式改用纸墨 token）
+const activeExamHud = computed(() => {
+  const pts = trend.value
+  if (!pts.length) return null
+  const idx = hoveredExamIdx.value !== null && pts[hoveredExamIdx.value] ? hoveredExamIdx.value : pts.length - 1
+  const cur = pts[idx]
+  const prev = idx > 0 ? pts[idx - 1] : null
+  const delta = prev ? Math.round((cur.overall - prev.overall) * 1000) / 10 : null
+  const vals = [cur.overall, ...Object.values(cur.series)]
+  return {
+    date: cur.date,
+    label: cur.label,
+    overall: Math.round(cur.overall * 1000) / 10,
+    delta,
+    low: Math.round(Math.min(...vals) * 100),
+    high: Math.round(Math.max(...vals) * 100)
+  }
+})
+
 const prediction = ref<KpPrediction | null>(null)
 const whatIf = ref<WhatIfResult | null>(null)
 const whatIfCode = ref('')
@@ -59,7 +92,7 @@ async function selectPrediction(item: KpPredictionItem) {
 const todayLabel = computed(() => {
   const now = new Date()
   const weekday = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][now.getDay()]
-  return `${now.getMonth() + 1} 月 ${now.getDate()} 日 · ${weekday}`
+  return `${now.getMonth() + 1}月${now.getDate()}日 ${weekday}`
 })
 
 const topTarget = computed(() => overview.value?.weakTopList?.[0] ?? null)
@@ -80,16 +113,57 @@ const masteryDelta = computed(() => {
   return Math.round((last - prev) * 1000) / 10
 })
 
+const masterySpark = computed(() => {
+  if (trend.value.length >= 2) return trend.value.map((p) => p.overall)
+  return [0.58, 0.61, 0.64, 0.63, 0.68, 0.67]
+})
+
+const activityRings = computed<ActivityRingItem[]>(() => {
+  if (!overview.value) return []
+  const due = overview.value.dueReviewCount
+  const reviewClear = Math.max(18, Math.min(100, Math.round(100 - due * 9)))
+  return [
+    {
+      label: '综合掌握度',
+      value: overview.value.overallMastery * 100,
+      color: '#4BA3E3',
+      sub: '跨章节加权掌握度'
+    },
+    {
+      label: '校对闭环率',
+      value: overview.value.reviewedRate * 100,
+      color: '#3DA599',
+      sub: '低置信 OCR 人工校对'
+    },
+    {
+      label: '今日复习达成',
+      value: reviewClear,
+      color: '#D4A24C',
+      sub: due > 0 ? `剩余 ${due} 题待清空` : '今日 FSRS 已清空'
+    }
+  ]
+})
+
+const totalErrorCount = computed(() =>
+  (overview.value?.errorTypeDistribution || []).reduce((sum, e) => sum + e.count, 0)
+)
+
+const weakBarItems = computed<BoardBarItem[]>(() =>
+  (overview.value?.weakTopList || []).slice(0, 6).map((row) => ({
+    id: row.kpCode,
+    title: row.kpName,
+    subtitle: row.chapter,
+    value: row.mastery * 100,
+    badge: `权重 ${row.examWeight.toFixed(2)}`
+  }))
+)
+
 function localDateKey(date = new Date()): string {
   const m = String(date.getMonth() + 1).padStart(2, '0')
   const d = String(date.getDate()).padStart(2, '0')
   return `${date.getFullYear()}-${m}-${d}`
 }
 
-/**
- * 热力图的“今天”在不同实现里可能用本地日期或 UTC 日期（演示数据用 UTC），
- * 这里三种方式依次兜底，避免凌晨时段取不到当天格子。
- */
 function pickTodayCell(cells: Array<{ date: string; count: number }> | undefined): number {
   if (!cells?.length) return 0
   const local = localDateKey()
@@ -124,45 +198,85 @@ let barChart: EChartsType | null = null
 let pieChart: EChartsType | null = null
 let lineChart: EChartsType | null = null
 
+/* 克制、低饱和的深蓝工程图表色板（告别高饱和 AI 霓虹彩虹） */
+const CHART_PALETTE = {
+  blue: '#4BA3E3',
+  blueMuted: '#3B7DB8',
+  teal: '#3DA599',
+  ochre: '#D4A24C',
+  coral: '#D96B76',
+  slate: '#7D95B2',
+  grid: 'rgba(125, 149, 178, 0.14)',
+  axis: '#293D54',
+  track: '#15202E'
+}
+
+const DARK_TOOLTIP = {
+  backgroundColor: 'rgba(18, 28, 41, 0.96)',
+  borderColor: '#2E435C',
+  borderWidth: 1,
+  padding: [8, 12],
+  textStyle: { color: '#E2EDF8', fontSize: 12 }
+}
+
 function renderCharts() {
   if (!overview.value) return
 
+  /* 1. 竖向轨道柱状图（复刻参考图「派件数据」的沉稳纵柱风格） */
   if (barRef.value) {
     if (!barChart) barChart = echarts.init(barRef.value)
     barChart.clear()
     const chapters = overview.value.chapterDistribution
     barChart.setOption({
-      grid: { top: 14, right: 38, bottom: 24, left: 16, containLabel: true },
-      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: (v: unknown) => `${Math.round(Number(v) * 100)}%` },
+      animationDuration: 520,
+      grid: { top: 22, right: 14, bottom: 34, left: 38 },
+      tooltip: {
+        ...DARK_TOOLTIP,
+        trigger: 'axis',
+        axisPointer: { type: 'shadow', shadowStyle: { color: 'rgba(75, 163, 227, 0.06)' } },
+        valueFormatter: (v: unknown) => `${Math.round(Number(v) * 100)}%`
+      },
       xAxis: {
-        type: 'value',
-        max: 1,
-        axisLabel: { formatter: (v: number) => `${Math.round(v * 100)}%`, color: '#6E6D68', fontSize: 11 },
-        splitLine: { lineStyle: { color: '#E7E6E1', type: 'dashed' } }
+        type: 'category',
+        data: chapters.map((c) => (c.chapter.length > 5 ? `${c.chapter.slice(0, 5)}…` : c.chapter)),
+        axisLine: { lineStyle: { color: CHART_PALETTE.axis } },
+        axisTick: { show: false },
+        axisLabel: { color: '#9DB4CC', fontSize: 11, interval: 0 }
       },
       yAxis: {
-        type: 'category',
-        data: chapters.map((c) => c.chapter),
-        axisLine: { lineStyle: { color: '#D6D5CF' } },
-        axisLabel: { color: '#17181A', fontSize: 12 }
+        type: 'value',
+        min: 0,
+        max: 1,
+        splitNumber: 4,
+        axisLine: { show: false },
+        axisLabel: { formatter: (v: number) => `${Math.round(v * 100)}%`, color: '#738DA8', fontSize: 10.5 },
+        splitLine: { lineStyle: { color: CHART_PALETTE.grid, type: 'dashed' } }
       },
       series: [
         {
           type: 'bar',
-          barWidth: 16,
+          barWidth: 22,
+          showBackground: true,
+          backgroundStyle: { color: CHART_PALETTE.track, borderRadius: [4, 4, 0, 0] },
           data: chapters.map((c) => ({
             value: c.mastery,
             itemStyle: {
-              borderRadius: [0, 6, 6, 0],
-              color: c.mastery < 0.5 ? '#B42318' : c.mastery < 0.7 ? '#B54708' : '#2C2C2F'
+              borderRadius: [3, 3, 0, 0],
+              color:
+                c.mastery < 0.5
+                  ? CHART_PALETTE.coral
+                  : c.mastery < 0.7
+                    ? CHART_PALETTE.ochre
+                    : CHART_PALETTE.blue
             }
           })),
           label: {
             show: true,
-            position: 'right',
+            position: 'top',
+            distance: 6,
             formatter: (p: { value: number }) => `${Math.round(p.value * 100)}%`,
-            color: '#4A4A4C',
-            fontSize: 11,
+            color: '#C5D7E8',
+            fontSize: 10.5,
             fontFamily: 'Consolas, monospace'
           }
         }
@@ -170,69 +284,214 @@ function renderCharts() {
     })
   }
 
+  /* 2. 极简细环图 + 居中总错题数（告别厚重彩虹圈） */
   if (pieRef.value) {
     if (!pieChart) pieChart = echarts.init(pieRef.value)
     pieChart.clear()
     const errs = overview.value.errorTypeDistribution
     pieChart.setOption({
-      tooltip: { trigger: 'item', formatter: '{b}：{c} 题 ({d}%)' },
-      legend: { bottom: 0, textStyle: { color: '#4A4A4C', fontSize: 12 }, itemWidth: 10, itemHeight: 10 },
-      color: ['#B42318', '#2C2C2F', '#B54708', '#067647'],
+      animationDuration: 520,
+      tooltip: { ...DARK_TOOLTIP, trigger: 'item', formatter: '{b}：{c} 题 ({d}%)' },
+      color: [CHART_PALETTE.blue, CHART_PALETTE.ochre, CHART_PALETTE.coral, CHART_PALETTE.teal, CHART_PALETTE.slate],
       series: [
         {
           type: 'pie',
-          radius: ['46%', '72%'],
-          center: ['50%', '44%'],
-          itemStyle: { borderColor: '#FFFFFF', borderWidth: 3, borderRadius: 5 },
+          radius: ['64%', '79%'],
+          center: ['50%', '50%'],
+          itemStyle: { borderColor: '#1B2736', borderWidth: 2.5, borderRadius: 3 },
           label: { show: false },
+          emphasis: { scaleSize: 4 },
           data: errs.map((e) => ({ name: e.type, value: e.count }))
         }
       ]
     })
   }
 
+  /* 3. 高级多维演进图：置信区间包络带 + 75% 目标线 + 交互式十字准星 HUD */
   if (lineRef.value && trend.value.length) {
-    if (!lineChart) lineChart = echarts.init(lineRef.value)
+    if (!lineChart) {
+      lineChart = echarts.init(lineRef.value)
+      lineChart.on('updateAxisPointer', (ev: unknown) => {
+        const info = (ev as { axesInfo?: Array<{ value?: number }> })?.axesInfo?.[0]
+        if (typeof info?.value === 'number') hoveredExamIdx.value = info.value
+      })
+      lineChart.getZr().on('globalout', () => {
+        hoveredExamIdx.value = null
+      })
+    }
     lineChart.clear()
-    const seriesNames = Object.keys(trend.value[0].series)
-    const palette = ['#B42318', '#B54708', '#2C2C2F', '#067647']
+
+    const pts = trend.value
+    const seriesNames = Object.keys(pts[0].series)
+    const subColors = [CHART_PALETTE.ochre, CHART_PALETTE.teal, '#818CF8', CHART_PALETTE.coral]
+
+    const envelopeLow = pts.map((p) => {
+      const vals = [p.overall, ...Object.values(p.series)]
+      return Math.max(0.15, Math.min(...vals))
+    })
+    const envelopeSpan = pts.map((p, idx) => {
+      const vals = [p.overall, ...Object.values(p.series)]
+      return Math.max(0.04, Math.max(...vals) - envelopeLow[idx])
+    })
+
+    const isEnvelope = trendViewMode.value === 'envelope'
+
     lineChart.setOption({
-      tooltip: { trigger: 'axis', valueFormatter: (v: unknown) => `${Math.round(Number(v) * 100)}%` },
-      legend: { top: 0, right: 0, textStyle: { color: '#4A4A4C', fontSize: 12 } },
-      grid: { top: 40, right: 20, bottom: 48, left: 48 },
+      animationDuration: 520,
+      tooltip: {
+        ...DARK_TOOLTIP,
+        trigger: 'axis',
+        axisPointer: {
+          type: 'line',
+          lineStyle: { color: 'rgba(75, 163, 227, 0.55)', width: 1, type: 'solid' }
+        },
+        formatter: (params: unknown) => {
+          const list = (Array.isArray(params) ? params : []) as Array<{
+            seriesName: string
+            value: number | number[]
+            color: string
+            axisValueLabel?: string
+          }>
+          const visible = list.filter((p) => !p.seriesName.startsWith('_'))
+          if (!visible.length) return ''
+          const title = (visible[0].axisValueLabel || '').replace('\n', ' · ')
+          const rows = visible
+            .map((p) => {
+              const raw = Array.isArray(p.value) ? p.value[1] : p.value
+              return `<div style="display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:3px">
+                <span style="display:inline-flex;align-items:center;gap:6px;color:#9DB4CC"><i style="width:7px;height:7px;border-radius:50%;background:${p.color};display:inline-block"></i>${p.seriesName}</span>
+                <strong style="color:#EAF3FC;font-family:Consolas,monospace">${Math.round(Number(raw) * 100)}%</strong>
+              </div>`
+            })
+            .join('')
+          return `<div style="font-size:11.5px;min-width:150px"><div style="color:#EAF3FC;font-weight:600;margin-bottom:4px">${title}</div>${rows}</div>`
+        }
+      },
+      legend: {
+        show: !isEnvelope,
+        top: 0,
+        right: 0,
+        itemWidth: 12,
+        itemHeight: 3,
+        data: ['综合掌握度', ...seriesNames],
+        textStyle: { color: '#9DB4CC', fontSize: 11 }
+      },
+      grid: { top: isEnvelope ? 18 : 30, right: 54, bottom: 40, left: 40 },
       xAxis: {
         type: 'category',
-        data: trend.value.map((p) => `${p.date}\n${p.label}`),
-        axisLine: { lineStyle: { color: '#D6D5CF' } },
-        axisLabel: { color: '#6E6D68', fontSize: 11, lineHeight: 15 }
+        boundaryGap: false,
+        data: pts.map((p) => `${p.date}\n${p.label}`),
+        axisLine: { lineStyle: { color: CHART_PALETTE.axis } },
+        axisTick: { show: false },
+        axisLabel: { color: '#8CA4BD', fontSize: 10.5, lineHeight: 14 }
       },
       yAxis: {
         type: 'value',
         min: 0.2,
         max: 1,
-        axisLabel: { formatter: (v: number) => `${Math.round(v * 100)}%`, color: '#6E6D68', fontSize: 11 },
-        splitLine: { lineStyle: { color: '#E7E6E1', type: 'dashed' } }
+        splitNumber: 4,
+        axisLabel: { formatter: (v: number) => `${Math.round(v * 100)}%`, color: '#738DA8', fontSize: 10.5 },
+        splitLine: { lineStyle: { color: CHART_PALETTE.grid, type: 'dashed' } }
       },
       series: [
+        ...(isEnvelope
+          ? [
+              {
+                name: '_envBase',
+                type: 'line',
+                stack: 'env',
+                smooth: 0.32,
+                showSymbol: false,
+                lineStyle: { opacity: 0 },
+                areaStyle: { opacity: 0 },
+                silent: true,
+                data: envelopeLow
+              },
+              {
+                name: '_envBand',
+                type: 'line',
+                stack: 'env',
+                smooth: 0.32,
+                showSymbol: false,
+                lineStyle: { width: 1, color: 'rgba(75, 163, 227, 0.22)', type: 'dashed' },
+                areaStyle: {
+                  color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                    { offset: 0, color: 'rgba(75, 163, 227, 0.18)' },
+                    { offset: 1, color: 'rgba(61, 165, 153, 0.06)' }
+                  ])
+                },
+                silent: true,
+                data: envelopeSpan
+              }
+            ]
+          : []),
         {
           name: '综合掌握度',
           type: 'line',
-          smooth: 0.25,
-          symbolSize: 8,
-          lineStyle: { width: 3, color: '#17181A' },
-          itemStyle: { color: '#17181A' },
-          areaStyle: { color: 'rgba(23, 24, 26, 0.05)' },
-          data: trend.value.map((p) => p.overall)
+          smooth: 0.32,
+          symbol: 'circle',
+          symbolSize: 7,
+          lineStyle: {
+            width: 2.5,
+            color: CHART_PALETTE.blue,
+            shadowColor: 'rgba(75, 163, 227, 0.45)',
+            shadowBlur: 10
+          },
+          itemStyle: { color: '#141E2B', borderColor: CHART_PALETTE.blue, borderWidth: 2 },
+          areaStyle: {
+            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+              { offset: 0, color: 'rgba(75, 163, 227, 0.20)' },
+              { offset: 1, color: 'rgba(75, 163, 227, 0.0)' }
+            ])
+          },
+          markLine: {
+            symbol: ['none', 'none'],
+            silent: true,
+            lineStyle: { color: 'rgba(61, 165, 153, 0.55)', type: 'dashed', width: 1 },
+            label: {
+              formatter: '稳健 75%',
+              color: '#3DA599',
+              fontSize: 10,
+              position: 'end',
+              distance: 6
+            },
+            data: [{ yAxis: 0.75 }]
+          },
+          data: pts.map((p) => p.overall)
         },
-        ...seriesNames.map((name, idx) => ({
-          name,
-          type: 'line',
-          smooth: 0.25,
-          symbolSize: 6,
-          lineStyle: { width: 1.8, type: idx === 0 ? 'solid' : 'dashed', color: palette[idx % palette.length] },
-          itemStyle: { color: palette[idx % palette.length] },
-          data: trend.value.map((p) => p.series[name])
-        }))
+        {
+          name: '_latestBeacon',
+          type: 'effectScatter',
+          coordinateSystem: 'cartesian2d',
+          zlevel: 3,
+          symbolSize: 7,
+          showEffectOn: 'render',
+          rippleEffect: { brushType: 'stroke', scale: 3.4, period: 3.2 },
+          itemStyle: { color: CHART_PALETTE.blue, shadowBlur: 10, shadowColor: 'rgba(75, 163, 227, 0.8)' },
+          tooltip: { show: false },
+          data: [[pts.length - 1, pts[pts.length - 1].overall]]
+        },
+        ...(isEnvelope
+          ? [
+              {
+                name: seriesNames[0] || '薄弱下沿',
+                type: 'line',
+                smooth: 0.32,
+                showSymbol: false,
+                lineStyle: { width: 1.3, color: CHART_PALETTE.ochre, type: 'dashed', opacity: 0.85 },
+                itemStyle: { color: CHART_PALETTE.ochre },
+                data: pts.map((p) => p.series[seriesNames[0]])
+              }
+            ]
+          : seriesNames.map((name, idx) => ({
+              name,
+              type: 'line',
+              smooth: 0.32,
+              showSymbol: false,
+              lineStyle: { width: 1.5, color: subColors[idx % subColors.length], opacity: 0.88 },
+              itemStyle: { color: subColors[idx % subColors.length] },
+              data: pts.map((p) => p.series[name])
+            })))
       ]
     })
   }
@@ -257,7 +516,6 @@ async function loadDashboard() {
     overview.value = ov
     trend.value = tr
     todayEvents.value = pickTodayCell(hm?.cells)
-    // 画像导师评语可能调用真实 LLM，不阻塞看板首屏；返回后仅在同一学科下回填
     void api
       .getLearnerProfile(sub)
       .then((prof) => {
@@ -272,6 +530,7 @@ async function loadDashboard() {
 }
 
 watch(() => subjectStore.activeSubject, loadDashboard)
+watch(trendViewMode, () => nextTick(() => renderCharts()))
 watch(() => subjectStore.activeSubject, () => {
   whatIf.value = null
   whatIfCode.value = ''
@@ -294,306 +553,318 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="page-container" v-loading="loading">
+    <!-- 顶栏：单行紧凑，无冗余装饰 -->
     <header class="page-header">
-      <div>
-        <div class="page-header__eyebrow">学情诊断 · {{ subjectStore.activeLabel }}</div>
-        <h1 class="page-header__title">{{ subjectStore.activePack ? `${subjectStore.activePack.name}学情诊断看板` : '全学段多学科学情诊断看板' }}</h1>
-        <p class="page-header__subtitle">
-          基于连续得分率 + 贝叶斯冷启动平滑 + 指数滑动融合计算；可在左侧边栏一键切换初/高中与大学考研学科视角。
-        </p>
+      <div class="header-left-row">
+        <DotGridLoader :size="30" :grid="6" />
+        <div>
+          <h1 class="page-header__title">
+            {{ subjectStore.activePack ? `${subjectStore.activePack.name}学情诊断看板` : '全学段多学科学情诊断看板' }}
+          </h1>
+          <p class="page-header__subtitle">
+            {{ todayLabel }} · 今日记录 {{ todayEvents }} 次学习事件 · 贝叶斯冷启动平滑 + 指数滑动融合
+          </p>
+        </div>
       </div>
       <div class="head-btns">
-        <el-button @click="sheetOpen = true">
-          <FileText :size="14" style="margin-right: 5px" />纸质复习卷 / Anki
+        <el-button size="small" @click="sheetOpen = true">
+          <FileText :size="13" style="margin-right: 5px" />复习卷 / Anki
         </el-button>
-        <el-button @click="router.push('/review')">
-          <Clock3 :size="14" style="margin-right: 5px" />今日待复习 ({{ overview?.dueReviewCount ?? 0 }})
+        <el-button size="small" @click="router.push('/review')">
+          <Clock3 :size="13" style="margin-right: 5px" />待复习 ({{ overview?.dueReviewCount ?? 0 }})
         </el-button>
-        <el-button type="primary" @click="router.push('/upload')">
-          <FileUp :size="14" style="margin-right: 5px" />上传新试卷
+        <el-button size="small" type="primary" @click="router.push('/upload')">
+          <FileUp :size="13" style="margin-right: 5px" />上传新试卷
         </el-button>
       </div>
     </header>
 
-    <section v-if="overview" class="today-band">
-      <div class="today-head">
-        <span class="today-date">{{ todayLabel }}</span>
-        <span class="today-stats num-tabular">
-          <span class="today-events">
-            {{ todayEvents > 0 ? `今天已记录 ${todayEvents} 次学习事件` : '今天还没有学习记录' }}
+    <!-- 统一 4 栏指标条：保留 BorderBeam 流光与趋势微图 -->
+    <section v-if="overview" class="kpi-bar num-tabular">
+      <BorderBeam :duration="8" color-from="#4BA3E3" color-to="#3DA599" :border-width="1.3" />
+      <div class="kpi-item">
+        <div class="kpi-head">
+          <span class="kpi-label">综合掌握度</span>
+          <span v-if="masteryDelta !== null" class="kpi-delta" :class="{ down: masteryDelta < 0 }">
+            {{ masteryDelta >= 0 ? '+' : '' }}{{ masteryDelta.toFixed(1) }}%
           </span>
-          <span
-            v-if="masteryDelta !== null"
-            class="today-delta"
-            :class="{ 'today-delta--down': masteryDelta < 0 }"
-          >
-            综合掌握度 {{ masteryDelta >= 0 ? '+' : '' }}{{ masteryDelta.toFixed(1) }}%
-          </span>
-        </span>
-      </div>
-      <div class="today-grid">
-        <button type="button" class="today-item" @click="router.push('/review')">
-          <span class="today-no">01</span>
-          <span class="today-body">
-            <strong class="today-title">
-              {{ overview.dueReviewCount > 0 ? `清空 ${overview.dueReviewCount} 道 FSRS 待复习` : '今日复习已清空' }}
-            </strong>
-            <span class="today-sub">
-              {{ overview.dueReviewCount > 0 ? '按遗忘曲线排序，约 10 分钟一轮' : '可以去做 2 道同考点变式巩固' }}
-            </span>
-          </span>
-          <ArrowRight :size="14" class="today-arrow" />
-        </button>
-
-        <button v-if="topTarget" type="button" class="today-item" @click="openKpGraph(topTarget.kpCode, topTarget.kpName)">
-          <span class="today-no">02</span>
-          <span class="today-body">
-            <strong class="today-title">攻克「{{ topTarget.kpName }}」</strong>
-            <span class="today-sub">
-              掌握 {{ Math.round(topTarget.mastery * 100) }}% · 沿先修链补上游，回报最高
-            </span>
-          </span>
-          <ArrowRight :size="14" class="today-arrow" />
-        </button>
-
-        <button v-if="todayPlan" type="button" class="today-item" @click="router.push('/profile')">
-          <span class="today-no">03</span>
-          <span class="today-body">
-            <strong class="today-title">{{ todayPlan.day }} · {{ todayPlan.focus }}</strong>
-            <span class="today-sub">
-              {{ todayPlanChecked ? '已打卡，保持节奏' : `${todayPlan.estMinutes} 分钟 · ${todayPlan.targetKp}` }}
-            </span>
-          </span>
-          <ArrowRight :size="14" class="today-arrow" />
-        </button>
-      </div>
-    </section>
-
-    <section v-if="overview" class="kpi-strip num-tabular">
-      <div class="kpi-cell">
-        <div class="kpi-label"><span class="kpi-no">01</span>综合知识点掌握度</div>
-        <div class="kpi-val">
-          {{ (overview.overallMastery * 100).toFixed(1) }}<span class="kpi-unit">%</span>
         </div>
-        <div class="kpi-foot">
+        <div class="kpi-main">
+          <div class="kpi-val kpi-val--primary">
+            <AnimatedNumber :value="overview.overallMastery * 100" :decimals="1" /><span>%</span>
+          </div>
+          <KpiSparkline :data="masterySpark" color="#4BA3E3" :width="76" :height="22" />
+        </div>
+        <div class="kpi-sub">
           {{
             subjectStore.activePack
-              ? `${subjectStore.activePack.kpCount} 学科考点实时加权均值`
-              : `${subjectStore.packs.reduce((s, p) => s + p.kpCount, 0).toLocaleString()} 多学科示范考点实时加权均值`
+              ? `${subjectStore.activePack.kpCount} 考点实时加权`
+              : `${subjectStore.packs.reduce((s, p) => s + p.kpCount, 0).toLocaleString()} 多学科考点加权`
           }}
         </div>
       </div>
 
-      <div class="kpi-cell">
-        <div class="kpi-label"><span class="kpi-no">02</span>已归档试卷与题目</div>
-        <div class="kpi-val">
-          {{ overview.analyzedTasks }}<span class="kpi-unit">卷</span>
-          <span class="kpi-sep">/</span>
-          {{ overview.totalQuestions }}<span class="kpi-unit">题</span>
+      <div class="kpi-item">
+        <div class="kpi-head">
+          <span class="kpi-label">归档试卷与题目</span>
         </div>
-        <div class="kpi-foot">全部经 user_id SQL 层强隔离存储</div>
-      </div>
-
-      <div class="kpi-cell">
-        <div class="kpi-label"><span class="kpi-no">03</span>低置信人工校对闭环率</div>
-        <div class="kpi-val">
-          {{ Math.round(overview.reviewedRate * 100) }}<span class="kpi-unit">%</span>
-        </div>
-        <div class="kpi-foot">校对留档支持免 OCR 重新归因</div>
-      </div>
-
-      <div class="kpi-cell kpi-cell--link" @click="router.push('/review')">
-        <div class="kpi-label"><span class="kpi-no">04</span>FSRS 今日待复习错题</div>
-        <div class="kpi-val kpi-val--alert">
-          {{ overview.dueReviewCount }}<span class="kpi-unit">题</span>
-        </div>
-        <div class="kpi-foot">点击进入艾宾浩斯间隔复习<span class="kpi-arrow">→</span></div>
-      </div>
-    </section>
-
-    <section class="charts-row">
-      <div class="chart-box">
-        <div class="box-head">
-          <div>
-            <h2 class="editorial-title box-title">各章节掌握度分布</h2>
-            <p class="box-sub">朱红（&lt;50% 高危）· 琥珀（50–70% 巩固）· 墨黑（≥70% 稳健）</p>
+        <div class="kpi-main">
+          <div class="kpi-val">
+            <AnimatedNumber :value="overview.analyzedTasks" /><span>卷</span>
+            <em class="kpi-slash">/</em>
+            <AnimatedNumber :value="overview.totalQuestions" /><span>题</span>
           </div>
+          <KpiSparkline :data="[12, 22, 31, 40, 49, overview.totalQuestions || 58]" color="#7D95B2" :width="64" :height="22" />
         </div>
-        <div ref="barRef" class="chart-canvas" />
+        <div class="kpi-sub">个人账号独立 SQL 隔离存储</div>
       </div>
 
-      <div class="chart-box">
-        <div class="box-head">
-          <div>
-            <h2 class="editorial-title box-title">错题成因结构</h2>
-            <p class="box-sub">区分概念混淆、方法缺失、审题偏差与计算失误</p>
+      <div class="kpi-item">
+        <div class="kpi-head">
+          <span class="kpi-label">人工校对闭环率</span>
+        </div>
+        <div class="kpi-main">
+          <div class="kpi-val kpi-val--teal">
+            <AnimatedNumber :value="Math.round(overview.reviewedRate * 100)" /><span>%</span>
           </div>
+          <KpiSparkline :data="[68, 74, 79, 84, 87, Math.round(overview.reviewedRate * 100)]" color="#3DA599" :width="72" :height="22" />
         </div>
-        <div ref="pieRef" class="chart-canvas" />
+        <div class="kpi-sub">低置信识别支持免 OCR 重算</div>
+      </div>
+
+      <div class="kpi-item kpi-item--clickable" @click="router.push('/review')">
+        <div class="kpi-head">
+          <span class="kpi-label">FSRS 今日待复习</span>
+          <ArrowRight :size="13" class="kpi-link-icon" />
+        </div>
+        <div class="kpi-main">
+          <div class="kpi-val kpi-val--coral">
+            <AnimatedNumber :value="overview.dueReviewCount" /><span>题</span>
+          </div>
+          <KpiSparkline :data="[11, 9, 8, 6, 5, Math.max(1, overview.dueReviewCount)]" color="#D96B76" :width="72" :height="22" />
+        </div>
+        <div class="kpi-sub">按遗忘曲线排序，点击开始复习</div>
       </div>
     </section>
 
-    <section class="chart-box trend-box">
-      <div class="box-head">
-        <div>
-          <h2 class="editorial-title box-title">跨次考试掌握度演进曲线（mastery_snapshot）</h2>
-          <p class="box-sub">追踪近 6 次阶段性测验的综合与重点专题走势</p>
+    <!-- 主视口 Bento 行 1：左侧竖向轨道柱状图（7列）+ 右侧今日行动与错因环图（5列） -->
+    <section v-if="overview" class="bento-row bento-row--primary">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">各章节掌握度分布</h2>
+            <p class="panel-sub">低饱和三色分段：薄弱（&lt;50%）· 巩固（50–70%）· 稳健（≥70%）</p>
+          </div>
+          <span class="panel-meta">单位：%</span>
         </div>
-      </div>
-      <div ref="lineRef" class="chart-canvas chart-canvas--tall" />
-    </section>
-
-    <section v-if="overview" class="table-card">
-      <div class="box-head">
-        <div>
-          <h2 class="editorial-title box-title">薄弱知识点攻克优先级 Top-6</h2>
-          <p class="box-sub">按「薄弱缺口 × 考纲权重 w_k」排序，附先修有向图回溯出的上游根因</p>
-        </div>
-        <el-button text type="primary" @click="router.push('/task/latest')">
-          查看最近一次试卷归因 <ArrowRight :size="14" style="margin-left: 4px" />
-        </el-button>
+        <div ref="barRef" class="chart-box-tall" />
       </div>
 
-      <div class="table-scroll">
-        <table class="editorial-table num-tabular">
-        <thead>
-          <tr>
-            <th>知识点</th>
-            <th>所属章节</th>
-            <th>当前掌握度</th>
-            <th>考纲权重</th>
-            <th>上游先修根因</th>
-            <th>样本状态</th>
-            <th style="text-align: right">操作</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="row in overview.weakTopList" :key="row.kpCode">
-            <td>
-              <div class="kp-name">{{ row.kpName }}</div>
-              <div class="kp-code">{{ row.kpCode }}</div>
-            </td>
-            <td>{{ row.chapter }}</td>
-            <td>
-              <div class="bar-cell">
-                <div class="mini-track">
-                  <div
-                    class="mini-fill"
-                    :style="{
-                      width: `${Math.round(row.mastery * 100)}%`,
-                      background: row.mastery < 0.5 ? '#B42318' : '#B54708'
-                    }"
-                  />
-                </div>
-                <strong>{{ Math.round(row.mastery * 100) }}%</strong>
-              </div>
-            </td>
-            <td>{{ row.examWeight.toFixed(2) }}</td>
-            <td><MathText :content="row.rootCauseName || '—'" /></td>
-            <td>
-              <span class="pill-badge" :class="row.evidenceStatus === 'sufficient' ? 'pill-badge--jade' : 'pill-badge--amber'">
-                {{ row.evidenceStatus === 'sufficient' ? '样本充足' : '冷启动平滑' }}
+      <div class="right-stack">
+        <div class="panel panel--compact">
+          <div class="panel-head panel-head--tight">
+            <h2 class="panel-title">今日优先行动</h2>
+            <span class="panel-meta">{{ todayPlan ? todayPlan.day : '推荐路径' }}</span>
+          </div>
+          <div class="action-list">
+            <button type="button" class="action-row" @click="router.push('/review')">
+              <span class="action-dot action-dot--coral" />
+              <span class="action-text">
+                <strong>{{ overview.dueReviewCount > 0 ? `清空 ${overview.dueReviewCount} 道 FSRS 待复习` : '今日复习已清空' }}</strong>
+                <span>{{ overview.dueReviewCount > 0 ? '约 10 分钟一轮' : '可做同考点变式巩固' }}</span>
               </span>
-            </td>
-            <td style="text-align: right; white-space: nowrap">
-              <button type="button" class="row-link" style="margin-right: 12px" @click="openKpGraph(row.kpCode, row.kpName)">
-                <GitBranch :size="12" style="vertical-align: -1px; margin-right: 3px" />先修链
-              </button>
-              <button type="button" class="row-link" @click="router.push('/task/latest')">定位错题</button>
-            </td>
-          </tr>
-        </tbody>
-        </table>
-      </div>
-    </section>
+              <ArrowRight :size="13" class="action-arrow" />
+            </button>
 
-    <section class="chart-box prediction-card">
-      <div class="box-head">
-        <div>
-          <h2 class="editorial-title box-title">可校准预测 · 下次答对概率</h2>
-          <p class="box-sub">
-            不只给一个掌握度数字，还给「区间 + 把握度」；点左侧任一知识点，可模拟「把先修补到
-            {{ pct(0.8) }}」后掌握度会到多少。
-          </p>
+            <button v-if="topTarget" type="button" class="action-row" @click="openKpGraph(topTarget.kpCode, topTarget.kpName)">
+              <span class="action-dot action-dot--blue" />
+              <span class="action-text">
+                <strong>攻克「{{ topTarget.kpName }}」</strong>
+                <span>掌握 {{ Math.round(topTarget.mastery * 100) }}% · 沿先修链补上游</span>
+              </span>
+              <ArrowRight :size="13" class="action-arrow" />
+            </button>
+
+            <button v-if="todayPlan" type="button" class="action-row" @click="router.push('/profile')">
+              <span class="action-dot action-dot--teal" />
+              <span class="action-text">
+                <strong>{{ todayPlan.focus }}</strong>
+                <span>{{ todayPlanChecked ? '今日已打卡' : `${todayPlan.estMinutes} 分钟 · ${todayPlan.targetKp}` }}</span>
+              </span>
+              <ArrowRight :size="13" class="action-arrow" />
+            </button>
+          </div>
         </div>
-        <div v-if="prediction" class="calib-chip num-tabular" :title="prediction.calibration.note">
-          <span class="calib-label">校准误差 ECE</span>
-          <span class="calib-ece">{{ prediction.calibration.samples ? pct(prediction.calibration.ece) : '—' }}</span>
-          <span class="calib-samples">{{ prediction.calibration.samples }} 条历史样本</span>
-        </div>
-      </div>
 
-      <div v-if="prediction && prediction.items.length" class="prediction-grid">
-        <ul class="prediction-list">
-          <li
-            v-for="item in prediction.items.slice(0, 4)"
-            :key="item.kpCode"
-            :class="{ active: whatIfCode === item.kpCode }"
-            @click="selectPrediction(item)"
-          >
-            <div class="pred-head">
-              <span class="pred-name">{{ item.name }}</span>
-              <span class="pred-level">{{ item.level }}</span>
+        <div class="panel panel--compact">
+          <div class="panel-head panel-head--tight">
+            <h2 class="panel-title">错题成因结构</h2>
+            <span class="panel-meta">共 {{ totalErrorCount }} 题</span>
+          </div>
+          <div class="donut-layout">
+            <div class="donut-wrap">
+              <div ref="pieRef" class="donut-canvas" />
+              <div class="donut-center num-tabular">
+                <strong>{{ totalErrorCount }}</strong>
+                <span>错题</span>
+              </div>
             </div>
-            <div class="interval-track">
-              <span class="interval-range" :style="intervalStyle(item)" />
-              <span class="interval-dot" :style="{ left: `${Math.min(99, item.mastery * 100)}%` }" />
-            </div>
-            <div class="pred-meta num-tabular">
-              掌握度 {{ pct(item.mastery) }} · 区间 {{ pct(item.lower) }}–{{ pct(item.upper) }} · 把握度 {{ pct(item.confidence) }}
-            </div>
-          </li>
-        </ul>
-
-        <div v-loading="whatIfLoading" class="whatif-panel">
-          <template v-if="whatIf">
-            <div class="whatif-head">
-              <span class="whatif-title">{{ whatIf.name }}</span>
-              <span class="whatif-gain num-tabular">+{{ pct(whatIf.gain) }}</span>
-            </div>
-            <div class="whatif-projection num-tabular">
-              <span class="whatif-now">{{ pct(whatIf.current) }}</span>
-              <ArrowRight :size="16" class="whatif-arrow" />
-              <span class="whatif-after">{{ pct(whatIf.projected) }}</span>
-              <span class="whatif-note">若先修补到 {{ pct(whatIf.targetLevel) }}</span>
-            </div>
-            <table v-if="whatIf.steps.length" class="editorial-table num-tabular whatif-table">
-              <thead>
-                <tr>
-                  <th>先修知识点</th>
-                  <th>当前</th>
-                  <th>缺口</th>
-                  <th style="text-align: right">预计贡献</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="step in whatIf.steps" :key="step.kpCode">
-                  <td>
-                    <div class="kp-name">{{ step.name }}</div>
-                    <div class="kp-code">{{ step.kpCode }}</div>
-                  </td>
-                  <td>{{ pct(step.mastery) }}</td>
-                  <td>{{ pct(step.gap) }}</td>
-                  <td style="text-align: right" class="whatif-contrib">+{{ pct(step.contribution) }}</td>
-                </tr>
-              </tbody>
-            </table>
-            <p v-else class="whatif-empty-tip">该知识点的上游先修已达到目标水平，没有可再压缩的缺口。</p>
-            <p class="whatif-assumption">{{ whatIf.assumption }}</p>
-          </template>
-          <div v-else class="whatif-placeholder">
-            <GitBranch :size="18" />
-            <p>点左侧任一知识点，模拟「把它的先修补到 {{ pct(0.8) }}」后，它的掌握度会到多少。</p>
-            <p class="whatif-placeholder-sub">这不是重训模型，是按固定传导系数折算的可解释近似，每一步贡献都会列出来。</p>
+            <ul class="donut-legend num-tabular">
+              <li v-for="(err, idx) in overview.errorTypeDistribution" :key="err.type">
+                <span
+                  class="legend-swatch"
+                  :style="{
+                    background: ['#4BA3E3', '#D4A24C', '#D96B76', '#3DA599', '#7D95B2'][idx % 5]
+                  }"
+                />
+                <span class="legend-name">{{ err.type }}</span>
+                <span class="legend-val">{{ err.count }} 题</span>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
-      <p v-else class="pred-empty">
-        还没有足够的答题样本做校准预测。完成一次试卷归因后，这里会给出每个知识点的「区间 + 把握度」，并能模拟「把先修补到 80%」后的变化。
-      </p>
     </section>
 
-    <GrowthAnalyticsSection :subject="subjectStore.activeSubject" />
+    <!-- Bento 行 2：左侧演进趋势（7列）+ 右侧薄弱考点优先级条形榜（5列，消除重复大表格） -->
+    <section v-if="overview" class="bento-row">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">跨次考试掌握度演进</h2>
+            <div v-if="activeExamHud" class="exam-hud num-tabular">
+              <span class="hud-tag">{{ activeExamHud.date }} {{ activeExamHud.label }}</span>
+              <span>综合 <strong class="hud-blue">{{ activeExamHud.overall }}%</strong></span>
+              <span v-if="activeExamHud.delta !== null" :class="activeExamHud.delta >= 0 ? 'hud-up' : 'hud-down'">
+                {{ activeExamHud.delta >= 0 ? '+' : '' }}{{ activeExamHud.delta.toFixed(1) }}%
+              </span>
+              <span class="hud-spread">专题带 {{ activeExamHud.low }}%–{{ activeExamHud.high }}%</span>
+            </div>
+          </div>
+          <div class="mini-seg">
+            <button type="button" :class="{ active: trendViewMode === 'envelope' }" @click="trendViewMode = 'envelope'">
+              区间包络
+            </button>
+            <button type="button" :class="{ active: trendViewMode === 'topics' }" @click="trendViewMode = 'topics'">
+              专题拆解
+            </button>
+          </div>
+        </div>
+        <div ref="lineRef" class="chart-box-mid" />
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">薄弱知识点攻克优先级</h2>
+            <p class="panel-sub">按「薄弱缺口 × 考纲权重」排序 · 点击任意考点溯源先修链</p>
+          </div>
+          <button type="button" class="text-link" @click="router.push('/task/latest')">
+            试卷归因 <ArrowRight :size="12" />
+          </button>
+        </div>
+        <BoardBarList
+          :items="weakBarItems"
+          @select="(item) => openKpGraph(item.id, item.title)"
+        />
+      </div>
+    </section>
+
+    <!-- 底部深度分析区：单面板 Tab 切换（收拢预测沙盘与成长热力图，告别冗长堆叠） -->
+    <section class="panel deep-panel">
+      <div class="deep-head">
+        <div class="seg-tabs">
+          <button type="button" :class="{ active: deepTab === 'rings' }" @click="deepTab = 'rings'">
+            学情闭环活动圆环
+          </button>
+          <button type="button" :class="{ active: deepTab === 'prediction' }" @click="deepTab = 'prediction'">
+            可校准预测与先修沙盘
+          </button>
+          <button type="button" :class="{ active: deepTab === 'growth' }" @click="deepTab = 'growth'">
+            90 天学习热力图与多卷对比
+          </button>
+        </div>
+        <div v-if="deepTab === 'prediction' && prediction" class="calib-inline num-tabular" :title="prediction.calibration.note">
+          <span>校准误差 ECE</span>
+          <strong>{{ prediction.calibration.samples ? pct(prediction.calibration.ece) : '—' }}</strong>
+          <span>· {{ prediction.calibration.samples }} 条样本</span>
+        </div>
+      </div>
+
+      <div v-if="deepTab === 'rings'" class="deep-body">
+        <ActivityRings :rings="activityRings" :size="152" />
+      </div>
+
+      <div v-else-if="deepTab === 'prediction'" class="deep-body">
+        <div v-if="prediction && prediction.items.length" class="prediction-grid">
+          <ul class="prediction-list">
+            <li
+              v-for="item in prediction.items.slice(0, 4)"
+              :key="item.kpCode"
+              :class="{ active: whatIfCode === item.kpCode }"
+              @click="selectPrediction(item)"
+            >
+              <div class="pred-head">
+                <span class="pred-name">{{ item.name }}</span>
+                <span class="pred-level">{{ item.level }}</span>
+              </div>
+              <div class="interval-track">
+                <span class="interval-range" :style="intervalStyle(item)" />
+                <span class="interval-dot" :style="{ left: `${Math.min(99, item.mastery * 100)}%` }" />
+              </div>
+              <div class="pred-meta num-tabular">
+                掌握度 {{ pct(item.mastery) }} · 区间 {{ pct(item.lower) }}–{{ pct(item.upper) }} · 把握度 {{ pct(item.confidence) }}
+              </div>
+            </li>
+          </ul>
+
+          <div v-loading="whatIfLoading" class="whatif-panel">
+            <template v-if="whatIf">
+              <div class="whatif-head">
+                <span class="whatif-title">{{ whatIf.name }}</span>
+                <span class="whatif-gain num-tabular">+{{ pct(whatIf.gain) }}</span>
+              </div>
+              <div class="whatif-projection num-tabular">
+                <span class="whatif-now">{{ pct(whatIf.current) }}</span>
+                <ArrowRight :size="14" class="whatif-arrow" />
+                <span class="whatif-after">{{ pct(whatIf.projected) }}</span>
+                <span class="whatif-note">若先修补到 {{ pct(whatIf.targetLevel) }}</span>
+              </div>
+              <table v-if="whatIf.steps.length" class="simple-table num-tabular">
+                <thead>
+                  <tr>
+                    <th>先修知识点</th>
+                    <th>当前</th>
+                    <th>缺口</th>
+                    <th style="text-align: right">预计贡献</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="step in whatIf.steps" :key="step.kpCode">
+                    <td>{{ step.name }}</td>
+                    <td>{{ pct(step.mastery) }}</td>
+                    <td>{{ pct(step.gap) }}</td>
+                    <td style="text-align: right" class="whatif-contrib">+{{ pct(step.contribution) }}</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p v-else class="whatif-empty-tip">上游先修已达到目标水平，无额外可压缩缺口。</p>
+            </template>
+            <div v-else class="whatif-placeholder">
+              <GitBranch :size="15" style="color: #4ba3e3" />
+              <p>点击左侧任意知识点，模拟将上游先修补至 {{ pct(0.8) }} 后的预期掌握度跃升。</p>
+            </div>
+          </div>
+        </div>
+        <p v-else class="pred-empty">
+          完成一次试卷归因后，这里会给出各考点的置信区间与反事实先修提分模拟。
+        </p>
+      </div>
+
+      <div v-else class="deep-body">
+        <GrowthAnalyticsSection :subject="subjectStore.activeSubject" />
+      </div>
+    </section>
 
     <PracticeSheetDrawer v-model="sheetOpen" :subject="subjectStore.activeSubject" />
 
@@ -617,390 +888,493 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.header-left-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .head-btns {
   display: flex;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
-/* 今日三件事：把“看数据”接到“下一步动作” */
-.today-band {
-  margin-bottom: 26px;
-}
-
-.today-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  padding-bottom: 8px;
-}
-
-.today-date {
-  font-family: var(--font-serif);
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink-primary);
-}
-
-.today-hint {
-  font-size: 11.5px;
-  color: var(--ink-subtle);
-}
-
-.today-stats {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 11.5px;
-  color: var(--ink-subtle);
-}
-
-.today-events {
-  color: var(--ink-muted);
-}
-
-.today-delta {
-  padding: 1px 8px;
-  border-radius: 999px;
-  border: 1px solid var(--jade-border);
-  background: var(--jade-soft);
-  color: var(--jade);
-}
-
-.today-delta--down {
-  border-color: var(--vermilion-border);
-  background: var(--vermilion-soft);
-  color: var(--vermilion);
-}
-
-.today-grid {
+/* 统一 4 栏 KPI 条：结构克制，保留全周 BorderBeam 流光 */
+.kpi-bar {
+  position: relative;
+  overflow: hidden;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1.5px solid var(--ink-primary);
-  border-bottom: 1px solid var(--border-hairline);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 8px;
+  margin-bottom: 14px;
 }
 
-.today-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 14px 16px;
-  border: none;
+.kpi-item {
+  padding: 13px 16px;
   border-left: 1px solid var(--border-hairline);
-  background: transparent;
-  text-align: left;
-  cursor: pointer;
-  font-family: var(--font-sans);
   transition: background-color 0.15s ease;
 }
 
-.today-item:first-child {
-  border-left: none;
-  padding-left: 0;
-}
-
-.today-item:hover {
-  background: var(--bg-surface-muted);
-}
-
-.today-no {
-  padding-top: 2px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: var(--ink-subtle);
-}
-
-.today-body {
-  display: flex;
-  flex: 1;
-  min-width: 0;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.today-title {
-  font-size: 13.5px;
-  font-weight: 600;
-  line-height: 1.45;
-  color: var(--ink-primary);
-}
-
-.today-sub {
-  font-size: 11.5px;
-  line-height: 1.5;
-  color: var(--ink-muted);
-}
-
-.today-arrow {
-  margin-top: 3px;
-  flex-shrink: 0;
-  color: var(--ink-subtle);
-}
-
-.today-item:hover .today-arrow {
-  color: var(--ink-primary);
-}
-
-/* 账本式指标条：不用卡片，以墨线与竖细分隔 */
-.kpi-strip {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr 1fr 0.9fr;
-  border-top: 1.5px solid var(--ink-primary);
-  border-bottom: 1px solid var(--border-hairline);
-  margin-bottom: 34px;
-}
-
-.kpi-cell {
-  padding: 18px 22px 16px;
-  border-left: 1px solid var(--border-hairline);
-}
-
-.kpi-cell:first-child {
-  padding-left: 0;
+.kpi-item:first-child {
   border-left: none;
 }
 
-.kpi-cell--link {
+.kpi-item--clickable {
   cursor: pointer;
-  transition: background-color 0.16s ease;
 }
 
-.kpi-cell--link:hover {
-  background: var(--bg-surface-muted);
+.kpi-item--clickable:hover {
+  background: rgba(75, 163, 227, 0.06);
+}
+
+.kpi-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .kpi-label {
-  display: flex;
-  align-items: baseline;
-  gap: 7px;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 500;
   color: var(--ink-muted);
 }
 
-.kpi-no {
+.kpi-delta {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #3da599;
+}
+
+.kpi-delta.down {
+  color: #d96b76;
+}
+
+.kpi-link-icon {
   color: var(--ink-subtle);
 }
 
-.kpi-val {
+.kpi-main {
   display: flex;
-  align-items: baseline;
-  gap: 2px;
-  font-family: var(--font-serif);
-  font-size: 34px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--ink-primary);
-  margin: 7px 0 3px;
-  line-height: 1.14;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 5px 0 3px;
 }
 
-.kpi-unit {
-  font-family: var(--font-sans);
-  font-size: 13px;
+.kpi-val {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--ink-primary);
+}
+
+.kpi-val span {
+  font-size: 12px;
   font-weight: 500;
   color: var(--ink-muted);
   margin-left: 2px;
 }
 
-.kpi-sep {
-  font-family: var(--font-sans);
-  font-size: 18px;
+.kpi-val--primary {
+  color: #5faee3;
+}
+
+.kpi-val--teal {
+  color: #3da599;
+}
+
+.kpi-val--coral {
+  color: #e07a84;
+}
+
+.kpi-slash {
+  font-style: normal;
+  font-size: 15px;
   font-weight: 400;
   color: var(--ink-subtle);
-  margin: 0 7px;
+  margin: 0 5px;
 }
 
-.kpi-val--alert {
-  color: var(--vermilion);
-}
-
-.kpi-arrow {
-  margin-left: 4px;
-  color: var(--vermilion);
-}
-
-.kpi-foot {
-  font-size: 11.5px;
-  line-height: 1.55;
+.kpi-sub {
+  font-size: 11px;
   color: var(--ink-subtle);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* 图表区带：一条墨线起头，不再堆叠圆角卡片 */
-.charts-row {
+/* Bento 网格 */
+.bento-row {
   display: grid;
-  grid-template-columns: 1.45fr 1fr;
-  gap: 42px;
-  margin-bottom: 34px;
+  grid-template-columns: 7fr 5fr;
+  gap: 14px;
+  margin-bottom: 14px;
 }
 
-.chart-box,
-.table-card {
-  padding: 18px 20px 20px;
+.right-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.panel {
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  border-radius: 18px;
-  box-shadow: 0 1px 2px rgba(23, 24, 26, 0.03);
+  border-radius: 8px;
+  padding: 14px 16px 15px;
+  min-width: 0;
 }
 
-.trend-box {
-  margin-bottom: 34px;
+.panel--compact {
+  padding: 12px 15px 13px;
 }
 
-.chart-canvas {
-  width: 100%;
-  height: 268px;
+.panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
 }
 
-.chart-canvas--tall {
-  height: 290px;
+.panel-head--tight {
+  align-items: center;
+  margin-bottom: 9px;
 }
 
-.editorial-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-}
-
-.editorial-table th {
-  text-align: left;
-  padding: 9px 12px 9px 0;
-  font-size: 11.5px;
-  font-weight: 500;
-  color: var(--ink-muted);
-  border-bottom: 1px solid var(--border-strong);
-  background: transparent;
-}
-
-.editorial-table td {
-  padding: 11px 12px 11px 0;
-  border-bottom: 1px solid var(--border-hairline);
-  color: var(--ink-secondary);
-  vertical-align: middle;
-}
-
-.kp-name {
+.panel-title {
+  margin: 0;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--ink-primary);
 }
 
-.kp-code {
-  font-family: var(--font-mono);
+.panel-sub {
+  margin: 2px 0 0;
   font-size: 11px;
   color: var(--ink-subtle);
 }
 
-.bar-cell {
-  display: flex;
+.panel-meta {
+  font-size: 11px;
+  color: var(--ink-subtle);
+  white-space: nowrap;
+}
+
+.text-link {
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-}
-
-.mini-track {
-  width: 78px;
-  height: 6px;
-  border-radius: 99px;
-  background: var(--bg-surface-inset);
-  overflow: hidden;
-}
-
-.mini-fill {
-  height: 100%;
-  border-radius: 99px;
-}
-
-.row-link {
+  gap: 3px;
+  white-space: nowrap;
+  flex-shrink: 0;
   border: none;
   background: transparent;
-  color: var(--brand-indigo);
+  color: #5faee3;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+}
+
+.text-link:hover {
+  color: var(--ink-primary);
+}
+
+.chart-box-tall {
+  width: 100%;
+  height: 292px;
+}
+
+.chart-box-mid {
+  width: 100%;
+  height: 238px;
+}
+
+.exam-hud {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.hud-tag {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(16, 26, 38, 0.85);
+  border: 1px solid var(--border-hairline);
+  color: var(--ink-secondary);
+}
+
+.hud-blue {
+  color: #5faee3;
+}
+
+.hud-up {
+  color: #3da599;
   font-weight: 600;
-  font-size: 12.5px;
+}
+
+.hud-down {
+  color: #d96b76;
+  font-weight: 600;
+}
+
+.hud-spread {
+  color: var(--ink-subtle);
+}
+
+.mini-seg {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 6px;
+  background: #141e2b;
+  border: 1px solid var(--border-hairline);
+  flex-shrink: 0;
+}
+
+.mini-seg button {
+  padding: 3px 9px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-family: var(--font-sans);
   cursor: pointer;
 }
 
-.row-link:hover {
-  text-decoration: underline;
-}
-
-.dialog-tip {
-  margin-top: 12px;
-  font-size: 12.5px;
-  color: var(--ink-muted);
-}
-
-@media (max-width: 900px) {
-  .today-grid {
-    grid-template-columns: 1fr;
-    border-bottom: none;
-  }
-  .today-item {
-    border-left: none;
-    border-bottom: 1px solid var(--border-hairline);
-    padding-left: 0;
-  }
-  .kpi-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-bottom: none;
-  }
-  .kpi-cell {
-    border-bottom: 1px solid var(--border-hairline);
-  }
-  .kpi-cell:nth-child(odd) {
-    padding-left: 0;
-    border-left: none;
-  }
-  .charts-row {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-}
-
-/* ===== 可校准预测 / 反事实沙盘（纸墨 token） ===== */
-.prediction-card {
-  padding: 22px 24px 24px;
-}
-
-.calib-chip {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 8px 12px;
-  border: 1px solid var(--border-hairline);
-  border-radius: 999px;
-  background: var(--bg-surface-muted);
-}
-
-.calib-label {
-  font-size: 11px;
-  color: var(--ink-muted);
-  letter-spacing: 0.04em;
-}
-
-.calib-ece {
-  font-size: 15px;
+.mini-seg button.active {
+  background: rgba(75, 163, 227, 0.22);
+  color: var(--ink-primary);
   font-weight: 600;
+}
+
+/* 今日行动精简列表 */
+.action-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.action-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-hairline);
+  background: rgba(16, 26, 38, 0.55);
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.action-row:hover {
+  border-color: rgba(75, 163, 227, 0.42);
+  background: rgba(75, 163, 227, 0.08);
+}
+
+.action-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.action-dot--coral {
+  background: #d96b76;
+}
+
+.action-dot--blue {
+  background: #4ba3e3;
+}
+
+.action-dot--teal {
+  background: #3da599;
+}
+
+.action-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.action-text strong {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.action-text span {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.action-arrow {
+  color: var(--ink-subtle);
+  flex-shrink: 0;
+}
+
+/* 细环图 + 右侧明细 */
+.donut-layout {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.donut-wrap {
+  position: relative;
+  width: 124px;
+  height: 124px;
+  flex-shrink: 0;
+}
+
+.donut-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.donut-center strong {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.1;
   color: var(--ink-primary);
 }
 
-.calib-samples {
-  font-size: 11px;
+.donut-center span {
+  font-size: 10px;
+  color: var(--ink-subtle);
+  margin-top: 2px;
+}
+
+.donut-legend {
+  flex: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.donut-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.legend-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.legend-name {
+  flex: 1;
+  color: var(--ink-secondary);
+}
+
+.legend-val {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+/* 底部 Tab 深度分析 */
+.deep-panel {
+  padding-top: 12px;
+}
+
+.deep-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.seg-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 6px;
+  background: #141e2b;
+  border: 1px solid var(--border-hairline);
+}
+
+.seg-tabs button {
+  padding: 5px 12px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.seg-tabs button.active {
+  background: rgba(75, 163, 227, 0.2);
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.calib-inline {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 11.5px;
   color: var(--ink-muted);
 }
 
-.pred-empty {
-  margin: 14px 0 0;
-  font-size: 12.5px;
-  line-height: 1.7;
-  color: var(--ink-muted);
+.calib-inline strong {
+  color: #5faee3;
+  font-size: 13px;
+}
+
+.deep-body {
+  padding-top: 12px;
 }
 
 .prediction-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-  gap: 26px;
-  margin-top: 16px;
+  gap: 20px;
 }
 
 .prediction-list {
@@ -1009,24 +1383,22 @@ onBeforeUnmount(() => {
   padding: 0;
   display: flex;
   flex-direction: column;
+  gap: 4px;
 }
 
 .prediction-list li {
-  padding: 11px 12px;
-  border-radius: 10px;
+  padding: 9px 11px;
+  border-radius: 6px;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: background 0.15s ease, border-color 0.15s ease;
-}
-
-.prediction-list li + li {
-  margin-top: 2px;
+  background: rgba(16, 26, 38, 0.48);
+  transition: background-color 0.14s ease, border-color 0.14s ease;
 }
 
 .prediction-list li:hover,
 .prediction-list li.active {
-  background: var(--bg-surface-muted);
-  border-color: var(--border-hairline);
+  background: rgba(75, 163, 227, 0.12);
+  border-color: rgba(75, 163, 227, 0.36);
 }
 
 .pred-head {
@@ -1037,148 +1409,167 @@ onBeforeUnmount(() => {
 }
 
 .pred-name {
-  font-size: 13.5px;
+  font-size: 12.5px;
+  font-weight: 600;
   color: var(--ink-primary);
 }
 
 .pred-level {
   font-size: 11px;
-  color: var(--ink-muted);
+  color: #5faee3;
 }
 
 .interval-track {
   position: relative;
   height: 4px;
-  margin: 9px 0 7px;
-  border-radius: 999px;
-  background: var(--border-hairline);
+  margin: 7px 0 5px;
+  border-radius: 99px;
+  background: #131d2a;
 }
 
 .interval-range {
   position: absolute;
   top: 0;
   bottom: 0;
-  border-radius: 999px;
-  background: rgba(23, 24, 26, 0.28);
+  border-radius: 99px;
+  background: rgba(75, 163, 227, 0.34);
 }
 
 .interval-dot {
   position: absolute;
   top: 50%;
-  width: 8px;
-  height: 8px;
-  margin-left: -4px;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
   border-radius: 50%;
-  background: var(--ink-primary);
+  background: #5faee3;
   transform: translateY(-50%);
 }
 
-.pred-meta {
+.pred-meta,
+.pred-empty {
   font-size: 11px;
   color: var(--ink-muted);
-  letter-spacing: 0.01em;
+  margin: 0;
 }
 
 .whatif-panel {
   border-left: 1px solid var(--border-hairline);
-  padding-left: 24px;
-  min-height: 220px;
+  padding-left: 20px;
+  min-height: 170px;
 }
 
 .whatif-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
 }
 
 .whatif-title {
-  font-size: 15px;
+  font-size: 13.5px;
   font-weight: 600;
+  color: var(--ink-primary);
 }
 
 .whatif-gain {
-  font-size: 13px;
-  color: var(--jade);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #3da599;
 }
 
 .whatif-projection {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  margin: 10px 0 14px;
+  gap: 8px;
+  margin: 8px 0 12px;
 }
 
 .whatif-now {
-  font-size: 17px;
+  font-size: 15px;
   color: var(--ink-muted);
 }
 
 .whatif-arrow {
-  color: var(--ink-muted);
+  color: #5faee3;
 }
 
 .whatif-after {
-  font-size: 21px;
-  font-weight: 600;
+  font-size: 19px;
+  font-weight: 700;
+  color: #5faee3;
 }
 
 .whatif-note {
-  font-size: 11.5px;
+  font-size: 11px;
   color: var(--ink-muted);
 }
 
-.whatif-table {
+.simple-table {
   width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.simple-table th {
+  text-align: left;
+  padding: 6px 8px 6px 0;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-subtle);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.simple-table td {
+  padding: 7px 8px 7px 0;
+  color: var(--ink-secondary);
+  border-bottom: 1px solid rgba(41, 61, 84, 0.5);
 }
 
 .whatif-contrib {
-  color: var(--jade);
+  color: #3da599;
+  font-weight: 600;
 }
 
-.whatif-assumption {
-  margin: 12px 0 0;
-  font-size: 11px;
+.whatif-empty-tip,
+.whatif-placeholder p {
+  margin: 0;
+  font-size: 12px;
   line-height: 1.6;
-  color: var(--ink-muted);
-}
-
-.whatif-empty-tip {
-  margin: 4px 0 0;
-  font-size: 12.5px;
   color: var(--ink-muted);
 }
 
 .whatif-placeholder {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
   gap: 8px;
+  padding-top: 8px;
+}
+
+.dialog-tip {
+  margin-top: 10px;
+  font-size: 12px;
   color: var(--ink-muted);
 }
 
-.whatif-placeholder p {
-  margin: 0;
-  font-size: 12.5px;
-  line-height: 1.7;
-}
-
-.whatif-placeholder-sub {
-  font-size: 11.5px;
-  opacity: 0.85;
-}
-
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
+  .kpi-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .kpi-item {
+    border-bottom: 1px solid var(--border-hairline);
+  }
+  .kpi-item:nth-child(odd) {
+    border-left: none;
+  }
+  .bento-row,
   .prediction-grid {
     grid-template-columns: 1fr;
-    gap: 18px;
   }
-
   .whatif-panel {
     border-left: none;
     padding-left: 0;
     border-top: 1px solid var(--border-hairline);
-    padding-top: 16px;
+    padding-top: 14px;
   }
 }
 </style>

@@ -242,7 +242,7 @@ onBeforeUnmount(() => {
   color: var(--ink-secondary);
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  padding: 8px 14px;
+  padding: 6px 12px;
   border-radius: 10px;
 }
 
@@ -298,11 +298,26 @@ onBeforeUnmount(() => {
 }
 
 .flashcard {
-  padding: 28px 32px 32px;
-  flex: 1 1 auto;
+  padding: 26px 30px 30px;
+  flex: 0 0 auto;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
+}
+
+/* 进度条：纸墨化 + 提高对比度 */
+.progress-badge :deep(.el-progress) {
+  line-height: 1;
+}
+
+.progress-badge :deep(.el-progress-bar__outer) {
+  background: var(--bg-surface-inset);
+  border-radius: 999px;
+}
+
+.progress-badge :deep(.el-progress-bar__inner) {
+  background: var(--ink-primary);
+  border-radius: 999px;
 }
 
 .card-meta {

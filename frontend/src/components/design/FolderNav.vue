@@ -20,9 +20,11 @@ const props = withDefaults(
 
 const router = useRouter()
 const open = ref(false)
+const hovering = ref(false)
 const hidden = ref(false)
 const root = ref<HTMLElement | null>(null)
 const activePath = computed(() => router.currentRoute.value.path)
+const expanded = computed(() => open.value || hovering.value)
 
 /* ---------- 位置：可拖动 + 记住位置 ---------- */
 const W = 132
@@ -175,10 +177,12 @@ onBeforeUnmount(() => window.removeEventListener('pointerdown', onDocPointer))
     ref="root"
     :class="[
       'fnav',
-      { 'is-light': light, 'is-open': open, 'is-hidden': hidden, 'is-dragging': dragging }
+      { 'is-light': light, 'is-open': expanded, 'is-hidden': hidden, 'is-dragging': dragging }
     ]"
     :style="{ left: `${pos.x}px`, top: `${pos.y}px` }"
     @contextmenu.prevent="onContextMenu"
+    @pointerenter="hovering = true"
+    @pointerleave="hovering = false"
   >
     <div class="fnav__cloud" aria-hidden="true">
       <button
@@ -193,7 +197,7 @@ onBeforeUnmount(() => window.removeEventListener('pointerdown', onDocPointer))
           '--y': `${positions[i].y.toFixed(1)}px`,
           '--r': `${positions[i].r.toFixed(2)}deg`
         }"
-        :tabindex="open ? 0 : -1"
+        :tabindex="expanded ? 0 : -1"
         @click.stop="go(item.path)"
       >
         {{ item.label }}
@@ -203,7 +207,7 @@ onBeforeUnmount(() => window.removeEventListener('pointerdown', onDocPointer))
     <button
       type="button"
       class="fnav__folder"
-      :aria-expanded="open"
+      :aria-expanded="expanded"
       @pointerdown="onDown"
       @click="!moved && (open = !open)"
     >
@@ -561,5 +565,41 @@ onBeforeUnmount(() => window.removeEventListener('pointerdown', onDocPointer))
 .fnav:not(.is-light) .fnav__tab {
   background: #17161b;
   border-color: rgba(243, 239, 230, 0.14);
+}
+
+/* 收起态：缩成右侧小标签，不挡内容；悬停/点击才展开 */
+.fnav {
+  transition: none;
+}
+
+.fnav:not(.is-open) .fnav__folder {
+  width: 46px;
+  height: 68px;
+  padding: 0;
+  border-radius: 14px;
+}
+
+.fnav:not(.is-open) .fnav__front {
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.fnav:not(.is-open) .fnav__label {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: 0.16em;
+  font-size: 10.5px;
+}
+
+.fnav:not(.is-open) .fnav__sub,
+.fnav:not(.is-open) .fnav__chev,
+.fnav:not(.is-open) .fnav__back {
+  display: none;
+}
+
+.fnav:not(.is-open) .fnav__paper {
+  inset: 3px;
+  border-radius: 12px;
 }
 </style>

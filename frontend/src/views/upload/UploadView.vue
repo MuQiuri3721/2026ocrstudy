@@ -221,7 +221,7 @@ onBeforeUnmount(() => {
 
         <div class="form-row">
           <div class="form-group">
-            <label>学科知识包（subject_config · 分片 FAISS）</label>
+            <label>学科知识包 · 分片 FAISS</label>
             <el-select v-model="subject" style="width: 100%">
               <el-option-group v-for="[stage, items] in subjectStore.groupedPacks" :key="stage" :label="stage">
                 <el-option
@@ -689,5 +689,173 @@ onBeforeUnmount(() => {
   .step-desc {
     font-size: 11.5px;
   }
+}
+
+/* ===== 纸墨统一：去卡片化 ===== */
+.upload-grid {
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: 56px;
+}
+
+.config-card,
+.status-card {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.dropzone {
+  padding: 44px 24px;
+  border: 1px dashed rgba(23, 24, 26, 0.22);
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(23, 24, 26, 0.018), rgba(23, 24, 26, 0));
+}
+
+.dropzone:hover,
+.dropzone.filled {
+  border-color: var(--ink-primary);
+  background: rgba(23, 24, 26, 0.03);
+}
+
+.dropzone-icon {
+  color: var(--ink-muted);
+}
+
+.dropzone-title {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.dropzone-sub {
+  font-size: 11.5px;
+  color: var(--ink-subtle);
+}
+
+.config-card .form-row {
+  margin-top: 26px;
+}
+
+.config-card .form-group label {
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+.config-card :deep(.el-input__wrapper),
+.config-card :deep(.el-input-number .el-input__wrapper),
+.config-card :deep(.el-select__wrapper) {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--border-hairline) !important;
+  border-radius: 0 !important;
+  padding-left: 0 !important;
+}
+
+.config-card :deep(.el-input__wrapper.is-focus),
+.config-card :deep(.el-select__wrapper.is-focused) {
+  box-shadow: none !important;
+  border-bottom-color: var(--ink-primary) !important;
+}
+
+.status-head {
+  align-items: baseline;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--ink-primary);
+}
+
+.status-kicker {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--vermilion);
+}
+
+.status-title {
+  font-size: 18px;
+}
+
+.timeline {
+  margin-top: 0;
+  gap: 0;
+}
+
+.timeline-step {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  padding: 13px 0;
+  border: 0;
+  border-bottom: 1px solid var(--border-hairline);
+  border-radius: 0;
+  background: transparent;
+}
+
+.timeline-step.done,
+.timeline-step.active {
+  background: transparent;
+  border-color: var(--border-hairline);
+}
+
+.step-dot {
+  width: 22px;
+  height: 22px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-subtle);
+}
+
+.timeline-step.done .step-dot {
+  color: var(--jade);
+}
+
+.timeline-step.active .step-dot {
+  color: var(--vermilion);
+}
+
+.step-title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.step-desc {
+  font-size: 11px;
+  color: var(--ink-subtle);
+}
+
+.trace-strip {
+  font-size: 10.5px;
+  color: var(--ink-subtle);
+}
+
+/* 隐私提示：从"绿色卡片"改成朱线旁注 */
+.privacy-notice {
+  margin-top: 22px;
+  padding: 10px 0 10px 14px;
+  background: transparent;
+  border: 0;
+  border-left: 2px solid var(--vermilion);
+  border-radius: 0;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.privacy-icon {
+  color: var(--vermilion);
+}
+
+.privacy-notice strong {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.config-card .form-row .form-group:first-child {
+  min-width: 210px;
 }
 </style>

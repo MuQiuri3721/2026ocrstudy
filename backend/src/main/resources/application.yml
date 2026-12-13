@@ -72,6 +72,8 @@ app:
     cooldown-seconds: ${SMS_COOLDOWN_SECONDS:60}
     daily-limit: ${SMS_DAILY_LIMIT:5}
     aliyun:
+      # dysms = 短信服务 SendSms；dypns = 短信认证服务 SendSmsVerifyCode（个人可开通、免资质）
+      api: ${ALIYUN_SMS_API:dysms}
       access-key-id: ${ALIYUN_SMS_ACCESS_KEY_ID:}
       access-key-secret: ${ALIYUN_SMS_ACCESS_KEY_SECRET:}
       sign-name: ${ALIYUN_SMS_SIGN_NAME:}

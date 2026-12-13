@@ -66,6 +66,8 @@ function shortExamLabel(title: string): string {
 
 function renderCompareChart() {
   if (!chartRef.value || !comparison.value?.exams.length) return
+  stopObserve?.()
+  stopObserve = autoResize(chartRef.value, handleResize)
   chart = initChart(chartRef.value, chart)
   const exams = comparison.value.exams
   chart.setOption({
@@ -166,7 +168,6 @@ watch(() => props.subject, loadData)
 onMounted(() => {
   void loadData()
   window.addEventListener('resize', handleResize)
-  stopObserve = autoResize(chartRef.value, handleResize)
 })
 onBeforeUnmount(() => {
   window.removeEventListener('resize', handleResize)

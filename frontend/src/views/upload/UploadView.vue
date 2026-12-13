@@ -938,4 +938,19 @@ onBeforeUnmount(() => {
 .config-card .form-row .form-group:first-child {
   min-width: 190px;
 }
+@media (max-width: 960px) {
+  .upload-grid {
+    grid-template-columns: 1fr;
+  }
+  .capture-btn {
+    background: var(--bg-surface);
+    border-color: var(--border-hairline);
+    color: var(--ink-primary);
+  }
+  .capture-btn--primary {
+    background: rgba(75, 163, 227, 0.16);
+    border-color: rgba(75, 163, 227, 0.5);
+    color: #eef6ff;
+  }
+}
 </style>

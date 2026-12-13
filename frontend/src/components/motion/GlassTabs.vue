@@ -59,6 +59,16 @@ onMounted(async () => {
   }
 })
 
+function onKeydown(e: KeyboardEvent) {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+  const idx = props.options.findIndex((o) => o.value === props.modelValue)
+  if (idx < 0 || !props.options.length) return
+  e.preventDefault()
+  const nextIdx = (idx + (e.key === 'ArrowRight' ? 1 : -1) + props.options.length) % props.options.length
+  emit('update:modelValue', props.options[nextIdx].value)
+  btnRefs.value[nextIdx]?.focus()
+}
+
 onBeforeUnmount(() => {
   if (moveTimer) window.clearTimeout(moveTimer)
   ro?.disconnect()
@@ -71,6 +81,7 @@ onBeforeUnmount(() => {
     class="glass-tabs"
     :class="size === 'sm' ? 'glass-tabs--sm' : ''"
     role="tablist"
+    @keydown="onKeydown"
   >
     <span
       class="glass-tabs__lens"
@@ -102,6 +113,9 @@ onBeforeUnmount(() => {
   position: relative;
   display: inline-flex;
   align-items: center;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
   padding: 3px;
   border-radius: 11px;
   background: rgba(16, 26, 39, 0.82);
@@ -109,6 +123,10 @@ onBeforeUnmount(() => {
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.28);
   gap: 2px;
   user-select: none;
+}
+
+.glass-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .glass-tabs__lens {

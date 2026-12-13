@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 
 type StudyStatus = 'sprint' | 'review' | 'offline'
 
+const rootRef = ref<HTMLElement | null>(null)
 const open = ref(false)
 const status = ref<StudyStatus>('sprint')
 
@@ -18,13 +19,35 @@ function pick(id: StudyStatus) {
   status.value = id
   open.value = false
 }
+
+function onDocClick(e: MouseEvent) {
+  if (open.value && rootRef.value && !rootRef.value.contains(e.target as Node)) {
+    open.value = false
+  }
+}
+
+function onKeydown(e: KeyboardEvent) {
+  if (e.key === 'Escape' && open.value) open.value = false
+}
+
+onMounted(() => {
+  document.addEventListener('mousedown', onDocClick)
+  window.addEventListener('keydown', onKeydown)
+})
+
+onBeforeUnmount(() => {
+  document.removeEventListener('mousedown', onDocClick)
+  window.removeEventListener('keydown', onKeydown)
+})
 </script>
 
 <template>
-  <div class="asp-wrap">
+  <div ref="rootRef" class="asp-wrap">
     <button
       type="button"
       class="asp-trigger"
+      aria-haspopup="menu"
+      :aria-expanded="open"
       :title="`当前研学状态：${current().label}（点击切换）`"
       @click="open = !open"
     >
@@ -38,6 +61,7 @@ function pick(id: StudyStatus) {
           v-for="opt in options"
           :key="opt.id"
           type="button"
+          role="menuitem"
           class="asp-opt"
           :class="{ active: status === opt.id }"
           @click="pick(opt.id)"

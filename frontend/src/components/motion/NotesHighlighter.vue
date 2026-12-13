@@ -174,6 +174,7 @@ onBeforeUnmount(() => document.removeEventListener('mousedown', onDocClick))
           type="button"
           class="sw-btn"
           :title="sw.name"
+          :aria-label="`使用${sw.name}荧光笔高亮`"
           :style="{ background: sw.border }"
           @click="applyHighlight(sw)"
         />

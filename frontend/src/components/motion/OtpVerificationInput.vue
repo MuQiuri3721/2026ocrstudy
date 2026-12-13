@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { Check, ShieldCheck } from 'lucide-vue-next'
 
 const props = withDefaults(
@@ -24,6 +24,7 @@ const emit = defineEmits<{
 const inputs = ref<HTMLInputElement[]>([])
 const focused = ref(false)
 const shaking = ref(false)
+let shakeTimer: number | null = null
 const digits = computed(() => {
   const clean = (props.modelValue || '').replace(/\D/g, '').slice(0, props.length)
   return Array.from({ length: props.length }, (_, i) => clean[i] || '')
@@ -36,12 +37,17 @@ watch(
   (val) => {
     if (val) {
       shaking.value = true
-      window.setTimeout(() => {
+      if (shakeTimer) window.clearTimeout(shakeTimer)
+      shakeTimer = window.setTimeout(() => {
         shaking.value = false
       }, 480)
     }
   }
 )
+
+onBeforeUnmount(() => {
+  if (shakeTimer) window.clearTimeout(shakeTimer)
+})
 
 function updateAt(index: number, char: string) {
   const next = [...digits.value]
@@ -115,7 +121,7 @@ function focusFirstEmpty() {
       <ShieldCheck v-else :size="14" />
     </div>
 
-    <div class="otp-cells" @paste="onPaste">
+    <div class="otp-cells" :style="{ gridTemplateColumns: `repeat(${length}, 1fr)` }" @paste="onPaste">
       <input
         v-for="(digit, idx) in digits"
         :key="idx"
@@ -126,6 +132,7 @@ function focusFirstEmpty() {
         inputmode="numeric"
         maxlength="1"
         autocomplete="one-time-code"
+        :aria-label="`验证码第 ${idx + 1} 位`"
         :placeholder="isExpanded ? '·' : ''"
         :value="digit"
         @focus="focused = true"
@@ -136,7 +143,7 @@ function focusFirstEmpty() {
     </div>
 
     <span class="otp-status">
-      {{ verified || isComplete ? '已就绪' : '6 位' }}
+      {{ verified || isComplete ? '已就绪' : `${length} 位` }}
     </span>
   </div>
 </template>

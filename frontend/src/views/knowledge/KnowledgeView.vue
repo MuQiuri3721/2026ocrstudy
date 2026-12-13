@@ -1030,6 +1030,15 @@ onBeforeUnmount(() => {
   .folder-deck {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .studio-split {
+    grid-template-columns: 1fr;
+  }
+  .preview-body {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-wrap: anywhere;
+  }
 }
 
 /* 账本式统计条，与学情看板保持同一视觉语法 */

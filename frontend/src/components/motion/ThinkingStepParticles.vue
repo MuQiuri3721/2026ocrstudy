@@ -123,7 +123,8 @@ function draw(now = 0) {
     ctx.arc(p.x + jitterX, p.y + jitterY, p.r, 0, Math.PI * 2)
     ctx.fill()
   }
-  if (isVisible.value) {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (!reducedMotion && isVisible.value) {
     rafId = window.requestAnimationFrame(draw)
   }
 }
@@ -186,7 +187,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="tp-wrap">
-    <canvas ref="canvasRef" class="tp-canvas" :style="{ width: `${W}px`, height: `${H}px` }" />
+    <canvas ref="canvasRef" class="tp-canvas" aria-hidden="true" :style="{ width: `${W}px`, height: `${H}px` }" />
     <div class="tp-body">
       <div class="tp-head">
         <span class="tp-label">{{ steps[activeStage] || '推理中' }}</span>

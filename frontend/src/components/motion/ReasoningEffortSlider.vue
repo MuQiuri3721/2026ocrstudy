@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, ref } from 'vue'
 import { Compass, Sparkles, Zap } from 'lucide-vue-next'
 
 export type EffortLevel = 'light' | 'socratic' | 'deep'
@@ -35,6 +35,10 @@ function select(id: EffortLevel) {
   }, 260)
   emit('update:modelValue', id)
 }
+
+onBeforeUnmount(() => {
+  if (stretchTimer) window.clearTimeout(stretchTimer)
+})
 </script>
 
 <template>

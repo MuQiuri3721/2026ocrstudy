@@ -1,8 +1,17 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
-import { BookOpen, CheckCircle2, Eye, RotateCcw, Sparkles } from 'lucide-vue-next'
+import {
+  Activity,
+  BookOpen,
+  CheckCircle2,
+  Eye,
+  FileSpreadsheet,
+  ListChecks,
+  PlayCircle,
+  Sparkles
+} from 'lucide-vue-next'
 import { api } from '@/api/client'
 import type { ReviewItem } from '@/types/domain'
 import { useSubjectStore } from '@/stores/subject'
@@ -12,6 +21,10 @@ import InteractiveGradientCard from '@/components/motion/InteractiveGradientCard
 import CardSwapDeck from '@/components/motion/CardSwapDeck.vue'
 import TactilePushButton from '@/components/motion/TactilePushButton.vue'
 import TransferGlowOverlay from '@/components/motion/TransferGlowOverlay.vue'
+import NotesHighlighter from '@/components/motion/NotesHighlighter.vue'
+
+const AdaptiveQuizDrawer = defineAsyncComponent(() => import('@/components/AdaptiveQuizDrawer.vue'))
+const PracticeSheetDrawer = defineAsyncComponent(() => import('@/components/PracticeSheetDrawer.vue'))
 
 const router = useRouter()
 const subjectStore = useSubjectStore()
@@ -26,7 +39,48 @@ const ratedCount = ref(0)
 const clearGlowOpen = ref(false)
 const swappingCard = ref(false)
 
+const citationOpen = ref(false)
+const activeChunk = ref<string | null>(null)
+const quizOpen = ref(false)
+const sheetOpen = ref(false)
+
+const currentItem = computed(() => queue.value[0] || null)
 const nextItemTitle = computed(() => queue.value[1]?.kpName || '')
+const totalToday = computed(() => queue.value.length + completedCount.value)
+const progressPct = computed(() =>
+  totalToday.value === 0 ? 100 : Math.round((completedCount.value / totalToday.value) * 100)
+)
+
+/** FSRS 幂律记忆保留曲线：R(t) = (1 + t / (9 * S))^-1 */
+function buildRetentionPath(stability: number): string {
+  const s = Math.max(0.5, stability)
+  const pts: string[] = []
+  const w = 260
+  const h = 92
+  for (let day = 0; day <= 14; day += 1) {
+    const r = Math.pow(1 + day / (9 * s), -1)
+    const x = 14 + (day / 14) * (w - 24)
+    const y = h - 10 - r * (h - 20)
+    pts.push(`${day === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`)
+  }
+  return pts.join(' ')
+}
+
+const currentCurvePath = computed(() => buildRetentionPath(currentItem.value?.stability ?? 1.2))
+const boostedStability = computed(() => Number(((currentItem.value?.stability ?? 1.2) * 2.35).toFixed(1)))
+const boostedCurvePath = computed(() => buildRetentionPath(boostedStability.value))
+
+const ratingChoices: Array<{
+  score: 1 | 2 | 3 | 4
+  label: string
+  hint: string
+  tone: 'coral' | 'ochre' | 'blue' | 'teal'
+}> = [
+  { score: 1, label: '1 · 忘记 (Again)', hint: '10 分钟后重现', tone: 'coral' },
+  { score: 2, label: '2 · 困难 (Hard)', hint: '较短间隔巩固', tone: 'ochre' },
+  { score: 3, label: '3 · 良好 (Good)', hint: '标准记忆曲线', tone: 'blue' },
+  { score: 4, label: '4 · 简单 (Easy)', hint: '拉长复习周期', tone: 'teal' }
+]
 
 function skipCardToBottom() {
   if (queue.value.length <= 1) return
@@ -34,24 +88,19 @@ function skipCardToBottom() {
   const [first, ...rest] = queue.value
   queue.value = [...rest, first]
   showAnswer.value = false
-  window.setTimeout(() => { swappingCard.value = false }, 280)
+  window.setTimeout(() => {
+    swappingCard.value = false
+  }, 280)
 }
 
-const citationOpen = ref(false)
-const activeChunk = ref<string | null>(null)
-
-const currentItem = computed(() => queue.value[0] || null)
-const totalToday = computed(() => queue.value.length + completedCount.value)
-const progressPct = computed(() =>
-  totalToday.value === 0 ? 100 : Math.round((completedCount.value / totalToday.value) * 100)
-)
-
-const ratingChoices: Array<{ score: 1 | 2 | 3 | 4; label: string; hint: string; cls: string; tone: 'coral' | 'ochre' | 'blue' | 'teal' }> = [
-  { score: 1, label: '1 · 忘记 (Again)', hint: '10 分钟后重现', cls: 'rate-again', tone: 'coral' },
-  { score: 2, label: '2 · 困难 (Hard)', hint: '较短间隔巩固', cls: 'rate-hard', tone: 'ochre' },
-  { score: 3, label: '3 · 良好 (Good)', hint: '标准记忆曲线', cls: 'rate-good', tone: 'blue' },
-  { score: 4, label: '4 · 简单 (Easy)', hint: '拉长复习周期', cls: 'rate-easy', tone: 'teal' }
-]
+function jumpToCard(id: number) {
+  const idx = queue.value.findIndex((item) => item.id === id)
+  if (idx <= 0) return
+  const target = queue.value[idx]
+  const others = queue.value.filter((_, i) => i !== idx)
+  queue.value = [target, ...others]
+  showAnswer.value = false
+}
 
 async function loadQueue() {
   loading.value = true
@@ -98,12 +147,12 @@ function openChunk(code: string) {
   citationOpen.value = true
 }
 
-/** 键盘优先：空格翻面，1–4 直接评分，清 20 题不用来回找鼠标 */
+/** 键盘优先：空格翻面，1–4 直接评分 */
 function handleKeyNav(e: KeyboardEvent) {
   const el = e.target as HTMLElement | null
   const tag = el?.tagName
   if (tag === 'INPUT' || tag === 'TEXTAREA' || el?.isContentEditable) return
-  if (e.metaKey || e.ctrlKey || e.altKey) return
+  if (e.metaKey || e.ctrlKey || e.altKey || quizOpen.value || sheetOpen.value) return
   if (!currentItem.value) return
 
   if (e.code === 'Space' || e.key === 'Enter') {
@@ -122,7 +171,7 @@ function handleKeyNav(e: KeyboardEvent) {
 }
 
 onMounted(() => {
-  loadQueue()
+  void loadQueue()
   window.addEventListener('keydown', handleKeyNav)
 })
 
@@ -135,20 +184,30 @@ onBeforeUnmount(() => {
   <div class="page-container" v-loading="loading">
     <header class="page-header">
       <div>
-        <div class="page-header__eyebrow">FSRS 间隔复习 · 记忆循环</div>
-        <h1 class="page-header__title">FSRS 今日错题复习</h1>
+        <div class="page-header__eyebrow">FSRS 记忆闭环 · 靶向特训中心</div>
+        <h1 class="page-header__title">FSRS 复习与靶向特训中心</h1>
         <p class="page-header__subtitle">
-          试卷错题自动入队，按 4 档记忆提取难度实时更新稳定性（Stability）与难度（Difficulty），形成长期抗遗忘闭环。
+          集错题闪卡牌堆、实时记忆衰减曲线、同考点自适应微测验与 A4 错题组卷于一体，打通从「改错」到「长期记住」的完整闭环。
         </p>
       </div>
       <div class="head-right">
-        <div class="progress-badge num-tabular">
-          <span>今日进度 {{ completedCount }} / {{ totalToday }}</span>
-          <el-progress :percentage="progressPct" :show-text="false" style="width: 140px" />
+        <div class="head-actions">
+          <el-button size="small" @click="sheetOpen = true">
+            <FileSpreadsheet :size="13" style="margin-right: 5px" />导出错题复习卷
+          </el-button>
+          <el-button size="small" type="primary" @click="quizOpen = true">
+            <PlayCircle :size="13" style="margin-right: 5px" />自适应靶向微测
+          </el-button>
         </div>
-        <div class="kbd-hint">
-          <kbd>空格</kbd>翻面 · <kbd>1</kbd>–<kbd>4</kbd>评分
-          <span v-if="streak >= 2" class="streak-pill num-tabular">连击 {{ streak }}</span>
+        <div class="head-telemetry">
+          <div class="progress-badge num-tabular">
+            <span>今日进度 {{ completedCount }} / {{ totalToday }}</span>
+            <el-progress :percentage="progressPct" :show-text="false" style="width: 110px" />
+          </div>
+          <div class="kbd-hint">
+            <kbd>空格</kbd>翻面 · <kbd>1</kbd>–<kbd>4</kbd>评分
+            <span v-if="streak >= 2" class="streak-pill num-tabular">连击 {{ streak }}</span>
+          </div>
         </div>
       </div>
     </header>
@@ -158,98 +217,187 @@ onBeforeUnmount(() => {
       <span>{{ lastResultMsg }}</span>
     </div>
 
-    <!-- 复习卡片主体（E1: CardSwapDeck 叠放牌堆切换） -->
-    <div v-if="currentItem" class="review-stage">
-      <CardSwapDeck
-        :card-key="currentItem.id"
-        :remaining="queue.length"
-        :next-title="nextItemTitle"
-        :swapping="swappingCard"
-        @skip="skipCardToBottom"
-      >
-        <InteractiveGradientCard>
-          <article class="flashcard">
-        <div class="card-meta">
-          <div class="meta-left">
-            <span v-if="currentItem.subjectName" class="pill-badge pill-badge--jade">{{ currentItem.subjectName }}</span>
-            <span class="pill-badge pill-badge--indigo">{{ currentItem.kpName }}</span>
-            <span class="pill-badge pill-badge--vermilion">{{ currentItem.errorType }}</span>
-            <span class="pill-badge pill-badge--muted">{{ currentItem.state }}</span>
+    <!-- 全宽 7:4 双栏研学工作台 -->
+    <div v-if="currentItem" class="review-workspace">
+      <!-- 左侧 7 列：错题闪卡牌堆主战区 -->
+      <section class="review-main">
+        <CardSwapDeck
+          :card-key="currentItem.id"
+          :remaining="queue.length"
+          :next-title="nextItemTitle"
+          :swapping="swappingCard"
+          @skip="skipCardToBottom"
+        >
+          <InteractiveGradientCard>
+            <article class="flashcard">
+              <div class="card-meta">
+                <div class="meta-left">
+                  <span v-if="currentItem.subjectName" class="pill-badge pill-badge--jade">{{ currentItem.subjectName }}</span>
+                  <span class="pill-badge pill-badge--indigo">{{ currentItem.kpName }}</span>
+                  <span class="pill-badge pill-badge--vermilion">{{ currentItem.errorType }}</span>
+                  <span class="pill-badge pill-badge--muted">{{ currentItem.state }}</span>
+                </div>
+                <div class="meta-right num-tabular">
+                  S = {{ currentItem.stability }} · D = {{ currentItem.difficulty }} · 已练 {{ currentItem.reps }} 次
+                </div>
+              </div>
+
+              <div class="card-source">
+                出处：{{ currentItem.taskTitle }} · {{ currentItem.qid }}
+              </div>
+
+              <div class="card-stem">
+                <MathText :content="currentItem.stem" block />
+              </div>
+
+              <div v-if="!showAnswer" class="reveal-zone">
+                <el-button type="primary" size="large" @click="showAnswer = true">
+                  <Eye :size="16" style="margin-right: 6px" />回忆完成 · 核对原错因与规范解析
+                </el-button>
+              </div>
+
+              <div v-else class="solution-zone">
+                <NotesHighlighter :key="currentItem.id">
+                  <div class="mistake-box">
+                    <div class="zone-label">当时的失分点回顾</div>
+                    <MathText :content="currentItem.studentAnswer" block />
+                  </div>
+
+                  <div class="correct-box">
+                    <div class="zone-label zone-label--jade">规范解法与关键防错（划选文字可荧光标色）</div>
+                    <MathText :content="currentItem.correctSolution" block />
+                    <div v-if="currentItem.citations.length" class="cite-row">
+                      <button
+                        v-for="code in currentItem.citations"
+                        :key="code"
+                        type="button"
+                        class="cite-btn"
+                        @click="openChunk(code)"
+                      >
+                        <BookOpen :size="12" />[{{ code }}] 查看课标原文
+                      </button>
+                    </div>
+                  </div>
+                </NotesHighlighter>
+
+                <div class="rating-section">
+                  <div class="rating-prompt">请诚实评估本次回忆的提取流畅度（FSRS 将据此重排下次复习日期）：</div>
+                  <div class="rating-grid">
+                    <TactilePushButton
+                      v-for="opt in ratingChoices"
+                      :key="opt.score"
+                      :tone="opt.tone"
+                      :disabled="ratingBusy"
+                      @click="submitRating(opt.score)"
+                    >
+                      <span class="rate-title">{{ opt.label }}</span>
+                      <span class="rate-hint">{{ opt.hint }}</span>
+                    </TactilePushButton>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </InteractiveGradientCard>
+        </CardSwapDeck>
+      </section>
+
+      <!-- 右侧 4 列：待复习队列跳题 + FSRS 实时记忆保留曲线 + 特训联动 -->
+      <aside class="review-rail">
+        <!-- 1. 今日待复习队列 -->
+        <section class="rail-card">
+          <div class="rail-head">
+            <h2 class="rail-title"><ListChecks :size="14" class="ico-blue" />今日待复习队列</h2>
+            <span class="rail-count num-tabular">{{ queue.length }} 题待清</span>
           </div>
-          <div class="meta-right num-tabular">
-            稳定性 S = {{ currentItem.stability }} · 难度 D = {{ currentItem.difficulty }} · 已练 {{ currentItem.reps }} 次
+          <div class="queue-list">
+            <button
+              v-for="(item, idx) in queue"
+              :key="item.id"
+              type="button"
+              class="queue-row"
+              :class="{ 'is-active': idx === 0 }"
+              @click="jumpToCard(item.id)"
+            >
+              <span class="queue-idx num-tabular">0{{ idx + 1 }}</span>
+              <div class="queue-info">
+                <strong>{{ item.kpName }}</strong>
+                <span>{{ item.errorType }} · {{ item.qid }}</span>
+              </div>
+              <span class="queue-stab num-tabular">S={{ item.stability }}</span>
+            </button>
           </div>
-        </div>
+        </section>
 
-        <div class="card-source">
-          出处：{{ currentItem.taskTitle }} · {{ currentItem.qid }}
-        </div>
-
-        <div class="card-stem">
-          <MathText :content="currentItem.stem" block />
-        </div>
-
-        <div v-if="!showAnswer" class="reveal-zone">
-          <el-button type="primary" size="large" @click="showAnswer = true">
-            <Eye :size="16" style="margin-right: 6px" />回忆完成 · 核对原错因与规范解析
-          </el-button>
-        </div>
-
-        <div v-else class="solution-zone">
-          <div class="mistake-box">
-            <div class="zone-label">当时的失分点回顾</div>
-            <MathText :content="currentItem.studentAnswer" block />
+        <!-- 2. FSRS 14日记忆保留曲线对比 -->
+        <section class="rail-card">
+          <div class="rail-head">
+            <h2 class="rail-title"><Activity :size="14" class="ico-teal" />FSRS 14日记忆保留预测</h2>
+            <span class="rail-meta num-tabular">S: {{ currentItem.stability }} → {{ boostedStability }}</span>
           </div>
-
-          <div class="correct-box">
-            <div class="zone-label zone-label--jade">规范解法与关键防错</div>
-            <MathText :content="currentItem.correctSolution" block />
-            <div v-if="currentItem.citations.length" class="cite-row">
-              <button
-                v-for="code in currentItem.citations"
-                :key="code"
-                type="button"
-                class="cite-btn"
-                @click="openChunk(code)"
-              >
-                <BookOpen :size="12" />[{{ code }}] 查看课标原文
-              </button>
+          <svg class="fsrs-svg" viewBox="0 0 260 100" role="img" aria-label="FSRS 记忆保留曲线对比">
+            <line x1="14" y1="82" x2="250" y2="82" stroke="rgba(75,114,152,0.35)" stroke-width="1" />
+            <line x1="14" y1="46" x2="250" y2="46" stroke="rgba(75,114,152,0.22)" stroke-dasharray="4 4" stroke-width="1" />
+            <path :d="currentCurvePath" fill="none" stroke="#D96B76" stroke-width="1.8" stroke-dasharray="4 3" />
+            <path :d="boostedCurvePath" fill="none" stroke="#4BA3E3" stroke-width="2.4" />
+            <text x="14" y="96" fill="#7390AC" font-size="9.5">今日</text>
+            <text x="122" y="96" fill="#7390AC" font-size="9.5">7 天后</text>
+            <text x="218" y="96" fill="#7390AC" font-size="9.5">14 天后</text>
+          </svg>
+          <div class="curve-legend">
+            <span><i class="dot-coral" />不复习自然衰减</span>
+            <span><i class="dot-blue" />本次巩固后保持率</span>
+          </div>
+          <div class="rail-metrics num-tabular">
+            <div class="rm-cell">
+              <span>稳定性 S</span>
+              <strong>{{ currentItem.stability }} 天</strong>
+            </div>
+            <div class="rm-cell">
+              <span>难度 D</span>
+              <strong>{{ currentItem.difficulty }}</strong>
+            </div>
+            <div class="rm-cell">
+              <span>本轮连击</span>
+              <strong class="c-teal">{{ streak }} 题</strong>
             </div>
           </div>
+        </section>
 
-          <div class="rating-section">
-            <div class="rating-prompt">请诚实评估本次回忆的提取流畅度（FSRS 将据此重排下次复习日期）：</div>
-            <div class="rating-grid">
-              <TactilePushButton
-                v-for="opt in ratingChoices"
-                :key="opt.score"
-                :tone="opt.tone"
-                :disabled="ratingBusy"
-                @click="submitRating(opt.score)"
-              >
-                <span class="rate-title">{{ opt.label }}</span>
-                <span class="rate-hint">{{ opt.hint }}</span>
-              </TactilePushButton>
-            </div>
+        <!-- 3. 靶向特训联动入口 -->
+        <section class="rail-card rail-card--actions">
+          <div class="rail-head">
+            <h2 class="rail-title"><Sparkles :size="14" class="ico-blue" />联动靶向强化</h2>
           </div>
-        </div>
-          </article>
-        </InteractiveGradientCard>
-      </CardSwapDeck>
+          <p class="rail-tip">
+            复习卡遇到卡点？可直接拉起同考点变式微测验，或一键生成可打印的 A4 错题巩固卷。
+          </p>
+          <div class="rail-btns">
+            <button type="button" class="rail-action-btn is-primary" @click="quizOpen = true">
+              <PlayCircle :size="14" />发起同考点微测
+            </button>
+            <button type="button" class="rail-action-btn" @click="sheetOpen = true">
+              <FileSpreadsheet :size="14" />生成 A4 复习卷
+            </button>
+          </div>
+        </section>
+      </aside>
     </div>
 
     <!-- 全部复习完成空态 -->
     <div v-else class="paper-card done-state">
       <CheckCircle2 :size="44" class="done-icon" />
       <h2 class="editorial-title">今日待复习错题已全部巩固完毕</h2>
-      <p>所有错题均已按 FSRS 记忆曲线排入下一周期。你可以上传新试卷或回到学情看板复盘掌握度趋势。</p>
+      <p>所有错题均已按 FSRS 记忆曲线排入下一周期。你可以发起一轮靶向变式微测，或导出 A4 错题卷巩固。</p>
       <div class="done-actions">
+        <el-button @click="sheetOpen = true">导出错题复习卷</el-button>
+        <el-button type="primary" @click="quizOpen = true">发起自适应微测</el-button>
         <el-button @click="router.push('/dashboard')">返回学情看板</el-button>
-        <el-button type="primary" @click="router.push('/upload')">上传新试卷</el-button>
       </div>
     </div>
 
     <CitationDrawer v-model="citationOpen" :chunk-code="activeChunk" />
+    <AdaptiveQuizDrawer v-model="quizOpen" :subject="subjectStore.activeSubject" />
+    <PracticeSheetDrawer v-model="sheetOpen" :subject="subjectStore.activeSubject" />
     <TransferGlowOverlay
       :visible="clearGlowOpen"
       step-one-text="正在写入今日 FSRS 记忆稳定性快照…"
@@ -268,17 +416,31 @@ onBeforeUnmount(() => {
   gap: 8px;
 }
 
-.progress-badge {
+.head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.head-telemetry {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 13px;
+  flex-wrap: wrap;
+}
+
+.progress-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--ink-secondary);
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  padding: 8px 14px;
-  border-radius: 10px;
+  padding: 6px 12px;
+  border-radius: 9px;
 }
 
 .kbd-hint {
@@ -303,8 +465,8 @@ onBeforeUnmount(() => {
   margin-left: 4px;
   padding: 1px 8px;
   border-radius: 999px;
-  background: var(--ink-primary);
-  color: var(--ink-inverse);
+  background: rgba(61, 165, 153, 0.22);
+  color: #6ce0cc;
   font-size: 10.5px;
 }
 
@@ -313,86 +475,94 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 8px;
   padding: 10px 16px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
   border-radius: 10px;
-  background: var(--brand-indigo-soft);
-  border: 1px solid #C6D6E8;
-  color: var(--brand-indigo);
+  background: rgba(75, 163, 227, 0.12);
+  border: 1px solid rgba(75, 163, 227, 0.35);
+  color: #8ccbf5;
   font-size: 13px;
   font-weight: 600;
 }
 
-.review-stage {
-  max-width: 880px;
-  margin: 0 auto;
+/* 全宽 7:4 双栏工作台 */
+.review-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(300px, 4fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.review-main {
+  min-width: 0;
 }
 
 .flashcard {
-  padding: 28px 32px 32px;
+  padding: 24px 26px 26px;
 }
 
 .card-meta {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
 .meta-left {
   display: flex;
-  gap: 8px;
+  gap: 7px;
   flex-wrap: wrap;
 }
 
 .meta-right {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--ink-muted);
 }
 
 .card-source {
-  margin-top: 12px;
-  font-size: 12.5px;
+  margin-top: 10px;
+  font-size: 12px;
   color: var(--ink-muted);
 }
 
 .card-stem {
-  margin-top: 16px;
-  padding: 22px 24px;
+  margin-top: 14px;
+  padding: 20px 22px;
   border-radius: var(--radius-md);
   background: var(--bg-surface-muted);
   border: 1px solid var(--border-hairline);
-  font-size: 16px;
+  font-size: 15.5px;
 }
 
 .reveal-zone {
-  margin-top: 28px;
+  margin-top: 24px;
   display: flex;
   justify-content: center;
 }
 
 .solution-zone {
-  margin-top: 22px;
+  margin-top: 18px;
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
 
 .mistake-box {
-  padding: 14px 18px;
+  padding: 13px 16px;
   border-radius: var(--radius-md);
   background: var(--vermilion-soft);
   border: 1px solid var(--vermilion-border);
-  font-size: 14px;
+  font-size: 13.5px;
+  margin-bottom: 12px;
 }
 
 .correct-box {
-  padding: 16px 18px;
+  padding: 15px 16px;
   border-radius: var(--radius-md);
   background: var(--jade-soft);
   border: 1px solid var(--jade-border);
-  font-size: 14.5px;
+  font-size: 14px;
 }
 
 .zone-label {
@@ -407,7 +577,7 @@ onBeforeUnmount(() => {
 }
 
 .cite-row {
-  margin-top: 12px;
+  margin-top: 10px;
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
@@ -429,15 +599,15 @@ onBeforeUnmount(() => {
 }
 
 .rating-section {
-  margin-top: 10px;
-  padding-top: 18px;
+  margin-top: 6px;
+  padding-top: 16px;
   border-top: 1px solid var(--border-hairline);
 }
 
 .rating-prompt {
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--ink-muted);
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .rating-grid {
@@ -446,33 +616,233 @@ onBeforeUnmount(() => {
   gap: 10px;
 }
 
-.rate-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 3px;
-  padding: 12px 14px;
-  border-radius: 10px;
-  border: 1px solid var(--border-hairline);
-  background: var(--bg-surface);
-  cursor: pointer;
-  transition: all 0.16s ease;
-}
-
 .rate-title {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
 }
 
 .rate-hint {
-  font-size: 11.5px;
+  font-size: 11px;
   color: var(--ink-muted);
 }
 
-.rate-again:hover { border-color: var(--vermilion); background: var(--vermilion-soft); color: var(--vermilion); }
-.rate-hard:hover { border-color: var(--amber); background: var(--amber-soft); color: var(--amber); }
-.rate-good:hover { border-color: var(--brand-indigo); background: var(--brand-indigo-soft); color: var(--brand-indigo); }
-.rate-easy:hover { border-color: var(--jade); background: var(--jade-soft); color: var(--jade); }
+/* 右侧 4 列遥测与队列侧栏 */
+.review-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 28px;
+}
+
+.rail-card {
+  padding: 15px 16px;
+  border-radius: 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rail-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.ico-blue { color: #4ba3e3; }
+.ico-teal { color: #3da599; }
+
+.rail-count,
+.rail-meta {
+  font-size: 11px;
+  color: var(--ink-muted);
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: rgba(15, 24, 36, 0.72);
+  border: 1px solid rgba(56, 86, 118, 0.35);
+}
+
+.queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.queue-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(56, 86, 118, 0.3);
+  background: rgba(14, 23, 35, 0.65);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.queue-row:hover {
+  border-color: rgba(75, 163, 227, 0.55);
+  background: rgba(24, 40, 60, 0.8);
+}
+
+.queue-row.is-active {
+  border-color: rgba(75, 163, 227, 0.7);
+  background: rgba(30, 54, 82, 0.85);
+}
+
+.queue-idx {
+  font-size: 11px;
+  font-weight: 700;
+  color: #6bb9ee;
+  width: 20px;
+  flex-shrink: 0;
+}
+
+.queue-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.queue-info strong {
+  font-size: 12px;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.queue-info span {
+  font-size: 11px;
+  color: var(--ink-subtle);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.queue-stab {
+  font-size: 11px;
+  color: #79d8c9;
+  flex-shrink: 0;
+}
+
+.fsrs-svg {
+  width: 100%;
+  height: auto;
+  border-radius: 9px;
+  background: rgba(13, 22, 34, 0.78);
+  border: 1px solid rgba(56, 86, 118, 0.3);
+  padding: 6px;
+}
+
+.curve-legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.curve-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dot-coral,
+.dot-blue {
+  width: 8px;
+  height: 3px;
+  border-radius: 2px;
+  display: inline-block;
+}
+.dot-coral { background: #d96b76; }
+.dot-blue { background: #4ba3e3; }
+
+.rail-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.rm-cell {
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: rgba(13, 22, 34, 0.72);
+  border: 1px solid rgba(56, 86, 118, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rm-cell span {
+  font-size: 10.5px;
+  color: var(--ink-subtle);
+}
+
+.rm-cell strong {
+  font-size: 13px;
+  color: var(--ink-primary);
+}
+
+.c-teal { color: #54d6bc !important; }
+
+.rail-tip {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+.rail-btns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.rail-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border-hairline);
+  background: rgba(15, 24, 36, 0.78);
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, transform 0.15s ease;
+}
+
+.rail-action-btn:hover {
+  border-color: rgba(75, 163, 227, 0.65);
+  color: #eef6ff;
+}
+
+.rail-action-btn.is-primary {
+  background: rgba(75, 163, 227, 0.18);
+  border-color: rgba(75, 163, 227, 0.52);
+  color: #dff2ff;
+}
 
 .done-state {
   max-width: 600px;
@@ -495,6 +865,16 @@ onBeforeUnmount(() => {
   display: flex;
   justify-content: center;
   gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 1080px) {
+  .review-workspace {
+    grid-template-columns: 1fr;
+  }
+  .review-rail {
+    padding-top: 0;
+  }
 }
 
 @media (max-width: 760px) {

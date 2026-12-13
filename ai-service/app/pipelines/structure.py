@@ -139,12 +139,44 @@ def _is_answer_line(line: TextLine, stem_left: float, stem_height: float) -> boo
         return False
     if line.text.strip().startswith(CONTINUATION_PREFIXES):
         return False
-    if line.x1 - stem_left < 0.5 * line.height:
+    if line.x1 - stem_left < 0.5 * min(stem_height, line.height):
         return False
     return line.height >= 0.9 * stem_height
 
 
+
+
+def _split_by_gap(cluster: list[TextLine]) -> list[TextLine]:
+    """按最大行距把题干与作答分开；仅在切分后仍像作答时启用。"""
+    if len(cluster) < 3:
+        return []
+    gaps = []
+    for index in range(len(cluster) - 1):
+        gap = cluster[index + 1].y1 - cluster[index].y2
+        gaps.append((gap, index))
+    gaps.sort(reverse=True)
+    biggest, cut = gaps[0]
+    others = sorted(gap for gap, _ in gaps[1:])
+    median = others[len(others) // 2] if others else 0.0
+    if median <= 0 or biggest < 1.35 * median:
+        return []
+    tail = cluster[cut + 1 :]
+    if len(tail) > 3:
+        return []
+    span = max(l.y2 for l in cluster) - min(l.y1 for l in cluster)
+    tail_span = max(l.y2 for l in tail) - min(l.y1 for l in tail)
+    if span <= 0 or tail_span > 0.6 * span:
+        return []
+    if question_number(tail[0].text) is not None:
+        return []
+    return tail
+
+
 def _split_answer(question: dict, cluster: list[TextLine], allow_first: bool = False) -> str:
+    import os
+    if os.environ.get("SPLIT_DEBUG"):
+        print("[split]", [(round(l.x1), round(l.y1), round(l.height), l.text[:18]) for l in cluster], flush=True)
+
     """把簇里符合「作答特征」的行从题干挪到 answer，返回应保留在题干的行文本。
 
     allow_first=True 时连首行也参与判定：作答常因行距被切到独立的 sub-cluster，
@@ -164,6 +196,13 @@ def _split_answer(question: dict, cluster: list[TextLine], allow_first: bool = F
         if id(l) not in margin_ids and _is_answer_line(l, stem_left, stem_height)
     ]
     if not answer_lines and not margin_ids:
+        # 退化作答切分：题干与作答之间往往有明显行距，按最大行距切一次
+        gap_lines = _split_by_gap(cluster)
+        if gap_lines:
+            answer_ids = {id(l) for l in gap_lines}
+            moved = "\n".join(l.text for l in gap_lines)
+            question["answer"] = (question.get("answer") or "") + ("\n" if question.get("answer") else "") + moved
+            return "\n".join(l.text for l in cluster if id(l) not in answer_ids)
         return "\n".join(l.text for l in cluster)
     answer_ids = {id(l) for l in answer_lines}
     kept = [l.text for l in cluster if id(l) not in answer_ids and id(l) not in margin_ids]

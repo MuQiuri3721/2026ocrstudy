@@ -1,0 +1,190 @@
+{
+  "generated_at": "2026-12-13T16:17:12",
+  "mode": "fast",
+  "pages": 2,
+  "question_f1": 1.0,
+  "question_precision": 1.0,
+  "question_recall": 1.0,
+  "layout_accuracy": 1.0,
+  "mark_accuracy": 1.0,
+  "mark_pairs": [
+    8,
+    8
+  ],
+  "char_recall_avg": 0.932,
+  "answer_recall_avg": 0.6757,
+  "latency_p50_s": 3.31,
+  "latency_p95_s": 4.68,
+  "rows": [
+    {
+      "id": "P01-answered",
+      "file": "answered/P01_answered.png",
+      "mode": "fast",
+      "error": null,
+      "gt_questions": 4,
+      "pred_questions": 4,
+      "matched": 4,
+      "avg_iou": 0.5182,
+      "layout_gt": "single_column",
+      "layout_pred": "single_column",
+      "layout_ok": true,
+      "marks": [
+        4,
+        4
+      ],
+      "marks_pred": [
+        "correct",
+        "correct",
+        "wrong",
+        "correct"
+      ],
+      "marks_gt": [
+        "correct",
+        "correct",
+        "wrong",
+        "correct"
+      ],
+      "char_recall": 0.992,
+      "answer_recall": 0.9686,
+      "latency_s": 3.81,
+      "image": "C:\\Users\\Cypress\\2026ocrstudy\\ocrstudy\\data\\samples\\papers\\answered\\P01_answered.png",
+      "gt_boxes": [
+        [
+          0.07,
+          0.148515,
+          0.93,
+          0.300566
+        ],
+        [
+          0.07,
+          0.325318,
+          0.93,
+          0.477369
+        ],
+        [
+          0.07,
+          0.502122,
+          0.93,
+          0.654173
+        ],
+        [
+          0.07,
+          0.678925,
+          0.93,
+          0.830976
+        ]
+      ],
+      "pred_boxes": [
+        [
+          0.088,
+          0.162,
+          0.887,
+          0.2652
+        ],
+        [
+          0.088,
+          0.3402,
+          0.722,
+          0.4434
+        ],
+        [
+          0.086,
+          0.5163,
+          0.43,
+          0.6124
+        ],
+        [
+          0.086,
+          0.6917,
+          0.907,
+          0.8013
+        ]
+      ]
+    },
+    {
+      "id": "P03-answered",
+      "file": "answered/P03_answered.png",
+      "mode": "fast",
+      "error": null,
+      "gt_questions": 4,
+      "pred_questions": 4,
+      "matched": 4,
+      "avg_iou": 0.2832,
+      "layout_gt": "single_column",
+      "layout_pred": "single_column",
+      "layout_ok": true,
+      "marks": [
+        4,
+        4
+      ],
+      "marks_pred": [
+        "correct",
+        "correct",
+        "wrong",
+        "half"
+      ],
+      "marks_gt": [
+        "correct",
+        "correct",
+        "wrong",
+        "half"
+      ],
+      "char_recall": 0.872,
+      "answer_recall": 0.3828,
+      "latency_s": 2.8,
+      "image": "C:\\Users\\Cypress\\2026ocrstudy\\ocrstudy\\data\\samples\\papers\\answered\\P03_answered.png",
+      "gt_boxes": [
+        [
+          0.07,
+          0.148515,
+          0.93,
+          0.300566
+        ],
+        [
+          0.07,
+          0.325318,
+          0.93,
+          0.477369
+        ],
+        [
+          0.07,
+          0.502122,
+          0.93,
+          0.654173
+        ],
+        [
+          0.07,
+          0.678925,
+          0.93,
+          0.830976
+        ]
+      ],
+      "pred_boxes": [
+        [
+          0.0117,
+          0.1479,
+          0.805,
+          0.2279
+        ],
+        [
+          0.02,
+          0.3097,
+          0.65,
+          0.4103
+        ],
+        [
+          0.0308,
+          0.4679,
+          0.3858,
+          0.5721
+        ],
+        [
+          0.0367,
+          0.6285,
+          0.4942,
+          0.757
+        ]
+      ]
+    }
+  ]
+}

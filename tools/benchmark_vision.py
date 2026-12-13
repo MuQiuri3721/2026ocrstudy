@@ -107,6 +107,7 @@ def main() -> int:
     mark_hit = mark_total = 0
     layout_hit = layout_total = 0
     char_sim: list[float] = []
+    answer_recall: list[float] = []
 
     for sample in manifest["samples"]:
         path = SAMPLES_DIR / sample["file"]
@@ -168,6 +169,16 @@ def main() -> int:
             similarity = common / len(gt_text)
         char_sim.append(similarity)
 
+        answer_sims = []
+        for gt_q, pred_q, _iou in pairs:
+            gt_answer = _norm(gt_q.get("studentAnswer") or "")
+            if not gt_answer:
+                continue
+            pred_answer = _norm(pred_q.get("answerText") or "")
+            answer_sims.append(sum(1 for ch in gt_answer if ch in pred_answer) / len(gt_answer))
+        if answer_sims:
+            answer_recall.append(sum(answer_sims) / len(answer_sims))
+
         rows.append(
             {
                 "id": sample["id"],
@@ -185,6 +196,7 @@ def main() -> int:
                 "marks_pred": [(q.get("markType") or q.get("mark") or "none") for q in pred_questions],
                 "marks_gt": [q.get("mark") for q in gt_questions],
                 "char_recall": round(similarity, 4),
+                "answer_recall": round(sum(answer_sims) / len(answer_sims), 4) if answer_sims else 0.0,
                 "latency_s": round(latency, 2),
                 "image": str(path.resolve()),
                 "gt_boxes": [list(q.get("bbox_n") or []) for q in gt_questions],
@@ -219,6 +231,7 @@ def main() -> int:
         "mark_accuracy": round(mark_hit / mark_total, 4) if mark_total else None,
         "mark_pairs": [mark_hit, mark_total],
         "char_recall_avg": round(statistics.mean(char_sim), 4) if char_sim else 0.0,
+        "answer_recall_avg": round(statistics.mean(answer_recall), 4) if answer_recall else 0.0,
         "latency_p50_s": round(statistics.median(latencies), 2) if latencies else 0.0,
         "latency_p95_s": round(p95, 2),
         "rows": rows,

@@ -103,6 +103,12 @@ http.interceptors.response.use(
     const status = Number(error?.response?.status ?? 0)
     const url = String(error?.config?.url ?? '')
     const isAuthEntry = url.includes('/auth/login') || url.includes('/auth/register')
+    // 把后端统一响应体里的中文提示搬到 error.message，
+    // 否则调用方只会弹 axios 的「Request failed with status code 401」。
+    const serverMessage = error?.response?.data?.message
+    if (typeof serverMessage === 'string' && serverMessage.trim()) {
+      error.message = serverMessage.trim()
+    }
     if (status === 401 && !isAuthEntry && !redirectingToLogin) {
       redirectingToLogin = true
       localStorage.removeItem('zhiyue_token')
@@ -110,7 +116,6 @@ http.interceptors.response.use(
       localStorage.setItem('zhiyue_demo_mode_v2', 'false')
       localStorage.removeItem('zhiyue_demo_mode')
       sessionStorage.setItem('zhiyue_auth_expired', '1')
-      toast.error('登录状态已过期，请重新登录')
       window.setTimeout(() => {
         if (window.location.pathname !== '/login') {
           window.location.replace('/login')

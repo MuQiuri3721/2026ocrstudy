@@ -11,6 +11,7 @@ const auth = useAuthStore()
 
 const mode = ref<'login' | 'register'>('login')
 const sessionExpired = ref(false)
+const loginError = ref('')
 const submitting = ref(false)
 const sendingCode = ref(false)
 const captchaId = ref('')
@@ -98,6 +99,7 @@ async function handleLogin() {
     return
   }
   submitting.value = true
+  loginError.value = ''
   try {
     auth.setDemoMode(false)
     const res = await api.login(loginForm.username, loginForm.password)
@@ -109,7 +111,8 @@ async function handleLogin() {
     toast.success(`欢迎回来，${res.nickname || res.username}`)
     router.push('/dashboard')
   } catch (err) {
-    toast.error(err instanceof Error ? err.message : '登录失败；若后端未启动，可点击下方「一键进入离线完整演示模式」')
+    loginError.value = err instanceof Error ? err.message : '登录失败，请检查账号密码'
+    toast.error(loginError.value)
   } finally {
     submitting.value = false
   }
@@ -251,6 +254,8 @@ onBeforeUnmount(() => {
             登录研学工作台
             <ArrowRight :size="15" style="margin-left: 6px" />
           </el-button>
+
+          <p v-if="loginError" class="login-error">{{ loginError }}</p>
         </form>
 
         <form v-else class="auth-form" @submit.prevent="handleRegister">
@@ -496,6 +501,16 @@ onBeforeUnmount(() => {
 
 .session-expired {
   margin: 0 0 14px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  background: #fdf2f2;
+  color: #b42318;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.login-error {
+  margin: 12px 0 0;
   padding: 9px 12px;
   border-radius: 6px;
   background: #fdf2f2;

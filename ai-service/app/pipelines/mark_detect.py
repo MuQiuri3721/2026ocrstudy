@@ -16,8 +16,12 @@ MARK_HALF = "half"
 MARK_NONE = "none"
 
 MIN_MARK_AREA = 30
-MAX_MARK_AREA_RATIO = 0.25
+MAX_MARK_AREA_RATIO = 0.02
+MAX_PAGE_MARK_RATIO = 0.02
 HEADER_RATIO = 0.08
+MAX_MARK_FILL_RATIO = 0.72
+MAX_MARK_WIDTH_RATIO = 0.16
+MIN_STAMP_AREA_RATIO = 0.015
 
 
 @dataclass(frozen=True)
@@ -98,6 +102,7 @@ def detect_red_marks(
     image: np.ndarray,
     boxes: list[QuestionBox],
     header_ratio: float = HEADER_RATIO,
+    layout: str = "single_column",
 ) -> list[MarkResult]:
     """检测题目框内的红笔批改痕迹。
 
@@ -126,40 +131,74 @@ def detect_red_marks(
     mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, kernel, iterations=2)
     mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, kernel, iterations=1)
 
-    results: list[MarkResult] = []
-    for box in boxes:
-        x1 = max(0, min(box.x1, box.x2))
-        y1 = max(0, min(box.y1, box.y2))
-        x2 = max(box.x1, box.x2)
-        y2 = max(box.y1, box.y2)
-        roi = mask[y1:y2, x1:x2]
-        if roi.size == 0:
-            results.append(MarkResult(box.qid, MARK_NONE, 0))
+    # 全局收集红色构件，再按「纵向题带」归属到题目：
+    # 老师批改常写在题目右缘或卷边，按题目文字框裁剪会漏掉，必须整页找痕迹再分配。
+    page_area = float(image.shape[0] * image.shape[1])
+    components: list[tuple[float, float, str, int]] = []
+    contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    for contour in contours:
+        x, y, w, h = cv2.boundingRect(contour)
+        local = mask[y:y + h, x:x + w]
+        pixels = int(np.count_nonzero(local))
+        if pixels < MIN_MARK_AREA:
             continue
+        if pixels > page_area * MAX_PAGE_MARK_RATIO:
+            # 超过整页 2% 的红色块多为印章或高亮，跳过
+            continue
+        label = _classify(local, contour)
+        if label == MARK_NONE:
+            continue
+        components.append((x + w / 2.0, y + h / 2.0, label, pixels))
 
-        box_area = float((x2 - x1) * (y2 - y1))
-        contours, _ = cv2.findContours(roi, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    def _bands(items: list[QuestionBox]) -> list[tuple[QuestionBox, float, float]]:
+        ordered = sorted(items, key=lambda b: (b.y1 + b.y2) / 2.0)
+        result: list[tuple[QuestionBox, float, float]] = []
+        for index, box in enumerate(ordered):
+            top = 0.0 if index == 0 else (ordered[index - 1].y2 + box.y1) / 2.0
+            bottom = float(image.shape[0]) if index == len(ordered) - 1 else (box.y2 + ordered[index + 1].y1) / 2.0
+            result.append((box, top, bottom))
+        return result
 
-        best = MARK_NONE
-        red_area = 0
-        for contour in contours:
-            x, y, w, h = cv2.boundingRect(contour)
-            local = roi[y:y + h, x:x + w]
-            pixel_count = int(np.count_nonzero(local))
-            if pixel_count < MIN_MARK_AREA:
+    collected: dict[str, tuple[str, int]] = {box.qid: (MARK_NONE, 0) for box in boxes}
+
+    if layout == "double_column":
+        # 双栏：先按列切分，再在列内按题带归属，避免左右栏目互相抢标记
+        mid_x = image.shape[1] / 2.0
+        left_boxes = [b for b in boxes if (b.x1 + b.x2) / 2.0 < mid_x]
+        right_boxes = [b for b in boxes if (b.x1 + b.x2) / 2.0 >= mid_x]
+        assignments: list[tuple[QuestionBox, str, int]] = []
+        for cx, cy, label, pixels in components:
+            column_boxes = left_boxes if cx < mid_x else right_boxes
+            if not column_boxes:
                 continue
-            if pixel_count > box_area * MAX_MARK_AREA_RATIO:
-                # 大面积红色区域多为印章或页眉装饰，跳过
-                continue
-            label = _classify(local, contour)
-            red_area += pixel_count
-            if label == MARK_WRONG:
-                best = MARK_WRONG
-            elif label == MARK_HALF and best != MARK_WRONG:
-                best = MARK_HALF
-            elif label == MARK_CORRECT and best == MARK_NONE:
-                best = MARK_CORRECT
+            column_bands = _bands(column_boxes)
+            hit = [band for band in column_bands if band[1] <= cy < band[2]]
+            pool = hit or column_bands
+            box = min(pool, key=lambda band: abs((band[1] + band[2]) / 2.0 - cy))[0]
+            assignments.append((box, label, pixels))
+    else:
+        bands = _bands(list(boxes))
+        assignments = []
+        for cx, cy, label, pixels in components:
+            candidates = [band for band in bands if band[1] <= cy < band[2]]
+            if not candidates:
+                # 落在题带分界线上时归给最近的一题，避免丢标记
+                candidates = sorted(bands, key=lambda band: min(abs(cy - band[1]), abs(cy - band[2])))[:1]
+            box = min(
+                (band[0] for band in candidates),
+                key=lambda b: 0.0 if min(b.x2, b.x1) <= cx <= max(b.x1, b.x2) else min(abs(cx - b.x1), abs(cx - b.x2)),
+            )
+            assignments.append((box, label, pixels))
 
-        results.append(MarkResult(box.qid, best, red_area))
+    for box, label, pixels in assignments:
+        current_label, current_area = collected.get(box.qid, (MARK_NONE, 0))
+        merged = current_label
+        if label == MARK_WRONG:
+            merged = MARK_WRONG
+        elif label == MARK_HALF and current_label != MARK_WRONG:
+            merged = MARK_HALF
+        elif label == MARK_CORRECT and current_label == MARK_NONE:
+            merged = MARK_CORRECT
+        collected[box.qid] = (merged, current_area + pixels)
 
-    return results
+    return [MarkResult(box.qid, *collected.get(box.qid, (MARK_NONE, 0))) for box in boxes]

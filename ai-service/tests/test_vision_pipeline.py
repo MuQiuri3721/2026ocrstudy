@@ -94,20 +94,21 @@ class TestStructure:
 
 class TestMarkDetect:
     def _image_with_marks(self) -> np.ndarray:
-        image = np.full((300, 560, 3), 255, dtype=np.uint8)
+        image = np.full((320, 560, 3), 255, dtype=np.uint8)
         cv2.line(image, (60, 60), (120, 120), (0, 0, 255), 4)
         cv2.line(image, (120, 60), (60, 120), (0, 0, 255), 4)
-        check = np.array([[195, 115], [215, 130], [250, 70]], dtype=np.int32)
+        check = np.array([[195, 255], [215, 270], [250, 210]], dtype=np.int32)
         cv2.polylines(image, [check], False, (0, 0, 255), 6)
-        cv2.circle(image, (370, 100), 28, (0, 0, 255), 4)
+        cv2.circle(image, (370, 70), 28, (0, 0, 255), 4)
         return image
 
     def test_classifies_cross_check_and_circle(self):
         image = self._image_with_marks()
+        # 三题纵向不重叠：题带以相邻题中点切分，标记落在各自题带内
         boxes = [
             QuestionBox("Q1", 40, 40, 140, 140),
-            QuestionBox("Q2", 170, 40, 280, 160),
-            QuestionBox("Q3", 320, 50, 420, 150),
+            QuestionBox("Q2", 170, 190, 290, 300),
+            QuestionBox("Q3", 320, 30, 430, 130),
         ]
 
         results = {r.qid: r.mark for r in detect_red_marks(image, boxes)}

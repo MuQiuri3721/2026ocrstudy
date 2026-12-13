@@ -131,7 +131,7 @@ def evaluate(samples_dir: Path = DEFAULT_SAMPLES, report_path: Path | None = DEF
                 )
                 for question in truth["questions"]
             ]
-            marks = detect_red_marks(processed, boxes)
+            marks = detect_red_marks(processed, boxes, layout=page_result["layout"])
             elapsed_ms = (time.perf_counter() - started) * 1000
             sample_ms += elapsed_ms
             total_ms += elapsed_ms

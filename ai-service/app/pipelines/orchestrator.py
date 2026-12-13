@@ -140,7 +140,8 @@ class OfflinePipeline:
                 for item_q in normalized
             ]
             detections_page = {
-                det.qid: det.mark for det in detect_red_marks(pre.processed, boxes)
+                det.qid: det.mark
+                for det in detect_red_marks(pre.processed, boxes, layout=page_layout)
             }
             page_width, page_height = pre.raw_size
             processed_width, processed_height = pre.processed_size

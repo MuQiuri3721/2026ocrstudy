@@ -1,0 +1,337 @@
+{
+  "generated_at": "2026-12-13T15:29:50",
+  "mode": "fast",
+  "pages": 10,
+  "question_f1": 1.0,
+  "question_precision": 1.0,
+  "question_recall": 1.0,
+  "layout_accuracy": 1.0,
+  "mark_accuracy": 0.9773,
+  "mark_pairs": [
+    43,
+    44
+  ],
+  "char_recall_avg": 0.9919,
+  "latency_p50_s": 1.67,
+  "latency_p95_s": 3.26,
+  "rows": [
+    {
+      "id": "P01",
+      "file": "P01_single_clear.png",
+      "mode": "fast",
+      "error": null,
+      "gt_questions": 4,
+      "pred_questions": 4,
+      "matched": 4,
+      "avg_iou": 0.1514,
+      "layout_gt": "single_column",
+      "layout_pred": "single_column",
+      "layout_ok": true,
+      "marks": [
+        4,
+        4
+      ],
+      "marks_pred": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "marks_gt": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "char_recall": 0.992,
+      "latency_s": 2.97
+    },
+    {
+      "id": "P02",
+      "file": "P02_double_standard.png",
+      "mode": "fast",
+      "error": null,
+      "gt_questions": 6,
+      "pred_questions": 6,
+      "matched": 6,
+      "avg_iou": 0.2008,
+      "layout_gt": "double_column",
+      "layout_pred": "double_column",
+      "layout_ok": true,
+      "marks": [
+        6,
+        6
+      ],
+      "marks_pred": [
+        "wrong",
+        "correct",
+        "half",
+        "none",
+        "none",
+        "none"
+      ],
+      "marks_gt": [
+        "wrong",
+        "correct",
+        "half",
+        "none",
+        "none",
+        "none"
+      ],
+      "char_recall": 0.9888,
+      "latency_s": 1.84
+    },
+    {
+      "id": "P03",
+      "file": "P03_perspective_tilt.png",
+      "mode": "fast",
+      "error": null,
+      "gt_questions": 4,
+      "pred_questions": 4,
+      "matched": 4,
+      "avg_iou": 0.0612,
+      "layout_gt": "single_column",
+      "layout_pred": "single_column",
+      "layout_ok": true,
+      "marks": [
+        4,
+        4
+      ],
+      "marks_pred": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "marks_gt": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "char_recall": 0.992,
+      "latency_s": 2.13
+    },
+    {
+      "id": "P04",
+      "file": "P04_vignette_lighting.png",
+      "mode": "fast",
+      "error": null,
+      "gt_questions": 4,
+      "pred_questions": 4,
+      "matched": 4,
+      "avg_iou": 0.151,
+      "layout_gt": "single_column",
+      "layout_pred": "single_column",
+      "layout_ok": true,
+      "marks": [
+        4,
+        4
+      ],
+      "marks_pred": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "marks_gt": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "char_recall": 0.992,
+      "latency_s": 0.86
+    },
+    {
+      "id": "P05",
+      "file": "P05_header_seal_line.png",
+      "mode": "fast",
+      "error": null,
+      "gt_questions": 4,
+      "pred_questions": 4,
+      "matched": 4,
+      "avg_iou": 0.1514,
+      "layout_gt": "single_column",
+      "layout_pred": "single_column",
+      "layout_ok": true,
+      "marks": [
+        4,
+        4
+      ],
+      "marks_pred": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "marks_gt": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "char_recall": 0.992,
+      "latency_s": 0.88
+    },
+    {
+      "id": "P06",
+      "file": "P06_red_stamp.png",
+      "mode": "fast",
+      "error": null,
+      "gt_questions": 4,
+      "pred_questions": 4,
+      "matched": 4,
+      "avg_iou": 0.2322,
+      "layout_gt": "single_column",
+      "layout_pred": "single_column",
+      "layout_ok": true,
+      "marks": [
+        3,
+        4
+      ],
+      "marks_pred": [
+        "none",
+        "none",
+        "none",
+        "wrong"
+      ],
+      "marks_gt": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "char_recall": 0.992,
+      "latency_s": 1.5
+    },
+    {
+      "id": "P07",
+      "file": "P07_bw_scan.png",
+      "mode": "fast",
+      "error": null,
+      "gt_questions": 4,
+      "pred_questions": 4,
+      "matched": 4,
+      "avg_iou": 0.1519,
+      "layout_gt": "single_column",
+      "layout_pred": "single_column",
+      "layout_ok": true,
+      "marks": [
+        4,
+        4
+      ],
+      "marks_pred": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "marks_gt": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "char_recall": 0.992,
+      "latency_s": 1.15
+    },
+    {
+      "id": "P08",
+      "file": "P08_red_marks_mix.png",
+      "mode": "fast",
+      "error": null,
+      "gt_questions": 4,
+      "pred_questions": 4,
+      "matched": 4,
+      "avg_iou": 0.1542,
+      "layout_gt": "single_column",
+      "layout_pred": "single_column",
+      "layout_ok": true,
+      "marks": [
+        4,
+        4
+      ],
+      "marks_pred": [
+        "wrong",
+        "correct",
+        "half",
+        "none"
+      ],
+      "marks_gt": [
+        "wrong",
+        "correct",
+        "half",
+        "none"
+      ],
+      "char_recall": 0.992,
+      "latency_s": 1.12
+    },
+    {
+      "id": "P09",
+      "file": "P09_multipage.pdf",
+      "mode": "fast",
+      "error": null,
+      "gt_questions": 4,
+      "pred_questions": 4,
+      "matched": 4,
+      "avg_iou": 0.1475,
+      "layout_gt": "single_column",
+      "layout_pred": "single_column",
+      "layout_ok": true,
+      "marks": [
+        4,
+        4
+      ],
+      "marks_pred": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "marks_gt": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "char_recall": 0.992,
+      "latency_s": 2.32
+    },
+    {
+      "id": "P10",
+      "file": "P10_stress_combo.png",
+      "mode": "fast",
+      "error": null,
+      "gt_questions": 6,
+      "pred_questions": 6,
+      "matched": 6,
+      "avg_iou": 0.0769,
+      "layout_gt": "double_column",
+      "layout_pred": "double_column",
+      "layout_ok": true,
+      "marks": [
+        6,
+        6
+      ],
+      "marks_pred": [
+        "wrong",
+        "none",
+        "half",
+        "none",
+        "none",
+        "none"
+      ],
+      "marks_gt": [
+        "wrong",
+        "none",
+        "half",
+        "none",
+        "none",
+        "none"
+      ],
+      "char_recall": 0.9944,
+      "latency_s": 1.94
+    }
+  ]
+}

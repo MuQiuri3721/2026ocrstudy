@@ -134,7 +134,10 @@ def _evaluate_document(document: dict, out_dir: Path) -> dict:
             )
             for question in truth["questions"]
         ]
-        marks = {mark.qid: mark.mark for mark in detect_red_marks(processed, boxes)}
+        marks = {
+            mark.qid: mark.mark
+            for mark in detect_red_marks(processed, boxes, layout=page_result["layout"])
+        }
         elapsed_ms += (time.perf_counter() - started) * 1000
         if page_result["layout"] == truth["layout"]:
             layout_hit += 1

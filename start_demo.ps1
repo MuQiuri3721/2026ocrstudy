@@ -3,11 +3,12 @@
     [switch]$Stop,
     [switch]$NoBrowser
 )
+# 控制台统一 UTF-8：避免中文日志在 PowerShell 里显示成乱码
+try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8; chcp 65001 > $null } catch { }
 
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $PidFile = Join-Path $Root ".demo_pids.json"
-
 function Stop-DemoServices {
     if (Test-Path $PidFile) {
         try {
@@ -28,14 +29,11 @@ function Stop-DemoServices {
         Write-Host "未检测到 .demo_pids.json，无需停止。"
     }
 }
-
 if ($Stop) {
     Stop-DemoServices
     exit 0
 }
-
 Write-Host "=== 知阅启思 · 全栈本地演示一键启动 ===" -ForegroundColor Cyan
-
 # 1. 检查后端 JAR（不存在或源码比 JAR 新时重新打包，避免改完代码仍跑旧包）
 $BackendDir = Join-Path $Root "backend"
 $JarPath = Join-Path $BackendDir "target\zhiyue-backend-0.1.0.jar"
@@ -53,7 +51,6 @@ if ($NeedBuild) {
         throw "后端 Maven 打包失败，请检查 JDK 17 与 Maven 环境。"
     }
 }
-
 # 精档 MinerU 可执行文件：优先当前进程，其次用户级环境变量（无需改仓库脚本）
 if (-not $env:MINERU_EXE) {
     $UserMineru = [Environment]::GetEnvironmentVariable('MINERU_EXE', 'User')
@@ -64,15 +61,12 @@ if ($env:MINERU_EXE -and (Test-Path $env:MINERU_EXE)) {
 } else {
     Write-Host "[选项] 未检测到 MINERU_EXE，精档将自动回退 OCR + VLM 精读"
 }
-
 $StartedPids = @()
-
 # 2. 启动 SpringBoot Demo 后端（H2 内存库 + 完整多学科种子）
 Write-Host "[1/3] 启动 SpringBoot 业务后端 (http://127.0.0.1:8080, profile=demo)..."
 $BackendCmd = "Set-Location '$BackendDir'; java -Xms128m -Xmx256m -jar '$JarPath' --spring.profiles.active=demo --server.port=8080"
 $BackendProc = Start-Process powershell -ArgumentList "-NoExit", "-Command", $BackendCmd -PassThru
 $StartedPids += $BackendProc.Id
-
 # 3. 可选启动 FastAPI AI 服务（INLINE_EXEC_MODE=true）
 $AiDir = Join-Path $Root "ai-service"
 $AiPython = Join-Path $AiDir ".venv\Scripts\python.exe"
@@ -87,7 +81,6 @@ if (-not $SkipAi -and (Test-Path $AiPython)) {
 } else {
     Write-Host "[2/3] 跳过 AI 独立进程（Java 后端内置完整确定性兜底引擎，演示功能全可用）。"
 }
-
 # 4. 启动 Vue 3 前端工作台（缺少 node_modules 时先安装依赖）
 $FrontendDir = Join-Path $Root "frontend"
 if (-not (Test-Path (Join-Path $FrontendDir "node_modules"))) {
@@ -100,9 +93,7 @@ Write-Host "[3/3] 启动 Vue 3 前端开发服务器 (http://127.0.0.1:5173)..."
 $FrontCmd = "Set-Location '$FrontendDir'; npm run dev -- --host 127.0.0.1 --port 5173"
 $FrontProc = Start-Process powershell -ArgumentList "-NoExit", "-Command", $FrontCmd -PassThru
 $StartedPids += $FrontProc.Id
-
 $StartedPids | ConvertTo-Json | Set-Content -Path $PidFile -Encoding UTF8
-
 # 5. 等服务真正就绪再打开页面（后端冷启动可能要十几秒）
 Write-Host ""
 Write-Host "已拉起全部进程，等待服务就绪..." -ForegroundColor Green
@@ -132,7 +123,6 @@ if (-not $BackendReady) {
 } else {
     Write-Host "后端与 AI 服务均已就绪。" -ForegroundColor Green
 }
-
 if (-not $NoBrowser) {
     Start-Process "http://127.0.0.1:5173/login"
     Write-Host "浏览器已打开：http://127.0.0.1:5173/login" -ForegroundColor Green

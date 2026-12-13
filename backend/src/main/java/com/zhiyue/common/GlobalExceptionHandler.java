@@ -23,6 +23,12 @@ public class GlobalExceptionHandler {
                 .body(ApiResponse.fail(ex.getCode(), ex.getMessage()));
     }
 
+    /** 浏览器提前断开时 Tomcat 会抛这个，不必按错误刷栈。 */
+    @ExceptionHandler(org.springframework.web.context.request.async.AsyncRequestNotUsableException.class)
+    public void handleClientAbort(org.springframework.web.context.request.async.AsyncRequestNotUsableException ex) {
+        log.debug("client aborted before response completed: {}", ex.getMessage());
+    }
+
     @ExceptionHandler(NoResourceFoundException.class)
     public ResponseEntity<ApiResponse<Void>> handleNotFound(NoResourceFoundException ex) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND)

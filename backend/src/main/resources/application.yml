@@ -55,6 +55,8 @@ management:
         include: health,info
 
 app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:*,http://127.0.0.1:*,http://192.168.*:*,http://10.*:*}
   jwt:
     secret: ${JWT_SECRET:dev_secret_change_me_32bytes_min}
     expire-hours: ${JWT_EXPIRE_HOURS:72}

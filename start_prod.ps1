@@ -1,7 +1,6 @@
 ﻿<#
 知阅启思 · 本地生产模式启动脚本（MySQL + Redis + Celery + AI + 前端生产构建）
 不依赖 Docker；生产配置全部来自仓库根目录 .env（该文件不入库）。
-
 用法：
   .\start_prod.ps1              启动（缺构建时自动构建）
   .\start_prod.ps1 -Stop        停止全部服务
@@ -12,6 +11,8 @@ param(
     [switch]$NoBrowser,
     [switch]$ForceBuild
 )
+# 控制台统一 UTF-8：避免中文日志在 PowerShell 里显示成乱码
+try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8; chcp 65001 > $null } catch { }
 
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -19,7 +20,6 @@ $PidFile = Join-Path $Root ".prod_pids.json"
 $LogDir = Join-Path $Root ".cache\prod"
 $JarPath = Join-Path $Root "backend\target\zhiyue-backend-0.1.0.jar"
 $DistDir = Join-Path $Root "frontend\dist"
-
 function Stop-ProdServices {
     if (-not (Test-Path $PidFile)) {
         Write-Host "未检测到 .prod_pids.json，无需停止。"
@@ -35,12 +35,10 @@ function Stop-ProdServices {
     }
     Remove-Item $PidFile -Force -ErrorAction SilentlyContinue
 }
-
 if ($Stop) {
     Stop-ProdServices
     exit 0
 }
-
 # ---------- 读取 .env ----------
 $EnvPath = Join-Path $Root ".env"
 if (-not (Test-Path $EnvPath)) {
@@ -56,7 +54,6 @@ function Get-Setting([string]$Key, [string]$Default = "") {
     if ($EnvMap.ContainsKey($Key) -and $EnvMap[$Key] -ne "") { return $EnvMap[$Key] }
     return $Default
 }
-
 $MysqlHost = Get-Setting "MYSQL_HOST" "127.0.0.1"
 $MysqlPort = Get-Setting "MYSQL_PORT" "3306"
 $MysqlDb = Get-Setting "MYSQL_DB" "zhiyue_qisi"
@@ -68,16 +65,13 @@ $RedisPassword = Get-Setting "REDIS_PASSWORD"
 $JwtSecret = Get-Setting "JWT_SECRET"
 $InternalSecret = Get-Setting "INTERNAL_SIGN_SECRET"
 $DataDir = Join-Path $Root "backend\data"
-
 if (-not $MysqlPassword -or -not $JwtSecret -or -not $InternalSecret) {
     throw ".env 缺少 MYSQL_PASSWORD / JWT_SECRET / INTERNAL_SIGN_SECRET"
 }
-
 # ---------- 依赖检查 ----------
 $mysqlCli = Get-ChildItem "C:\Program Files\MySQL" -Recurse -Filter "mysql.exe" -ErrorAction SilentlyContinue |
     Select-Object -First 1 -ExpandProperty FullName
 if (-not $mysqlCli) { throw "未找到 mysql.exe，请确认本机已安装 MySQL" }
-
 $oldPwd = $env:MYSQL_PWD
 $env:MYSQL_PWD = $MysqlPassword
 try {
@@ -86,7 +80,6 @@ try {
 } finally {
     $env:MYSQL_PWD = $oldPwd
 }
-
 $redisCli = "C:\Program Files\Redis\redis-cli.exe"
 if (Test-Path $redisCli) {
     $pong = & $redisCli -h $RedisHost -p $RedisPort ping 2>&1
@@ -94,7 +87,6 @@ if (Test-Path $redisCli) {
 } else {
     Write-Warning "未找到 redis-cli，跳过 Redis 探活"
 }
-
 # ---------- 构建 ----------
 $NeedJar = $ForceBuild -or (-not (Test-Path $JarPath))
 if (-not $NeedJar) {
@@ -109,7 +101,6 @@ if ($NeedJar) {
     try { & mvn -q -DskipTests package } finally { Pop-Location }
     if ($LASTEXITCODE -ne 0) { throw "后端构建失败" }
 }
-
 $NeedDist = $ForceBuild -or (-not (Test-Path $DistDir))
 if (-not $NeedDist) {
     $distTime = (Get-Item $DistDir).LastWriteTimeUtc
@@ -123,7 +114,6 @@ if ($NeedDist) {
     try { & npm.cmd run build } finally { Pop-Location }
     if ($LASTEXITCODE -ne 0) { throw "前端构建失败" }
 }
-
 # ---------- 启动 ----------
 $started = @()
 New-Item -ItemType Directory -Force -Path $LogDir | Out-Null
@@ -137,7 +127,6 @@ $env:JAVA_CALLBACK_URL = "http://127.0.0.1:8080/internal/callback"
 $env:MINERU_EXE = Get-Setting "MINERU_EXE" ([Environment]::GetEnvironmentVariable('MINERU_EXE', 'User'))
 $env:OCR_PROVIDER = Get-Setting "OCR_PROVIDER" "auto"
 $env:PYTHONIOENCODING = "utf-8"
-
 $aiPython = Join-Path $Root "ai-service\.venv\Scripts\python.exe"
 $backendEnv = @{
     MYSQL_HOST = $MysqlHost; MYSQL_PORT = $MysqlPort; MYSQL_DB = $MysqlDb;
@@ -147,19 +136,16 @@ $backendEnv = @{
     AI_SERVICE_BASE_URL = "http://127.0.0.1:8000"; DATA_DIR = $DataDir
 }
 foreach ($k in $backendEnv.Keys) { Set-Item -Path "Env:$k" -Value $backendEnv[$k] }
-
 Write-Host "[1/4] 启动 AI API (uvicorn, 生产队列模式)..."
 $a = Start-Process -FilePath $aiPython -ArgumentList @("-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "8000") `
     -WorkingDirectory (Join-Path $Root "ai-service") -WindowStyle Hidden -PassThru `
     -RedirectStandardOutput (Join-Path $LogDir "ai-api.log") -RedirectStandardError (Join-Path $LogDir "ai-api.err.log")
 $started += $a.Id
-
 Write-Host "[2/4] 启动 Celery Worker (vision/agent 双队列)..."
 $c = Start-Process -FilePath $aiPython -ArgumentList @("-m", "celery", "-A", "app.workers.celery_app.celery_app", "worker", "-Q", "vision,agent", "-c", "1", "--pool=solo", "-l", "info") `
     -WorkingDirectory (Join-Path $Root "ai-service") -WindowStyle Hidden -PassThru `
     -RedirectStandardOutput (Join-Path $LogDir "celery.log") -RedirectStandardError (Join-Path $LogDir "celery.err.log")
 $started += $c.Id
-
 Write-Host "[3/4] 启动 SpringBoot 后端 (MySQL + Redis)..."
 $java = (Get-Command java.exe -ErrorAction SilentlyContinue).Source
 if (-not $java) { $java = "C:\Program Files\Eclipse Adoptium\jdk-17.0.18.8-hotspot\bin\java.exe" }
@@ -167,15 +153,12 @@ $j = Start-Process -FilePath $java -ArgumentList @("-Xms256m", "-Xmx512m", "-jar
     -WorkingDirectory (Join-Path $Root "backend") -WindowStyle Hidden -PassThru `
     -RedirectStandardOutput (Join-Path $LogDir "backend.log") -RedirectStandardError (Join-Path $LogDir "backend.err.log")
 $started += $j.Id
-
 Write-Host "[4/4] 启动前端生产预览 (vite preview)..."
 $f = Start-Process -FilePath "npm.cmd" -ArgumentList @("run", "preview", "--", "--host", "127.0.0.1", "--port", "5173", "--strictPort") `
     -WorkingDirectory (Join-Path $Root "frontend") -WindowStyle Hidden -PassThru `
     -RedirectStandardOutput (Join-Path $LogDir "frontend.log") -RedirectStandardError (Join-Path $LogDir "frontend.err.log")
 $started += $f.Id
-
 $started | ConvertTo-Json | Set-Content -Path $PidFile -Encoding UTF8
-
 # ---------- 就绪等待 ----------
 Write-Host "等待服务就绪..."
 $deadline = (Get-Date).AddSeconds(120)
@@ -193,7 +176,6 @@ while ((Get-Date) -lt $deadline) {
     if ($okBackend -and $okAi -and $okFront) { break }
     Start-Sleep -Milliseconds 800
 }
-
 if ($okBackend -and $okAi -and $okFront) {
     Write-Host "全栈生产模式已就绪。" -ForegroundColor Green
 } else {

@@ -1,7 +1,7 @@
 # 知阅启思 · AI 侧增量工作记录
 
 > 本文只记录「在既有代码基础上我做了什么」，不重复原作者的架构设计与功能定义。
-> 全部条目都有对应提交或可复现脚本，前端视觉部分不在本文范围（交由另一个 AI 处理）。
+> 全部条目都有对应提交或可复现脚本。前端视觉与交互由另一个 AI 交付，见 §11。
 
 ## 0. 起点与边界
 
@@ -140,7 +140,69 @@
 
 ## 10. 还没做的
 
-- 前端视觉统一（本文不覆盖，交另一个 AI）。
+- 前端视觉统一：看板已定稿，其余四页待铺开（计划见 §11.6）。
 - 双栏真卷只有 2 张，样本仍少。
 - `R03` 第 6 题、`R04` 的 Q10（作文标题误判）。
 - 真实手写公式识别仍弱（CROHME 字符召回 49.6%），中文手写行 92.9%。
+
+---
+
+## 11. 前端交付（视觉与交互）
+
+> 本节由前端 AI 补充。改动落在 `C:\Users\Cypress\ruanjianchuangxin\ocrstudy\frontend`，与本文所在副本 `2026ocrstudy\ocrstudy` **尚未合并**，合并时以该目录为准。
+> 验收方式为「`vue-tsc` 类型检查 + 真浏览器逐页实测」，未跑 vitest 单测。
+
+### 11.1 设计系统
+
+| 层 | 文件 | 改了什么 |
+|---|---|---|
+| 令牌 | `src/styles/tokens.css` | 圆角从 10/16/28/32 收敛为 3/6/10/14/18 + `--radius-pill`；新增 `--paper-grain`（SVG feTurbulence 纸纤维）；字体栈补 `Noto Sans SC` / `Source Han Serif CN` / `Noto Serif CJK SC` |
+| 全局 | `src/styles/main.css` | 补齐全局原本缺失的 `.box-head` / `.box-title` / `.box-sub` / `.table-card` / `.table-scroll`（真实缺陷：图表小标题与表格滚动区此前完全没有样式）；Element Plus 圆角统一到 6/14px；eyebrow 改 11px + 朱红方块前缀 |
+| 动效 | `src/styles/motion.css`（新） | 页面转场、聚光、磁吸、倾斜、扫光、纸纹漂移等 keyframes；`prefers-reduced-motion` 下全量降级 |
+| 组合式 | `src/composables/useMotion.ts`（新） | `useCountUp` / `useMagnetic` / `useTilt` / `useCardSpotlight` / `useScramble` / `reduceMotion` |
+
+### 11.2 布局骨架：左栏 → 顶栏 → 浮动文件夹
+
+原 240px 固定侧栏整体移除，换成**单行顶栏**（品牌 / 搜索 / 学科 / 状态 / 用户）+ 一枚**可拖拽的浮动文件夹菜单**。
+
+| 文件 | 说明 |
+|---|---|
+| `layouts/AppLayout.vue` | 顶栏重写；`/dashboard` 顶栏自动转深色（`topbar--dark`），其余页面保持纸白；全站只保留 `.main-canvas` 一个纵向滚动容器 |
+| `components/design/FolderNav.vue`（新） | 8 个入口扇形展开；拖拽用 window 级指针事件，位置持久化到 `zhiyue_folder_nav`；右键隐藏、右缘标签可恢复（`zhiyue_folder_nav_hidden`）；浅色页自动切纸白皮肤（`is-light`） |
+| `components/vue-bits/*.vue`（新） | 取自 vue-bits.dev 注册表的 `CursorGrid`（需把 Vue 3.5 的 `useTemplateRef` 改回 `ref`）、`StarBorder`、`GradualBlur` |
+
+### 11.3 看板（当前唯一深色页）
+
+从「四宫格 KPI 后台」重排为一页纵向叙事，再演进为夜色版：
+
+| 区块 | 做法 |
+|---|---|
+| Hero | 星空 WebGL 背景（`Galaxy.vue`，纯 WebGL2、零依赖，离屏或页面隐藏时停 rAF）+ 纸白超大数字 + 朱红印章（错位撞色） |
+| 主数字 | 灌墨式：同一串数字叠两层，底层按掌握度用 `clip-path: inset()` 裁切 |
+| 分界 | 两行反向滚动字带（`ScrollVelocity.vue`，零依赖，悬停暂停、边缘渐隐） |
+| 主叙事 | 五屏横向转盘（`BendCarousel.vue`）：今日摘要 / 错因结构 / 最弱考点 / 待复习 / 成长档案；滚轮、←→、点数字直达，内容超屏时先滚内容再翻页 |
+| 台账 | 待攻克知识点表保留，标题右侧「查看最近一次归因」直达 |
+
+新增组件：`OrbitRing` / `DataWheel` / `BendCarousel` / `Galaxy` / `ScrollVelocity` / `ThoughtLine` / `MaskCard`。
+图表统一收进 `src/utils/chart.ts`（`CHART_INK` + `paperTheme` + `nightTheme` + `initChart` + `autoResize`），四处图表（看板柱/线、成长双轴、画像雷达、知识图谱）共用一套配色与自适应策略；柱图加背景轨道条与自绘 tooltip，折线只聚焦「综合 + 最弱」两条实线。
+
+### 11.4 登录页
+
+朱红印章替换黑方块；两行标题逐行揭示；hero 背景接 `CursorGrid`（鼠标划过才亮）；卡片轻微倾斜 + 演示按钮磁吸。
+
+### 11.5 交付验证
+
+| 项 | 结果 |
+|---|---|
+| `npx vue-tsc --noEmit` | 多轮 EXIT=0 |
+| 浏览器实测 | 1285 / 1440 两档；`/dashboard` `/knowledge` `/login` `/chat` 均正常，无横向溢出 |
+| 工程修复 | `vite.config.ts` 加 `server.watch.ignored`，避免编辑器原子写临时目录把 dev server 打挂（`EBUSY ... watch`） |
+| 已知遗留 | 成长档案片内仍是浅色卡片（只改了片底）；`DataWheel.vue` 已无引用；上传/复习/知识库/画像四页尚未套统一语言 |
+
+### 11.6 其余页面统一的计划（未执行）
+
+先抽三个公共组件再逐页铺开：`PageHeader`（报头：朱红小方块 + 竖线 + 元信息 + 右侧动作）、`SectionLabel`（朱红方块 + 标题 + 右侧一句说明）、`Figure`（大数字 + 单位 + 脚注）。
+
+三条硬规则：① 每页只有一个 72–120px 的视觉锚，其余字号退到 20/13/11.5 三档；② 全页最多一张卡片，其余用通栏细线 + 留白分组；③ 朱红只承载「问题 / 待办」一个语义。
+
+星空、转盘、霓虹撞色属于深色页专属；浅色页改用「纸质印刷」语言（细线、留白、疏排表格），不搬发光特效。

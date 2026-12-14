@@ -93,7 +93,6 @@ const lastPt = computed(() => points.value[points.value.length - 1] || { x: 0, y
 
 .spark-dot {
   filter: drop-shadow(0 0 4px currentColor);
-  animation: dotBreathe 2.8s ease-in-out infinite;
 }
 
 @keyframes sparkDraw {
@@ -102,16 +101,6 @@ const lastPt = computed(() => points.value[points.value.length - 1] || { x: 0, y
   }
   to {
     stroke-dashoffset: 0;
-  }
-}
-
-@keyframes dotBreathe {
-  0%,
-  100% {
-    opacity: 0.78;
-  }
-  50% {
-    opacity: 1;
   }
 }
 

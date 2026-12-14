@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onActivated, onDeactivated, onMounted, ref, watch } from 'vue'
 import { toast } from 'vue-sonner'
 import { ArrowUp, History, MessageSquarePlus, PanelLeftClose, Trash2, Waves } from 'lucide-vue-next'
 import { api } from '@/api/client'
@@ -49,6 +49,18 @@ const activeLabel = computed(() => subjectStore.activeLabel)
 const hasMessages = computed(() => Boolean(activeThread.value && activeThread.value.messages.length))
 const railOpen = ref(false)
 const sharksPaused = ref(false)
+/* KeepAlive 缓存下切到其他页面时，主动暂停深海粒子画布，避免后台常驻 rAF */
+const sharksUserPaused = ref(false)
+function toggleSharks() {
+  sharksUserPaused.value = !sharksUserPaused.value
+  sharksPaused.value = sharksUserPaused.value
+}
+onDeactivated(() => {
+  sharksPaused.value = true
+})
+onActivated(() => {
+  sharksPaused.value = sharksUserPaused.value
+})
 const sharksOptions = computed<AsciiSharksOptions>(() => ({
   theme: 'dark',
   showComposer: false,
@@ -345,7 +357,7 @@ onMounted(async () => {
         <el-button size="small" @click="railOpen = !railOpen">
           <History :size="13" style="margin-right: 5px" />历史对话 ({{ threads.length }})
         </el-button>
-        <el-button size="small" @click="sharksPaused = !sharksPaused">
+        <el-button size="small" @click="toggleSharks">
           <Waves :size="13" style="margin-right: 5px" />{{ sharksPaused ? '恢复深海动效' : '深海动效：开' }}
         </el-button>
         <el-button size="small" @click="newThread">

@@ -347,8 +347,13 @@ watch(() => auth.demoMode, syncSubjects)
     </aside>
 
     <!-- 右侧悬浮圆角主画布（滚动瞬间暂歇装饰动画让渡合成帧，停稳后自动恢复全部动效） -->
-    <main class="main-canvas" :class="{ 'is-scrolling': isScrolling }" @scroll.passive="onCanvasScroll">
-      <div class="ambient-stage no-print" :style="{ left: collapsed ? '58px' : '216px' }" aria-hidden="true">
+    <main class="main-canvas" @scroll.passive="onCanvasScroll">
+      <div
+        class="ambient-stage no-print"
+        :class="{ 'is-scrolling': isScrolling }"
+        :style="{ left: collapsed ? '58px' : '216px' }"
+        aria-hidden="true"
+      >
         <span class="ambient-orb ambient-orb--a" />
         <span class="ambient-orb ambient-orb--b" />
       </div>
@@ -928,11 +933,8 @@ watch(() => auth.demoMode, syncSubjects)
   animation: oceanDriftB 32s ease-in-out infinite alternate;
 }
 
-/* 滚动时让渡合成线程，保证 60fps 丝滑跟手，停滚 160ms 后自动恢复全部视觉动效 */
-.main-canvas.is-scrolling .ambient-orb,
-.main-canvas.is-scrolling :deep(.ig-ambient),
-.main-canvas.is-scrolling :deep(.border-beam__rotor),
-.main-canvas.is-scrolling :deep(.page-header::after) {
+/* 滚动时只暂停背景光斑，class 只落在小范围容器上，避免整页子树重算样式 */
+.ambient-stage.is-scrolling .ambient-orb {
   animation-play-state: paused !important;
 }
 

@@ -1,64 +1,6 @@
-<script setup lang="ts">
-import { onBeforeUnmount, ref } from 'vue'
-
-const cardRef = ref<HTMLElement | null>(null)
-const spotRef = ref<HTMLElement | null>(null)
-const active = ref(false)
-
-let cachedRect: DOMRect | null = null
-let rafId = 0
-let pendingX = 0
-let pendingY = 0
-
-function onEnter() {
-  if (cardRef.value) {
-    cachedRect = cardRef.value.getBoundingClientRect()
-  }
-  active.value = true
-}
-
-function onMove(e: PointerEvent) {
-  if (!cachedRect && cardRef.value) {
-    cachedRect = cardRef.value.getBoundingClientRect()
-  }
-  if (!cachedRect) return
-  pendingX = e.clientX - cachedRect.left
-  pendingY = e.clientY - cachedRect.top
-  if (!rafId) {
-    rafId = window.requestAnimationFrame(() => {
-      rafId = 0
-      if (spotRef.value) {
-        spotRef.value.style.transform = `translate3d(${pendingX - 140}px, ${pendingY - 140}px, 0)`
-      }
-    })
-  }
-}
-
-function onLeave() {
-  active.value = false
-  cachedRect = null
-  if (rafId) {
-    window.cancelAnimationFrame(rafId)
-    rafId = 0
-  }
-}
-
-onBeforeUnmount(() => {
-  if (rafId) window.cancelAnimationFrame(rafId)
-})
-</script>
-
 <template>
-  <div
-    ref="cardRef"
-    class="ig-card"
-    :class="{ 'ig-card--hover': active }"
-    @pointerenter="onEnter"
-    @pointermove.passive="onMove"
-    @pointerleave="onLeave"
-  >
+  <div class="ig-card">
     <div class="ig-ambient" aria-hidden="true" />
-    <div ref="spotRef" class="ig-spotlight" aria-hidden="true" />
     <div class="ig-content">
       <slot />
     </div>
@@ -66,6 +8,7 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+/* 静态渐变卡：去掉指针跟随光斑与常驻漂移动画，只保留悬停时边界点亮 */
 .ig-card {
   position: relative;
   overflow: hidden;
@@ -88,37 +31,6 @@ onBeforeUnmount(() => {
     radial-gradient(circle at 82% 80%, rgba(61, 165, 153, 0.1), transparent 50%);
   pointer-events: none;
   z-index: 0;
-  will-change: transform;
-  animation: igDrift 20s ease-in-out infinite alternate;
-}
-
-@keyframes igDrift {
-  0% {
-    transform: translate3d(-2%, -1%, 0);
-  }
-  100% {
-    transform: translate3d(2%, 1.5%, 0);
-  }
-}
-
-/* Pure GPU-composited spotlight (zero Vue re-render, zero radial-gradient repaint) */
-.ig-spotlight {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 280px;
-  height: 280px;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0;
-  will-change: transform, opacity;
-  transition: opacity 0.24s ease;
-  background: radial-gradient(circle, rgba(95, 174, 227, 0.14) 0%, transparent 70%);
-}
-
-.ig-card--hover .ig-spotlight {
-  opacity: 1;
 }
 
 .ig-content {

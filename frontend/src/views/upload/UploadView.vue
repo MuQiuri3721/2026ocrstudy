@@ -234,6 +234,7 @@ onBeforeUnmount(() => {
           @drop="dropzoneHover = false"
         >
           <DissolveUploadAura
+            v-if="dropzoneHover || Boolean(selectedFile) || Boolean(activeTask)"
             :converge="dropzoneHover || Boolean(selectedFile)"
             :processing="Boolean(activeTask && activeTask.status !== 'SUCCEEDED')"
           />
@@ -321,8 +322,12 @@ onBeforeUnmount(() => {
             :border-width="1.2"
           />
           <div class="pipeline-motion-visuals">
-            <ThinkingOrb :size="40" :speed="activeTask && activeTask.status !== 'SUCCEEDED' ? 1.8 : 0.75" />
-            <DotGridLoader :size="32" :grid="8" />
+            <template v-if="activeTask && activeTask.status !== 'SUCCEEDED'">
+              <ThinkingOrb :size="40" :speed="1.8" />
+              <DotGridLoader :size="32" :grid="8" />
+            </template>
+            <FileCheck2 v-else-if="activeTask" :size="34" style="color: var(--jade)" />
+            <FileUp v-else :size="34" style="color: var(--ink-subtle)" />
           </div>
           <div class="pipeline-motion-copy">
             <strong>{{ activeTask ? (activeTask.status === 'SUCCEEDED' ? '全链路归因已完成' : '多模态引擎实时解析中…') : 'OCR + RAG 归因引擎待命' }}</strong>

@@ -2151,6 +2151,8 @@ onBeforeUnmount(() => {
     display: none;
   }
   .vault-tree {
+    /* 单列堆叠时文件树在正文上方，取消吸顶：否则滚动时它会浮在正文上，两段文字叠在一起 */
+    position: static;
     border-right: none;
     border-bottom: 1px solid var(--border-hairline);
     max-height: 220px;

@@ -888,6 +888,7 @@ watch(() => auth.demoMode, syncSubjects)
 .main-canvas-inner {
   position: relative;
   z-index: 1;
+  height: 100%;
 }
 
 .ambient-stage {

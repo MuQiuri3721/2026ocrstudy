@@ -497,7 +497,8 @@ onMounted(async () => {
   display: flex;
   flex-direction: column;
   width: 100%;
-  height: 100vh;
+  height: 100%;
+  min-height: 0;
   padding: 16px 20px 16px;
   overflow: hidden;
 }

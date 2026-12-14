@@ -30,6 +30,7 @@ import StackedMetadataTags, { type MetadataTagItem } from '@/components/motion/S
 import NotesHighlighter from '@/components/motion/NotesHighlighter.vue'
 import GlassTabs from '@/components/motion/GlassTabs.vue'
 import NoteImportDrawer from '@/components/NoteImportDrawer.vue'
+import NoteMarkdownPreview from '@/components/NoteMarkdownPreview.vue'
 import { inlineToText, parseMarkdown, pickFrontmatter, type InlineSeg } from '@/utils/markdownBlocks'
 import { renderLatex } from '@/utils/mathRender'
 import MarkdownInline from '@/components/MarkdownInline.vue'
@@ -58,6 +59,7 @@ const importingNotes = ref(false)
 
 const vault = ref<ObsidianVaultPreview | null>(null)
 const vaultGraph = ref<ObsidianGraphResponse | null>(null)
+const vaultError = ref('')
 const userNotes = ref<UserStudyNoteItem[]>([])
 const syncResult = ref<ObsidianLocalSyncResponse | null>(null)
 
@@ -306,6 +308,9 @@ const reviewBusy = ref(false)
 const quizOpen = ref(false)
 /* 手写笔记导入抽屉：整页图片 → 结构化 Markdown */
 const noteOpen = ref(false)
+/* 我的笔记抽屉：没有解析试卷时，也能查看手写识别/批注保存的笔记 */
+const notesOpen = ref(false)
+const notePreview = ref<UserStudyNoteItem | null>(null)
 const kpGraphOpen = ref(false)
 const kpGraphLoading = ref(false)
 const kpGraph = ref<PrereqGraphData | null>(null)
@@ -572,16 +577,47 @@ async function loadAll() {
     vault.value = v
     vaultGraph.value = g
     userNotes.value = notes
+    vaultError.value = ''
     if (v.files.length && !selectedPath.value) selectedPath.value = v.files[0].path
     if (v.files.length) noteDraftKey.value = v.files[0].path
     applyRouteFile()
     await nextTick()
     if (studioTab.value === 'graph') renderGraph()
   } catch (err) {
-    toast.error(err instanceof Error ? err.message : '加载双链知识库失败')
+    /* 拿不到 vault 时整页只剩知识包，看起来就像「知识库不显示」，这里留一个可重试的失败态 */
+    vaultError.value = err instanceof Error ? err.message : '加载双链知识库失败'
+    toast.error(vaultError.value)
   } finally {
     loading.value = false
   }
+}
+
+/** 手写笔记抽屉关闭后重新拉一次，保证刚存入的笔记立刻出现在列表里 */
+async function refreshNotes() {
+  try {
+    userNotes.value = await api.listUserNotes()
+  } catch {
+    /* 拉取失败保留旧列表，不打断阅读 */
+  }
+}
+
+function onNoteImportToggle(open: boolean) {
+  noteOpen.value = open
+  if (!open) void refreshNotes()
+}
+
+/** 列表只给一眼可辨的摘要，完整内容在预览里看 */
+function noteSnippet(markdown: string): string {
+  return markdown
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/[`*_>$]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 68)
+}
+
+function noteTime(raw: string): string {
+  return raw ? raw.replace('T', ' ').slice(0, 16) : ''
 }
 
 async function handleDownloadVault() {
@@ -711,6 +747,9 @@ onBeforeUnmount(() => {
         <el-button @click="noteOpen = true">
           <NotebookPen :size="13" style="margin-right: 5px" />导入手写笔记
         </el-button>
+        <el-button @click="notesOpen = true">
+          <FileText :size="13" style="margin-right: 5px" />我的笔记 ({{ userNotes.length }})
+        </el-button>
         <el-button @click="copyDataviewSnippet">
           <Copy :size="13" style="margin-right: 5px" />Dataview 查询
         </el-button>
@@ -800,7 +839,7 @@ onBeforeUnmount(() => {
               </button>
             </div>
           </div>
-          <div v-if="!filteredCount" class="tree-empty">没有匹配的笔记</div>
+          <div v-if="!filteredCount" class="tree-empty">{{ vaultError ? '知识库加载失败' : '没有匹配的笔记' }}</div>
         </aside>
 
         <div v-if="activeFile" class="vault-preview">
@@ -928,6 +967,38 @@ onBeforeUnmount(() => {
             </el-button>
           </div>
         </div>
+
+        <!-- 空态：没有解析成功的试卷时，右栏原本整块不渲染，看起来像页面坏了 -->
+        <div v-else-if="vault" class="vault-empty">
+          <div class="ve-icon"><FolderTree :size="26" /></div>
+          <p class="ve-title">当前学科还没有可展示的双链笔记</p>
+          <p class="ve-desc">
+            双链笔记由解析成功的试卷自动生成（错题原子卡 / 考点星图 / 先修图）。传一份试卷并跑完解析，这里会自动出现 00-MOC 总图与各科分册。
+          </p>
+          <div class="ve-notes">
+            <span class="ve-notes__label">已存入手写笔记 <b class="num-tabular">{{ userNotes.length }}</b> 篇</span>
+            <el-button size="small" @click="notesOpen = true">打开我的笔记</el-button>
+          </div>
+          <div class="ve-actions">
+            <el-button type="primary" size="small" @click="router.push('/upload')">
+              <Upload :size="12" style="margin-right: 4px" />去上传试卷解析
+            </el-button>
+            <el-button size="small" @click="noteOpen = true">
+              <NotebookPen :size="12" style="margin-right: 4px" />导入手写笔记
+            </el-button>
+          </div>
+        </div>
+
+        <!-- 失败态：接口异常时右栏原本也是空白，给个明确的报错与重试入口 -->
+        <div v-else class="vault-empty">
+          <div class="ve-icon"><FolderSync :size="26" /></div>
+          <p class="ve-title">双链知识库没能加载出来</p>
+          <p class="ve-desc">{{ vaultError || '接口暂时不可用，请确认后端服务已启动后重试。' }}</p>
+          <div class="ve-actions">
+            <el-button type="primary" size="small" :loading="loading" @click="loadAll()">重新加载</el-button>
+            <el-button size="small" @click="notesOpen = true">打开我的笔记</el-button>
+          </div>
+        </div>
       </div>
 
       <!-- 知识星图 -->
@@ -1021,7 +1092,62 @@ onBeforeUnmount(() => {
     </el-dialog>
 
     <AdaptiveQuizDrawer v-model="quizOpen" :subject="rawMeta('subject') || subjectStore.activeSubject" />
-    <NoteImportDrawer v-model="noteOpen" />
+    <NoteImportDrawer :model-value="noteOpen" @update:model-value="onNoteImportToggle" />
+
+    <!-- 我的笔记：手写识别结果与复盘批注的统一入口，不依赖是否有解析成功的试卷 -->
+    <el-drawer
+      v-model="notesOpen"
+      direction="rtl"
+      size="580px"
+      :with-header="false"
+      class="note-lib"
+      @closed="notePreview = null"
+    >
+      <div class="mn-head">
+        <div>
+          <div class="mn-eyebrow">手写笔记 · 知识库归档</div>
+          <h2 class="mn-title">我的笔记</h2>
+        </div>
+        <div class="mn-head__actions">
+          <el-button v-if="notePreview" size="small" @click="notePreview = null">返回列表</el-button>
+          <el-button size="small" type="primary" @click="noteOpen = true">
+            <NotebookPen :size="12" style="margin-right: 4px" />导入
+          </el-button>
+        </div>
+      </div>
+
+      <div v-if="!userNotes.length" class="mn-empty">
+        <NotebookPen :size="26" class="mn-empty__icon" />
+        <p class="mn-empty__title">还没有存入的手写笔记</p>
+        <p class="mn-empty__desc">点右上角「导入」，拍照上传笔记，识别校对后一键存入知识库，这里就会出现。</p>
+      </div>
+
+      <div v-else-if="notePreview" class="mn-detail">
+        <div class="mn-detail__meta">
+          <strong>{{ notePreview.title }}</strong>
+          <span class="num-tabular">{{ notePreview.source }} · {{ noteTime(notePreview.updatedAt) }}</span>
+        </div>
+        <NoteMarkdownPreview :markdown="notePreview?.content || ''" />
+      </div>
+
+      <div v-else class="mn-list">
+        <button
+          v-for="n in userNotes"
+          :key="n.id"
+          type="button"
+          class="mn-item"
+          @click="notePreview = n"
+        >
+          <FileText :size="14" class="mn-item__icon" />
+          <div class="mn-item__text">
+            <div class="mn-item__title">{{ n.title }}</div>
+            <div class="mn-item__meta num-tabular">{{ n.source }} · {{ noteTime(n.updatedAt) }}</div>
+            <div class="mn-item__snippet">{{ noteSnippet(n.content) }}</div>
+          </div>
+          <ChevronRight :size="14" class="mn-item__arrow" />
+        </button>
+      </div>
+    </el-drawer>
   </div>
 </template>
 
@@ -2012,6 +2138,213 @@ onBeforeUnmount(() => {
   font-size: 13px;
   color: var(--ink-muted);
   padding: 12px 0;
+}
+
+/* 空态：该学科还没有解析成功的试卷时，右栏不再是一片空白 */
+.vault-empty {
+  padding: 26px 24px 26px 4px;
+  min-width: 0;
+}
+
+.ve-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  color: var(--ink-subtle);
+  margin-bottom: 12px;
+}
+
+.ve-title {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.ve-desc {
+  margin: 0 0 14px;
+  max-width: 520px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--ink-secondary);
+}
+
+.ve-notes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px dashed var(--border-hairline);
+  margin-bottom: 12px;
+}
+
+.ve-notes__label {
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
+.ve-notes__label b {
+  color: var(--ink-primary);
+}
+
+.ve-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* 我的笔记抽屉 */
+.mn-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1.5px solid var(--ink-primary);
+}
+
+.mn-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ink-subtle);
+}
+
+.mn-title {
+  margin: 2px 0 0;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.mn-head__actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.mn-empty {
+  padding: 48px 12px;
+  text-align: center;
+}
+
+.mn-empty__icon {
+  color: var(--ink-subtle);
+  margin-bottom: 10px;
+}
+
+.mn-empty__title {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.mn-empty__desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--ink-subtle);
+}
+
+.mn-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: 6px;
+}
+
+.mn-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 4px;
+  border: 0;
+  border-bottom: 1px solid var(--border-hairline);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.mn-item:hover {
+  background: var(--bg-surface);
+}
+
+.mn-item__icon {
+  color: var(--ink-subtle);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.mn-item__text {
+  min-width: 0;
+  flex: 1;
+}
+
+.mn-item__title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mn-item__meta {
+  margin-top: 2px;
+  font-size: 10.5px;
+  color: var(--ink-subtle);
+}
+
+.mn-item__snippet {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.mn-item__arrow {
+  color: var(--ink-subtle);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.mn-detail {
+  padding-top: 12px;
+}
+
+.mn-detail__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: var(--ink-subtle);
+}
+
+.mn-detail__meta strong {
+  font-size: 14px;
+  color: var(--ink-primary);
+}
+
+@media (max-width: 960px) {
+  .vault-empty {
+    padding: 18px 0 6px;
+  }
 }
 
 /* 学科知识包 */

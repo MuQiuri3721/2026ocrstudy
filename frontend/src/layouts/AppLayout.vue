@@ -37,15 +37,23 @@ const auditOpen = ref(false)
 const catalogOpen = ref(false)
 const cmdOpen = ref(false)
 const collapsed = ref(false)
-const isScrolling = ref(false)
 let scrollIdleTimer: number | null = null
 
-function onCanvasScroll() {
-  if (!isScrolling.value) isScrolling.value = true
+/* 动效全部保留，只是把"滚动中 / 切到后台"这两个不该抢帧的时刻告诉样式层，
+   由 CSS 暂停播放（animation-play-state: paused），停滚 160ms 后自动恢复。 */
+function markScrolling() {
+  const root = document.documentElement
+  if (!root.classList.contains('is-scrolling')) root.classList.add('is-scrolling')
   if (scrollIdleTimer) window.clearTimeout(scrollIdleTimer)
-  scrollIdleTimer = window.setTimeout(() => {
-    isScrolling.value = false
-  }, 160)
+  scrollIdleTimer = window.setTimeout(() => root.classList.remove('is-scrolling'), 160)
+}
+
+function syncVisibility() {
+  document.documentElement.classList.toggle('is-tab-hidden', document.hidden)
+}
+
+function onCanvasScroll() {
+  markScrolling()
 }
 
 function handleGlobalShortcut(e: KeyboardEvent) {
@@ -57,11 +65,15 @@ function handleGlobalShortcut(e: KeyboardEvent) {
 
 onMounted(() => {
   window.addEventListener('keydown', handleGlobalShortcut)
+  document.addEventListener('visibilitychange', syncVisibility)
+  syncVisibility()
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', handleGlobalShortcut)
+  document.removeEventListener('visibilitychange', syncVisibility)
   if (scrollIdleTimer) window.clearTimeout(scrollIdleTimer)
+  document.documentElement.classList.remove('is-scrolling', 'is-tab-hidden')
 })
 
 const navGroups = computed(() => [
@@ -350,7 +362,6 @@ watch(() => auth.demoMode, syncSubjects)
     <main class="main-canvas" @scroll.passive="onCanvasScroll">
       <div
         class="ambient-stage no-print"
-        :class="{ 'is-scrolling': isScrolling }"
         :style="{ left: collapsed ? '58px' : '216px' }"
         aria-hidden="true"
       >
@@ -933,10 +944,7 @@ watch(() => auth.demoMode, syncSubjects)
   animation: oceanDriftB 32s ease-in-out infinite alternate;
 }
 
-/* 滚动时只暂停背景光斑，class 只落在小范围容器上，避免整页子树重算样式 */
-.ambient-stage.is-scrolling .ambient-orb {
-  animation-play-state: paused !important;
-}
+/* 滚动与切后台的暂停由 html 上的状态类统一控制（见 main.css 的节能开关） */
 
 @keyframes oceanDriftA {
   0% {

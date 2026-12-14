@@ -92,6 +92,13 @@ onBeforeUnmount(() => {
     radial-gradient(1.5px 1.5px at 90% 68%, rgba(125, 211, 252, 0.45), transparent);
   opacity: 0.7;
   pointer-events: none;
+  will-change: transform, opacity;
+  animation: star-drift 8s linear infinite;
+}
+
+@keyframes star-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.55; }
+  50% { transform: translate3d(4px, 0, 0); opacity: 0.9; }
 }
 
 .effort-thumb {

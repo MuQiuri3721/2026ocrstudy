@@ -141,7 +141,8 @@ const emit = defineEmits<{
   position: relative;
   z-index: 2;
   padding: 10px 13px 11px;
-  background: linear-gradient(180deg, rgba(24, 38, 56, 0.94), rgba(18, 29, 43, 1));
+  background: linear-gradient(180deg, rgba(24, 38, 56, 0.88), rgba(18, 29, 43, 0.98));
+  backdrop-filter: blur(10px);
   border-top: 1px solid rgba(110, 152, 194, 0.25);
 }
 

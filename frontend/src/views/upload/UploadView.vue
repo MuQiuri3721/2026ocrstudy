@@ -38,6 +38,8 @@ const subject = ref(subjectStore.activeSubject === 'all' ? 'math_high' : subject
 const uploading = ref(false)
 const submitGlowOpen = ref(false)
 const activeTask = ref<ParseTaskItem | null>(null)
+/* 页面被 KeepAlive 缓存时暂停纯装饰动画（画面定格，动效本身不删） */
+const pageActive = ref(true)
 let pollTimer: number | null = null
 
 /* 移动端拍照 / 相册入口：capture="environment" 直接调起后置摄像头 */
@@ -152,10 +154,12 @@ async function startPipeline() {
 }
 
 onActivated(() => {
+  pageActive.value = true
   startPolling()
 })
 
 onDeactivated(() => {
+  pageActive.value = false
   stopPolling()
 })
 
@@ -234,9 +238,9 @@ onBeforeUnmount(() => {
           @drop="dropzoneHover = false"
         >
           <DissolveUploadAura
-            v-if="dropzoneHover || Boolean(selectedFile) || Boolean(activeTask)"
             :converge="dropzoneHover || Boolean(selectedFile)"
             :processing="Boolean(activeTask && activeTask.status !== 'SUCCEEDED')"
+            :paused="!pageActive"
           />
           <input type="file" accept=".jpg,.jpeg,.png,.pdf" class="file-input" @change="onFileChange" />
           <div class="dropzone-icon">
@@ -322,12 +326,8 @@ onBeforeUnmount(() => {
             :border-width="1.2"
           />
           <div class="pipeline-motion-visuals">
-            <template v-if="activeTask && activeTask.status !== 'SUCCEEDED'">
-              <ThinkingOrb :size="40" :speed="1.8" />
-              <DotGridLoader :size="32" :grid="8" />
-            </template>
-            <FileCheck2 v-else-if="activeTask" :size="34" style="color: var(--jade)" />
-            <FileUp v-else :size="34" style="color: var(--ink-subtle)" />
+            <ThinkingOrb :size="40" :speed="activeTask && activeTask.status !== 'SUCCEEDED' ? 1.8 : 0.75" />
+            <DotGridLoader :size="32" :grid="8" />
           </div>
           <div class="pipeline-motion-copy">
             <strong>{{ activeTask ? (activeTask.status === 'SUCCEEDED' ? '全链路归因已完成' : '多模态引擎实时解析中…') : 'OCR + RAG 归因引擎待命' }}</strong>

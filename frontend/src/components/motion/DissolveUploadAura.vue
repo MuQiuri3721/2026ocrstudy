@@ -1,15 +1,18 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useCanvasVisibility } from '@/composables/useCanvasVisibility'
 
 const props = withDefaults(
   defineProps<{
     converge?: boolean
     processing?: boolean
+    /** 页面被 KeepAlive 缓存/切走时暂停，画面静止但保留上一帧（不删动效） */
+    paused?: boolean
   }>(),
   {
     converge: false,
-    processing: false
+    processing: false,
+    paused: false
   }
 )
 
@@ -81,7 +84,7 @@ onMounted(() => {
 
   const tick = (now = 0) => {
     rafId = 0
-    if (!isVisible.value) return
+    if (!isVisible.value || props.paused) return
     const minInterval = props.converge || props.processing ? 16 : 33
     if (now && now - lastDraw < minInterval) {
       rafId = requestAnimationFrame(tick)
@@ -127,15 +130,23 @@ onMounted(() => {
     }
     ctx.globalAlpha = 1
 
-    if (!reduced && isVisible.value) {
+    if (!reduced && isVisible.value && !props.paused) {
       t += props.converge || props.processing ? 0.016 : 0.03
       rafId = requestAnimationFrame(tick)
     }
   }
 
   scheduleFn = () => {
-    if (!rafId && !reduced) rafId = requestAnimationFrame(tick)
+    if (!rafId && !reduced && !props.paused) rafId = requestAnimationFrame(tick)
   }
+
+  /* 从暂停恢复：补一帧并把动画继续下去 */
+  watch(
+    () => props.paused,
+    (next) => {
+      if (!next) scheduleFn?.()
+    }
+  )
 
   tick(0)
 })

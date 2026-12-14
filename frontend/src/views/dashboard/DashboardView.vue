@@ -722,7 +722,10 @@ onBeforeUnmount(() => {
           </div>
           <span class="panel-meta">单位：%</span>
         </div>
-        <div ref="barRef" class="chart-box-tall" />
+        <div class="chart-wrap">
+          <div ref="barRef" class="chart-box-tall" />
+          <p v-if="!overview.chapterDistribution?.length" class="chart-empty">当前学科暂无章节数据，上传并解析一份试卷后自动生成</p>
+        </div>
       </div>
 
       <div class="right-stack">
@@ -773,6 +776,7 @@ onBeforeUnmount(() => {
                 <strong>{{ totalErrorCount }}</strong>
                 <span>错题</span>
               </div>
+              <p v-if="totalErrorCount === 0" class="chart-empty chart-empty--donut">暂无错因样本</p>
             </div>
             <ul class="donut-legend num-tabular">
               <li v-for="(err, idx) in overview.errorTypeDistribution" :key="err.type">
@@ -815,7 +819,10 @@ onBeforeUnmount(() => {
             </button>
           </div>
         </div>
-        <div ref="lineRef" class="chart-box-mid" />
+        <div class="chart-wrap">
+          <div ref="lineRef" class="chart-box-mid" />
+          <p v-if="!trend.length" class="chart-empty">暂无阶段性测验数据，完成两轮以上试卷归因后生成趋势</p>
+        </div>
       </div>
 
       <div class="panel">
@@ -829,9 +836,11 @@ onBeforeUnmount(() => {
           </button>
         </div>
         <BoardBarList
+          v-if="weakBarItems.length"
           :items="weakBarItems"
           @select="(item) => openKpGraph(item.id, item.title)"
         />
+        <p v-else class="chart-empty chart-empty--inline">当前学科暂无薄弱考点，上传试卷归因后自动排序</p>
       </div>
     </section>
 
@@ -1149,6 +1158,35 @@ onBeforeUnmount(() => {
 
 .text-link:hover {
   color: var(--ink-primary);
+}
+
+.chart-wrap {
+  position: relative;
+}
+
+.chart-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  text-align: center;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.chart-empty--inline {
+  position: static;
+  inset: auto;
+  margin: 34px 0 24px;
+}
+
+.chart-empty--donut {
+  inset: auto 0 6px;
+  font-size: 11.5px;
 }
 
 .chart-box-tall {

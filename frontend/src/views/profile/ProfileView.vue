@@ -260,6 +260,9 @@ onBeforeUnmount(() => {
                 </div>
               </div>
             </div>
+            <div v-if="!profile.leverageTargets.length" class="empty-note">
+              当前学科暂无高杠杆靶点数据，完成一次试卷归因后自动排序生成。
+            </div>
           </div>
 
           <!-- Tab B: 错因基因 -->

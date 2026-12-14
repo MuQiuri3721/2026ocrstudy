@@ -60,6 +60,8 @@ const importingNotes = ref(false)
 const vault = ref<ObsidianVaultPreview | null>(null)
 const vaultGraph = ref<ObsidianGraphResponse | null>(null)
 const vaultError = ref('')
+const graphLoading = ref(false)
+const graphError = ref('')
 const userNotes = ref<UserStudyNoteItem[]>([])
 const syncResult = ref<ObsidianLocalSyncResponse | null>(null)
 
@@ -487,6 +489,8 @@ function renderGraph() {
   }
   const catOrder = GRAPH_CATEGORIES
   const catIndex = new Map(catOrder.map((c, i) => [c.key, i]))
+  /* 节点很少时力导向会随机散落成几个几乎看不见的小点，改用固定环形坐标 + 常显标签 */
+  const sparse = vaultGraph.value.nodes.length <= 4
   const degree = new Map<string, number>()
   for (const e of vaultGraph.value.edges) {
     degree.set(e.source, (degree.get(e.source) || 0) + 1)
@@ -503,9 +507,9 @@ function renderGraph() {
       path: n.path,
       category: idx,
       value: deg,
-      symbolSize: Math.min(30, 9 + deg * 2.2),
-      // 只在枢纽节点常显标签，其余靠悬停，避免标签糊成一团
-      label: { show: deg >= 3, color: '#D4E4F4' },
+      symbolSize: sparse ? 26 : Math.min(30, 9 + deg * 2.2),
+      // 只在枢纽节点常显标签，其余靠悬停，避免标签糊成一团；节点稀少时必须常显，否则画布看着是空的
+      label: { show: sparse || deg >= 3, color: '#D4E4F4' },
       itemStyle: { color: cfg.color, borderColor: '#141E2B', borderWidth: 1.5 }
     }
   })
@@ -518,6 +522,15 @@ function renderGraph() {
       curveness: 0.12
     }
   }))
+
+  /* layout: 'none' 时 ECharts 用节点自带 x/y，环形摊开后两个点不再叠在角落 */
+  const placed = sparse
+    ? nodes.map((n, i) => {
+        const angle = (2 * Math.PI * i) / Math.max(1, nodes.length) - Math.PI / 2
+        const r = nodes.length > 1 ? 130 : 0
+        return { ...n, x: Math.cos(angle) * r, y: Math.sin(angle) * r }
+      })
+    : nodes
 
   graphChart.setOption(
     {
@@ -534,13 +547,13 @@ function renderGraph() {
       series: [
         {
           type: 'graph',
-          layout: 'force',
+          layout: sparse ? 'none' : 'force',
           roam: true,
           draggable: true,
-          zoom: 1.02,
+          zoom: sparse ? 1.6 : 1.02,
           center: ['50%', '50%'],
           categories: catOrder.map((c) => ({ name: c.name, itemStyle: { color: c.color } })),
-          label: { position: 'bottom', fontSize: 10.5, color: '#C8DAEC', distance: 4 },
+          label: { position: 'bottom', fontSize: 11, color: '#C8DAEC', distance: 4 },
           labelLayout: { hideOverlap: true },
           emphasis: {
             focus: 'adjacency',
@@ -551,7 +564,7 @@ function renderGraph() {
           edgeSymbol: ['none', 'arrow'],
           edgeSymbolSize: [0, 4],
           force: { repulsion: 620, edgeLength: [70, 160], gravity: 0.05 },
-          data: nodes,
+          data: placed,
           links
         }
       ]
@@ -562,25 +575,50 @@ function renderGraph() {
 
 function switchTab(tab: 'tree' | 'graph' | 'sync') {
   studioTab.value = tab
-  if (tab === 'graph') nextTick(() => renderGraph())
+  if (tab === 'graph') void ensureGraph()
+}
+
+/** 星图数据偶发拉取失败时不能静默留空，切到该 tab 自动补拉一次 */
+async function loadGraph() {
+  graphLoading.value = true
+  try {
+    vaultGraph.value = await api.getObsidianGraph(subjectStore.activeSubject)
+    graphError.value = ''
+  } catch (err) {
+    vaultGraph.value = null
+    graphError.value = err instanceof Error ? err.message : '知识星图加载失败'
+  } finally {
+    graphLoading.value = false
+  }
+}
+
+async function ensureGraph() {
+  if (!vaultGraph.value && !graphLoading.value) await loadGraph()
+  await nextTick()
+  renderGraph()
+}
+
+async function retryGraph() {
+  await loadGraph()
+  await nextTick()
+  renderGraph()
 }
 
 async function loadAll() {
   loading.value = true
   try {
     const sub = subjectStore.activeSubject
-    const [v, g, notes] = await Promise.all([
+    const [v, notes] = await Promise.all([
       api.getObsidianPreview(sub),
-      api.getObsidianGraph(sub).catch(() => null),
       api.listUserNotes().catch(() => [])
     ])
     vault.value = v
-    vaultGraph.value = g
     userNotes.value = notes
     vaultError.value = ''
     if (v.files.length && !selectedPath.value) selectedPath.value = v.files[0].path
     if (v.files.length) noteDraftKey.value = v.files[0].path
     applyRouteFile()
+    await loadGraph()
     await nextTick()
     if (studioTab.value === 'graph') renderGraph()
   } catch (err) {
@@ -807,10 +845,13 @@ onBeforeUnmount(() => {
           <span class="file-search__count num-tabular">{{ filteredCount }}</span>
         </div>
         <div v-else-if="studioTab === 'graph'" class="graph-hint">
-          <span class="num-tabular">{{ vaultGraph?.stats.nodeCount ?? 0 }} 节点 · {{ vaultGraph?.stats.edgeCount ?? 0 }} 条边</span>
+          <span class="num-tabular">{{ graphLoading ? '星图加载中…' : graphError ? '星图加载失败' : `${vaultGraph?.stats.nodeCount ?? 0} 节点 · ${vaultGraph?.stats.edgeCount ?? 0} 条边` }}</span>
           <span class="hint-sep">·</span>
           <span v-for="c in GRAPH_CATEGORIES" :key="c.key" class="cat-chip">
             <i class="cat-dot" :style="{ background: c.color }" />{{ c.name }}
+          </span>
+          <span v-if="!graphError && (vaultGraph?.stats.nodeCount ?? 0) <= 4" class="cat-chip cat-chip--hint">
+            <i class="cat-dot" style="background: var(--amber)" />解析试卷后自动长出考点与错题节点
           </span>
         </div>
       </div>
@@ -1002,8 +1043,16 @@ onBeforeUnmount(() => {
       </div>
 
       <!-- 知识星图 -->
-      <div v-else-if="studioTab === 'graph'" class="graph-pane">
-        <div ref="graphEl" class="graph-canvas"></div>
+      <div v-else-if="studioTab === 'graph'" class="graph-pane" v-loading="graphLoading">
+        <div v-if="vaultGraph" ref="graphEl" class="graph-canvas"></div>
+        <div v-else class="vault-empty">
+          <div class="ve-icon"><Network :size="26" /></div>
+          <p class="ve-title">知识星图没能加载出来</p>
+          <p class="ve-desc">{{ graphError || '图谱接口暂时没有返回数据，点下面重试。' }}</p>
+          <div class="ve-actions">
+            <el-button type="primary" size="small" :loading="graphLoading" @click="retryGraph">重新加载星图</el-button>
+          </div>
+        </div>
       </div>
 
       <!-- 同步与回流 -->
@@ -1336,6 +1385,11 @@ onBeforeUnmount(() => {
   padding: 1px 8px 1px 6px;
   border: 1px solid var(--border-hairline);
   border-radius: 999px;
+}
+
+.cat-chip--hint {
+  color: var(--amber);
+  border-color: color-mix(in srgb, var(--amber) 42%, transparent);
 }
 
 .cat-dot {

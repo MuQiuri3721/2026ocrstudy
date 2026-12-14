@@ -695,3 +695,22 @@ export interface WhatIfResult {
   steps: WhatIfStep[]
   assumption: string
 }
+
+export interface NoteOcrStats {
+  segments?: number
+  retries?: number
+  fallbacks?: number
+  degraded?: number
+  elapsedMs?: number
+  chars?: number
+  model?: string
+  error?: string
+}
+
+export interface NoteOcrResult {
+  fileId: number
+  fileName: string
+  markdown: string
+  stats: NoteOcrStats
+  warnings: string[]
+}

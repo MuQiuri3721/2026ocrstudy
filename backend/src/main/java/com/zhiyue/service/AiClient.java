@@ -23,6 +23,8 @@ import java.util.Map;
 public class AiClient {
 
     private final RestClient client;
+    /** 手写笔记识别是长任务（分块 + 重试），单独用一个读超时更长的客户端。 */
+    private final RestClient notesClient;
     private final String signSecret;
     private final ObjectMapper objectMapper;
 
@@ -34,6 +36,12 @@ public class AiClient {
         factory.setConnectTimeout(5000);
         factory.setReadTimeout(20000);
         this.client = RestClient.builder().baseUrl(baseUrl).requestFactory(factory).build();
+
+        SimpleClientHttpRequestFactory longFactory = new SimpleClientHttpRequestFactory();
+        longFactory.setConnectTimeout(5000);
+        longFactory.setReadTimeout(120000);
+        this.notesClient = RestClient.builder().baseUrl(baseUrl).requestFactory(longFactory).build();
+
         this.signSecret = signSecret;
         this.objectMapper = objectMapper;
     }
@@ -84,6 +92,28 @@ public class AiClient {
                     .body(Map.class);
         } catch (Exception ignored) {
             return null;
+        }
+    }
+
+    /** 手写笔记整页识别：分块调用视觉模型，返回 markdown 与质量统计。 */
+    @SuppressWarnings("unchecked")
+    public Map<String, Object> ocrNote(Map<String, Object> payload, String traceId) {
+        try {
+            byte[] body = objectMapper.writeValueAsBytes(payload);
+            String timestamp = String.valueOf(Instant.now().getEpochSecond());
+            String sign = hmacHex(timestamp + "\n", body);
+            return notesClient.post()
+                    .uri("/internal/notes/ocr")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .header("X-Timestamp", timestamp)
+                    .header("X-Sign", sign)
+                    .header("X-Trace-Id", traceId == null ? "notes" : traceId)
+                    .body(new ByteArrayResource(body))
+                    .retrieve()
+                    .body(Map.class);
+        } catch (Exception ex) {
+            log.warn("手写笔记识别失败 trace={} detail={}", traceId, ex.toString());
+            throw new BizException(503, "手写识别服务暂时不可用，请稍后重试");
         }
     }
 

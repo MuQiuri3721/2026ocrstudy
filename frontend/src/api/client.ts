@@ -14,6 +14,7 @@ import type {
   MasteryOverview,
   MasteryTrendPoint,
   MarkType,
+  NoteOcrResult,
   ObsidianGraphResponse,
   ObsidianLocalSyncResponse,
   ObsidianVaultPreview,
@@ -254,6 +255,29 @@ export const api = {
       pageCount: raw.pageCount ?? 1,
       fileName: raw.originalName || raw.fileName || file.name
     }
+  },
+
+  /** 手写笔记识别：整页分块送视觉模型，返回结构化 Markdown（公式为 LaTeX）。 */
+  async recognizeNote(file: File, segments = 2): Promise<NoteOcrResult> {
+    if (isDemo()) {
+      return {
+        fileId: 0,
+        fileName: file.name,
+        markdown: '## 演示模式\n\n手写笔记识别需要真实后端与 AI 服务（`POST /api/notes/ocr`）。',
+        stats: { segments: 0, elapsedMs: 0, model: 'demo' },
+        warnings: ['当前为离线演示模式，未调用视觉模型']
+      }
+    }
+    const fd = new FormData()
+    fd.append('file', file)
+    fd.append('segments', String(segments))
+    return unwrap(
+      await http.post<ApiResponse<NoteOcrResult>>('/notes/ocr', fd, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+        // 分块 + 重试可能超过默认 15s
+        timeout: 120000
+      })
+    )
   },
 
   async createTask(payload: {

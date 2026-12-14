@@ -16,6 +16,7 @@ from app.llm.growth_coach import generate_growth_report
 from app.llm.profile_insight import generate_profile_insight
 from app.llm.socratic import generate_socratic_hint
 from app.llm.variant_grader import grade_variant
+from app.pipelines.note_vision import recognize_note
 from app.pipelines.orchestrator import get_default_pipeline
 from app.workers.tasks import run_agent, run_vision
 
@@ -195,6 +196,32 @@ async def socratic_guide(
         prereqs=list(payload.get("prereqs") or []),
         history=list(payload.get("history") or []),
     )
+
+
+@router.post("/notes/ocr")
+async def notes_ocr(
+    request: Request,
+    x_timestamp: str = Header(default="", alias="X-Timestamp"),
+    x_sign: str = Header(default="", alias="X-Sign"),
+    x_trace_id: str = Header(default="", alias="X-Trace-Id"),
+):
+    """手写笔记整页识别：分块调用视觉模型，带失控护栏与选项校验。"""
+    raw = await request.body()
+    if not verify(x_timestamp, raw, x_sign):
+        raise HTTPException(status_code=401, detail="invalid signature")
+    set_trace_id(x_trace_id or "notes")
+
+    payload = json.loads(raw)
+    file_path = str(payload.get("filePath") or "").strip()
+    if not file_path:
+        raise HTTPException(status_code=400, detail="filePath required")
+    segments = int(payload.get("segments") or 2)
+    try:
+        result = await recognize_note(file_path, segments_per_page=segments)
+    except Exception as exc:  # 外部模型异常不抛 500 堆栈，交由 Java 侧统一提示
+        logger.exception("note ocr failed: %s", file_path)
+        raise HTTPException(status_code=502, detail=f"note ocr failed: {exc}") from exc
+    return {"code": 0, "message": "ok", "data": result, "traceId": x_trace_id or "notes"}
 
 
 @router.post("/chat")

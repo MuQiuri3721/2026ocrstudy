@@ -13,6 +13,7 @@ import {
   FolderTree,
   GitBranch,
   Network,
+  NotebookPen,
   PlayCircle,
   Search,
   Upload
@@ -28,6 +29,7 @@ import CollectionLayoutMorph, { type MorphCardItem } from '@/components/motion/C
 import StackedMetadataTags, { type MetadataTagItem } from '@/components/motion/StackedMetadataTags.vue'
 import NotesHighlighter from '@/components/motion/NotesHighlighter.vue'
 import GlassTabs from '@/components/motion/GlassTabs.vue'
+import NoteImportDrawer from '@/components/NoteImportDrawer.vue'
 import { inlineToText, parseMarkdown, pickFrontmatter, type InlineSeg } from '@/utils/markdownBlocks'
 import { renderLatex } from '@/utils/mathRender'
 import MarkdownInline from '@/components/MarkdownInline.vue'
@@ -302,6 +304,8 @@ function scrollToAnchor(anchor: string) {
 // —— 笔记动作条：把“读完”接到“练起来” ——
 const reviewBusy = ref(false)
 const quizOpen = ref(false)
+/* 手写笔记导入抽屉：整页图片 → 结构化 Markdown */
+const noteOpen = ref(false)
 const kpGraphOpen = ref(false)
 const kpGraphLoading = ref(false)
 const kpGraph = ref<PrereqGraphData | null>(null)
@@ -704,6 +708,9 @@ onBeforeUnmount(() => {
         </p>
       </div>
       <div class="header-actions">
+        <el-button @click="noteOpen = true">
+          <NotebookPen :size="13" style="margin-right: 5px" />导入手写笔记
+        </el-button>
         <el-button @click="copyDataviewSnippet">
           <Copy :size="13" style="margin-right: 5px" />Dataview 查询
         </el-button>
@@ -1014,6 +1021,7 @@ onBeforeUnmount(() => {
     </el-dialog>
 
     <AdaptiveQuizDrawer v-model="quizOpen" :subject="rawMeta('subject') || subjectStore.activeSubject" />
+    <NoteImportDrawer v-model="noteOpen" />
   </div>
 </template>
 

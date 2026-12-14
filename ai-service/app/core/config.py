@@ -43,6 +43,12 @@ class Settings(BaseSettings):
     vlm_max_crops_per_task: int = 5
     vlm_formula_enhance: bool = True
 
+    # 手写笔记识别：分块整页识别，主模型失败时回退 vlm_model
+    note_vlm_model: str = "qwen3.5-ocr"
+    note_vlm_fallback_model: str = "qwen-vl-ocr"
+    note_vlm_timeout_sec: int = 60
+    note_max_segments: int = 12
+
     llm_base_url: str = "https://dashscope.aliyuncs.com/compatible-mode/v1"
     llm_api_key: str = ""
     llm_model: str = "qwen-plus"

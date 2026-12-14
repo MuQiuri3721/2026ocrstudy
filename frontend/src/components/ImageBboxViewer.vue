@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, reactive, ref } from 'vue'
+import { computed, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import { Columns2, Eye, Move, ShieldAlert, ZoomIn, ZoomOut } from 'lucide-vue-next'
 import type { DocPageItem, QuestionItem } from '@/types/domain'
 
@@ -41,6 +41,21 @@ const resizingState = ref<{
 } | null>(null)
 
 const pageQuestions = computed(() => props.questions.filter((q) => q.pageNo === props.page.pageNo))
+
+/* 真实上传页的图片要等带鉴权的 blob 到位；未到位时宁可显示占位，也不能拿演示卷顶替，
+   否则题框会画在另一张卷子上（这也是"框错了"的根因）。 */
+const compareAvailable = computed(() => Boolean(props.page.rawImageUrl && props.page.processedImageUrl))
+const effectiveView = computed<ViewMode>(() =>
+  viewMode.value === 'compare' && !compareAvailable.value ? 'raw' : viewMode.value
+)
+const activeSrc = computed(() =>
+  effectiveView.value === 'raw' ? props.page.rawImageUrl : props.page.processedImageUrl
+)
+const imageBroken = ref(false)
+const showImage = computed(() => Boolean(activeSrc.value) && !imageBroken.value)
+watch(activeSrc, () => {
+  imageBroken.value = false
+})
 
 function getBox(q: QuestionItem) {
   return bboxOverrides[q.id] || q.bbox
@@ -201,7 +216,8 @@ onBeforeUnmount(() => {
         <button
           type="button"
           class="mode-btn"
-          :class="{ active: viewMode === 'compare' }"
+          :class="{ active: effectiveView === 'compare' }"
+          :title="compareAvailable ? '左右卷帘对比原图与矫正脱敏图' : '本页暂无脱敏副本，先看原图'"
           @click="viewMode = 'compare'"
         >
           <Columns2 :size="13" />
@@ -210,7 +226,7 @@ onBeforeUnmount(() => {
         <button
           type="button"
           class="mode-btn"
-          :class="{ active: viewMode === 'processed' }"
+          :class="{ active: effectiveView === 'processed' }"
           @click="viewMode = 'processed'"
         >
           <ShieldAlert :size="13" />
@@ -254,7 +270,7 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <div v-if="viewMode === 'compare'" class="curtain-control">
+    <div v-if="viewMode === 'compare' && compareAvailable" class="curtain-control">
       <span class="curtain-tag">← 原图</span>
       <input v-model.number="splitPercent" type="range" min="4" max="96" class="curtain-slider" />
       <span class="curtain-tag curtain-tag--right">矫正脱敏 →</span>
@@ -262,17 +278,24 @@ onBeforeUnmount(() => {
 
     <div class="stage-viewport">
       <div ref="stageRef" class="stage-canvas" :style="{ width: `${Math.round(100 * zoom)}%` }">
-        <!-- 底层图像 -->
+        <!-- 底层图像：真实页图未就绪时显示占位，绝不用演示卷冒充 -->
         <img
-          :src="viewMode === 'raw' ? page.rawImageUrl : page.processedImageUrl"
+          v-if="showImage"
+          :src="activeSrc"
           alt="试卷图像"
           class="paper-img"
           draggable="false"
+          @error="imageBroken = true"
+          @load="imageBroken = false"
         />
+        <div v-else class="paper-missing">
+          <strong>该页扫描图暂不可用</strong>
+          <span>图像尚未生成或加载失败，题框已隐藏，避免框到别的位置</span>
+        </div>
 
         <!-- 对比模式下叠加原图左侧裁切层 -->
         <div
-          v-if="viewMode === 'compare'"
+          v-if="effectiveView === 'compare'"
           class="raw-overlay"
           :style="{ clipPath: `inset(0 ${100 - splitPercent}% 0 0)` }"
         >
@@ -281,7 +304,7 @@ onBeforeUnmount(() => {
 
         <!-- A1: 弹性弯曲分割线（随拖动速度自然弯曲，轻甩吸附边缘） -->
         <svg
-          v-if="viewMode === 'compare'"
+          v-if="effectiveView === 'compare'"
           class="elastic-divider-svg"
           viewBox="0 0 1000 1000"
           preserveAspectRatio="none"
@@ -296,7 +319,7 @@ onBeforeUnmount(() => {
         </svg>
 
         <div
-          v-if="viewMode === 'compare'"
+          v-if="effectiveView === 'compare'"
           class="split-handle-hit"
           :class="{ 'is-dragging': draggingSplit }"
           :style="{ left: `${handleCenterX}%` }"
@@ -307,7 +330,7 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- 题目 bbox 交互叠加层 + A3 8向微调手柄与尺寸胶囊 -->
-        <svg v-if="showBboxes && viewMode !== 'raw'" class="bbox-layer" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+        <svg v-if="showBboxes && effectiveView !== 'raw' && showImage" class="bbox-layer" viewBox="0 0 1000 1000" preserveAspectRatio="none">
           <!-- 对齐辅助线（微调时显示） -->
           <g v-if="resizingState && selectedQuestionObj" class="align-guides">
             <line
@@ -586,6 +609,31 @@ onBeforeUnmount(() => {
   width: 100%;
   height: auto;
   user-select: none;
+}
+
+/* 真实页图缺失时的占位：保持 A4 比例，避免画布塌陷，也避免把题框画到错误底图上 */
+.paper-missing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  aspect-ratio: 1000 / 1414;
+  padding: 24px;
+  background: var(--bg-surface-muted, #1b2838);
+  color: var(--ink-muted, #93acc6);
+  text-align: center;
+}
+
+.paper-missing strong {
+  font-size: 13px;
+  color: var(--ink-secondary, #c7d8ea);
+}
+
+.paper-missing span {
+  font-size: 11.5px;
+  line-height: 1.6;
+  max-width: 300px;
 }
 
 .raw-overlay {

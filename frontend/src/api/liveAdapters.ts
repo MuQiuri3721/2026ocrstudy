@@ -75,6 +75,9 @@ function resolvePageImageUrl(raw: unknown, fallback: string): string {
   if (s.startsWith('http://') || s.startsWith('https://') || s.startsWith('data:') || s.startsWith('/api/')) {
     return s
   }
+  // 服务器真实上传件（如 uploads/2026-12/xxx.pdf）：先留空，等带鉴权的 blob 到位再显示。
+  // 这里如果回落成演示卷，真实题框就会画在另一张卷子上，看起来就是"框错了"。
+  if (!s.startsWith('demo/')) return ''
   return fallback
 }
 

@@ -1,6 +1,7 @@
 package com.zhiyue.service;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.zhiyue.common.UserContext;
 import com.zhiyue.entity.FileRecord;
 import com.zhiyue.entity.KnowledgePoint;
 import com.zhiyue.entity.Mastery;
@@ -33,6 +34,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -48,6 +50,35 @@ public class GrowthAnalyticsService {
 
     private static final DateTimeFormatter DATE_TIME = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
     private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+    private static final long COMPARISON_TTL_MS = 5 * 60 * 1000L;
+    private static final long STATIC_TTL_MS = 10 * 60 * 1000L;
+    private final Map<String, Map<String, Object>> comparisonCache = new ConcurrentHashMap<>();
+    private final Map<String, String> comparisonFingerprints = new ConcurrentHashMap<>();
+    private final Map<String, Long> comparisonExpireAt = new ConcurrentHashMap<>();
+    private volatile Map<String, KnowledgePoint> kpCache;
+    private volatile long kpCacheAt;
+    private volatile Map<String, String> subjectNameCache;
+    private volatile long subjectNameCacheAt;
+
+    /** 只查两个聚合值，代价远低于把全部任务/题目再算一遍。 */
+    private String fingerprintOf(String normalized) {
+        long tasks = taskMapper.selectCount(new LambdaQueryWrapper<ParseTask>()
+                .eq(ParseTask::getStatus, "SUCCEEDED")
+                .eq(normalized != null, ParseTask::getSubject, normalized));
+        ParseTask lastTask = taskMapper.selectOne(new LambdaQueryWrapper<ParseTask>()
+                .select(ParseTask::getId)
+                .eq(ParseTask::getStatus, "SUCCEEDED")
+                .eq(normalized != null, ParseTask::getSubject, normalized)
+                .orderByDesc(ParseTask::getId)
+                .last("LIMIT 1"));
+        QuestionAnalysis lastAnalysis = analysisMapper.selectOne(new LambdaQueryWrapper<QuestionAnalysis>()
+                .select(QuestionAnalysis::getId)
+                .orderByDesc(QuestionAnalysis::getId)
+                .last("LIMIT 1"));
+        return tasks + ":" + (lastTask == null ? 0 : lastTask.getId()) + ":"
+                + (lastAnalysis == null ? 0 : lastAnalysis.getId());
+    }
+
     private static final Map<String, String> DEFAULT_SUBJECT_NAMES = Map.of(
             "math_high", "高中数学",
             "math_junior", "初中数学",
@@ -100,8 +131,25 @@ public class GrowthAnalyticsService {
         this.aiClient = aiClient;
     }
 
+    /** 同一份数据不要重复算 8 秒：按「用户 + 学科 + 数据指纹」缓存，任务或归因一变就失效。 */
     public Map<String, Object> examComparison(String subject) {
         String normalized = normalizeSubject(subject);
+        String key = String.valueOf(UserContext.getUserId()) + "|" + (normalized == null ? "*" : normalized);
+        String fingerprint = fingerprintOf(normalized);
+        long now = System.currentTimeMillis();
+        Map<String, Object> cached = comparisonCache.get(key);
+        if (cached != null && comparisonFingerprints.getOrDefault(key, "").equals(fingerprint)
+                && comparisonExpireAt.getOrDefault(key, 0L) > now) {
+            return cached;
+        }
+        Map<String, Object> result = computeExamComparison(normalized);
+        comparisonCache.put(key, result);
+        comparisonFingerprints.put(key, fingerprint);
+        comparisonExpireAt.put(key, now + COMPARISON_TTL_MS);
+        return result;
+    }
+
+    private Map<String, Object> computeExamComparison(String normalized) {
         Map<String, String> subjectNames = subjectNames();
         Map<String, KnowledgePoint> kpByCode = kpByCode();
         Map<String, Double> masteryByKp = masteryByKp();
@@ -657,22 +705,36 @@ public class GrowthAnalyticsService {
     }
 
     private Map<String, String> subjectNames() {
+        long now = System.currentTimeMillis();
+        Map<String, String> cached = subjectNameCache;
+        if (cached != null && now - subjectNameCacheAt < STATIC_TTL_MS) {
+            return cached;
+        }
         Map<String, String> names = new HashMap<>(DEFAULT_SUBJECT_NAMES);
         for (SubjectConfig config : subjectConfigMapper.selectList(null)) {
             if (config.getSubjectCode() != null && config.getSubjectName() != null) {
                 names.put(config.getSubjectCode(), config.getSubjectName());
             }
         }
+        subjectNameCache = names;
+        subjectNameCacheAt = now;
         return names;
     }
 
     private Map<String, KnowledgePoint> kpByCode() {
+        long now = System.currentTimeMillis();
+        Map<String, KnowledgePoint> cached = kpCache;
+        if (cached != null && now - kpCacheAt < STATIC_TTL_MS) {
+            return cached;
+        }
         Map<String, KnowledgePoint> points = new HashMap<>();
         for (KnowledgePoint point : kpMapper.selectList(null)) {
             if (point.getCode() != null) {
                 points.put(point.getCode(), point);
             }
         }
+        kpCache = points;
+        kpCacheAt = now;
         return points;
     }
 

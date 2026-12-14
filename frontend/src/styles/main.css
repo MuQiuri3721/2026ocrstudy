@@ -1,4 +1,76 @@
+/* ==========================================================================
+   Tailwind CSS v4 工具层（不引入 preflight：Element Plus 与既有纸墨样式自带基线，
+   只取 theme + utilities，避免全局 reset 改坏既有页面）
+   ========================================================================== */
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import 'tw-animate-css';
 @import './tokens.css';
+
+/* 全站恒为深色：dark: 变体跟随 <html class="dark"> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Inspira UI / shadcn-vue 语义色 → 映射到本项目深海蓝灰 token */
+@theme static {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --animate-aurora: aurora 60s linear infinite;
+
+  @keyframes aurora {
+    from {
+      background-position: 50% 50%, 50% 50%;
+    }
+    to {
+      background-position: 350% 50%, 350% 50%;
+    }
+  }
+}
+
+:root {
+  --background: #141e2b;
+  --foreground: #edf5fe;
+  --card: #1c2939;
+  --card-foreground: #edf5fe;
+  --popover: #1c2939;
+  --popover-foreground: #edf5fe;
+  --primary: #2f94ea;
+  --primary-foreground: #ffffff;
+  --secondary: #233346;
+  --secondary-foreground: #edf5fe;
+  --muted: #182332;
+  --muted-foreground: #93acc6;
+  --accent: #233346;
+  --accent-foreground: #edf5fe;
+  --destructive: #f43f5e;
+  --destructive-foreground: #ffffff;
+  --border: #293d54;
+  --input: #293d54;
+  --ring: #38bdf8;
+  --radius: 0.5rem;
+}
 
 *,
 *::before,

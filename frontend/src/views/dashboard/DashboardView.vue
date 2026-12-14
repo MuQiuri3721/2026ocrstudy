@@ -19,6 +19,8 @@ import ActivityRings, { type ActivityRingItem } from '@/components/board/Activit
 import BoardBarList, { type BoardBarItem } from '@/components/board/BoardBarList.vue'
 import KpiSparkline from '@/components/board/KpiSparkline.vue'
 import BorderBeam from '@/components/motion/BorderBeam.vue'
+import CardSpotlight from '@/components/inspira/ui/card-spotlight/CardSpotlight.vue'
+import FlickeringGrid from '@/components/inspira/ui/flickering-grid/FlickeringGrid.vue'
 import DotGridLoader from '@/components/motion/DotGridLoader.vue'
 import GlassTabs from '@/components/motion/GlassTabs.vue'
 import PrerequisiteGraph from '@/components/PrerequisiteGraph.vue'
@@ -554,6 +556,18 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="page-container" v-loading="loading">
+    <!-- 科技底纹：极淡的青色像素栅格，向上聚焦、向下淡出 -->
+    <div class="tech-bg" aria-hidden="true">
+      <FlickeringGrid
+        :square-size="4"
+        :grid-gap="7"
+        :flicker-chance="0.15"
+        color="#38BDF8"
+        :max-opacity="0.2"
+        class="tech-bg__grid"
+      />
+    </div>
+
     <!-- 顶栏：单行紧凑，无冗余装饰 -->
     <header class="page-header">
       <div class="header-left-row">
@@ -580,10 +594,15 @@ onBeforeUnmount(() => {
       </div>
     </header>
 
-    <!-- 统一 4 栏指标条：保留 BorderBeam 流光与趋势微图 -->
+    <!-- 统一 4 栏指标条：保留 BorderBeam 流光与趋势微图；光标聚光用 Inspira CardSpotlight -->
     <section v-if="overview" class="kpi-bar num-tabular">
       <BorderBeam :duration="8" color-from="#4BA3E3" color-to="#3DA599" :border-width="1.3" />
-      <div class="kpi-item">
+      <CardSpotlight
+        class="kpi-item kpi-card"
+        :gradient-size="220"
+        gradient-color="#4BA3E3"
+        :gradient-opacity="0.28"
+      >
         <div class="kpi-head">
           <span class="kpi-label">综合掌握度</span>
           <span v-if="masteryDelta !== null" class="kpi-delta" :class="{ down: masteryDelta < 0 }">
@@ -603,9 +622,14 @@ onBeforeUnmount(() => {
               : `${subjectStore.packs.reduce((s, p) => s + p.kpCount, 0).toLocaleString()} 多学科考点加权`
           }}
         </div>
-      </div>
+      </CardSpotlight>
 
-      <div class="kpi-item">
+      <CardSpotlight
+        class="kpi-item kpi-card"
+        :gradient-size="220"
+        gradient-color="#7D95B2"
+        :gradient-opacity="0.24"
+      >
         <div class="kpi-head">
           <span class="kpi-label">归档试卷与题目</span>
         </div>
@@ -618,9 +642,14 @@ onBeforeUnmount(() => {
           <KpiSparkline :data="[12, 22, 31, 40, 49, overview.totalQuestions || 58]" color="#7D95B2" :width="64" :height="22" />
         </div>
         <div class="kpi-sub">个人账号独立 SQL 隔离存储</div>
-      </div>
+      </CardSpotlight>
 
-      <div class="kpi-item">
+      <CardSpotlight
+        class="kpi-item kpi-card"
+        :gradient-size="220"
+        gradient-color="#3DA599"
+        :gradient-opacity="0.26"
+      >
         <div class="kpi-head">
           <span class="kpi-label">人工校对闭环率</span>
         </div>
@@ -631,9 +660,15 @@ onBeforeUnmount(() => {
           <KpiSparkline :data="[68, 74, 79, 84, 87, Math.round(overview.reviewedRate * 100)]" color="#3DA599" :width="72" :height="22" />
         </div>
         <div class="kpi-sub">低置信识别支持免 OCR 重算</div>
-      </div>
+      </CardSpotlight>
 
-      <div class="kpi-item kpi-item--clickable" @click="router.push('/review')">
+      <CardSpotlight
+        class="kpi-item kpi-item--clickable kpi-card"
+        :gradient-size="220"
+        gradient-color="#E07A84"
+        :gradient-opacity="0.26"
+        @click="router.push('/review')"
+      >
         <div class="kpi-head">
           <span class="kpi-label">FSRS 今日待复习</span>
           <ArrowRight :size="13" class="kpi-link-icon" />
@@ -645,7 +680,7 @@ onBeforeUnmount(() => {
           <KpiSparkline :data="[11, 9, 8, 6, 5, Math.max(1, overview.dueReviewCount)]" color="#D96B76" :width="72" :height="22" />
         </div>
         <div class="kpi-sub">按遗忘曲线排序，点击开始复习</div>
-      </div>
+      </CardSpotlight>
     </section>
 
     <!-- 主视口 Bento 行 1：左侧竖向轨道柱状图（7列）+ 右侧今日行动与错因环图（5列） -->
@@ -1571,5 +1606,52 @@ onBeforeUnmount(() => {
     border-top: 1px solid var(--border-hairline);
     padding-top: 14px;
   }
+}
+
+/* ============ Inspira 组件接入：KPI 聚光卡 + 顶部像素栅格 ============ */
+.page-container {
+  position: relative;
+}
+
+.tech-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 340px;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 55%, transparent 100%);
+}
+
+.tech-bg__grid {
+  width: 100%;
+  height: 100%;
+}
+
+.page-container > :not(.tech-bg) {
+  position: relative;
+  z-index: 1;
+}
+
+/* CardSpotlight 自带 rounded-xl / border / bg-neutral-*（Tailwind 分层类），
+   这里用未分层样式把它收回成 KPI 条的透明分栏格 */
+.kpi-card {
+  border: 0;
+  border-left: 1px solid var(--border-hairline);
+  border-radius: 0;
+  background: transparent;
+}
+
+.kpi-card:first-child {
+  border-left: none;
+}
+
+.kpi-card :deep(.relative.z-10) {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
 }
 </style>

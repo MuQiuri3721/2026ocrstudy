@@ -7,6 +7,7 @@ import { api } from '@/api/client'
 import { useAuthStore } from '@/stores/auth'
 import { useMagnetic, useTilt } from '@/composables/useMotion'
 import FlutedGlassBg from '@/components/motion/FlutedGlassBg.vue'
+import Sparkles from '@/components/inspira/ui/sparkles/Sparkles.vue'
 import OtpVerificationInput from '@/components/motion/OtpVerificationInput.vue'
 
 const router = useRouter()
@@ -190,6 +191,16 @@ onBeforeUnmount(() => {
   <div class="login-page">
     <section class="showcase-panel">
       <FlutedGlassBg />
+      <!-- Inspira Sparkles：漂浮的冷光粒子 -->
+      <Sparkles
+        class="hero-sparkles"
+        background="transparent"
+        particle-color="#7DD3FC"
+        :particle-density="95"
+        :min-size="0.8"
+        :max-size="2"
+        :speed="1.3"
+      />
       <div class="showcase-inner">
         <div class="brand-lockup">
           <span class="brand-mark seal">知<span class="seal-ripple" aria-hidden="true" /></span>
@@ -710,7 +721,7 @@ onBeforeUnmount(() => {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.55;
+  opacity: 0.7;
   background-image: repeating-linear-gradient(90deg, var(--border-hairline) 0 1px, transparent 1px 96px);
   -webkit-mask-image: linear-gradient(180deg, transparent, #000 16%, #000 84%, transparent);
   mask-image: linear-gradient(180deg, transparent, #000 16%, #000 84%, transparent);
@@ -790,5 +801,14 @@ onBeforeUnmount(() => {
 .showcase-inner {
   position: relative;
   z-index: 2;
+}
+
+/* Inspira Sparkles 粒子层：在玻璃背景之上、文案之下 */
+.hero-sparkles {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.7;
 }
 </style>

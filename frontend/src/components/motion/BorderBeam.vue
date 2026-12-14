@@ -7,7 +7,7 @@ withDefaults(
     borderWidth?: number
   }>(),
   {
-    duration: 8,
+    duration: 6,
     colorFrom: '#38BDF8',
     colorTo: '#2DD4BF',
     borderWidth: 1.5
@@ -26,62 +26,60 @@ withDefaults(
       '--beam-width': `${borderWidth}px`
     }"
   >
-    <span class="border-beam__runner" />
+    <span class="border-beam__rotor" />
   </span>
 </template>
 
 <style scoped>
-/* Pure GPU-composited top-edge sheen runner (zero @property conic-gradient repaint storm) */
+/* Full 4-side orbiting BorderBeam using pure GPU-composited transform: rotate() (rasterized ONCE, 0 main-thread repaint) */
 .border-beam {
   position: absolute;
   inset: 0;
   border-radius: inherit;
+  padding: var(--beam-width, 1.5px);
   pointer-events: none;
   overflow: hidden;
   z-index: 2;
   contain: strict;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
 }
 
-.border-beam__runner {
+.border-beam__rotor {
   position: absolute;
-  top: 0;
-  left: -40%;
-  width: 40%;
-  height: var(--beam-width, 1.5px);
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    var(--beam-from, #38bdf8) 50%,
-    var(--beam-to, #2dd4bf) 82%,
-    transparent 100%
+  top: 50%;
+  left: 50%;
+  width: 220%;
+  aspect-ratio: 1;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 275deg,
+    var(--beam-from, #38bdf8) 318deg,
+    var(--beam-to, #2dd4bf) 344deg,
+    transparent 360deg
   );
-  opacity: 0.78;
   will-change: transform;
-  animation: beamGlide var(--beam-duration, 8s) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  transform: translate3d(-50%, -50%, 0) rotate(0deg);
+  animation: beamRotorSpin var(--beam-duration, 6s) linear infinite;
 }
 
-@keyframes beamGlide {
-  0% {
-    transform: translate3d(0, 0, 0);
-    opacity: 0;
+@keyframes beamRotorSpin {
+  from {
+    transform: translate3d(-50%, -50%, 0) rotate(0deg);
   }
-  12% {
-    opacity: 0.85;
-  }
-  88% {
-    opacity: 0.85;
-  }
-  100% {
-    transform: translate3d(350%, 0, 0);
-    opacity: 0;
+  to {
+    transform: translate3d(-50%, -50%, 0) rotate(360deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .border-beam__runner {
+  .border-beam__rotor {
     animation: none;
-    left: 20%;
-    opacity: 0.4;
+    opacity: 0.45;
   }
 }
 </style>

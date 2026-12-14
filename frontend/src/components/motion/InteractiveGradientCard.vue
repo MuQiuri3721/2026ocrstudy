@@ -82,12 +82,23 @@ onBeforeUnmount(() => {
 
 .ig-ambient {
   position: absolute;
-  inset: 0;
+  inset: -12%;
   background:
-    radial-gradient(circle at 18% 20%, rgba(75, 163, 227, 0.11), transparent 48%),
-    radial-gradient(circle at 84% 82%, rgba(61, 165, 153, 0.09), transparent 50%);
+    radial-gradient(circle at 20% 22%, rgba(75, 163, 227, 0.13), transparent 48%),
+    radial-gradient(circle at 82% 80%, rgba(61, 165, 153, 0.1), transparent 50%);
   pointer-events: none;
   z-index: 0;
+  will-change: transform;
+  animation: igDrift 20s ease-in-out infinite alternate;
+}
+
+@keyframes igDrift {
+  0% {
+    transform: translate3d(-2%, -1%, 0);
+  }
+  100% {
+    transform: translate3d(2%, 1.5%, 0);
+  }
 }
 
 /* Pure GPU-composited spotlight (zero Vue re-render, zero radial-gradient repaint) */

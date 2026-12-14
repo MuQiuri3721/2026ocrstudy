@@ -872,43 +872,54 @@ watch(() => auth.demoMode, syncSubjects)
   position: absolute;
   border-radius: 50%;
   opacity: 0.2;
+  will-change: transform;
 }
 
 .ambient-orb--a {
-  width: 560px;
-  height: 420px;
-  top: -140px;
+  width: 520px;
+  height: 380px;
+  top: -120px;
   right: 8%;
   background: radial-gradient(circle, rgba(56, 189, 248, 0.34) 0%, rgba(56, 189, 248, 0.1) 42%, transparent 72%);
+  animation: oceanDriftA 26s ease-in-out infinite alternate;
 }
 
 .ambient-orb--b {
-  width: 500px;
-  height: 380px;
-  bottom: -130px;
+  width: 460px;
+  height: 340px;
+  bottom: -110px;
   left: 6%;
   background: radial-gradient(circle, rgba(45, 212, 191, 0.24) 0%, rgba(45, 212, 191, 0.08) 44%, transparent 72%);
+  animation: oceanDriftB 32s ease-in-out infinite alternate;
 }
 
 .ambient-scan {
-  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -2px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 5%, rgba(56, 189, 248, 0.22) 50%, transparent 95%);
+  opacity: 0.42;
+  will-change: transform;
+  animation: telemetryScan 14s linear infinite;
 }
 
 @keyframes oceanDriftA {
   0% {
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translate3d(-60px, 42px, 0) scale(1.12);
+    transform: translate3d(-48px, 32px, 0);
   }
 }
 
 @keyframes oceanDriftB {
   0% {
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translate3d(70px, -36px, 0) scale(1.1);
+    transform: translate3d(56px, -28px, 0);
   }
 }
 

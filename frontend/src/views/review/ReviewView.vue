@@ -23,6 +23,7 @@ import CardSwapDeck from '@/components/motion/CardSwapDeck.vue'
 import TactilePushButton from '@/components/motion/TactilePushButton.vue'
 import TransferGlowOverlay from '@/components/motion/TransferGlowOverlay.vue'
 import NotesHighlighter from '@/components/motion/NotesHighlighter.vue'
+import FsrsRetentionChart from '@/components/motion/FsrsRetentionChart.vue'
 
 const AdaptiveQuizDrawer = defineAsyncComponent(() => import('@/components/AdaptiveQuizDrawer.vue'))
 const PracticeSheetDrawer = defineAsyncComponent(() => import('@/components/PracticeSheetDrawer.vue'))
@@ -58,30 +59,12 @@ function calcRetention(stability: number, day: number): number {
   return Math.pow(1 + day / (9 * s), -1)
 }
 
-function buildRetentionPath(stability: number): string {
-  const pts: string[] = []
-  const left = 34
-  const right = 446
-  const top = 12
-  const bottom = 98
-  for (let day = 0; day <= 14; day += 1) {
-    const r = calcRetention(stability, day)
-    const x = left + (day / 14) * (right - left)
-    const y = bottom - r * (bottom - top)
-    pts.push(`${day === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`)
-  }
-  return pts.join(' ')
-}
-
-const currentCurvePath = computed(() => buildRetentionPath(currentItem.value?.stability ?? 1.2))
 const boostedStability = computed(() => Number(((currentItem.value?.stability ?? 1.2) * 2.35).toFixed(1)))
-const boostedCurvePath = computed(() => buildRetentionPath(boostedStability.value))
-const boostedAreaPath = computed(() => `${boostedCurvePath.value} L 446.0 98.0 L 34.0 98.0 Z`)
 const day14BasePct = computed(() => Math.round(calcRetention(currentItem.value?.stability ?? 1.2, 14) * 100))
 const day14BoostPct = computed(() => Math.round(calcRetention(boostedStability.value, 14) * 100))
 const day14GainPct = computed(() => Math.max(1, day14BoostPct.value - day14BasePct.value))
-const day14BoostY = computed(() => Number((98 - (day14BoostPct.value / 100) * 86).toFixed(1)))
-const day14BaseY = computed(() => Number((98 - (day14BasePct.value / 100) * 86).toFixed(1)))
+const stabilityBarPct = computed(() => Math.min(100, Math.round(((currentItem.value?.stability ?? 1) / 14) * 100)))
+const difficultyBarPct = computed(() => Math.min(100, Math.round(((currentItem.value?.difficulty ?? 5) / 10) * 100)))
 
 const ratingChoices: Array<{
   score: 1 | 2 | 3 | 4
@@ -313,89 +296,77 @@ onBeforeUnmount(() => {
           </InteractiveGradientCard>
         </CardSwapDeck>
 
-        <!-- 左栏底部等高双卡：FSRS 记忆曲线 + 联动靶向强化（彻底消除翻面前左侧下方大面积留白） -->
+        <!-- 左栏底部等高双卡：FSRS 交互记忆曲线 + 联动靶向强化 -->
         <div class="main-sub-grid">
-          <section class="rail-card">
-            <div class="rail-head">
-              <h2 class="rail-title"><Activity :size="14" class="ico-teal" />FSRS 14日记忆保留预测</h2>
-              <span class="rail-meta num-tabular">S: {{ currentItem.stability }} → {{ boostedStability }}</span>
-            </div>
-            <div class="curve-body">
-              <svg class="fsrs-svg" viewBox="0 0 460 120" role="img" aria-label="FSRS 记忆保留曲线对比">
-                <defs>
-                  <linearGradient id="fsrsBoostFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#4BA3E3" stop-opacity="0.28" />
-                    <stop offset="100%" stop-color="#4BA3E3" stop-opacity="0.02" />
-                  </linearGradient>
-                </defs>
-                <line x1="34" y1="12" x2="446" y2="12" stroke="rgba(75,114,152,0.18)" stroke-dasharray="3 4" stroke-width="1" />
-                <line x1="34" y1="55" x2="446" y2="55" stroke="rgba(75,114,152,0.22)" stroke-dasharray="3 4" stroke-width="1" />
-                <line x1="34" y1="98" x2="446" y2="98" stroke="rgba(75,114,152,0.38)" stroke-width="1" />
-                <text x="4" y="15" fill="#6887A6" font-size="10">100%</text>
-                <text x="8" y="58" fill="#6887A6" font-size="10">50%</text>
-                <text x="14" y="101" fill="#6887A6" font-size="10">0%</text>
-                <path :d="boostedAreaPath" fill="url(#fsrsBoostFill)" />
-                <path :d="currentCurvePath" fill="none" stroke="#D96B76" stroke-width="2" stroke-dasharray="5 4" />
-                <path :d="boostedCurvePath" fill="none" stroke="#4BA3E3" stroke-width="2.6" stroke-linecap="round" />
-                <circle cx="446" :cy="day14BoostY" r="3.6" fill="#4BA3E3" />
-                <circle cx="446" :cy="day14BaseY" r="3" fill="#D96B76" />
-                <text x="34" y="114" fill="#7390AC" font-size="10">今日</text>
-                <text x="226" y="114" fill="#7390AC" font-size="10">7 天后</text>
-                <text x="404" y="114" fill="#7390AC" font-size="10">14 天后</text>
-              </svg>
-              <div class="curve-side">
-                <div class="curve-legend">
-                  <span><i class="dot-coral" />自然衰减（14日 {{ day14BasePct }}%）</span>
-                  <span><i class="dot-blue" />巩固后（14日 {{ day14BoostPct }}%）</span>
-                </div>
-                <div class="rail-metrics num-tabular">
-                  <div class="rm-cell">
+          <InteractiveGradientCard class="sub-card-shell">
+            <section class="rail-card rail-card--stretch">
+              <div class="rail-head">
+                <h2 class="rail-title"><Activity :size="14" class="ico-teal" />FSRS 14日记忆保留预测</h2>
+                <span class="rail-meta num-tabular">S: {{ currentItem.stability }} → {{ boostedStability }} 天</span>
+              </div>
+              <FsrsRetentionChart
+                :stability="currentItem.stability"
+                :boosted-stability="boostedStability"
+                :card-key="currentItem.id"
+              />
+              <div class="rail-metrics num-tabular">
+                <div class="rm-cell">
+                  <div class="rm-top">
                     <span>稳定性 S</span>
                     <strong>{{ currentItem.stability }} 天</strong>
                   </div>
-                  <div class="rm-cell">
+                  <div class="rm-bar"><i class="rm-fill rm-fill--blue" :style="{ width: `${stabilityBarPct}%` }" /></div>
+                </div>
+                <div class="rm-cell">
+                  <div class="rm-top">
                     <span>难度 D</span>
-                    <strong>{{ currentItem.difficulty }}</strong>
+                    <strong>{{ currentItem.difficulty }} / 10</strong>
                   </div>
-                  <div class="rm-cell">
+                  <div class="rm-bar"><i class="rm-fill rm-fill--amber" :style="{ width: `${difficultyBarPct}%` }" /></div>
+                </div>
+                <div class="rm-cell">
+                  <div class="rm-top">
                     <span>本轮连击</span>
                     <strong class="c-teal">{{ streak }} 题</strong>
                   </div>
+                  <div class="rm-bar"><i class="rm-fill rm-fill--teal" :style="{ width: `${Math.min(100, streak * 20 || 12)}%` }" /></div>
                 </div>
               </div>
-            </div>
-          </section>
+            </section>
+          </InteractiveGradientCard>
 
-          <section class="rail-card rail-card--actions">
-            <div class="rail-head">
-              <h2 class="rail-title"><Sparkles :size="14" class="ico-blue" />联动靶向强化</h2>
-              <span class="rail-meta num-tabular">+{{ day14GainPct }}% 留存</span>
-            </div>
-            <div class="target-focus-box">
-              <div class="tf-row">
-                <span class="tf-label">当前靶点</span>
-                <strong class="tf-val">{{ currentItem.kpName }}</strong>
+          <InteractiveGradientCard class="sub-card-shell">
+            <section class="rail-card rail-card--stretch rail-card--actions">
+              <div class="rail-head">
+                <h2 class="rail-title"><Sparkles :size="14" class="ico-blue" />联动靶向强化</h2>
+                <span class="rail-meta num-tabular">+{{ day14GainPct }}% 留存</span>
               </div>
-              <div class="tf-row">
-                <span class="tf-label">归因标签</span>
-                <span class="tf-tag">{{ currentItem.errorType }} · 预计 3 分钟</span>
+              <div class="target-focus-box">
+                <div class="tf-row">
+                  <span class="tf-label">当前靶点</span>
+                  <strong class="tf-val">{{ currentItem.kpName }}</strong>
+                </div>
+                <div class="tf-row">
+                  <span class="tf-label">归因标签</span>
+                  <span class="tf-tag">{{ currentItem.errorType }} · 预计 3 分钟</span>
+                </div>
               </div>
-            </div>
-            <p class="rail-tip">
-              针对本考点一键发起 3 题自适应变式微测，或导出 A4 错题巩固卷离线刷题。
-            </p>
-            <div class="rail-btns">
-              <button type="button" class="rail-action-btn is-primary" @click="quizOpen = true">
-                <PlayCircle :size="14" />发起同考点微测
-              </button>
-              <button type="button" class="rail-action-btn" @click="sheetOpen = true">
-                <FileSpreadsheet :size="14" />生成 A4 复习卷
-              </button>
-              <button type="button" class="rail-action-btn rail-action-btn--ghost" @click="router.push('/chat')">
-                <MessageSquare :size="13" />去 AI 导师追问此考点
-              </button>
-            </div>
-          </section>
+              <p class="rail-tip">
+                针对本考点一键发起 3 题自适应变式微测，或导出 A4 错题巩固卷离线刷题。
+              </p>
+              <div class="rail-btns">
+                <button type="button" class="rail-action-btn is-primary" @click="quizOpen = true">
+                  <PlayCircle :size="14" />发起同考点微测
+                </button>
+                <button type="button" class="rail-action-btn" @click="sheetOpen = true">
+                  <FileSpreadsheet :size="14" />生成 A4 复习卷
+                </button>
+                <button type="button" class="rail-action-btn rail-action-btn--ghost" @click="router.push('/chat')">
+                  <MessageSquare :size="13" />去 AI 导师追问此考点
+                </button>
+              </div>
+            </section>
+          </InteractiveGradientCard>
         </div>
       </section>
 
@@ -929,27 +900,66 @@ onBeforeUnmount(() => {
   gap: 8px;
 }
 
-.rm-cell {
-  padding: 7px 9px;
-  border-radius: 8px;
-  background: rgba(13, 22, 34, 0.72);
-  border: 1px solid rgba(56, 86, 118, 0.3);
+.sub-card-shell {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  height: 100%;
+}
+
+.rail-card--stretch {
+  height: 100%;
+  background: transparent;
+  border: none;
+  padding: 16px 18px;
+  gap: 12px;
+}
+
+.rm-cell {
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: rgba(11, 20, 33, 0.85);
+  border: 1px solid rgba(72, 114, 156, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rm-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
 }
 
 .rm-cell span {
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--ink-subtle);
   white-space: nowrap;
 }
 
 .rm-cell strong {
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--ink-primary);
   white-space: nowrap;
 }
+
+.rm-bar {
+  height: 3px;
+  border-radius: 99px;
+  background: rgba(56, 86, 118, 0.32);
+  overflow: hidden;
+}
+
+.rm-fill {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.35s ease;
+}
+
+.rm-fill--blue { background: linear-gradient(90deg, #38bdf8, #4ba3e3); }
+.rm-fill--amber { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+.rm-fill--teal { background: linear-gradient(90deg, #2dd4bf, #5eead4); }
 
 .c-teal { color: #54d6bc !important; }
 

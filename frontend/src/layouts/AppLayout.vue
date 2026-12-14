@@ -39,6 +39,25 @@ const cmdOpen = ref(false)
 const collapsed = ref(false)
 let scrollIdleTimer: number | null = null
 
+/* 首次进入某页时先画一帧骨架，再把页面组件挂上去：
+   点导航立刻有反馈，不会出现"点完没反应"；已访问过的页面走 KeepAlive，不闪骨架。 */
+const routeSkeleton = ref(false)
+const visitedRoutes = new Set<string>()
+
+watch(
+  () => route.path,
+  (path) => {
+    if (!path || visitedRoutes.has(path)) return
+    routeSkeleton.value = true
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        routeSkeleton.value = false
+        visitedRoutes.add(path)
+      })
+    })
+  }
+)
+
 /* 动效全部保留，只是把"滚动中 / 切到后台"这两个不该抢帧的时刻告诉样式层，
    由 CSS 暂停播放（animation-play-state: paused），停滚 160ms 后自动恢复。 */
 function markScrolling() {
@@ -87,6 +106,7 @@ function scheduleRoutePrefetch() {
 }
 
 onMounted(() => {
+  visitedRoutes.add(route.path)
   window.addEventListener('keydown', handleGlobalShortcut)
   document.addEventListener('visibilitychange', syncVisibility)
   syncVisibility()
@@ -396,11 +416,20 @@ watch(() => auth.demoMode, syncSubjects)
         <router-view v-slot="{ Component }">
           <KeepAlive :max="5" exclude="TaskDetailView">
             <component
+              v-if="!routeSkeleton"
               :is="Component"
               :key="`${route.path}-${auth.demoMode ? 'demo' : 'live'}`"
             />
           </KeepAlive>
         </router-view>
+        <div v-if="routeSkeleton" class="route-skeleton no-print" aria-hidden="true">
+          <div class="skel-bar skel-bar--head" />
+          <div class="skel-grid">
+            <div v-for="i in 4" :key="i" class="skel-card" />
+          </div>
+          <div class="skel-bar skel-bar--block" />
+          <div class="skel-bar skel-bar--tall" />
+        </div>
       </div>
     </main>
 
@@ -928,6 +957,70 @@ watch(() => auth.demoMode, syncSubjects)
   position: relative;
   z-index: 1;
   height: 100%;
+}
+
+/* 首访骨架：只在首次进入页面时出现一两帧，给点击一个即时反馈 */
+.route-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 22px;
+  animation: skelFade 0.16s ease-out;
+}
+
+.skel-bar,
+.skel-card {
+  border-radius: 10px;
+  background: linear-gradient(100deg, rgba(41, 61, 84, 0.5) 30%, rgba(58, 86, 114, 0.72) 50%, rgba(41, 61, 84, 0.5) 70%);
+  background-size: 220% 100%;
+  animation: skelShine 1.1s linear infinite;
+}
+
+.skel-bar--head {
+  height: 66px;
+  max-width: 760px;
+}
+
+.skel-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.skel-card {
+  height: 96px;
+}
+
+.skel-bar--block {
+  height: 220px;
+}
+
+.skel-bar--tall {
+  height: 300px;
+}
+
+@keyframes skelShine {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -120% 0;
+  }
+}
+
+@keyframes skelFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 900px) {
+  .skel-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .ambient-stage {

@@ -351,7 +351,6 @@ watch(() => auth.demoMode, syncSubjects)
       <div class="ambient-stage no-print" :style="{ left: collapsed ? '58px' : '216px' }" aria-hidden="true">
         <span class="ambient-orb ambient-orb--a" />
         <span class="ambient-orb ambient-orb--b" />
-        <span class="ambient-scan" />
       </div>
       <div class="main-canvas-inner">
         <router-view v-slot="{ Component }">
@@ -929,21 +928,8 @@ watch(() => auth.demoMode, syncSubjects)
   animation: oceanDriftB 32s ease-in-out infinite alternate;
 }
 
-.ambient-scan {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -2px;
-  height: 2px;
-  background: linear-gradient(90deg, transparent 5%, rgba(56, 189, 248, 0.22) 50%, transparent 95%);
-  opacity: 0.42;
-  will-change: transform;
-  animation: telemetryScan 14s linear infinite;
-}
-
 /* 滚动时让渡合成线程，保证 60fps 丝滑跟手，停滚 160ms 后自动恢复全部视觉动效 */
 .main-canvas.is-scrolling .ambient-orb,
-.main-canvas.is-scrolling .ambient-scan,
 .main-canvas.is-scrolling :deep(.ig-ambient),
 .main-canvas.is-scrolling :deep(.border-beam__rotor),
 .main-canvas.is-scrolling :deep(.page-header::after) {
@@ -968,26 +954,8 @@ watch(() => auth.demoMode, syncSubjects)
   }
 }
 
-@keyframes telemetryScan {
-  0% {
-    transform: translateY(-4vh);
-    opacity: 0;
-  }
-  10% {
-    opacity: 0.45;
-  }
-  88% {
-    opacity: 0.32;
-  }
-  100% {
-    transform: translateY(104vh);
-    opacity: 0;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .ambient-orb,
-  .ambient-scan {
+  .ambient-orb {
     animation: none !important;
   }
 }

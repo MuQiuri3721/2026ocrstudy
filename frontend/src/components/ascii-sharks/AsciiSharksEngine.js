@@ -11,6 +11,9 @@ function createAsciiSharks(target, initial, CSS, MARKUP, createSimulation2, remo
   const historyButton = root.querySelector(".ao-history"), historyPanel = root.querySelector(".ao-history-panel"), historyList = root.querySelector(".ao-history-list");
   const fileInput = root.querySelector(".ao-file"), attachmentList = root.querySelector(".ao-attachments"), voice = root.querySelector(".ao-voice"), status = root.querySelector(".ao-status");
   let options = { ...initial }, world, renderer, frame = 0, last = 0, acc = 0, dead = false, ready = false, visible = true, paused = Boolean(initial?.paused);
+  // 全屏字符画的重绘节流：可选 60 / 30 / 20 fps，默认 30（终端风格下肉眼几乎无差，绘制成本减半）
+  const RENDER_INTERVAL_MS = 1000 / clamp(Number(initial?.renderFps) || 30, 12, 60);
+  let lastPaint = 0;
   let specs = sharkSpecs(initial?.sharks), files = [], history = [], width = 0, height = 0, dpr = 1;
   function render(dt = 1 / 60) {
     if (!renderer || dead) return;
@@ -26,6 +29,7 @@ function createAsciiSharks(target, initial, CSS, MARKUP, createSimulation2, remo
     if (frame) scope.cancelAnimationFrame(frame);
     frame = 0;
     last = 0;
+    lastPaint = 0;
     acc = 0;
   }
   function running() {
@@ -44,7 +48,12 @@ function createAsciiSharks(target, initial, CSS, MARKUP, createSimulation2, remo
       steps++;
     }
     if (steps === 4) acc = 0;
-    render(dt);
+    // 模拟仍按真实 dt 推进（鱼的速度不变），只把全屏字符重绘节流到 30fps：
+    // 终端风格画面本就低帧感，肉眼看不出差别，绘制成本直接减半。
+    if (!lastPaint || now - lastPaint >= RENDER_INTERVAL_MS) {
+      lastPaint = now;
+      render(dt);
+    }
     frame = scope.requestAnimationFrame(tick);
   }
   function resume() {

@@ -63,10 +63,34 @@ function handleGlobalShortcut(e: KeyboardEvent) {
   }
 }
 
+/* 首屏稳定后空闲预取其他工作台页面的路由 chunk：
+   把"下载 + 解析"从点击那一刻挪到空闲时间，点导航时只剩组件挂载，
+   纯加载层优化，不改变任何视觉与交互。 */
+const ROUTE_PREFETCH: Array<() => Promise<unknown>> = [
+  () => import('@/views/knowledge/KnowledgeView.vue'),
+  () => import('@/views/review/ReviewView.vue'),
+  () => import('@/views/history/HistoryView.vue'),
+  () => import('@/views/profile/ProfileView.vue'),
+  () => import('@/views/dashboard/DashboardView.vue'),
+  () => import('@/views/upload/UploadView.vue')
+]
+
+function scheduleRoutePrefetch() {
+  type IdleCb = (cb: () => void, opt?: { timeout: number }) => number
+  const idle = (window as unknown as { requestIdleCallback?: IdleCb }).requestIdleCallback
+  const run = () => {
+    // 并行预取：空闲期把 chunk 下载并求值完，点导航时只剩组件挂载
+    for (const load of ROUTE_PREFETCH) void load().catch(() => undefined)
+  }
+  if (idle) idle(run, { timeout: 2500 })
+  else window.setTimeout(run, 800)
+}
+
 onMounted(() => {
   window.addEventListener('keydown', handleGlobalShortcut)
   document.addEventListener('visibilitychange', syncVisibility)
   syncVisibility()
+  scheduleRoutePrefetch()
 })
 
 onBeforeUnmount(() => {

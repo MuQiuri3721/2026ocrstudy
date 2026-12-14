@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
@@ -192,7 +193,7 @@ class OfflinePipeline:
             outcome = analyze_with_guard(
                 self.llm, self.embedder, question["text"], retrievals, subject=subject
             )
-            result_payload = outcome.payload or {}
+            result_payload = outcome.payload if isinstance(outcome.payload, dict) else {}
             analysis = {
                 "qid": question["qid"],
                 "kp_code": kp_code,
@@ -202,6 +203,7 @@ class OfflinePipeline:
                 "reason": outcome.reason,
                 "payload": outcome.payload,
             }
+            full_score = _full_score_from_stem(question["text"])
             question_out = {
                 "qid": question["qid"],
                 "pageNo": question.get("pageNo", 1),
@@ -210,8 +212,8 @@ class OfflinePipeline:
                 "stem": question["text"],
                 "answerText": question.get("answer") or None,
                 "markType": _mark_type(detections.get(question["qid"])),
-                "score": _mark_score(detections.get(question["qid"])),
-                "fullScore": 6,
+                "score": _mark_score(detections.get(question["qid"]), full_score),
+                "fullScore": full_score,
                 "ocrConfidence": question["confidence"],
                 "kpCodes": [kp_code] if kp_code else [],
             }
@@ -225,17 +227,24 @@ class OfflinePipeline:
                 "minSupportSim": round(outcome.min_support_sim, 4),
                 "isRefused": outcome.is_refused,
             }
-            variants = [
-                {
-                    "qid": question["qid"],
-                    "kpCode": kp_code,
-                    "difficulty": variant.get("difficulty", 1.0),
-                    "stem": variant.get("stem", ""),
-                    "answer": variant.get("answer", ""),
-                    "explanation": variant.get("explanation", ""),
-                }
-                for variant in result_payload.get("variants") or []
-            ]
+            # 模型偶发把 variants 写成字符串数组（或非 dict），这里统一归一化，
+            # 否则整条任务会因 AttributeError 直接 FAILED
+            variants = []
+            for variant in result_payload.get("variants") or []:
+                if isinstance(variant, str):
+                    variant = {"stem": variant}
+                if not isinstance(variant, dict):
+                    continue
+                variants.append(
+                    {
+                        "qid": question["qid"],
+                        "kpCode": kp_code,
+                        "difficulty": variant.get("difficulty", 1.0),
+                        "stem": variant.get("stem", ""),
+                        "answer": variant.get("answer", ""),
+                        "explanation": variant.get("explanation", ""),
+                    }
+                )
             return {
                 "question": question,
                 "outcome": outcome,
@@ -520,6 +529,27 @@ def _expand_box(bbox, page_width: int, page_height: int) -> tuple[int, int, int,
         min(page_width, int(x2 + pad_x)),
         min(page_height, int(y2 + pad_y)),
     )
+
+
+_FULL_SCORE_PATTERNS = (
+    re.compile(r"本小题\s*(\d{1,3})\s*分"),
+    re.compile(r"本题\s*(\d{1,3})\s*分"),
+    re.compile(r"[(（]\s*(\d{1,3})\s*分\s*[)）]"),
+)
+
+
+def _full_score_from_stem(stem: str | None, default: int = 6) -> int:
+    """从题干里读「本小题 15 分」这类分值；读不到才回退默认 6 分。"""
+    if not stem:
+        return default
+    head = stem[:120]
+    for pattern in _FULL_SCORE_PATTERNS:
+        found = pattern.search(head)
+        if found:
+            value = int(found.group(1))
+            if 1 <= value <= 200:
+                return value
+    return default
 
 
 def _mark_type(mark: str | None) -> str:

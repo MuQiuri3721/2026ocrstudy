@@ -5,6 +5,8 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -27,6 +29,7 @@ public class CallbackPersistenceService {
         int analyses = persistAnalyses(taskId, userId, result.path("analyses"), questionIds);
         int variants = persistVariants(taskId, userId, result.path("variants"), questionIds);
         int enqueued = enqueueWrongQuestions(userId, result.path("questions"), questionIds);
+        int masteryUpdates = persistMasteryUpdates(taskId, userId, result.path("questions"), questionIds);
         persistSummary(taskId, userId, result);
 
         Map<String, Object> stats = new LinkedHashMap<>();
@@ -36,6 +39,7 @@ public class CallbackPersistenceService {
         stats.put("analyses", analyses);
         stats.put("variants", variants);
         stats.put("reviewEnqueued", enqueued);
+        stats.put("masteryUpdates", masteryUpdates);
         return stats;
     }
 
@@ -117,6 +121,20 @@ public class CallbackPersistenceService {
                         existing.get(0));
             }
             questionIds.put(qid, existing.get(0));
+        }
+        // 重新归因时旧 qid 可能不再出现：先清理其子表，再删题目本身
+        List<Map<String, Object>> stale = jdbcTemplate.queryForList(
+                "SELECT id, qid FROM question WHERE user_id=? AND task_id=?", userId, taskId);
+        for (Map<String, Object> row : stale) {
+            String qid = String.valueOf(row.get("qid"));
+            if (!questionIds.containsKey(qid)) {
+                long questionId = ((Number) row.get("id")).longValue();
+                jdbcTemplate.update("DELETE FROM review_item WHERE user_id=? AND question_id=?", userId, questionId);
+                jdbcTemplate.update("DELETE FROM question_analysis WHERE user_id=? AND question_id=?", userId, questionId);
+                jdbcTemplate.update("DELETE FROM question_kp WHERE user_id=? AND question_id=?", userId, questionId);
+                jdbcTemplate.update("DELETE FROM variant_question WHERE user_id=? AND question_id=?", userId, questionId);
+                jdbcTemplate.update("DELETE FROM question WHERE id=?", questionId);
+            }
         }
         return questionIds;
     }
@@ -256,6 +274,85 @@ public class CallbackPersistenceService {
                 INSERT INTO analysis_result (user_id, task_id, summary, weak_points, model, prompt_ver)
                 VALUES (?, ?, ?, ?, ?, ?)
                 """, userId, taskId, summary, weakPoints, model, promptVer);
+    }
+
+    /** 试卷批改结果 -> 掌握度写回（与变式批改共用同一套贝叶斯/指数滑动口径） */
+    private int persistMasteryUpdates(long taskId, long userId, JsonNode questions, Map<String, Long> questionIds) {
+        Map<String, List<Double>> observations = new LinkedHashMap<>();
+        for (JsonNode question : questions) {
+            String markType = text(question, "markType");
+            Double value = switch (markType == null ? "" : markType) {
+                case "correct" -> 0.9;
+                case "half" -> 0.45;
+                case "wrong" -> 0.2;
+                default -> null;
+            };
+            if (value == null || questionIds.get(text(question, "qid")) == null) {
+                continue;
+            }
+            for (JsonNode kp : question.path("kpCodes")) {
+                String code = kp.asText();
+                if (code == null || code.isBlank()) {
+                    continue;
+                }
+                observations.computeIfAbsent(code, key -> new java.util.ArrayList<>()).add(value);
+            }
+        }
+        int applied = 0;
+        for (Map.Entry<String, List<Double>> entry : observations.entrySet()) {
+            String kpCode = entry.getKey();
+            List<Double> values = entry.getValue();
+            double ratio = values.stream().mapToDouble(Double::doubleValue).average().orElse(0.5);
+            Integer done = jdbcTemplate.queryForObject(
+                    "SELECT COUNT(*) FROM mastery_snapshot WHERE user_id=? AND task_id=? AND kp_code=?",
+                    Integer.class, userId, taskId, kpCode);
+            if (done != null && done > 0) {
+                continue; // 同一任务重复回调不重复计入
+            }
+            applyMasteryEvidence(userId, taskId, kpCode, ratio);
+            applied++;
+        }
+        return applied;
+    }
+
+    private void applyMasteryEvidence(long userId, long taskId, String kpCode, double ratio) {
+        double deltaEvidence = 0.6;
+        List<Map<String, Object>> rows = jdbcTemplate.queryForList(
+                "SELECT id, score, evidence FROM mastery WHERE user_id=? AND kp_code=?", userId, kpCode);
+        Double before = null;
+        double evidenceBefore = 0.0;
+        if (!rows.isEmpty()) {
+            Map<String, Object> row = rows.get(0);
+            if (row.get("score") != null) {
+                before = ((Number) row.get("score")).doubleValue();
+            }
+            if (row.get("evidence") != null) {
+                evidenceBefore = ((Number) row.get("evidence")).doubleValue();
+            }
+        }
+        double after = before == null
+                ? (ratio * deltaEvidence + 0.5) / (deltaEvidence + 1.0)
+                : Math.max(0.0, Math.min(1.0, 0.25 * ratio + 0.75 * before));
+        double evidence = evidenceBefore + deltaEvidence;
+        String status = evidence >= 2.0 ? "sufficient" : "insufficient";
+        BigDecimal afterValue = BigDecimal.valueOf(after).setScale(3, RoundingMode.HALF_UP);
+        BigDecimal evidenceValue = BigDecimal.valueOf(evidence).setScale(2, RoundingMode.HALF_UP);
+        if (rows.isEmpty()) {
+            jdbcTemplate.update("""
+                    INSERT INTO mastery (user_id, kp_code, score, evidence, evidence_status, updated_at)
+                    VALUES (?, ?, ?, ?, ?, ?)
+                    """, userId, kpCode, afterValue, evidenceValue, status, LocalDateTime.now());
+        } else {
+            jdbcTemplate.update("""
+                    UPDATE mastery SET score=?, evidence=?, evidence_status=?, updated_at=? WHERE id=?
+                    """, afterValue, evidenceValue, status, LocalDateTime.now(), rows.get(0).get("id"));
+        }
+        jdbcTemplate.update("""
+                INSERT INTO mastery_snapshot (user_id, task_id, kp_code, exam_score, mastery_before, mastery_after, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                """, userId, taskId, kpCode, BigDecimal.valueOf(ratio).setScale(3, RoundingMode.HALF_UP),
+                before == null ? null : BigDecimal.valueOf(before).setScale(3, RoundingMode.HALF_UP),
+                afterValue, LocalDateTime.now());
     }
 
     private static String text(JsonNode node, String field) {

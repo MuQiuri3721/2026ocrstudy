@@ -292,7 +292,20 @@ public class TaskService {
 
     public void delete(Long id) {
         ParseTask task = requireTask(id);
-        taskMapper.deleteById(task.getId());
+        long userId = task.getUserId() == null ? 0L : task.getUserId();
+        long taskId = task.getId();
+        // 级联清理：题目及其子表、页面、分析结果、掌握度快照都指向任务，不删会变成孤儿数据并被统计进去
+        jdbcTemplate.update("DELETE FROM review_item WHERE user_id=? AND question_id IN "
+                + "(SELECT id FROM question WHERE user_id=? AND task_id=?)", userId, userId, taskId);
+        jdbcTemplate.update("DELETE FROM question_analysis WHERE user_id=? AND task_id=?", userId, taskId);
+        jdbcTemplate.update("DELETE FROM question_kp WHERE user_id=? AND question_id IN "
+                + "(SELECT id FROM question WHERE user_id=? AND task_id=?)", userId, userId, taskId);
+        jdbcTemplate.update("DELETE FROM variant_question WHERE user_id=? AND task_id=?", userId, taskId);
+        jdbcTemplate.update("DELETE FROM question WHERE user_id=? AND task_id=?", userId, taskId);
+        jdbcTemplate.update("DELETE FROM doc_page WHERE user_id=? AND task_id=?", userId, taskId);
+        jdbcTemplate.update("DELETE FROM analysis_result WHERE user_id=? AND task_id=?", userId, taskId);
+        jdbcTemplate.update("DELETE FROM mastery_snapshot WHERE user_id=? AND task_id=?", userId, taskId);
+        taskMapper.deleteById(taskId);
     }
 
     private void dispatch(ParseTask task, FileRecord file, String mode) {

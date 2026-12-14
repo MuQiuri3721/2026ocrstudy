@@ -221,8 +221,18 @@ public class GrowthAnalyticsService {
                     .toList();
             int questionCount = taskQuestions.size();
             int wrongCount = wrongQuestions.size();
-            double accuracy = questionCount == 0 ? 0.0
-                    : round1((questionCount - wrongCount) * 100.0 / questionCount);
+            // 只统计真正批改过的题（correct/half/wrong）；none 表示没红笔、未批改，不计入正确率
+            List<Question> gradedQuestions = taskQuestions.stream()
+                    .filter(question -> question.getMarkType() != null
+                            && !"none".equals(question.getMarkType()))
+                    .toList();
+            int gradedCount = gradedQuestions.size();
+            long correctCount = gradedQuestions.stream()
+                    .filter(question -> "correct".equals(question.getMarkType())).count();
+            long halfCount = gradedQuestions.stream()
+                    .filter(question -> "half".equals(question.getMarkType())).count();
+            double accuracy = gradedCount == 0 ? 0.0
+                    : round1((correctCount + 0.5 * halfCount) * 100.0 / gradedCount);
 
             Set<String> examKpCodes = new LinkedHashSet<>();
             for (Question question : taskQuestions) {
@@ -277,6 +287,8 @@ public class GrowthAnalyticsService {
             exam.put("createdAt", task.getCreatedAt() == null ? "" : task.getCreatedAt().format(DATE_TIME));
             exam.put("questionCount", questionCount);
             exam.put("wrongCount", wrongCount);
+            exam.put("gradedCount", gradedCount);
+            exam.put("ungradedCount", questionCount - gradedCount);
             exam.put("accuracyRate", accuracy);
             exam.put("avgMastery", round3(avgMastery));
             exam.put("masteryDeltaFromPrev", delta);

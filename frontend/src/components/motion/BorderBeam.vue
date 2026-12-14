@@ -7,7 +7,7 @@ withDefaults(
     borderWidth?: number
   }>(),
   {
-    duration: 6,
+    duration: 8,
     colorFrom: '#38BDF8',
     colorTo: '#2DD4BF',
     borderWidth: 1.5
@@ -25,52 +25,63 @@ withDefaults(
       '--beam-to': colorTo,
       '--beam-width': `${borderWidth}px`
     }"
-  />
+  >
+    <span class="border-beam__runner" />
+  </span>
 </template>
 
 <style scoped>
-@property --beam-angle {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
-}
-
+/* Pure GPU-composited top-edge sheen runner (zero @property conic-gradient repaint storm) */
 .border-beam {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  padding: var(--beam-width, 1.5px);
   pointer-events: none;
+  overflow: hidden;
   z-index: 2;
-  background: conic-gradient(
-    from var(--beam-angle),
-    transparent 0deg,
-    transparent 275deg,
-    var(--beam-from, #38bdf8) 318deg,
-    var(--beam-to, #2dd4bf) 344deg,
-    transparent 360deg
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  animation: beamSpin var(--beam-duration, 6s) linear infinite;
+  contain: strict;
 }
 
-@keyframes beamSpin {
-  from {
-    --beam-angle: 0deg;
+.border-beam__runner {
+  position: absolute;
+  top: 0;
+  left: -40%;
+  width: 40%;
+  height: var(--beam-width, 1.5px);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--beam-from, #38bdf8) 50%,
+    var(--beam-to, #2dd4bf) 82%,
+    transparent 100%
+  );
+  opacity: 0.78;
+  will-change: transform;
+  animation: beamGlide var(--beam-duration, 8s) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes beamGlide {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
   }
-  to {
-    --beam-angle: 360deg;
+  12% {
+    opacity: 0.85;
+  }
+  88% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(350%, 0, 0);
+    opacity: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .border-beam {
+  .border-beam__runner {
     animation: none;
-    opacity: 0.45;
+    left: 20%;
+    opacity: 0.4;
   }
 }
 </style>

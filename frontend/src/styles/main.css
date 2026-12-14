@@ -13,10 +13,6 @@ body,
   margin: 0;
   padding: 0;
   background-color: var(--bg-canvas);
-  background-image:
-    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(47, 148, 234, 0.12), transparent 65%),
-    radial-gradient(rgba(127, 152, 178, 0.08) 1px, transparent 1px);
-  background-size: 100% 100%, 26px 26px;
   color: var(--ink-primary);
   font-family: var(--font-sans);
   font-size: 13px;
@@ -24,6 +20,11 @@ body,
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   caret-color: #38BDF8;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(47, 148, 234, 0.11), transparent 65%);
 }
 
 ::selection {
@@ -109,6 +110,7 @@ body,
   height: 1.5px;
   background: linear-gradient(90deg, transparent, #38BDF8, #7DD3FC, transparent);
   opacity: 0.75;
+  will-change: transform;
   animation: headerBeam 6.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   pointer-events: none;
 }

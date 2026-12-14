@@ -872,7 +872,6 @@ watch(() => auth.demoMode, syncSubjects)
   position: absolute;
   border-radius: 50%;
   opacity: 0.2;
-  will-change: transform;
 }
 
 .ambient-orb--a {
@@ -880,8 +879,7 @@ watch(() => auth.demoMode, syncSubjects)
   height: 420px;
   top: -140px;
   right: 8%;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.36) 0%, rgba(56, 189, 248, 0.12) 42%, transparent 72%);
-  animation: oceanDriftA 22s ease-in-out infinite alternate;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.34) 0%, rgba(56, 189, 248, 0.1) 42%, transparent 72%);
 }
 
 .ambient-orb--b {
@@ -889,20 +887,11 @@ watch(() => auth.demoMode, syncSubjects)
   height: 380px;
   bottom: -130px;
   left: 6%;
-  background: radial-gradient(circle, rgba(45, 212, 191, 0.26) 0%, rgba(45, 212, 191, 0.08) 44%, transparent 72%);
-  animation: oceanDriftB 28s ease-in-out infinite alternate;
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.24) 0%, rgba(45, 212, 191, 0.08) 44%, transparent 72%);
 }
 
 .ambient-scan {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -2px;
-  height: 2px;
-  background: linear-gradient(90deg, transparent 5%, rgba(56, 189, 248, 0.22) 50%, transparent 95%);
-  opacity: 0.45;
-  will-change: transform;
-  animation: telemetryScan 12s linear infinite;
+  display: none;
 }
 
 @keyframes oceanDriftA {

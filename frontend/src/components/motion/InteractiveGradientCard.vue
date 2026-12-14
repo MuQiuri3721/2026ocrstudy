@@ -1,22 +1,51 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onBeforeUnmount, ref } from 'vue'
 
 const cardRef = ref<HTMLElement | null>(null)
-const gx = ref('50%')
-const gy = ref('35%')
+const spotRef = ref<HTMLElement | null>(null)
 const active = ref(false)
 
-function onMove(e: PointerEvent) {
-  if (!cardRef.value) return
-  const rect = cardRef.value.getBoundingClientRect()
-  gx.value = `${Math.round(e.clientX - rect.left)}px`
-  gy.value = `${Math.round(e.clientY - rect.top)}px`
+let cachedRect: DOMRect | null = null
+let rafId = 0
+let pendingX = 0
+let pendingY = 0
+
+function onEnter() {
+  if (cardRef.value) {
+    cachedRect = cardRef.value.getBoundingClientRect()
+  }
   active.value = true
+}
+
+function onMove(e: PointerEvent) {
+  if (!cachedRect && cardRef.value) {
+    cachedRect = cardRef.value.getBoundingClientRect()
+  }
+  if (!cachedRect) return
+  pendingX = e.clientX - cachedRect.left
+  pendingY = e.clientY - cachedRect.top
+  if (!rafId) {
+    rafId = window.requestAnimationFrame(() => {
+      rafId = 0
+      if (spotRef.value) {
+        spotRef.value.style.transform = `translate3d(${pendingX - 140}px, ${pendingY - 140}px, 0)`
+      }
+    })
+  }
 }
 
 function onLeave() {
   active.value = false
+  cachedRect = null
+  if (rafId) {
+    window.cancelAnimationFrame(rafId)
+    rafId = 0
+  }
 }
+
+onBeforeUnmount(() => {
+  if (rafId) window.cancelAnimationFrame(rafId)
+})
 </script>
 
 <template>
@@ -24,12 +53,12 @@ function onLeave() {
     ref="cardRef"
     class="ig-card"
     :class="{ 'ig-card--hover': active }"
-    :style="{ '--gx': gx, '--gy': gy }"
-    @pointermove="onMove"
+    @pointerenter="onEnter"
+    @pointermove.passive="onMove"
     @pointerleave="onLeave"
   >
     <div class="ig-ambient" aria-hidden="true" />
-    <div class="ig-spotlight" aria-hidden="true" />
+    <div ref="spotRef" class="ig-spotlight" aria-hidden="true" />
     <div class="ig-content">
       <slot />
     </div>
@@ -40,40 +69,41 @@ function onLeave() {
 .ig-card {
   position: relative;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: 10px;
   border: 1px solid var(--border-hairline);
   background: linear-gradient(150deg, rgba(28, 41, 57, 0.94) 0%, rgba(20, 30, 43, 0.96) 100%);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  contain: layout style paint;
+  transition: border-color 0.2s ease;
 }
 
 .ig-card:hover {
-  border-color: rgba(75, 163, 227, 0.4);
-  box-shadow: 0 8px 26px rgba(4, 10, 20, 0.34);
+  border-color: rgba(75, 163, 227, 0.42);
 }
 
 .ig-ambient {
   position: absolute;
-  inset: -30%;
+  inset: 0;
   background:
-    radial-gradient(circle at 22% 25%, rgba(75, 163, 227, 0.14), transparent 50%),
-    radial-gradient(circle at 82% 78%, rgba(61, 165, 153, 0.11), transparent 52%);
+    radial-gradient(circle at 18% 20%, rgba(75, 163, 227, 0.11), transparent 48%),
+    radial-gradient(circle at 84% 82%, rgba(61, 165, 153, 0.09), transparent 50%);
   pointer-events: none;
   z-index: 0;
-  animation: igDrift 18s ease-in-out infinite alternate;
 }
 
+/* Pure GPU-composited spotlight (zero Vue re-render, zero radial-gradient repaint) */
 .ig-spotlight {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
   pointer-events: none;
   z-index: 0;
   opacity: 0;
-  transition: opacity 0.28s ease;
-  background: radial-gradient(
-    260px circle at var(--gx, 50%) var(--gy, 35%),
-    rgba(95, 174, 227, 0.13),
-    transparent 68%
-  );
+  will-change: transform, opacity;
+  transition: opacity 0.24s ease;
+  background: radial-gradient(circle, rgba(95, 174, 227, 0.14) 0%, transparent 70%);
 }
 
 .ig-card--hover .ig-spotlight {
@@ -83,20 +113,5 @@ function onLeave() {
 .ig-content {
   position: relative;
   z-index: 1;
-}
-
-@keyframes igDrift {
-  0% {
-    transform: translate3d(-2%, -1%, 0);
-  }
-  100% {
-    transform: translate3d(3%, 2%, 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ig-ambient {
-    animation: none !important;
-  }
 }
 </style>

@@ -200,8 +200,6 @@ onBeforeUnmount(() => {
     <canvas
       ref="canvasRef"
       class="pointer-events-none"
-      :width="canvasSize.width"
-      :height="canvasSize.height"
     />
   </div>
 </template>

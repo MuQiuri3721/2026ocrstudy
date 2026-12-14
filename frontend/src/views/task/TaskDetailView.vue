@@ -109,21 +109,25 @@ async function hydrateServerPageImages(t: ParseTaskItem) {
 
 async function handleEnqueueReview() {
   if (!selectedQuestion.value || !task.value) return
-  const qa = selectedAnalysis.value
-  const citations = qa ? Array.from(new Set(qa.claims.flatMap((c) => c.chunkCodes))) : []
-  const res = await api.enqueueReviewFromQuestion(
-    selectedQuestion.value,
-    task.value.fileName,
-    qa?.errorType || '待确认',
-    qa?.diagnosticAdvice || '',
-    citations
-  )
-  enqueuedIds.value[selectedQuestion.value.id] = true
-  toast.success(
-    res.added
-      ? `已将第 ${selectedQuestion.value.qid} 题加入 FSRS 今日复习队列（当前待复习 ${res.totalDue} 题）`
-      : `第 ${selectedQuestion.value.qid} 题已在今日 FSRS 复习队列中`
-  )
+  try {
+    const qa = selectedAnalysis.value
+    const citations = qa ? Array.from(new Set(qa.claims.flatMap((c) => c.chunkCodes))) : []
+    const res = await api.enqueueReviewFromQuestion(
+      selectedQuestion.value,
+      task.value.fileName,
+      qa?.errorType || '待确认',
+      qa?.diagnosticAdvice || '',
+      citations
+    )
+    enqueuedIds.value[selectedQuestion.value.id] = true
+    toast.success(
+      res.added
+        ? `已将第 ${selectedQuestion.value.qid} 题加入 FSRS 今日复习队列（当前待复习 ${res.totalDue} 题）`
+        : `第 ${selectedQuestion.value.qid} 题已在今日 FSRS 复习队列中`
+    )
+  } catch (err) {
+    toast.error(err instanceof Error ? err.message : '加入 FSRS 复习队列失败')
+  }
 }
 
 function handleKeyNav(e: KeyboardEvent) {

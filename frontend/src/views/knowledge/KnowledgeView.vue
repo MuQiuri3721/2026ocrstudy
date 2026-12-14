@@ -456,6 +456,12 @@ function jumpToWikilink(targetTitle: string) {
 
 function renderGraph() {
   if (!graphEl.value || !vaultGraph.value) return
+  if (graphChart && graphChart.getDom() !== graphEl.value) {
+    resizeObserver?.disconnect()
+    resizeObserver = null
+    graphChart.dispose()
+    graphChart = null
+  }
   if (!graphChart) {
     graphChart = initChart(graphEl.value, graphChart)
     graphChart.on('click', (params: { dataType?: string; data?: unknown }) => {
@@ -466,6 +472,9 @@ function renderGraph() {
         toast.info(`已打开星图节点：${node.name || ''}`)
       }
     })
+    resizeObserver?.disconnect()
+    resizeObserver = new ResizeObserver(() => graphChart?.resize())
+    resizeObserver.observe(graphEl.value)
   }
   const catOrder = GRAPH_CATEGORIES
   const catIndex = new Map(catOrder.map((c, i) => [c.key, i]))
@@ -659,19 +668,21 @@ async function copyDataviewSnippet() {
 watch(
   () => subjectStore.activeSubject,
   () => {
+    if (route.name !== 'knowledge') return
     selectedPath.value = ''
     loadAll()
   }
 )
 
-watch(() => route.query.file, applyRouteFile)
+watch(
+  () => route.query.file,
+  () => {
+    if (route.name === 'knowledge') applyRouteFile()
+  }
+)
 
 onMounted(async () => {
   await loadAll()
-  if (graphEl.value) {
-    resizeObserver = new ResizeObserver(() => graphChart?.resize())
-    resizeObserver.observe(graphEl.value)
-  }
 })
 
 onBeforeUnmount(() => {

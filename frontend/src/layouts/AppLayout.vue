@@ -48,7 +48,19 @@ function onCanvasScroll() {
   }, 160)
 }
 
+function handleGlobalShortcut(e: KeyboardEvent) {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault()
+    cmdOpen.value = !cmdOpen.value
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', handleGlobalShortcut)
+})
+
 onBeforeUnmount(() => {
+  window.removeEventListener('keydown', handleGlobalShortcut)
   if (scrollIdleTimer) window.clearTimeout(scrollIdleTimer)
 })
 
@@ -346,7 +358,7 @@ watch(() => auth.demoMode, syncSubjects)
           <KeepAlive :max="5" exclude="TaskDetailView">
             <component
               :is="Component"
-              :key="`${route.path}-${auth.demoMode ? 'demo' : 'live'}-${subjectStore.activeSubject}`"
+              :key="`${route.path}-${auth.demoMode ? 'demo' : 'live'}`"
             />
           </KeepAlive>
         </router-view>

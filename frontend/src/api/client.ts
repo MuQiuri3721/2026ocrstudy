@@ -926,7 +926,7 @@ export const api = {
       writeDemoSocraticHistory(questionId, [])
       return
     }
-    await http.delete(`/questions/${questionId}/socratic/history`)
+    unwrap(await http.delete<ApiResponse<unknown>>(`/questions/${questionId}/socratic/history`))
   },
 
   async requestSocraticHint(

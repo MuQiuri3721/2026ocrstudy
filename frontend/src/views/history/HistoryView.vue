@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessageBox } from 'element-plus'
 import { toast } from 'vue-sonner'
@@ -47,10 +47,14 @@ function rowTags(t: ParseTaskItem): MetadataTagItem[] {
   return list
 }
 
+let retryTimer: number | null = null
+
 async function loadTasks() {
   loading.value = true
   try {
     tasks.value = await api.listTasks(undefined, subjectStore.activeSubject)
+  } catch (err) {
+    toast.error(err instanceof Error ? err.message : '加载历史试卷失败')
   } finally {
     loading.value = false
   }
@@ -60,7 +64,8 @@ async function handleRetry(t: ParseTaskItem) {
   try {
     await api.retryTask(t.id)
     toast.success(`任务 ${t.taskNo} 已触发重试（PARTIAL 跳过 OCR 仅重跑生成）`)
-    window.setTimeout(loadTasks, 1900)
+    if (retryTimer) window.clearTimeout(retryTimer)
+    retryTimer = window.setTimeout(() => void loadTasks(), 1900)
     await loadTasks()
   } catch (err) {
     toast.error(err instanceof Error ? err.message : '重试失败')
@@ -92,7 +97,37 @@ async function handleDelete(t: ParseTaskItem) {
   }
 }
 
-onMounted(loadTasks)
+let historyActive = true
+
+watch(() => subjectStore.activeSubject, () => {
+  if (historyActive) void loadTasks()
+})
+
+onMounted(() => {
+  historyActive = true
+  void loadTasks()
+})
+
+onActivated(() => {
+  historyActive = true
+  void loadTasks()
+})
+
+onDeactivated(() => {
+  historyActive = false
+  if (retryTimer) {
+    window.clearTimeout(retryTimer)
+    retryTimer = null
+  }
+})
+
+onBeforeUnmount(() => {
+  historyActive = false
+  if (retryTimer) {
+    window.clearTimeout(retryTimer)
+    retryTimer = null
+  }
+})
 </script>
 
 <template>

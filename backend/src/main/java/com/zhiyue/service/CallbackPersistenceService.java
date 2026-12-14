@@ -101,6 +101,8 @@ public class CallbackPersistenceService {
             List<Long> existing = jdbcTemplate.queryForList(
                     "SELECT id FROM question WHERE user_id=? AND task_id=? AND qid=?",
                     Long.class, userId, taskId, qid);
+            boolean needUpdate = !existing.isEmpty();
+            boolean raced = false;
             if (existing.isEmpty()) {
                 try {
                     jdbcTemplate.update("""
@@ -111,14 +113,22 @@ public class CallbackPersistenceService {
                             """, userId, taskId, pageId, qid, bbox, bboxCoord, stem, stem, answer, answer,
                             markType, doubleOrNull(question, "score"), doubleOrNull(question, "fullScore"),
                             doubleOrNull(question, "difficulty"), doubleOrNull(question, "ocrConfidence"));
-                } catch (org.springframework.dao.DuplicateKeyException raced) {
-                    // 并发回调：另一条线程先插入了同一 (task_id, qid)，走后面的更新分支
+                } catch (org.springframework.dao.DuplicateKeyException dup) {
+                    // 并发回调：另一条线程先插入了同一 (task_id, qid)，用当前读穿透 REPEATABLE READ 快照并走更新
+                    raced = true;
+                    needUpdate = true;
                     log.debug("question already inserted concurrently task={} qid={}", taskId, qid);
                 }
                 existing = jdbcTemplate.queryForList(
-                        "SELECT id FROM question WHERE user_id=? AND task_id=? AND qid=?",
+                        raced
+                                ? "SELECT id FROM question WHERE user_id=? AND task_id=? AND qid=? FOR UPDATE"
+                                : "SELECT id FROM question WHERE user_id=? AND task_id=? AND qid=?",
                         Long.class, userId, taskId, qid);
-            } else {
+            }
+            if (existing.isEmpty()) {
+                continue;
+            }
+            if (needUpdate) {
                 jdbcTemplate.update("""
                         UPDATE question SET page_id=?, bbox=?, bbox_coord=?, stem=?, answer_text=?, mark_type=?,
                                             score=?, full_score=?, difficulty=?, ocr_confidence=?
@@ -137,6 +147,7 @@ public class CallbackPersistenceService {
             String qid = String.valueOf(row.get("qid"));
             if (!questionIds.containsKey(qid)) {
                 long questionId = ((Number) row.get("id")).longValue();
+                jdbcTemplate.update("DELETE FROM socratic_message WHERE user_id=? AND question_id=?", userId, questionId);
                 jdbcTemplate.update("DELETE FROM review_item WHERE user_id=? AND question_id=?", userId, questionId);
                 jdbcTemplate.update("DELETE FROM question_analysis WHERE user_id=? AND question_id=?", userId, questionId);
                 jdbcTemplate.update("DELETE FROM question_kp WHERE user_id=? AND question_id=?", userId, questionId);

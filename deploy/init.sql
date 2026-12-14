@@ -127,6 +127,7 @@ CREATE TABLE IF NOT EXISTS question (
   is_reviewed     TINYINT DEFAULT 0,
   reviewed_at     DATETIME,
   source          VARCHAR(20),
+  UNIQUE KEY uk_question_task_qid (task_id, qid),
   INDEX idx_user_task (user_id, task_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='题目';
 

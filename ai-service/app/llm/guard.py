@@ -40,8 +40,15 @@ def semantic_support(
     """防线 B：校验每条结论与所引原文的语义支撑度。"""
     mapping: dict[str, list[str]] = {}
     for item in citations:
+        if not isinstance(item, dict):
+            continue
         claim_id = str(item.get("claim_id", ""))
-        mapping.setdefault(claim_id, []).extend(str(code) for code in item.get("chunk_codes", []))
+        raw_codes = item.get("chunk_codes", [])
+        if isinstance(raw_codes, str):
+            raw_codes = [raw_codes]
+        elif not isinstance(raw_codes, list):
+            raw_codes = []
+        mapping.setdefault(claim_id, []).extend(str(code) for code in raw_codes)
 
     minimum = 1.0
     weak: list[str] = []
@@ -73,11 +80,21 @@ def run_guard(
     embedder: Embedder,
     support_threshold: float = DEFAULT_SUPPORT_THRESHOLD,
 ) -> GuardOutcome:
+    if not isinstance(payload, dict):
+        return GuardOutcome(False, False, 0, ["模型返回非对象 JSON"], 0.0, None, "invalid_payload")
     allowed = {item.chunk_code for item in retrievals}
     raw_claims = payload.get("analysis") or []
-    claims = [Claim(str(item.get("claim_id", f"c{index}")), str(item.get("text", "")))
-              for index, item in enumerate(raw_claims)]
-    citations = payload.get("citations") or []
+    if not isinstance(raw_claims, list):
+        raw_claims = []
+    claims = [
+        Claim(str(item.get("claim_id", f"c{index}")), str(item.get("text", "")))
+        for index, item in enumerate(raw_claims)
+        if isinstance(item, dict) and str(item.get("text", "")).strip()
+    ]
+    if not claims:
+        return GuardOutcome(False, False, 0, ["模型未输出有效归因结论"], 0.0, payload, "empty_analysis")
+    raw_citations = payload.get("citations") or []
+    citations = [item for item in raw_citations if isinstance(item, dict)] if isinstance(raw_citations, list) else []
 
     errors = validate_citations(claims, citations, allowed)
     if errors:
@@ -119,7 +136,12 @@ def analyze_with_guard(
             last = GuardOutcome(False, False, attempt, [f"模型输出解析或调用失败: {exc}"], 0.0, None, "llm_error")
             errors = ["请严格输出完整合法的精简 JSON（禁止截断，反斜杠须双写）"]
             continue
-        outcome = run_guard(payload, retrievals, embedder, support_threshold)
+        try:
+            outcome = run_guard(payload, retrievals, embedder, support_threshold)
+        except Exception as exc:
+            last = GuardOutcome(False, False, attempt, [f"双防线校验异常: {exc}"], 0.0, None, "guard_error")
+            errors = ["请严格按指定 JSON 结构输出 analysis 与 citations 数组"]
+            continue
         outcome.attempts = attempt
         if outcome.passed:
             return outcome

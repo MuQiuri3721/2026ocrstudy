@@ -103,6 +103,8 @@ async function loadQueue() {
   try {
     queue.value = await api.getTodayReviews(subjectStore.activeSubject)
     showAnswer.value = false
+  } catch (err) {
+    toast.error(err instanceof Error ? err.message : '加载今日复习队列失败')
   } finally {
     loading.value = false
   }
@@ -173,6 +175,7 @@ onMounted(() => {
 
 onActivated(() => {
   window.addEventListener('keydown', handleKeyNav)
+  void loadQueue()
 })
 
 onDeactivated(() => {

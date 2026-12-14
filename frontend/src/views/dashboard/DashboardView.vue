@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, nextTick, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
+import { toast } from 'vue-sonner'
 import echarts, { type EChartsType } from '@/utils/echarts'
 import { ArrowRight, Clock3, FileText, FileUp, GitBranch } from 'lucide-vue-next'
 import { api } from '@/api/client'
@@ -525,6 +526,8 @@ async function loadDashboard() {
         if (subjectStore.activeSubject === sub) profile.value = prof
       })
       .catch(() => null)
+  } catch (err) {
+    toast.error(err instanceof Error ? err.message : '加载学情看板失败')
   } finally {
     loading.value = false
     await nextTick()
@@ -532,21 +535,47 @@ async function loadDashboard() {
   }
 }
 
-watch(() => subjectStore.activeSubject, loadDashboard)
-watch(trendViewMode, () => nextTick(() => renderCharts()))
+let viewActive = true
+let dirtyOnActivate = false
+
 watch(() => subjectStore.activeSubject, () => {
   whatIf.value = null
   whatIfCode.value = ''
+  if (!viewActive) {
+    dirtyOnActivate = true
+    return
+  }
+  void loadDashboard()
+  void loadPrediction()
+})
+watch(trendViewMode, () => nextTick(() => renderCharts()))
+
+onMounted(async () => {
+  viewActive = true
+  window.addEventListener('resize', handleResize)
+  await loadDashboard()
   void loadPrediction()
 })
 
-onMounted(async () => {
-  await loadDashboard()
-  void loadPrediction()
+onActivated(() => {
+  viewActive = true
   window.addEventListener('resize', handleResize)
+  if (dirtyOnActivate) {
+    dirtyOnActivate = false
+    void loadDashboard()
+    void loadPrediction()
+  } else {
+    void loadDashboard()
+  }
+})
+
+onDeactivated(() => {
+  viewActive = false
+  window.removeEventListener('resize', handleResize)
 })
 
 onBeforeUnmount(() => {
+  viewActive = false
   window.removeEventListener('resize', handleResize)
   barChart?.dispose()
   pieChart?.dispose()

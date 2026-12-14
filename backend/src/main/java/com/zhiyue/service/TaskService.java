@@ -126,7 +126,18 @@ public class TaskService {
                 throw ex;
             }
 
-            transition(task, TaskStatusMachine.QUEUED, TaskStatusMachine.QUEUED, 0, false);
+            // 仅当任务仍在 CREATED 时才推进到 QUEUED，避免覆盖快速回调已写入的 PARSING/SUCCEEDED
+            LambdaUpdateWrapper<ParseTask> toQueued = new LambdaUpdateWrapper<ParseTask>()
+                    .eq(ParseTask::getId, task.getId())
+                    .eq(ParseTask::getStatus, TaskStatusMachine.CREATED)
+                    .set(ParseTask::getStatus, TaskStatusMachine.QUEUED)
+                    .set(ParseTask::getStage, TaskStatusMachine.QUEUED)
+                    .set(ParseTask::getProgress, 0);
+            if (taskMapper.update(null, toQueued) > 0) {
+                task.setStatus(TaskStatusMachine.QUEUED);
+                task.setStage(TaskStatusMachine.QUEUED);
+                task.setProgress(0);
+            }
             return toResponse(task);
         }
     }
@@ -244,10 +255,10 @@ public class TaskService {
         }
         TaskStatusMachine.assertTransit(status, TaskStatusMachine.QUEUED);
 
+        FileRecord file = storageService.requireOwned(task.getFileId());
         int retryCount = task.getRetryCount() == null ? 0 : task.getRetryCount();
         applyStatus(task, TaskStatusMachine.QUEUED, TaskStatusMachine.QUEUED, 0, retryCount + 1, true);
 
-        FileRecord file = storageService.requireOwned(task.getFileId());
         try {
             dispatch(task, file, mode);
         } catch (BizException ex) {
@@ -265,12 +276,12 @@ public class TaskService {
         }
         TaskStatusMachine.assertTransit(status, TaskStatusMachine.RETRIEVING);
 
+        FileRecord file = storageService.requireOwned(task.getFileId());
         int retryCount = task.getRetryCount() == null ? 0 : task.getRetryCount();
         int previousProgress = task.getProgress() == null ? 0 : task.getProgress();
         applyStatus(task, TaskStatusMachine.RETRIEVING, TaskStatusMachine.RETRIEVING, 50,
                 retryCount + 1, true);
 
-        FileRecord file = storageService.requireOwned(task.getFileId());
         try {
             dispatch(task, file, "agent_only");
         } catch (BizException ex) {
@@ -295,6 +306,8 @@ public class TaskService {
         long userId = task.getUserId() == null ? 0L : task.getUserId();
         long taskId = task.getId();
         // 级联清理：题目及其子表、页面、分析结果、掌握度快照都指向任务，不删会变成孤儿数据并被统计进去
+        jdbcTemplate.update("DELETE FROM socratic_message WHERE user_id=? AND question_id IN "
+                + "(SELECT id FROM question WHERE user_id=? AND task_id=?)", userId, userId, taskId);
         jdbcTemplate.update("DELETE FROM review_item WHERE user_id=? AND question_id IN "
                 + "(SELECT id FROM question WHERE user_id=? AND task_id=?)", userId, userId, taskId);
         jdbcTemplate.update("DELETE FROM question_analysis WHERE user_id=? AND task_id=?", userId, taskId);

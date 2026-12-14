@@ -142,10 +142,7 @@ function execute(item: PaletteAction) {
 }
 
 function handleGlobalKey(e: KeyboardEvent) {
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-    e.preventDefault()
-    emit('update:modelValue', !props.modelValue)
-  } else if (e.key === 'Escape' && props.modelValue) {
+  if (e.key === 'Escape' && props.modelValue) {
     close()
   }
 }
@@ -159,7 +156,8 @@ watch(
       inputRef.value?.focus()
       void ensureSearchIndex()
     }
-  }
+  },
+  { immediate: true }
 )
 
 onMounted(() => window.addEventListener('keydown', handleGlobalKey))

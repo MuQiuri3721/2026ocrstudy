@@ -123,7 +123,10 @@ public class InternalCallbackController {
             return ResponseEntity.ok(response);
         } catch (Exception ex) {
             log.error("callback failed", ex);
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("ok", false, "reason", ex.getMessage()));
+            Map<String, Object> err = new LinkedHashMap<>();
+            err.put("ok", false);
+            err.put("reason", ex.getMessage() != null ? ex.getMessage() : ex.getClass().getSimpleName());
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(err);
         }
     }
 }

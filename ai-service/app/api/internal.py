@@ -111,21 +111,25 @@ async def submit_task(
         logger.exception("enqueue failed: %s", task_no)
         raise HTTPException(status_code=503, detail=f"queue unavailable: {exc}") from exc
 
-    _redis().set(
-        f"task:{task_no}:status",
-        json.dumps(
-            {
-                "taskNo": task_no,
-                "status": "QUEUED",
-                "stage": "QUEUED",
-                "progress": 0,
-                "mode": mode,
-                "traceId": x_trace_id,
-            },
-            ensure_ascii=False,
-        ),
-        ex=7 * 24 * 3600,
-    )
+    # 仅在 key 不存在时写入 QUEUED，避免覆盖 Worker 极速抢跑写入的 PARSING
+    status_key = f"task:{task_no}:status"
+    r = _redis()
+    if not r.get(status_key):
+        r.set(
+            status_key,
+            json.dumps(
+                {
+                    "taskNo": task_no,
+                    "status": "QUEUED",
+                    "stage": "QUEUED",
+                    "progress": 0,
+                    "mode": mode,
+                    "traceId": x_trace_id,
+                },
+                ensure_ascii=False,
+            ),
+            ex=7 * 24 * 3600,
+        )
 
     logger.info("task accepted: %s mode=%s trace=%s", task_no, mode, x_trace_id)
     return JSONResponse(status_code=202, content={"taskNo": task_no, "status": "QUEUED", "mode": mode})

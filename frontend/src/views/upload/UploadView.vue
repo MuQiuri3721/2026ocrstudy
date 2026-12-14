@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref } from 'vue'
+import { computed, onActivated, onBeforeUnmount, onDeactivated, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
 import {
@@ -91,6 +91,7 @@ function onFileChange(e: Event) {
 }
 
 async function loadDemoSample() {
+  releasePreview()
   selectedFile.value = await buildDemoMathPaperFile(subject.value)
   pageRange.value = '1-1'
   const label = subjectStore.getSubjectName(subject.value)
@@ -102,6 +103,24 @@ function stopPolling() {
     window.clearInterval(pollTimer)
     pollTimer = null
   }
+}
+
+function startPolling() {
+  stopPolling()
+  if (!activeTask.value) return
+  if (['SUCCEEDED', 'FAILED', 'PARTIAL'].includes(activeTask.value.status)) return
+  pollTimer = window.setInterval(async () => {
+    if (!activeTask.value) return
+    try {
+      const latest = await api.getTask(activeTask.value.id)
+      activeTask.value = latest
+      if (latest.status === 'SUCCEEDED' || latest.status === 'FAILED' || latest.status === 'PARTIAL') {
+        stopPolling()
+      }
+    } catch {
+      stopPolling()
+    }
+  }, 1000)
 }
 
 async function startPipeline() {
@@ -124,26 +143,21 @@ async function startPipeline() {
     activeTask.value = task
     submitGlowOpen.value = true
     toast.success(`任务 ${task.taskNo} 已入队，实时轮询 8 态管线进度`)
-
-    // 2 秒轮询任务 8 态状态机
-    pollTimer = window.setInterval(async () => {
-      if (!activeTask.value) return
-      try {
-        const latest = await api.getTask(activeTask.value.id)
-        activeTask.value = latest
-        if (latest.status === 'SUCCEEDED' || latest.status === 'FAILED' || latest.status === 'PARTIAL') {
-          stopPolling()
-        }
-      } catch {
-        stopPolling()
-      }
-    }, 1000)
+    startPolling()
   } catch (err) {
     toast.error(err instanceof Error ? err.message : '任务提交失败')
   } finally {
     uploading.value = false
   }
 }
+
+onActivated(() => {
+  startPolling()
+})
+
+onDeactivated(() => {
+  stopPolling()
+})
 
 onBeforeUnmount(() => {
   stopPolling()

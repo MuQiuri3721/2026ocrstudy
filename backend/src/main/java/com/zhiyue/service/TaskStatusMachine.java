@@ -25,7 +25,7 @@ public final class TaskStatusMachine {
             PARSING, Set.of(RETRIEVING, PARTIAL, FAILED),
             RETRIEVING, Set.of(GENERATING, PARTIAL, FAILED),
             GENERATING, Set.of(SUCCEEDED, PARTIAL, FAILED),
-            PARTIAL, Set.of(RETRIEVING, GENERATING, SUCCEEDED, FAILED),
+            PARTIAL, Set.of(QUEUED, RETRIEVING, GENERATING, SUCCEEDED, FAILED),
             SUCCEEDED, Set.of(RETRIEVING, FAILED),
             FAILED, Set.of(QUEUED)
     );

@@ -426,16 +426,17 @@ class OfflinePipeline:
         return [(1, self._load_image(file_path))]
 
     def _save_processed_copy(self, file_path: str, page_no: int, processed: np.ndarray) -> str | None:
-        """为 data_dir 下的真实上传文件保存矫正脱敏副本（绝不覆写原文件，也不污染仓内样本）。"""
+        """为 data_dir 下的真实上传文件（含 PDF 渲染页）保存矫正脱敏副本，绝不覆写原文件。"""
         resolved = self._resolve_file_path(file_path)
-        if not resolved or resolved.suffix.lower() == ".pdf":
+        if not resolved:
             return None
         try:
             rel_parent = resolved.resolve().relative_to(self.data_dir.resolve())
         except ValueError:
             return None
         try:
-            suffix = f"_p{page_no}_processed.png" if page_no > 1 else "_processed.png"
+            is_pdf = resolved.suffix.lower() == ".pdf"
+            suffix = f"_p{page_no}_processed.png" if (page_no > 1 or is_pdf) else "_processed.png"
             out_path = resolved.with_name(f"{resolved.stem}{suffix}")
             ok, encoded = cv2.imencode(".png", processed)
             if not ok:

@@ -8,7 +8,10 @@ import MathText from '@/components/MathText.vue'
 
 const route = useRoute()
 const router = useRouter()
-const taskId = computed(() => Number(route.params.taskId || 101))
+const taskId = computed(() => {
+  const n = Number(route.params.taskId)
+  return Number.isFinite(n) && n > 0 ? n : 101
+})
 
 const loading = ref(true)
 const loadError = ref('')
@@ -53,7 +56,10 @@ onMounted(async () => {
 
     const codes = new Set<string>()
     an.questionAnalyses.forEach((qa) => qa.claims.forEach((c) => c.chunkCodes.forEach((code) => codes.add(code))))
-    referencedChunks.value = await Promise.all(Array.from(codes).map((c) => api.getChunkDetail(c)))
+    const settled = await Promise.allSettled(Array.from(codes).map((c) => api.getChunkDetail(c)))
+    referencedChunks.value = settled
+      .filter((r): r is PromiseFulfilledResult<KnowledgeChunkDetail> => r.status === 'fulfilled')
+      .map((r) => r.value)
   } catch (err) {
     loadError.value = err instanceof Error ? err.message : '报告加载失败'
   } finally {

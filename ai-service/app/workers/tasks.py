@@ -73,8 +73,12 @@ def run_vision(self, payload: dict) -> dict:
         logger.info("vision pipeline done: %s status=%s", task_no, final)
         return {"taskNo": task_no, "status": final, "refused": result.get("refused", 0)}
     except Exception as exc:  # pragma: no cover - 运行期兜底
-        _write_status(task_no, status="FAILED", stage="FAILED", errorMsg=str(exc))
-        _notify(payload, "FAILED", "FAILED", 0, str(exc))
+        if self.request.retries >= self.max_retries:
+            _write_status(task_no, status="FAILED", stage="FAILED", errorMsg=str(exc))
+            _notify(payload, "FAILED", "FAILED", 0, str(exc))
+            raise
+        logger.warning("vision pipeline failed (attempt %d/%d), retrying: %s",
+                       self.request.retries + 1, self.max_retries, exc)
         raise self.retry(exc=exc, countdown=2 ** self.request.retries)
 
 
@@ -92,6 +96,10 @@ def run_agent(self, payload: dict) -> dict:
         logger.info("agent pipeline done: %s status=%s", task_no, final)
         return {"taskNo": task_no, "status": final, "refused": result.get("refused", 0)}
     except Exception as exc:  # pragma: no cover
-        _write_status(task_no, status="FAILED", stage="FAILED", errorMsg=str(exc))
-        _notify(payload, "FAILED", "FAILED", 0, str(exc))
+        if self.request.retries >= self.max_retries:
+            _write_status(task_no, status="FAILED", stage="FAILED", errorMsg=str(exc))
+            _notify(payload, "FAILED", "FAILED", 0, str(exc))
+            raise
+        logger.warning("agent pipeline failed (attempt %d/%d), retrying: %s",
+                       self.request.retries + 1, self.max_retries, exc)
         raise self.retry(exc=exc, countdown=2 ** self.request.retries)

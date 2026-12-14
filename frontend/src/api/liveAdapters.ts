@@ -43,7 +43,10 @@ function parseJsonSafe<T>(val: unknown, fallback: T): T {
 function normalizeBbox(raw: unknown): QuestionBbox {
   const parsed = parseJsonSafe<unknown>(raw, null)
   if (Array.isArray(parsed) && parsed.length >= 4) {
-    const nums = parsed.map(Number)
+    const nums = parsed.slice(0, 4).map(Number)
+    if (nums.some((n) => !Number.isFinite(n))) {
+      return { x: 0.12, y: 0.15, w: 0.38, h: 0.14 }
+    }
     const maxVal = Math.max(...nums)
     const scale = maxVal > 1.5 ? 1000 : 1
     const [x1, y1, x2, y2] = nums.map((n) => n / scale)
@@ -183,7 +186,7 @@ export function adaptLiveQuestion(raw: AnyRec, taskId: number, idx: number): Que
   const rawQid = String(raw.qid || idx + 1).replace(/^[Qq]\s*/, '')
   return {
     id: Number(raw.id ?? idx + 1),
-    taskId,
+    taskId: Number(raw.taskId ?? taskId),
     pageId: Number(raw.pageId ?? 1),
     pageNo: Number(raw.pageNo ?? 1),
     qid: rawQid || String(idx + 1),

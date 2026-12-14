@@ -45,15 +45,17 @@ const completedCount = computed(() => Object.values(checkedDays.value).filter(Bo
 const leverageCount = computed(() => profile.value?.leverageTargets?.length ?? 0)
 
 async function toggleDay(dayKey: string) {
-  const nextVal = !checkedDays.value[dayKey]
+  const prevVal = !!checkedDays.value[dayKey]
+  const nextVal = !prevVal
   checkedDays.value = { ...checkedDays.value, [dayKey]: nextVal }
   try {
     const res = await api.checkinStudyPlan(subjectStore.activeSubject, dayKey, nextVal)
     checkedDays.value = res.planCheckins || checkedDays.value
     streakDays.value = res.streakDays ?? completedCount.value
     toast.success(nextVal ? `${dayKey} 攻坚任务已打卡入库` : `已取消 ${dayKey} 打卡`)
-  } catch {
-    // 兼容后端旧版本降级
+  } catch (err) {
+    checkedDays.value = { ...checkedDays.value, [dayKey]: prevVal }
+    toast.error(err instanceof Error ? err.message : '打卡保存失败，已恢复原状态')
   }
 }
 

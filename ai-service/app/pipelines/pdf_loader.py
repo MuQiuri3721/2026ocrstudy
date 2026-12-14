@@ -28,11 +28,14 @@ def parse_page_range(spec: str | None, total_pages: int) -> list[int]:
         chunk = part.strip()
         if not chunk:
             continue
-        if "-" in chunk:
-            start_text, end_text = chunk.split("-", 1)
-            start, end = int(start_text), int(end_text)
-        else:
-            start = end = int(chunk)
+        try:
+            if "-" in chunk:
+                start_text, end_text = chunk.split("-", 1)
+                start, end = int(start_text.strip()), int(end_text.strip())
+            else:
+                start = end = int(chunk)
+        except ValueError:
+            continue
         if start > end:
             start, end = end, start
         for page in range(start, end + 1):
@@ -47,18 +50,21 @@ def load_pdf(path: str | Path, dpi: int = DEFAULT_DPI, page_range: str | None = 
     from pypdf import PdfReader
 
     document = pdfium.PdfDocument(str(path))
-    reader = PdfReader(str(path))
-    total = len(document)
-    pages = parse_page_range(page_range, total)
+    try:
+        reader = PdfReader(str(path))
+        total = len(document)
+        pages = parse_page_range(page_range, total)
 
-    scale = dpi / 72.0
-    result: list[PdfPage] = []
-    for page_no in pages:
-        bitmap = document[page_no - 1].render(scale=scale)
-        image = cv2.cvtColor(np.array(bitmap.to_pil().convert("RGB")), cv2.COLOR_RGB2BGR)
-        try:
-            text = reader.pages[page_no - 1].extract_text() or ""
-        except Exception:
-            text = ""
-        result.append(PdfPage(page_no=page_no, image=image, text=text))
-    return result
+        scale = dpi / 72.0
+        result: list[PdfPage] = []
+        for page_no in pages:
+            bitmap = document[page_no - 1].render(scale=scale)
+            image = cv2.cvtColor(np.array(bitmap.to_pil().convert("RGB")), cv2.COLOR_RGB2BGR)
+            try:
+                text = reader.pages[page_no - 1].extract_text() or ""
+            except Exception:
+                text = ""
+            result.append(PdfPage(page_no=page_no, image=image, text=text))
+        return result
+    finally:
+        document.close()

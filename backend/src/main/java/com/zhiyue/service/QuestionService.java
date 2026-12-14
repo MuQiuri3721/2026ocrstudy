@@ -139,7 +139,7 @@ public class QuestionService {
         question.setReviewedAt(LocalDateTime.now());
         questionMapper.updateById(question);
 
-        if (markChanged || scoreChanged) {
+        if ((markChanged || scoreChanged) && !"none".equals(question.getMarkType())) {
             recalculateMastery(question);
         }
 

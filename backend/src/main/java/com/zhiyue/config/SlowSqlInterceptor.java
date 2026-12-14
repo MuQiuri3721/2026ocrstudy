@@ -5,17 +5,20 @@ import org.apache.ibatis.plugin.Interceptor;
 import org.apache.ibatis.plugin.Intercepts;
 import org.apache.ibatis.plugin.Invocation;
 import org.apache.ibatis.plugin.Signature;
+import org.apache.ibatis.session.ResultHandler;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.sql.Connection;
+import java.sql.Statement;
 import java.util.Properties;
 
 /**
- * 慢 SQL 日志：超过阈值（默认 300 ms）的语句打成 WARN，便于交付方定位。
+ * 慢 SQL 日志：拦截实际执行（query/update/batch），超过阈值（默认 300 ms）打成 WARN。
  */
 @Intercepts({
-        @Signature(type = StatementHandler.class, method = "prepare", args = {Connection.class, Integer.class})
+        @Signature(type = StatementHandler.class, method = "query", args = {Statement.class, ResultHandler.class}),
+        @Signature(type = StatementHandler.class, method = "update", args = {Statement.class}),
+        @Signature(type = StatementHandler.class, method = "batch", args = {Statement.class})
 })
 public class SlowSqlInterceptor implements Interceptor {
 

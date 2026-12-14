@@ -9,6 +9,7 @@ import {
   Eye,
   FileSpreadsheet,
   ListChecks,
+  MessageSquare,
   PlayCircle,
   Sparkles
 } from 'lucide-vue-next'
@@ -52,15 +53,21 @@ const progressPct = computed(() =>
 )
 
 /** FSRS 幂律记忆保留曲线：R(t) = (1 + t / (9 * S))^-1 */
-function buildRetentionPath(stability: number): string {
+function calcRetention(stability: number, day: number): number {
   const s = Math.max(0.5, stability)
+  return Math.pow(1 + day / (9 * s), -1)
+}
+
+function buildRetentionPath(stability: number): string {
   const pts: string[] = []
-  const w = 260
-  const h = 92
+  const left = 34
+  const right = 446
+  const top = 12
+  const bottom = 98
   for (let day = 0; day <= 14; day += 1) {
-    const r = Math.pow(1 + day / (9 * s), -1)
-    const x = 14 + (day / 14) * (w - 24)
-    const y = h - 10 - r * (h - 20)
+    const r = calcRetention(stability, day)
+    const x = left + (day / 14) * (right - left)
+    const y = bottom - r * (bottom - top)
     pts.push(`${day === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`)
   }
   return pts.join(' ')
@@ -69,6 +76,12 @@ function buildRetentionPath(stability: number): string {
 const currentCurvePath = computed(() => buildRetentionPath(currentItem.value?.stability ?? 1.2))
 const boostedStability = computed(() => Number(((currentItem.value?.stability ?? 1.2) * 2.35).toFixed(1)))
 const boostedCurvePath = computed(() => buildRetentionPath(boostedStability.value))
+const boostedAreaPath = computed(() => `${boostedCurvePath.value} L 446.0 98.0 L 34.0 98.0 Z`)
+const day14BasePct = computed(() => Math.round(calcRetention(currentItem.value?.stability ?? 1.2, 14) * 100))
+const day14BoostPct = computed(() => Math.round(calcRetention(boostedStability.value, 14) * 100))
+const day14GainPct = computed(() => Math.max(1, day14BoostPct.value - day14BasePct.value))
+const day14BoostY = computed(() => Number((98 - (day14BoostPct.value / 100) * 86).toFixed(1)))
+const day14BaseY = computed(() => Number((98 - (day14BasePct.value / 100) * 86).toFixed(1)))
 
 const ratingChoices: Array<{
   score: 1 | 2 | 3 | 4
@@ -308,19 +321,32 @@ onBeforeUnmount(() => {
               <span class="rail-meta num-tabular">S: {{ currentItem.stability }} → {{ boostedStability }}</span>
             </div>
             <div class="curve-body">
-              <svg class="fsrs-svg" viewBox="0 0 260 100" role="img" aria-label="FSRS 记忆保留曲线对比">
-                <line x1="14" y1="82" x2="250" y2="82" stroke="rgba(75,114,152,0.35)" stroke-width="1" />
-                <line x1="14" y1="46" x2="250" y2="46" stroke="rgba(75,114,152,0.22)" stroke-dasharray="4 4" stroke-width="1" />
-                <path :d="currentCurvePath" fill="none" stroke="#D96B76" stroke-width="1.8" stroke-dasharray="4 3" />
-                <path :d="boostedCurvePath" fill="none" stroke="#4BA3E3" stroke-width="2.4" />
-                <text x="14" y="96" fill="#7390AC" font-size="9.5">今日</text>
-                <text x="122" y="96" fill="#7390AC" font-size="9.5">7 天后</text>
-                <text x="218" y="96" fill="#7390AC" font-size="9.5">14 天后</text>
+              <svg class="fsrs-svg" viewBox="0 0 460 120" role="img" aria-label="FSRS 记忆保留曲线对比">
+                <defs>
+                  <linearGradient id="fsrsBoostFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#4BA3E3" stop-opacity="0.28" />
+                    <stop offset="100%" stop-color="#4BA3E3" stop-opacity="0.02" />
+                  </linearGradient>
+                </defs>
+                <line x1="34" y1="12" x2="446" y2="12" stroke="rgba(75,114,152,0.18)" stroke-dasharray="3 4" stroke-width="1" />
+                <line x1="34" y1="55" x2="446" y2="55" stroke="rgba(75,114,152,0.22)" stroke-dasharray="3 4" stroke-width="1" />
+                <line x1="34" y1="98" x2="446" y2="98" stroke="rgba(75,114,152,0.38)" stroke-width="1" />
+                <text x="4" y="15" fill="#6887A6" font-size="10">100%</text>
+                <text x="8" y="58" fill="#6887A6" font-size="10">50%</text>
+                <text x="14" y="101" fill="#6887A6" font-size="10">0%</text>
+                <path :d="boostedAreaPath" fill="url(#fsrsBoostFill)" />
+                <path :d="currentCurvePath" fill="none" stroke="#D96B76" stroke-width="2" stroke-dasharray="5 4" />
+                <path :d="boostedCurvePath" fill="none" stroke="#4BA3E3" stroke-width="2.6" stroke-linecap="round" />
+                <circle cx="446" :cy="day14BoostY" r="3.6" fill="#4BA3E3" />
+                <circle cx="446" :cy="day14BaseY" r="3" fill="#D96B76" />
+                <text x="34" y="114" fill="#7390AC" font-size="10">今日</text>
+                <text x="226" y="114" fill="#7390AC" font-size="10">7 天后</text>
+                <text x="404" y="114" fill="#7390AC" font-size="10">14 天后</text>
               </svg>
               <div class="curve-side">
                 <div class="curve-legend">
-                  <span><i class="dot-coral" />不复习自然衰减</span>
-                  <span><i class="dot-blue" />巩固后保持率</span>
+                  <span><i class="dot-coral" />自然衰减（14日 {{ day14BasePct }}%）</span>
+                  <span><i class="dot-blue" />巩固后（14日 {{ day14BoostPct }}%）</span>
                 </div>
                 <div class="rail-metrics num-tabular">
                   <div class="rm-cell">
@@ -343,9 +369,20 @@ onBeforeUnmount(() => {
           <section class="rail-card rail-card--actions">
             <div class="rail-head">
               <h2 class="rail-title"><Sparkles :size="14" class="ico-blue" />联动靶向强化</h2>
+              <span class="rail-meta num-tabular">+{{ day14GainPct }}% 留存</span>
+            </div>
+            <div class="target-focus-box">
+              <div class="tf-row">
+                <span class="tf-label">当前靶点</span>
+                <strong class="tf-val">{{ currentItem.kpName }}</strong>
+              </div>
+              <div class="tf-row">
+                <span class="tf-label">归因标签</span>
+                <span class="tf-tag">{{ currentItem.errorType }} · 预计 3 分钟</span>
+              </div>
             </div>
             <p class="rail-tip">
-              复习卡遇到卡点？可直接拉起同考点变式微测验，或一键生成可打印的 A4 错题巩固卷。
+              针对本考点一键发起 3 题自适应变式微测，或导出 A4 错题巩固卷离线刷题。
             </p>
             <div class="rail-btns">
               <button type="button" class="rail-action-btn is-primary" @click="quizOpen = true">
@@ -353,6 +390,9 @@ onBeforeUnmount(() => {
               </button>
               <button type="button" class="rail-action-btn" @click="sheetOpen = true">
                 <FileSpreadsheet :size="14" />生成 A4 复习卷
+              </button>
+              <button type="button" class="rail-action-btn rail-action-btn--ghost" @click="router.push('/chat')">
+                <MessageSquare :size="13" />去 AI 导师追问此考点
               </button>
             </div>
           </section>
@@ -513,7 +553,7 @@ onBeforeUnmount(() => {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 34px;
 }
 
 .main-sub-grid {
@@ -801,11 +841,62 @@ onBeforeUnmount(() => {
 
 .fsrs-svg {
   width: 100%;
-  height: 92px;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  background: rgba(13, 22, 34, 0.82);
+  border: 1px solid rgba(56, 86, 118, 0.34);
+  padding: 8px 10px 6px;
+}
+
+.target-focus-box {
+  padding: 10px 12px;
   border-radius: 9px;
   background: rgba(13, 22, 34, 0.78);
-  border: 1px solid rgba(56, 86, 118, 0.3);
-  padding: 6px;
+  border: 1px solid rgba(56, 86, 118, 0.32);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tf-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tf-label {
+  font-size: 11px;
+  color: var(--ink-subtle);
+  flex-shrink: 0;
+}
+
+.tf-val {
+  font-size: 12.5px;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tf-tag {
+  font-size: 11.5px;
+  color: #79d8c9;
+  font-weight: 600;
+}
+
+.rail-action-btn--ghost {
+  background: transparent;
+  border-style: dashed;
+  border-color: rgba(75, 163, 227, 0.32);
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+.rail-action-btn--ghost:hover {
+  border-color: rgba(75, 163, 227, 0.65);
+  color: #dff2ff;
 }
 
 .curve-legend {

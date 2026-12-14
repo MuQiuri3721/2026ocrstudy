@@ -23,7 +23,7 @@ app:
   mail:
     enabled: false
   task-guard:
-    enabled: false
+    enabled: true
 
 logging:
   level:

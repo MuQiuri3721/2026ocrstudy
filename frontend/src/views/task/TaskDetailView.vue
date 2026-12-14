@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
 import { Splitpanes, Pane } from 'splitpanes'
@@ -197,6 +197,7 @@ async function resolveFallbackTaskId(): Promise<number | null> {
 }
 
 async function loadAll() {
+  if (route.name !== 'task-detail') return
   loading.value = true
   emptyNoTasks.value = false
   try {
@@ -208,6 +209,7 @@ async function loadAll() {
         task.value = null
         return
       }
+      if (route.name !== 'task-detail') return
       await router.replace(`/task/${resolvedId}`)
       return
     }
@@ -404,13 +406,21 @@ function markBadge(mark: QuestionItem['markType']): { label: string; cls: string
   return { label: '未批改', cls: 'pill-badge--muted' }
 }
 
-watch(rawTaskParam, loadAll)
+watch(rawTaskParam, () => {
+  if (route.name === 'task-detail') void loadAll()
+})
 watch(selectedQuestionId, (qid) => {
-  if (qid) loadSocraticHistory(qid)
+  if (qid && route.name === 'task-detail') loadSocraticHistory(qid)
 })
 onMounted(() => {
   loadAll()
   window.addEventListener('keydown', handleKeyNav)
+})
+onActivated(() => {
+  window.addEventListener('keydown', handleKeyNav)
+})
+onDeactivated(() => {
+  window.removeEventListener('keydown', handleKeyNav)
 })
 onBeforeUnmount(() => {
   clearBlobUrls()

@@ -48,4 +48,12 @@ router.beforeEach((to) => {
   return true
 })
 
+// 生产环境重新构建后若旧标签页请求到已过期的懒加载 chunk，自动平滑刷新加载新包
+router.onError((err, to) => {
+  const msg = String(err?.message || err || '')
+  if (/Failed to fetch dynamically imported module|Importing a module script failed|Loading chunk/i.test(msg)) {
+    window.location.assign(to.fullPath)
+  }
+})
+
 export default router

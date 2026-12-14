@@ -343,7 +343,7 @@ watch(() => auth.demoMode, syncSubjects)
       </div>
       <div class="main-canvas-inner">
         <router-view v-slot="{ Component }">
-          <KeepAlive :max="5">
+          <KeepAlive :max="5" exclude="TaskDetailView">
             <component
               :is="Component"
               :key="`${route.path}-${auth.demoMode ? 'demo' : 'live'}-${subjectStore.activeSubject}`"

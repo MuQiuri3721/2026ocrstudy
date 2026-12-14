@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, defineAsyncComponent, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
 import {
@@ -169,6 +169,14 @@ function handleKeyNav(e: KeyboardEvent) {
 onMounted(() => {
   void loadQueue()
   window.addEventListener('keydown', handleKeyNav)
+})
+
+onActivated(() => {
+  window.addEventListener('keydown', handleKeyNav)
+})
+
+onDeactivated(() => {
+  window.removeEventListener('keydown', handleKeyNav)
 })
 
 onBeforeUnmount(() => {

@@ -22,7 +22,14 @@ const filtered = computed(() =>
   tasks.value.filter((t) => {
     const matchStatus = statusFilter.value === 'ALL' || t.status === statusFilter.value
     const q = keyword.value.trim().toLowerCase()
-    const matchKw = !q || t.fileName.toLowerCase().includes(q) || t.taskNo.toLowerCase().includes(q)
+    // 学科名一并纳入搜索：文件名多半是 png/pdf，按「物理」「数学」搜不到会显得搜索失效
+    const subjectName = (t.subjectName || subjectStore.getSubjectName(t.subject) || '').toLowerCase()
+    const matchKw =
+      !q ||
+      t.fileName.toLowerCase().includes(q) ||
+      t.taskNo.toLowerCase().includes(q) ||
+      subjectName.includes(q) ||
+      t.subject.toLowerCase().includes(q)
     return matchStatus && matchKw
   })
 )
@@ -141,7 +148,7 @@ onBeforeUnmount(() => {
         </p>
       </div>
       <div class="filters">
-        <el-input v-model="keyword" placeholder="搜索试卷名或任务号" clearable style="width: 220px" />
+        <el-input v-model="keyword" placeholder="搜索试卷名、任务号或学科" clearable style="width: 220px" />
         <el-select v-model="statusFilter" style="width: 140px">
           <el-option label="全部状态" value="ALL" />
           <el-option label="已完成" value="SUCCEEDED" />

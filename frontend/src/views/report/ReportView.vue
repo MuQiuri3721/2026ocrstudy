@@ -122,6 +122,9 @@ onMounted(async () => {
               <td>{{ w.examWeight.toFixed(2) }}</td>
               <td>{{ w.rootCauseName || '—' }}</td>
             </tr>
+            <tr v-if="!analysis.weakPoints.length">
+              <td colspan="5" class="bw-empty">本卷暂无薄弱知识点：题目尚未批改或全部答对，批改后自动回流。</td>
+            </tr>
           </tbody>
         </table>
         <p class="metrics-footnote num-tabular">
@@ -133,6 +136,9 @@ onMounted(async () => {
 
       <section class="sheet-section">
         <h2>二、错题归因、先修根因链与变式巩固</h2>
+        <p v-if="!wrongQuestions.length" class="prose bw-empty">
+          本卷没有判定为错误的题目（尚未批改或全部答对），因此不生成错因归因与变式巩固。
+        </p>
         <div v-for="q in wrongQuestions" :key="q.id" class="q-report-block">
           <h3>
             第 {{ q.qid }} 题（{{ getAnalysis(q.id)?.errorType || '待确认' }} · 得分 {{ q.score ?? 0 }} / {{ q.fullScore }}）
@@ -311,6 +317,16 @@ onMounted(async () => {
   font-weight: 700;
   background: #F5F5F5;
   white-space: nowrap;
+}
+
+.bw-table td.bw-empty {
+  color: #666666;
+  text-align: center;
+  padding: 10px;
+}
+
+.bw-empty {
+  color: #666666;
 }
 
 .metrics-footnote {

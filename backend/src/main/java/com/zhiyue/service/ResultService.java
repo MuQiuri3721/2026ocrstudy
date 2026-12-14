@@ -3,16 +3,22 @@ package com.zhiyue.service;
 import com.zhiyue.common.JsonText;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.zhiyue.common.BizException;
 import com.zhiyue.entity.AnalysisResult;
+import com.zhiyue.entity.KnowledgePoint;
 import com.zhiyue.entity.KpChunk;
+import com.zhiyue.entity.Mastery;
 import com.zhiyue.entity.ParseTask;
 import com.zhiyue.entity.Question;
 import com.zhiyue.entity.QuestionAnalysis;
 import com.zhiyue.entity.QuestionKp;
 import com.zhiyue.entity.VariantQuestion;
 import com.zhiyue.mapper.AnalysisResultMapper;
+import com.zhiyue.mapper.KnowledgePointMapper;
 import com.zhiyue.mapper.KpChunkMapper;
+import com.zhiyue.mapper.MasteryMapper;
 import com.zhiyue.mapper.ParseTaskMapper;
 import com.zhiyue.mapper.QuestionAnalysisMapper;
 import com.zhiyue.mapper.QuestionKpMapper;
@@ -22,10 +28,12 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 public class ResultService {
@@ -37,6 +45,9 @@ public class ResultService {
     private final KpChunkMapper chunkMapper;
     private final QuestionMapper questionMapper;
     private final QuestionKpMapper questionKpMapper;
+    private final KnowledgePointMapper knowledgePointMapper;
+    private final MasteryMapper masteryMapper;
+    private static final ObjectMapper JSON = new ObjectMapper();
 
     public ResultService(ParseTaskMapper taskMapper,
                          AnalysisResultMapper analysisMapper,
@@ -44,7 +55,9 @@ public class ResultService {
                          VariantQuestionMapper variantMapper,
                          KpChunkMapper chunkMapper,
                          QuestionMapper questionMapper,
-                         QuestionKpMapper questionKpMapper) {
+                         QuestionKpMapper questionKpMapper,
+                         KnowledgePointMapper knowledgePointMapper,
+                         MasteryMapper masteryMapper) {
         this.taskMapper = taskMapper;
         this.analysisMapper = analysisMapper;
         this.questionAnalysisMapper = questionAnalysisMapper;
@@ -52,6 +65,8 @@ public class ResultService {
         this.chunkMapper = chunkMapper;
         this.questionMapper = questionMapper;
         this.questionKpMapper = questionKpMapper;
+        this.knowledgePointMapper = knowledgePointMapper;
+        this.masteryMapper = masteryMapper;
     }
 
     public Map<String, Object> analysis(Long taskId) {
@@ -66,11 +81,93 @@ public class ResultService {
         result.put("taskNo", task.getTaskNo());
         result.put("status", task.getStatus());
         result.put("summary", summary == null ? null : summary.getSummary());
-        result.put("weakPoints", summary == null ? null : summary.getWeakPoints());
+        // 库里存的是 kpCode 数组，直接回传前端只能显示「核心知识点（KP）」，这里补齐名称/章节/掌握度
+        result.put("weakPoints", summary == null ? List.of() : buildWeakPoints(task, summary.getWeakPoints()));
         result.put("citationViolationRate", summary == null ? null : summary.getCitationViolationRate());
         result.put("refusalRate", summary == null ? null : summary.getRefusalRate());
         result.put("items", items);
         return result;
+    }
+
+    /** 把 weak_points 里的 kpCode 补成报告可直接渲染的薄弱点行。 */
+    private List<Map<String, Object>> buildWeakPoints(ParseTask task, String rawJson) {
+        List<String> codes = parseKpCodes(rawJson);
+        if (codes.isEmpty()) {
+            return List.of();
+        }
+        Map<String, KnowledgePoint> pointMap = knowledgePointMapper.selectList(
+                        new LambdaQueryWrapper<KnowledgePoint>().in(KnowledgePoint::getCode, codes))
+                .stream().collect(Collectors.toMap(KnowledgePoint::getCode, p -> p, (a, b) -> a));
+        Map<String, Double> masteryMap = masteryMapper.selectList(new LambdaQueryWrapper<Mastery>()
+                        .eq(Mastery::getUserId, task.getUserId())
+                        .in(Mastery::getKpCode, codes))
+                .stream().collect(Collectors.toMap(Mastery::getKpCode,
+                        m -> m.getScore() == null ? 0.5 : m.getScore().doubleValue(), (a, b) -> a));
+        Map<String, Integer> wrongMap = wrongCountByKp(task.getId());
+
+        List<Map<String, Object>> rows = new ArrayList<>();
+        for (String code : codes) {
+            KnowledgePoint point = pointMap.get(code);
+            double mastery = masteryMap.getOrDefault(code, 0.5);
+            double weight = point == null || point.getExamWeight() == null
+                    ? 1.0 : point.getExamWeight().doubleValue();
+            Map<String, Object> row = new LinkedHashMap<>();
+            row.put("kpCode", code);
+            row.put("kpName", point == null ? code : point.getName());
+            row.put("chapter", point == null || point.getChapter() == null ? "未分类" : point.getChapter());
+            row.put("mastery", round3(mastery));
+            row.put("examWeight", round3(weight));
+            row.put("priorityScore", round3(weight * (1 - mastery)));
+            row.put("wrongCount", wrongMap.getOrDefault(code, 0));
+            rows.add(row);
+        }
+        rows.sort((a, b) -> Double.compare((double) b.get("priorityScore"), (double) a.get("priorityScore")));
+        return rows;
+    }
+
+    private Map<String, Integer> wrongCountByKp(Long taskId) {
+        List<Question> wrongQuestions = questionMapper.selectList(new LambdaQueryWrapper<Question>()
+                .eq(Question::getTaskId, taskId)
+                .eq(Question::getMarkType, "wrong"));
+        if (wrongQuestions.isEmpty()) {
+            return Map.of();
+        }
+        List<Long> ids = wrongQuestions.stream().map(Question::getId).toList();
+        Map<String, Integer> counts = new HashMap<>();
+        for (QuestionKp link : questionKpMapper.selectList(new LambdaQueryWrapper<QuestionKp>()
+                .in(QuestionKp::getQuestionId, ids))) {
+            counts.merge(link.getKpCode(), 1, Integer::sum);
+        }
+        return counts;
+    }
+
+    private List<String> parseKpCodes(String rawJson) {
+        if (rawJson == null || rawJson.isBlank()) {
+            return List.of();
+        }
+        try {
+            JsonNode node = JSON.readTree(rawJson);
+            if (!node.isArray()) {
+                return List.of();
+            }
+            List<String> codes = new ArrayList<>();
+            for (JsonNode item : node) {
+                if (item.isTextual()) {
+                    codes.add(item.asText());
+                } else if (item.hasNonNull("kpCode")) {
+                    codes.add(item.get("kpCode").asText());
+                } else if (item.hasNonNull("code")) {
+                    codes.add(item.get("code").asText());
+                }
+            }
+            return codes;
+        } catch (Exception ex) {
+            return List.of();
+        }
+    }
+
+    private static double round3(double value) {
+        return Math.round(value * 1000d) / 1000d;
     }
 
     public List<VariantQuestion> variants(Long taskId) {

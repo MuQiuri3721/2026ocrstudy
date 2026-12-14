@@ -211,7 +211,8 @@ const CHART_PALETTE = {
   slate: '#7D95B2',
   grid: 'rgba(125, 149, 178, 0.14)',
   axis: '#293D54',
-  track: '#15202E'
+  /* 轨道柱用低透明度浅色：纯深色会在深底上糊成一根从顶部垂下的黑柱 */
+  track: 'rgba(125, 149, 178, 0.12)'
 }
 
 const DARK_TOOLTIP = {

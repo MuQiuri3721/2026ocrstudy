@@ -412,7 +412,8 @@ export function adaptLiveMasteryOverview(raw: AnyRec): MasteryOverview {
         ? Number(raw.totalQuestions)
         : Math.max(weakTop.length, errs.reduce((s, e) => s + Number(e.cnt ?? e.count ?? 0), 0)),
     reviewedRate: raw.reviewedRate != null ? Number(raw.reviewedRate) : 0.85,
-    dueReviewCount: raw.dueReviewCount != null ? Number(raw.dueReviewCount) : weakTop.length,
+    // 后端未返回时按 0 处理，不再拿薄弱点数量冒充待复习数（会与复习页条数矛盾）
+    dueReviewCount: raw.dueReviewCount != null ? Number(raw.dueReviewCount) : 0,
     chapterDistribution: Array.from(chapterBucket.entries())
       .slice(0, 7)
       .map(([chapter, b]) => ({

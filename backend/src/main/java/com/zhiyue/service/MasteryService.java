@@ -109,7 +109,25 @@ public class MasteryService {
                     """, userId, subject);
         }
 
-        return new MasteryOverview(distribution, weak, errorTypes);
+        return new MasteryOverview(distribution, weak, errorTypes, dueReviewCount(userId, subject));
+    }
+
+    /** 到期复习条数与 /review/today 使用同一口径（due_at <= NOW()），保证看板与复习页数字一致。 */
+    private int dueReviewCount(Long userId, String subject) {
+        Integer count;
+        if (subject == null || subject.isBlank()) {
+            count = jdbcTemplate.queryForObject(
+                    "SELECT COUNT(*) FROM review_item WHERE user_id = ? AND due_at <= NOW()",
+                    Integer.class, userId);
+        } else {
+            count = jdbcTemplate.queryForObject("""
+                    SELECT COUNT(*) FROM review_item r
+                    JOIN question q ON q.id = r.question_id
+                    JOIN parse_task t ON t.id = q.task_id
+                    WHERE r.user_id = ? AND r.due_at <= NOW() AND t.subject = ?
+                    """, Integer.class, userId, subject);
+        }
+        return count == null ? 0 : count;
     }
 
     public List<TrendPoint> trend() {

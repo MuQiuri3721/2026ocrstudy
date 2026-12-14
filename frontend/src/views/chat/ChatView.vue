@@ -388,7 +388,6 @@ onMounted(async () => {
         <div ref="scrollRef" class="chat-scroll">
           <div v-if="!hasMessages" class="chat-empty">
             <div class="empty-card">
-              <BorderBeam :duration="8" color-from="#38BDF8" color-to="#2DD4BF" :border-width="1.4" />
               <div class="empty-card-head">
                 <ThinkingOrb :size="52" :speed="0.95" />
                 <div>
@@ -461,7 +460,7 @@ onMounted(async () => {
         </div>
 
         <div class="composer">
-          <BorderBeam :duration="thinking ? 2.8 : 7.5" color-from="#38BDF8" color-to="#2DD4BF" :border-width="1.3" />
+          <BorderBeam v-if="thinking" :duration="2.8" color-from="#38BDF8" color-to="#2DD4BF" :border-width="1.3" />
           <div class="composer-top">
             <ReasoningEffortSlider :model-value="effort" @update:model-value="onEffortChange" />
             <span class="composer-subject">{{ activeLabel }}</span>
@@ -514,8 +513,7 @@ onMounted(async () => {
   padding: 10px 14px;
   border-radius: 10px;
   border: 1px solid rgba(56, 189, 248, 0.18);
-  background: rgba(14, 23, 34, 0.58);
-  backdrop-filter: blur(10px);
+  background: rgba(14, 23, 34, 0.94);
 }
 
 .chat-head__right {
@@ -552,8 +550,7 @@ onMounted(async () => {
   padding: 12px;
   border-radius: 10px;
   border: 1px solid rgba(56, 189, 248, 0.15);
-  background: rgba(14, 23, 34, 0.58);
-  backdrop-filter: blur(10px);
+  background: rgba(14, 23, 34, 0.94);
   min-height: 0;
 }
 
@@ -745,8 +742,7 @@ onMounted(async () => {
   padding: 18px 20px;
   border-radius: 10px;
   border: 1px solid rgba(56, 189, 248, 0.26);
-  background: rgba(17, 27, 40, 0.78);
-  backdrop-filter: blur(10px);
+  background: rgba(17, 27, 40, 0.96);
   box-shadow: 0 12px 32px rgba(4, 10, 20, 0.42);
 }
 
@@ -936,8 +932,7 @@ onMounted(async () => {
   padding: 12px 14px;
   border-radius: 10px;
   border: 1px solid var(--border-hairline);
-  background: rgba(18, 29, 43, 0.88);
-  backdrop-filter: blur(8px);
+  background: rgba(18, 29, 43, 0.97);
 }
 
 .composer-top {

@@ -313,7 +313,13 @@ onBeforeUnmount(() => {
         </div>
 
         <div class="pipeline-motion-bar">
-          <BorderBeam :duration="activeTask && activeTask.status !== 'SUCCEEDED' ? 3 : 8" color-from="#38BDF8" color-to="#2DD4BF" :border-width="1.2" />
+          <BorderBeam
+            v-if="activeTask && activeTask.status !== 'SUCCEEDED'"
+            :duration="3"
+            color-from="#38BDF8"
+            color-to="#2DD4BF"
+            :border-width="1.2"
+          />
           <div class="pipeline-motion-visuals">
             <ThinkingOrb :size="40" :speed="activeTask && activeTask.status !== 'SUCCEEDED' ? 1.8 : 0.75" />
             <DotGridLoader :size="32" :grid="8" />

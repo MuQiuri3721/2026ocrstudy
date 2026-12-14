@@ -19,7 +19,6 @@ import AnimatedNumber from '@/components/AnimatedNumber.vue'
 import ActivityRings, { type ActivityRingItem } from '@/components/board/ActivityRings.vue'
 import BoardBarList, { type BoardBarItem } from '@/components/board/BoardBarList.vue'
 import KpiSparkline from '@/components/board/KpiSparkline.vue'
-import BorderBeam from '@/components/motion/BorderBeam.vue'
 import CardSpotlight from '@/components/inspira/ui/card-spotlight/CardSpotlight.vue'
 import FlickeringGrid from '@/components/inspira/ui/flickering-grid/FlickeringGrid.vue'
 import DotGridLoader from '@/components/motion/DotGridLoader.vue'
@@ -623,9 +622,8 @@ onBeforeUnmount(() => {
       </div>
     </header>
 
-    <!-- 统一 4 栏指标条：保留 BorderBeam 流光与趋势微图；光标聚光用 Inspira CardSpotlight -->
+    <!-- 统一 4 栏指标条：保留趋势微图；移除常驻流光与光标聚光，避免抢主次 -->
     <section v-if="overview" class="kpi-bar num-tabular">
-      <BorderBeam :duration="8" color-from="#4BA3E3" color-to="#3DA599" :border-width="1.3" />
       <CardSpotlight
         class="kpi-item kpi-card"
         :gradient-size="220"

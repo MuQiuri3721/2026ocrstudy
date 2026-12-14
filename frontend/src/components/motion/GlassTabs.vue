@@ -144,7 +144,6 @@ onBeforeUnmount(() => {
   box-shadow:
     inset 0 1px 0 rgba(206, 236, 255, 0.35),
     0 2px 10px rgba(30, 108, 172, 0.25);
-  backdrop-filter: blur(8px) saturate(1.25);
   transition:
     transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
     width 0.34s cubic-bezier(0.22, 1, 0.36, 1),

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useRafFn } from "@vueuse/core";
 import { onBeforeUnmount, onMounted, ref } from "vue";
 
 interface Props {
@@ -31,36 +30,47 @@ const props = withDefaults(defineProps<Props>(), {
   particleDensity: 120,
 });
 
-// Vue 3.4 兼容：项目版本为 3.4.38，无 useTemplateRef（3.5+），改用普通 ref
 const containerRef = ref<HTMLDivElement | null>(null);
 const canvasRef = ref<HTMLCanvasElement | null>(null);
-const particles = ref<Particle[]>([]);
-const ctx = ref<CanvasRenderingContext2D | null>(null);
 
-// Adjust canvas size on mount and resize
+// 非响应式粒子数组，避免 60fps 每帧触发 Vue Proxy 分配与 GC 抖动
+let particles: Particle[] = [];
+let ctx: CanvasRenderingContext2D | null = null;
+let cssWidth = 0;
+let cssHeight = 0;
+let rafId: number | null = null;
+let lastFrameTime = 0;
+let isVisible = true;
+let isInView = true;
+let resizeObserver: ResizeObserver | undefined;
+let intersectionObserver: IntersectionObserver | undefined;
+
+const FRAME_INTERVAL = 1000 / 30;
+
 function resizeCanvas() {
   if (!canvasRef.value || !containerRef.value) return;
-
-  const dpr = window.devicePixelRatio || 1;
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   const rect = containerRef.value.getBoundingClientRect();
+  cssWidth = Math.max(1, rect.width);
+  cssHeight = Math.max(1, rect.height);
 
-  canvasRef.value.width = rect.width * dpr;
-  canvasRef.value.height = rect.height * dpr;
+  canvasRef.value.width = Math.round(cssWidth * dpr);
+  canvasRef.value.height = Math.round(cssHeight * dpr);
 
-  if (ctx.value) {
-    ctx.value.scale(dpr, dpr);
+  if (ctx) {
+    // 使用 setTransform 重置矩阵，避免多次 resize 叠加 scale 及双重 DPR 偏移
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 }
 
 function generateParticles(): void {
-  const newParticles: Particle[] = [];
   const count = props.particleDensity;
+  const list: Particle[] = new Array(count);
+  const baseSpeed = 0.05;
 
   for (let i = 0; i < count; i++) {
-    const baseSpeed = 0.05;
     const speedVariance = Math.random() * 0.3 + 0.7;
-
-    newParticles.push({
+    list[i] = {
       x: Math.random() * 100,
       y: Math.random() * 100,
       size: Math.random() * (props.maxSize - props.minSize) + props.minSize,
@@ -68,81 +78,90 @@ function generateParticles(): void {
       vx: (Math.random() - 0.5) * baseSpeed * speedVariance * props.speed,
       vy: ((Math.random() - 0.5) * baseSpeed - baseSpeed * 0.3) * speedVariance * props.speed,
       phase: Math.random() * Math.PI * 2,
-      phaseSpeed: 0.015,
-    });
-  }
-
-  particles.value = newParticles;
-}
-
-function updateAndDrawParticles() {
-  if (!ctx.value || !canvasRef.value) return;
-
-  const canvas = canvasRef.value;
-  ctx.value.clearRect(0, 0, canvas.width, canvas.height);
-
-  particles.value = particles.value.map((particle) => {
-    let newX = particle.x + particle.vx;
-    let newY = particle.y + particle.vy;
-
-    if (newX < -2) newX = 102;
-    if (newX > 102) newX = -2;
-    if (newY < -2) newY = 102;
-    if (newY > 102) newY = -2;
-
-    const newPhase = (particle.phase + particle.phaseSpeed) % (Math.PI * 2);
-    const opacity = 0.3 + (Math.sin(newPhase) * 0.3 + 0.3);
-
-    // Draw particle
-    ctx.value!.beginPath();
-    ctx.value!.arc(
-      (newX * canvas.width) / 100,
-      (newY * canvas.height) / 100,
-      particle.size,
-      0,
-      Math.PI * 2,
-    );
-    ctx.value!.fillStyle = `${props.particleColor}${Math.floor(opacity * 255)
-      .toString(16)
-      .padStart(2, "0")}`;
-    ctx.value!.fill();
-
-    return {
-      ...particle,
-      x: newX,
-      y: newY,
-      phase: newPhase,
-      opacity,
+      phaseSpeed: 0.03,
     };
-  });
+  }
+  particles = list;
 }
 
-const { pause, resume } = useRafFn(updateAndDrawParticles, { immediate: false });
+function tick(now: number) {
+  rafId = null;
+  if (!isVisible || !isInView || !ctx || !canvasRef.value) return;
+  rafId = requestAnimationFrame(tick);
 
-// Handle window resize
-let resizeObserver: ResizeObserver | undefined;
+  if (now - lastFrameTime < FRAME_INTERVAL) return;
+  lastFrameTime = now;
+
+  ctx.clearRect(0, 0, cssWidth, cssHeight);
+  const color = props.particleColor;
+
+  for (let i = 0; i < particles.length; i++) {
+    const p = particles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    if (p.x < -2) p.x = 102;
+    else if (p.x > 102) p.x = -2;
+    if (p.y < -2) p.y = 102;
+    else if (p.y > 102) p.y = -2;
+
+    p.phase = (p.phase + p.phaseSpeed) % (Math.PI * 2);
+    const opacity = 0.3 + (Math.sin(p.phase) * 0.3 + 0.3);
+
+    ctx.beginPath();
+    ctx.arc((p.x * cssWidth) / 100, (p.y * cssHeight) / 100, p.size, 0, Math.PI * 2);
+    ctx.fillStyle = `${color}${Math.floor(opacity * 255).toString(16).padStart(2, "0")}`;
+    ctx.fill();
+  }
+}
+
+function startLoop() {
+  if (rafId !== null || !isVisible || !isInView) return;
+  lastFrameTime = 0;
+  rafId = requestAnimationFrame(tick);
+}
+
+function stopLoop() {
+  if (rafId !== null) {
+    cancelAnimationFrame(rafId);
+    rafId = null;
+  }
+}
+
+function handleVisibilityChange() {
+  isVisible = document.visibilityState === "visible";
+  if (isVisible && isInView) startLoop();
+  else stopLoop();
+}
 
 onMounted(() => {
-  if (!canvasRef.value) return;
-
-  ctx.value = canvasRef.value.getContext("2d");
+  if (!canvasRef.value || !containerRef.value) return;
+  ctx = canvasRef.value.getContext("2d");
   resizeCanvas();
   generateParticles();
 
-  // Set up resize observer
   resizeObserver = new ResizeObserver(resizeCanvas);
-  if (containerRef.value) {
-    resizeObserver.observe(containerRef.value);
-  }
+  resizeObserver.observe(containerRef.value);
 
-  resume();
+  intersectionObserver = new IntersectionObserver(
+    ([entry]) => {
+      isInView = entry.isIntersecting;
+      if (isInView && isVisible) startLoop();
+      else stopLoop();
+    },
+    { threshold: 0 },
+  );
+  intersectionObserver.observe(containerRef.value);
+
+  document.addEventListener("visibilitychange", handleVisibilityChange);
+  isVisible = document.visibilityState === "visible";
+  startLoop();
 });
 
 onBeforeUnmount(() => {
-  pause();
-  if (resizeObserver && containerRef.value) {
-    resizeObserver.unobserve(containerRef.value);
-  }
+  stopLoop();
+  document.removeEventListener("visibilitychange", handleVisibilityChange);
+  resizeObserver?.disconnect();
+  intersectionObserver?.disconnect();
 });
 </script>
 

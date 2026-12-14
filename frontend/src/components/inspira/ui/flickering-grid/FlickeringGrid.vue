@@ -43,22 +43,22 @@ const computedColor = computed(() => {
 
 function setupCanvas(
   canvas: HTMLCanvasElement,
-  width: number,
-  height: number,
+  w: number,
+  h: number,
 ): {
   cols: number;
   rows: number;
   squares: Float32Array;
   dpr: number;
 } {
-  const dpr = window.devicePixelRatio || 1;
-  canvas.width = width * dpr;
-  canvas.height = height * dpr;
-  canvas.style.width = `${width}px`;
-  canvas.style.height = `${height}px`;
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  canvas.style.width = `${w}px`;
+  canvas.style.height = `${h}px`;
 
-  const cols = Math.floor(width / (squareSize.value + gridGap.value));
-  const rows = Math.floor(height / (squareSize.value + gridGap.value));
+  const cols = Math.floor(w / (squareSize.value + gridGap.value));
+  const rows = Math.floor(h / (squareSize.value + gridGap.value));
 
   const squares = new Float32Array(cols * rows);
   for (let i = 0; i < squares.length; i++) {
@@ -68,8 +68,9 @@ function setupCanvas(
 }
 
 function updateSquares(squares: Float32Array, deltaTime: number) {
+  const threshold = flickerChance.value * deltaTime;
   for (let i = 0; i < squares.length; i++) {
-    if (Math.random() < flickerChance.value * deltaTime) {
+    if (Math.random() < threshold) {
       squares[i] = Math.random() * maxOpacity.value;
     }
   }
@@ -77,26 +78,23 @@ function updateSquares(squares: Float32Array, deltaTime: number) {
 
 function drawGrid(
   ctx: CanvasRenderingContext2D,
-  width: number,
-  height: number,
+  w: number,
+  h: number,
   cols: number,
   rows: number,
   squares: Float32Array,
   dpr: number,
 ) {
-  ctx.clearRect(0, 0, width, height);
-  ctx.fillStyle = "transparent";
-  ctx.fillRect(0, 0, width, height);
+  ctx.clearRect(0, 0, w, h);
+  const step = (squareSize.value + gridGap.value) * dpr;
+  const size = squareSize.value * dpr;
+  const prefix = computedColor.value;
   for (let i = 0; i < cols; i++) {
+    const x = i * step;
+    const baseIdx = i * rows;
     for (let j = 0; j < rows; j++) {
-      const opacity = squares[i * rows + j];
-      ctx.fillStyle = `${computedColor.value}${opacity})`;
-      ctx.fillRect(
-        i * (squareSize.value + gridGap.value) * dpr,
-        j * (squareSize.value + gridGap.value) * dpr,
-        squareSize.value * dpr,
-        squareSize.value * dpr,
-      );
+      ctx.fillStyle = `${prefix}${squares[baseIdx + j]})`;
+      ctx.fillRect(x, j * step, size, size);
     }
   }
 }
@@ -104,35 +102,61 @@ function drawGrid(
 const gridParams = ref<ReturnType<typeof setupCanvas>>();
 
 function updateCanvasSize() {
-  const newWidth = width.value || containerRef.value!.clientWidth;
-  const newHeight = height.value || containerRef.value!.clientHeight;
+  if (!containerRef.value || !canvasRef.value) return;
+  const newWidth = width.value || containerRef.value.clientWidth;
+  const newHeight = height.value || containerRef.value.clientHeight;
+  if (newWidth <= 0 || newHeight <= 0) return;
 
   canvasSize.value = { width: newWidth, height: newHeight };
-  gridParams.value = setupCanvas(canvasRef.value!, newWidth, newHeight);
+  gridParams.value = setupCanvas(canvasRef.value, newWidth, newHeight);
 }
 
-let animationFrameId: number | undefined;
+let animationFrameId: number | null = null;
 let resizeObserver: ResizeObserver | undefined;
 let intersectionObserver: IntersectionObserver | undefined;
 let lastTime = 0;
+let isTabVisible = true;
+const FRAME_INTERVAL = 1000 / 24;
 
 function animate(time: number) {
-  if (!isInView.value) return;
+  animationFrameId = null;
+  if (!isInView.value || !isTabVisible || !gridParams.value || !context.value || !canvasRef.value) return;
+  animationFrameId = requestAnimationFrame(animate);
 
-  const deltaTime = (time - lastTime) / 1000;
+  const elapsed = time - lastTime;
+  if (lastTime !== 0 && elapsed < FRAME_INTERVAL) return;
+  const deltaTime = lastTime === 0 ? 0.04 : Math.min(0.1, elapsed / 1000);
   lastTime = time;
 
-  updateSquares(gridParams.value!.squares, deltaTime);
+  updateSquares(gridParams.value.squares, deltaTime);
   drawGrid(
-    context.value!,
-    canvasRef.value!.width,
-    canvasRef.value!.height,
-    gridParams.value!.cols,
-    gridParams.value!.rows,
-    gridParams.value!.squares,
-    gridParams.value!.dpr,
+    context.value,
+    canvasRef.value.width,
+    canvasRef.value.height,
+    gridParams.value.cols,
+    gridParams.value.rows,
+    gridParams.value.squares,
+    gridParams.value.dpr,
   );
+}
+
+function startLoop() {
+  if (animationFrameId !== null || !isInView.value || !isTabVisible) return;
+  lastTime = 0;
   animationFrameId = requestAnimationFrame(animate);
+}
+
+function stopLoop() {
+  if (animationFrameId !== null) {
+    cancelAnimationFrame(animationFrameId);
+    animationFrameId = null;
+  }
+}
+
+function handleVisibilityChange() {
+  isTabVisible = document.visibilityState === "visible";
+  if (isTabVisible && isInView.value) startLoop();
+  else stopLoop();
 }
 
 onMounted(() => {
@@ -148,19 +172,21 @@ onMounted(() => {
   intersectionObserver = new IntersectionObserver(
     ([entry]) => {
       isInView.value = entry.isIntersecting;
-      animationFrameId = requestAnimationFrame(animate);
+      if (isInView.value && isTabVisible) startLoop();
+      else stopLoop();
     },
     { threshold: 0 },
   );
 
   resizeObserver.observe(containerRef.value);
   intersectionObserver.observe(canvasRef.value);
+  document.addEventListener("visibilitychange", handleVisibilityChange);
+  isTabVisible = document.visibilityState === "visible";
 });
 
 onBeforeUnmount(() => {
-  if (animationFrameId) {
-    cancelAnimationFrame(animationFrameId);
-  }
+  stopLoop();
+  document.removeEventListener("visibilitychange", handleVisibilityChange);
   resizeObserver?.disconnect();
   intersectionObserver?.disconnect();
 });

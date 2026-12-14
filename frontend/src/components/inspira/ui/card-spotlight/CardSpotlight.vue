@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from "vue";
 import { cn } from "@inspira-ui/plugins";
-import { computed, onMounted, ref } from "vue";
+import { computed, onBeforeUnmount, ref } from "vue";
 
 const props = withDefaults(
   defineProps<{
@@ -20,32 +20,61 @@ const props = withDefaults(
   },
 );
 
-const mouseX = ref(-props.gradientSize * 10);
-const mouseY = ref(-props.gradientSize * 10);
+const spotRef = ref<HTMLDivElement | null>(null);
+const hovered = ref(false);
+let cachedRect: DOMRect | null = null;
+let pendingX = 0;
+let pendingY = 0;
+let rafId: number | null = null;
 
-function handleMouseMove(e: MouseEvent) {
-  const target = e.currentTarget as HTMLElement;
-  const rect = target.getBoundingClientRect();
-  mouseX.value = e.clientX - rect.left;
-  mouseY.value = e.clientY - rect.top;
+function flushPosition() {
+  rafId = null;
+  const el = spotRef.value;
+  if (!el) return;
+  const half = props.gradientSize;
+  el.style.transform = `translate3d(${(pendingX - half).toFixed(1)}px, ${(pendingY - half).toFixed(1)}px, 0)`;
 }
 
-function handleMouseLeave() {
-  mouseX.value = -props.gradientSize * 10;
-  mouseY.value = -props.gradientSize * 10;
+function handlePointerEnter(e: PointerEvent) {
+  cachedRect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+  hovered.value = true;
+  pendingX = e.clientX - cachedRect.left;
+  pendingY = e.clientY - cachedRect.top;
+  flushPosition();
 }
 
-onMounted(() => {
-  mouseX.value = -props.gradientSize * 10;
-  mouseY.value = -props.gradientSize * 10;
+function handlePointerMove(e: PointerEvent) {
+  if (!cachedRect) {
+    cachedRect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+  }
+  pendingX = e.clientX - cachedRect.left;
+  pendingY = e.clientY - cachedRect.top;
+  if (rafId === null) {
+    rafId = requestAnimationFrame(flushPosition);
+  }
+}
+
+function handlePointerLeave() {
+  hovered.value = false;
+  cachedRect = null;
+  if (rafId !== null) {
+    cancelAnimationFrame(rafId);
+    rafId = null;
+  }
+}
+
+onBeforeUnmount(() => {
+  if (rafId !== null) cancelAnimationFrame(rafId);
 });
 
-const backgroundStyle = computed(() => {
-  return `radial-gradient(
-    circle at ${mouseX.value}px ${mouseY.value}px,
-    ${props.gradientColor} 0%,
-    rgba(0, 0, 0, 0) 70%
-  )`;
+const spotStaticStyle = computed(() => {
+  const diameter = props.gradientSize * 2;
+  return {
+    width: `${diameter}px`,
+    height: `${diameter}px`,
+    background: `radial-gradient(circle, ${props.gradientColor} 0%, rgba(0, 0, 0, 0) 70%)`,
+    opacity: hovered.value ? props.gradientOpacity : 0,
+  };
 });
 </script>
 
@@ -57,18 +86,17 @@ const backgroundStyle = computed(() => {
         $props.class,
       )
     "
-    @mousemove="handleMouseMove"
-    @mouseleave="handleMouseLeave"
+    @pointerenter="handlePointerEnter"
+    @pointermove="handlePointerMove"
+    @pointerleave="handlePointerLeave"
   >
     <div :class="cn(`relative z-10`, props.slotClass)">
       <slot />
     </div>
     <div
-      class="pointer-events-none absolute inset-0 rounded-xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-      :style="{
-        background: backgroundStyle,
-        opacity: gradientOpacity,
-      }"
+      ref="spotRef"
+      class="pointer-events-none absolute top-0 left-0 rounded-full transition-opacity duration-300 will-change-transform"
+      :style="spotStaticStyle"
     />
   </div>
 </template>

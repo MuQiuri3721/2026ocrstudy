@@ -17,17 +17,6 @@ interface SavedMark {
   bg: string
 }
 
-const props = withDefaults(
-  defineProps<{
-    storageKey?: string
-    hint?: string
-  }>(),
-  {
-    storageKey: '',
-    hint: '划选正文可弹出 9 色荧光笔标注'
-  }
-)
-
 const swatches: HighlightSwatch[] = [
   { id: 'sky', name: '冰川蓝', bg: 'rgba(75, 163, 227, 0.34)', border: '#4ba3e3', text: '#eef7ff' },
   { id: 'teal', name: '海渊青', bg: 'rgba(61, 165, 153, 0.34)', border: '#3da599', text: '#e8fffb' },
@@ -45,6 +34,7 @@ const toolbarOpen = ref(false)
 const toolbarPos = ref({ x: 0, y: 0 })
 const savedMarks = ref<SavedMark[]>([])
 let pendingRange: Range | null = null
+let pulseTimer: number | null = null
 
 function onMouseUp() {
   const sel = window.getSelection()
@@ -114,7 +104,8 @@ function jumpToMark(id: string) {
   if (!el) return
   el.scrollIntoView({ behavior: 'smooth', block: 'center' })
   el.classList.add('notes-hl-pulse')
-  window.setTimeout(() => el.classList.remove('notes-hl-pulse'), 900)
+  if (pulseTimer) window.clearTimeout(pulseTimer)
+  pulseTimer = window.setTimeout(() => el.classList.remove('notes-hl-pulse'), 900)
 }
 
 function clearMarks() {
@@ -136,7 +127,10 @@ function onDocClick(e: MouseEvent) {
 }
 
 onMounted(() => document.addEventListener('mousedown', onDocClick))
-onBeforeUnmount(() => document.removeEventListener('mousedown', onDocClick))
+onBeforeUnmount(() => {
+  document.removeEventListener('mousedown', onDocClick)
+  if (pulseTimer) window.clearTimeout(pulseTimer)
+})
 </script>
 
 <template>

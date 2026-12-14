@@ -414,6 +414,12 @@ onBeforeUnmount(() => {
   flex-direction: column;
   align-items: flex-end;
   gap: 8px;
+  flex-shrink: 0;
+}
+
+.page-header > div:first-child {
+  flex: 1;
+  min-width: 280px;
 }
 
 .head-actions {

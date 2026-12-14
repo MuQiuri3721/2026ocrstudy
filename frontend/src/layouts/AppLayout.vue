@@ -969,8 +969,25 @@ watch(() => auth.demoMode, syncSubjects)
   }
   .nav-scroll {
     flex-direction: row;
+    align-items: center;
     overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    gap: 6px;
+    padding-bottom: 2px;
+  }
+  .nav-scroll::-webkit-scrollbar {
+    display: none;
+  }
+  .nav-group {
+    display: flex;
+    flex-direction: row;
+    flex-shrink: 0;
     gap: 4px;
+    margin: 0;
+  }
+  .nav-divider {
+    display: none;
   }
   .nav-item {
     width: auto;

@@ -22,7 +22,6 @@ withDefaults(
       :key="`${tag.label}-${idx}`"
       class="stacked-tag"
       :class="`tone-${tag.tone || 'muted'}`"
-      :style="{ '--tag-i': idx }"
     >
       {{ tag.label }}
     </span>

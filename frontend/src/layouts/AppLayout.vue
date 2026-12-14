@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
 import {
@@ -24,9 +24,10 @@ import {
 import { api } from '@/api/client'
 import { useAuthStore } from '@/stores/auth'
 import { useSubjectStore } from '@/stores/subject'
-import EvalAuditDrawer from '@/components/EvalAuditDrawer.vue'
-import SubjectCatalogDrawer from '@/components/SubjectCatalogDrawer.vue'
-import CommandPalette from '@/components/CommandPalette.vue'
+
+const EvalAuditDrawer = defineAsyncComponent(() => import('@/components/EvalAuditDrawer.vue'))
+const SubjectCatalogDrawer = defineAsyncComponent(() => import('@/components/SubjectCatalogDrawer.vue'))
+const CommandPalette = defineAsyncComponent(() => import('@/components/CommandPalette.vue'))
 
 const route = useRoute()
 const router = useRouter()
@@ -36,6 +37,20 @@ const auditOpen = ref(false)
 const catalogOpen = ref(false)
 const cmdOpen = ref(false)
 const collapsed = ref(false)
+const isScrolling = ref(false)
+let scrollIdleTimer: number | null = null
+
+function onCanvasScroll() {
+  if (!isScrolling.value) isScrolling.value = true
+  if (scrollIdleTimer) window.clearTimeout(scrollIdleTimer)
+  scrollIdleTimer = window.setTimeout(() => {
+    isScrolling.value = false
+  }, 160)
+}
+
+onBeforeUnmount(() => {
+  if (scrollIdleTimer) window.clearTimeout(scrollIdleTimer)
+})
 
 const navGroups = computed(() => [
   {
@@ -319,21 +334,29 @@ watch(() => auth.demoMode, syncSubjects)
       </div>
     </aside>
 
-    <!-- 右侧悬浮圆角主画布 -->
-    <main class="main-canvas">
+    <!-- 右侧悬浮圆角主画布（滚动瞬间暂歇装饰动画让渡合成帧，停稳后自动恢复全部动效） -->
+    <main class="main-canvas" :class="{ 'is-scrolling': isScrolling }" @scroll.passive="onCanvasScroll">
       <div class="ambient-stage no-print" :style="{ left: collapsed ? '58px' : '216px' }" aria-hidden="true">
         <span class="ambient-orb ambient-orb--a" />
         <span class="ambient-orb ambient-orb--b" />
         <span class="ambient-scan" />
       </div>
       <div class="main-canvas-inner">
-        <router-view :key="`${auth.demoMode ? 'demo' : 'live'}-${subjectStore.activeSubject}`" />
+        <router-view v-slot="{ Component }">
+          <KeepAlive :max="5">
+            <component
+              :is="Component"
+              :key="`${route.path}-${auth.demoMode ? 'demo' : 'live'}-${subjectStore.activeSubject}`"
+            />
+          </KeepAlive>
+        </router-view>
       </div>
     </main>
 
-    <EvalAuditDrawer v-model="auditOpen" />
-    <SubjectCatalogDrawer v-model="catalogOpen" />
+    <EvalAuditDrawer v-if="auditOpen" v-model="auditOpen" />
+    <SubjectCatalogDrawer v-if="catalogOpen" v-model="catalogOpen" />
     <CommandPalette
+      v-if="cmdOpen"
       v-model="cmdOpen"
       @open-audit="auditOpen = true"
       @open-catalog="catalogOpen = true"
@@ -903,6 +926,15 @@ watch(() => auth.demoMode, syncSubjects)
   opacity: 0.42;
   will-change: transform;
   animation: telemetryScan 14s linear infinite;
+}
+
+/* 滚动时让渡合成线程，保证 60fps 丝滑跟手，停滚 160ms 后自动恢复全部视觉动效 */
+.main-canvas.is-scrolling .ambient-orb,
+.main-canvas.is-scrolling .ambient-scan,
+.main-canvas.is-scrolling :deep(.ig-ambient),
+.main-canvas.is-scrolling :deep(.border-beam__rotor),
+.main-canvas.is-scrolling :deep(.page-header::after) {
+  animation-play-state: paused !important;
 }
 
 @keyframes oceanDriftA {

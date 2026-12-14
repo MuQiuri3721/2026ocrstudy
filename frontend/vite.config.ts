@@ -23,6 +23,16 @@ export default defineConfig({
       }
     }
   },
+  preview: {
+    port: 5179,
+    strictPort: true,
+    proxy: {
+      '/api': {
+        target: 'http://localhost:8080',
+        changeOrigin: true
+      }
+    }
+  },
   build: {
     target: 'es2020',
     cssCodeSplit: true,

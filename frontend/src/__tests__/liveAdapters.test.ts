@@ -29,7 +29,10 @@ describe('liveAdapters', () => {
     expect(task.fileName).toBe('江苏省高三模拟数学卷.pdf')
     expect(task.questionCount).toBe(18)
     expect(task.wrongCount).toBe(4)
-    expect(task.pages?.[0].rawImageUrl.startsWith('data:image/svg+xml')).toBe(true)
+    // demo/ 与 uploads/ 这类相对路径一律等鉴权 blob 到位再显示，绝不再回退成内置演示卷，
+    // 否则真实题框会画在另一张卷子上（历史上就是「框错了」的根因）。
+    expect(task.pages?.[0].rawImageUrl).toBe('')
+    expect(task.pages?.[0].serverRawPath).toBe('demo/paper-2.png')
     expect(task.pages?.[0].processedImageUrl).toBe('/api/files/12/preview')
   })
 

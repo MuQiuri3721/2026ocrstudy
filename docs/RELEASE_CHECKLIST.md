@@ -31,7 +31,7 @@
 | Wave 7 Anki / PDF | `StudyExportControllerTest` | 6/6 PASS：真实 SQLite `collection.anki2` 可 JDBC 查询、PDF 可 PDFBox 解析、含答案页数 ≥ 不含答案、跨用户隔离 |
 | Wave 7 成长对比 / 热力图 | `GrowthAnalyticsControllerTest` | 7/7 PASS：多卷时间排序、accuracyRate/已攻克/顽固盲点、90 天 cells、AI coach 命中与降级、跨用户隔离 |
 | Wave 7 AI 冲刺教练 | `test_growth_coach.py` | 6/6 PASS：HMAC 401、缺 exams 400、离线多情形、空历史、MockTransport、坏 JSON 降级 |
-| 最终全链路验收 | `python ai-service/scripts/final_acceptance.py` | **28/28 PASS**（2026-12-12 重跑）：28 学科配置、全量卡片回跳、知识点与先修图、Wave 6 全链路、学科对话双模式与引用闭合、Anki 77 notes/77 cards、PDF 48,033 bytes、5 份试卷成长对比、90 天热力图 23 events；报告 `docs/FINAL_ACCEPTANCE_REPORT.md` |
+| 最终全链路验收 | `python ai-service/scripts/final_acceptance.py` | **28/28 PASS**（2026-12-15 重跑）：30 学科配置、全量卡片回跳、知识点与先修图、Wave 6 全链路、学科对话双模式与引用闭合、Anki 77 notes/77 cards、PDF 48,035 bytes、5 份试卷成长对比、90 天热力图 26 events；报告 `docs/FINAL_ACCEPTANCE_REPORT.md` |
 | 前端浏览器真实登录 E2E | Vite `5173` + demo `8080` | 登录 demo/demo1234：看板显示多学科知识包；`/task/4` 点击 `[CHK-0037]` 抽屉显示知识卡原文；`/profile` 五维雷达与 Obsidian 工作室渲染正常 |
 | 代码卫生 | `python scripts/audit_hygiene.py` | 扫描 296 文件，待办标记=0，修复标记=0，硬编码密钥=0 |
 | Compose 校验 | `docker compose -f deploy/docker-compose.yml config --quiet` | 完整版与 lite 版均通过 |
@@ -43,7 +43,7 @@
 | 真实运行时回归（新增） | `start_demo.ps1 -NoBrowser` 一键栈 + 临时脚本拉起 Java demo + FastAPI inline | **一键栈 15/15 PASS**：前端/后端/AI 就绪、28 学科、可校准预测（6 项 / ECE 0.024）、What-if（gain 0.306）、404/400 统一响应、真实样卷上传、快档真实任务 SUCCEEDED（4 题）、真实 `qwen-plus` 对话带引用、精档 MinerU SUCCEEDED（4 题）；另有临时脚本 22/22 PASS（含短信图形码 OCR + 注册 + 越权 404、非法 parseMode 400）。期间发现并修复：Paddle 与 ONNX 同进程 OpenMP 冲突（入口设置 `KMP_DUPLICATE_LIB_OK=TRUE`）、`start_demo` 未传 `DATA_DIR` 导致任务成功但 0 题、校验消息重复字段名 |
 | PaddleOCR 可选适配器 | 主 venv + PP-OCRv5 mobile | paddleocr 3.8.0 / paddlepaddle 3.3.1 已装入 `ai-service/.venv`（`pip check` 无冲突，faiss/onnxruntime 正常）；样卷 P01 识别 18 blocks、平均置信度 0.985、首轮 12.9s（含建模型），双栏 P02 14 blocks / 7.1s；Windows CPU 关闭 oneDNN 后稳定；Docker 镜像未打包 Paddle，`OCR_PROVIDER=auto/paddleocr` 时自动回退 RapidOCR；真实整卷任务（快档）已跑通 4 题 / 15 变式 |
 | 精档解析 MinerU（可选） | 独立 venv + pipeline 模型 | MinerU 2.7.6（PyPI 4.x 为同名不同产品，需锁 2.x）；样卷 P01 真实解析 9 blocks、provider=mineru，首次约 100s（含模型加载），多页走 `parse_many` 单进程批量；真实任务（精档）status=SUCCEEDED、4 题；未安装或失败时精档自动回退 OCR + VLM 精读 |
-| OpenAPI 契约 | YAML 解析统计 | 58 条路径 / 63 个操作 / 33 个 Schema（补齐短信验证码、可校准预测、What-if 与 `parseMode`） |
+| OpenAPI 契约 | YAML 解析统计 | 59 条路径 / 65 个操作 / 35 个 Schema（补齐短信验证码、可校准预测、What-if、`parseMode`、手写笔记识别与入库，以及 `pageWidth/pageHeight`、`weakPoints` 与 `dueReviewCount` 字段） |
 | 许可证归档 | `python scripts/collect_licenses.py` | 19 个组件（新增 sqlite-jdbc、ZXing Core，均 Apache-2.0），`docs/licenses/` 含 INDEX 与许可证文本 |
 
 ## 二、关键闭环实测
@@ -101,6 +101,27 @@
 5. 手写潦草字迹仍依赖人工校对，不承诺全自动识别。
 6. 上传原图按复核需求本地留存，生产交付需配置数据保留期与访问审计。
 
-## 七、封版结论
+## 七、2026-12-15 全站回归（Wave 9 · 真实账号 demo）
+
+> 环境：MySQL 8 + Redis + SpringBoot 8080 + Vite preview 5173；账号 `demo / demo1234`（陈明远 · 高三(7)班）。
+
+| 检查项 | 方式 | 实测结果 |
+|---|---|---|
+| 12 个路由页面巡检 | 真实登录后逐页加载，采集 4xx/5xx、控制台报错与横向溢出 | 网络异常 0 / 报错 0 / 横向溢出 0（/dashboard、/history、/upload、/task/1、/task/12、/review、/profile、/knowledge、/chat、/report/1、/report/12、404） |
+| 原卷页图可用性 | `GET /api/tasks/{id}/pages/1/image`（raw + processed） | 7/7 返回 200：种子卷 1000×1400、真实卷 1000×1414、PDF 卷 1240×1754 |
+| 题框与页图对齐 | `/task/1`、`/task/5`、`/task/12` 截图核对 | 种子卷 3 框、真实卷 4 框、PDF 卷 16 框均落在题干上，A4 卷不再整体下移约 40% |
+| 种子演示卷数据 | `tools/gen_demo_pages.py` | 4 张与原卷题目逐字对应的页图（raw + processed）落盘，页图接口由 404 转为 200 |
+| 报告薄弱点结构化 | `GET /api/tasks/1/analysis` | `二次函数的图象与性质 38% 权重1.30`、`函数的单调性 78% 权重1.40`，不再出现两行「核心知识点（KP）」 |
+| 报告空态 | `/report/12`（16 题全未批改） | 薄弱点表格与错因归因章节均显示说明文案，不再留空白 |
+| 待复习口径 | `/api/mastery/overview` vs `/api/review/today` | 全学科 11=11、`math_high` 7=7、`physics_high` 2=2 |
+| 历史检索 | 搜索「物理」 | 10 → 1（demo-physics.png · 高中物理 · 2 错题），空结果显示「暂无匹配的试卷解析任务」 |
+| 知识库兜底 | 空 vault / 图谱接口 500 / 节点 ≤ 4 三种情况 | 均有说明与恢复入口；拦截 500 后点「重新加载星图」恢复 17 节点 59 边 |
+| 手写笔记链路 | `/api/notes/ocr` → 人工校对 → `POST /api/notes` → 知识库「我的笔记」 | 6 篇可列表与预览，公式渲染正常（单篇 20 处公式） |
+| 交互回归 | 知识库 3 tab、任务详情 3 tab、复习四档评分、历史状态筛选、上传页演示卷载入、两个抽屉 | 全部正常，0 报错 |
+| OpenAPI 契约 | `yaml.safe_load(docs/openapi.yaml)` | 59 路径 / 65 操作，`/api/notes` 含 get+post、`/api/notes/ocr` 存在，解析通过 |
+
+## 八、封版结论
 
 后端 103 项、AI 服务 160 项，合计 **263 项本次实测全绿**；前端 32 项本机复跑全绿；物理与 408 跨进程 Inline HMAC 闭环各 **16/16 PASS**，Celery 队列闭环 14/14 PASS，真实运行时回归 22/22 PASS，全栈实时浏览器 E2E 已通过。Wave 6 的个人画像、Obsidian 双向同步、多轮苏格拉底、AI 变式真批改与自适应组卷均已纳入自动化回归，学科 AI 对话双模式、服务端会话持久化与引用闭合纳入最终验收，PaddleOCR（PP-OCRv5）与 MinerU 2.7.6 可选精档均完成真实样卷/样页冒烟，28 学科分片知识库、16 表租户隔离、零硬编码密钥与零告警卫生审计均已核验，具备整栈演示条件。
+
+2026-12-15 追加全站回归（详见第七节）：12 个页面 0 网络异常 / 0 报错、原卷页图 7/7 可用、题框按页图尺寸精确对齐、报告薄弱点结构化、看板与复习页待复习条数一致（11=11）、手写笔记「识别 → 校对 → 入库 → 知识库可见」闭环通过，**无需新增已知边界**。

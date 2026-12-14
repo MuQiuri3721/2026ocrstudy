@@ -1,5 +1,8 @@
 -- 知阅启思 演示种子数据（MySQL 8 / H2 MySQL 模式通用，需空库执行）
 -- 演示账号：demo / demo1234
+-- 注意：T-DEMO-001~004 的 doc_page 指向 demo/paper-1.png、demo/paper-2.png、demo/physics.png、demo/cs408.png，
+--       这四个文件不入库，首次部署后需执行 `python tools/gen_demo_pages.py` 生成到 backend/data/uploads/demo/，
+--       否则任务详情页的「原卷页图」接口会返回 404（题目、归因、变式等数据不受影响）。
 
 SET NAMES utf8mb4;
 

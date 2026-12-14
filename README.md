@@ -1,6 +1,6 @@
 # 知阅启思 · 全学段多学科通用课程文档智能研学平台
 
-面向初中 / 高中 / 大学纸质试卷与课程文档的智能研学系统：拍照上传 → 透视矫正与页眉 PII 脱敏 → 分级 OCR / VLM 识别 → 双栏切分与红笔批改结构化 → 多学科知识点映射与 3 层先修链回溯 → 三层防幻觉引用双校验归因 → 学情诊断看板 → FSRS 间隔复习排程 → 打印级 PDF 与 Obsidian Markdown 导出。
+面向初中 / 高中 / 大学纸质试卷与课程文档的智能研学系统：拍照上传 → 透视矫正与页眉 PII 脱敏 → 分级 OCR / VLM 识别 → 双栏切分与红笔批改结构化 → 多学科知识点映射与 3 层先修链回溯 → 三层防幻觉引用双校验归因 → 学情诊断看板 → FSRS 间隔复习排程 → 打印级 PDF 与 Obsidian Markdown 导出；并支持**手写笔记整页识别 → 逐段校对 → 一键存入双链知识库**。
 
 当前版本：`v1.0.0`（软件创新大赛完整交付版）。后端（SpringBoot 3.2）、AI 服务（FastAPI + Celery）、前端（Vue 3 + TypeScript 学术墨韵纸面工作台）、**小学 / 初中 / 高中 / 大学 28 个学科分片包（4,500 知识点 / 40,066 卡片 / 6,466 先修边，其中 12,689 道真实题解与 4,534 条课标原文来自开源课程图谱适配）**、快 / 精双档解析与 60 题评测基准均已全链路打通并通过自动化回归验收；检索层按学科 LRU ≤ 3 懒加载分片索引，K-12 全 11 科已完成内容构建，2026-12 新增模拟电子、数字电子、大学物理、程序设计 4 个大学工科包。
 
@@ -153,6 +153,10 @@ mysql --default-character-set=utf8mb4 -uroot -p < deploy/init.sql
 mysql --default-character-set=utf8mb4 -uroot -p zhiyue_qisi < deploy/seed_demo.sql
 mysql --default-character-set=utf8mb4 -uroot -p zhiyue_qisi < deploy/seed_knowledge_full.sql
 
+# 首次部署后生成 4 张演示卷页图（T-DEMO-001~004 引用的 demo/paper-*.png 不入库，
+# 缺图时任务详情页的原卷页图接口返回 404，其余题目/归因数据不受影响）
+python tools/gen_demo_pages.py
+
 # 全新克隆首次部署前置步骤：生成 28 学科向量索引
 # data/knowledge/subjects/*/index/ 下的 faiss.index 与 vectors.npy（合计约 152 MB）不入库，
 # 缺少索引时上传任务会在检索阶段报「学科分片不存在或未构建索引」
@@ -231,7 +235,7 @@ docker compose -f docker-compose.lite.yml config --quiet
 - **防幻觉消融实验**：启用三层引用校验（检索阈值 + ID 闭合 + 语义支撑度校验，超限拒答）后，越界引用率由 Baseline `4.55%` 降至 `0.00%`。
 - **多学科跨进程闭环**：`physics_high` 与 `cs_408` 真实拉起 Java + Python，16/16 步 PASS；题目知识点与引用 chunk_code 全部归属对应学科分片，Markdown 导出 5,060 / 4,673 字节。
 - **安全与性能压测**：MyBatis-Plus 16 表 `user_id` 白名单隔离跨用户越权全部返回 `404`；伪装 `.exe` 改后缀 `.jpg` 文件 100% 拦截；5 线程并发创建严格幂等；并发读接口实测 `P50 11 ms` / `P95 19–24 ms`。
-- **最终全链路验收**：`scripts/final_acceptance.py` 真实拉起 Java demo + FastAPI，**28/28 项 PASS**（28 学科配置、全量卡片回跳、知识点与先修图、画像、打卡、星图、Vault 同步、批注回流、多轮苏格拉底、学科对话双模式与引用闭合、真批改、自适应组卷、完整试卷流水线、Anki `.apkg`、PDF 复习卷、多卷成长对比、90 天热力图、AI 冲刺教练），报告见 [docs/FINAL_ACCEPTANCE_REPORT.md](docs/FINAL_ACCEPTANCE_REPORT.md)；浏览器真实登录 E2E（demo 账号 + H2/8080 + Vite/5173）实测通过：多学科知识包、`/task/4` 引用抽屉回跳知识卡、`/profile` 五维画像与 Obsidian 均正常。
+- **最终全链路验收**：`scripts/final_acceptance.py` 真实拉起 Java demo + FastAPI，**28/28 项 PASS**（2026-12-15 重跑：30 学科配置、全量卡片回跳、知识点与先修图、画像、打卡、星图、Vault 同步、批注回流、多轮苏格拉底、学科对话双模式与引用闭合、真批改、自适应组卷、完整试卷流水线、Anki `.apkg` 77 notes / 77 cards、PDF 复习卷 48,035 bytes、5 份试卷成长对比、90 天热力图 26 events），报告见 [docs/FINAL_ACCEPTANCE_REPORT.md](docs/FINAL_ACCEPTANCE_REPORT.md)；浏览器真实登录 E2E（demo 账号 + H2/8080 + Vite/5173）实测通过：多学科知识包、`/task/4` 引用抽屉回跳知识卡、`/profile` 五维画像与 Obsidian 均正常。
 - **测试基线**：后端 103 项、AI 服务 160 项，合计 **263 项全绿**；覆盖率门禁 Java JaCoCo **LINE 85.21% / BRANCH 34.84%**、AI pytest-cov **85.68%** 全部达标；代码卫生审计 **296 个文件**，待办标记、修复标记、硬编码密钥均为 0。
 - **Docker 整栈（24 包时点实测）**：12/12 HTTP 验收 PASS（24 科、卡片回跳、五维画像、`qwen-plus` 学科对话、Anki/PDF/热力图/成长对比，以及 MySQL + Redis + Celery + 真实模型的完整试卷流水线，终态 PARTIAL + 4 题 4 引用，1 条拒答属三层引用校验预期）。此后 registry 已扩展至 28 包（4,500 知识点 / 40,066 卡片 / 6,466 先修边，`deploy/seed_demo.sql` 与 `seed_knowledge_full.sql` 已同步），新增 4 包索引已在宿主机重建并通过检索冒烟，Docker 全栈复验待重跑。Windows 的 `7998–8097` 被 Hyper-V 保留，`HTTP_PORT=8088` 会绑定失败，实测改用 `18089` 通过。
 - **真实公开试卷评测**：`data/samples/real/` 收入 3 份公开高考数学真题 PDF（CC BY 4.0，含署名说明），经 Docker 全栈跑通上传 → 脱敏 → OCR → 归因 → 引用落库，3 份全部 `SUCCEEDED`、每份 2 题 2 条带引用归因，耗时 27.4–45.6s，报告见 [docs/REAL_PAPER_EVAL.md](docs/REAL_PAPER_EVAL.md)。
@@ -260,19 +264,30 @@ docker compose -f docker-compose.lite.yml config --quiet
 - **移动端工作台适配**：窄屏下侧栏折叠、任务详情与上传流程重排，保留真实登录与离线演示两种入口。
 - **4 个大学工科知识包**：模拟电子技术、数字电子技术、大学物理、程序设计基础（C 语言），合计 173 知识点 / 1,112 张卡片 / 197 条先修边，索引已按 bge 512 维重建并通过检索冒烟。
 
+### 2026-12 交付增强（Wave 9：手写笔记与全站数据一致性）
+
+- **手写笔记识别通道**：`POST /api/notes/ocr` 把整页手写照片按横向分段（默认 2 段、8% 重叠、长边 1600）交给 `qwen3.5-ocr`，并对失控输出（`\quad` 泛滥、整行重复、非法转义、内容过短）自动对半重切、必要时回退 `qwen-vl-ocr`；返回 Markdown + 分段统计 + 告警，前端提供源码视图逐段校对。
+- **一键存入双链知识库**：`POST /api/notes` 把校对后的正文写入 `user_study_note`（`source=handwritten-note`），知识库「我的笔记」抽屉可直接查看并渲染公式；支持一次最多 6 张笔记的批量队列。
+- **知识库可用性兜底**：vault 为空时不再留白，给出「双链笔记由解析成功的试卷自动生成」的说明与上传/导入入口；图谱接口失败时展示可重试的失败态，并在切到星图 tab 时自动补拉。
+- **知识星图可读性**：节点 ≤ 4 时改用固定环形坐标、放大节点、常显标签，避免两个骨架节点散在 480px 画布上看起来是空白；头部同步显示节点/边数与稀疏提示。
+- **报告薄弱知识点结构化**：`GET /api/tasks/{id}/analysis` 的 `weakPoints` 由 kpCode 数组升级为带名称/章节/掌握度/考纲权重/错题数并按优先级降序的对象数组；无错题或无薄弱点时页面显示说明文案而不是空表格。
+- **待复习口径统一**：`GET /api/mastery/overview` 新增真实 `dueReviewCount`（`review_item.due_at <= NOW()`，与 `/api/review/today` 同口径），修掉看板数字与复习页条数对不上的问题。
+- **原卷页图与题框精度**：`GET /api/tasks/{id}/questions` 增补 `pageWidth/pageHeight`，前端按页图真实宽高分别归一化题框，A4 卷不再整体下移约 40%；种子演示卷页图可用 `tools/gen_demo_pages.py` 复现生成。
+- **检索与交互修正**：历史试卷搜索范围纳入学科名（搜「物理」「数学」可命中），看板柱状图轨道改为低透明度浅色，避免深色轨道在深底上糊成一根悬垂黑柱。
+
 ---
 
 ## 六、关键接口与工程约定
 
-完整 **58 条路径 / 63 个操作**（含 Wave 7 的 Anki/PDF、成长对比、热力图与 AI 冲刺教练，学科 AI 对话与会话持久化，短信双因子注册、可校准预测 / What-if 以及全部内部 HMAC 接口）契约见 [docs/openapi.yaml](docs/openapi.yaml)：
+完整 **59 条路径 / 65 个操作**（含 Wave 7 的 Anki/PDF、成长对比、热力图与 AI 冲刺教练，学科 AI 对话与会话持久化，短信双因子注册、可校准预测 / What-if、手写笔记识别与入库，以及全部内部 HMAC 接口）契约见 [docs/openapi.yaml](docs/openapi.yaml)：
 
 - **F0 学科配置**：`GET /api/subjects?stage=` 公开返回启用学科（学段、类别、知识点 / 卡片 / 先修边规模与数学公式标记）
 - **F1 认证鉴权**：`/api/auth/{captcha, code/email, register, login, me}`
 - **F2–F3 上传与 8 态任务**：`/api/files`、`/api/tasks`（含 `retry` / `reanalyze` / 逻辑删除）
-- **F5–F11 题目、人工校对与双校验归因**：`/api/tasks/{id}/{questions, analysis, variants, export/markdown}`、`/api/questions/{id}`（保留 `original_stem` / `original_answer`）、`/api/chunks/{chunkCode}`、`/api/kp/{kpCode}/prerequisites`
-- **F12–F14 学情看板与 FSRS 复习**：`/api/mastery/{overview, trend}`、`/api/review/{today, {id}/rate}`
+- **F5–F11 题目、人工校对与双校验归因**：`/api/tasks/{id}/{questions, analysis, variants, export/markdown}`、`/api/questions/{id}`（保留 `original_stem` / `original_answer`）、`/api/chunks/{chunkCode}`、`/api/kp/{kpCode}/prerequisites`；`questions` 额外返回 `pageWidth/pageHeight` 供前端按页图尺寸归一化题框，`analysis.weakPoints` 为已补全名称/章节/掌握度/权重的对象数组
+- **F12–F14 学情看板与 FSRS 复习**：`/api/mastery/{overview, trend}`、`/api/review/{today, {id}/rate}`；`overview.dueReviewCount` 与 `review/today` 条数同口径
 - **F15 画像与 7 日计划**：`GET /api/profile/overview`、`POST /api/profile/plan/checkin`
-- **F16 Obsidian 双向同步**：`/api/export/obsidian/{preview, vault, merge, graph, sync-local, import-notes}`、`GET /api/notes`
+- **F16 Obsidian 双向同步**：`/api/export/obsidian/{preview, vault, merge, graph, sync-local, import-notes}`、`GET /api/notes`、`POST /api/notes`（手写笔记入库）、`POST /api/notes/ocr`（整页手写识别）
 - **F17 多轮苏格拉底**：`POST /api/questions/{id}/socratic`、`GET/DELETE /api/questions/{id}/socratic/history`
 - **F18 学科 AI 对话**：`POST /api/chat`（`mode=socratic|direct`，无状态；历史由前端本地保存）
 - **F18 AI 变式真批改**：`POST /api/variants/{id}/practice`（`userAnswer` 真批改 / `result` 兼容模式）

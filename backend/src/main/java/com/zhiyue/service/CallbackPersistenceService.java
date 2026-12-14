@@ -14,6 +14,9 @@ import java.util.Map;
 
 @Service
 public class CallbackPersistenceService {
+    private static final org.slf4j.Logger log =
+            org.slf4j.LoggerFactory.getLogger(CallbackPersistenceService.class);
+
 
     private final JdbcTemplate jdbcTemplate;
 
@@ -99,14 +102,19 @@ public class CallbackPersistenceService {
                     "SELECT id FROM question WHERE user_id=? AND task_id=? AND qid=?",
                     Long.class, userId, taskId, qid);
             if (existing.isEmpty()) {
-                jdbcTemplate.update("""
-                        INSERT INTO question (user_id, task_id, page_id, qid, bbox, bbox_coord, stem, original_stem,
-                                              answer_text, original_answer, mark_type, score, full_score, difficulty,
-                                              ocr_confidence, needs_review, is_reviewed, source)
-                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0, 'ai')
-                        """, userId, taskId, pageId, qid, bbox, bboxCoord, stem, stem, answer, answer,
-                        markType, doubleOrNull(question, "score"), doubleOrNull(question, "fullScore"),
-                        doubleOrNull(question, "difficulty"), doubleOrNull(question, "ocrConfidence"));
+                try {
+                    jdbcTemplate.update("""
+                            INSERT INTO question (user_id, task_id, page_id, qid, bbox, bbox_coord, stem, original_stem,
+                                                  answer_text, original_answer, mark_type, score, full_score, difficulty,
+                                                  ocr_confidence, needs_review, is_reviewed, source)
+                            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0, 'ai')
+                            """, userId, taskId, pageId, qid, bbox, bboxCoord, stem, stem, answer, answer,
+                            markType, doubleOrNull(question, "score"), doubleOrNull(question, "fullScore"),
+                            doubleOrNull(question, "difficulty"), doubleOrNull(question, "ocrConfidence"));
+                } catch (org.springframework.dao.DuplicateKeyException raced) {
+                    // 并发回调：另一条线程先插入了同一 (task_id, qid)，走后面的更新分支
+                    log.debug("question already inserted concurrently task={} qid={}", taskId, qid);
+                }
                 existing = jdbcTemplate.queryForList(
                         "SELECT id FROM question WHERE user_id=? AND task_id=? AND qid=?",
                         Long.class, userId, taskId, qid);

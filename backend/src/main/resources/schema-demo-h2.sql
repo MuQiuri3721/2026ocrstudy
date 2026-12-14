@@ -309,3 +309,8 @@ CREATE INDEX IF NOT EXISTS idx_review_item_due ON review_item (user_id, due_at);
 CREATE INDEX IF NOT EXISTS idx_file_record_user ON file_record (user_id, id);
 CREATE INDEX IF NOT EXISTS idx_socratic_question ON socratic_message (question_id, id);
 CREATE INDEX IF NOT EXISTS idx_analysis_result_task ON analysis_result (task_id);
+
+-- 幂等键：题目、归因、题目-知识点
+CREATE UNIQUE INDEX IF NOT EXISTS uk_question_task_qid ON question (task_id, qid);
+CREATE UNIQUE INDEX IF NOT EXISTS uk_analysis_question ON question_analysis (question_id);
+CREATE UNIQUE INDEX IF NOT EXISTS uk_question_kp ON question_kp (user_id, question_id, kp_code);

@@ -229,3 +229,18 @@
 2. 三条硬规则：每页**只有一个** 72–120px 视觉锚；全页最多**一张**卡（其余用通栏细线 + 留白）；朱红只承载「问题 / 待办」，不做装饰。
 3. 深色专属元素（星空、撞色、转盘）不搬到浅色页；浅色页用纸质印刷语言：发丝线、图注、边注、编号。
 4. 顺序：上传页 → 复习页 → 知识库 → 画像（上传页最能体现「进度 / 解析」的叙事）。
+
+## 14. 后端数据口径与可靠性（P0/P1）
+
+| 问题 | 修复 |
+|---|---|
+| 掌握度只在「变式题批改」被更新，试卷解析写回调不写——做卷子看板不动 | `CallbackPersistenceService.persistMasteryUpdates`：按 `markType`（wrong 0.2 / half 0.45 / correct 0.9，none 跳过）写 `mastery` 与 `mastery_snapshot`，沿用 Beta 平滑 + 指数滑动 |
+| `fullScore` 恒为 6，真卷 15 分题按 6 分算 | Python 侧从题干抽「本小题 15 分」，抽不到按 6 分兜底；得分按比例写回 |
+| 正确率把「未批改（none）」算成正确，而得分算 0 | 正确率/得分只统计有批改的题（graded），none 单列「未批改」 |
+| 五维画像是硬编码常量 | 公式与口径写入 `docs/PROFILE_METHODOLOGY.md`（含默认值与局限性） |
+| 删除任务不级联，旧题仍参与统计 | `TaskService.delete` 级联清理 question / analysis / kp / variant / review / snapshot，并清掉试卷摘要 |
+| 重跑归因后旧 qid 残留 | 回调解按 qid 对账，未出现的子表与题目一并删除 |
+| 幂等键缺失，SELECT 后 INSERT 有竞态 | `question(task_id,qid)`、`question_analysis(question_id)`、`question_kp(user_id,question_id,kp_code)` 唯一索引（H2+MySQL），插入撞键走更新分支 |
+| 失败任务直接判死 | `TaskGuard` 自动重试 3 次（间隔 2 分钟），超限写 `task_dead_letter`，H2/MySQL 通用参数化时间 |
+| 没有观测手段 | 慢 SQL 日志（>300ms WARN）+ Actuator metrics（hikaricp.* 等） |
+| 多卷对比每次 8.4 s | JVM 内缓存按用户维度，指纹未变直接命中，实测 11 ms |

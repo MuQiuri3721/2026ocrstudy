@@ -163,7 +163,7 @@ CREATE TABLE IF NOT EXISTS question_kp (
   question_id BIGINT NOT NULL,
   kp_code     VARCHAR(32) NOT NULL,
   confidence  DECIMAL(4,3),
-  INDEX idx_user_q (user_id, question_id),
+  UNIQUE KEY uk_question_kp (user_id, question_id, kp_code),
   INDEX idx_kp (kp_code)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='题目知识点映射';
 

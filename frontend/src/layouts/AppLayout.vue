@@ -973,9 +973,11 @@ watch(() => auth.demoMode, syncSubjects)
 @media (max-width: 900px) {
   .app-shell {
     flex-direction: column;
-    height: auto;
-    min-height: 100vh;
-    overflow: visible;
+    /* 窄屏也保持"整屏高 + 画布内部滚动"，这样页内 100% 高度才成立，底部不会留一截空白 */
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
   }
   .sidebar,
   .sidebar.collapsed {
@@ -1018,11 +1020,14 @@ watch(() => auth.demoMode, syncSubjects)
     white-space: nowrap;
   }
   .main-canvas {
+    flex: 1;
+    min-height: 0;
     height: auto;
     margin: 0;
     border-radius: 0;
     border: none;
-    overflow: visible;
+    overflow-y: auto;
+    overflow-x: hidden;
   }
   .ambient-stage {
     display: none;

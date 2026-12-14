@@ -1038,9 +1038,10 @@ onMounted(async () => {
 }
 
 @media (max-width: 960px) {
+  /* 窄屏同样竖向铺满：输入区贴底，消息区自己滚动，不再留一截空白 */
   .chat-page {
-    height: auto;
-    padding: 16px 18px;
+    height: 100%;
+    padding: 12px 14px;
   }
   .chat-shell {
     grid-template-columns: 1fr;
@@ -1049,11 +1050,10 @@ onMounted(async () => {
     border-right: none;
     border-bottom: 1px solid var(--border-hairline);
     padding: 0 0 10px;
-    max-height: 180px;
+    max-height: 150px;
   }
   .chat-main {
     padding-left: 0;
-    min-height: 60vh;
   }
 }
 

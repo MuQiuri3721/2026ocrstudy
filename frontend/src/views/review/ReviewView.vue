@@ -217,9 +217,9 @@ onBeforeUnmount(() => {
       <span>{{ lastResultMsg }}</span>
     </div>
 
-    <!-- 全宽 7:4 双栏研学工作台 -->
+    <!-- 全宽 7:4 等高双栏研学工作台 -->
     <div v-if="currentItem" class="review-workspace">
-      <!-- 左侧 7 列：错题闪卡牌堆主战区 -->
+      <!-- 左侧 7 列：错题闪卡牌堆主战区 + 下方 FSRS 曲线与靶向强化双卡 -->
       <section class="review-main">
         <CardSwapDeck
           :card-key="currentItem.id"
@@ -299,12 +299,69 @@ onBeforeUnmount(() => {
             </article>
           </InteractiveGradientCard>
         </CardSwapDeck>
+
+        <!-- 左栏底部等高双卡：FSRS 记忆曲线 + 联动靶向强化（彻底消除翻面前左侧下方大面积留白） -->
+        <div class="main-sub-grid">
+          <section class="rail-card">
+            <div class="rail-head">
+              <h2 class="rail-title"><Activity :size="14" class="ico-teal" />FSRS 14日记忆保留预测</h2>
+              <span class="rail-meta num-tabular">S: {{ currentItem.stability }} → {{ boostedStability }}</span>
+            </div>
+            <div class="curve-body">
+              <svg class="fsrs-svg" viewBox="0 0 260 100" role="img" aria-label="FSRS 记忆保留曲线对比">
+                <line x1="14" y1="82" x2="250" y2="82" stroke="rgba(75,114,152,0.35)" stroke-width="1" />
+                <line x1="14" y1="46" x2="250" y2="46" stroke="rgba(75,114,152,0.22)" stroke-dasharray="4 4" stroke-width="1" />
+                <path :d="currentCurvePath" fill="none" stroke="#D96B76" stroke-width="1.8" stroke-dasharray="4 3" />
+                <path :d="boostedCurvePath" fill="none" stroke="#4BA3E3" stroke-width="2.4" />
+                <text x="14" y="96" fill="#7390AC" font-size="9.5">今日</text>
+                <text x="122" y="96" fill="#7390AC" font-size="9.5">7 天后</text>
+                <text x="218" y="96" fill="#7390AC" font-size="9.5">14 天后</text>
+              </svg>
+              <div class="curve-side">
+                <div class="curve-legend">
+                  <span><i class="dot-coral" />不复习自然衰减</span>
+                  <span><i class="dot-blue" />巩固后保持率</span>
+                </div>
+                <div class="rail-metrics num-tabular">
+                  <div class="rm-cell">
+                    <span>稳定性 S</span>
+                    <strong>{{ currentItem.stability }} 天</strong>
+                  </div>
+                  <div class="rm-cell">
+                    <span>难度 D</span>
+                    <strong>{{ currentItem.difficulty }}</strong>
+                  </div>
+                  <div class="rm-cell">
+                    <span>本轮连击</span>
+                    <strong class="c-teal">{{ streak }} 题</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="rail-card rail-card--actions">
+            <div class="rail-head">
+              <h2 class="rail-title"><Sparkles :size="14" class="ico-blue" />联动靶向强化</h2>
+            </div>
+            <p class="rail-tip">
+              复习卡遇到卡点？可直接拉起同考点变式微测验，或一键生成可打印的 A4 错题巩固卷。
+            </p>
+            <div class="rail-btns">
+              <button type="button" class="rail-action-btn is-primary" @click="quizOpen = true">
+                <PlayCircle :size="14" />发起同考点微测
+              </button>
+              <button type="button" class="rail-action-btn" @click="sheetOpen = true">
+                <FileSpreadsheet :size="14" />生成 A4 复习卷
+              </button>
+            </div>
+          </section>
+        </div>
       </section>
 
-      <!-- 右侧 4 列：待复习队列跳题 + FSRS 实时记忆保留曲线 + 特训联动 -->
+      <!-- 右侧 4 列：通高今日待复习队列（与左栏完全等高对齐） -->
       <aside class="review-rail">
-        <!-- 1. 今日待复习队列 -->
-        <section class="rail-card">
+        <section class="rail-card queue-card">
           <div class="rail-head">
             <h2 class="rail-title"><ListChecks :size="14" class="ico-blue" />今日待复习队列</h2>
             <span class="rail-count num-tabular">{{ queue.length }} 题待清</span>
@@ -318,7 +375,7 @@ onBeforeUnmount(() => {
               :class="{ 'is-active': idx === 0 }"
               @click="jumpToCard(item.id)"
             >
-              <span class="queue-idx num-tabular">0{{ idx + 1 }}</span>
+              <span class="queue-idx num-tabular">{{ String(idx + 1).padStart(2, '0') }}</span>
               <div class="queue-info">
                 <strong>{{ item.kpName }}</strong>
                 <span>{{ item.errorType }} · {{ item.qid }}</span>
@@ -326,58 +383,12 @@ onBeforeUnmount(() => {
               <span class="queue-stab num-tabular">S={{ item.stability }}</span>
             </button>
           </div>
-        </section>
-
-        <!-- 2. FSRS 14日记忆保留曲线对比 -->
-        <section class="rail-card">
-          <div class="rail-head">
-            <h2 class="rail-title"><Activity :size="14" class="ico-teal" />FSRS 14日记忆保留预测</h2>
-            <span class="rail-meta num-tabular">S: {{ currentItem.stability }} → {{ boostedStability }}</span>
-          </div>
-          <svg class="fsrs-svg" viewBox="0 0 260 100" role="img" aria-label="FSRS 记忆保留曲线对比">
-            <line x1="14" y1="82" x2="250" y2="82" stroke="rgba(75,114,152,0.35)" stroke-width="1" />
-            <line x1="14" y1="46" x2="250" y2="46" stroke="rgba(75,114,152,0.22)" stroke-dasharray="4 4" stroke-width="1" />
-            <path :d="currentCurvePath" fill="none" stroke="#D96B76" stroke-width="1.8" stroke-dasharray="4 3" />
-            <path :d="boostedCurvePath" fill="none" stroke="#4BA3E3" stroke-width="2.4" />
-            <text x="14" y="96" fill="#7390AC" font-size="9.5">今日</text>
-            <text x="122" y="96" fill="#7390AC" font-size="9.5">7 天后</text>
-            <text x="218" y="96" fill="#7390AC" font-size="9.5">14 天后</text>
-          </svg>
-          <div class="curve-legend">
-            <span><i class="dot-coral" />不复习自然衰减</span>
-            <span><i class="dot-blue" />本次巩固后保持率</span>
-          </div>
-          <div class="rail-metrics num-tabular">
-            <div class="rm-cell">
-              <span>稳定性 S</span>
-              <strong>{{ currentItem.stability }} 天</strong>
-            </div>
-            <div class="rm-cell">
-              <span>难度 D</span>
-              <strong>{{ currentItem.difficulty }}</strong>
-            </div>
-            <div class="rm-cell">
-              <span>本轮连击</span>
-              <strong class="c-teal">{{ streak }} 题</strong>
-            </div>
-          </div>
-        </section>
-
-        <!-- 3. 靶向特训联动入口 -->
-        <section class="rail-card rail-card--actions">
-          <div class="rail-head">
-            <h2 class="rail-title"><Sparkles :size="14" class="ico-blue" />联动靶向强化</h2>
-          </div>
-          <p class="rail-tip">
-            复习卡遇到卡点？可直接拉起同考点变式微测验，或一键生成可打印的 A4 错题巩固卷。
-          </p>
-          <div class="rail-btns">
-            <button type="button" class="rail-action-btn is-primary" @click="quizOpen = true">
-              <PlayCircle :size="14" />发起同考点微测
-            </button>
-            <button type="button" class="rail-action-btn" @click="sheetOpen = true">
-              <FileSpreadsheet :size="14" />生成 A4 复习卷
-            </button>
+          <div class="queue-foot num-tabular">
+            <span>已评 {{ ratedCount }} 题</span>
+            <span>·</span>
+            <span>完成 {{ completedCount }} / {{ totalToday }}</span>
+            <span>·</span>
+            <span>点击任意题立即跳转</span>
           </div>
         </section>
       </aside>
@@ -490,16 +501,38 @@ onBeforeUnmount(() => {
   font-weight: 600;
 }
 
-/* 全宽 7:4 双栏工作台 */
+/* 全宽 7:4 等高双栏工作台 */
 .review-workspace {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(300px, 4fr);
   gap: 18px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .review-main {
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.main-sub-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.95fr);
+  gap: 14px;
+  align-items: stretch;
+}
+
+.curve-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.curve-side {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .flashcard {
@@ -632,12 +665,37 @@ onBeforeUnmount(() => {
   color: var(--ink-muted);
 }
 
-/* 右侧 4 列遥测与队列侧栏 */
+/* 右侧 4 列通高队列侧栏 */
 .review-rail {
   display: flex;
   flex-direction: column;
-  gap: 14px;
   padding-top: 28px;
+}
+
+.queue-card {
+  flex: 1;
+  justify-content: flex-start;
+}
+
+.queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+  overflow-y: auto;
+  max-height: 520px;
+}
+
+.queue-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid rgba(56, 86, 118, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--ink-subtle);
+  flex-wrap: wrap;
 }
 
 .rail-card {
@@ -678,14 +736,6 @@ onBeforeUnmount(() => {
   border-radius: 99px;
   background: rgba(15, 24, 36, 0.72);
   border: 1px solid rgba(56, 86, 118, 0.35);
-}
-
-.queue-list {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  max-height: 220px;
-  overflow-y: auto;
 }
 
 .queue-row {
@@ -751,7 +801,7 @@ onBeforeUnmount(() => {
 
 .fsrs-svg {
   width: 100%;
-  height: auto;
+  height: 92px;
   border-radius: 9px;
   background: rgba(13, 22, 34, 0.78);
   border: 1px solid rgba(56, 86, 118, 0.3);
@@ -801,11 +851,13 @@ onBeforeUnmount(() => {
 .rm-cell span {
   font-size: 10.5px;
   color: var(--ink-subtle);
+  white-space: nowrap;
 }
 
 .rm-cell strong {
   font-size: 13px;
   color: var(--ink-primary);
+  white-space: nowrap;
 }
 
 .c-teal { color: #54d6bc !important; }
@@ -819,7 +871,7 @@ onBeforeUnmount(() => {
 
 .rail-btns {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1fr;
   gap: 8px;
 }
 
@@ -827,14 +879,15 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  padding: 8px 10px;
+  gap: 6px;
+  padding: 9px 12px;
   border-radius: 9px;
   border: 1px solid var(--border-hairline);
   background: rgba(15, 24, 36, 0.78);
   color: var(--ink-secondary);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
   transition: border-color 0.16s ease, color 0.16s ease, transform 0.15s ease;
 }
@@ -874,8 +927,14 @@ onBeforeUnmount(() => {
   flex-wrap: wrap;
 }
 
+.rail-card--actions {
+  justify-content: space-between;
+}
+
 @media (max-width: 1080px) {
-  .review-workspace {
+  .review-workspace,
+  .main-sub-grid,
+  .curve-body {
     grid-template-columns: 1fr;
   }
   .review-rail {

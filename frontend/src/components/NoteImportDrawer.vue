@@ -13,6 +13,8 @@ interface NoteJob {
   result?: NoteOcrResult
   error?: string
   title: string
+  /** 可编辑草稿：入库前允许人工修正识别错误（如公式上标） */
+  draft: string
 }
 
 const props = defineProps<{ modelValue: boolean }>()
@@ -30,7 +32,7 @@ const viewMode = ref<'preview' | 'source'>('preview')
 const activeJob = computed(() => jobs.value.find((job) => job.id === activeId.value) || jobs.value[0] || null)
 const activeResult = computed(() => activeJob.value?.result || null)
 const doneCount = computed(() => jobs.value.filter((job) => job.status === 'done').length)
-const canSaveActive = computed(() => Boolean(activeResult.value?.markdown))
+const canSaveActive = computed(() => Boolean(activeJob.value?.draft?.trim()))
 
 function pick() {
   inputRef.value?.click()
@@ -51,7 +53,8 @@ function accept(list: FileList | null | undefined) {
       id: `${file.name}-${file.size}-${Math.random().toString(36).slice(2, 7)}`,
       file,
       status: 'pending',
-      title: ''
+      title: '',
+      draft: ''
     })
   }
   if (!accepted.length) {
@@ -87,6 +90,7 @@ async function runOne(job: NoteJob): Promise<boolean> {
   try {
     const result = await api.recognizeNote(job.file, segments.value)
     job.result = result
+    job.draft = result.markdown
     job.title = makeTitle(result.markdown)
     job.status = result.markdown ? 'done' : 'error'
     if (!result.markdown) job.error = '没有识别到内容'
@@ -126,12 +130,13 @@ async function retryActive() {
 }
 
 async function saveOne(job: NoteJob | null) {
-  if (!job?.result?.markdown) return false
+  const markdown = job?.draft?.trim()
+  if (!markdown) return false
   try {
     await api.saveNote({
-      fileId: job.result.fileId || undefined,
-      title: job.title || makeTitle(job.result.markdown),
-      markdown: job.result.markdown
+      fileId: job?.result?.fileId || undefined,
+      title: job?.title || makeTitle(markdown),
+      markdown
     })
     return true
   } catch (err) {
@@ -155,7 +160,7 @@ async function saveActive() {
 
 async function saveAll() {
   if (saving.value) return
-  const targets = jobs.value.filter((job) => job.result?.markdown)
+  const targets = jobs.value.filter((job) => job.draft?.trim())
   if (!targets.length) return
   saving.value = true
   let saved = 0
@@ -171,9 +176,10 @@ async function saveAll() {
 }
 
 async function copy() {
-  if (!activeResult.value?.markdown) return
+  const markdown = activeJob.value?.draft?.trim()
+  if (!markdown) return
   try {
-    await navigator.clipboard.writeText(activeResult.value.markdown)
+    await navigator.clipboard.writeText(markdown)
     toast.success('已复制 Markdown')
   } catch {
     toast.error('复制失败，请手动选择')
@@ -295,12 +301,13 @@ watch(
 
           <div class="nd-view">
             <button type="button" :class="{ active: viewMode === 'preview' }" @click="viewMode = 'preview'">渲染预览</button>
-            <button type="button" :class="{ active: viewMode === 'source' }" @click="viewMode = 'source'">LaTeX 源码</button>
+            <button type="button" :class="{ active: viewMode === 'source' }" @click="viewMode = 'source'">源码（可编辑）</button>
+            <span class="nd-view__hint">识别有误可直接改，保存的是改后的内容</span>
           </div>
 
           <div class="nd-body">
-            <NoteMarkdownPreview v-if="viewMode === 'preview'" :markdown="activeResult.markdown" />
-            <pre v-else class="nd-md">{{ activeResult.markdown }}</pre>
+            <NoteMarkdownPreview v-if="viewMode === 'preview'" :markdown="activeJob.draft" />
+            <textarea v-else v-model="activeJob.draft" class="nd-editor" spellcheck="false" />
           </div>
 
           <div class="nd-actions">
@@ -569,6 +576,27 @@ watch(
   line-height: 1.75;
   white-space: pre-wrap;
   word-break: break-word;
+}
+
+.nd-view__hint {
+  margin-left: auto;
+  font-size: 10.5px;
+  color: var(--ink-subtle);
+}
+
+.nd-editor {
+  width: 100%;
+  min-height: 280px;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.75;
+  resize: vertical;
+  outline: none;
 }
 
 .nd-actions {

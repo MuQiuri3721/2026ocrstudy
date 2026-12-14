@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup lang="ts">
 import { ref, watch } from 'vue'
 import { toast } from 'vue-sonner'
 import { Download, FileText, Layers, Printer, QrCode } from 'lucide-vue-next'
@@ -284,8 +284,8 @@ watch(
 /* 朴素黑白 A4 纸质预览 */
 .a4-paper {
   background: var(--bg-surface);
-  color: #111111;
-  border: 1px solid #d4d4d8;
+  color: var(--ink-primary);
+  border: 1px solid var(--border-hairline);
   border-radius: 4px;
   padding: 28px 32px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
@@ -296,21 +296,21 @@ watch(
   justify-content: space-between;
   gap: 18px;
   padding-bottom: 16px;
-  border-bottom: 2px solid #18181b;
+  border-bottom: 2px solid var(--ink-primary);
 }
 
 .a4-kicker {
   font-size: 10.5px;
   font-weight: 600;
   letter-spacing: 0.06em;
-  color: #52525b;
+  color: var(--ink-muted);
 }
 
 .a4-title {
   margin: 5px 0 8px;
   font-size: 17px;
   font-weight: 700;
-  color: #111111;
+  color: var(--ink-primary);
 }
 
 .a4-meta {
@@ -318,19 +318,19 @@ watch(
   flex-wrap: wrap;
   gap: 12px;
   font-size: 11.5px;
-  color: #3f3f46;
+  color: var(--ink-secondary);
 }
 
 .a4-student-line {
   margin-top: 10px;
   font-size: 12px;
-  color: #27272a;
+  color: var(--ink-secondary);
 }
 
 .a4-qr-box {
   width: 128px;
   flex-shrink: 0;
-  border: 1px solid #27272a;
+  border: 1px solid var(--ink-secondary);
   padding: 8px;
   text-align: center;
   display: flex;
@@ -340,18 +340,18 @@ watch(
 }
 
 .qr-icon-wrap {
-  color: #111111;
+  color: var(--ink-primary);
 }
 
 .qr-caption {
   font-size: 10.5px;
   font-weight: 600;
-  color: #111111;
+  color: var(--ink-primary);
 }
 
 .qr-url {
   font-size: 9px;
-  color: #52525b;
+  color: var(--ink-muted);
   word-break: break-all;
   line-height: 1.3;
 }
@@ -364,9 +364,9 @@ watch(
   margin: 0 0 10px;
   font-size: 13.5px;
   font-weight: 700;
-  color: #111111;
+  color: var(--ink-primary);
   padding-bottom: 4px;
-  border-bottom: 1px solid #d4d4d8;
+  border-bottom: 1px solid var(--border-hairline);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -376,7 +376,7 @@ watch(
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 500;
-  color: #52525b;
+  color: var(--ink-muted);
 }
 
 .a4-item {
@@ -397,19 +397,19 @@ watch(
 }
 
 .a4-item-type {
-  border: 1px solid #18181b;
+  border: 1px solid var(--ink-primary);
   padding: 0 6px;
   font-size: 10.5px;
 }
 
 .a4-item-err {
-  color: #52525b;
+  color: var(--ink-muted);
 }
 
 .a4-stem {
   font-size: 13px;
   line-height: 1.65;
-  color: #18181b;
+  color: var(--ink-primary);
 }
 
 .a4-lines {
@@ -421,13 +421,13 @@ watch(
 }
 
 .write-line {
-  border-bottom: 1px dashed #d4d4d8;
+  border-bottom: 1px dashed var(--border-hairline);
 }
 
 .a4-answers {
   margin-top: 24px;
   padding-top: 16px;
-  border-top: 2px dashed #27272a;
+  border-top: 2px dashed var(--ink-secondary);
 }
 
 .ans-table {
@@ -438,20 +438,20 @@ watch(
 
 .ans-table th,
 .ans-table td {
-  border: 1px solid #d4d4d8;
+  border: 1px solid var(--border-hairline);
   padding: 7px 9px;
   text-align: left;
   vertical-align: top;
 }
 
 .ans-table th {
-  background: #f4f4f5;
+  background: var(--bg-surface-muted);
   font-weight: 600;
 }
 
 .ans-exp {
   margin-top: 4px;
-  color: #3f3f46;
+  color: var(--ink-secondary);
 }
 
 .empty-box {

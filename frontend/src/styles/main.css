@@ -507,6 +507,20 @@ body {
   font-size: 11px !important;
 }
 
+/* Element Plus 2.8 覆盖层几何兜底：
+   抽屉/弹窗挂在 .page-container 内时，overlay 的 fixed 定位会被外部样式链打掉，
+   导致 height 塌陷成 0（抽屉只剩 1px 不可见）。这里强制恢复全屏覆盖。 */
+.el-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  height: 100% !important;
+}
+
+.el-overlay .el-drawer.ltr,
+.el-overlay .el-drawer.rtl {
+  height: 100% !important;
+}
+
 .el-drawer,
 .el-dialog,
 .el-message-box {

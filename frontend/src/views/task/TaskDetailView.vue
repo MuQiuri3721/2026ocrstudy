@@ -88,8 +88,10 @@ function clearBlobUrls() {
 }
 
 async function hydrateServerPageImages(t: ParseTaskItem) {
-  if (!t.pages?.length) return
-  for (const p of t.pages) {
+  /* 必须写 task.value 上的响应式代理，直接改入参 t 不会触发视图更新（页图会一直停在占位） */
+  const pages = task.value?.id === t.id ? task.value.pages : t.pages
+  if (!pages?.length) return
+  for (const p of pages) {
     if (p.serverRawPath) {
       const url = await api.fetchPageImageBlobUrl(t.id, p.pageNo, 'raw')
       if (url) {

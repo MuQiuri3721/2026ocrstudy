@@ -9,6 +9,9 @@ public record QuestionView(
         String bbox,
         String bboxCoord,
         Integer pageNo,
+        /** 题框所在页图的像素宽高：前端据此把绝对坐标换算成 0..1，避免不同纸张尺寸下题框下移 */
+        Integer pageWidth,
+        Integer pageHeight,
         String stem,
         String originalStem,
         String answerText,

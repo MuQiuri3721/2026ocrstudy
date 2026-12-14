@@ -68,31 +68,27 @@ public class QuestionService {
         for (QuestionKp mapping : mappings) {
             kpMap.computeIfAbsent(mapping.getQuestionId(), key -> new ArrayList<>()).add(mapping.getKpCode());
         }
-        // 结论回原卷：把题目所在页码一并返回，前端才能翻到正确的那一页
-        Map<Long, Integer> pageNoMap = pageNoMap(questions);
+        // 结论回原卷：把题目所在页码与页图尺寸一并返回，前端才能翻到正确页并把题框画准
+        Map<Long, DocPage> pageMap = pageMap(questions);
         return questions.stream()
-                .map(q -> toView(q, kpMap.getOrDefault(q.getId(), List.of()), pageNoMap.get(q.getPageId())))
+                .map(q -> toView(q, kpMap.getOrDefault(q.getId(), List.of()), pageMap.get(q.getPageId())))
                 .toList();
     }
 
-    private Map<Long, Integer> pageNoMap(List<Question> questions) {
+    private Map<Long, DocPage> pageMap(List<Question> questions) {
         List<Long> pageIds = questions.stream().map(Question::getPageId).filter(id -> id != null).distinct().toList();
         if (pageIds.isEmpty()) {
             return Map.of();
         }
-        Map<Long, Integer> result = new HashMap<>();
+        Map<Long, DocPage> result = new HashMap<>();
         for (DocPage page : docPageMapper.selectBatchIds(pageIds)) {
-            result.put(page.getId(), page.getPageNo());
+            result.put(page.getId(), page);
         }
         return result;
     }
 
-    private Integer pageNoOf(Long pageId) {
-        if (pageId == null) {
-            return null;
-        }
-        DocPage page = docPageMapper.selectById(pageId);
-        return page == null ? null : page.getPageNo();
+    private DocPage pageOf(Long pageId) {
+        return pageId == null ? null : docPageMapper.selectById(pageId);
     }
 
     public QuestionView update(Long id, UpdateQuestionRequest request) {
@@ -146,7 +142,7 @@ public class QuestionService {
         List<String> kpCodes = questionKpMapper.selectList(new LambdaQueryWrapper<QuestionKp>()
                         .eq(QuestionKp::getQuestionId, id))
                 .stream().map(QuestionKp::getKpCode).toList();
-        return toView(question, kpCodes, pageNoOf(question.getPageId()));
+        return toView(question, kpCodes, pageOf(question.getPageId()));
     }
 
     private void recalculateMastery(Question question) {
@@ -231,9 +227,13 @@ public class QuestionService {
         }
     }
 
-    private QuestionView toView(Question question, List<String> kpCodes, Integer pageNo) {
+    private QuestionView toView(Question question, List<String> kpCodes, DocPage page) {
+        boolean processed = "processed".equalsIgnoreCase(question.getBboxCoord());
+        Integer pageWidth = page == null ? null : (processed ? page.getProcessedWidth() : page.getRawWidth());
+        Integer pageHeight = page == null ? null : (processed ? page.getProcessedHeight() : page.getRawHeight());
         return new QuestionView(question.getId(), question.getQid(), question.getBbox(),
-                question.getBboxCoord(), pageNo, question.getStem(), question.getOriginalStem(),
+                question.getBboxCoord(), page == null ? null : page.getPageNo(), pageWidth, pageHeight,
+                question.getStem(), question.getOriginalStem(),
                 question.getAnswerText(), question.getOriginalAnswer(), question.getMarkType(),
                 question.getScore(), question.getFullScore(), question.getDifficulty(),
                 question.getOcrConfidence(), question.getNeedsReview(), question.getIsReviewed(),

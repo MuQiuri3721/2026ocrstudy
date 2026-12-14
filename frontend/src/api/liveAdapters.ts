@@ -40,7 +40,7 @@ function parseJsonSafe<T>(val: unknown, fallback: T): T {
   }
 }
 
-function normalizeBbox(raw: unknown): QuestionBbox {
+function normalizeBbox(raw: unknown, pageSize?: { w?: number; h?: number }): QuestionBbox {
   const parsed = parseJsonSafe<unknown>(raw, null)
   if (Array.isArray(parsed) && parsed.length >= 4) {
     const nums = parsed.slice(0, 4).map(Number)
@@ -48,8 +48,14 @@ function normalizeBbox(raw: unknown): QuestionBbox {
       return { x: 0.12, y: 0.15, w: 0.38, h: 0.14 }
     }
     const maxVal = Math.max(...nums)
-    const scale = maxVal > 1.5 ? 1000 : 1
-    const [x1, y1, x2, y2] = nums.map((n) => n / scale)
+    // 像素坐标要按页图真实宽高分别换算：A4 卷 1000×1400 若统一除 1000，题框会整体下移 40%
+    const px = maxVal > 1.5
+    const sx = px ? (pageSize?.w && pageSize.w > 0 ? pageSize.w : 1000) : 1
+    const sy = px ? (pageSize?.h && pageSize.h > 0 ? pageSize.h : 1000) : 1
+    const x1 = nums[0] / sx
+    const y1 = nums[1] / sy
+    const x2 = nums[2] / sx
+    const y2 = nums[3] / sy
     return {
       x: Number(Math.max(0, Math.min(0.95, x1)).toFixed(4)),
       y: Number(Math.max(0, Math.min(0.95, y1)).toFixed(4)),
@@ -75,10 +81,9 @@ function resolvePageImageUrl(raw: unknown, fallback: string): string {
   if (s.startsWith('http://') || s.startsWith('https://') || s.startsWith('data:') || s.startsWith('/api/')) {
     return s
   }
-  // 服务器真实上传件（如 uploads/2026-12/xxx.pdf）：先留空，等带鉴权的 blob 到位再显示。
-  // 这里如果回落成演示卷，真实题框就会画在另一张卷子上，看起来就是"框错了"。
-  if (!s.startsWith('demo/')) return ''
-  return fallback
+  // 服务器上传件（含 demo/ 种子卷）：先留空，等带鉴权的 blob 到位再显示。
+  // 这里如果回落成内置演示卷，真实题框就会画在另一张卷子上，看起来就是"框错了"。
+  return ''
 }
 
 const KNOWN_KP_NAMES: Record<string, string> = {
@@ -121,7 +126,7 @@ const KNOWN_KP_NAMES: Record<string, string> = {
 function isFetchableServerImagePath(raw: unknown): string | undefined {
   const s = typeof raw === 'string' ? raw.trim() : ''
   if (!s) return undefined
-  if (s.startsWith('http://') || s.startsWith('https://') || s.startsWith('data:') || s.startsWith('demo/')) {
+  if (s.startsWith('http://') || s.startsWith('https://') || s.startsWith('data:')) {
     return undefined
   }
   return s
@@ -193,7 +198,10 @@ export function adaptLiveQuestion(raw: AnyRec, taskId: number, idx: number): Que
     pageId: Number(raw.pageId ?? 1),
     pageNo: Number(raw.pageNo ?? 1),
     qid: rawQid || String(idx + 1),
-    bbox: normalizeBbox(raw.bbox ?? raw.bboxCoord),
+    bbox: normalizeBbox(raw.bbox ?? raw.bboxCoord, {
+      w: raw.pageWidth != null ? Number(raw.pageWidth) : undefined,
+      h: raw.pageHeight != null ? Number(raw.pageHeight) : undefined
+    }),
     stem,
     originalStem: String(raw.originalStem || stem),
     options: parseJsonSafe<string[] | undefined>(raw.options, undefined),

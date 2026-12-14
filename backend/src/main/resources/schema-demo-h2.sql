@@ -293,3 +293,19 @@ CREATE TABLE IF NOT EXISTS chat_message (
   grounded INT DEFAULT 0,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+-- ===== 二级索引：租户拦截器会给 16 张表追加 user_id=?，没有索引等于全表扫描 =====
+CREATE INDEX IF NOT EXISTS idx_parse_task_user ON parse_task (user_id, id);
+CREATE INDEX IF NOT EXISTS idx_parse_task_status ON parse_task (user_id, status);
+CREATE INDEX IF NOT EXISTS idx_question_task ON question (task_id, id);
+CREATE INDEX IF NOT EXISTS idx_question_user_task ON question (user_id, task_id);
+CREATE INDEX IF NOT EXISTS idx_qa_question ON question_analysis (question_id);
+CREATE INDEX IF NOT EXISTS idx_qa_task ON question_analysis (task_id);
+CREATE INDEX IF NOT EXISTS idx_qkp_question ON question_kp (question_id);
+CREATE INDEX IF NOT EXISTS idx_variant_question ON variant_question (question_id);
+CREATE INDEX IF NOT EXISTS idx_doc_page_task ON doc_page (task_id, page_no);
+CREATE INDEX IF NOT EXISTS idx_mastery_snapshot_user_time ON mastery_snapshot (user_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_review_item_due ON review_item (user_id, due_at);
+CREATE INDEX IF NOT EXISTS idx_file_record_user ON file_record (user_id, id);
+CREATE INDEX IF NOT EXISTS idx_socratic_question ON socratic_message (question_id, id);
+CREATE INDEX IF NOT EXISTS idx_analysis_result_task ON analysis_result (task_id);

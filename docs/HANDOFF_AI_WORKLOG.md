@@ -133,6 +133,8 @@
 - 客户端断开不再刷 100+ 行 ERROR 堆栈（处理 `AsyncRequestNotUsableException`）。
 - 上传文件名 300 字符导致 500：新增 `safeName()` 截断。
 - 测试环境隔离短信通道（`provider: log`），`mvn test` 不再打真实网关。
+- **二级索引补齐**：租户拦截器给 16 张业务表自动追加 `user_id = ?`，而两套 schema 原本 0 条 `CREATE INDEX`，等于每次查询全表扫描。已补 14 个复合索引（`parse_task(user_id,id)`、`question(user_id,task_id)`…），`SchemaIndexTest` 同时断言索引存在且 `EXPLAIN` 命中。
+- **AI 故障脱敏**：`AiClient` 原来把 `Connection refused: http://127.0.0.1:8000/internal/tasks` 直接回给前端；改为记日志 + 统一 `解析服务暂时不可用，请稍后重试`。
 - 401 不再暴露 axios 原文，改为内联中文原因；令牌失效统一回登录页。
 
 ## 11. 基准与数据资产

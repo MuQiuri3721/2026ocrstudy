@@ -400,3 +400,19 @@ ON DUPLICATE KEY UPDATE
  source_license = VALUES(source_license), index_path = VALUES(index_path),
  prompt_version = VALUES(prompt_version), question_regex = VALUES(question_regex),
  enabled = VALUES(enabled);
+
+-- ===== 二级索引 =====
+CREATE INDEX idx_parse_task_user ON parse_task (user_id, id);
+CREATE INDEX idx_parse_task_status ON parse_task (user_id, status);
+CREATE INDEX idx_question_task ON question (task_id, id);
+CREATE INDEX idx_question_user_task ON question (user_id, task_id);
+CREATE INDEX idx_qa_question ON question_analysis (question_id);
+CREATE INDEX idx_qa_task ON question_analysis (task_id);
+CREATE INDEX idx_qkp_question ON question_kp (question_id);
+CREATE INDEX idx_variant_question ON variant_question (question_id);
+CREATE INDEX idx_doc_page_task ON doc_page (task_id, page_no);
+CREATE INDEX idx_mastery_snapshot_user_time ON mastery_snapshot (user_id, created_at);
+CREATE INDEX idx_review_item_due ON review_item (user_id, due_at);
+CREATE INDEX idx_file_record_user ON file_record (user_id, id);
+CREATE INDEX idx_socratic_question ON socratic_message (question_id, id);
+CREATE INDEX idx_analysis_result_task ON analysis_result (task_id);

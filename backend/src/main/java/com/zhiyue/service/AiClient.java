@@ -1,5 +1,7 @@
 package com.zhiyue.service;
 
+import lombok.extern.slf4j.Slf4j;
+
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.zhiyue.common.BizException;
 import org.springframework.beans.factory.annotation.Value;
@@ -16,6 +18,7 @@ import java.time.Instant;
 import java.util.HexFormat;
 import java.util.Map;
 
+@Slf4j
 @Service
 public class AiClient {
 
@@ -59,7 +62,8 @@ public class AiClient {
         } catch (BizException ex) {
             throw ex;
         } catch (Exception ex) {
-            throw new BizException(503, "AI 服务不可用: " + ex.getMessage());
+            log.warn("AI 服务调用失败 uri={} detail={}", "/internal/tasks", ex.toString());
+            throw new BizException(503, "解析服务暂时不可用，请稍后重试");
         }
     }
 

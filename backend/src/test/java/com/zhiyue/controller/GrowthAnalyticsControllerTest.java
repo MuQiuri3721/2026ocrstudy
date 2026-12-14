@@ -263,10 +263,31 @@ class GrowthAnalyticsControllerTest {
                 "predictedGainRange", "5–8 分",
                 "model", "qwen-plus"));
 
+        // 第一次请求立刻返回确定性评语，AI 评语在后台补
         mockMvc.perform(get("/api/analytics/exam-comparison")
                         .param("subject", "math_high")
                         .header("Authorization", authorization))
                 .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.coachReport.model").value("deterministic_rule"));
+
+        String body = "";
+        for (int attempt = 0; attempt < 60; attempt++) {
+            Thread.sleep(100);
+            body = mockMvc.perform(get("/api/analytics/exam-comparison")
+                            .param("subject", "math_high")
+                            .header("Authorization", authorization))
+                    .andReturn().getResponse().getContentAsString();
+            if (body.contains("\"model\":\"qwen-plus\"")) {
+                break;
+            }
+        }
+        org.junit.jupiter.api.Assertions.assertTrue(body.contains("qwen-plus"), body);
+
+        mockMvc.perform(get("/api/analytics/exam-comparison")
+                        .param("subject", "math_high")
+                        .header("Authorization", authorization))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.coachPending").value(false))
                 .andExpect(jsonPath("$.data.coachReport.model").value("qwen-plus"))
                 .andExpect(jsonPath("$.data.coachReport.headline").value(
                         org.hamcrest.Matchers.containsString("函数已攻克")))

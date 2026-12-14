@@ -55,6 +55,14 @@ public class GrowthAnalyticsService {
     private final Map<String, Map<String, Object>> comparisonCache = new ConcurrentHashMap<>();
     private final Map<String, String> comparisonFingerprints = new ConcurrentHashMap<>();
     private final Map<String, Long> comparisonExpireAt = new ConcurrentHashMap<>();
+    private final java.util.Set<String> coachInFlight = java.util.concurrent.ConcurrentHashMap.newKeySet();
+    /** 单线程后台刷新 AI 评语：请求线程不再等大模型。 */
+    private final java.util.concurrent.ExecutorService coachExecutor =
+            java.util.concurrent.Executors.newSingleThreadExecutor(runnable -> {
+                Thread thread = new Thread(runnable, "coach-refresh");
+                thread.setDaemon(true);
+                return thread;
+            });
     private volatile Map<String, KnowledgePoint> kpCache;
     private volatile long kpCacheAt;
     private volatile Map<String, String> subjectNameCache;
@@ -140,16 +148,48 @@ public class GrowthAnalyticsService {
         Map<String, Object> cached = comparisonCache.get(key);
         if (cached != null && comparisonFingerprints.getOrDefault(key, "").equals(fingerprint)
                 && comparisonExpireAt.getOrDefault(key, 0L) > now) {
+            if (Boolean.TRUE.equals(cached.get("coachPending"))) {
+                // 上次后台刷新可能失败或进程刚重启，命中缓存时再补一次
+                scheduleCoachRefresh(key, normalized, fingerprint, UserContext.getUserId());
+            }
             return cached;
         }
-        Map<String, Object> result = computeExamComparison(normalized);
+        Long userId = UserContext.getUserId();
+        Map<String, Object> result = computeExamComparison(normalized, false);
+        result.put("coachPending", true);
         comparisonCache.put(key, result);
         comparisonFingerprints.put(key, fingerprint);
         comparisonExpireAt.put(key, now + COMPARISON_TTL_MS);
+        scheduleCoachRefresh(key, normalized, fingerprint, userId);
         return result;
     }
 
-    private Map<String, Object> computeExamComparison(String normalized) {
+    /** 后台补一次 AI 评语；同一 key 同时只跑一个，跑完替换缓存，下次请求即可看到。 */
+    private void scheduleCoachRefresh(String key, String normalized, String fingerprint, Long userId) {
+        if (userId == null || !coachInFlight.add(key)) {
+            return;
+        }
+        coachExecutor.submit(() -> {
+            try {
+                UserContext.set(userId, "system");
+                if (!fingerprint.equals(fingerprintOf(normalized))) {
+                    return;
+                }
+                Map<String, Object> fresh = computeExamComparison(normalized, true);
+                fresh.put("coachPending", false);
+                comparisonCache.put(key, fresh);
+                comparisonFingerprints.put(key, fingerprint);
+                comparisonExpireAt.put(key, System.currentTimeMillis() + COMPARISON_TTL_MS);
+            } catch (Exception ignored) {
+                // AI 评语失败时保留确定性结果
+            } finally {
+                coachInFlight.remove(key);
+                UserContext.clear();
+            }
+        });
+    }
+
+    private Map<String, Object> computeExamComparison(String normalized, boolean includeAi) {
         Map<String, String> subjectNames = subjectNames();
         Map<String, KnowledgePoint> kpByCode = kpByCode();
         Map<String, Double> masteryByKp = masteryByKp();
@@ -330,7 +370,7 @@ public class GrowthAnalyticsService {
         result.put("conqueredKps", conqueredKps);
         result.put("recurringWeakKps", recurringWeakKps);
         result.put("summary", summary);
-        result.put("coachReport", coachReport(result));
+        result.put("coachReport", coachReport(result, includeAi));
         return result;
     }
 
@@ -440,12 +480,15 @@ public class GrowthAnalyticsService {
         result.put("conqueredKps", List.of());
         result.put("recurringWeakKps", List.of());
         result.put("summary", summary);
-        result.put("coachReport", coachReport(result));
+        result.put("coachReport", coachReport(result, false));
         return result;
     }
 
-    private Map<String, Object> coachReport(Map<String, Object> result) {
+    private Map<String, Object> coachReport(Map<String, Object> result, boolean includeAi) {
         Map<String, Object> fallback = deterministicCoach(result);
+        if (!includeAi) {
+            return fallback;
+        }
         List<Map<String, Object>> exams = listOfMaps(result.get("exams"));
         if (exams.isEmpty()) {
             return fallback;

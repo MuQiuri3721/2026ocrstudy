@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
-import { Copy, FileUp, RefreshCw, ShieldAlert, Sparkles } from 'lucide-vue-next'
+import { computed, ref, watch } from 'vue'
+import { Copy, FileUp, RefreshCw, Save, ShieldAlert, Sparkles } from 'lucide-vue-next'
 import { toast } from 'vue-sonner'
 import { api } from '@/api/client'
+import NoteMarkdownPreview from '@/components/NoteMarkdownPreview.vue'
 import type { NoteOcrResult } from '@/types/domain'
 
 const props = defineProps<{ modelValue: boolean }>()
@@ -12,7 +13,12 @@ const inputRef = ref<HTMLInputElement | null>(null)
 const file = ref<File | null>(null)
 const result = ref<NoteOcrResult | null>(null)
 const loading = ref(false)
+const saving = ref(false)
 const segments = ref(2)
+const title = ref('')
+const viewMode = ref<'preview' | 'source'>('preview')
+
+const canSave = computed(() => Boolean(result.value?.markdown))
 
 function pick() {
   inputRef.value?.click()
@@ -43,11 +49,36 @@ async function run() {
   loading.value = true
   try {
     result.value = await api.recognizeNote(file.value, segments.value)
-    if (!result.value.markdown) toast.warning('没有识别到内容，换个角度或提高清晰度再试')
+    if (!result.value.markdown) {
+      toast.warning('没有识别到内容，换个角度或提高清晰度再试')
+    } else if (!title.value) {
+      const first = result.value.markdown.split('\n').find((line) => line.trim()) || ''
+      // 标题里不要把 LaTeX 源码带进去，去掉 $...$ 后仍为空就用默认名
+      const plain = first.replace(/^#+\s*/, '').replace(/\$[^$]*\$/g, '').replace(/\s+/g, ' ').trim()
+      title.value = plain.slice(0, 24) || '手写笔记'
+    }
   } catch (err) {
     toast.error(err instanceof Error ? err.message : '识别失败')
   } finally {
     loading.value = false
+  }
+}
+
+async function saveToLibrary() {
+  if (!result.value?.markdown || saving.value) return
+  saving.value = true
+  try {
+    const saved = await api.saveNote({
+      fileId: result.value.fileId || undefined,
+      title: title.value.trim(),
+      markdown: result.value.markdown
+    })
+    toast.success(`已存入知识库：${saved.title}`)
+    emit('update:modelValue', false)
+  } catch (err) {
+    toast.error(err instanceof Error ? err.message : '保存失败')
+  } finally {
+    saving.value = false
   }
 }
 
@@ -72,6 +103,8 @@ watch(
       file.value = null
       result.value = null
       loading.value = false
+      title.value = ''
+      viewMode.value = 'preview'
     }
   }
 )
@@ -142,7 +175,22 @@ watch(
           <ShieldAlert :size="13" />{{ w }}
         </p>
 
-        <pre class="nd-md">{{ result.markdown }}</pre>
+        <div class="nd-save">
+          <el-input v-model="title" size="small" placeholder="笔记标题（存入知识库用）" />
+          <el-button type="primary" size="small" :loading="saving" :disabled="!canSave" @click="saveToLibrary">
+            <Save v-if="!saving" :size="12" style="margin-right: 4px" />存入知识库
+          </el-button>
+        </div>
+
+        <div class="nd-view">
+          <button type="button" :class="{ active: viewMode === 'preview' }" @click="viewMode = 'preview'">渲染预览</button>
+          <button type="button" :class="{ active: viewMode === 'source' }" @click="viewMode = 'source'">LaTeX 源码</button>
+        </div>
+
+        <div class="nd-body">
+          <NoteMarkdownPreview v-if="viewMode === 'preview'" :markdown="result.markdown" />
+          <pre v-else class="nd-md">{{ result.markdown }}</pre>
+        </div>
 
         <div class="nd-actions">
           <el-button size="small" @click="copy">
@@ -272,6 +320,47 @@ watch(
   color: var(--ink-subtle);
 }
 
+.nd-save {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nd-save :deep(.el-input) {
+  flex: 1;
+}
+
+.nd-view {
+  display: flex;
+  gap: 6px;
+}
+
+.nd-view button {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-hairline);
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.nd-view button.active {
+  border-color: var(--accent-indigo-border);
+  background: var(--brand-indigo-soft);
+  color: var(--ink-primary);
+}
+
+.nd-body {
+  flex: 1;
+  min-height: 220px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface-inset);
+  overflow: auto;
+}
+
 .nd-warn {
   display: flex;
   align-items: center;
@@ -287,20 +376,13 @@ watch(
 }
 
 .nd-md {
-  flex: 1;
-  min-height: 220px;
   margin: 0;
-  padding: 12px 14px;
-  border-radius: 10px;
-  border: 1px solid var(--border-hairline);
-  background: var(--bg-surface-inset);
   color: var(--ink-secondary);
   font-family: var(--font-mono);
   font-size: 12px;
   line-height: 1.75;
   white-space: pre-wrap;
   word-break: break-word;
-  overflow: auto;
 }
 
 .nd-actions {

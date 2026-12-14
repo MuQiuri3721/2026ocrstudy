@@ -280,6 +280,14 @@ export const api = {
     )
   },
 
+  /** 把识别结果存入知识库（我的复盘批注 / Obsidian 导出都能看到）。 */
+  async saveNote(payload: { fileId?: number; title: string; markdown: string }): Promise<{ id: number; title: string }> {
+    if (isDemo()) {
+      return { id: Date.now() % 100000, title: payload.title || '手写笔记' }
+    }
+    return unwrap(await http.post<ApiResponse<{ id: number; title: string }>>('/notes', payload))
+  },
+
   async createTask(payload: {
     fileId: number
     fileName?: string

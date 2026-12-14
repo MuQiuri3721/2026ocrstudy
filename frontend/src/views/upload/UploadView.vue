@@ -802,6 +802,8 @@ onBeforeUnmount(() => {
   grid-template-columns: 1.2fr 0.95fr;
   gap: 16px;
   align-items: stretch;
+  /* 内容不足一屏时把两栏撑满，避免主画布下方留一大块空白 */
+  min-height: calc(100vh - 210px);
 }
 
 .config-card,
@@ -966,6 +968,8 @@ onBeforeUnmount(() => {
 @media (max-width: 960px) {
   .upload-grid {
     grid-template-columns: 1fr;
+    /* 单栏堆叠时按内容自然高度，不强撑一屏 */
+    min-height: auto;
   }
   .capture-btn {
     background: var(--bg-surface);

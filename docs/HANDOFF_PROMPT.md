@@ -38,7 +38,7 @@
 
 ## 3. 仓库与运行环境
 
-- **仓库**：`https://github.com/MuQiuri3721/2026ocrstudy`（私有，`main`；remote `ssh://git@ssh.github.com:443/MuQiuri3721/2026ocrstudy.git`，需 SSH key）。当前参考 HEAD `2f62e31`（含另一 AI 的前端提交）。
+- **仓库**：`https://github.com/MuQiuri3721/2026ocrstudy`（私有，`main`；remote `ssh://git@ssh.github.com:443/MuQiuri3721/2026ocrstudy.git`，需 SSH key）。当前 HEAD 以 `git log -1 origin/main` 为准（写本文时是 `2f62e31`，之后另一 AI 已推进到 `cadc25a` 等）。
 - **工作目录**：`C:\Users\Cypress\2026ocrstudy\ocrstudy`（Windows）。
 - **三端启动**：
   - 后端：`cd backend`；`mvn -DskipTests package`；`java -jar target/zhiyue-backend-0.1.0.jar --spring.profiles.active=demo`（8080）。demo 用 **H2 内存库**，每次重启重建种子数据（任务 1–4 会重置）。

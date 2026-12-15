@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
 import {
@@ -12,10 +12,12 @@ import {
   FolderSync,
   FolderTree,
   GitBranch,
+  Globe,
   Network,
   NotebookPen,
   PlayCircle,
   Search,
+  Share2,
   Upload
 } from 'lucide-vue-next'
 import type { EChartsType } from '@/utils/echarts'
@@ -31,6 +33,8 @@ import NotesHighlighter from '@/components/motion/NotesHighlighter.vue'
 import GlassTabs from '@/components/motion/GlassTabs.vue'
 import NoteImportDrawer from '@/components/NoteImportDrawer.vue'
 import NoteMarkdownPreview from '@/components/NoteMarkdownPreview.vue'
+import InfiniteKnowledgeSphere from '@/components/knowledge/InfiniteKnowledgeSphere.vue'
+import OpticalClickSpark from '@/components/motion/OpticalClickSpark.vue'
 import { inlineToText, parseMarkdown, pickFrontmatter, type InlineSeg } from '@/utils/markdownBlocks'
 import { renderLatex } from '@/utils/mathRender'
 import MarkdownInline from '@/components/MarkdownInline.vue'
@@ -43,6 +47,7 @@ const AdaptiveQuizDrawer = defineAsyncComponent(() => import('@/components/Adapt
 const route = useRoute()
 const router = useRouter()
 import type {
+  ObsidianGraphNode,
   ObsidianGraphResponse,
   ObsidianLocalSyncResponse,
   ObsidianVaultFile,
@@ -66,6 +71,8 @@ const userNotes = ref<UserStudyNoteItem[]>([])
 const syncResult = ref<ObsidianLocalSyncResponse | null>(null)
 
 const studioTab = ref<'tree' | 'graph' | 'sync'>('tree')
+const graphViewMode = ref<'sphere' | 'force'>('sphere')
+const viewActive = ref(true)
 const selectedPath = ref('')
 const fileQuery = ref('')
 const vaultDirName = ref('ZhiYue-Vault')
@@ -465,8 +472,26 @@ function jumpToWikilink(targetTitle: string) {
   }
 }
 
+const graphDescriptions = computed<Record<string, string>>(() => {
+  const out: Record<string, string> = {}
+  for (const f of vault.value?.files || []) {
+    const stripped = f.content
+      .replace(/^---\r?\n[\s\S]*?\r?\n---\s*/, '')
+      .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, target, alias) => alias || target)
+    out[f.path] = noteSnippet(stripped)
+  }
+  return out
+})
+
+function onSphereOpenNode(node: ObsidianGraphNode) {
+  if (!node.path) return
+  selectedPath.value = node.path
+  studioTab.value = 'tree'
+  toast.info(`已打开星图节点：${displayTitle(node.label)}`)
+}
+
 function renderGraph() {
-  if (!graphEl.value || !vaultGraph.value) return
+  if (graphViewMode.value !== 'force' || !graphEl.value || !vaultGraph.value) return
   if (graphChart && graphChart.getDom() !== graphEl.value) {
     resizeObserver?.disconnect()
     resizeObserver = null
@@ -595,14 +620,30 @@ async function loadGraph() {
 async function ensureGraph() {
   if (!vaultGraph.value && !graphLoading.value) await loadGraph()
   await nextTick()
-  renderGraph()
+  if (graphViewMode.value === 'force') renderGraph()
 }
 
 async function retryGraph() {
   await loadGraph()
   await nextTick()
-  renderGraph()
+  if (graphViewMode.value === 'force') renderGraph()
 }
+
+function onGraphFlipped() {
+  if (graphViewMode.value === 'force' && studioTab.value === 'graph') {
+    void nextTick(() => {
+      renderGraph()
+      graphChart?.resize()
+    })
+  }
+}
+
+watch(graphViewMode, async (mode) => {
+  if (mode === 'force' && studioTab.value === 'graph') {
+    await nextTick()
+    renderGraph()
+  }
+})
 
 async function loadAll() {
   loading.value = true
@@ -620,7 +661,7 @@ async function loadAll() {
     applyRouteFile()
     await loadGraph()
     await nextTick()
-    if (studioTab.value === 'graph') renderGraph()
+    if (studioTab.value === 'graph' && graphViewMode.value === 'force') renderGraph()
   } catch (err) {
     /* 拿不到 vault 时整页只剩知识包，看起来就像「知识库不显示」，这里留一个可重试的失败态 */
     vaultError.value = err instanceof Error ? err.message : '加载双链知识库失败'
@@ -760,10 +801,20 @@ watch(
 )
 
 onMounted(async () => {
+  viewActive.value = true
   await loadAll()
 })
 
+onActivated(() => {
+  viewActive.value = true
+})
+
+onDeactivated(() => {
+  viewActive.value = false
+})
+
 onBeforeUnmount(() => {
+  viewActive.value = false
   resizeObserver?.disconnect()
   resizeObserver = null
   graphChart?.dispose()
@@ -845,6 +896,22 @@ onBeforeUnmount(() => {
           <span class="file-search__count num-tabular">{{ filteredCount }}</span>
         </div>
         <div v-else-if="studioTab === 'graph'" class="graph-hint">
+          <div class="graph-mode-seg" role="group" aria-label="知识星图视图模式">
+            <button
+              type="button"
+              :class="{ active: graphViewMode === 'sphere' }"
+              @click="graphViewMode = 'sphere'"
+            >
+              <Globe :size="12" />3D 无限球面
+            </button>
+            <button
+              type="button"
+              :class="{ active: graphViewMode === 'force' }"
+              @click="graphViewMode = 'force'"
+            >
+              <Share2 :size="12" />力导向星图
+            </button>
+          </div>
           <span class="num-tabular">{{ graphLoading ? '星图加载中…' : graphError ? '星图加载失败' : `${vaultGraph?.stats.nodeCount ?? 0} 节点 · ${vaultGraph?.stats.edgeCount ?? 0} 条边` }}</span>
           <span class="hint-sep">·</span>
           <span v-for="c in GRAPH_CATEGORIES" :key="c.key" class="cat-chip">
@@ -1042,9 +1109,22 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <!-- 知识星图 -->
+      <!-- 知识星图：3D InfiniteSphere 默认 + ECharts 力导向双模切换 -->
       <div v-else-if="studioTab === 'graph'" class="graph-pane" v-loading="graphLoading">
-        <div v-if="vaultGraph" ref="graphEl" class="graph-canvas"></div>
+        <OpticalClickSpark v-if="vaultGraph">
+          <Transition name="graph-flip" mode="out-in" @after-enter="onGraphFlipped">
+            <div v-if="graphViewMode === 'sphere'" key="sphere" class="sphere-stage optical-frame">
+              <InfiniteKnowledgeSphere
+                :nodes="vaultGraph.nodes"
+                :edges="vaultGraph.edges"
+                :descriptions="graphDescriptions"
+                :active="viewActive && studioTab === 'graph' && graphViewMode === 'sphere'"
+                @open="onSphereOpenNode"
+              />
+            </div>
+            <div v-else key="force" ref="graphEl" class="graph-canvas"></div>
+          </Transition>
+        </OpticalClickSpark>
         <div v-else class="vault-empty">
           <div class="ve-icon"><Network :size="26" /></div>
           <p class="ve-title">知识星图没能加载出来</p>
@@ -1995,13 +2075,62 @@ onBeforeUnmount(() => {
   color: var(--ink-subtle);
 }
 
+.graph-mode-seg {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 6px;
+  background: rgba(14, 23, 34, 0.88);
+  border: 1px solid var(--border-hairline);
+}
+
+.graph-mode-seg button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 11.5px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.graph-mode-seg button.active {
+  background: rgba(56, 189, 248, 0.2);
+  color: #edf5fe;
+  font-weight: 600;
+}
+
 .graph-pane {
   padding: 14px 0 0;
 }
 
+.sphere-stage {
+  height: 580px;
+  border-radius: 8px;
+}
+
 .graph-canvas {
   width: 100%;
-  height: 480px;
+  height: 540px;
+}
+
+.graph-flip-enter-active,
+.graph-flip-leave-active {
+  transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.graph-flip-enter-from {
+  opacity: 0;
+  transform: scale(0.98);
+}
+
+.graph-flip-leave-to {
+  opacity: 0;
+  transform: scale(0.98);
 }
 
 .sync-grid {

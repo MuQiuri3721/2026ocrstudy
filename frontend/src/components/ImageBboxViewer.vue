@@ -180,20 +180,50 @@ function onResizeUp() {
   window.removeEventListener('pointerup', onResizeUp)
 }
 
+const selectedBoxCoords = computed(() => {
+  const q = selectedQuestionObj.value
+  if (!q) return null
+  const b = getBox(q)
+  return {
+    x: Math.round(b.x * 1000),
+    y: Math.round(b.y * 1000),
+    w: Math.round(b.w * 1000),
+    h: Math.round(b.h * 1000)
+  }
+})
+
+function selectedReticlePath(q: QuestionItem): string {
+  const b = getBox(q)
+  const x1 = b.x * 1000 - 4
+  const y1 = b.y * 1000 - 4
+  const x2 = (b.x + b.w) * 1000 + 4
+  const y2 = (b.y + b.h) * 1000 + 4
+  const arm = 18
+  return [
+    `M ${x1} ${y1 + arm} L ${x1} ${y1} L ${x1 + arm} ${y1}`,
+    `M ${x2 - arm} ${y1} L ${x2} ${y1} L ${x2} ${y1 + arm}`,
+    `M ${x1} ${y2 - arm} L ${x1} ${y2} L ${x1 + arm} ${y2}`,
+    `M ${x2 - arm} ${y2} L ${x2} ${y2} L ${x2} ${y2 - arm}`
+  ].join(' ')
+}
+
 function boxColor(q: QuestionItem): { stroke: string; fill: string } {
+  if (q.markType === 'wrong') {
+    return {
+      stroke: '#F43F5E',
+      fill: q.id === props.selectedQuestionId ? 'rgba(244, 63, 94, 0.18)' : 'rgba(244, 63, 94, 0.1)'
+    }
+  }
   if (q.id === props.selectedQuestionId) {
-    return { stroke: '#4BA3E3', fill: 'rgba(75, 163, 227, 0.16)' }
+    return { stroke: '#38BDF8', fill: 'rgba(56, 189, 248, 0.16)' }
   }
   if (q.needsReview) {
-    return { stroke: '#D4A24C', fill: 'rgba(212, 162, 76, 0.14)' }
-  }
-  if (q.markType === 'wrong') {
-    return { stroke: '#D96B76', fill: 'rgba(217, 107, 118, 0.12)' }
+    return { stroke: '#F5B731', fill: 'rgba(245, 183, 49, 0.13)' }
   }
   if (q.markType === 'half') {
-    return { stroke: '#D4A24C', fill: 'rgba(212, 162, 76, 0.10)' }
+    return { stroke: '#F5B731', fill: 'rgba(245, 183, 49, 0.1)' }
   }
-  return { stroke: '#3DA599', fill: 'rgba(61, 165, 153, 0.08)' }
+  return { stroke: '#2DD4BF', fill: 'rgba(45, 212, 191, 0.08)' }
 }
 
 function adjustZoom(delta: number) {
@@ -210,7 +240,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="viewer-shell paper-card">
+  <div class="viewer-shell paper-card optical-frame">
     <div class="viewer-toolbar">
       <div class="mode-group">
         <button
@@ -268,6 +298,26 @@ onBeforeUnmount(() => {
           </button>
         </div>
       </div>
+    </div>
+
+    <div class="specimen-bar num-tabular">
+      <template v-if="selectedQuestionObj && selectedBoxCoords">
+        <span
+          :class="selectedQuestionObj.markType === 'wrong' ? 'red-stamp' : 'spec-qid'"
+        >
+          Q{{ selectedQuestionObj.qid }}
+        </span>
+        <span class="spec-meta">
+          P0{{ page.pageNo }} · BBOX [{{ selectedBoxCoords.x }}, {{ selectedBoxCoords.y }}, {{ selectedBoxCoords.w }}×{{ selectedBoxCoords.h }}]
+        </span>
+        <span class="spec-conf">OCR {{ (selectedQuestionObj.ocrConfidence * 100).toFixed(0) }}%</span>
+      </template>
+      <template v-else>
+        <span class="telemetry-tag">SPECIMEN // P0{{ page.pageNo }} · 共 {{ pageQuestions.length }} 题 · 点击任意题框联动归因</span>
+      </template>
+      <button v-if="zoom !== 1" type="button" class="spec-reset" @click="zoom = 1">
+        重置 100%
+      </button>
     </div>
 
     <div v-if="viewMode === 'compare' && compareAvailable" class="curtain-control">
@@ -357,8 +407,17 @@ onBeforeUnmount(() => {
             v-for="q in pageQuestions"
             :key="q.id"
             class="bbox-item"
+            :data-spark="q.markType === 'wrong' ? 'vermilion' : undefined"
             @click="emit('selectQuestion', q.id)"
           >
+            <path
+              v-if="q.id === selectedQuestionId"
+              :d="selectedReticlePath(q)"
+              fill="none"
+              :stroke="q.markType === 'wrong' ? '#F43F5E' : '#38BDF8'"
+              stroke-width="3.2"
+              stroke-linecap="square"
+            />
             <rect
               :x="getBox(q).x * 1000"
               :y="getBox(q).y * 1000"
@@ -554,6 +613,52 @@ onBeforeUnmount(() => {
   min-width: 36px;
   text-align: center;
   color: var(--ink-primary);
+}
+
+.specimen-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 6px 14px;
+  background: rgba(14, 23, 34, 0.85);
+  border-bottom: 1px solid var(--border-hairline);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.spec-qid {
+  padding: 1px 7px;
+  border-radius: 3px;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #7dd3fc;
+  font-weight: 700;
+}
+
+.spec-meta {
+  color: var(--ink-secondary);
+}
+
+.spec-conf {
+  color: #5eead4;
+  margin-left: auto;
+}
+
+.spec-reset {
+  padding: 1px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  cursor: pointer;
+}
+
+.spec-reset:hover {
+  border-color: #38bdf8;
+  color: #ffffff;
 }
 
 .curtain-control {

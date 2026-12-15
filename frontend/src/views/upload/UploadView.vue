@@ -7,22 +7,29 @@ import {
   Camera,
   CheckCircle2,
   Cpu,
+  Crosshair,
+  Eye,
+  EyeOff,
   FileCheck2,
   FileUp,
   Images,
   Layers,
   Loader2,
+  ScanLine,
   ShieldCheck,
-  Sparkles
+  Sparkles,
+  Zap
 } from 'lucide-vue-next'
 import { api } from '@/api/client'
 import type { ParseTaskItem, TaskStatus } from '@/types/domain'
 import { buildDemoMathPaperFile } from '@/utils/samplePaperFile'
 import { useSubjectStore } from '@/stores/subject'
+import { useMagnetic, useScramble } from '@/composables/useMotion'
 import BorderBeam from '@/components/motion/BorderBeam.vue'
 import DissolveUploadAura from '@/components/motion/DissolveUploadAura.vue'
 import DotGridLoader from '@/components/motion/DotGridLoader.vue'
 import DotWorkingIndicator from '@/components/motion/DotWorkingIndicator.vue'
+import OpticalClickSpark from '@/components/motion/OpticalClickSpark.vue'
 import ThinkingOrb from '@/components/motion/ThinkingOrb.vue'
 import TransferGlowOverlay from '@/components/motion/TransferGlowOverlay.vue'
 
@@ -46,6 +53,31 @@ let pollTimer: number | null = null
 const cameraInput = ref<HTMLInputElement | null>(null)
 const galleryInput = ref<HTMLInputElement | null>(null)
 const previewUrl = ref<string | null>(null)
+const showPrivacyPreview = ref(false)
+const lightboxCursor = ref({ x: 0.5, y: 0.5, inside: false })
+const startBtnRef = ref<HTMLElement | null>(null)
+useMagnetic(() => startBtnRef.value, 0.14)
+
+const isProcessing = computed(() =>
+  Boolean(activeTask.value && !['SUCCEEDED', 'FAILED', 'PARTIAL'].includes(activeTask.value.status))
+)
+const decodedTitle = useScramble(() => '上传试卷与 8 态光学解析', 600)
+
+function onLightboxMove(e: PointerEvent) {
+  const el = e.currentTarget as HTMLElement | null
+  if (!el) return
+  const r = el.getBoundingClientRect()
+  if (!r.width || !r.height) return
+  lightboxCursor.value = {
+    x: Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)),
+    y: Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)),
+    inside: true
+  }
+}
+
+function onLightboxLeave() {
+  lightboxCursor.value = { ...lightboxCursor.value, inside: false }
+}
 
 function releasePreview() {
   if (previewUrl.value) {
@@ -95,6 +127,7 @@ function onFileChange(e: Event) {
 async function loadDemoSample() {
   releasePreview()
   selectedFile.value = await buildDemoMathPaperFile(subject.value)
+  previewUrl.value = URL.createObjectURL(selectedFile.value)
   pageRange.value = '1-1'
   const label = subjectStore.getSubjectName(subject.value)
   toast.info(`已载入「${label}」合法 PNG 双栏模拟卷（含页眉姓名区与红笔标记），支持离线与实时后端校验`)
@@ -170,216 +203,327 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="page-container">
-    <header class="page-header">
-      <div>
-        <div class="page-header__eyebrow">试卷入库 · 异步解析</div>
-        <h1 class="page-header__title">上传试卷与 8 态智能解析</h1>
-        <p class="page-header__subtitle">
-          支持 JPG / PNG / PDF（≤ 20 MB，PDF ≤ 50 页），自动剥离 EXIF 并对页眉姓名与密封线执行 OpenCV 脱敏。
-        </p>
-      </div>
-      <el-button @click="loadDemoSample">
-        <Sparkles :size="15" style="margin-right: 6px" />一键载入当前学科演示卷
-      </el-button>
-    </header>
+  <OpticalClickSpark>
+    <div class="page-container">
+      <header class="page-header optical-frame">
+        <div>
+          <div class="telemetry-tag">OPTICAL DARKROOM // 试卷入库 · 异步解析</div>
+          <h1 class="page-header__title">{{ decodedTitle }}</h1>
+          <p class="page-header__subtitle">
+            支持 JPG / PNG / PDF（≤ 20 MB，PDF ≤ 50 页），自动剥离 EXIF 并对页眉姓名与密封线执行 OpenCV 脱敏。
+          </p>
+        </div>
+        <el-button @click="loadDemoSample">
+          <Sparkles :size="15" style="margin-right: 6px" />一键载入当前学科演示卷
+        </el-button>
+      </header>
 
-    <div class="upload-grid">
-      <!-- 左侧上传配置卡 -->
-      <section class="paper-card config-card">
-        <!-- 移动端：拍照 / 相册 双入口 -->
-        <div class="mobile-capture">
-          <input
-            ref="cameraInput"
-            type="file"
-            accept="image/*"
-            capture="environment"
-            class="file-input"
-            @change="onFileChange"
-          />
-          <input
-            ref="galleryInput"
-            type="file"
-            accept="image/*,.pdf,application/pdf"
-            class="file-input"
-            @change="onFileChange"
-          />
-          <button type="button" class="capture-btn capture-btn--primary" @click="cameraInput?.click()">
-            <Camera :size="22" class="capture-btn__icon" />
-            <span class="capture-btn__text">
-              <span class="capture-btn__title">拍照上传试卷</span>
-              <span class="capture-btn__sub">调起后置摄像头，拍完直接解析</span>
-            </span>
-          </button>
-          <button type="button" class="capture-btn" @click="galleryInput?.click()">
-            <Images :size="22" class="capture-btn__icon" />
-            <span class="capture-btn__text">
-              <span class="capture-btn__title">从相册 / 文件选择</span>
-              <span class="capture-btn__sub">JPG / PNG / PDF，单文件 ≤ 20 MB</span>
-            </span>
-          </button>
-          <div v-if="selectedFile" class="capture-preview">
-            <img v-if="previewUrl" :src="previewUrl" alt="试卷预览" class="capture-preview__img" />
-            <div v-else class="capture-preview__doc"><FileCheck2 :size="22" /></div>
-            <div class="capture-preview__meta">
-              <strong>{{ selectedFile.name }}</strong>
-              <span>{{ Math.max(1, Math.round(selectedFile.size / 1024)) }} KB · 点击上方按钮可重拍</span>
+      <div class="upload-grid">
+        <!-- 左侧上传配置与光学看片台 -->
+        <section class="paper-card optical-frame config-card">
+          <!-- 移动端：拍照 / 相册 双入口 -->
+          <div class="mobile-capture">
+            <input
+              ref="cameraInput"
+              type="file"
+              accept="image/*"
+              capture="environment"
+              class="file-input"
+              @change="onFileChange"
+            />
+            <input
+              ref="galleryInput"
+              type="file"
+              accept="image/*,.pdf,application/pdf"
+              class="file-input"
+              @change="onFileChange"
+            />
+            <button type="button" class="capture-btn capture-btn--primary" @click="cameraInput?.click()">
+              <Camera :size="22" class="capture-btn__icon" />
+              <span class="capture-btn__text">
+                <span class="capture-btn__title">拍照上传试卷</span>
+                <span class="capture-btn__sub">调起后置摄像头，拍完直接解析</span>
+              </span>
+            </button>
+            <button type="button" class="capture-btn" @click="galleryInput?.click()">
+              <Images :size="22" class="capture-btn__icon" />
+              <span class="capture-btn__text">
+                <span class="capture-btn__title">从相册 / 文件选择</span>
+                <span class="capture-btn__sub">JPG / PNG / PDF，单文件 ≤ 20 MB</span>
+              </span>
+            </button>
+            <div v-if="selectedFile" class="capture-preview">
+              <img v-if="previewUrl" :src="previewUrl" alt="试卷预览" class="capture-preview__img" />
+              <div v-else class="capture-preview__doc"><FileCheck2 :size="22" /></div>
+              <div class="capture-preview__meta">
+                <strong>{{ selectedFile.name }}</strong>
+                <span>{{ Math.max(1, Math.round(selectedFile.size / 1024)) }} KB · 点击上方按钮可重拍</span>
+              </div>
             </div>
           </div>
-        </div>
 
-        <label
-          class="dropzone desktop-only"
-          :class="{ filled: Boolean(selectedFile) }"
-          @mouseenter="dropzoneHover = true"
-          @mouseleave="dropzoneHover = false"
-          @dragenter="dropzoneHover = true"
-          @dragleave="dropzoneHover = false"
-          @drop="dropzoneHover = false"
-        >
-          <DissolveUploadAura
-            :converge="dropzoneHover || Boolean(selectedFile)"
-            :processing="Boolean(activeTask && activeTask.status !== 'SUCCEEDED')"
-            :paused="!pageActive"
-          />
-          <input type="file" accept=".jpg,.jpeg,.png,.pdf" class="file-input" @change="onFileChange" />
-          <div class="dropzone-icon">
-            <FileCheck2 v-if="selectedFile" :size="30" />
-            <FileUp v-else :size="30" />
-          </div>
-          <div v-if="selectedFile" class="dropzone-title">{{ selectedFile.name }}</div>
-          <div v-else class="dropzone-title">点击选择或拖拽试卷 / 课程文档至此</div>
-          <div class="dropzone-sub">
-            <template v-if="selectedFile">
-              大小 {{ Math.max(1, Math.round(selectedFile.size / 1024)) }} KB · 点击可重新选择
-            </template>
-            <template v-else>
-              支持多学科单双栏试卷、红笔批改件与 PDF 讲义，单页端到端 P95 ≤ 30 秒
-            </template>
-          </div>
-        </label>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label>学科知识包 · 分片 FAISS</label>
-            <el-select v-model="subject" style="width: 100%">
-              <el-option-group v-for="[stage, items] in subjectStore.groupedPacks" :key="stage" :label="stage">
-                <el-option
-                  v-for="pack in items"
-                  :key="pack.code"
-                  :label="`${pack.name}（${pack.kpCount} 知识点 · ${pack.chunkCount} 卡片）`"
-                  :value="pack.code"
-                />
-              </el-option-group>
-            </el-select>
-          </div>
-          <div class="form-group" style="width: 190px">
-            <label>解析页码范围（PDF）</label>
-            <el-input v-model="pageRange" placeholder="如 1-4 或 1,3" />
-          </div>
-          <div class="form-group" style="width: 240px">
-            <label>解析档位</label>
-            <el-select v-model="parseMode">
-              <el-option label="快档 · 本地 OCR" value="fast" />
-              <el-option label="精档 · 视觉模型逐题精读" value="precise" />
-            </el-select>
-          </div>
-        </div>
-
-        <div class="privacy-notice">
-          <ShieldCheck :size="16" class="privacy-icon" />
-          <span>
-            <strong>隐私边界保障：</strong>上传后立即在服务端重编码剥离 GPS/设备 EXIF；外呼 OCR/VLM 前由 OpenCV 自动遮盖页眉姓名与左侧密封线学号。
-          </span>
-        </div>
-
-        <div class="action-bar">
-          <el-button type="primary" size="large" :loading="uploading" @click="startPipeline">
-            <Cpu :size="16" style="margin-right: 6px" />开始脱敏解析与归因
-          </el-button>
-          <el-button v-if="activeTask?.status === 'SUCCEEDED'" type="success" size="large" @click="router.push(`/task/${activeTask.id}`)">
-            进入试卷归因工作台
-            <ArrowRight :size="16" style="margin-left: 6px" />
-          </el-button>
-        </div>
-      </section>
-
-      <!-- 右侧 8 态流水线实时进度 -->
-      <section class="paper-card status-card">
-        <div class="status-head">
-          <div>
-            <div class="status-kicker">异步解析状态</div>
-            <h2 class="editorial-title status-title">全链路可观测状态机</h2>
-          </div>
-          <DotWorkingIndicator
-            :state="!activeTask ? 'idle' : activeTask.status === 'SUCCEEDED' ? 'done' : activeTask.status === 'FAILED' ? 'error' : 'working'"
-            :label="activeTask ? `${activeTask.status} · ${activeTask.progress}%` : '等待提交'"
-          />
-        </div>
-
-        <div class="pipeline-motion-bar">
-          <BorderBeam
-            v-if="activeTask && activeTask.status !== 'SUCCEEDED'"
-            :duration="3"
-            color-from="#38BDF8"
-            color-to="#2DD4BF"
-            :border-width="1.2"
-          />
-          <div class="pipeline-motion-visuals">
-            <ThinkingOrb :size="40" :speed="activeTask && activeTask.status !== 'SUCCEEDED' ? 1.8 : 0.75" />
-            <DotGridLoader :size="32" :grid="8" />
-          </div>
-          <div class="pipeline-motion-copy">
-            <strong>{{ activeTask ? (activeTask.status === 'SUCCEEDED' ? '全链路归因已完成' : '多模态引擎实时解析中…') : 'OCR + RAG 归因引擎待命' }}</strong>
-            <span>OpenCV 脱敏矫正 · 双栏结构化识别 · 引用闭合校验</span>
-          </div>
-        </div>
-
-        <div v-if="activeTask" class="trace-strip num-tabular">
-          <span>任务号：{{ activeTask.taskNo }}</span>
-          <span>traceId：{{ activeTask.traceId }}</span>
-        </div>
-
-        <el-progress
-          v-if="activeTask"
-          :percentage="activeTask.progress"
-          :stroke-width="8"
-          :status="activeTask.status === 'SUCCEEDED' ? 'success' : activeTask.status === 'FAILED' ? 'exception' : undefined"
-          style="margin: 14px 0 18px"
-        />
-
-        <div class="timeline">
-          <div
-            v-for="(st, idx) in pipelineStages"
-            :key="st.status"
-            class="timeline-step"
-            :class="{
-              done: currentStageIndex > idx || (activeTask?.status === 'SUCCEEDED' && idx === 5),
-              active: currentStageIndex === idx && activeTask?.status !== 'SUCCEEDED'
-            }"
+          <label
+            class="dropzone optical-lightbox desktop-only"
+            :class="{ filled: Boolean(selectedFile), 'has-preview': Boolean(previewUrl), 'is-scanning': isProcessing }"
+            @mouseenter="dropzoneHover = true"
+            @mouseleave="dropzoneHover = false; onLightboxLeave()"
+            @dragenter="dropzoneHover = true"
+            @dragleave="dropzoneHover = false"
+            @drop="dropzoneHover = false"
+            @pointermove="onLightboxMove"
           >
-            <div class="step-dot">
-              <CheckCircle2 v-if="currentStageIndex > idx || (activeTask?.status === 'SUCCEEDED' && idx === 5)" :size="16" />
-              <Loader2 v-else-if="currentStageIndex === idx" :size="15" class="spin" />
-              <Layers v-else :size="14" />
+            <DissolveUploadAura
+              v-if="!previewUrl"
+              :converge="dropzoneHover || Boolean(selectedFile)"
+              :processing="isProcessing"
+              :paused="!pageActive"
+            />
+            <input type="file" accept=".jpg,.jpeg,.png,.pdf" class="file-input" @change="onFileChange" />
+
+            <!-- 暗房取景器顶部遥测条 -->
+            <div class="lightbox-top num-tabular">
+              <span class="telemetry-tag">
+                <Crosshair :size="10" style="display: inline; vertical-align: -1px; margin-right: 4px" />
+                LIGHTBOX // {{ previewUrl ? 'SPECIMEN LOADED' : 'VIEWFINDER' }}
+              </span>
+              <div class="lightbox-top-ops">
+                <span v-if="previewUrl && lightboxCursor.inside" class="coord-pill">
+                  X {{ lightboxCursor.x.toFixed(2) }} · Y {{ lightboxCursor.y.toFixed(2) }}
+                </span>
+                <button
+                  v-if="previewUrl"
+                  type="button"
+                  class="privacy-toggle-btn"
+                  :class="{ active: showPrivacyPreview }"
+                  @click.prevent.stop="showPrivacyPreview = !showPrivacyPreview"
+                >
+                  <Eye v-if="showPrivacyPreview" :size="11" />
+                  <EyeOff v-else :size="11" />
+                  <span>{{ showPrivacyPreview ? '脱敏预览已开' : '预览脱敏区' }}</span>
+                </button>
+              </div>
             </div>
-            <div class="step-body">
-              <div class="step-title">{{ st.title }}</div>
-              <div class="step-desc">{{ st.desc }}</div>
+
+            <!-- 已有图像预览时：光学暗房看片台 -->
+            <div v-if="previewUrl && selectedFile" class="lightbox-stage">
+              <div class="specimen-frame">
+                <img :src="previewUrl" alt="待解析试卷预览" class="specimen-img" draggable="false" />
+
+                <!-- OpenCV 隐私脱敏预览区 -->
+                <div v-if="showPrivacyPreview" class="mask-overlay" aria-hidden="true">
+                  <div class="mask-zone mask-zone--header">
+                    <span>页眉姓名区 · OpenCV 遮蔽</span>
+                  </div>
+                  <div class="mask-zone mask-zone--binding">
+                    <span>密封线学号区</span>
+                  </div>
+                </div>
+
+                <!-- 解析中青蓝激光扫描线 -->
+                <div v-if="isProcessing" class="scan-beam" aria-hidden="true">
+                  <span class="scan-badge num-tabular">
+                    <ScanLine :size="11" />{{ activeTask?.status }} · {{ activeTask?.progress }}%
+                  </span>
+                </div>
+
+                <!-- 光学悬停十字准星 -->
+                <div
+                  v-if="lightboxCursor.inside"
+                  class="lightbox-crosshair"
+                  :style="{
+                    '--cx': `${(lightboxCursor.x * 100).toFixed(2)}%`,
+                    '--cy': `${(lightboxCursor.y * 100).toFixed(2)}%`
+                  }"
+                  aria-hidden="true"
+                />
+
+                <!-- 解析完成印章 -->
+                <span v-if="activeTask?.status === 'SUCCEEDED'" class="archive-seal num-tabular">
+                  ARCHIVE READY
+                </span>
+              </div>
+
+              <div class="lightbox-foot num-tabular">
+                <span class="lf-name">{{ selectedFile.name }}</span>
+                <span class="lf-meta">{{ Math.max(1, Math.round(selectedFile.size / 1024)) }} KB · 点击更换</span>
+              </div>
+            </div>
+
+            <!-- 空态或 PDF 时 -->
+            <template v-else>
+              <div class="dropzone-icon">
+                <FileCheck2 v-if="selectedFile" :size="30" />
+                <FileUp v-else :size="30" />
+              </div>
+              <div v-if="selectedFile" class="dropzone-title">{{ selectedFile.name }}</div>
+              <div v-else class="dropzone-title">点击选择或拖拽试卷 / 课程文档至此</div>
+              <div class="dropzone-sub">
+                <template v-if="selectedFile">
+                  大小 {{ Math.max(1, Math.round(selectedFile.size / 1024)) }} KB · 点击可重新选择
+                </template>
+                <template v-else>
+                  支持多学科单双栏试卷、红笔批改件与 PDF 讲义，单页端到端 P95 ≤ 30 秒
+                </template>
+              </div>
+            </template>
+          </label>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>学科知识包 · 分片 FAISS</label>
+              <el-select v-model="subject" style="width: 100%">
+                <el-option-group v-for="[stage, items] in subjectStore.groupedPacks" :key="stage" :label="stage">
+                  <el-option
+                    v-for="pack in items"
+                    :key="pack.code"
+                    :label="`${pack.name}（${pack.kpCount} 知识点 · ${pack.chunkCount} 卡片）`"
+                    :value="pack.code"
+                  />
+                </el-option-group>
+              </el-select>
+            </div>
+            <div class="form-group" style="width: 190px; flex: 0 0 190px">
+              <label>解析页码范围（PDF）</label>
+              <el-input v-model="pageRange" placeholder="如 1-4 或 1,3" />
             </div>
           </div>
-        </div>
-      </section>
-    </div>
 
-    <TransferGlowOverlay
-      :visible="submitGlowOpen"
-      step-one-text="正在剥离 EXIF 并投递脱敏队列…"
-      step-two-text="试卷解析任务已入队"
-      detail="右侧 8 态可观测状态机已自动开启实时追踪"
-      @done="submitGlowOpen = false"
-    />
-  </div>
+          <!-- 双档物理拨片选择器 -->
+          <div class="mode-block">
+            <div class="mode-block__label">
+              <span>双档解析引擎</span>
+              <span class="telemetry-tag">{{ parseMode === 'fast' ? 'ONNX STACK' : 'MINERU + VLM' }}</span>
+            </div>
+            <div class="mode-cards">
+              <button
+                type="button"
+                class="mode-card"
+                :class="{ active: parseMode === 'fast' }"
+                @click="parseMode = 'fast'"
+              >
+                <div class="mc-head">
+                  <span class="mc-title"><Zap :size="13" />快档 · 光学快读</span>
+                  <span class="mc-tag num-tabular">P50 ≈ 1.1s</span>
+                </div>
+                <p class="mc-desc">OpenCV 矫正 + RapidOCR + 启发式切题，日常刷题首选</p>
+              </button>
+
+              <button
+                type="button"
+                class="mode-card mode-card--precise"
+                :class="{ active: parseMode === 'precise' }"
+                data-spark="vermilion"
+                @click="parseMode = 'precise'"
+              >
+                <div class="mc-head">
+                  <span class="mc-title"><ScanLine :size="13" />精档 · 视觉模型精读</span>
+                  <span class="mc-tag mc-tag--formula num-tabular">FORMULA++</span>
+                </div>
+                <p class="mc-desc">MinerU 版面 + LaTeX 公式还原，异常自动回落快档</p>
+              </button>
+            </div>
+          </div>
+
+          <div class="privacy-notice">
+            <ShieldCheck :size="16" class="privacy-icon" />
+            <span>
+              <strong>隐私边界保障：</strong>上传后立即在服务端重编码剥离 GPS/设备 EXIF；外呼 OCR/VLM 前由 OpenCV 自动遮盖页眉姓名与左侧密封线学号。
+            </span>
+          </div>
+
+          <div class="action-bar">
+            <span ref="startBtnRef" class="magnet-wrap">
+              <el-button type="primary" size="large" :loading="uploading" @click="startPipeline">
+                <Cpu :size="16" style="margin-right: 6px" />开始脱敏解析与归因
+              </el-button>
+            </span>
+            <el-button v-if="activeTask?.status === 'SUCCEEDED'" type="success" size="large" @click="router.push(`/task/${activeTask.id}`)">
+              进入试卷归因工作台
+              <ArrowRight :size="16" style="margin-left: 6px" />
+            </el-button>
+          </div>
+        </section>
+
+        <!-- 右侧 8 态流水线实时进度 -->
+        <section class="paper-card optical-frame status-card">
+          <div class="status-head">
+            <div>
+              <div class="telemetry-tag">PIPELINE TELEMETRY // 异步状态机</div>
+              <h2 class="editorial-title status-title">全链路可观测状态机</h2>
+            </div>
+            <DotWorkingIndicator
+              :state="!activeTask ? 'idle' : activeTask.status === 'SUCCEEDED' ? 'done' : activeTask.status === 'FAILED' ? 'error' : 'working'"
+              :label="activeTask ? `${activeTask.status} · ${activeTask.progress}%` : '等待提交'"
+            />
+          </div>
+
+          <div class="pipeline-motion-bar">
+            <BorderBeam
+              v-if="isProcessing"
+              :duration="3"
+              color-from="#38BDF8"
+              color-to="#2DD4BF"
+              :border-width="1.2"
+            />
+            <div class="pipeline-motion-visuals">
+              <ThinkingOrb :size="40" :speed="isProcessing ? 1.8 : 0.75" />
+              <DotGridLoader :size="32" :grid="8" />
+            </div>
+            <div class="pipeline-motion-copy">
+              <strong>{{ activeTask ? (activeTask.status === 'SUCCEEDED' ? '全链路归因已完成' : '多模态引擎实时解析中…') : 'OCR + RAG 归因引擎待命' }}</strong>
+              <span>OpenCV 脱敏矫正 · 双栏结构化识别 · 引用闭合校验</span>
+            </div>
+          </div>
+
+          <div v-if="activeTask" class="trace-strip num-tabular">
+            <span>任务号：{{ activeTask.taskNo }}</span>
+            <span>traceId：{{ activeTask.traceId }}</span>
+          </div>
+
+          <el-progress
+            v-if="activeTask"
+            :percentage="activeTask.progress"
+            :stroke-width="8"
+            :status="activeTask.status === 'SUCCEEDED' ? 'success' : activeTask.status === 'FAILED' ? 'exception' : undefined"
+            style="margin: 14px 0 18px"
+          />
+
+          <div class="timeline">
+            <div
+              v-for="(st, idx) in pipelineStages"
+              :key="st.status"
+              class="timeline-step"
+              :class="{
+                done: currentStageIndex > idx || (activeTask?.status === 'SUCCEEDED' && idx === 5),
+                active: currentStageIndex === idx && activeTask?.status !== 'SUCCEEDED'
+              }"
+            >
+              <div class="step-dot">
+                <CheckCircle2 v-if="currentStageIndex > idx || (activeTask?.status === 'SUCCEEDED' && idx === 5)" :size="16" />
+                <Loader2 v-else-if="currentStageIndex === idx" :size="15" class="spin" />
+                <Layers v-else :size="14" />
+              </div>
+              <div class="step-body">
+                <div class="step-title">
+                  <span class="step-code num-tabular">0{{ idx + 1 }}</span>
+                  {{ st.title }}
+                </div>
+                <div class="step-desc">{{ st.desc }}</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <TransferGlowOverlay
+        :visible="submitGlowOpen"
+        step-one-text="正在剥离 EXIF 并投递脱敏队列…"
+        step-two-text="试卷解析任务已入队"
+        detail="右侧 8 态可观测状态机已自动开启实时追踪"
+        @done="submitGlowOpen = false"
+      />
+    </div>
+  </OpticalClickSpark>
 </template>
 
 <style scoped>
@@ -965,7 +1109,349 @@ onBeforeUnmount(() => {
 .config-card .form-row .form-group:first-child {
   min-width: 190px;
 }
+
+/* ============ 光学暗房看片台 & 双档物理拨片 ============ */
+.optical-lightbox {
+  position: relative;
+  justify-content: flex-start !important;
+  padding: 12px 14px !important;
+  min-height: 290px !important;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(28, 48, 72, 0.45), rgba(14, 23, 34, 0.92)),
+    linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px) !important;
+  background-size: 100% 100%, 22px 22px, 22px 22px !important;
+}
+
+.optical-lightbox.has-preview {
+  border-style: solid !important;
+  border-color: rgba(56, 189, 248, 0.35) !important;
+}
+
+.optical-lightbox.is-scanning {
+  border-color: rgba(56, 189, 248, 0.72) !important;
+  box-shadow: inset 0 0 24px rgba(56, 189, 248, 0.14);
+}
+
+.lightbox-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.lightbox-top-ops {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.coord-pill {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(14, 23, 34, 0.88);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #7dd3fc;
+}
+
+.privacy-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border-hairline);
+  background: rgba(16, 26, 38, 0.9);
+  color: var(--ink-secondary);
+  font-size: 10.5px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+}
+
+.privacy-toggle-btn:hover,
+.privacy-toggle-btn.active {
+  border-color: rgba(45, 212, 191, 0.65);
+  background: rgba(45, 212, 191, 0.14);
+  color: #5eead4;
+}
+
+.lightbox-stage {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.specimen-frame {
+  position: relative;
+  max-width: 100%;
+  max-height: 240px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  background: #0d1520;
+  box-shadow: 0 10px 26px rgba(4, 10, 18, 0.55);
+}
+
+.specimen-img {
+  display: block;
+  max-width: 100%;
+  max-height: 238px;
+  object-fit: contain;
+}
+
+.mask-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.mask-zone {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: #5eead4;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(45, 212, 191, 0.22),
+    rgba(45, 212, 191, 0.22) 6px,
+    rgba(14, 23, 34, 0.72) 6px,
+    rgba(14, 23, 34, 0.72) 12px
+  );
+  border: 1px dashed rgba(45, 212, 191, 0.75);
+}
+
+.mask-zone--header {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 12%;
+}
+
+.mask-zone--binding {
+  top: 12%;
+  bottom: 0;
+  left: 0;
+  width: 8%;
+  writing-mode: vertical-rl;
+  letter-spacing: 0.08em;
+}
+
+.scan-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2.5px;
+  background: linear-gradient(90deg, transparent, #38bdf8 20%, #a5f3fc 50%, #38bdf8 80%, transparent);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.9), 0 0 32px rgba(56, 189, 248, 0.45);
+  animation: opticalScan 2.1s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.scan-badge {
+  position: absolute;
+  right: 8px;
+  top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(14, 23, 34, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  color: #7dd3fc;
+  font-size: 9.5px;
+}
+
+@keyframes opticalScan {
+  0% {
+    transform: translateY(8px);
+  }
+  100% {
+    transform: translateY(220px);
+  }
+}
+
+.lightbox-crosshair {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.lightbox-crosshair::before,
+.lightbox-crosshair::after {
+  content: '';
+  position: absolute;
+  background: rgba(56, 189, 248, 0.34);
+}
+
+.lightbox-crosshair::before {
+  left: 0;
+  right: 0;
+  top: var(--cy);
+  height: 1px;
+}
+
+.lightbox-crosshair::after {
+  top: 0;
+  bottom: 0;
+  left: var(--cx);
+  width: 1px;
+}
+
+.archive-seal {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #5eead4;
+  background: rgba(14, 23, 34, 0.9);
+  border: 1px solid rgba(45, 212, 191, 0.65);
+  box-shadow: inset 0 0 0 2px rgba(45, 212, 191, 0.22);
+}
+
+.lightbox-foot {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.lf-name {
+  color: var(--ink-primary);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lf-meta {
+  flex-shrink: 0;
+  color: #7dd3fc;
+}
+
+.mode-block {
+  margin-top: 14px;
+}
+
+.mode-block__label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+.mode-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mode-card {
+  padding: 10px 12px;
+  border-radius: 7px;
+  border: 1px solid var(--border-hairline);
+  background: rgba(16, 26, 38, 0.72);
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.mode-card:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.mode-card.active {
+  border-color: rgba(56, 189, 248, 0.72);
+  background: rgba(47, 148, 234, 0.14);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.15);
+}
+
+.mode-card--precise.active {
+  border-color: rgba(244, 63, 94, 0.62);
+  background: rgba(244, 63, 94, 0.11);
+  box-shadow: 0 0 14px rgba(244, 63, 94, 0.14);
+}
+
+.mc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.mc-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.mc-tag {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(56, 189, 248, 0.14);
+  color: #7dd3fc;
+}
+
+.mc-tag--formula {
+  background: rgba(244, 63, 94, 0.16);
+  color: #fda4af;
+}
+
+.mc-desc {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+.magnet-wrap {
+  display: inline-flex;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.step-code {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #38bdf8;
+  margin-right: 5px;
+}
+
 @media (max-width: 960px) {
+  .mode-cards {
+    grid-template-columns: 1fr;
+  }
   .upload-grid {
     grid-template-columns: 1fr;
     /* 单栏堆叠时按内容自然高度，不强撑一屏 */

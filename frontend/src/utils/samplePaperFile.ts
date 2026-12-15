@@ -1,3 +1,17 @@
+interface SampleAsset {
+  url: string
+  fileName: string
+}
+
+const REAL_SAMPLE_ASSETS: Record<string, SampleAsset> = {
+  college_math: { url: '/samples/college-math-real.png', fileName: '高等数学期中A卷-真实手写样卷.png' },
+  math_high: { url: '/samples/math-high-real.png', fileName: '高中数学解答题-真实手写样卷.png' },
+  physics_high: { url: '/samples/physics-graded.png', fileName: '大学物理-手写红笔批改样卷.png' },
+  college_physics: { url: '/samples/physics-graded.png', fileName: '大学物理-手写红笔批改样卷.png' },
+  digital_circuit: { url: '/samples/digital-circuit-graded.png', fileName: '数字电子技术-手写红笔批改样卷.png' },
+  programming: { url: '/samples/programming-graded.png', fileName: 'C语言程序设计-手写红笔批改样卷.png' }
+}
+
 interface SampleTemplate {
   fileName: string
   headerTitle: string
@@ -133,6 +147,21 @@ const TEMPLATES: Record<string, SampleTemplate> = {
  * 页眉学生信息区、双栏题干与红笔批改标记），在离线与实时后端上传全链路均可通过真实校验。
  */
 export async function buildDemoMathPaperFile(subjectCode = 'math_high'): Promise<File> {
+  const realAsset = REAL_SAMPLE_ASSETS[subjectCode]
+  if (realAsset && typeof window !== 'undefined' && typeof fetch === 'function') {
+    try {
+      const resp = await fetch(realAsset.url)
+      if (resp.ok) {
+        const blob = await resp.blob()
+        const head = new Uint8Array(await blob.slice(0, 4).arrayBuffer())
+        if (head[0] === 0x89 && head[1] === 0x50 && head[2] === 0x4e && head[3] === 0x47) {
+          return new File([blob], realAsset.fileName, { type: 'image/png' })
+        }
+      }
+    } catch {
+      // 单测或离线静态资源不可达时自动回落下方合成卷
+    }
+  }
   const tpl = TEMPLATES[subjectCode] || TEMPLATES.math_high
   if (typeof document !== 'undefined') {
     const canvas = document.createElement('canvas')

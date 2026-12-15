@@ -24,6 +24,10 @@ public record QuestionView(
         Integer needsReview,
         Integer isReviewed,
         String source,
-        List<String> kpCodes
+        List<String> kpCodes,
+        String vlmCandidateStem,
+        String vlmCandidateAnswer,
+        String reviewReason,
+        BigDecimal vlmEditRatio
 ) {
 }

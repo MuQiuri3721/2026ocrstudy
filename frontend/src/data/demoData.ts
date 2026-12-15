@@ -326,6 +326,10 @@ export const DEMO_QUESTIONS: Record<number, QuestionItem[]> = {
       ocrConfidence: 0.642,
       needsReview: true,
       isReviewed: false,
+      reviewReason: 'vlm_conflict',
+      vlmEditRatio: 0.58,
+      vlmCandidateStem: '（17分）已知椭圆 $C: \\frac{x^2}{4} + \\frac{y^2}{3} = 1$，右焦点为 $F$，过 $F$ 的直线 $l$ 交 $C$ 于 $A, B$ 两点，求弦长 $|AB|$ 的最小值。',
+      vlmCandidateAnswer: '设 $l: y = k(x-1)$，联立得 $|AB| = \\frac{12(1+k^2)}{3+4k^2}$，取 $k=0$ 得最小值为 $4$。',
       source: 'vlm_fallback',
       knowledgePoints: [{ kpCode: 'KP-CON-05', kpName: '椭圆焦点弦长与斜率讨论', chapter: '平面解析几何', confidence: 0.92 }]
     }

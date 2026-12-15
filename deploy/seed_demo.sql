@@ -150,6 +150,20 @@ INSERT IGNORE INTO question(id, user_id, task_id, page_id, qid, bbox, bbox_coord
 (5, 1, 2, 2, 'Q5', '[80,120,900,200]', 'processed', '求 sin30° 的值。', '求 sin30° 的值。', '1/2', '1/2', 'correct', 6, 6, 1.0, 0.93, 0, 0, 'ocr_paper_api'),
 (6, 1, 2, 2, 'Q6', '[80,120,900,200]', 'processed', '求函数 $y=x^3-3x$ 的极值点。', '求函数 $y=x^3-3x$ 的极值点。', 'x=±1', 'x=±1', 'wrong', 0, 8, 1.0, 0.93, 0, 0, 'ocr_paper_api');
 
+-- 为演示任务 1 的 Q3 预置一条 OCR/VLM 冲突待校对样例，便于直观体验双候选人机协同校对
+UPDATE question
+SET stem='解方程 2^(x-l)=8。',
+    original_stem='解方程 2^(x-l)=8。',
+    answer_text='x-l=3, x=4',
+    original_answer='x-l=3, x=4',
+    ocr_confidence=0.580,
+    needs_review=1,
+    review_reason='vlm_conflict',
+    vlm_candidate_stem='解方程 $2^{x-1}=8$。',
+    vlm_candidate_answer='$x - 1 = 3 \\Rightarrow x = 4$',
+    vlm_edit_ratio=0.615
+WHERE id=3 AND task_id=1 AND is_reviewed=0;
+
 INSERT IGNORE INTO question_kp(user_id, question_id, kp_code, confidence) VALUES
 (1, 1, 'HS-M-FUNC-001', 0.92),
 (1, 2, 'HS-M-FUNC-002', 0.92),

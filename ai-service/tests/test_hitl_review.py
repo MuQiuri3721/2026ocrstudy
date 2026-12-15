@@ -1,0 +1,204 @@
+import asyncio
+from pathlib import Path
+
+import httpx
+import numpy as np
+
+from app.llm.client import LlmClient
+from app.pipelines.ocr_adapter import MockDemoAdapter, OcrBlock
+from app.pipelines.orchestrator import OfflinePipeline
+from app.pipelines.structure import TextLine, analyze_page
+from app.pipelines.vlm_fallback import (
+    OpenAIVisionVlmClient,
+    VlmCandidate,
+    has_latex_formula,
+    precise_read_questions,
+    refine_with_vlm,
+)
+from app.rag.embedder import HashingEmbedder
+from app.rag.index_reader import Chunk, ChunkIndex
+
+
+def test_has_latex_formula_detects_math_markers():
+    assert has_latex_formula(r"解方程 $2^{x-1}=8$") is True
+    assert has_latex_formula(r"\frac{1}{2} + x^2") is True
+    assert has_latex_formula("这是一段普通语文阅读题文本") is False
+    assert has_latex_formula("") is False
+
+
+def test_formula_conflict_adopts_vlm_while_flagging_review_and_preserving_ocr():
+    image = np.full((300, 500, 3), 255, dtype=np.uint8)
+    blocks = [
+        OcrBlock("1. f(x)=l/x 乱码", (20, 40, 460, 100), 0.52),
+        OcrBlock("2. 已知函数图像经过原点", (20, 140, 460, 190), 0.55),
+    ]
+
+    async def fake_handler(request: httpx.Request) -> httpx.Response:
+        # 第一次返回含 LaTeX 的公式（与 garbled OCR 差异 > 0.5），第二次返回纯文本差异
+        import json
+
+        body = json.loads(request.content)
+        text = body["messages"][0]["content"][0]["text"]
+        assert "LaTeX" in text
+        fake_handler.calls += 1
+        content = (
+            r"1. $\int_0^1 \frac{dx}{x^2+1}$"
+            if fake_handler.calls == 1
+            else "2. 这道题被完全改写了另一个无关的中文长句"
+        )
+        return httpx.Response(200, json={"choices": [{"message": {"content": content}}]})
+
+    fake_handler.calls = 0
+
+    client = OpenAIVisionVlmClient(
+        base_url="https://example.com/v1",
+        api_key="sk-test",
+        model="qwen-vl-ocr",
+        transport=httpx.MockTransport(fake_handler),
+    )
+    updated, stats = client.refine_blocks_sync(image, blocks)
+
+    assert stats["checked"] == 2
+    assert stats["adopted"] == 1
+    assert stats["review_flagged"] == 2
+
+    # 第 1 块是公式冲突：采用 VLM LaTeX，同时保留 OCR 原文并标待校对
+    assert updated[0].text == r"1. $\int_0^1 \frac{dx}{x^2+1}$"
+    assert updated[0].vlm_candidate == r"1. $\int_0^1 \frac{dx}{x^2+1}$"
+    assert updated[0].ocr_raw_text == "1. f(x)=l/x 乱码"
+    assert updated[0].needs_review is True
+    assert updated[0].review_reason == "vlm_formula_conflict"
+
+    # 第 2 块是纯文本冲突：保留 OCR 原文，同时不丢弃 VLM 候选
+    assert updated[1].text == "2. 已知函数图像经过原点"
+    assert updated[1].vlm_candidate == "2. 这道题被完全改写了另一个无关的中文长句"
+    assert updated[1].ocr_raw_text == "2. 已知函数图像经过原点"
+    assert updated[1].needs_review is True
+    assert updated[1].review_reason == "vlm_conflict"
+
+
+def test_vlm_failure_records_vlm_failed_reason():
+    candidate = VlmCandidate(OcrBlock("1. 题干", (0, 0, 20, 20), 0.5), np.zeros((20, 20, 3), dtype=np.uint8))
+
+    async def failing_vlm(_crop):
+        raise TimeoutError("timeout")
+
+    results = asyncio.run(refine_with_vlm([candidate], failing_vlm))
+    assert results[0].adopted is False
+    assert results[0].needs_review is True
+    assert results[0].review_reason == "vlm_failed"
+
+
+def test_structure_propagates_dual_candidates_to_question():
+    lines = [
+        TextLine(
+            "1. 解方程 2^(x-l)=8",
+            40,
+            50,
+            600,
+            85,
+            confidence=0.58,
+            vlm_candidate=r"1. 解方程 $2^{x-1}=8$",
+            ocr_raw_text="1. 解方程 2^(x-l)=8",
+            needs_review=True,
+            review_reason="vlm_conflict",
+            vlm_edit_ratio=0.615,
+        ),
+        TextLine(
+            "x-l=3, x=4",
+            110,
+            100,
+            400,
+            135,
+            confidence=0.62,
+            vlm_candidate=r"$x - 1 = 3 \Rightarrow x = 4$",
+            ocr_raw_text="x-l=3, x=4",
+            needs_review=True,
+            review_reason="vlm_formula_conflict",
+            vlm_edit_ratio=0.55,
+        ),
+    ]
+    page = analyze_page(lines, page_width=800)
+    assert len(page["questions"]) == 1
+    q = page["questions"][0]
+    assert q["original_stem"] == "1. 解方程 2^(x-l)=8"
+    assert q["vlm_candidate_stem"] == r"1. 解方程 $2^{x-1}=8$"
+    assert q["original_answer"] == "x-l=3, x=4"
+    assert q["vlm_candidate_answer"] == r"$x - 1 = 3 \Rightarrow x = 4$"
+    assert q["needs_review"] is True
+    assert q["review_reason"] == "vlm_conflict"
+    assert q["vlm_edit_ratio"] == 0.615
+
+
+def test_agent_only_mode_uses_proofread_questions_without_ocr(tmp_path: Path):
+    embedder = HashingEmbedder(dim=64)
+    chunks = [
+        Chunk(
+            chunk_code="CHK-0001",
+            kp_code="HS-M-DER-003",
+            content="导数大于零的区间函数递增，求单调区间先求导并解不等式。",
+        )
+    ]
+    chunk_index = ChunkIndex.build(chunks, embedder=embedder)
+
+    class FailingAdapter(MockDemoAdapter):
+        def parse(self, image_path: str):
+            raise AssertionError("agent_only 模式不应该重新触发 OCR")
+
+    pipeline = OfflinePipeline(
+        index=chunk_index,
+        embedder=embedder,
+        llm=LlmClient(api_key=""),
+        adapter=FailingAdapter(),
+        data_dir=tmp_path,
+    )
+    payload = {
+        "mode": "agent_only",
+        "taskNo": "T-AGENT-ONLY-1",
+        "subject": "math_high",
+        "pages": [{"pageNo": 1, "rawImagePath": "demo/paper-1.png", "layout": "single_column"}],
+        "questions": [
+            {
+                "qid": "Q3",
+                "pageNo": 1,
+                "bbox": [80, 120, 800, 260],
+                "bboxCoord": "processed",
+                "stem": "人工校对后题干：求函数 f(x)=x^3-3x 的单调递增区间。",
+                "originalStem": "原 OCR 错字题干",
+                "answerText": "人工补全作答：x<-1 或 x>1",
+                "originalAnswer": "原 OCR 作答",
+                "markType": "wrong",
+                "score": 0,
+                "fullScore": 12,
+                "ocrConfidence": 0.58,
+                "needsReview": False,
+            }
+        ],
+    }
+
+    res = pipeline.run(payload)
+    qs = res["result"]["questions"]
+    assert len(qs) == 1
+    assert qs[0]["stem"].startswith("人工校对后题干")
+    assert qs[0]["originalStem"] == "原 OCR 错字题干"
+    assert qs[0]["answerText"] == "人工补全作答：x<-1 或 x>1"
+    assert qs[0]["markType"] == "wrong"
+    assert qs[0]["fullScore"] == 12
+    assert res["result"]["analyses"][0]["kpCode"] == "HS-M-DER-003"
+
+
+def test_precise_read_questions_handles_empty_and_valid_crops():
+    image = np.full((120, 200, 3), 255, dtype=np.uint8)
+
+    async def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json={"choices": [{"message": {"content": r"\(x^2+1\)"}}]})
+
+    client = OpenAIVisionVlmClient(
+        base_url="https://example.com/v1",
+        api_key="sk-test",
+        model="qwen-vl-ocr",
+        transport=httpx.MockTransport(handler),
+    )
+    out = precise_read_questions(client, image, [(10, 10, 180, 100), (0, 0, 2, 2)])
+    assert out[0] == "$x^2+1$"
+    assert out[1] is None

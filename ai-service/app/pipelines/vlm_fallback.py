@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 import base64
 import logging
+import re
 from dataclasses import dataclass
 from typing import Any, Awaitable, Callable
 
@@ -35,6 +36,19 @@ class VlmRefinement:
     adopted: bool
     needs_review: bool
     edit_ratio: float
+    review_reason: str | None = None
+
+
+_LATEX_FORMULA_RE = re.compile(
+    r"(\$[^$\n]+\$|\\(?:frac|sqrt|int|sum|prod|lim|alpha|beta|gamma|theta|lambda|pi|le|ge|ne|approx|times|cdot|Rightarrow|rightarrow)\b|[A-Za-z0-9)\]]\^\{?[A-Za-z0-9+-]+\}?|[A-Za-z]\s*_\s*\{?[A-Za-z0-9]+\}?)"
+)
+
+
+def has_latex_formula(text: str | None) -> bool:
+    """判断 VLM 转录结果中是否包含可渲染的数学公式/上下标标记。"""
+    if not text:
+        return False
+    return bool(_LATEX_FORMULA_RE.search(text))
 
 
 def normalize_text(text: str) -> str:
@@ -98,15 +112,23 @@ async def refine_with_vlm(
             try:
                 vlm_text = await asyncio.wait_for(vlm_call(candidate.crop), timeout=timeout)
             except Exception:
-                return VlmRefinement(candidate.block, None, False, True, 1.0)
+                return VlmRefinement(candidate.block, None, False, True, 1.0, review_reason="vlm_failed")
 
         if not vlm_text:
-            return VlmRefinement(candidate.block, None, False, True, 1.0)
+            return VlmRefinement(candidate.block, None, False, True, 1.0, review_reason="vlm_failed")
 
         ratio = edit_distance_ratio(candidate.block.text, vlm_text)
         if ratio <= distance_threshold:
-            return VlmRefinement(candidate.block, vlm_text, True, False, ratio)
-        return VlmRefinement(candidate.block, vlm_text, False, True, ratio)
+            return VlmRefinement(candidate.block, vlm_text, True, False, ratio, review_reason=None)
+        if has_latex_formula(vlm_text):
+            # 公式/手写场景下本地 OCR 常为乱码，编辑距离高恰恰说明 VLM 还原了 LaTeX：
+            # 优先采用可读公式并保留原始 OCR，同时标 needs_review 待人工确认。
+            return VlmRefinement(
+                candidate.block, vlm_text, True, True, ratio, review_reason="vlm_formula_conflict"
+            )
+        return VlmRefinement(
+            candidate.block, vlm_text, False, True, ratio, review_reason="vlm_conflict"
+        )
 
     return list(await asyncio.gather(*(run(candidate) for candidate in candidates)))
 
@@ -127,7 +149,7 @@ class OpenAIVisionVlmClient:
         self,
         base_url: str = "https://dashscope.aliyuncs.com/compatible-mode/v1",
         api_key: str = "",
-        model: str = "qwen-vl-ocr",
+        model: str = "qwen3.5-ocr",
         timeout: float = 15.0,
         max_crops: int = VLM_MAX_PER_TASK,
         formula_enhance: bool = False,
@@ -135,7 +157,7 @@ class OpenAIVisionVlmClient:
     ) -> None:
         self.base_url = (base_url or "https://dashscope.aliyuncs.com/compatible-mode/v1").rstrip("/")
         self.api_key = api_key.strip()
-        self.model = model or "qwen-vl-ocr"
+        self.model = model or "qwen3.5-ocr"
         self.timeout = timeout
         self.max_crops = max(1, min(VLM_MAX_PER_TASK, max_crops))
         self.formula_enhance = bool(formula_enhance)
@@ -149,7 +171,7 @@ class OpenAIVisionVlmClient:
         if not self.enabled:
             return None
         data_url = encode_crop_data_url(crop)
-        payload = {
+        payload: dict[str, Any] = {
             "model": self.model,
             "temperature": 0.0,
             "max_tokens": 300,
@@ -163,8 +185,10 @@ class OpenAIVisionVlmClient:
                 }
             ],
         }
+        if self.model.startswith("qwen3"):
+            payload["enable_thinking"] = False
         headers = {"Authorization": f"Bearer {self.api_key}"}
-        client_kwargs: dict[str, Any] = {"timeout": self.timeout}
+        client_kwargs: dict[str, Any] = {"timeout": self.timeout, "trust_env": False}
         if self._transport is not None:
             client_kwargs["transport"] = self._transport
         async with httpx.AsyncClient(**client_kwargs) as client:
@@ -223,19 +247,52 @@ class OpenAIVisionVlmClient:
             ref = by_key.get((blk.page_no, blk.bbox, blk.text))
             if ref and ref.adopted and ref.vlm_text:
                 adopted += 1
-                updated.append(
-                    OcrBlock(
-                        text=ref.vlm_text,
-                        bbox=blk.bbox,
-                        confidence=max(blk.confidence, 0.85),
-                        page_no=blk.page_no,
-                        latex=blk.latex,
+                if ref.needs_review:
+                    flagged += 1
+                    updated.append(
+                        OcrBlock(
+                            text=ref.vlm_text,
+                            bbox=blk.bbox,
+                            confidence=blk.confidence,
+                            page_no=blk.page_no,
+                            latex=blk.latex,
+                            vlm_candidate=ref.vlm_text,
+                            ocr_raw_text=blk.text,
+                            needs_review=True,
+                            review_reason=ref.review_reason,
+                            vlm_edit_ratio=round(ref.edit_ratio, 3),
+                        )
                     )
-                )
+                else:
+                    updated.append(
+                        OcrBlock(
+                            text=ref.vlm_text,
+                            bbox=blk.bbox,
+                            confidence=max(blk.confidence, 0.85),
+                            page_no=blk.page_no,
+                            latex=blk.latex,
+                        )
+                    )
             else:
                 if ref and ref.needs_review:
                     flagged += 1
-                updated.append(blk)
+                if ref:
+                    updated.append(
+                        OcrBlock(
+                            text=blk.text,
+                            bbox=blk.bbox,
+                            confidence=blk.confidence,
+                            page_no=blk.page_no,
+                            latex=blk.latex,
+                            vlm_candidate=ref.vlm_text,
+                            ocr_raw_text=blk.text,
+                            needs_review=bool(ref.needs_review),
+                            review_reason=ref.review_reason,
+                            vlm_edit_ratio=round(ref.edit_ratio, 3),
+                        )
+                    )
+                else:
+                    updated.append(blk)
 
         return updated, {
             "enabled": True,

@@ -95,10 +95,25 @@ class CallbackResultPersistenceTest {
         String originalStem = jdbcTemplate.queryForObject(
                 "SELECT original_stem FROM question WHERE qid='Q1'", String.class);
         assertEquals("1. 已知函数 f(x)=x^2-4x+3。", originalStem);
+        Integer needsReview = jdbcTemplate.queryForObject(
+                "SELECT needs_review FROM question WHERE qid='Q1'", Integer.class);
+        assertEquals(1, needsReview);
+        String vlmCandidate = jdbcTemplate.queryForObject(
+                "SELECT vlm_candidate_stem FROM question WHERE qid='Q1'", String.class);
+        assertEquals("1. 已知函数 $f(x)=x^2-4x+3$。", vlmCandidate);
         String summary = jdbcTemplate.queryForObject(
                 "SELECT summary FROM analysis_result WHERE task_id="
                         + "(SELECT id FROM parse_task WHERE task_no='T-CB-RESULT')", String.class);
         assertTrue(summary.contains("识别 3 道题"));
+
+        // 模拟人工校对后重新归因（retryCount=1）：回调不得覆盖人工已校对的题干与批改
+        jdbcTemplate.update(
+                "UPDATE question SET stem='人工校对后题干', is_reviewed=1, needs_review=0 WHERE qid='Q1'");
+        JsonNode reanalyzed = sendCallback(callbackBody("SUCCEEDED", 1));
+        assertTrue(reanalyzed.path("applied").asBoolean());
+        String preservedStem = jdbcTemplate.queryForObject(
+                "SELECT stem FROM question WHERE qid='Q1'", String.class);
+        assertEquals("人工校对后题干", preservedStem);
     }
 
     private void assertCounts(int pages, int questions, int kpLinks, int analyses, int variants, int reviews) {
@@ -188,12 +203,21 @@ class CallbackResultPersistenceTest {
         question.put("bbox", List.of(80, 120, 900, 180));
         question.put("bboxCoord", "processed");
         question.put("stem", qid.equals("Q1") ? "1. 已知函数 f(x)=x^2-4x+3。" : qid + " 题干");
+        question.put("originalStem", qid.equals("Q1") ? "1. 已知函数 f(x)=x^2-4x+3。" : qid + " 题干");
         question.put("answerText", "x=2");
+        question.put("originalAnswer", "x=2");
         question.put("markType", markType);
         question.put("score", markType.equals("correct") ? 6 : (markType.equals("half") ? 3 : 0));
         question.put("fullScore", 6);
         question.put("difficulty", 1.0);
-        question.put("ocrConfidence", 0.9);
+        question.put("ocrConfidence", qid.equals("Q1") ? 0.58 : 0.9);
+        question.put("needsReview", qid.equals("Q1"));
+        if (qid.equals("Q1")) {
+            question.put("vlmCandidateStem", "1. 已知函数 $f(x)=x^2-4x+3$。");
+            question.put("vlmCandidateAnswer", "$x=2$");
+            question.put("reviewReason", "vlm_conflict");
+            question.put("vlmEditRatio", 0.55);
+        }
         question.put("kpCodes", kpCodes);
         return question;
     }

@@ -93,14 +93,21 @@ public class CallbackPersistenceService {
             }
             long pageId = pageIds.getOrDefault(question.path("pageNo").asInt(1), fallbackPageId);
             String stem = text(question, "stem");
+            String originalStem = text(question, "originalStem") != null ? text(question, "originalStem") : stem;
             String answer = text(question, "answerText");
+            String originalAnswer = text(question, "originalAnswer") != null ? text(question, "originalAnswer") : answer;
             String markType = text(question, "markType") == null ? "none" : text(question, "markType");
             String bbox = json(question, "bbox");
             String bboxCoord = text(question, "bboxCoord") == null ? "processed" : text(question, "bboxCoord");
+            int needsReview = question.path("needsReview").asBoolean(false) ? 1 : 0;
+            String vlmCandidateStem = text(question, "vlmCandidateStem");
+            String vlmCandidateAnswer = text(question, "vlmCandidateAnswer");
+            String reviewReason = text(question, "reviewReason");
+            Double vlmEditRatio = doubleOrNull(question, "vlmEditRatio");
 
-            List<Long> existing = jdbcTemplate.queryForList(
-                    "SELECT id FROM question WHERE user_id=? AND task_id=? AND qid=?",
-                    Long.class, userId, taskId, qid);
+            List<Map<String, Object>> existing = jdbcTemplate.queryForList(
+                    "SELECT id, is_reviewed FROM question WHERE user_id=? AND task_id=? AND qid=?",
+                    userId, taskId, qid);
             boolean needUpdate = !existing.isEmpty();
             boolean raced = false;
             if (existing.isEmpty()) {
@@ -108,11 +115,13 @@ public class CallbackPersistenceService {
                     jdbcTemplate.update("""
                             INSERT INTO question (user_id, task_id, page_id, qid, bbox, bbox_coord, stem, original_stem,
                                                   answer_text, original_answer, mark_type, score, full_score, difficulty,
-                                                  ocr_confidence, needs_review, is_reviewed, source)
-                            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0, 'ai')
-                            """, userId, taskId, pageId, qid, bbox, bboxCoord, stem, stem, answer, answer,
+                                                  ocr_confidence, needs_review, is_reviewed, source,
+                                                  vlm_candidate_stem, vlm_candidate_answer, review_reason, vlm_edit_ratio)
+                            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 'ai', ?, ?, ?, ?)
+                            """, userId, taskId, pageId, qid, bbox, bboxCoord, stem, originalStem, answer, originalAnswer,
                             markType, doubleOrNull(question, "score"), doubleOrNull(question, "fullScore"),
-                            doubleOrNull(question, "difficulty"), doubleOrNull(question, "ocrConfidence"));
+                            doubleOrNull(question, "difficulty"), doubleOrNull(question, "ocrConfidence"),
+                            needsReview, vlmCandidateStem, vlmCandidateAnswer, reviewReason, vlmEditRatio);
                 } catch (org.springframework.dao.DuplicateKeyException dup) {
                     // 并发回调：另一条线程先插入了同一 (task_id, qid)，用当前读穿透 REPEATABLE READ 快照并走更新
                     raced = true;
@@ -121,24 +130,28 @@ public class CallbackPersistenceService {
                 }
                 existing = jdbcTemplate.queryForList(
                         raced
-                                ? "SELECT id FROM question WHERE user_id=? AND task_id=? AND qid=? FOR UPDATE"
-                                : "SELECT id FROM question WHERE user_id=? AND task_id=? AND qid=?",
-                        Long.class, userId, taskId, qid);
+                                ? "SELECT id, is_reviewed FROM question WHERE user_id=? AND task_id=? AND qid=? FOR UPDATE"
+                                : "SELECT id, is_reviewed FROM question WHERE user_id=? AND task_id=? AND qid=?",
+                        userId, taskId, qid);
             }
             if (existing.isEmpty()) {
                 continue;
             }
-            if (needUpdate) {
+            long qRowId = ((Number) existing.get(0).get("id")).longValue();
+            boolean alreadyReviewed = existing.get(0).get("is_reviewed") instanceof Number n && n.intValue() == 1;
+            if (needUpdate && !alreadyReviewed) {
                 jdbcTemplate.update("""
                         UPDATE question SET page_id=?, bbox=?, bbox_coord=?, stem=?, answer_text=?, mark_type=?,
-                                            score=?, full_score=?, difficulty=?, ocr_confidence=?
+                                            score=?, full_score=?, difficulty=?, ocr_confidence=?, needs_review=?,
+                                            vlm_candidate_stem=?, vlm_candidate_answer=?, review_reason=?, vlm_edit_ratio=?
                         WHERE id=?
                         """, pageId, bbox, bboxCoord, stem, answer, markType,
                         doubleOrNull(question, "score"), doubleOrNull(question, "fullScore"),
                         doubleOrNull(question, "difficulty"), doubleOrNull(question, "ocrConfidence"),
-                        existing.get(0));
+                        needsReview, vlmCandidateStem, vlmCandidateAnswer, reviewReason, vlmEditRatio,
+                        qRowId);
             }
-            questionIds.put(qid, existing.get(0));
+            questionIds.put(qid, qRowId);
         }
         // 重新归因时旧 qid 可能不再出现：先清理其子表，再删题目本身
         List<Map<String, Object>> stale = jdbcTemplate.queryForList(

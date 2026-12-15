@@ -237,6 +237,8 @@ public class QuestionService {
                 question.getAnswerText(), question.getOriginalAnswer(), question.getMarkType(),
                 question.getScore(), question.getFullScore(), question.getDifficulty(),
                 question.getOcrConfidence(), question.getNeedsReview(), question.getIsReviewed(),
-                question.getSource(), kpCodes);
+                question.getSource(), kpCodes,
+                question.getVlmCandidateStem(), question.getVlmCandidateAnswer(),
+                question.getReviewReason(), question.getVlmEditRatio());
     }
 }

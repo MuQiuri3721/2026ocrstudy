@@ -96,9 +96,10 @@ body,
 
 body {
   background-image:
-    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(47, 148, 234, 0.11), transparent 65%),
-    radial-gradient(rgba(127, 152, 178, 0.07) 1px, transparent 1px);
-  background-size: 100% 100%, 26px 26px;
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(47, 148, 234, 0.12), transparent 65%),
+    linear-gradient(to right, var(--blueprint-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--blueprint-grid) 1px, transparent 1px);
+  background-size: 100% 100%, 32px 32px, 32px 32px;
 }
 
 ::selection {
@@ -159,7 +160,7 @@ body {
   }
 }
 
-/* 紧凑顶栏：科技蓝左竖条 + 顶部流动光束 */
+/* 紧凑顶栏：科技蓝左竖条 + 静止光学微光边线 */
 .page-header {
   position: relative;
   overflow: hidden;
@@ -175,37 +176,16 @@ body {
   border-radius: var(--radius-lg);
 }
 
-/* 顶栏流光：只动 transform/opacity（合成层可独立播放，不触发布局与重绘） */
 .page-header::after {
   content: '';
   position: absolute;
   top: 0;
-  left: -35%;
-  width: 35%;
-  height: 1.5px;
-  background: linear-gradient(90deg, transparent, #38BDF8, #7DD3FC, transparent);
-  opacity: 0.75;
-  will-change: transform, opacity;
-  transform: translate3d(0, 0, 0);
-  animation: headerBeam 6.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  left: 16px;
+  right: 16px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.52) 25%, rgba(125, 211, 252, 0.75) 50%, rgba(56, 189, 248, 0.52) 75%, transparent);
+  opacity: 0.7;
   pointer-events: none;
-}
-
-@keyframes headerBeam {
-  0% {
-    transform: translate3d(0%, 0, 0);
-    opacity: 0;
-  }
-  15% {
-    opacity: 0.85;
-  }
-  85% {
-    opacity: 0.85;
-  }
-  100% {
-    transform: translate3d(400%, 0, 0);
-    opacity: 0;
-  }
 }
 
 .page-header__eyebrow {
@@ -348,6 +328,78 @@ body {
   color: var(--ink-secondary);
 }
 
+/* 蓝晒光学框：四角 8px L 型光学定位角标 + 悬停点亮 */
+.optical-frame {
+  position: relative;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.optical-frame::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.62;
+  transition: opacity 0.2s ease;
+  background:
+    linear-gradient(to right, var(--reticle-color) 1.5px, transparent 1.5px) 0 0 / 9px 9px no-repeat,
+    linear-gradient(to bottom, var(--reticle-color) 1.5px, transparent 1.5px) 0 0 / 9px 9px no-repeat,
+    linear-gradient(to left, var(--reticle-color) 1.5px, transparent 1.5px) 100% 0 / 9px 9px no-repeat,
+    linear-gradient(to bottom, var(--reticle-color) 1.5px, transparent 1.5px) 100% 0 / 9px 9px no-repeat,
+    linear-gradient(to right, var(--reticle-color) 1.5px, transparent 1.5px) 0 100% / 9px 9px no-repeat,
+    linear-gradient(to top, var(--reticle-color) 1.5px, transparent 1.5px) 0 100% / 9px 9px no-repeat,
+    linear-gradient(to left, var(--reticle-color) 1.5px, transparent 1.5px) 100% 100% / 9px 9px no-repeat,
+    linear-gradient(to top, var(--reticle-color) 1.5px, transparent 1.5px) 100% 100% / 9px 9px no-repeat;
+}
+
+.optical-frame:hover::before {
+  opacity: 1;
+}
+
+.optical-frame--vermilion {
+  border-top-color: rgba(244, 63, 94, 0.35) !important;
+}
+
+.optical-frame--vermilion::before {
+  background:
+    linear-gradient(to right, var(--stamp-vermilion-border) 1.5px, transparent 1.5px) 0 0 / 9px 9px no-repeat,
+    linear-gradient(to bottom, var(--stamp-vermilion-border) 1.5px, transparent 1.5px) 0 0 / 9px 9px no-repeat,
+    linear-gradient(to left, var(--stamp-vermilion-border) 1.5px, transparent 1.5px) 100% 0 / 9px 9px no-repeat,
+    linear-gradient(to bottom, var(--stamp-vermilion-border) 1.5px, transparent 1.5px) 100% 0 / 9px 9px no-repeat,
+    linear-gradient(to right, var(--stamp-vermilion-border) 1.5px, transparent 1.5px) 0 100% / 9px 9px no-repeat,
+    linear-gradient(to top, var(--stamp-vermilion-border) 1.5px, transparent 1.5px) 0 100% / 9px 9px no-repeat,
+    linear-gradient(to left, var(--stamp-vermilion-border) 1.5px, transparent 1.5px) 100% 100% / 9px 9px no-repeat,
+    linear-gradient(to top, var(--stamp-vermilion-border) 1.5px, transparent 1.5px) 100% 100% / 9px 9px no-repeat;
+}
+
+.telemetry-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent-indigo);
+}
+
+.red-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #FDA4AF;
+  border: 1px solid rgba(244, 63, 94, 0.52);
+  background: rgba(244, 63, 94, 0.12);
+  box-shadow: inset 0 0 0 2px rgba(20, 30, 43, 0.65), inset 0 0 0 3px rgba(244, 63, 94, 0.25);
+  white-space: nowrap;
+}
+
 /* 状态徽章 */
 .pill-badge {
   display: inline-flex;
@@ -406,36 +458,7 @@ body {
   background: linear-gradient(180deg, #359CF2 0%, #247ED0 100%) !important;
   border-color: #38A8F8 !important;
   color: #FFFFFF !important;
-  box-shadow: 0 2px 10px rgba(47, 148, 234, 0.32) !important;
-}
-
-/* 主按钮扫光：同样只走 transform，独立合成层，不重绘按钮渐变 */
-.el-button--primary::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  width: 45%;
-  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.28) 50%, transparent 80%);
-  transform: translate3d(-160%, 0, 0);
-  will-change: transform;
-  animation: btnSheen 5.8s ease-in-out infinite;
-  pointer-events: none;
-}
-
-@keyframes btnSheen {
-  0%, 72% {
-    transform: translate3d(-160%, 0, 0);
-  }
-  100% {
-    transform: translate3d(340%, 0, 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .page-header::after,
-  .el-button--primary::after {
-    animation: none !important;
-  }
+  box-shadow: 0 2px 10px rgba(47, 148, 234, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
 }
 
 /* ------------------------------------------------------------------
@@ -443,22 +466,22 @@ body {
    - html.is-scrolling：主画布滚动中，让出合成线程；停滚 160ms 自动恢复
    - html.is-tab-hidden：切到后台标签页/最小化
    ------------------------------------------------------------------ */
-html.is-scrolling .page-header::after,
-html.is-scrolling .el-button--primary::after,
 html.is-scrolling .ambient-orb,
 html.is-scrolling .ig-ambient,
 html.is-scrolling .ig-spotlight,
 html.is-scrolling .spark-dot,
 html.is-scrolling .effort-stars,
 html.is-scrolling .node-halo,
-html.is-tab-hidden .page-header::after,
-html.is-tab-hidden .el-button--primary::after,
+html.is-scrolling .calibration-sweep,
+html.is-scrolling .beacon-pulse,
 html.is-tab-hidden .ambient-orb,
 html.is-tab-hidden .ig-ambient,
 html.is-tab-hidden .ig-spotlight,
 html.is-tab-hidden .spark-dot,
 html.is-tab-hidden .effort-stars,
-html.is-tab-hidden .node-halo {
+html.is-tab-hidden .node-halo,
+html.is-tab-hidden .calibration-sweep,
+html.is-tab-hidden .beacon-pulse {
   animation-play-state: paused !important;
 }
 

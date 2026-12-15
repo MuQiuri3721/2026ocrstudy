@@ -46,6 +46,11 @@ describe('liveAdapters', () => {
         originalStem: '原始 OCR 题干',
         answerText: '校正作答',
         originalAnswer: '原始作答',
+        vlmCandidateStem: 'VLM 题干 $x^2-1=0$',
+        vlmCandidateAnswer: 'VLM 作答 $x=\\pm 1$',
+        reviewReason: 'vlm_conflict',
+        vlmEditRatio: 0.615,
+        needsReview: 1,
         markType: 'wrong',
         kpCodes: ['HS-M-DER-003']
       },
@@ -57,6 +62,11 @@ describe('liveAdapters', () => {
     expect(q.bbox).toEqual({ x: 0.1, y: 0.2, w: 0.4, h: 0.15 })
     expect(q.originalStem).toBe('原始 OCR 题干')
     expect(q.originalAnswer).toBe('原始作答')
+    expect(q.vlmCandidateStem).toBe('VLM 题干 $x^2-1=0$')
+    expect(q.vlmCandidateAnswer).toBe('VLM 作答 $x=\\pm 1$')
+    expect(q.reviewReason).toBe('vlm_conflict')
+    expect(q.vlmEditRatio).toBe(0.615)
+    expect(q.needsReview).toBe(true)
     expect(q.knowledgePoints[0].kpName).toBe('导数与函数单调性')
   })
 

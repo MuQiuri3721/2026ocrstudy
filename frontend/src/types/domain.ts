@@ -123,6 +123,10 @@ export interface QuestionItem {
   needsReview: boolean
   isReviewed: boolean
   reviewedAt?: string | null
+  vlmCandidateStem?: string | null
+  vlmCandidateAnswer?: string | null
+  reviewReason?: string | null
+  vlmEditRatio?: number | null
   source: 'ocr_paper_api' | 'ocr_general' | 'vlm_fallback' | 'umi_ocr' | 'manual'
   knowledgePoints: QuestionKpRef[]
 }

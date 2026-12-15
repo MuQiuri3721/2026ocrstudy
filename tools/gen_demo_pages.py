@@ -3,9 +3,10 @@
 生成到后端实际读取的 data/uploads/demo 下，并让题目 bbox 与图片排版一一对齐。
 """
 import os
+from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance
 
-OUT_DIR = r"e:\kaifa\软件创新大赛\zhiyue-qisi\backend\data\uploads\demo"
+OUT_DIR = str(Path(__file__).resolve().parents[1] / "backend" / "data" / "demo" / "uploads" / "demo")
 FONT_R = r"C:\Windows\Fonts\msyh.ttc"
 FONT_B = r"C:\Windows\Fonts\msyhbd.ttc"
 W, H = 1000, 1400

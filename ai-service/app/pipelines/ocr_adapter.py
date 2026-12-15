@@ -41,6 +41,11 @@ class OcrBlock:
     confidence: float
     page_no: int = 1
     latex: str | None = None
+    vlm_candidate: str | None = None
+    ocr_raw_text: str | None = None
+    needs_review: bool = False
+    review_reason: str | None = None
+    vlm_edit_ratio: float | None = None
 
 
 @dataclass

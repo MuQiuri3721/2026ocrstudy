@@ -149,7 +149,7 @@ def _merge(segments: list[str]) -> str:
 
 
 async def _call_model(client: httpx.AsyncClient, model: str, data_url: str, timeout: float) -> str:
-    payload = {
+    payload: dict = {
         "model": model,
         "temperature": 0.0,
         "max_tokens": MAX_TOKENS,
@@ -163,6 +163,8 @@ async def _call_model(client: httpx.AsyncClient, model: str, data_url: str, time
             }
         ],
     }
+    if model.startswith("qwen3"):
+        payload["enable_thinking"] = False
     resp = await client.post(
         f"{settings.vlm_base_url.rstrip('/')}/chat/completions",
         json=payload,
@@ -188,7 +190,7 @@ async def _recognize_segment(
     timeout: float,
 ) -> str:
     model = getattr(settings, "note_vlm_model", "qwen3.5-ocr")
-    fallback = getattr(settings, "note_vlm_fallback_model", "qwen-vl-ocr")
+    fallback = getattr(settings, "note_vlm_fallback_model", "qwen3.5-plus")
     text = await _call_model(client, model, _encode(image), timeout)
     reason = instability_reason(text)
     if not reason:
@@ -233,7 +235,7 @@ async def recognize_note(
 
     pages = _read_pages(path)
     page_texts: list[str] = []
-    async with httpx.AsyncClient() as client:
+    async with httpx.AsyncClient(trust_env=False) as client:
         for page in pages:
             pieces: list[str] = []
             for segment in _split_page(page, segments_per_page)[:max_segments]:

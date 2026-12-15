@@ -55,9 +55,12 @@ class QuestionReviewTest {
         taskId = jdbcTemplate.queryForObject("SELECT id FROM parse_task WHERE task_no='T-Q-1'", Long.class);
         jdbcTemplate.update("""
                 INSERT INTO question
-                (user_id, task_id, page_id, qid, stem, answer_text, mark_type, score, full_score,
-                 is_reviewed, needs_review)
-                VALUES (1, ?, 1, 'Q1', '原题干', '原答案', 'wrong', 0, 6, 0, 1)
+                (user_id, task_id, page_id, qid, stem, original_stem, answer_text, original_answer,
+                 mark_type, score, full_score, ocr_confidence, is_reviewed, needs_review,
+                 vlm_candidate_stem, vlm_candidate_answer, review_reason, vlm_edit_ratio)
+                VALUES (1, ?, 1, 'Q1', '原题干', '原题干', '原答案', '原答案',
+                        'wrong', 0, 6, 0.580, 0, 1,
+                        'VLM 题干 $x^2$', 'VLM 答案 $x=2$', 'vlm_conflict', 0.615)
                 """, taskId);
         questionId = jdbcTemplate.queryForObject("SELECT id FROM question WHERE qid='Q1'", Long.class);
         token = jwtService.issue(1L, "alice");
@@ -102,7 +105,12 @@ class QuestionReviewTest {
         mockMvc.perform(get("/api/tasks/" + taskId + "/questions").header("Authorization", "Bearer " + token))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.length()").value(1))
-                .andExpect(jsonPath("$.data[0].qid").value("Q1"));
+                .andExpect(jsonPath("$.data[0].qid").value("Q1"))
+                .andExpect(jsonPath("$.data[0].needsReview").value(1))
+                .andExpect(jsonPath("$.data[0].reviewReason").value("vlm_conflict"))
+                .andExpect(jsonPath("$.data[0].vlmCandidateStem").value("VLM 题干 $x^2$"))
+                .andExpect(jsonPath("$.data[0].vlmCandidateAnswer").value("VLM 答案 $x=2$"))
+                .andExpect(jsonPath("$.data[0].vlmEditRatio").value(0.615));
 
         String intruder = jwtService.issue(999L, "intruder");
         mockMvc.perform(get("/api/tasks/" + taskId + "/questions").header("Authorization", "Bearer " + intruder))

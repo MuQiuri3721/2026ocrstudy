@@ -39,6 +39,7 @@ import CitationDrawer from '@/components/CitationDrawer.vue'
 import QuestionReviewDrawer from '@/components/QuestionReviewDrawer.vue'
 import GlassTabs from '@/components/motion/GlassTabs.vue'
 import NotesHighlighter from '@/components/motion/NotesHighlighter.vue'
+import OpticalClickSpark from '@/components/motion/OpticalClickSpark.vue'
 import TransferGlowOverlay from '@/components/motion/TransferGlowOverlay.vue'
 
 const route = useRoute()
@@ -277,17 +278,36 @@ async function handleReanalyze() {
   if (!task.value) return
   reanalyzing.value = true
   try {
-    await api.reanalyzeTask(task.value.id)
+    const id = task.value.id
+    await api.reanalyzeTask(id)
     reanalyzeGlow.value = true
     toast.success('已按校对后文本直投 queue:agent 重新归因（跳过 OCR，零额外识别费）')
-    window.setTimeout(() => {
-      loadAll()
-    }, 1500)
+    const deadline = Date.now() + 30000
+    while (Date.now() < deadline) {
+      await new Promise((resolve) => window.setTimeout(resolve, 1400))
+      const latest = await api.getTask(id)
+      if (latest.status === 'SUCCEEDED' || latest.status === 'PARTIAL' || latest.status === 'FAILED') {
+        break
+      }
+    }
+    await loadAll()
   } catch (err) {
     toast.error(err instanceof Error ? err.message : '重跑失败')
   } finally {
     reanalyzing.value = false
   }
+}
+
+function onQuestionSavedAndReanalyze(updated: QuestionItem) {
+  onQuestionSaved(updated)
+  void handleReanalyze()
+}
+
+function reviewReasonBadge(q: QuestionItem): string {
+  if (q.reviewReason === 'vlm_conflict') return 'OCR / VLM 冲突 · 建议双候选校对'
+  if (q.reviewReason === 'vlm_formula_conflict') return '公式优先采纳 VLM · 建议确认'
+  if (q.reviewReason === 'vlm_failed') return '视觉复核异常 · 建议校对'
+  return `置信度 ${(q.ocrConfidence * 100).toFixed(0)}% · 建议校对`
 }
 
 async function handleExportMarkdown() {
@@ -435,6 +455,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
+  <OpticalClickSpark>
   <div class="page-container is-fill is-viewport" v-loading="loading">
     <div v-if="!loading && emptyNoTasks" class="paper-card" style="padding: 48px 24px; text-align: center">
       <div style="font-family: var(--font-serif); font-size: 18px; font-weight: 600; color: var(--ink-primary)">
@@ -446,10 +467,10 @@ onBeforeUnmount(() => {
       <el-button type="primary" @click="router.push('/upload')">前往上传试卷</el-button>
     </div>
 
-    <header v-if="task" class="page-header task-header">
+    <header v-if="task" class="page-header optical-frame task-header">
       <div class="task-header__main">
-        <div class="page-header__eyebrow num-tabular">
-          {{ task.subjectName || subjectStore.getSubjectName(task.subject) }} · {{ task.taskNo }} · 追踪号 {{ task.traceId }} · {{ analysis?.model || 'DeepSeek Guard' }}
+        <div class="telemetry-tag num-tabular">
+          SPECIMEN AUDIT // {{ task.subjectName || subjectStore.getSubjectName(task.subject) }} · {{ task.taskNo }} · {{ task.traceId }} · {{ analysis?.model || 'DeepSeek Guard' }}
         </div>
         <h1 class="page-header__title">{{ task.fileName }}</h1>
         <p class="page-header__subtitle">{{ analysis?.summary }}</p>
@@ -471,7 +492,7 @@ onBeforeUnmount(() => {
     </header>
 
     <!-- 紧凑单行工程指标条（首屏即见核心工作台） -->
-    <section v-if="analysis" class="metrics-bar paper-card num-tabular">
+    <section v-if="analysis" class="metrics-bar paper-card optical-frame num-tabular">
       <div class="metric-cell">
         <span class="metric-label">卷面得分</span>
         <strong class="metric-val">{{ scoreSummary.earned }} / {{ scoreSummary.full }}</strong>
@@ -507,7 +528,7 @@ onBeforeUnmount(() => {
       </Pane>
 
       <Pane :size="53" :min-size="38" class="split-col right-col">
-        <div class="paper-card q-strip-card">
+        <div class="paper-card optical-frame q-strip-card">
           <div class="q-strip-head">
             <div class="filter-pills">
               <button type="button" :class="{ active: filterMode === 'all' }" @click="filterMode = 'all'">
@@ -533,6 +554,7 @@ onBeforeUnmount(() => {
                 `q-chip--${q.markType}`,
                 { active: q.id === selectedQuestion?.id, review: q.needsReview }
               ]"
+              :data-spark="q.markType === 'wrong' ? 'vermilion' : undefined"
               @click="selectedQuestionId = q.id"
             >
               <span>Q{{ q.qid }}</span>
@@ -542,15 +564,17 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- 当前选中题目详情与深度归因 -->
-        <div v-if="selectedQuestion" class="paper-card detail-card">
+        <div v-if="selectedQuestion" class="paper-card optical-frame detail-card">
           <div class="detail-head">
             <div class="detail-badges">
               <span class="q-index-tag num-tabular">第 {{ selectedQuestion.qid }} 题</span>
-              <span class="pill-badge" :class="markBadge(selectedQuestion.markType).cls">
+              <span
+                :class="selectedQuestion.markType === 'wrong' ? 'red-stamp' : ['pill-badge', markBadge(selectedQuestion.markType).cls]"
+              >
                 {{ markBadge(selectedQuestion.markType).label }} · {{ selectedQuestion.score ?? 0 }}/{{ selectedQuestion.fullScore }}分
               </span>
               <span v-if="selectedQuestion.needsReview" class="pill-badge pill-badge--amber">
-                <AlertTriangle :size="12" />置信度 {{ (selectedQuestion.ocrConfidence * 100).toFixed(0) }}% · 建议校对
+                <AlertTriangle :size="12" />{{ reviewReasonBadge(selectedQuestion) }}
               </span>
               <span v-else-if="selectedQuestion.isReviewed" class="pill-badge pill-badge--jade">已人工校对</span>
             </div>
@@ -562,6 +586,21 @@ onBeforeUnmount(() => {
                 <Edit3 :size="13" style="margin-right: 4px" />人工校对
               </el-button>
             </div>
+          </div>
+
+          <div v-if="selectedQuestion.needsReview" class="review-alert-bar">
+            <div class="review-alert-text">
+              <AlertTriangle :size="14" />
+              <span v-if="selectedQuestion.vlmCandidateStem || selectedQuestion.vlmCandidateAnswer">
+                检测到本地 OCR 与视觉模型存在分歧，已保留双版本供人工仲裁与编辑。
+              </span>
+              <span v-else>
+                该题识别置信度偏低，建议对照原卷核对题干、作答与批改状态。
+              </span>
+            </div>
+            <el-button size="small" type="warning" plain @click="reviewOpen = true">
+              {{ selectedQuestion.vlmCandidateStem || selectedQuestion.vlmCandidateAnswer ? '进入双候选校对' : '立即校对' }}
+            </el-button>
           </div>
 
           <div class="stem-box">
@@ -584,7 +623,7 @@ onBeforeUnmount(() => {
             </span>
           </div>
 
-          <!-- 诊断四标签：GlassTabs 液态透镜切换 -->
+          <!-- 诊断四标签：GlassTabs 液态透镜切换 + 平滑过渡 -->
           <div class="sub-tabs-glass">
             <GlassTabs
               :model-value="activeTab"
@@ -594,11 +633,12 @@ onBeforeUnmount(() => {
             />
           </div>
 
+          <Transition name="tab-slide" mode="out-in">
           <!-- Tab 1: 归因与引用角标（集成 9 色荧光笔划词标注） -->
-          <div v-if="activeTab === 'diagnosis'" class="tab-panel">
+          <div v-if="activeTab === 'diagnosis'" key="diagnosis" class="tab-panel">
             <template v-if="selectedAnalysis">
               <div class="diag-banner">
-                <span class="pill-badge pill-badge--vermilion">{{ selectedAnalysis.errorType }}</span>
+                <span class="red-stamp">{{ selectedAnalysis.errorType }}</span>
                 <span class="sim-chip num-tabular">
                   语义支撑下界 {{ selectedAnalysis.minSupportSim.toFixed(3) }} · 引用 100% 闭合 · 划选文字可荧光标色
                 </span>
@@ -634,7 +674,7 @@ onBeforeUnmount(() => {
           </div>
 
           <!-- Tab 2: 先修链根因有向图 -->
-          <div v-else-if="activeTab === 'graph'" class="tab-panel">
+          <div v-else-if="activeTab === 'graph'" key="graph" class="tab-panel">
             <PrerequisiteGraph
               v-if="selectedAnalysis && selectedAnalysis.rootCauseChain.length"
               :nodes="selectedAnalysis.rootCauseChain"
@@ -644,7 +684,7 @@ onBeforeUnmount(() => {
           </div>
 
           <!-- Tab 3: 同考点变式题 + 交互式微测验掌握度回流 -->
-          <div v-else-if="activeTab === 'variants'" class="tab-panel">
+          <div v-else-if="activeTab === 'variants'" key="variants" class="tab-panel">
             <div v-if="selectedVariants.length" v-auto-animate class="variants-list">
               <div v-for="v in selectedVariants" :key="v.id" class="variant-card">
                 <div class="variant-head">
@@ -722,7 +762,7 @@ onBeforeUnmount(() => {
           </div>
 
           <!-- Tab 4: 苏格拉底式三阶 AI 启发导师（严禁提前剧透答案） -->
-          <div v-else class="tab-panel socratic-panel">
+          <div v-else key="socratic" class="tab-panel socratic-panel">
             <div class="socratic-intro">
               <div>
                 <div class="socratic-title">苏格拉底多轮启发导师 · 持久化上下文防剧透</div>
@@ -836,12 +876,20 @@ onBeforeUnmount(() => {
               点击上方「01 审题与前置定位」或在输入框写下你的思路，开启苏格拉底无剧透启发引导。
             </div>
           </div>
+          </Transition>
         </div>
       </Pane>
     </Splitpanes>
 
     <CitationDrawer v-model="citationOpen" :chunk-code="activeChunkCode" :support-sim="activeSupportSim" />
-    <QuestionReviewDrawer v-model="reviewOpen" :question="selectedQuestion" @saved="onQuestionSaved" />
+    <QuestionReviewDrawer
+      v-model="reviewOpen"
+      :question="selectedQuestion"
+      :page-image-url="activePage?.processedImageUrl || activePage?.rawImageUrl || null"
+      :reanalyzing="reanalyzing"
+      @saved="onQuestionSaved"
+      @saved-and-reanalyze="onQuestionSavedAndReanalyze"
+    />
     <TransferGlowOverlay
       :visible="reanalyzeGlow"
       step-one-text="正在按校对文本重算先修根因…"
@@ -850,6 +898,7 @@ onBeforeUnmount(() => {
       @done="reanalyzeGlow = false"
     />
   </div>
+  </OpticalClickSpark>
 </template>
 
 <style scoped>
@@ -1136,6 +1185,27 @@ onBeforeUnmount(() => {
 .ans-label {
   font-weight: 600;
   color: var(--brand-indigo);
+}
+
+.review-alert-bar {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: rgba(245, 183, 49, 0.12);
+  border: 1px solid rgba(245, 183, 49, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.review-alert-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--amber, #b54708);
 }
 
 .kp-row {
@@ -1566,6 +1636,21 @@ onBeforeUnmount(() => {
   background: var(--bg-surface-muted);
   border-radius: var(--radius-md);
   font-size: 13.5px;
+}
+
+.tab-slide-enter-active,
+.tab-slide-leave-active {
+  transition: opacity 0.16s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tab-slide-enter-from {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.tab-slide-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
 }
 
 @media (max-width: 1180px) {

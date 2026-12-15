@@ -99,7 +99,11 @@ CREATE TABLE IF NOT EXISTS question (
   needs_review INT DEFAULT 0,
   is_reviewed INT DEFAULT 0,
   reviewed_at TIMESTAMP,
-  source VARCHAR(20)
+  source VARCHAR(20),
+  vlm_candidate_stem VARCHAR(4000),
+  vlm_candidate_answer VARCHAR(2000),
+  review_reason VARCHAR(32),
+  vlm_edit_ratio DECIMAL(4,3)
 );
 
 CREATE TABLE IF NOT EXISTS knowledge_point (

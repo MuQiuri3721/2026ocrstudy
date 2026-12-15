@@ -72,9 +72,6 @@ class OfflinePipeline:
         self._resolve_index(subject)  # 尽早校验索引/分片可用性
 
         notify("PARSING", 20)
-        raw_path_str = payload.get("filePath", "")
-        raw_pages = self._load_pages(raw_path_str, payload.get("pageRange"))
-
         pages_out = []
         all_questions: list[dict] = []
         detections: dict[str, str | None] = {}
@@ -82,100 +79,146 @@ class OfflinePipeline:
         precise_stats = {"checked": 0, "adopted": 0}
         first_layout = "single_column"
 
-        # 预处理只做一次（脱敏图、矫正图后面都要复用），避免精档重复算
-        # 自适应透视矫正：先 detect_document_quad，发现明显纸张四边形 (>30% 整图)
-        # 就开启 warp；标准印刷体/扫描件不会触发，避免无谓变换引入噪声
-        prepared_pages = []
-        for idx, (page_no, raw_image) in enumerate(raw_pages):
-            enable_warp = detect_document_quad(raw_image) is not None
-            prepared_pages.append(
-                (idx, page_no, raw_image, preprocess(raw_image, do_warp=enable_warp))
-            )
+        preset_questions = payload.get("questions")
+        if payload.get("mode") == "agent_only" and isinstance(preset_questions, list) and preset_questions:
+            # 免 OCR 重新归因：直接消费后端传入的校对后题干/作答/批改，跳过图像处理与 OCR/VLM
+            pages_out = [dict(p) for p in (payload.get("pages") or []) if isinstance(p, dict)]
+            if pages_out and pages_out[0].get("layout"):
+                first_layout = str(pages_out[0]["layout"])
+            mark_reverse = {"wrong": MARK_WRONG, "correct": MARK_CORRECT, "half": MARK_HALF}
+            for idx, q in enumerate(preset_questions):
+                if not isinstance(q, dict):
+                    continue
+                qid = str(q.get("qid") or f"Q{idx + 1}")
+                raw_bbox = q.get("bbox")
+                if isinstance(raw_bbox, str):
+                    try:
+                        raw_bbox = json.loads(raw_bbox)
+                    except Exception:
+                        raw_bbox = None
+                bbox = raw_bbox if isinstance(raw_bbox, list) and len(raw_bbox) == 4 else [0, 0, 100, 100]
+                mark_type = str(q.get("markType") or "none")
+                detections[qid] = mark_reverse.get(mark_type)
+                all_questions.append(
+                    {
+                        "qid": qid,
+                        "pageNo": int(q.get("pageNo") or 1),
+                        "bbox": bbox,
+                        "bboxCoord": q.get("bboxCoord") or "processed",
+                        "text": str(q.get("stem") or ""),
+                        "original_stem": q.get("originalStem") or q.get("stem") or "",
+                        "answer": q.get("answerText") or "",
+                        "original_answer": q.get("originalAnswer") or q.get("answerText") or None,
+                        "confidence": float(q.get("ocrConfidence") if q.get("ocrConfidence") is not None else 0.9),
+                        "markType": mark_type,
+                        "score": q.get("score"),
+                        "fullScore": q.get("fullScore"),
+                        "vlm_candidate_stem": q.get("vlmCandidateStem"),
+                        "vlm_candidate_answer": q.get("vlmCandidateAnswer"),
+                        "needs_review": bool(q.get("needsReview")),
+                        "review_reason": q.get("reviewReason"),
+                        "vlm_edit_ratio": q.get("vlmEditRatio"),
+                        "_preset_mark": True,
+                    }
+                )
+        else:
+            raw_path_str = payload.get("filePath", "")
+            raw_pages = self._load_pages(raw_path_str, payload.get("pageRange"))
 
-        # MinerU 模型加载约 60 秒，多页必须一次性进同一个进程，否则每页都要重付一次
-        mineru_results: dict[int, object] = {}
-        if parse_mode == "precise" and self.mineru is not None and self.mineru.available():
-            try:
-                batch = self.mineru.parse_many([item[3].masked for item in prepared_pages])
-                mineru_results = {item[1]: result for item, result in zip(prepared_pages, batch)}
-                logger.info("MinerU 精档完成 %d 页", len(mineru_results))
-            except Exception as exc:
-                logger.warning("MinerU 批量精档失败，逐页回退: %s", exc)
+            # 预处理只做一次（脱敏图、矫正图后面都要复用），避免精档重复算
+            # 自适应透视矫正：先 detect_document_quad，发现明显纸张四边形 (>30% 整图)
+            # 就开启 warp；标准印刷体/扫描件不会触发，避免无谓变换引入噪声
+            prepared_pages = []
+            for idx, (page_no, raw_image) in enumerate(raw_pages):
+                enable_warp = detect_document_quad(raw_image) is not None
+                prepared_pages.append(
+                    (idx, page_no, raw_image, preprocess(raw_image, do_warp=enable_warp))
+                )
 
-        def process_page(item: tuple[int, int, np.ndarray, object]) -> tuple:
-            idx, page_no, raw_image, pre = item
-            # 脱敏副本与送入 OCR/VLM 的页面统一使用 pre.masked，确保页眉姓名/学号不进入识别与外呼 API
-            processed_path = self._save_processed_copy(raw_path_str, page_no, pre.masked)
-            page_questions_raw, page_layout, page_vlm = self._ocr_and_structure_page(
-                pre.masked, raw_path_str, page_no, subject, parse_mode=parse_mode,
-                mineru_result=mineru_results.get(page_no),
-            )
-            normalized = []
-            for q in page_questions_raw:
-                global_qid = q["qid"] if len(raw_pages) == 1 else f"P{page_no}-{q['qid']}"
-                question = dict(q)
-                question["qid"] = global_qid
-                question["pageNo"] = page_no
-                normalized.append(question)
-            if (
-                parse_mode == "precise"
-                and self.vlm is not None
-                and self.vlm.enabled
-                and normalized
-            ):
-                vlm_boxes = [tuple(int(v) for v in q["bbox"]) for q in normalized]
-                texts = precise_read_questions(self.vlm, pre.masked, vlm_boxes)
-                adopted = 0
-                for question, vlm_text in zip(normalized, texts):
-                    if vlm_text and len(vlm_text) >= 8:
-                        question["text"] = vlm_text
-                        question["precise"] = True
-                        adopted += 1
-                precise_stats["checked"] += len(vlm_boxes)
-                precise_stats["adopted"] += adopted
-            boxes = [
-                QuestionBox(
-                item_q["qid"],
-                *_expand_box(item_q["bbox"], pre.masked.shape[1], pre.masked.shape[0]),
-            )
-                for item_q in normalized
-            ]
-            detections_page = {
-                det.qid: det.mark
-                for det in detect_red_marks(pre.processed, boxes, layout=page_layout)
-            }
-            page_width, page_height = pre.raw_size
-            processed_width, processed_height = pre.processed_size
-            confs = [q["confidence"] for q in page_questions_raw]
-            page_out = {
-                "pageNo": page_no,
-                "rawImagePath": raw_path_str,
-                "processedImagePath": processed_path,
-                "layout": page_layout,
-                "rawWidth": page_width,
-                "rawHeight": page_height,
-                "processedWidth": processed_width,
-                "processedHeight": processed_height,
-                "avgConfidence": round(sum(confs) / len(confs), 3) if confs else None,
-            }
-            return idx, page_out, normalized, page_layout, page_vlm, detections_page
+            # MinerU 模型加载约 60 秒，多页必须一次性进同一个进程，否则每页都要重付一次
+            mineru_results: dict[int, object] = {}
+            if parse_mode == "precise" and self.mineru is not None and self.mineru.available():
+                try:
+                    batch = self.mineru.parse_many([item[3].masked for item in prepared_pages])
+                    mineru_results = {item[1]: result for item, result in zip(prepared_pages, batch)}
+                    logger.info("MinerU 精档完成 %d 页", len(mineru_results))
+                except Exception as exc:
+                    logger.warning("MinerU 批量精档失败，逐页回退: %s", exc)
 
-        # 云端 OCR 适配器按页 2 路并发；本地 RapidOCR/mock 保持串行，避免单进程模型竞争
-        adapter_name = getattr(self.adapter, "name", "")
-        page_workers = 2 if adapter_name in {"baidu_paper", "baidu_general", "umi_ocr"} else 1
-        page_workers = max(1, min(page_workers, len(raw_pages)))
-        with ThreadPoolExecutor(max_workers=page_workers) as pool:
-            page_results = list(pool.map(process_page, prepared_pages))
+            def process_page(item: tuple[int, int, np.ndarray, object]) -> tuple:
+                idx, page_no, raw_image, pre = item
+                # 脱敏副本与送入 OCR/VLM 的页面统一使用 pre.masked，确保页眉姓名/学号不进入识别与外呼 API
+                processed_path = self._save_processed_copy(raw_path_str, page_no, pre.masked)
+                page_questions_raw, page_layout, page_vlm = self._ocr_and_structure_page(
+                    pre.masked, raw_path_str, page_no, subject, parse_mode=parse_mode,
+                    mineru_result=mineru_results.get(page_no),
+                )
+                normalized = []
+                for q in page_questions_raw:
+                    global_qid = q["qid"] if len(raw_pages) == 1 else f"P{page_no}-{q['qid']}"
+                    question = dict(q)
+                    question["qid"] = global_qid
+                    question["pageNo"] = page_no
+                    normalized.append(question)
+                if (
+                    parse_mode == "precise"
+                    and self.vlm is not None
+                    and self.vlm.enabled
+                    and normalized
+                ):
+                    vlm_boxes = [tuple(int(v) for v in q["bbox"]) for q in normalized]
+                    texts = precise_read_questions(self.vlm, pre.masked, vlm_boxes)
+                    adopted = 0
+                    for question, vlm_text in zip(normalized, texts):
+                        if vlm_text and len(vlm_text) >= 8:
+                            question["text"] = vlm_text
+                            question["precise"] = True
+                            adopted += 1
+                    precise_stats["checked"] += len(vlm_boxes)
+                    precise_stats["adopted"] += adopted
+                boxes = [
+                    QuestionBox(
+                        item_q["qid"],
+                        *_expand_box(item_q["bbox"], pre.masked.shape[1], pre.masked.shape[0]),
+                    )
+                    for item_q in normalized
+                ]
+                detections_page = {
+                    det.qid: det.mark
+                    for det in detect_red_marks(pre.processed, boxes, layout=page_layout)
+                }
+                page_width, page_height = pre.raw_size
+                processed_width, processed_height = pre.processed_size
+                confs = [q["confidence"] for q in page_questions_raw]
+                page_out = {
+                    "pageNo": page_no,
+                    "rawImagePath": raw_path_str,
+                    "processedImagePath": processed_path,
+                    "layout": page_layout,
+                    "rawWidth": page_width,
+                    "rawHeight": page_height,
+                    "processedWidth": processed_width,
+                    "processedHeight": processed_height,
+                    "avgConfidence": round(sum(confs) / len(confs), 3) if confs else None,
+                }
+                return idx, page_out, normalized, page_layout, page_vlm, detections_page
 
-        for idx, page_out, normalized, page_layout, page_vlm, detections_page in page_results:
-            if idx == 0:
-                first_layout = page_layout
-            vlm_summary["checked"] += int(page_vlm.get("checked", 0))
-            vlm_summary["adopted"] += int(page_vlm.get("adopted", 0))
-            vlm_summary["review_flagged"] += int(page_vlm.get("review_flagged", 0))
-            all_questions.extend(normalized)
-            detections.update(detections_page)
-            pages_out.append(page_out)
+            # 云端 OCR 适配器按页 2 路并发；本地 RapidOCR/mock 保持串行，避免单进程模型竞争
+            adapter_name = getattr(self.adapter, "name", "")
+            page_workers = 2 if adapter_name in {"baidu_paper", "baidu_general", "umi_ocr"} else 1
+            page_workers = max(1, min(page_workers, len(raw_pages)))
+            with ThreadPoolExecutor(max_workers=page_workers) as pool:
+                page_results = list(pool.map(process_page, prepared_pages))
+
+            for idx, page_out, normalized, page_layout, page_vlm, detections_page in page_results:
+                if idx == 0:
+                    first_layout = page_layout
+                vlm_summary["checked"] += int(page_vlm.get("checked", 0))
+                vlm_summary["adopted"] += int(page_vlm.get("adopted", 0))
+                vlm_summary["review_flagged"] += int(page_vlm.get("review_flagged", 0))
+                all_questions.extend(normalized)
+                detections.update(detections_page)
+                pages_out.append(page_out)
 
         notify("RETRIEVING", 55)
         analyses = []
@@ -203,18 +246,43 @@ class OfflinePipeline:
                 "reason": outcome.reason,
                 "payload": outcome.payload,
             }
-            full_score = _full_score_from_stem(question["text"])
+            preset_mark = bool(question.get("_preset_mark"))
+            full_score = (
+                question["fullScore"]
+                if preset_mark and question.get("fullScore") is not None
+                else _full_score_from_stem(question["text"])
+            )
+            mark_type = (
+                str(question.get("markType") or "none")
+                if preset_mark
+                else _mark_type(detections.get(question["qid"]))
+            )
+            score = (
+                question["score"]
+                if preset_mark and question.get("score") is not None
+                else _mark_score(detections.get(question["qid"]), full_score)
+            )
+            low_conf = float(question.get("confidence") or 0) < 0.80
+            needs_review = bool(question.get("needs_review") or low_conf)
+            review_reason = question.get("review_reason") or ("low_confidence" if low_conf else None)
             question_out = {
                 "qid": question["qid"],
                 "pageNo": question.get("pageNo", 1),
                 "bbox": question["bbox"],
-                "bboxCoord": "processed",
+                "bboxCoord": question.get("bboxCoord") or "processed",
                 "stem": question["text"],
+                "originalStem": question.get("original_stem") or question["text"],
                 "answerText": question.get("answer") or None,
-                "markType": _mark_type(detections.get(question["qid"])),
-                "score": _mark_score(detections.get(question["qid"]), full_score),
+                "originalAnswer": question.get("original_answer") or question.get("answer") or None,
+                "markType": mark_type,
+                "score": score,
                 "fullScore": full_score,
                 "ocrConfidence": question["confidence"],
+                "needsReview": needs_review,
+                "vlmCandidateStem": question.get("vlm_candidate_stem"),
+                "vlmCandidateAnswer": question.get("vlm_candidate_answer"),
+                "reviewReason": review_reason,
+                "vlmEditRatio": question.get("vlm_edit_ratio"),
                 "kpCodes": [kp_code] if kp_code else [],
             }
             analysis_out = {
@@ -375,7 +443,16 @@ class OfflinePipeline:
             blocks, vlm_stats = self.vlm.refine_blocks_sync(processed_image, blocks)
 
         lines = [
-            TextLine(block.text, *block.bbox, confidence=block.confidence)
+            TextLine(
+                block.text,
+                *block.bbox,
+                confidence=block.confidence,
+                vlm_candidate=block.vlm_candidate,
+                ocr_raw_text=block.ocr_raw_text,
+                needs_review=block.needs_review,
+                review_reason=block.review_reason,
+                vlm_edit_ratio=block.vlm_edit_ratio,
+            )
             for block in blocks
         ]
         # 小字号题号在整页 OCR 里常被丢掉，这里对左侧窄条放大一次补回锚点

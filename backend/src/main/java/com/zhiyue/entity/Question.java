@@ -35,4 +35,8 @@ public class Question {
     private Integer isReviewed;
     private LocalDateTime reviewedAt;
     private String source;
+    private String vlmCandidateStem;
+    private String vlmCandidateAnswer;
+    private String reviewReason;
+    private BigDecimal vlmEditRatio;
 }

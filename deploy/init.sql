@@ -123,10 +123,14 @@ CREATE TABLE IF NOT EXISTS question (
   full_score      DECIMAL(4,1),
   difficulty      DECIMAL(3,2) DEFAULT 1.00,
   ocr_confidence  DECIMAL(4,3),
-  needs_review    TINYINT DEFAULT 0,
-  is_reviewed     TINYINT DEFAULT 0,
-  reviewed_at     DATETIME,
-  source          VARCHAR(20),
+  needs_review       TINYINT DEFAULT 0,
+  is_reviewed        TINYINT DEFAULT 0,
+  reviewed_at        DATETIME,
+  source             VARCHAR(20),
+  vlm_candidate_stem   TEXT,
+  vlm_candidate_answer TEXT,
+  review_reason        VARCHAR(32),
+  vlm_edit_ratio       DECIMAL(4,3),
   UNIQUE KEY uk_question_task_qid (task_id, qid),
   INDEX idx_user_task (user_id, task_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='题目';

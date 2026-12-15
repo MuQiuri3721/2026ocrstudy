@@ -323,6 +323,7 @@ public class TaskService {
 
     private void dispatch(ParseTask task, FileRecord file, String mode) {
         Map<String, Object> payload = new HashMap<>();
+        payload.put("mode", mode);
         payload.put("taskNo", task.getTaskNo());
         payload.put("traceId", task.getTraceId());
         payload.put("userId", task.getUserId());
@@ -332,7 +333,75 @@ public class TaskService {
         payload.put("pageRange", task.getPageRange());
         payload.put("parseMode", String.valueOf(task.getPipelineVersion()).endsWith("-precise") ? "precise" : "fast");
         payload.put("retryCount", task.getRetryCount());
+        if ("agent_only".equals(mode)) {
+            attachProofreadContext(task.getId(), payload);
+        }
         aiClient.submit(payload, mode);
+    }
+
+    private void attachProofreadContext(Long taskId, Map<String, Object> payload) {
+        List<DocPage> pageRows = docPageMapper.selectList(new LambdaQueryWrapper<DocPage>()
+                .eq(DocPage::getTaskId, taskId)
+                .orderByAsc(DocPage::getPageNo));
+        Map<Long, Integer> pageIdToNo = new HashMap<>();
+        List<Map<String, Object>> pagesPayload = new java.util.ArrayList<>();
+        for (DocPage p : pageRows) {
+            pageIdToNo.put(p.getId(), p.getPageNo());
+            Map<String, Object> pageItem = new HashMap<>();
+            pageItem.put("pageNo", p.getPageNo());
+            pageItem.put("rawImagePath", p.getRawImagePath());
+            pageItem.put("processedImagePath", p.getProcessedImagePath());
+            pageItem.put("layout", p.getLayoutType());
+            pageItem.put("rawWidth", p.getRawWidth());
+            pageItem.put("rawHeight", p.getRawHeight());
+            pageItem.put("processedWidth", p.getProcessedWidth());
+            pageItem.put("processedHeight", p.getProcessedHeight());
+            pageItem.put("avgConfidence", p.getAvgConfidence());
+            pagesPayload.add(pageItem);
+        }
+        List<Map<String, Object>> questionRows = jdbcTemplate.queryForList("""
+                SELECT qid, page_id, bbox, bbox_coord, stem, original_stem, answer_text, original_answer,
+                       mark_type, score, full_score, ocr_confidence, needs_review,
+                       vlm_candidate_stem, vlm_candidate_answer, review_reason, vlm_edit_ratio
+                FROM question WHERE task_id = ? ORDER BY id ASC
+                """, taskId);
+        if (questionRows.isEmpty()) {
+            return;
+        }
+        List<Map<String, Object>> questionsPayload = new java.util.ArrayList<>(questionRows.size());
+        for (Map<String, Object> row : questionRows) {
+            Map<String, Object> qItem = new HashMap<>();
+            qItem.put("qid", row.get("qid"));
+            Long pid = row.get("page_id") instanceof Number n ? n.longValue() : null;
+            qItem.put("pageNo", pid == null ? 1 : pageIdToNo.getOrDefault(pid, 1));
+            Object rawBbox = row.get("bbox");
+            if (rawBbox instanceof String s && !s.isBlank()) {
+                try {
+                    qItem.put("bbox", objectMapper.readValue(s, List.class));
+                } catch (Exception ignored) {
+                    qItem.put("bbox", List.of(0, 0, 100, 100));
+                }
+            } else {
+                qItem.put("bbox", List.of(0, 0, 100, 100));
+            }
+            qItem.put("bboxCoord", row.get("bbox_coord"));
+            qItem.put("stem", row.get("stem"));
+            qItem.put("originalStem", row.get("original_stem"));
+            qItem.put("answerText", row.get("answer_text"));
+            qItem.put("originalAnswer", row.get("original_answer"));
+            qItem.put("markType", row.get("mark_type"));
+            qItem.put("score", row.get("score"));
+            qItem.put("fullScore", row.get("full_score"));
+            qItem.put("ocrConfidence", row.get("ocr_confidence"));
+            qItem.put("needsReview", row.get("needs_review") instanceof Number n && n.intValue() == 1);
+            qItem.put("vlmCandidateStem", row.get("vlm_candidate_stem"));
+            qItem.put("vlmCandidateAnswer", row.get("vlm_candidate_answer"));
+            qItem.put("reviewReason", row.get("review_reason"));
+            qItem.put("vlmEditRatio", row.get("vlm_edit_ratio"));
+            questionsPayload.add(qItem);
+        }
+        payload.put("pages", pagesPayload);
+        payload.put("questions", questionsPayload);
     }
 
     private ParseTask requireTask(Long id) {

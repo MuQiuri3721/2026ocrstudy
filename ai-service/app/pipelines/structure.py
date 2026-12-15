@@ -12,6 +12,11 @@ class TextLine:
     x2: float
     y2: float
     confidence: float = 1.0
+    vlm_candidate: str | None = None
+    ocr_raw_text: str | None = None
+    needs_review: bool = False
+    review_reason: str | None = None
+    vlm_edit_ratio: float | None = None
 
     @property
     def center_x(self) -> float:
@@ -223,6 +228,71 @@ def _split_by_gap(cluster: list[TextLine]) -> list[TextLine]:
     return tail
 
 
+_REVIEW_PRIORITY = {
+    "vlm_conflict": 4,
+    "vlm_formula_conflict": 3,
+    "vlm_failed": 2,
+    "low_confidence": 1,
+}
+
+
+def _append_text(existing: str | None, addition: str | None) -> str | None:
+    if not addition:
+        return existing
+    if not existing:
+        return addition
+    return f"{existing}\n{addition}"
+
+
+def _merge_review_meta(question: dict, stem_lines: list[TextLine], answer_lines: list[TextLine]) -> None:
+    """把行级 OCR 原文、VLM 候选文本及冲突标记聚合到题目字典上，供人工双候选校对使用。"""
+    if stem_lines:
+        if any(l.vlm_candidate for l in stem_lines):
+            vlm_stem = "\n".join((l.vlm_candidate or l.text) for l in stem_lines)
+            question["vlm_candidate_stem"] = _append_text(question.get("vlm_candidate_stem"), vlm_stem)
+        elif question.get("vlm_candidate_stem"):
+            # 前面已经有某行携带 VLM 候选时，续行文本也要拼进候选版本，避免丢失后半段题干
+            question["vlm_candidate_stem"] = _append_text(
+                question.get("vlm_candidate_stem"), "\n".join(l.text for l in stem_lines)
+            )
+        if any(l.ocr_raw_text for l in stem_lines):
+            raw_stem = "\n".join((l.ocr_raw_text or l.text) for l in stem_lines)
+            question["original_stem"] = _append_text(question.get("original_stem"), raw_stem)
+        elif question.get("original_stem"):
+            question["original_stem"] = _append_text(
+                question.get("original_stem"), "\n".join(l.text for l in stem_lines)
+            )
+
+    if answer_lines:
+        if any(l.vlm_candidate for l in answer_lines):
+            vlm_ans = "\n".join((l.vlm_candidate or l.text) for l in answer_lines)
+            question["vlm_candidate_answer"] = _append_text(question.get("vlm_candidate_answer"), vlm_ans)
+        elif question.get("vlm_candidate_answer"):
+            question["vlm_candidate_answer"] = _append_text(
+                question.get("vlm_candidate_answer"), "\n".join(l.text for l in answer_lines)
+            )
+        if any(l.ocr_raw_text for l in answer_lines):
+            raw_ans = "\n".join((l.ocr_raw_text or l.text) for l in answer_lines)
+            question["original_answer"] = _append_text(question.get("original_answer"), raw_ans)
+        elif question.get("original_answer"):
+            question["original_answer"] = _append_text(
+                question.get("original_answer"), "\n".join(l.text for l in answer_lines)
+            )
+
+    for line in (*stem_lines, *answer_lines):
+        if line.needs_review:
+            question["needs_review"] = True
+        if line.review_reason:
+            cur_reason = question.get("review_reason")
+            if _REVIEW_PRIORITY.get(line.review_reason, 0) >= _REVIEW_PRIORITY.get(cur_reason or "", 0):
+                question["review_reason"] = line.review_reason
+        if line.vlm_edit_ratio is not None:
+            prev_ratio = question.get("vlm_edit_ratio")
+            question["vlm_edit_ratio"] = (
+                line.vlm_edit_ratio if prev_ratio is None else max(prev_ratio, line.vlm_edit_ratio)
+            )
+
+
 def _split_answer(question: dict, cluster: list[TextLine], allow_first: bool = False) -> str:
     import os
     if os.environ.get("SPLIT_DEBUG"):
@@ -251,15 +321,20 @@ def _split_answer(question: dict, cluster: list[TextLine], allow_first: bool = F
         gap_lines = _split_by_gap(cluster)
         if gap_lines:
             answer_ids = {id(l) for l in gap_lines}
+            stem_lines = [l for l in cluster if id(l) not in answer_ids]
             moved = "\n".join(l.text for l in gap_lines)
             question["answer"] = (question.get("answer") or "") + ("\n" if question.get("answer") else "") + moved
-            return "\n".join(l.text for l in cluster if id(l) not in answer_ids)
+            _merge_review_meta(question, stem_lines, gap_lines)
+            return "\n".join(l.text for l in stem_lines)
+        _merge_review_meta(question, cluster, [])
         return "\n".join(l.text for l in cluster)
     answer_ids = {id(l) for l in answer_lines}
-    kept = [l.text for l in cluster if id(l) not in answer_ids and id(l) not in margin_ids]
+    stem_lines = [l for l in cluster if id(l) not in answer_ids and id(l) not in margin_ids]
+    kept = [l.text for l in stem_lines]
     moved = "\n".join(l.text for l in answer_lines)
     if moved:
         question["answer"] = (question.get("answer") or "") + ("\n" if question.get("answer") else "") + moved
+    _merge_review_meta(question, stem_lines, answer_lines)
     return "\n".join(kept)
 
 
@@ -408,6 +483,7 @@ def group_into_questions(lines: list[TextLine], page_width: float) -> list[dict]
                             "confidence": round(sum(l.confidence for l in sub) / len(sub), 3),
                         }
                     )
+                    _merge_review_meta(questions[-1], sub, [])
 
     if questions and preamble:
         questions[0]["preamble"] = "\n".join(l.text for l in preamble)

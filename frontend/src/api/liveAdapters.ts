@@ -215,6 +215,10 @@ export function adaptLiveQuestion(raw: AnyRec, taskId: number, idx: number): Que
     needsReview: Boolean(raw.needsReview),
     isReviewed: Boolean(raw.isReviewed),
     reviewedAt: raw.reviewedAt ? String(raw.reviewedAt) : null,
+    vlmCandidateStem: raw.vlmCandidateStem != null ? String(raw.vlmCandidateStem) : null,
+    vlmCandidateAnswer: raw.vlmCandidateAnswer != null ? String(raw.vlmCandidateAnswer) : null,
+    reviewReason: raw.reviewReason != null ? String(raw.reviewReason) : null,
+    vlmEditRatio: raw.vlmEditRatio != null ? Number(raw.vlmEditRatio) : null,
     source: (String(raw.source || 'ocr_paper_api') as QuestionItem['source']),
     knowledgePoints: kpCodes.map((code) => ({
       kpCode: code,

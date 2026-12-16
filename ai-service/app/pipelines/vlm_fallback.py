@@ -34,7 +34,8 @@ VLM_QUESTION_PROMPT = (
     '请严格只输出一个 JSON 对象：{"stem": "...", "answer": "..."}。'
     "stem 只放印刷体题干（含题号），answer 只放学生手写的作答内容（含解答过程）。"
     "若该题没有手写作答，answer 输出空字符串。"
-    "所有数学/物理/化学公式统一使用标准 LaTeX 行内格式（$...$）。"
+    "所有数学/物理/化学/电路公式与特殊符号（分数、根号、上下标、积分、偏导、向量、希腊字母、≥、≤、≠、±、⇒ 等）"
+    "统一使用标准 LaTeX 行内格式（$...$），JSON 字符串中的反斜杠请规范转义（如 \\\\frac、\\\\sqrt、\\\\theta）。"
     "严禁解题、严禁补充图中不存在的内容，不要输出 JSON 以外的任何文字。"
 )
 
@@ -56,8 +57,67 @@ class VlmRefinement:
 
 
 _LATEX_FORMULA_RE = re.compile(
-    r"(\$[^$\n]+\$|\\(?:frac|sqrt|int|sum|prod|lim|alpha|beta|gamma|theta|lambda|pi|le|ge|ne|approx|times|cdot|Rightarrow|rightarrow)\b|[A-Za-z0-9)\]]\^\{?[A-Za-z0-9+-]+\}?|[A-Za-z]\s*_\s*\{?[A-Za-z0-9]+\}?)"
+    r"(\$[^$\n]+\$|\\(?:frac|sqrt|int|iint|sum|prod|lim|partial|nabla|vec|bar|hat|alpha|beta|gamma|delta|theta|lambda|mu|pi|rho|sigma|phi|omega|Omega|Delta|Sigma|infty|pm|mp|le|leq|ge|geq|ne|neq|approx|equiv|times|div|cdot|perp|parallel|angle|circ|Rightarrow|rightarrow|to|forall|exists|in|notin|subset|cup|cap)\b|[A-Za-z0-9)\]]\^\{?[A-Za-z0-9+-]+\}?|[A-Za-z]\s*_\s*\{?[A-Za-z0-9]+\}?)"
 )
+
+_LATEX_N_CMD_RE = re.compile(
+    r"^(?:abla|eq(?![A-Za-z])|e(?![A-Za-z])|u(?![A-Za-z])|otin(?![A-Za-z])|ot(?![A-Za-z])|eg(?![A-Za-z])|i(?![A-Za-z])|atural|ewline|exists|leq|geq)"
+)
+_CTRL_LATEX_RE = re.compile(r"([\x08\x0c\r])(?=[A-Za-z])")
+_TAB_LATEX_RE = re.compile(
+    r"\t(?=(?:imes|heta|ext|au|an|op|riangle|ilde|o(?![A-Za-z])|frac|extbf|extit|herefore))"
+)
+
+
+def _sanitize_json_latex(raw: str) -> str:
+    """在 json.loads 前修复单反斜杠 LaTeX 转义，防止 \\frac/\\theta/\\sqrt 等被吞成控制符或触发解码失败。"""
+    out: list[str] = []
+    pos = 0
+    while pos < len(raw):
+        idx = raw.find("\\", pos)
+        if idx < 0:
+            out.append(raw[pos:])
+            break
+        out.append(raw[pos:idx])
+        if idx + 1 >= len(raw):
+            out.append("\\\\")
+            break
+        esc = raw[idx + 1]
+        after = raw[idx + 2 :]
+        if esc in ("\\", '"', "/"):
+            out.append("\\" + esc)
+            pos = idx + 2
+        elif esc == "u":
+            if len(after) >= 4 and all(ch in "0123456789abcdefABCDEF" for ch in after[:4]):
+                out.append("\\u")
+            else:
+                out.append("\\\\u")
+            pos = idx + 2
+        elif esc in ("b", "f", "r", "t"):
+            if after[:1].isalpha():
+                out.append("\\\\" + esc)
+            else:
+                out.append("\\" + esc)
+            pos = idx + 2
+        elif esc == "n":
+            if _LATEX_N_CMD_RE.match(after):
+                out.append("\\\\n")
+            else:
+                out.append("\\n")
+            pos = idx + 2
+        else:
+            out.append("\\\\" + esc)
+            pos = idx + 2
+    return "".join(out)
+
+
+def _repair_latex_control_chars(text: str) -> str:
+    """兜底恢复已落入字符串中的 LaTeX 控制符（\\x08→\\b、\\x0c→\\f、\\r→\\r、\\t→\\t）。"""
+    if not text:
+        return text
+    ctrl_map = {"\x08": "\\b", "\x0c": "\\f", "\r": "\\r"}
+    repaired = _CTRL_LATEX_RE.sub(lambda m: ctrl_map[m.group(1)], text)
+    return _TAB_LATEX_RE.sub("\\t", repaired)
 
 
 def parse_question_parts(content: str | None) -> dict[str, str]:
@@ -71,18 +131,25 @@ def parse_question_parts(content: str | None) -> dict[str, str]:
             raw = raw[4:].strip()
     start, end = raw.find("{"), raw.rfind("}")
     if start >= 0 and end > start:
-        try:
-            data = json.loads(raw[start : end + 1])
-        except Exception:  # noqa: BLE001 - 模型偶发非法 JSON 时退回纯文本
-            data = None
+        snippet = raw[start : end + 1]
+        data = None
+        for candidate in (_sanitize_json_latex(snippet), snippet):
+            try:
+                parsed = json.loads(candidate)
+                if isinstance(parsed, dict):
+                    data = parsed
+                    break
+            except Exception:  # noqa: BLE001 - 优先按 LaTeX 单反斜杠修复后解析，失败再回退原始 JSON
+                data = None
         if isinstance(data, dict):
-            stem = str(data.get("stem") or "").strip()
-            answer = str(data.get("answer") or "").strip()
+            stem = _repair_latex_control_chars(str(data.get("stem") or "").strip())
+            answer = _repair_latex_control_chars(str(data.get("answer") or "").strip())
             return {
                 "stem": OpenAIVisionVlmClient._normalize_latex(stem) if stem else "",
                 "answer": OpenAIVisionVlmClient._normalize_latex(answer) if answer else "",
             }
-    return {"stem": OpenAIVisionVlmClient._normalize_latex(raw), "answer": ""}
+    cleaned = _repair_latex_control_chars(raw)
+    return {"stem": OpenAIVisionVlmClient._normalize_latex(cleaned), "answer": ""}
 
 
 def has_latex_formula(text: str | None) -> bool:

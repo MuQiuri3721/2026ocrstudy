@@ -272,3 +272,169 @@ def test_precise_read_questions_splits_printed_stem_and_handwritten_answer():
 
     assert out[0]["stem"] == "3. 求 f(x)=x^2-4x 的单调区间"
     assert out[0]["answer"] == "f'(x)=2x-4，x<2 递减"
+
+
+def test_parse_question_parts_repairs_unescaped_latex_in_json():
+    from app.pipelines.vlm_fallback import parse_question_parts
+
+    # 模拟 VLM 输出单反斜杠 LaTeX JSON：\frac/\theta/\beta/\right/\nabla/\sqrt
+    raw = (
+        '{"stem": "1. 计算 $\\frac{1}{2} + \\sqrt{5} \\times \\theta \\le \\nabla f$", '
+        '"answer": "解：由 $\\beta = \\left(\\right)$ 得 $\\int_0^1 x\\,dx = \\frac{1}{2}$\\n答：正确"}'
+    )
+    # 构造真实的单反斜杠原始串（含 \f -> formfeed、\t -> tab、\b -> backspace、\r -> CR）
+    unescaped_raw = raw.replace("\\\\", "\\")
+    parsed = parse_question_parts(unescaped_raw)
+
+    assert r"\frac{1}{2}" in parsed["stem"]
+    assert r"\sqrt{5}" in parsed["stem"]
+    assert r"\times" in parsed["stem"]
+    assert r"\theta" in parsed["stem"]
+    assert r"\le" in parsed["stem"]
+    assert r"\nabla" in parsed["stem"]
+    assert "\x0c" not in parsed["stem"] and "\x08" not in parsed["answer"] and "\r" not in parsed["answer"]
+    assert r"\beta" in parsed["answer"]
+    assert r"\right" in parsed["answer"]
+    assert r"\int_0^1" in parsed["answer"]
+    assert "\n答：正确" in parsed["answer"]
+
+
+def test_precise_mode_populates_vlm_candidate_answer_for_review_drawer(tmp_path: Path):
+    class SimpleStemAndHandwritingAdapter:
+        name = "stub_ocr"
+
+        def parse_image(self, image, page_no: int = 1):
+            from types import SimpleNamespace
+
+            return SimpleNamespace(
+                blocks=[
+                    OcrBlock("1. 求定积分值", (40, 40, 500, 90), 0.92, page_no=page_no),
+                    OcrBlock("解：x=1/2", (90, 100, 420, 150), 0.88, page_no=page_no),
+                ]
+            )
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        content = r'{"stem": "1. 求定积分 $\int_0^1 x\,dx$", "answer": "$\frac{1}{2}$"}'
+        return httpx.Response(200, json={"choices": [{"message": {"content": content}}]})
+
+    image_file = tmp_path / "paper.png"
+    import cv2
+
+    cv2.imwrite(str(image_file), np.full((300, 600, 3), 255, dtype=np.uint8))
+
+    embedder = HashingEmbedder(dim=64)
+    chunk_index = ChunkIndex.build(
+        [Chunk(chunk_code="CHK-M-01", kp_code="CM-INT-01", content="定积分计算公式与牛顿莱布尼茨公式。")],
+        embedder=embedder,
+    )
+    vlm = OpenAIVisionVlmClient(
+        base_url="https://example.com/v1",
+        api_key="sk-test",
+        transport=httpx.MockTransport(handler),
+    )
+    pipeline = OfflinePipeline(
+        index=chunk_index,
+        embedder=embedder,
+        llm=LlmClient(api_key=""),
+        adapter=SimpleStemAndHandwritingAdapter(),
+        data_dir=tmp_path,
+        vlm=vlm,
+    )
+    res = pipeline.run(
+        {"taskNo": "T-PRECISE-ANS", "subject": "college_math", "filePath": str(image_file), "parseMode": "precise"}
+    )
+    q = res["result"]["questions"][0]
+    assert q["answerText"] == r"$\frac{1}{2}$"
+    assert q["vlmCandidateAnswer"] == r"$\frac{1}{2}$"
+    assert q["originalAnswer"] == "解：x=1/2"
+
+
+def test_precise_mode_backfills_real_qid_from_vlm_stem(tmp_path: Path):
+    class MisnumberedAdapter:
+        name = "stub_ocr"
+
+        def parse_image(self, image, page_no: int = 1):
+            from types import SimpleNamespace
+
+            return SimpleNamespace(
+                blocks=[
+                    OcrBlock("(1) 技术处理前后水中杂质", (140, 140, 500, 190), 0.85, page_no=page_no),
+                    OcrBlock("13. 某化工厂试验数据如下", (56, 412, 680, 460), 0.92, page_no=page_no),
+                ]
+            )
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        handler.idx += 1
+        stem = "12. 某水厂在对天然水技术处理前后分别取样" if handler.idx == 1 else "13. 某化工厂试验数据如下"
+        return httpx.Response(200, json={"choices": [{"message": {"content": f'{{"stem": "{stem}", "answer": ""}}'}}]})
+
+    handler.idx = 0
+    image_file = tmp_path / "paper_qid.png"
+    import cv2
+
+    cv2.imwrite(str(image_file), np.full((600, 768, 3), 255, dtype=np.uint8))
+
+    embedder = HashingEmbedder(dim=64)
+    chunk_index = ChunkIndex.build(
+        [Chunk(chunk_code="CHK-M-02", kp_code="CM-STAT-01", content="假设检验样本方差与 t 检验。")],
+        embedder=embedder,
+    )
+    vlm = OpenAIVisionVlmClient(
+        base_url="https://example.com/v1",
+        api_key="sk-test",
+        transport=httpx.MockTransport(handler),
+    )
+    pipeline = OfflinePipeline(
+        index=chunk_index,
+        embedder=embedder,
+        llm=LlmClient(api_key=""),
+        adapter=MisnumberedAdapter(),
+        data_dir=tmp_path,
+        vlm=vlm,
+    )
+    res = pipeline.run(
+        {"taskNo": "T-QID-BACKFILL", "subject": "college_math", "filePath": str(image_file), "parseMode": "precise"}
+    )
+    qids = [q["qid"] for q in res["result"]["questions"]]
+    assert qids == ["Q12", "Q13"]
+
+
+def test_build_precise_vlm_boxes_expands_top_preamble_and_inter_question_gap():
+    from app.pipelines.orchestrator import _build_precise_vlm_boxes
+
+    normalized = [
+        {"qid": "Q1", "column": 0, "bbox": [145, 140, 537, 376], "preamble": "12. 某水厂样本数据..."},
+        {"qid": "Q2", "column": 0, "bbox": [56, 412, 699, 890]},
+    ]
+    boxes = _build_precise_vlm_boxes(normalized, "single_column", img_w=768, img_h=1024, header_y2=51)
+    assert boxes[0] == (30, 51, 721, 410)
+    assert boxes[1] == (30, 412, 721, 914)
+
+
+def test_refine_masked_image_protects_pii_and_preserves_top_question():
+    from types import SimpleNamespace
+    from app.pipelines.orchestrator import _refine_masked_image_for_local_ocr
+    from app.pipelines.preprocess import preprocess
+
+    img = np.full((1000, 800, 3), 255, dtype=np.uint8)
+    img[55:75, 60:400] = 0
+    pre = preprocess(img, do_warp=False)
+
+    class StubLocalOcr:
+        name = "rapidocr"
+
+        def __init__(self, text: str):
+            self._text = text
+
+        def parse_image(self, image, page_no: int = 1):
+            return SimpleNamespace(blocks=[OcrBlock(self._text, (60, 5, 400, 25), 0.9, page_no=page_no)])
+
+    kept_mask, kept_y2 = _refine_masked_image_for_local_ocr(pre, StubLocalOcr("姓名：张三 学号：202501"))
+    assert kept_y2 == 80
+    assert int(kept_mask[60, 100, 0]) == 255
+
+    relaxed_mask, relaxed_y2 = _refine_masked_image_for_local_ocr(
+        pre, StubLocalOcr("12. 某水厂在对天然水技术处理前后分别取样")
+    )
+    assert relaxed_y2 == 48
+    assert int(relaxed_mask[60, 100, 0]) < 255

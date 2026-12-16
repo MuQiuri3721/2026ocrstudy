@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import asyncio
 import base64
+import difflib
 import re
 import time
 from collections import Counter
@@ -129,6 +130,17 @@ def _option_warnings(markdown: str) -> list[str]:
     return ["检测到多个选项内容相同，选择题答案可能不可靠，建议人工校对"] if duplicated else []
 
 
+_SEAM_SKIP_TOKENS = {"", "$$", r"\begin{aligned}", r"\end{aligned}", r"\begin{cases}", r"\end{cases}"}
+
+
+def _norm_seam_line(line: str) -> str:
+    """归一化中缝比对文本：去掉空白、$ 与常规中英文标点。"""
+    stripped = line.strip()
+    if stripped in _SEAM_SKIP_TOKENS:
+        return ""
+    return re.sub(r"[\s$.,:;!?，。：；！？、()（）\[\]{}]", "", stripped)
+
+
 def _merge(segments: list[str]) -> str:
     merged: list[str] = []
     for segment in segments:
@@ -143,6 +155,21 @@ def _merge(segments: list[str]) -> str:
                 if [line.strip() for line in tail[-size:]] == [line.strip() for line in head[:size]]:
                     overlap = size
                     break
+            if overlap == 0:
+                norm_tail = [_norm_seam_line(line) for line in tail]
+                last_match_idx = -1
+                for h_idx, h_line in enumerate(head):
+                    h_norm = _norm_seam_line(h_line)
+                    if len(h_norm) < 4:
+                        continue
+                    for t_norm in norm_tail:
+                        if len(t_norm) < 4:
+                            continue
+                        if h_norm == t_norm or difflib.SequenceMatcher(None, t_norm, h_norm).ratio() >= 0.80:
+                            last_match_idx = h_idx
+                            break
+                if last_match_idx >= 0:
+                    overlap = last_match_idx + 1
             lines = lines[overlap:]
         merged.extend(lines)
     return "\n".join(merged).strip()

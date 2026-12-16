@@ -23,6 +23,39 @@ const saving = ref(false)
 const showCrop = ref(true)
 const cropReady = ref(false)
 const cropCanvasRef = ref<HTMLCanvasElement | null>(null)
+const stemInputRef = ref<{ textarea?: HTMLTextAreaElement | null } | null>(null)
+const answerInputRef = ref<{ textarea?: HTMLTextAreaElement | null } | null>(null)
+const activeField = ref<'stem' | 'answerText'>('stem')
+
+interface MathSnippet {
+  label: string
+  snippet: string
+  title: string
+}
+
+const MATH_SNIPPETS: MathSnippet[] = [
+  { label: 'a/b', snippet: String.raw`$\frac{a}{b}$`, title: '分数' },
+  { label: '√x', snippet: String.raw`$\sqrt{x}$`, title: '根号' },
+  { label: 'x²', snippet: '$x^{2}$', title: '上标' },
+  { label: 'x₁', snippet: '$x_{1}$', title: '下标' },
+  { label: '∫', snippet: String.raw`$\int_{a}^{b}$`, title: '定积分' },
+  { label: '∂', snippet: String.raw`$\partial$`, title: '偏导' },
+  { label: '∇', snippet: String.raw`$\nabla$`, title: '梯度' },
+  { label: '⃗v', snippet: String.raw`$\vec{n}$`, title: '向量' },
+  { label: '±', snippet: String.raw`$\pm$`, title: '正负号' },
+  { label: '×', snippet: String.raw`$\times$`, title: '乘号' },
+  { label: '·', snippet: String.raw`$\cdot$`, title: '点乘' },
+  { label: '≤', snippet: String.raw`$\le$`, title: '小于等于' },
+  { label: '≥', snippet: String.raw`$\ge$`, title: '大于等于' },
+  { label: '≠', snippet: String.raw`$\ne$`, title: '不等于' },
+  { label: '∞', snippet: String.raw`$\infty$`, title: '无穷' },
+  { label: 'π', snippet: String.raw`$\pi$`, title: '圆周率 π' },
+  { label: 'θ', snippet: String.raw`$\theta$`, title: '希腊字母 θ' },
+  { label: 'α', snippet: String.raw`$\alpha$`, title: '希腊字母 α' },
+  { label: 'Δ', snippet: String.raw`$\Delta$`, title: '增量 Δ' },
+  { label: 'Ω', snippet: String.raw`$\Omega$`, title: '区域/欧姆 Ω' },
+  { label: '⇒', snippet: String.raw`$\Rightarrow$`, title: '推出' }
+]
 
 const form = reactive<{
   stem: string
@@ -141,6 +174,26 @@ function adoptVlmVersion() {
   toast.info('已填入视觉模型 VLM 候选，可继续在下方编辑微调')
 }
 
+function insertMathSnippet(snippet: string) {
+  const field = activeField.value
+  const inputWrapper = field === 'stem' ? stemInputRef.value : answerInputRef.value
+  const textarea = inputWrapper?.textarea ?? null
+  const current = form[field] || ''
+
+  if (textarea && typeof textarea.selectionStart === 'number' && typeof textarea.selectionEnd === 'number') {
+    const start = textarea.selectionStart
+    const end = textarea.selectionEnd
+    form[field] = current.slice(0, start) + snippet + current.slice(end)
+    void nextTick(() => {
+      textarea.focus()
+      const caret = start + snippet.length
+      textarea.setSelectionRange(caret, caret)
+    })
+  } else {
+    form[field] = current + snippet
+  }
+}
+
 function handleMarkChange(val: string | number | boolean | undefined) {
   if (!props.question || typeof val !== 'string') return
   const full = props.question.fullScore ?? 0
@@ -247,6 +300,29 @@ async function handleSave(andReanalyze = false) {
         </div>
       </section>
 
+      <!-- 常用符号快捷栏（点选插入到当前焦点框，下方 KaTeX 实时渲染） -->
+      <section class="symbol-toolbar" aria-label="常用公式与符号快捷插入">
+        <div class="symbol-toolbar__head">
+          <span class="symbol-toolbar__title">常用公式符号</span>
+          <span class="symbol-toolbar__target">
+            当前插入：{{ activeField === 'stem' ? '题干文本框' : '学生作答文本框' }}
+          </span>
+        </div>
+        <div class="symbol-toolbar__chips">
+          <button
+            v-for="item in MATH_SNIPPETS"
+            :key="item.label"
+            type="button"
+            class="symbol-chip"
+            :title="`${item.title} (${item.snippet})`"
+            @mousedown.prevent
+            @click="insertMathSnippet(item.snippet)"
+          >
+            {{ item.label }}
+          </button>
+        </div>
+      </section>
+
       <!-- 自由编辑区 -->
       <div class="field-block">
         <div class="field-head">
@@ -265,7 +341,14 @@ async function handleSave(andReanalyze = false) {
             </button>
           </div>
         </div>
-        <el-input v-model="form.stem" type="textarea" :rows="4" placeholder="可直接编辑题干文字或 LaTeX 公式" />
+        <el-input
+          ref="stemInputRef"
+          v-model="form.stem"
+          type="textarea"
+          :rows="4"
+          placeholder="可直接编辑题干文字或 LaTeX 公式"
+          @focus="activeField = 'stem'"
+        />
         <div class="preview-box">
           <div class="preview-label">KaTeX 实时预览</div>
           <MathText :content="form.stem" block />
@@ -286,12 +369,23 @@ async function handleSave(andReanalyze = false) {
             </button>
           </div>
         </div>
-        <el-input v-model="form.answerText" type="textarea" :rows="3" placeholder="可直接修改或补录学生作答过程" />
+        <el-input
+          ref="answerInputRef"
+          v-model="form.answerText"
+          type="textarea"
+          :rows="3"
+          placeholder="可直接修改或补录学生作答过程"
+          @focus="activeField = 'answerText'"
+        />
         <div v-if="form.answerText" class="preview-box">
           <div class="preview-label">作答实时预览</div>
           <MathText :content="form.answerText" block />
         </div>
-        <div class="orig-diff">原始留档：{{ question.originalAnswer || '（空）' }}</div>
+        <div class="orig-diff">
+          <span>原始留档：</span>
+          <MathText v-if="question.originalAnswer" :content="question.originalAnswer" />
+          <span v-else>（空）</span>
+        </div>
       </div>
 
       <div class="score-row">
@@ -457,6 +551,57 @@ async function handleSave(andReanalyze = false) {
 .candidate-field-tag {
   font-size: 11px;
   color: var(--ink-subtle);
+}
+
+.symbol-toolbar {
+  padding: 8px 10px;
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-hairline);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.symbol-toolbar__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.symbol-toolbar__title {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.symbol-toolbar__target {
+  font-size: 11px;
+  color: var(--ink-subtle);
+}
+
+.symbol-toolbar__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.symbol-chip {
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-size: 12px;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.symbol-chip:hover {
+  border-color: var(--brand-indigo);
+  color: var(--brand-indigo);
 }
 
 .field-block {

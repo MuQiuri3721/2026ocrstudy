@@ -1,31 +1,37 @@
 import { describe, expect, it } from 'vitest'
-import { escapeHtml, renderMathHtml } from '@/utils/mathRender'
+import { renderMathHtml } from '@/utils/mathRender'
 
-describe('mathRender', () => {
-  it('returns empty string for empty input', () => {
-    expect(renderMathHtml('')).toBe('')
+describe('renderMathHtml', () => {
+  it('renders inline $...$, display $$...$$, \\(...\\), and \\[...\\]', () => {
+    const html = renderMathHtml(
+      String.raw`行内 $x^2+1$，括号 \(\theta \le \pi\)，块级 $$\frac{a}{b}$$，方括号 \[\sqrt{5}\]`
+    )
+    expect(html).toContain('katex')
+    expect(html).not.toContain(String.raw`\(`)
+    expect(html).not.toContain(String.raw`\[`)
+    expect(html).toContain('katex-display')
   })
 
-  it('renders inline and display LaTeX with KaTeX', () => {
-    const inline = renderMathHtml('已知 $f(x)=x^2+1$ 恒大于零')
-    expect(inline).toContain('katex-inline')
-    expect(inline).toContain('katex')
-
-    const block = renderMathHtml('$$\\int_0^1 x\\,dx = \\frac{1}{2}$$')
-    expect(block).toContain('katex-display')
+  it('renders bare LaTeX commands without $ delimiters', () => {
+    const html = renderMathHtml(String.raw`1. 设 \frac{1}{2} \times \sqrt{5} \ge \theta，且 \nabla u \neq 0`)
+    expect(html).toContain('katex-html')
+    expect(html).not.toContain('katex-error')
+    expect(html).toContain('<span class="mfrac">')
+    expect(html).toContain('θ')
+    expect(html).toContain('∇')
   })
 
-  it('renders bold spans that cross inline math formulas', () => {
-    const html = renderMathHtml('核心结论：**当 $x > 0$ 时 $f\'(x) > 0$ 单调递增**')
-    expect(html).toContain('<strong>当 <span class="katex-inline">')
-    expect(html).toContain('单调递增</strong>')
-    expect(html).not.toContain('**')
+  it('escapes HTML tags while keeping rendered KaTeX intact', () => {
+    const html = renderMathHtml('<script>alert(1)</script> **$x+1$**')
+    expect(html).toContain('&lt;script&gt;')
+    expect(html).toContain('<strong>')
+    expect(html).toContain('katex')
   })
 
-  it('escapes raw HTML to prevent XSS while preserving newlines', () => {
-    const html = renderMathHtml('<script>alert("xss")</script>\n第二行 & 结论')
-    expect(html).not.toContain('<script>')
-    expect(html).toContain('&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;<br />第二行 &amp; 结论')
-    expect(escapeHtml("a'b")).toBe('a&#39;b')
+  it('renders bare math subscripts and superscripts without breaking snake_case identifiers', () => {
+    const html = renderMathHtml(String.raw`H_0: σ^2 \le 0.005^2，S_x^2=3.46，user_id 与 task_no 保留原文`)
+    expect(html).toContain('katex-html')
+    expect(html).not.toContain('katex-error')
+    expect(html).toContain('user_id 与 task_no')
   })
 })

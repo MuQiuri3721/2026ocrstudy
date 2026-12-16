@@ -31,8 +31,8 @@ from app.pipelines.ocr_adapter import (
     is_formula_only,
 )
 from app.pipelines.pdf_loader import load_pdf
-from app.pipelines.preprocess import preprocess, detect_document_quad
-from app.pipelines.structure import TextLine, analyze_page
+from app.pipelines.preprocess import preprocess, detect_document_quad, mask_pii
+from app.pipelines.structure import TextLine, analyze_page, question_number
 from app.pipelines.subject_templates import DEMO_BBOXES, demo_questions, subject_label
 from app.pipelines.vlm_fallback import precise_read_questions
 from app.pipelines.vlm_fallback import OpenAIVisionVlmClient
@@ -146,10 +146,11 @@ class OfflinePipeline:
 
             def process_page(item: tuple[int, int, np.ndarray, object]) -> tuple:
                 idx, page_no, raw_image, pre = item
-                # 脱敏副本与送入 OCR/VLM 的页面统一使用 pre.masked，确保页眉姓名/学号不进入识别与外呼 API
-                processed_path = self._save_processed_copy(raw_path_str, page_no, pre.masked)
+                # 脱敏副本与送入 OCR/VLM 的页面默认使用 pre.masked；仅在本地 OCR 检出 4.8%–8% 处确为题干而非姓名学号时缩窄页眉遮罩
+                masked_img, header_y2 = _refine_masked_image_for_local_ocr(pre, self.adapter)
+                processed_path = self._save_processed_copy(raw_path_str, page_no, masked_img)
                 page_questions_raw, page_layout, page_vlm = self._ocr_and_structure_page(
-                    pre.masked, raw_path_str, page_no, subject, parse_mode=parse_mode,
+                    masked_img, raw_path_str, page_no, subject, parse_mode=parse_mode,
                     mineru_result=mineru_results.get(page_no),
                 )
                 normalized = []
@@ -166,13 +167,20 @@ class OfflinePipeline:
                     and self.vlm.enabled
                     and normalized
                 ):
-                    vlm_boxes = [tuple(int(v) for v in q["bbox"]) for q in normalized]
+                    vlm_boxes = _build_precise_vlm_boxes(
+                        normalized,
+                        page_layout,
+                        masked_img.shape[1],
+                        masked_img.shape[0],
+                        header_y2,
+                    )
                     budget = max(0, int(getattr(settings, "precise_vlm_max_questions", 30)))
                     reads = precise_read_questions(
-                        self.vlm, pre.masked, vlm_boxes, max_questions=budget
+                        self.vlm, masked_img, vlm_boxes, max_questions=budget
                     )
                     adopted = 0
                     attempted = len(vlm_boxes) if budget <= 0 else min(len(vlm_boxes), budget)
+                    existing_qids = {q["qid"] for q in normalized}
                     for question, read in zip(normalized, reads):
                         if not read:
                             continue
@@ -186,11 +194,19 @@ class OfflinePipeline:
                             question["text"] = vlm_text
                             question["precise"] = True
                             adopted += 1
+                            num = question_number(vlm_text)
+                            if num is not None and num > 0:
+                                candidate_qid = f"Q{num}" if len(raw_pages) == 1 else f"P{page_no}-Q{num}"
+                                if candidate_qid != question["qid"] and candidate_qid not in existing_qids:
+                                    existing_qids.discard(question["qid"])
+                                    question["qid"] = candidate_qid
+                                    existing_qids.add(candidate_qid)
                         if vlm_answer and len(vlm_answer) >= 2:
-                            # 手写作答：OCR 常常只识出零散字符，精读结果优先，原 OCR 作答留档供校对
+                            # 手写作答：OCR 常常只识出零散字符，精读结果优先，原 OCR 作答留档并保留 VLM 候选供校对
                             ocr_answer = (question.get("answer") or "").strip()
                             if ocr_answer and not question.get("original_answer"):
                                 question["original_answer"] = ocr_answer
+                            question["vlm_candidate_answer"] = vlm_answer
                             question["answer"] = vlm_answer
                             question["precise"] = True
                     page_precise = {"checked": attempted, "adopted": adopted}
@@ -644,6 +660,80 @@ def _expand_box(bbox, page_width: int, page_height: int) -> tuple[int, int, int,
         min(page_width, int(x2 + pad_x)),
         min(page_height, int(y2 + pad_y)),
     )
+
+
+_HEADER_PII_RE = re.compile(r"姓名|学号|准考证|班级|院.{0,2}系|考号|学校|考场|座位|阅卷|密封线")
+
+
+def _refine_masked_image_for_local_ocr(pre, adapter) -> tuple[np.ndarray, int]:
+    """用本地 OCR 复核 4.8%–8% 窄带：含隐私词维持 8% 遮罩，确为首题题干则保留并缩窄到 4.8%。"""
+    header_y2 = max(
+        (int(m.y2) for m in getattr(pre, "masks", []) if getattr(m, "reason", "") == "header"),
+        default=0,
+    )
+    if getattr(adapter, "name", "") not in {"rapidocr", "paddleocr"} or not hasattr(adapter, "parse_image"):
+        return pre.masked, header_y2
+
+    h = pre.processed.shape[0]
+    y_min = int(h * 0.048)
+    y_max = int(h * 0.08)
+    if y_max - y_min < 12:
+        return pre.masked, header_y2
+
+    try:
+        parsed = adapter.parse_image(pre.processed[y_min:y_max, :], page_no=1)
+        blocks = getattr(parsed, "blocks", []) or []
+    except Exception:  # noqa: BLE001 - 本地 OCR 探测异常时直接沿用 8% 脱敏图
+        return pre.masked, header_y2
+
+    joined = " ".join((getattr(b, "text", "") or "").strip() for b in blocks).strip()
+    if not joined or _HEADER_PII_RE.search(joined):
+        return pre.masked, header_y2
+
+    compact = re.sub(r"\s+", "", joined)
+    if len(compact) >= 6 or any(question_number(getattr(b, "text", "")) is not None for b in blocks):
+        refined_masked, refined_boxes = mask_pii(pre.processed, header_ratio=0.048)
+        new_header_y2 = max(
+            (int(m.y2) for m in refined_boxes if m.reason == "header"),
+            default=y_min,
+        )
+        return refined_masked, new_header_y2
+    return pre.masked, header_y2
+
+
+def _build_precise_vlm_boxes(
+    normalized: list[dict],
+    page_layout: str,
+    img_w: int,
+    img_h: int,
+    header_y2: int = 0,
+) -> list[tuple[int, int, int, int]]:
+    """为精档逐题 VLM 扩展裁切框：补回页眉下被吸收的首题题干与题间手写作答空白，不改动原 q['bbox']。"""
+    boxes: list[tuple[int, int, int, int]] = []
+    for i, q in enumerate(normalized):
+        x1, y1, x2, y2 = (int(v) for v in q["bbox"])
+        if page_layout == "single_column":
+            x1 = min(x1, int(img_w * 0.04))
+            x2 = max(x2, int(img_w * 0.94))
+        if i == 0 and (q.get("preamble") or y1 > header_y2 + 24):
+            y1 = min(y1, header_y2)
+
+        col = q.get("column", 0)
+        next_y1 = next(
+            (int(normalized[j]["bbox"][1]) for j in range(i + 1, len(normalized)) if normalized[j].get("column", 0) == col),
+            None,
+        )
+        if next_y1 is not None and next_y1 > y2:
+            y2 = max(y2, next_y1 - 2)
+        else:
+            y2 = min(img_h, y2 + 24)
+
+        x1 = max(0, min(img_w, x1))
+        x2 = max(x1 + 1, min(img_w, x2))
+        y1 = max(0, min(img_h, y1))
+        y2 = max(y1 + 1, min(img_h, y2))
+        boxes.append((x1, y1, x2, y2))
+    return boxes
 
 
 _FULL_SCORE_PATTERNS = (

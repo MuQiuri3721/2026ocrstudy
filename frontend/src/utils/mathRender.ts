@@ -22,24 +22,60 @@ export function renderLatex(expr: string, displayMode: boolean): string {
 }
 
 /**
- * 将含 LaTeX（$...$ / $$...$$）与 **粗体** 的学术文本安全渲染为 HTML：
+ * 匹配标准 4 种 LaTeX 定界符：$$...$$、\[...\]、$...$、\(...\)。
+ */
+const DELIMITED_MATH_RE =
+  /\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|\$([^\n$]+?)\$|\\\(([\s\S]+?)\\\)/g
+
+/**
+ * 在未加 $...$ 定界符的文本中兜底识别裸 LaTeX 公式片段与符号命令，
+ * 避免如 \frac{1}{2}、\sqrt{5}、\theta、\le、\times 直接显示为反斜杠源码。
+ */
+const BARE_LATEX_RE =
+  /\\(?:frac|dfrac|tfrac)\{[^{}]*\}\{[^{}]*\}|\\(?:sqrt|vec|bar|overline|hat|tilde|dot|ddot|boxed)(?:\[[^\]]*\])?\{[^{}]*\}|\\(?:alpha|beta|gamma|delta|epsilon|varepsilon|zeta|eta|theta|vartheta|lambda|mu|nu|xi|pi|rho|sigma|tau|phi|varphi|chi|psi|omega|Gamma|Delta|Theta|Lambda|Sigma|Phi|Psi|Omega|infty|pm|mp|times|div|cdot|ast|star|le|leq|ge|geq|ne|neq|approx|equiv|sim|simeq|cong|propto|perp|parallel|angle|triangle|circ|degree|partial|nabla|int|iint|iiint|oint|sum|prod|lim|to|rightarrow|leftarrow|leftrightarrow|Rightarrow|Leftarrow|Leftrightarrow|implies|iff|forall|exists|nexists|in|notin|subset|subseteq|supset|supseteq|cup|cap|emptyset|varnothing|therefore|because|cdots|ldots|vdots|ddots)\b(?:\s*(?:_|\^)\s*(?:\{[^{}]*\}|[A-Za-z0-9+-]+))*/g
+
+/**
+ * 兜底匹配未加 $...$ 的常见裸数学上下标（如 H_0、S_x^2、σ^2、0.005^2），
+ * 同时避开代码下划线变量名（user_id、task_no 等）与占位符（@@ZHIYUE_MATH_0@@）。
+ */
+const BARE_SCRIPT_RE =
+  /(?<![A-Za-z0-9_@])(?:[A-Za-zα-ωΑ-Ω](?:_(?:\{[^{}]+\}|[0-9+-]+|[A-Za-z0-9](?![A-Za-z0-9_]))|\^(?:\{[^{}]+\}|[0-9+-]+|[A-Za-z0-9](?![A-Za-z0-9_]))){1,2}|\d+(?:\.\d+)?\^(?:\{[^{}]+\}|[0-9+-]+|[A-Za-z0-9](?![A-Za-z0-9_])))/g
+
+/**
+ * 将含 LaTeX（$...$ / $$...$$ / \(...\) / \[...\] 及裸符号/上下标）与 **粗体** 的文本安全渲染为 HTML：
  * 先将公式提取为占位符，保证 **含公式粗体** 跨公式正确匹配，同时避免 XSS。
  */
 export function renderMathHtml(content: string): string {
   if (!content) return ''
   const mathSlots: string[] = []
-  const withPlaceholders = content.replace(
-    /\$\$([\s\S]+?)\$\$|\$([^\n$]+?)\$/g,
-    (_match, blockExpr: string | undefined, inlineExpr: string | undefined) => {
-      const idx = mathSlots.length
-      if (blockExpr !== undefined) {
-        mathSlots.push(renderLatex(blockExpr, true))
-      } else {
-        mathSlots.push(`<span class="katex-inline">${renderLatex(inlineExpr || '', false)}</span>`)
-      }
-      return `@@ZHIYUE_MATH_${idx}@@`
+  const pushSlot = (expr: string, displayMode: boolean): string => {
+    const idx = mathSlots.length
+    if (displayMode) {
+      mathSlots.push(renderLatex(expr, true))
+    } else {
+      mathSlots.push(`<span class="katex-inline">${renderLatex(expr, false)}</span>`)
+    }
+    return `@@ZHIYUE_MATH_${idx}@@`
+  }
+
+  let withPlaceholders = content.replace(
+    DELIMITED_MATH_RE,
+    (
+      _match,
+      ddExpr: string | undefined,
+      bracketExpr: string | undefined,
+      inlineExpr: string | undefined,
+      parenExpr: string | undefined
+    ) => {
+      if (ddExpr !== undefined) return pushSlot(ddExpr, true)
+      if (bracketExpr !== undefined) return pushSlot(bracketExpr, true)
+      if (inlineExpr !== undefined) return pushSlot(inlineExpr, false)
+      return pushSlot(parenExpr || '', false)
     }
   )
+
+  withPlaceholders = withPlaceholders.replace(BARE_LATEX_RE, (bareExpr) => pushSlot(bareExpr, false))
+  withPlaceholders = withPlaceholders.replace(BARE_SCRIPT_RE, (scriptExpr) => pushSlot(scriptExpr, false))
 
   const formatted = escapeHtml(withPlaceholders)
     .replace(/\*\*([\s\S]+?)\*\*/g, '<strong>$1</strong>')

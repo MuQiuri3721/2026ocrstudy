@@ -214,3 +214,12 @@ def test_recognize_note_happy_path_flags_identical_options(monkeypatch, tmp_path
     assert result["stats"]["segments"] >= 1
     assert result["stats"]["chars"] > 0
     assert any("选项" in item for item in result["warnings"])
+
+
+def test_merge_drops_half_cut_seam_formula_and_duplicated_heading():
+    seg1 = "$$y(x) = \\frac{1}{x}[\\int (x^2+3x+2)dx + C]$$\n2) 二阶常系数齐次线性方程"
+    seg2 = "$$\n= \\frac{1}{8}[\\int (x^2+8x+2)dx + C]\n$$\n2) 二阶常系数齐次线性方程\n例：求通解 $y''-3y'+2y=0$"
+    merged = _merge([seg1, seg2])
+    assert merged.count("2) 二阶常系数齐次线性方程") == 1
+    assert "= \\frac{1}{8}" not in merged
+    assert "例：求通解" in merged

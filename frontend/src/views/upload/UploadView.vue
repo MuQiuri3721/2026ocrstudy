@@ -40,7 +40,7 @@ const selectedFile = ref<File | null>(null)
 const dropzoneHover = ref(false)
 const uploadedInfo = ref<{ fileId: number; pageCount: number; fileName: string } | null>(null)
 const pageRange = ref('1-2')
-const parseMode = ref<'fast' | 'precise'>('fast')
+const parseMode = ref<'fast' | 'precise'>('precise')
 const subject = ref(subjectStore.activeSubject === 'all' ? 'math_high' : subjectStore.activeSubject)
 const uploading = ref(false)
 const submitGlowOpen = ref(false)
@@ -390,7 +390,7 @@ onBeforeUnmount(() => {
           <div class="mode-block">
             <div class="mode-block__label">
               <span>双档解析引擎</span>
-              <span class="telemetry-tag">{{ parseMode === 'fast' ? 'ONNX STACK' : 'MINERU + VLM' }}</span>
+              <span class="telemetry-tag">{{ parseMode === 'fast' ? 'OCR FAST' : 'VLM 逐题精读' }}</span>
             </div>
             <div class="mode-cards">
               <button
@@ -401,9 +401,9 @@ onBeforeUnmount(() => {
               >
                 <div class="mc-head">
                   <span class="mc-title"><Zap :size="13" />快档 · 光学快读</span>
-                  <span class="mc-tag num-tabular">P50 ≈ 1.1s</span>
+                  <span class="mc-tag num-tabular">≈ 3s / 页</span>
                 </div>
-                <p class="mc-desc">OpenCV 矫正 + RapidOCR + 启发式切题，日常刷题首选</p>
+                <p class="mc-desc">OCR + 启发式切题，适合印刷体空白卷；手写作答识别较弱</p>
               </button>
 
               <button
@@ -415,11 +415,14 @@ onBeforeUnmount(() => {
               >
                 <div class="mc-head">
                   <span class="mc-title"><ScanLine :size="13" />精档 · 视觉模型精读</span>
-                  <span class="mc-tag mc-tag--formula num-tabular">FORMULA++</span>
+                  <span class="mc-tag mc-tag--formula num-tabular">HANDWRITING++</span>
                 </div>
-                <p class="mc-desc">MinerU 版面 + LaTeX 公式还原，异常自动回落快档</p>
+                <p class="mc-desc">逐题视觉模型精读，题干与手写作答分开还原，手写卷首选</p>
               </button>
             </div>
+            <p class="mode-hint">
+              拍摄的是手写笔记而非试卷？请用「知识库 → 导入笔记」，那里按整页笔记识别（含公式），比试卷解析更准。
+            </p>
           </div>
 
           <div class="privacy-notice">
@@ -1373,6 +1376,13 @@ onBeforeUnmount(() => {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
+}
+
+.mode-hint {
+  margin: 8px 0 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--ink-muted);
 }
 
 .mode-card {

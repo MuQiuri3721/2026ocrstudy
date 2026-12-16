@@ -174,3 +174,32 @@ def test_health_ready_reports_ocr_availability():
     assert payload["ocrProvider"]
     assert set(payload["ocrAvailable"]) == {"paddleocr", "rapidocr", "baidu", "umiOcr"}
     assert all(isinstance(value, bool) for value in payload["ocrAvailable"].values())
+
+
+def test_limit_long_side_caps_and_returns_scale():
+    image = np.zeros((4800, 2400, 3), dtype=np.uint8)
+    out, scale = ocr_adapter.limit_long_side(image)
+    assert max(out.shape[:2]) == ocr_adapter.OCR_MAX_SIDE
+    assert abs(scale - ocr_adapter.OCR_MAX_SIDE / 4800) < 1e-6
+
+
+def test_limit_long_side_noop_when_within_limit():
+    image = np.zeros((800, 600, 3), dtype=np.uint8)
+    out, scale = ocr_adapter.limit_long_side(image, 2000)
+    assert out is image
+    assert scale == 1.0
+
+
+def test_rapidocr_parse_image_restores_bbox_coordinates():
+    seen: dict = {}
+
+    def fake_engine(image):
+        seen["shape"] = image.shape
+        return ([[[[10, 20], [110, 20], [110, 60], [10, 60]], "1. 求极限", 0.9]], None)
+
+    adapter = RapidOcrAdapter(engine_factory=lambda: fake_engine)
+    page = np.zeros((4800, 2400, 3), dtype=np.uint8)
+    result = adapter.parse_image(page)
+    assert max(seen["shape"][:2]) == ocr_adapter.OCR_MAX_SIDE
+    assert result.blocks
+    assert result.blocks[0].bbox == (20.0, 40.0, 220.0, 120.0)

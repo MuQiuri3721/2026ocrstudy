@@ -106,7 +106,7 @@ async function handleLogin() {
   submitting.value = true
   loginError.value = ''
   try {
-    auth.setDemoMode(false)
+    auth.logout()
     const res = await api.login(loginForm.username, loginForm.password)
     auth.setSession(
       res.token,
@@ -140,7 +140,7 @@ async function handleRegister() {
   }
   submitting.value = true
   try {
-    auth.setDemoMode(false)
+    auth.logout()
     const res = await api.register({
       username: regForm.username,
       password: regForm.password,
@@ -220,7 +220,7 @@ onBeforeUnmount(() => {
         <div class="feature-list">
           <div class="feat-item">
             <div>
-              <div class="feat-title">页眉隐私脱敏 · 11 表 SQL 强隔离</div>
+              <div class="feat-title">页眉隐私脱敏 · 16 表 SQL 强隔离</div>
               <div class="feat-desc">上传自动剥离 EXIF 并遮盖密封线与姓名学号，轻量零 PyTorch 容器基线。</div>
             </div>
           </div>

@@ -17,6 +17,10 @@ public record ReviewItemView(
         Integer lapses,
         String errorType,
         String explanation,
-        List<String> citations
+        List<String> citations,
+        String subject,
+        String taskTitle,
+        String kpCode,
+        String kpName
 ) {
 }

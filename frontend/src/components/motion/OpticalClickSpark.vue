@@ -27,6 +27,9 @@ function syncSize() {
   canvas.height = Math.round(height * dpr)
 }
 
+// 单次爆点的最大绘制半径（CSS 像素）：外环 24 + 线宽/十字余量
+const BURST_EXTENT = 30
+
 function drawFrame(now: number) {
   const canvas = canvasRef.value
   const ctx = canvas?.getContext('2d')
@@ -36,16 +39,24 @@ function drawFrame(now: number) {
   }
 
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-  ctx.clearRect(0, 0, width, height)
+
+  // 先剔除过期爆点，再只清各自的局部小方块。
+  // 原先每帧 clearRect 整屏（1440×900），点一下等于连续擦 20 多帧全屏，
+  // 固定覆盖层的全屏重绘正是点击发涩的主因。
+  for (let i = bursts.length - 1; i >= 0; i -= 1) {
+    if (now - bursts[i].start >= bursts[i].duration) bursts.splice(i, 1)
+  }
+
+  for (let i = 0; i < bursts.length; i += 1) {
+    const b = bursts[i]
+    ctx.clearRect(b.x - BURST_EXTENT, b.y - BURST_EXTENT, BURST_EXTENT * 2, BURST_EXTENT * 2)
+  }
 
   for (let i = bursts.length - 1; i >= 0; i -= 1) {
     const b = bursts[i]
     const elapsed = now - b.start
     const p = elapsed / b.duration
-    if (p >= 1) {
-      bursts.splice(i, 1)
-      continue
-    }
+    if (p >= 1) continue
 
     const ease = 1 - Math.pow(1 - p, 3)
     const alpha = Math.max(0, 1 - p * p)

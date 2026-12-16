@@ -107,6 +107,7 @@ function renderCompareChart() {
         min: 0,
         max: 100,
         splitNumber: 4,
+        alignTicks: false,
         axisLabel: { formatter: '{value}%', color: '#7390AC', fontSize: 10.5 },
         splitLine: { show: false }
       }

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { reduceMotion } from '@/composables/useMotion'
+import { reduceMotion, useScrollResume } from '@/composables/useMotion'
 
 export interface BlueprintNode {
   id: string
@@ -87,17 +87,11 @@ for (let i = 0; i < RAW_VERTS.length; i += 1) {
 }
 
 const displayNodes = computed<Array<BlueprintNode & { isPlaceholder: boolean; pos: Vec3 }>>(() => {
-  const src = props.nodes.slice(0, 12)
-  const items: Array<BlueprintNode & { isPlaceholder: boolean }> = src.length
-    ? src.map((n) => ({ ...n, isPlaceholder: false }))
-    : [
-        { id: 'cal-1', label: '待扫描样卷', value: 72, kind: 'chapter', isPlaceholder: true },
-        { id: 'cal-2', label: '光学坐标锚点', value: 84, kind: 'chapter', isPlaceholder: true },
-        { id: 'cal-3', label: '先修根因待测', value: 42, kind: 'weak', isPlaceholder: true },
-        { id: 'cal-4', label: '知识卡片索引', value: 78, kind: 'chapter', isPlaceholder: true },
-        { id: 'cal-5', label: '红笔批阅标记', value: 46, kind: 'weak', isPlaceholder: true },
-        { id: 'cal-6', label: 'FSRS 记忆曲线', value: 66, kind: 'chapter', isPlaceholder: true }
-      ]
+  // 没有真实学情数据时不再渲染「标定占位节点」——空账号必须显示空，
+  // 否则 6 个假点位会让新用户误以为已经有 6 个知识节点。
+  const items: Array<BlueprintNode & { isPlaceholder: boolean }> = props.nodes
+    .slice(0, 12)
+    .map((n) => ({ ...n, isPlaceholder: false }))
 
   const n = items.length
   const goldenAngle = Math.PI * (3 - Math.sqrt(5))
@@ -146,6 +140,8 @@ function nodeColor(node: BlueprintNode) {
 
 let rafId = 0
 let lastTs = 0
+let lastDrawTs = 0
+const IDLE_FRAME_MS = 33
 let ro: ResizeObserver | null = null
 
 function syncCanvasSize() {
@@ -340,6 +336,13 @@ function shouldRunLoop() {
 }
 
 function tick(now: number) {
+  // 静置态只是慢速自转，30fps 与 60fps 肉眼无差；拖拽/悬停时才跑满帧
+  if (!dragging && !hovered.value && lastDrawTs && now - lastDrawTs < IDLE_FRAME_MS) {
+    rafId = window.requestAnimationFrame(tick)
+    return
+  }
+  lastDrawTs = now
+
   const dt = lastTs ? Math.min(0.05, (now - lastTs) / 1000) : 0.016
   lastTs = now
 
@@ -372,9 +375,13 @@ function ensureLoop() {
   }
   if (!rafId && shouldRunLoop()) {
     lastTs = 0
+    lastDrawTs = 0
     rafId = window.requestAnimationFrame(tick)
   }
 }
+
+// 滚动期间帧循环会主动停摆，停滚后把它叫醒，否则星核会停在最后一帧
+useScrollResume(ensureLoop)
 
 function onPointerDown(e: PointerEvent) {
   dragging = true
@@ -489,6 +496,11 @@ onBeforeUnmount(() => {
       <span>DRAG 360° · 点击红点溯源先修链</span>
     </div>
 
+    <div v-if="!nodes.length" class="core3d__empty">
+      <span>星核待点亮</span>
+      <small>上传首份试卷并完成归因后，这里会按薄弱点 / 章节生成节点</small>
+    </div>
+
     <Transition name="tip-pop">
       <div
         v-if="hovered"
@@ -562,6 +574,32 @@ onBeforeUnmount(() => {
   bottom: 6px;
   justify-content: flex-start;
   color: rgba(115, 144, 172, 0.85);
+}
+
+.core3d__empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 22px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.core3d__empty span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: rgba(147, 197, 253, 0.82);
+}
+
+.core3d__empty small {
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: rgba(115, 144, 172, 0.78);
 }
 
 .core3d__tip {

@@ -17,14 +17,14 @@ interface MetricCard {
 }
 
 const kbMetrics: MetricCard[] = [
-  { label: '全学段示范知识点', value: '1,364', detail: '初/高/大学 7 科分片（支持 K-12 全 11 科 4,234 点）', tone: 'indigo' },
-  { label: '四类分片知识卡片', value: '8,184', detail: '含原创 Apache-2.0 计算机 408（96 点/576 卡）', tone: 'indigo' },
-  { label: '分片 FAISS P95', value: '0.09–0.59 ms', detail: '7 科 IndexFlatIP，LRU ≤ 3 最坏常驻 39.61 MB', tone: 'jade' },
-  { label: '三端自动化回归全绿', value: '161 项', detail: '后端 62 + AI 82 + 前端 Vitest 17', tone: 'jade' }
+  { label: '全学段示范知识点', value: '4,556', detail: '30 个学科分片包（小学/初中/高中/大学 408 与工科基础）', tone: 'indigo' },
+  { label: '四类分片知识卡片', value: '40,448', detail: '30 包合计 · 含原创 Apache-2.0 计算机 408 等 6,531 条先修边', tone: 'indigo' },
+  { label: '分片 FAISS P95', value: '≤ 1.5 ms', detail: '30 包 IndexFlatIP，LRU ≤ 3 懒加载', tone: 'jade' },
+  { label: '三端自动化回归全绿', value: '390 项', detail: '后端 144 + AI 214 + 前端 Vitest 32', tone: 'jade' }
 ]
 
 const evalRows = [
-  { metric: '60 题基准 · 知识点 Top-3 / Top-5', target: '≥ 85.0%', actual: '97.73% / 100%', status: 'PASS', note: '端到端检索 P95 4.37 ms' },
+  { metric: '60 题基准 · 知识点 Top-3 / Top-5', target: '≥ 85.0%', actual: '97.73% / 97.73%', status: 'PASS', note: '基准集 60 条 · 有效样本 44 · 端到端 P95 29.16 ms' },
   { metric: '60 题基准 · 引用越界率（双校验后）', target: '< 1.0%', actual: '0.00%', status: 'PASS', note: '由 Baseline 4.55% 降至 0.00%' },
   { metric: '10 份多形态试卷 · 视觉与脱敏回归', target: '≥ 95.0%', actual: '100.0%', status: 'PASS', note: '12 页/50 题红笔，72,140 页眉像素全脱敏' },
   { metric: '3 份多页 PDF · pypdfium2 切片回归', target: '≥ 95.0%', actual: '100.0%', status: 'PASS', note: '9 页/46 题红笔，pageRange 6/6，均耗 165 ms/页' },
@@ -32,11 +32,11 @@ const evalRows = [
 ]
 
 const securityRows = [
-  { item: '多租户水平越权隔离（IDOR）', method: 'MyBatis-Plus 11 表 user_id 显式白名单', result: '跨用户读写全部返回 HTTP 404' },
+  { item: '多租户水平越权隔离（IDOR）', method: 'MyBatis-Plus 16 表 user_id 全局隔离拦截器', result: '跨用户读写全部返回 HTTP 404' },
   { item: '伪装文件与 50 页 PDF 上限防御', method: 'Magic-Byte + ImageIO EXIF 剥离 + PDFBox 校验', result: '伪装 .exe 与 51 页 PDF 100% 拦截' },
   { item: '并发注册竞态与任务幂等锁', method: '10 线程同账号压测 + 64 分段锁', result: '仅 1 成功其余 400 · 无脏数据/零 500' },
   { item: 'FSRS 长周期数值与校对重算闭环', method: 'stability∈[0.5,36500] 封顶 + 同源重算快照', result: '连评 20 次无 NaN/溢出 · 校对即时更新趋势' },
-  { item: '开源合规与代码卫生零违规', method: 'MariaDB LGPL-2.1 + pypdfium2 + 196 文件扫描', result: '零 GPL/AGPL · TODO=0 · 硬编码密钥=0' }
+  { item: '开源合规与代码卫生零违规', method: 'MariaDB LGPL-2.1 + pypdfium2 + 296 文件扫描', result: '零 GPL/AGPL · TODO=0 · 硬编码密钥=0' }
 ]
 </script>
 

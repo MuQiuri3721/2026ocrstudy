@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, nextTick, onActivated, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
 import {
@@ -61,13 +61,14 @@ async function toggleDay(dayKey: string) {
 
 function renderRadar() {
   if (!radarEl.value || !profile.value) return
+  if (!radarEl.value.clientWidth || !radarEl.value.clientHeight) return
   radarChart = initChart(radarEl.value, radarChart)
   const dims = profile.value.dimensions
   radarChart.setOption({
     tooltip: { trigger: 'item' },
     radar: {
       radius: '64%',
-      splitNumber: 4,
+      splitNumber: 5,
       axisName: { color: '#9DB4CC', fontSize: 11 },
       splitLine: { lineStyle: { color: CHART_INK.hairline } },
       splitArea: { areaStyle: { color: ['rgba(75, 163, 227, 0.02)', 'rgba(75, 163, 227, 0.05)'] } },
@@ -113,10 +114,21 @@ function handleResize() {
 
 watch(() => subjectStore.activeSubject, loadAll)
 
+let profileActivatedOnce = false
+
 onMounted(() => {
   loadAll()
   window.addEventListener('resize', handleResize)
   stopObserve = autoResize(radarEl.value, handleResize)
+})
+
+onActivated(() => {
+  if (!profileActivatedOnce) {
+    profileActivatedOnce = true
+    return
+  }
+  loadAll()
+  window.addEventListener('resize', handleResize)
 })
 onBeforeUnmount(() => {
   window.removeEventListener('resize', handleResize)
@@ -127,7 +139,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="page-container" v-loading="loading">
+  <div class="page-container is-fill" v-loading="loading">
     <header class="page-header">
       <div>
         <h1 class="page-header__title">个人认知画像 · {{ subjectStore.activeLabel }}</h1>
@@ -831,6 +843,18 @@ onBeforeUnmount(() => {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 8px;
+}
+
+/* 底部处方面板吃掉剩余高度，让页面铺到画布底部；内容超高时不收缩，交给主画布滚动 */
+.bottom-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  min-height: 0;
+}
+
+.bottom-panel > .plan-grid {
+  flex: 1 0 auto;
 }
 
 .plan-card {

@@ -17,6 +17,8 @@ class TextLine:
     needs_review: bool = False
     review_reason: str | None = None
     vlm_edit_ratio: float | None = None
+    # 公式块/公式引擎给出的 LaTeX 表达（透传自 OcrBlock.latex）
+    latex: str | None = None
 
     @property
     def center_x(self) -> float:

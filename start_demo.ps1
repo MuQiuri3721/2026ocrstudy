@@ -46,7 +46,9 @@ if (-not $NeedBuild) {
 }
 if ($NeedBuild) {
     Write-Host "[1/3] 后端源码有更新或缺少 JAR，正在编译打包..."
-    & mvn -f (Join-Path $BackendDir "pom.xml") -DskipTests -q package
+    # jacoco:check 绑在 test 阶段，-DskipTests 下读不到新的覆盖数据必然判不达标，
+    # 演示打包统一跳过覆盖率门禁（覆盖率由 mvn test 单独把关）。
+    & mvn -f (Join-Path $BackendDir "pom.xml") "-DskipTests" "-Djacoco.skip=true" -q package
     if ($LASTEXITCODE -ne 0) {
         throw "后端 Maven 打包失败，请检查 JDK 17 与 Maven 环境。"
     }
@@ -62,9 +64,12 @@ if ($env:MINERU_EXE -and (Test-Path $env:MINERU_EXE)) {
     Write-Host "[选项] 未检测到 MINERU_EXE，精档将自动回退 OCR + VLM 精读"
 }
 $StartedPids = @()
-# 2. 启动 SpringBoot Demo 后端（H2 内存库 + 完整多学科种子）
+# 2. 启动 SpringBoot Demo 后端（文件型 H2，重启不丢数据；首次启动自动建表 + 灌种子）
+# 注意：仓库根 .env 里的 AI_SERVICE_BASE_URL 是容器内地址 ai-api:8000，本机直跑必须覆盖成 localhost，
+# 否则 Java 调 AI 会解析不到 ai-api 主机名，建任务直接 503。
+New-Item -ItemType Directory -Force -Path (Join-Path $BackendDir "data\demo\h2") | Out-Null
 Write-Host "[1/3] 启动 SpringBoot 业务后端 (http://127.0.0.1:8080, profile=demo)..."
-$BackendCmd = "Set-Location '$BackendDir'; java -Xms128m -Xmx256m -jar '$JarPath' --spring.profiles.active=demo --server.port=8080"
+$BackendCmd = "Set-Location '$BackendDir'; `$env:AI_SERVICE_BASE_URL='http://localhost:8000'; java -Xms128m -Xmx256m -jar '$JarPath' --spring.profiles.active=demo --server.port=8080"
 $BackendProc = Start-Process powershell -ArgumentList "-NoExit", "-Command", $BackendCmd -PassThru
 $StartedPids += $BackendProc.Id
 # 3. 可选启动 FastAPI AI 服务（INLINE_EXEC_MODE=true）
@@ -75,7 +80,15 @@ if (-not $SkipAi -and (Test-Path $AiPython)) {
     # DATA_DIR 必须指向 Java demo 真正落盘的上传目录（backend/data/demo），
     # 否则 AI 按默认 /app/data 找不到文件，会回退空白页导致任务成功但 0 题。
     $AiDataDir = Join-Path $BackendDir "data\demo"
-    $AiCmd = "Set-Location '$AiDir'; `$env:INLINE_EXEC_MODE='true'; `$env:DATA_DIR='$AiDataDir'; & '$AiPython' -m uvicorn app.main:app --host 127.0.0.1 --port 8000"
+    # 内部签名密钥以仓库根 .env 为准（Docker 与本地同一套契约）；
+    # ai-service/.env 里可能残留旧密钥，不一致会让 /internal/* 全部 401。
+    $SignSecret = ''
+    $RootEnv = Join-Path $Root ".env"
+    if (Test-Path $RootEnv) {
+        $hit = Select-String -Path $RootEnv -Pattern '^\s*INTERNAL_SIGN_SECRET\s*=\s*(.+)$' | Select-Object -First 1
+        if ($hit) { $SignSecret = $hit.Matches[0].Groups[1].Value.Trim() }
+    }
+    $AiCmd = "Set-Location '$AiDir'; `$env:INLINE_EXEC_MODE='true'; `$env:DATA_DIR='$AiDataDir'; `$env:INTERNAL_SIGN_SECRET='$SignSecret'; & '$AiPython' -m uvicorn app.main:app --host 127.0.0.1 --port 8000"
     $AiProc = Start-Process powershell -ArgumentList "-NoExit", "-Command", $AiCmd -PassThru
     $StartedPids += $AiProc.Id
 } else {
@@ -89,8 +102,27 @@ if (-not (Test-Path (Join-Path $FrontendDir "node_modules"))) {
     try { npm install | Out-Null } finally { Pop-Location }
     if ($LASTEXITCODE -ne 0) { throw "前端 npm install 失败，请检查 Node.js 环境。" }
 }
-Write-Host "[3/3] 启动 Vue 3 前端开发服务器 (http://127.0.0.1:5173)..."
-$FrontCmd = "Set-Location '$FrontendDir'; npm run dev -- --host 127.0.0.1 --port 5173"
+Write-Host "[3/3] 启动 Vue 3 前端开发服务器..."
+# Windows 会把部分端口划进 Hyper-V 动态保留区间（netsh interface ipv4 show excludedportrange），
+# 落在区间里的端口绑定会直接 EACCES，所以按候选列表探测第一个真正可绑定的端口。
+function Find-BindablePort([int[]]$Candidates) {
+    foreach ($p in $Candidates) {
+        $listener = $null
+        try {
+            $listener = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Loopback, $p)
+            $listener.Start()
+            $listener.Stop()
+            return $p
+        } catch {
+            if ($listener) { try { $listener.Stop() } catch { } }
+        }
+    }
+    return 0
+}
+$FrontPort = Find-BindablePort @(5173, 5300, 5310, 8081)
+if ($FrontPort -eq 0) { throw "5173/5300/5310/8081 均不可绑定，请手动指定前端端口。" }
+Write-Host "[3/3] 前端端口：$FrontPort"
+$FrontCmd = "Set-Location '$FrontendDir'; npm run dev -- --host 127.0.0.1 --port $FrontPort"
 $FrontProc = Start-Process powershell -ArgumentList "-NoExit", "-Command", $FrontCmd -PassThru
 $StartedPids += $FrontProc.Id
 $StartedPids | ConvertTo-Json | Set-Content -Path $PidFile -Encoding UTF8
@@ -124,10 +156,10 @@ if (-not $BackendReady) {
     Write-Host "后端与 AI 服务均已就绪。" -ForegroundColor Green
 }
 if (-not $NoBrowser) {
-    Start-Process "http://127.0.0.1:5173/login"
-    Write-Host "浏览器已打开：http://127.0.0.1:5173/login" -ForegroundColor Green
+    Start-Process "http://127.0.0.1:$FrontPort/login"
+    Write-Host "浏览器已打开：http://127.0.0.1:$FrontPort/login" -ForegroundColor Green
 } else {
-    Write-Host "已跳过自动打开浏览器（-NoBrowser）。"
+    Write-Host "已跳过自动打开浏览器（-NoBrowser）。前端地址：http://127.0.0.1:$FrontPort/login" -ForegroundColor Green
 }
 Write-Host "演示账号：demo / 密码：demo1234（确认关闭离线演示开关，直连实时后端）"
 Write-Host "停止服务：.\start_demo.ps1 -Stop"

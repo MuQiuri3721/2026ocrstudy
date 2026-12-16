@@ -58,8 +58,16 @@ function toggleSharks() {
 onDeactivated(() => {
   sharksPaused.value = true
 })
+
+let chatActivatedOnce = false
+
 onActivated(() => {
   sharksPaused.value = sharksUserPaused.value
+  if (!chatActivatedOnce) {
+    chatActivatedOnce = true
+    return
+  }
+  void refreshServerThreads()
 })
 const sharksOptions = computed<AsciiSharksOptions>(() => ({
   theme: 'dark',
@@ -125,6 +133,36 @@ async function loadThreads() {
     }
   } catch {
     threads.value = []
+  }
+}
+
+/** 回到对话页时同步服务端会话列表，保留当前打开的会话与已加载消息 */
+async function refreshServerThreads() {
+  if (auth.demoMode) return
+  try {
+    const list = await api.listChatThreads()
+    if (!list.length) return
+    const prevActive = activeId.value
+    const mapped = list.map(mapServerThread).slice(0, MAX_THREADS)
+    for (const t of mapped) {
+      const cached = threads.value.find((x) => x.id === t.id)
+      if (cached) {
+        t.messages = cached.messages
+        t.updatedAt = cached.updatedAt || t.updatedAt
+      }
+    }
+    threads.value = mapped
+    const keep = mapped.find((t) => t.id === prevActive)
+    if (keep) {
+      activeId.value = keep.id
+    } else {
+      activeId.value = mapped[0].id
+      mode.value = mapped[0].mode
+    }
+    const active = threads.value.find((t) => t.id === activeId.value)
+    if (active && active.messages.length === 0) await loadServerMessages(active)
+  } catch {
+    // 网络抖动时保留当前已加载会话
   }
 }
 

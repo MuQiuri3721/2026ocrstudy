@@ -56,15 +56,23 @@ function rowTags(t: ParseTaskItem): MetadataTagItem[] {
 
 let retryTimer: number | null = null
 
-async function loadTasks() {
-  loading.value = true
-  try {
-    tasks.value = await api.listTasks(undefined, subjectStore.activeSubject)
-  } catch (err) {
-    toast.error(err instanceof Error ? err.message : '加载历史试卷失败')
-  } finally {
-    loading.value = false
-  }
+let tasksRequest: Promise<void> | null = null
+
+function loadTasks(): Promise<void> {
+  if (tasksRequest) return tasksRequest
+  tasksRequest = (async () => {
+    loading.value = true
+    try {
+      tasks.value = await api.listTasks(undefined, subjectStore.activeSubject)
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : '加载历史试卷失败')
+    } finally {
+      loading.value = false
+    }
+  })().finally(() => {
+    tasksRequest = null
+  })
+  return tasksRequest
 }
 
 async function handleRetry(t: ParseTaskItem) {
@@ -96,11 +104,15 @@ async function handleDelete(t: ParseTaskItem) {
       confirmButtonText: '确认删除',
       cancelButtonText: '取消'
     })
+  } catch {
+    return // 用户取消
+  }
+  try {
     await api.deleteTask(t.id)
     toast.success('任务已逻辑删除')
     await loadTasks()
-  } catch {
-    // cancelled
+  } catch (err) {
+    toast.error(err instanceof Error ? err.message : '删除任务失败')
   }
 }
 
@@ -215,7 +227,20 @@ onBeforeUnmount(() => {
 <style scoped>
 .filters {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
+}
+
+@media (max-width: 900px) {
+  .filters {
+    width: 100%;
+  }
+  .filters :deep(.el-input),
+  .filters :deep(.el-select) {
+    flex: 1 1 140px;
+    width: auto !important;
+    max-width: 100%;
+  }
 }
 
 .ledger-list {

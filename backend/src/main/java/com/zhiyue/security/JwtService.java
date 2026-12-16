@@ -19,7 +19,15 @@ public class JwtService {
 
     public JwtService(@Value("${app.jwt.secret}") String secret,
                       @Value("${app.jwt.expire-hours}") long expireHours) {
-        this.key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
+        // 弱密钥等于没有鉴权：固定 demo/dev 前缀或过短的密钥任何人都能离线伪造 token
+        String value = secret == null ? "" : secret.trim();
+        boolean tooShort = value.getBytes(StandardCharsets.UTF_8).length < 32;
+        boolean guessable = value.startsWith("dev_") || value.startsWith("demo_");
+        if (tooShort || guessable) {
+            throw new IllegalStateException(
+                    "app.jwt.secret 不可用：必须由环境变量 JWT_SECRET 提供且不少于 32 字节（不得使用 dev_/demo_ 前缀）");
+        }
+        this.key = Keys.hmacShaKeyFor(value.getBytes(StandardCharsets.UTF_8));
         this.expireHours = expireHours;
     }
 

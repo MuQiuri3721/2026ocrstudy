@@ -52,10 +52,20 @@ public class FsrsService {
         Long userId = UserContext.getUserId();
         String sql = """
                 SELECT r.id, r.question_id, q.qid, q.stem, q.answer_text, r.state, r.stability, r.difficulty,
-                       r.due_at, r.reps, r.lapses, qa.error_type, qa.claims_json, qa.citations_json
+                       r.due_at, r.reps, r.lapses, qa.error_type, qa.claims_json, qa.citations_json,
+                       t.subject AS subject,
+                       COALESCE(f.original_name, t.task_no) AS task_title,
+                       (SELECT qk.kp_code FROM question_kp qk
+                         WHERE qk.question_id = r.question_id AND qk.user_id = r.user_id
+                         ORDER BY qk.confidence DESC, qk.id ASC LIMIT 1) AS kp_code,
+                       (SELECT kp.name FROM question_kp qk
+                         JOIN knowledge_point kp ON kp.code = qk.kp_code
+                         WHERE qk.question_id = r.question_id AND qk.user_id = r.user_id
+                         ORDER BY qk.confidence DESC, qk.id ASC LIMIT 1) AS kp_name
                 FROM review_item r
                 LEFT JOIN question q ON q.id = r.question_id
                 LEFT JOIN parse_task t ON t.id = q.task_id AND t.user_id = r.user_id
+                LEFT JOIN file_record f ON f.id = t.file_id AND f.user_id = r.user_id
                 LEFT JOIN question_analysis qa ON qa.question_id = r.question_id AND qa.user_id = r.user_id
                 WHERE r.user_id = ? AND r.due_at <= NOW()
                 """;
@@ -80,7 +90,11 @@ public class FsrsService {
                 row.get("lapses") == null ? 0 : ((Number) row.get("lapses")).intValue(),
                 row.get("error_type") == null ? null : asText(row.get("error_type")),
                 row.get("claims_json") == null ? null : asText(row.get("claims_json")),
-                parseCitations(row.get("citations_json") == null ? null : asText(row.get("citations_json")))
+                parseCitations(row.get("citations_json") == null ? null : asText(row.get("citations_json"))),
+                row.get("subject") == null ? null : asText(row.get("subject")),
+                row.get("task_title") == null ? null : asText(row.get("task_title")),
+                row.get("kp_code") == null ? null : asText(row.get("kp_code")),
+                row.get("kp_name") == null ? null : asText(row.get("kp_name"))
         )).toList();
     }
 
@@ -178,7 +192,10 @@ public class FsrsService {
         }
         stability = Math.min(MAX_STABILITY_DAYS, Math.max(MIN_STABILITY, stability));
         LocalDateTime now = LocalDateTime.now();
-        LocalDateTime dueAt = now.plusDays(Math.max(1L, Math.round(stability)));
+        // 评分 1（忘记）移回本轮队尾再练：仍保持今日到期，但 dueAt 排在已有到期项之后
+        LocalDateTime dueAt = rating == 1
+                ? now.minusMinutes(1)
+                : now.plusDays(Math.max(1L, Math.round(stability)));
 
         item.setState(state);
         item.setDifficulty(java.math.BigDecimal.valueOf(difficulty));
@@ -195,7 +212,7 @@ public class FsrsService {
 
     private ReviewItemView toView(ReviewItem item) {
         List<Map<String, Object>> questions = jdbcTemplate.queryForList("""
-                SELECT qid, stem, answer_text FROM question WHERE id = ?
+                SELECT qid, stem, answer_text, task_id FROM question WHERE id = ?
                 """, item.getQuestionId());
         List<Map<String, Object>> analysis = jdbcTemplate.queryForList("""
                 SELECT error_type, claims_json, citations_json FROM question_analysis
@@ -215,6 +232,35 @@ public class FsrsService {
         List<String> citations = analysis.isEmpty() || analysis.get(0).get("citations_json") == null
                 ? List.of() : parseCitations(asText(analysis.get(0).get("citations_json")));
 
+        String subject = null;
+        String taskTitle = null;
+        if (!questions.isEmpty() && questions.get(0).get("task_id") instanceof Number taskId) {
+            List<Map<String, Object>> tasks = jdbcTemplate.queryForList("""
+                    SELECT t.subject, COALESCE(f.original_name, t.task_no) AS task_title
+                    FROM parse_task t
+                    LEFT JOIN file_record f ON f.id = t.file_id AND f.user_id = t.user_id
+                    WHERE t.id = ? AND t.user_id = ?
+                    """, taskId.longValue(), item.getUserId());
+            if (!tasks.isEmpty()) {
+                subject = tasks.get(0).get("subject") == null ? null : asText(tasks.get(0).get("subject"));
+                taskTitle = tasks.get(0).get("task_title") == null ? null : asText(tasks.get(0).get("task_title"));
+            }
+        }
+
+        String kpCode = null;
+        String kpName = null;
+        List<Map<String, Object>> kps = jdbcTemplate.queryForList("""
+                SELECT qk.kp_code, kp.name AS kp_name
+                FROM question_kp qk
+                LEFT JOIN knowledge_point kp ON kp.code = qk.kp_code
+                WHERE qk.question_id = ? AND qk.user_id = ?
+                ORDER BY qk.confidence DESC, qk.id ASC LIMIT 1
+                """, item.getQuestionId(), item.getUserId());
+        if (!kps.isEmpty()) {
+            kpCode = kps.get(0).get("kp_code") == null ? null : asText(kps.get(0).get("kp_code"));
+            kpName = kps.get(0).get("kp_name") == null ? null : asText(kps.get(0).get("kp_name"));
+        }
+
         return new ReviewItemView(item.getId(), item.getQuestionId(), qid, stem, studentAnswer,
                 item.getState(),
                 item.getStability() == null ? null : item.getStability().doubleValue(),
@@ -222,7 +268,7 @@ public class FsrsService {
                 item.getDueAt(),
                 item.getReps() == null ? 0 : item.getReps(),
                 item.getLapses() == null ? 0 : item.getLapses(),
-                errorType, explanation, citations);
+                errorType, explanation, citations, subject, taskTitle, kpCode, kpName);
     }
 
     private static String asText(Object value) {

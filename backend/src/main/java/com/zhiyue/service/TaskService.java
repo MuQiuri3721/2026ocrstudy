@@ -20,6 +20,7 @@ import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -223,8 +224,11 @@ public class TaskService {
             }
         }
         LocalDateTime now = LocalDateTime.now();
+        String expectedStatus = task.getStatus();
         LambdaUpdateWrapper<ParseTask> update = new LambdaUpdateWrapper<ParseTask>()
                 .eq(ParseTask::getId, task.getId())
+                // 状态前置条件：并发回调可能已经把任务推进到终态，这里不能把 SUCCEEDED 打回 PARSING
+                .eq(ParseTask::getStatus, expectedStatus)
                 .set(ParseTask::getStatus, remoteStatus)
                 .set(ParseTask::getStage, stage)
                 .set(ParseTask::getProgress, progress)
@@ -234,7 +238,12 @@ public class TaskService {
             update.set(ParseTask::getFinishedAt, now);
             task.setFinishedAt(now);
         }
-        taskMapper.update(null, update);
+        int affected = taskMapper.update(null, update);
+        if (affected == 0) {
+            log.info("reconcile skipped: task {} status changed concurrently (expected {})",
+                    task.getTaskNo(), expectedStatus);
+            return;
+        }
         task.setStatus(remoteStatus);
         task.setStage(stage);
         task.setProgress(progress);
@@ -301,6 +310,7 @@ public class TaskService {
         return toResponse(task);
     }
 
+    @Transactional(rollbackFor = Exception.class)
     public void delete(Long id) {
         ParseTask task = requireTask(id);
         long userId = task.getUserId() == null ? 0L : task.getUserId();

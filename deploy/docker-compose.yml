@@ -53,6 +53,15 @@ services:
       REDIS_PORT: 6379
       DATA_DIR: /app/data
       JAVA_CALLBACK_URL: http://backend:8080/internal/callback
+      # 容器镜像默认不含 MinerU 独立虚拟环境；宿主机直跑时通过 .env 配置 MINERU_EXE 启用精档
+      MINERU_ENABLED: ${MINERU_ENABLED:-0}
+      MINERU_EXE: ${MINERU_EXE:-}
+      MINERU_CACHE_DIR: ${MINERU_CACHE_DIR:-/app/data/.cache/mineru}
+      MINERU_TIMEOUT_SEC: ${MINERU_TIMEOUT_SEC:-600}
+      VLM_MAX_TOKENS: ${VLM_MAX_TOKENS:-600}
+      VLM_MAX_CROPS_PER_PAGE: ${VLM_MAX_CROPS_PER_PAGE:-3}
+      VLM_MAX_CROPS_PER_TASK: ${VLM_MAX_CROPS_PER_TASK:-5}
+      PRECISE_VLM_MAX_QUESTIONS: ${PRECISE_VLM_MAX_QUESTIONS:-30}
     volumes:
       - ../data:/app/data
     depends_on:
@@ -72,6 +81,15 @@ services:
       REDIS_PORT: 6379
       DATA_DIR: /app/data
       JAVA_CALLBACK_URL: http://backend:8080/internal/callback
+      # 容器镜像默认不含 MinerU 独立虚拟环境；宿主机直跑时通过 .env 配置 MINERU_EXE 启用精档
+      MINERU_ENABLED: ${MINERU_ENABLED:-0}
+      MINERU_EXE: ${MINERU_EXE:-}
+      MINERU_CACHE_DIR: ${MINERU_CACHE_DIR:-/app/data/.cache/mineru}
+      MINERU_TIMEOUT_SEC: ${MINERU_TIMEOUT_SEC:-600}
+      VLM_MAX_TOKENS: ${VLM_MAX_TOKENS:-600}
+      VLM_MAX_CROPS_PER_PAGE: ${VLM_MAX_CROPS_PER_PAGE:-3}
+      VLM_MAX_CROPS_PER_TASK: ${VLM_MAX_CROPS_PER_TASK:-5}
+      PRECISE_VLM_MAX_QUESTIONS: ${PRECISE_VLM_MAX_QUESTIONS:-30}
     volumes:
       - ../data:/app/data
     depends_on:

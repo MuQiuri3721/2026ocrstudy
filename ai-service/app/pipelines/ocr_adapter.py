@@ -2,9 +2,10 @@
 
 import base64
 import logging
+import os
 import threading
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Callable, Protocol
@@ -22,6 +23,19 @@ VLM_MAX_PER_PAGE = 3
 VLM_MAX_PER_TASK = 5
 
 _FORMULA_HINT_CHARS = set("=^/∫√∑≤≥≠≈πθαβλμΔΩ²³×÷±∞∈⊂∪∩→")
+# 参考 Marker EquationProcessor 的 inline math 判定：补充常见数学符号 Unicode 区段
+_MATH_UNICODE_RANGES = (
+    (0x2200, 0x22FF),  # Mathematical Operators
+    (0x27C0, 0x27EF),  # Miscellaneous Mathematical Symbols-A
+    (0x2980, 0x29FF),  # Miscellaneous Mathematical Symbols-B
+    (0x2A00, 0x2AFF),  # Supplemental Mathematical Operators
+    (0x1D400, 0x1D7FF),  # Mathematical Alphanumeric Symbols
+)
+
+
+def _is_math_unicode(ch: str) -> bool:
+    code = ord(ch)
+    return any(low <= code <= high for low, high in _MATH_UNICODE_RANGES)
 
 
 def has_formula_hint(text: str) -> bool:
@@ -29,6 +43,9 @@ def has_formula_hint(text: str) -> bool:
     if not text:
         return False
     if any(ch in _FORMULA_HINT_CHARS for ch in text):
+        return True
+    math_count = sum(1 for ch in text if _is_math_unicode(ch))
+    if math_count >= 1 and math_count / max(1, len(text)) >= 0.02:
         return True
     lowered = text.lower()
     return any(tok in lowered for tok in ("sin", "cos", "tan", "log", "ln", "lim", "f(x)", "o(", "vec"))
@@ -250,6 +267,53 @@ def parse_rapidocr_raw(raw_items: list | None, page_no: int = 1) -> OcrResult:
     return OcrResult(provider="rapidocr", blocks=blocks)
 
 
+# 手机原图常见 3000–4000px 长边，直接整张送 OCR 会让 onnxruntime 打满多核且显著变慢。
+# 长边超过阈值先等比缩小，识别后把 bbox 按比例换算回原图坐标；
+# 题号找回走的是原图左上窄条放大，不经过这里的缩幅，因此小字号题号不受影响。
+OCR_MAX_SIDE = int(os.environ.get("OCR_MAX_SIDE", "2400"))
+
+
+def limit_long_side(image: np.ndarray, max_side: int | None = None) -> tuple[np.ndarray, float]:
+    """按长边上限等比缩放，返回 (图像, 缩放系数)；未超限时系数为 1.0。"""
+    limit = OCR_MAX_SIDE if max_side is None else max_side
+    if limit <= 0:
+        return image, 1.0
+    height, width = image.shape[:2]
+    long_side = max(height, width)
+    if long_side <= limit:
+        return image, 1.0
+    scale = limit / float(long_side)
+    resized = cv2.resize(
+        image,
+        (max(1, int(round(width * scale))), max(1, int(round(height * scale)))),
+        interpolation=cv2.INTER_AREA,
+    )
+    return resized, scale
+
+
+def restore_boxes(result: OcrResult, scale: float) -> OcrResult:
+    """把缩幅后识别出的 bbox 还原回原图坐标（OcrBlock 为 frozen dataclass，需重建）。"""
+    if scale == 1.0:
+        return result
+    inverse = 1.0 / scale
+    restored: list[OcrBlock] = []
+    for block in result.blocks:
+        x1, y1, x2, y2 = block.bbox
+        restored.append(
+            replace(
+                block,
+                bbox=(
+                    round(x1 * inverse, 2),
+                    round(y1 * inverse, 2),
+                    round(x2 * inverse, 2),
+                    round(y2 * inverse, 2),
+                ),
+            )
+        )
+    result.blocks = restored
+    return result
+
+
 class RapidOcrAdapter:
     """本地离线 RapidOCR（Apache-2.0 / PP-OCRv4 ONNX），零 API 费、断网可用。"""
 
@@ -270,8 +334,9 @@ class RapidOcrAdapter:
 
     def parse_image(self, image: np.ndarray, page_no: int = 1) -> OcrResult:
         engine = self._engine_factory()
-        raw_items, _ = engine(image)
-        return parse_rapidocr_raw(raw_items, page_no=page_no)
+        capped, scale = limit_long_side(image)
+        raw_items, _ = engine(capped)
+        return restore_boxes(parse_rapidocr_raw(raw_items, page_no=page_no), scale)
 
 
 _PADDLE_OCR_LOCK = threading.Lock()
@@ -486,15 +551,16 @@ class PaddleOcrAdapter:
 
     def parse_image(self, image: np.ndarray, page_no: int = 1) -> OcrResult:
         engine = self._engine_factory()
+        capped, scale = limit_long_side(image)
         raw: Any
         if hasattr(engine, "predict"):
             try:
-                raw = engine.predict(input=image)
+                raw = engine.predict(input=capped)
             except TypeError:
-                raw = engine.predict(image)
+                raw = engine.predict(capped)
         else:
-            raw = engine.ocr(image, cls=True)
-        return parse_paddleocr_result(raw, page_no=page_no)
+            raw = engine.ocr(capped, cls=True)
+        return restore_boxes(parse_paddleocr_result(raw, page_no=page_no), scale)
 
 
 def _read_image_b64(image_or_path: str | np.ndarray) -> str:
@@ -706,7 +772,7 @@ try:  # pragma: no cover - Pix2Tex 可选依赖，未装时空操作，覆盖在
         if enhancer is None:
             return
         h, w = image.shape[:2]
-        for block in blocks:
+        for index, block in enumerate(blocks):
             if block.latex or not has_formula_hint(block.text):
                 continue
             x1, y1, x2, y2 = [int(max(0, min(v, w if i % 2 == 0 else h))) for i, v in enumerate(block.bbox)]
@@ -718,7 +784,10 @@ try:  # pragma: no cover - Pix2Tex 可选依赖，未装时空操作，覆盖在
             try:
                 from PIL import Image as _PILImage
                 pil_crop = _PILImage.fromarray(cv2.cvtColor(crop, cv2.COLOR_BGR2RGB))
-                block.latex = enhancer(pil_crop)
+                latex = enhancer(pil_crop)
+                if latex:
+                    # OcrBlock 是 frozen dataclass，必须用 replace 生成新对象并回写列表
+                    blocks[index] = replace(block, latex=str(latex).strip())
             except Exception as exc:
                 logger.debug("Pix2Tex 公式识别失败：%s", exc)
 except ImportError:

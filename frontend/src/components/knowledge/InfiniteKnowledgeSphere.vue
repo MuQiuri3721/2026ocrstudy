@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { ArrowUpRight, Compass, Pause, Play, Shuffle } from 'lucide-vue-next'
 import type { ObsidianGraphEdge, ObsidianGraphNode } from '@/types/domain'
-import { reduceMotion } from '@/composables/useMotion'
+import { reduceMotion, useScrollResume } from '@/composables/useMotion'
 
 const props = withDefaults(
   defineProps<{
@@ -858,6 +858,9 @@ function ensureLoop() {
     rafId = window.requestAnimationFrame(tick)
   }
 }
+
+// 滚动期间停摆、停滚后唤醒，避免知识球停在最后一帧
+useScrollResume(ensureLoop)
 
 /* ---------------- Pointer & Wheel Handlers ---------------- */
 function onPointerDown(e: PointerEvent) {

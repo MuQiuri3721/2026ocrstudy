@@ -75,7 +75,9 @@ CREATE TABLE IF NOT EXISTS doc_page (
   raw_height INT,
   processed_width INT,
   processed_height INT,
-  avg_confidence DECIMAL(4,3)
+  avg_confidence DECIMAL(4,3),
+  -- 文件型 H2 跨重启复用同一份库，种子必须靠唯一键去重（INSERT IGNORE 才会生效）
+  CONSTRAINT uk_doc_page_task_page UNIQUE (task_id, page_no)
 );
 
 CREATE TABLE IF NOT EXISTS question (
@@ -132,7 +134,8 @@ CREATE TABLE IF NOT EXISTS question_kp (
   user_id BIGINT NOT NULL,
   question_id BIGINT NOT NULL,
   kp_code VARCHAR(32),
-  confidence DECIMAL(4,3)
+  confidence DECIMAL(4,3),
+  CONSTRAINT uk_question_kp UNIQUE (question_id, kp_code)
 );
 
 CREATE TABLE IF NOT EXISTS kp_chunk (
@@ -157,7 +160,9 @@ CREATE TABLE IF NOT EXISTS analysis_result (
   prompt_ver VARCHAR(20),
   token_in INT,
   token_out INT,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  -- 一个任务只保留一份归因结果；否则文件库每次重启都会追加一份，selectOne 直接报 TooManyResults
+  CONSTRAINT uk_analysis_task UNIQUE (task_id)
 );
 
 CREATE TABLE IF NOT EXISTS question_analysis (
@@ -207,7 +212,8 @@ CREATE TABLE IF NOT EXISTS mastery_snapshot (
   exam_score DECIMAL(4,3),
   mastery_before DECIMAL(4,3),
   mastery_after DECIMAL(4,3),
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT uk_snapshot_task_kp UNIQUE (user_id, task_id, kp_code)
 );
 
 CREATE TABLE IF NOT EXISTS review_item (

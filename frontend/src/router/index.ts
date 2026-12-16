@@ -2,40 +2,89 @@ import { createRouter, createWebHistory } from 'vue-router'
 import AppLayout from '@/layouts/AppLayout.vue'
 import { useAuthStore } from '@/stores/auth'
 
+const APP_TITLE = '知阅启思'
+
 const router = createRouter({
   history: createWebHistory(),
+  // 路由切换回到页面顶部；浏览器前进/后退时恢复原滚动位置
+  scrollBehavior(to, _from, savedPosition) {
+    if (savedPosition) return savedPosition
+    if (to.hash) return { el: to.hash, top: 72 }
+    return { top: 0 }
+  },
   routes: [
     {
       path: '/login',
       name: 'login',
       component: () => import('@/views/login/LoginView.vue'),
-      meta: { public: true }
+      meta: { public: true, title: '登录' }
     },
     {
       path: '/report/:taskId',
       name: 'report',
-      component: () => import('@/views/report/ReportView.vue')
+      component: () => import('@/views/report/ReportView.vue'),
+      meta: { title: '打印级诊断报告' }
     },
     {
       path: '/',
       component: AppLayout,
       redirect: '/dashboard',
       children: [
-        { path: 'dashboard', name: 'dashboard', component: () => import('@/views/dashboard/DashboardView.vue') },
-        { path: 'chat', name: 'chat', component: () => import('@/views/chat/ChatView.vue') },
-        { path: 'upload', name: 'upload', component: () => import('@/views/upload/UploadView.vue') },
-        { path: 'task/:id', name: 'task-detail', component: () => import('@/views/task/TaskDetailView.vue') },
-        { path: 'review', name: 'review', component: () => import('@/views/review/ReviewView.vue') },
-        { path: 'history', name: 'history', component: () => import('@/views/history/HistoryView.vue') },
-        { path: 'profile', name: 'profile', component: () => import('@/views/profile/ProfileView.vue') },
-        { path: 'knowledge', name: 'knowledge', component: () => import('@/views/knowledge/KnowledgeView.vue') }
+        {
+          path: 'dashboard',
+          name: 'dashboard',
+          component: () => import('@/views/dashboard/DashboardView.vue'),
+          meta: { title: '学情诊断看板' }
+        },
+        {
+          path: 'chat',
+          name: 'chat',
+          component: () => import('@/views/chat/ChatView.vue'),
+          meta: { title: 'AI 学科对话' }
+        },
+        {
+          path: 'upload',
+          name: 'upload',
+          component: () => import('@/views/upload/UploadView.vue'),
+          meta: { title: '上传与解析' }
+        },
+        {
+          path: 'task/:id',
+          name: 'task-detail',
+          component: () => import('@/views/task/TaskDetailView.vue'),
+          meta: { title: '试卷归因台' }
+        },
+        {
+          path: 'review',
+          name: 'review',
+          component: () => import('@/views/review/ReviewView.vue'),
+          meta: { title: 'FSRS 今日复习' }
+        },
+        {
+          path: 'history',
+          name: 'history',
+          component: () => import('@/views/history/HistoryView.vue'),
+          meta: { title: '历史试卷台账' }
+        },
+        {
+          path: 'profile',
+          name: 'profile',
+          component: () => import('@/views/profile/ProfileView.vue'),
+          meta: { title: '个人认知画像' }
+        },
+        {
+          path: 'knowledge',
+          name: 'knowledge',
+          component: () => import('@/views/knowledge/KnowledgeView.vue'),
+          meta: { title: '双链知识库' }
+        }
       ]
     },
     {
       path: '/:pathMatch(.*)*',
       name: 'not-found',
       component: () => import('@/views/error/NotFoundView.vue'),
-      meta: { public: true }
+      meta: { public: true, title: '页面未找到' }
     }
   ]
 })
@@ -46,6 +95,12 @@ router.beforeEach((to) => {
     return '/login'
   }
   return true
+})
+
+// 同步浏览器标签页标题，便于多标签与历史记录辨识
+router.afterEach((to) => {
+  const title = typeof to.meta.title === 'string' ? to.meta.title : ''
+  document.title = title ? `${title} · ${APP_TITLE}` : APP_TITLE
 })
 
 // 生产环境重新构建后若旧标签页请求到已过期的懒加载 chunk，自动平滑刷新加载新包

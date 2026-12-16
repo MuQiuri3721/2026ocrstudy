@@ -64,7 +64,8 @@ public class AliyunSmsSender implements SmsSender {
                            @Value("${app.sms.cooldown-seconds:60}") int intervalSeconds) {
         this.accessKeyId = accessKeyId;
         this.accessKeySecret = accessKeySecret;
-        this.signName = signName;
+        // .env 以 properties 方式加载时会自动解码 Unicode 转义；容器 env_file 原样传入时在此兜底解码
+        this.signName = decodeUnicodeEscapes(signName);
         this.templateCode = templateCode;
         this.regionId = regionId;
         this.api = (api == null || api.isBlank()) ? "dysms" : api.trim().toLowerCase();
@@ -158,6 +159,28 @@ public class AliyunSmsSender implements SmsSender {
             return "签名校验失败，请检查 AccessKeySecret";
         }
         return message == null || message.isBlank() ? "服务商返回 " + code : message;
+    }
+
+    /** 将四位十六进制 Unicode 转义序列还原为中文（已解码的文本原样返回）。 */
+    private static String decodeUnicodeEscapes(String value) {
+        if (value == null || !value.contains("\\u")) {
+            return value;
+        }
+        StringBuilder out = new StringBuilder(value.length());
+        for (int i = 0; i < value.length(); i++) {
+            char c = value.charAt(i);
+            if (c == '\\' && i + 5 < value.length() && value.charAt(i + 1) == 'u') {
+                try {
+                    out.append((char) Integer.parseInt(value.substring(i + 2, i + 6), 16));
+                    i += 5;
+                    continue;
+                } catch (NumberFormatException ignored) {
+                    // 非合法转义，按原字符输出
+                }
+            }
+            out.append(c);
+        }
+        return out.toString();
     }
 
     private static boolean isBlank(String value) {

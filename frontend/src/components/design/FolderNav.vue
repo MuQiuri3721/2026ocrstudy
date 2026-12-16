@@ -25,14 +25,15 @@ const hidden = ref(false)
 const root = ref<HTMLElement | null>(null)
 const activePath = computed(() => router.currentRoute.value.path)
 const expanded = computed(() => open.value || hovering.value)
+const viewport = ref({ w: typeof window !== 'undefined' ? window.innerWidth : 1440, h: typeof window !== 'undefined' ? window.innerHeight : 900 })
 
 /* ---------- 位置：可拖动 + 记住位置 ---------- */
 const W = 132
 const H = 104
 const pos = ref({ x: 0, y: 0 })
 const clampPos = (x: number, y: number) => ({
-  x: Math.min(window.innerWidth - W - 8, Math.max(8, x)),
-  y: Math.min(window.innerHeight - H - 8, Math.max(8, y))
+  x: Math.min(Math.max(8, viewport.value.w - W - 8), Math.max(8, x)),
+  y: Math.min(Math.max(8, viewport.value.h - H - 8), Math.max(8, y))
 })
 const place = () => {
   try {
@@ -47,7 +48,7 @@ const place = () => {
   } catch {
     /* ignore */
   }
-  pos.value = clampPos(window.innerWidth - W - 26, window.innerHeight - H - 24)
+  pos.value = clampPos(viewport.value.w - W - 26, viewport.value.h - H - 24)
 }
 
 let dragging = false
@@ -158,7 +159,7 @@ const sub = computed(() => props.sublabel || `${props.items.length} 个入口`)
 // 让药丸组不越出右边界
 const fanShift = computed(() => {
   const right = pos.value.x + W / 2 + SPREAD / 2 + 20
-  const over = right - (window.innerWidth || 1440)
+  const over = right - viewport.value.w
   return over > 0 ? -over : 0
 })
 
@@ -181,13 +182,27 @@ const onDocPointer = (e: PointerEvent) => {
   if (root.value && !root.value.contains(e.target as Node)) open.value = false
 }
 
+function onResize() {
+  viewport.value = { w: window.innerWidth, h: window.innerHeight }
+  pos.value = clampPos(pos.value.x, pos.value.y)
+}
+
+function onKeydown(e: KeyboardEvent) {
+  if (e.key === 'Escape' && expanded.value) open.value = false
+}
+
 onMounted(() => {
   place()
   window.addEventListener('pointerdown', onDocPointer)
-  window.addEventListener('resize', () => (pos.value = clampPos(pos.value.x, pos.value.y)))
+  window.addEventListener('resize', onResize, { passive: true })
+  window.addEventListener('keydown', onKeydown)
   hidden.value = localStorage.getItem('zhiyue_folder_nav_hidden') === '1'
 })
-onBeforeUnmount(() => window.removeEventListener('pointerdown', onDocPointer))
+onBeforeUnmount(() => {
+  window.removeEventListener('pointerdown', onDocPointer)
+  window.removeEventListener('resize', onResize)
+  window.removeEventListener('keydown', onKeydown)
+})
 </script>
 
 <template>
@@ -226,6 +241,7 @@ onBeforeUnmount(() => window.removeEventListener('pointerdown', onDocPointer))
       type="button"
       class="fnav__folder"
       :aria-expanded="expanded"
+      :aria-label="expanded ? `收起${label}菜单` : `展开${label}菜单`"
       @pointerdown="onDown"
       @click="onFolderClick"
     >
@@ -239,7 +255,7 @@ onBeforeUnmount(() => window.removeEventListener('pointerdown', onDocPointer))
     </button>
   </div>
 
-  <button v-if="hidden" type="button" class="fnav__tab" title="展开菜单" @click="restore">
+  <button v-if="hidden" type="button" class="fnav__tab" title="展开菜单" aria-label="恢复被隐藏的菜单" @click="restore">
     <span />
   </button>
 </template>

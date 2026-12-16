@@ -146,7 +146,8 @@ function handleMarkChange(val: string | number | boolean | undefined) {
   const full = props.question.fullScore ?? 0
   if (val === 'correct') form.score = full
   else if (val === 'half') form.score = Math.round(full * 5) / 10
-  else if (val === 'wrong' || val === 'none') form.score = 0
+  else if (val === 'wrong') form.score = 0
+  else if (val === 'none') form.score = null
 }
 
 async function handleSave(andReanalyze = false) {

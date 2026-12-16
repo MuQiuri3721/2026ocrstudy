@@ -800,6 +800,8 @@ watch(
   }
 )
 
+let knowledgeActivatedOnce = false
+
 onMounted(async () => {
   viewActive.value = true
   await loadAll()
@@ -807,6 +809,11 @@ onMounted(async () => {
 
 onActivated(() => {
   viewActive.value = true
+  if (!knowledgeActivatedOnce) {
+    knowledgeActivatedOnce = true
+    return
+  }
+  void loadAll()
 })
 
 onDeactivated(() => {
@@ -1868,6 +1875,11 @@ onBeforeUnmount(() => {
   margin-top: 10px;
 }
 
+/* 网格项默认 min-width:auto 会被正文最小内容宽度撑破，窄屏下需显式归零 */
+.preview-split > * {
+  min-width: 0;
+}
+
 /* 正文跟随页面滚动，不做嵌套滚动，读长文更顺 */
 .preview-body {
   min-width: 0;
@@ -1880,6 +1892,8 @@ onBeforeUnmount(() => {
 .md-h2,
 .md-h3 {
   scroll-margin-top: 6px;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .md-h1 {

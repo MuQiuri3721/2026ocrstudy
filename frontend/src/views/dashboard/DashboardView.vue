@@ -140,12 +140,20 @@ const intervalStyle = (item: KpPredictionItem) => ({
   width: `${Math.max(1, Math.min(100, (item.upper - item.lower) * 100))}%`
 })
 
-async function loadPrediction() {
-  try {
-    prediction.value = await api.getPrediction(subjectStore.activeSubject)
-  } catch {
-    prediction.value = null
-  }
+let predictionRequest: Promise<void> | null = null
+
+function loadPrediction(): Promise<void> {
+  if (predictionRequest) return predictionRequest
+  predictionRequest = (async () => {
+    try {
+      prediction.value = await api.getPrediction(subjectStore.activeSubject)
+    } catch {
+      prediction.value = null
+    }
+  })().finally(() => {
+    predictionRequest = null
+  })
+  return predictionRequest
 }
 
 async function selectPrediction(item: KpPredictionItem) {
@@ -182,6 +190,17 @@ const todayPlanChecked = computed(() => {
 const todayEvents = ref(0)
 
 const masteryPct = computed(() => Math.round((overview.value?.overallMastery ?? 0) * 1000) / 10)
+// 归档卷/题与校对闭环一律取 /profile/overview 的真实统计；
+// overview 里的 analyzedTasks/totalQuestions 是前端按掌握度分布估的，会和历史列表对不上。
+const archivedTasks = computed(() => profile.value?.stats?.totalTasks ?? overview.value?.analyzedTasks ?? 0)
+const archivedQuestions = computed(() => profile.value?.stats?.totalQuestions ?? overview.value?.totalQuestions ?? 0)
+const reviewedRatePct = computed(() => {
+  const stats = profile.value?.stats
+  if (stats && stats.totalQuestions > 0) {
+    return Math.round((stats.reviewedCount / stats.totalQuestions) * 100)
+  }
+  return Math.round((overview.value?.reviewedRate ?? 0) * 100)
+})
 const vernierDelta = computed(() => Math.round((masteryPct.value - vernierTarget.value) * 10) / 10)
 const masteryTone = computed(() => {
   if (masteryPct.value < 50) return 'vermilion'
@@ -256,7 +275,7 @@ const activityRings = computed<ActivityRingItem[]>(() => {
     },
     {
       label: '校对闭环率',
-      value: overview.value.reviewedRate * 100,
+      value: reviewedRatePct.value,
       color: '#3DA599',
       sub: '低置信 OCR 人工校对'
     },
@@ -352,11 +371,13 @@ function downplayPieSlice() {
 }
 
 function ensureChartInstance(el: HTMLElement, existing: EChartsType | null): EChartsType {
+  // useDirtyRect：只重绘发生变化的区域，动画期间不必整块画布重绘（文字光栅化是大头）
+  const initOpts = { renderer: 'canvas' as const, useDirtyRect: true }
   if (existing && existing.getDom() !== el) {
     existing.dispose()
-    return echarts.init(el)
+    return echarts.init(el, undefined, initOpts)
   }
-  return existing || echarts.init(el)
+  return existing || echarts.init(el, undefined, initOpts)
 }
 
 function renderCharts() {
@@ -381,7 +402,7 @@ function renderCharts() {
     barChart.clear()
     const chapters = overview.value.chapterDistribution
     barChart.setOption({
-      animationDuration: 520,
+      animationDuration: 300,
       grid: { top: 22, right: 14, bottom: 34, left: 38 },
       tooltip: {
         ...DARK_TOOLTIP,
@@ -443,7 +464,7 @@ function renderCharts() {
     pieChart.clear()
     const errs = overview.value.errorTypeDistribution
     pieChart.setOption({
-      animationDuration: 520,
+      animationDuration: 300,
       tooltip: { ...DARK_TOOLTIP, trigger: 'item', formatter: '{b}：{c} 题 ({d}%)' },
       color: [CHART_PALETTE.blue, CHART_PALETTE.ochre, CHART_PALETTE.coral, CHART_PALETTE.teal, CHART_PALETTE.slate],
       series: [
@@ -491,7 +512,7 @@ function renderCharts() {
     const isEnvelope = trendViewMode.value === 'envelope'
 
     lineChart.setOption({
-      animationDuration: 520,
+      animationDuration: 300,
       tooltip: {
         ...DARK_TOOLTIP,
         trigger: 'axis',
@@ -675,33 +696,41 @@ function triggerCalibrationSweep() {
   })
 }
 
-async function loadDashboard() {
-  loading.value = true
-  profile.value = null
-  focusedChapter.value = null
-  try {
-    const sub = subjectStore.activeSubject
-    const [ov, tr, hm] = await Promise.all([
-      api.getMasteryOverview(sub),
-      api.getMasteryTrend(sub),
-      api.getStudyHeatmap(7).catch(() => null)
-    ])
-    overview.value = ov
-    trend.value = tr
-    todayEvents.value = pickTodayCell(hm?.cells)
-    void api
-      .getLearnerProfile(sub)
-      .then((prof) => {
-        if (subjectStore.activeSubject === sub) profile.value = prof
-      })
-      .catch(() => null)
-  } catch (err) {
-    toast.error(err instanceof Error ? err.message : '加载学情看板失败')
-  } finally {
-    loading.value = false
-    await nextTick()
-    renderCharts()
-  }
+let dashboardRequest: Promise<void> | null = null
+
+function loadDashboard(): Promise<void> {
+  if (dashboardRequest) return dashboardRequest
+  dashboardRequest = (async () => {
+    loading.value = true
+    profile.value = null
+    focusedChapter.value = null
+    try {
+      const sub = subjectStore.activeSubject
+      const [ov, tr, hm] = await Promise.all([
+        api.getMasteryOverview(sub),
+        api.getMasteryTrend(sub),
+        api.getStudyHeatmap(7).catch(() => null)
+      ])
+      overview.value = ov
+      trend.value = tr
+      todayEvents.value = pickTodayCell(hm?.cells)
+      void api
+        .getLearnerProfile(sub)
+        .then((prof) => {
+          if (subjectStore.activeSubject === sub) profile.value = prof
+        })
+        .catch(() => null)
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : '加载学情看板失败')
+    } finally {
+      loading.value = false
+      await nextTick()
+      renderCharts()
+    }
+  })().finally(() => {
+    dashboardRequest = null
+  })
+  return dashboardRequest
 }
 
 const viewActive = ref(true)
@@ -731,23 +760,19 @@ watch(stageMode, async (mode) => {
   }
 })
 
-onMounted(async () => {
+onMounted(() => {
   viewActive.value = true
   window.addEventListener('resize', handleResize)
-  await loadDashboard()
+  void loadDashboard()
   void loadPrediction()
 })
 
 onActivated(() => {
   viewActive.value = true
   window.addEventListener('resize', handleResize)
-  if (dirtyOnActivate) {
-    dirtyOnActivate = false
-    void loadDashboard()
-    void loadPrediction()
-  } else {
-    void loadDashboard()
-  }
+  dirtyOnActivate = false
+  void loadDashboard()
+  void loadPrediction()
 })
 
 onDeactivated(() => {
@@ -957,11 +982,11 @@ onBeforeUnmount(() => {
                 </div>
                 <div class="tele-main">
                   <div class="tele-val">
-                    <AnimatedNumber :value="overview.analyzedTasks" /><span>卷</span>
+                    <AnimatedNumber :value="archivedTasks" /><span>卷</span>
                     <em class="kpi-slash">/</em>
-                    <AnimatedNumber :value="overview.totalQuestions" /><span>题</span>
+                    <AnimatedNumber :value="archivedQuestions" /><span>题</span>
                   </div>
-                  <KpiSparkline :data="[12, 22, 31, 40, 49, overview.totalQuestions || 58]" color="#7D95B2" :width="72" :height="22" />
+                  <KpiSparkline :data="[12, 22, 31, 40, 49, archivedQuestions || 58]" color="#7D95B2" :width="72" :height="22" />
                 </div>
                 <div class="tele-sub">
                   {{
@@ -986,9 +1011,9 @@ onBeforeUnmount(() => {
                 </div>
                 <div class="tele-main">
                   <div class="tele-val tele-val--teal">
-                    <AnimatedNumber :value="Math.round(overview.reviewedRate * 100)" /><span>%</span>
+                    <AnimatedNumber :value="reviewedRatePct" /><span>%</span>
                   </div>
-                  <KpiSparkline :data="[68, 74, 79, 84, 87, Math.round(overview.reviewedRate * 100)]" color="#2DD4BF" :width="76" :height="22" />
+                  <KpiSparkline :data="[68, 74, 79, 84, 87, reviewedRatePct]" color="#2DD4BF" :width="76" :height="22" />
                 </div>
                 <div class="tele-sub">低置信 OCR 支持直接文本改写并重跑归因</div>
               </CardSpotlight>
@@ -1169,7 +1194,6 @@ onBeforeUnmount(() => {
           <div class="panel optical-frame">
             <div class="panel-head">
               <div>
-                <div class="telemetry-tag">SEC·03 // TRAJECTORY</div>
                 <h2 class="panel-title">跨次考试掌握度演进</h2>
                 <div v-if="activeExamHud" class="exam-hud num-tabular">
                   <span class="hud-tag">{{ activeExamHud.date }} {{ activeExamHud.label }}</span>
@@ -1342,8 +1366,8 @@ onBeforeUnmount(() => {
                   </span>
                 </div>
                 <div class="deck-metrics-row num-tabular">
-                  <div class="dm-pill"><span>归档卷/题</span><strong>{{ overview.analyzedTasks }} / {{ overview.totalQuestions }}</strong></div>
-                  <div class="dm-pill"><span>校对闭环</span><strong>{{ Math.round(overview.reviewedRate * 100) }}%</strong></div>
+                  <div class="dm-pill"><span>归档卷/题</span><strong>{{ archivedTasks }} / {{ archivedQuestions }}</strong></div>
+                  <div class="dm-pill"><span>校对闭环</span><strong>{{ reviewedRatePct }}%</strong></div>
                   <div class="dm-pill dm-pill--red"><span>待复习</span><strong>{{ overview.dueReviewCount }} 题</strong></div>
                 </div>
                 <div class="action-list">
@@ -2772,6 +2796,14 @@ onBeforeUnmount(() => {
   .deck-grid-hero,
   .deck-grid-two {
     grid-template-columns: 1fr;
+  }
+  .deep-title-wrap {
+    width: 100%;
+    min-width: 0;
+  }
+  .deep-title-wrap :deep(.glass-tabs) {
+    max-width: 100%;
+    min-width: 0;
   }
   .telemetry-stack {
     grid-template-columns: 1fr;

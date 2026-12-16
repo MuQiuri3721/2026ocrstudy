@@ -25,6 +25,7 @@ from app.pipelines.mark_detect import (
     detect_red_marks,
 )
 from app.pipelines.ocr_adapter import (
+    OcrBlock,
     PaperParserAdapter,
     build_configured_adapter,
     get_adapter,
@@ -160,6 +161,7 @@ class OfflinePipeline:
                     question["qid"] = global_qid
                     question["pageNo"] = page_no
                     normalized.append(question)
+                page_precise = {"checked": 0, "adopted": 0}
                 if (
                     parse_mode == "precise"
                     and self.vlm is not None
@@ -167,15 +169,22 @@ class OfflinePipeline:
                     and normalized
                 ):
                     vlm_boxes = [tuple(int(v) for v in q["bbox"]) for q in normalized]
-                    texts = precise_read_questions(self.vlm, pre.masked, vlm_boxes)
+                    budget = max(0, int(getattr(settings, "precise_vlm_max_questions", 30)))
+                    texts = precise_read_questions(
+                        self.vlm, pre.masked, vlm_boxes, max_questions=budget
+                    )
                     adopted = 0
+                    attempted = len(vlm_boxes) if budget <= 0 else min(len(vlm_boxes), budget)
                     for question, vlm_text in zip(normalized, texts):
                         if vlm_text and len(vlm_text) >= 8:
+                            # 精读结果覆盖题干时保留原 OCR 文本与 VLM 候选，供人工仲裁
+                            if not question.get("original_stem"):
+                                question["original_stem"] = question.get("text") or ""
+                            question["vlm_candidate_stem"] = vlm_text
                             question["text"] = vlm_text
                             question["precise"] = True
                             adopted += 1
-                    precise_stats["checked"] += len(vlm_boxes)
-                    precise_stats["adopted"] += adopted
+                    page_precise = {"checked": attempted, "adopted": adopted}
                 boxes = [
                     QuestionBox(
                         item_q["qid"],
@@ -201,7 +210,7 @@ class OfflinePipeline:
                     "processedHeight": processed_height,
                     "avgConfidence": round(sum(confs) / len(confs), 3) if confs else None,
                 }
-                return idx, page_out, normalized, page_layout, page_vlm, detections_page
+                return idx, page_out, normalized, page_layout, page_vlm, detections_page, page_precise
 
             # 云端 OCR 适配器按页 2 路并发；本地 RapidOCR/mock 保持串行，避免单进程模型竞争
             adapter_name = getattr(self.adapter, "name", "")
@@ -210,15 +219,28 @@ class OfflinePipeline:
             with ThreadPoolExecutor(max_workers=page_workers) as pool:
                 page_results = list(pool.map(process_page, prepared_pages))
 
-            for idx, page_out, normalized, page_layout, page_vlm, detections_page in page_results:
+            mineru_pages = 0
+            for idx, page_out, normalized, page_layout, page_vlm, detections_page, page_precise in page_results:
                 if idx == 0:
                     first_layout = page_layout
+                if page_vlm.get("mineru"):
+                    mineru_pages += 1
                 vlm_summary["checked"] += int(page_vlm.get("checked", 0))
                 vlm_summary["adopted"] += int(page_vlm.get("adopted", 0))
                 vlm_summary["review_flagged"] += int(page_vlm.get("review_flagged", 0))
+                # 在工作线程外聚合精档统计，避免多页并发 += 竞争
+                precise_stats["checked"] += int(page_precise.get("checked", 0))
+                precise_stats["adopted"] += int(page_precise.get("adopted", 0))
                 all_questions.extend(normalized)
                 detections.update(detections_page)
                 pages_out.append(page_out)
+            if parse_mode == "precise":
+                # 精档逐题 VLM 精读同样属于视觉复核，并入总 VLM 统计
+                vlm_summary["checked"] += precise_stats["checked"]
+                vlm_summary["adopted"] += precise_stats["adopted"]
+                precise_stats["engine"] = "mineru" if mineru_pages > 0 else "ocr_vlm"
+            elif parse_mode == "fast":
+                precise_stats["engine"] = "fast"
 
         notify("RETRIEVING", 55)
         analyses = []
@@ -359,6 +381,8 @@ class OfflinePipeline:
             "subject": subject,
             "subjectLabel": subject_label(subject),
             "ocrProvider": getattr(self.adapter, "name", "unknown"),
+            "parseMode": parse_mode,
+            "preciseStats": precise_stats,
             "vlmStats": vlm_summary,
             "pages": pages_out,
             "questions": questions_out,
@@ -395,13 +419,18 @@ class OfflinePipeline:
         if parse_mode == "precise" and self.mineru is not None and self.mineru.available():
             try:
                 parsed = mineru_result if mineru_result is not None else self.mineru.parse_image(processed_image, page_no=page_no)
-                lines = [
-                    TextLine(block.text, *block.bbox, confidence=block.confidence)
-                    for block in parsed.blocks
-                ]
+                lines = [_to_text_line(block) for block in parsed.blocks]
+                lines = _filter_page_noise(lines, processed_image.shape[0])
                 page = analyze_page(lines, page_width=processed_image.shape[1])
-                stats = {"checked": len(parsed.blocks), "adopted": len(page["questions"]),
-                         "review_flagged": 0, "mineru": True}
+                # MinerU 版面解析不计入 VLM 外呼统计，避免把版面块数误报成视觉复核数
+                stats = {
+                    "checked": 0,
+                    "adopted": 0,
+                    "review_flagged": 0,
+                    "mineru": True,
+                    "mineru_blocks": len(parsed.blocks),
+                    "mineru_questions": len(page["questions"]),
+                }
                 return page["questions"], page["layout"], stats
             except Exception as exc:  # 精档失败不能拖垮整单，退回普通 OCR
                 logger.warning("MinerU 精档解析失败，回退普通 OCR: %s", exc)
@@ -442,19 +471,8 @@ class OfflinePipeline:
         if self.vlm is not None and self.vlm.enabled and blocks:
             blocks, vlm_stats = self.vlm.refine_blocks_sync(processed_image, blocks)
 
-        lines = [
-            TextLine(
-                block.text,
-                *block.bbox,
-                confidence=block.confidence,
-                vlm_candidate=block.vlm_candidate,
-                ocr_raw_text=block.ocr_raw_text,
-                needs_review=block.needs_review,
-                review_reason=block.review_reason,
-                vlm_edit_ratio=block.vlm_edit_ratio,
-            )
-            for block in blocks
-        ]
+        lines = [_to_text_line(block) for block in blocks]
+        lines = _filter_page_noise(lines, processed_image.shape[0])
         # 小字号题号在整页 OCR 里常被丢掉，这里对左侧窄条放大一次补回锚点
         try:
             from app.pipelines.number_recovery import attach_numbers, recover_anchors
@@ -634,14 +652,58 @@ def _mark_type(mark: str | None) -> str:
     return {MARK_WRONG: "wrong", MARK_CORRECT: "correct", MARK_HALF: "half"}.get(mark, "none")
 
 
-def _mark_score(mark: str | None, full_score: int = 6) -> int:
+def _mark_score(mark: str | None, full_score: int = 6) -> int | None:
+    """已批改返回得分；未批改/无红笔痕迹返回 None，避免前端把未批改卷显示成 0 分。"""
     if mark == MARK_WRONG:
         return 0
     if mark == MARK_HALF:
         return full_score // 2
     if mark == MARK_CORRECT:
         return full_score
-    return 0
+    return None
+
+
+_PAGE_NOISE_RE = re.compile(
+    r"^\s*(?:第\s*\d{1,3}\s*页(?:\s*[／/,，]?\s*共\s*\d{1,3}\s*页)?|[-—–]?\s*\d{1,3}\s*[-—–]?|\d{1,3}\s*/\s*\d{1,3}|page\s*\d+(?:\s*of\s*\d+)?)\s*$",
+    re.I,
+)
+
+
+def _filter_page_noise(lines: list[TextLine], page_height: int, edge_ratio: float = 0.08) -> list[TextLine]:
+    """参考 Marker 的 IgnoreText 思路：只清理页眉/页脚边缘区域里的纯页码噪声，不动正文行。"""
+    if page_height <= 0 or not lines:
+        return lines
+    margin = page_height * edge_ratio
+    kept: list[TextLine] = []
+    for line in lines:
+        center_y = (line.y1 + line.y2) / 2
+        at_edge = center_y <= margin or center_y >= page_height - margin
+        if at_edge and _PAGE_NOISE_RE.match(line.text or ""):
+            continue
+        kept.append(line)
+    return kept
+
+
+def _to_text_line(block: OcrBlock) -> TextLine:
+    """把 OcrBlock 转成 TextLine：公式引擎/MinerU 的 latex 优先进入题干，同时保留 OCR 原文。"""
+    display = block.text
+    latex = (block.latex or "").strip()
+    if latex and "$" not in display:
+        display = latex if "$" in latex else f"${latex}$"
+    ocr_raw = block.ocr_raw_text
+    if display != block.text and ocr_raw is None:
+        ocr_raw = block.text
+    return TextLine(
+        display,
+        *block.bbox,
+        confidence=block.confidence,
+        vlm_candidate=block.vlm_candidate,
+        ocr_raw_text=ocr_raw,
+        needs_review=block.needs_review,
+        review_reason=block.review_reason,
+        vlm_edit_ratio=block.vlm_edit_ratio,
+        latex=block.latex,
+    )
 
 
 def _build_default() -> OfflinePipeline:
@@ -684,12 +746,25 @@ def _build_default() -> OfflinePipeline:
         model=settings.vlm_model,
         timeout=settings.vlm_timeout_sec,
         max_crops=settings.vlm_max_crops_per_task,
+        max_crops_per_page=settings.vlm_max_crops_per_page,
         formula_enhance=settings.vlm_formula_enhance,
+        max_tokens=settings.vlm_max_tokens,
+    )
+    mineru_enabled = bool(settings.mineru_enabled) and os.environ.get("MINERU_ENABLED", "1") != "0"
+    mineru = (
+        MineruAdapter(
+            exe=settings.mineru_exe.strip() or None,
+            cache_dir=settings.mineru_cache_dir.strip() or None,
+            timeout=settings.mineru_timeout_sec,
+            model_source=settings.mineru_model_source,
+        )
+        if mineru_enabled
+        else None
     )
     return OfflinePipeline(
         index=index, embedder=embedder, llm=llm, adapter=adapter,
         data_dir=data_dir, retriever=retriever, vlm=vlm,
-        mineru=MineruAdapter() if os.environ.get("MINERU_ENABLED", "1") != "0" else None,
+        mineru=mineru,
     )
 
 

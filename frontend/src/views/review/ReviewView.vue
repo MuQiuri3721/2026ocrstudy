@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref } from 'vue'
+import { computed, defineAsyncComponent, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
 import {
@@ -72,7 +72,7 @@ const ratingChoices: Array<{
   hint: string
   tone: 'coral' | 'ochre' | 'blue' | 'teal'
 }> = [
-  { score: 1, label: '1 · 忘记 (Again)', hint: '10 分钟后重现', tone: 'coral' },
+  { score: 1, label: '1 · 忘记 (Again)', hint: '移回本轮队尾再练', tone: 'coral' },
   { score: 2, label: '2 · 困难 (Hard)', hint: '较短间隔巩固', tone: 'ochre' },
   { score: 3, label: '3 · 良好 (Good)', hint: '标准记忆曲线', tone: 'blue' },
   { score: 4, label: '4 · 简单 (Easy)', hint: '拉长复习周期', tone: 'teal' }
@@ -98,17 +98,38 @@ function jumpToCard(id: number) {
   showAnswer.value = false
 }
 
-async function loadQueue() {
-  loading.value = true
-  try {
-    queue.value = await api.getTodayReviews(subjectStore.activeSubject)
-    showAnswer.value = false
-  } catch (err) {
-    toast.error(err instanceof Error ? err.message : '加载今日复习队列失败')
-  } finally {
-    loading.value = false
-  }
+let queueRequest: Promise<void> | null = null
+
+function loadQueue(): Promise<void> {
+  if (queueRequest) return queueRequest
+  queueRequest = (async () => {
+    loading.value = true
+    try {
+      queue.value = await api.getTodayReviews(subjectStore.activeSubject)
+      showAnswer.value = false
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : '加载今日复习队列失败')
+    } finally {
+      loading.value = false
+    }
+  })().finally(() => {
+    queueRequest = null
+  })
+  return queueRequest
 }
+
+watch(
+  () => subjectStore.activeSubject,
+  () => {
+    completedCount.value = 0
+    ratedCount.value = 0
+    streak.value = 0
+    lastResultMsg.value = ''
+    showAnswer.value = false
+    queue.value = []
+    void loadQueue()
+  }
+)
 
 async function submitRating(score: 1 | 2 | 3 | 4) {
   if (!currentItem.value) return
@@ -188,7 +209,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="page-container" v-loading="loading">
+  <div class="page-container is-fill" v-loading="loading">
     <header class="page-header">
       <div>
         <div class="page-header__eyebrow">FSRS 记忆闭环 · 靶向特训中心</div>
@@ -529,6 +550,9 @@ onBeforeUnmount(() => {
   grid-template-columns: minmax(0, 7fr) minmax(300px, 4fr);
   gap: 18px;
   align-items: stretch;
+  /* 配合 .page-container.is-fill：工作台吃掉剩余高度，右栏队列与左栏同高并铺到页面底部 */
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 .review-main {
@@ -536,6 +560,37 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   gap: 34px;
+}
+
+/* 牌堆吃掉剩余高度：卡片本体长到填满，而不是让背后的幽灵卡撑出一个空心大框 */
+.review-main > :first-child {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.review-main :deep(.swap-deck) {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.review-main :deep(.deck-front) {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.review-main :deep(.ig-card),
+.review-main :deep(.ig-content) {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.review-main .flashcard {
+  flex: 1 1 auto;
 }
 
 .main-sub-grid {
@@ -1051,6 +1106,18 @@ onBeforeUnmount(() => {
   }
   .review-rail {
     padding-top: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .head-right {
+    width: 100%;
+    max-width: 100%;
+    align-items: flex-start;
+    flex-shrink: 1;
+  }
+  .page-header > div:first-child {
+    min-width: 0;
   }
 }
 

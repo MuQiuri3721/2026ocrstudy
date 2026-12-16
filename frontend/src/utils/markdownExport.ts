@@ -49,7 +49,8 @@ export function buildTaskMarkdown(
   for (const q of wrongQuestions) {
     const qa = analysis.questionAnalyses.find((a) => a.questionId === q.id)
     const qVariants = variants.filter((v) => v.questionId === q.id)
-    lines.push(`### 第 ${q.qid} 题（${qa?.errorType || '待归因'} · 得分 ${q.score ?? 0}/${q.fullScore}）`)
+    const scoreLabel = q.score != null ? `得分 ${q.score}/${q.fullScore}` : '未批改'
+    lines.push(`### 第 ${q.qid} 题（${qa?.errorType || '待归因'} · ${scoreLabel}）`)
     lines.push(``)
     lines.push(`- **题干**：${q.stem.replace(/\n/g, ' ')}`)
     lines.push(`- **原卷作答**：${q.answerText}`)

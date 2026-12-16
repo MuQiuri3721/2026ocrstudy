@@ -80,34 +80,54 @@ const activeSupportSim = ref<number | null>(null)
 const reviewOpen = ref(false)
 const enqueuedIds = ref<Record<number, boolean>>({})
 const activeBlobUrls: string[] = []
+/* 同一任务的页图 Blob 只拉一次：重跑归因 / 任务详情刷新时复用缓存，
+   页图请求并发执行，避免逐页串行等待造成首屏卷面空白。 */
+const pageImagePromises = new Map<string, Promise<string | null>>()
+let hydrateOwnerTaskId: number | null = null
 
 function clearBlobUrls() {
   while (activeBlobUrls.length) {
     const u = activeBlobUrls.pop()
     if (u) URL.revokeObjectURL(u)
   }
+  pageImagePromises.clear()
+}
+
+async function loadPageImage(taskId: number, page: NonNullable<ParseTaskItem['pages']>[number], type: 'raw' | 'processed') {
+  const key = `${taskId}:${page.pageNo}:${type}`
+  let job = pageImagePromises.get(key)
+  if (!job) {
+    job = api.fetchPageImageBlobUrl(taskId, page.pageNo, type).then((url) => {
+      if (!url) {
+        pageImagePromises.delete(key)
+        return null
+      }
+      if (hydrateOwnerTaskId !== taskId) {
+        URL.revokeObjectURL(url)
+        return null
+      }
+      activeBlobUrls.push(url)
+      return url
+    })
+    pageImagePromises.set(key, job)
+  }
+  const url = await job
+  // 任务已切换或组件已卸载时丢弃回写，避免旧任务页图串到新任务
+  if (!url || hydrateOwnerTaskId !== taskId) return
+  if (type === 'raw') page.rawImageUrl = url
+  else page.processedImageUrl = url
 }
 
 async function hydrateServerPageImages(t: ParseTaskItem) {
   /* 必须写 task.value 上的响应式代理，直接改入参 t 不会触发视图更新（页图会一直停在占位） */
   const pages = task.value?.id === t.id ? task.value.pages : t.pages
   if (!pages?.length) return
+  const jobs: Promise<void>[] = []
   for (const p of pages) {
-    if (p.serverRawPath) {
-      const url = await api.fetchPageImageBlobUrl(t.id, p.pageNo, 'raw')
-      if (url) {
-        activeBlobUrls.push(url)
-        p.rawImageUrl = url
-      }
-    }
-    if (p.serverProcessedPath) {
-      const url = await api.fetchPageImageBlobUrl(t.id, p.pageNo, 'processed')
-      if (url) {
-        activeBlobUrls.push(url)
-        p.processedImageUrl = url
-      }
-    }
+    if (p.serverRawPath && !p.rawImageUrl) jobs.push(loadPageImage(t.id, p, 'raw'))
+    if (p.serverProcessedPath && !p.processedImageUrl) jobs.push(loadPageImage(t.id, p, 'processed'))
   }
+  await Promise.all(jobs)
 }
 
 async function handleEnqueueReview() {
@@ -184,10 +204,12 @@ const selectedVariants = computed(() => {
 })
 
 const scoreSummary = computed(() => {
-  const earned = questions.value.reduce((s, q) => s + (q.score ?? 0), 0)
-  const full = questions.value.reduce((s, q) => s + q.fullScore, 0)
+  // 只统计已批改（score 非空）的题目；全卷未批改时得分显示「未批改」而不是 0 / 总分
+  const graded = questions.value.filter((q) => q.score != null)
+  const earned = graded.reduce((s, q) => s + (q.score ?? 0), 0)
+  const full = graded.reduce((s, q) => s + q.fullScore, 0)
   const wrongCnt = questions.value.filter((q) => q.markType === 'wrong' || q.markType === 'half').length
-  return { earned, full, wrongCnt }
+  return { earned, full, wrongCnt, hasGraded: graded.length > 0 }
 })
 
 async function resolveFallbackTaskId(): Promise<number | null> {
@@ -239,7 +261,10 @@ async function loadAll() {
       api.getTaskAnalysis(resolvedId),
       api.getTaskVariants(resolvedId)
     ])
-    clearBlobUrls()
+    if (hydrateOwnerTaskId !== resolvedId) {
+      clearBlobUrls()
+      hydrateOwnerTaskId = resolvedId
+    }
     task.value = t
     questions.value = qs
     analysis.value = an
@@ -449,6 +474,7 @@ onDeactivated(() => {
   window.removeEventListener('keydown', handleKeyNav)
 })
 onBeforeUnmount(() => {
+  hydrateOwnerTaskId = null
   clearBlobUrls()
   window.removeEventListener('keydown', handleKeyNav)
 })
@@ -456,7 +482,7 @@ onBeforeUnmount(() => {
 
 <template>
   <OpticalClickSpark>
-  <div class="page-container is-fill is-viewport" v-loading="loading">
+  <div class="page-container is-fill" v-loading="loading">
     <div v-if="!loading && emptyNoTasks" class="paper-card" style="padding: 48px 24px; text-align: center">
       <div style="font-family: var(--font-serif); font-size: 18px; font-weight: 600; color: var(--ink-primary)">
         当前账号暂无已完成解析的试卷
@@ -495,7 +521,7 @@ onBeforeUnmount(() => {
     <section v-if="analysis" class="metrics-bar paper-card optical-frame num-tabular">
       <div class="metric-cell">
         <span class="metric-label">卷面得分</span>
-        <strong class="metric-val">{{ scoreSummary.earned }} / {{ scoreSummary.full }}</strong>
+        <strong class="metric-val">{{ scoreSummary.hasGraded ? `${scoreSummary.earned} / ${scoreSummary.full}` : '未批改' }}</strong>
       </div>
       <div class="metric-cell">
         <span class="metric-label">错题 / 半对</span>
@@ -571,7 +597,7 @@ onBeforeUnmount(() => {
               <span
                 :class="selectedQuestion.markType === 'wrong' ? 'red-stamp' : ['pill-badge', markBadge(selectedQuestion.markType).cls]"
               >
-                {{ markBadge(selectedQuestion.markType).label }} · {{ selectedQuestion.score ?? 0 }}/{{ selectedQuestion.fullScore }}分
+                {{ markBadge(selectedQuestion.markType).label }} · {{ selectedQuestion.score != null ? `${selectedQuestion.score}/${selectedQuestion.fullScore}分` : `满分 ${selectedQuestion.fullScore} 分` }}
               </span>
               <span v-if="selectedQuestion.needsReview" class="pill-badge pill-badge--amber">
                 <AlertTriangle :size="12" />{{ reviewReasonBadge(selectedQuestion) }}
@@ -1016,8 +1042,17 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  overflow-y: auto;
+  /* 整页滚动模式下右栏不再自己滚：靠 flex 拉伸与左栏卷面等高，滚动交给主画布 */
+  overflow: visible;
+  align-self: stretch;
+  height: auto;
   padding-right: 4px;
+}
+
+/* 归因详情卡吃掉右栏剩余高度，避免右栏比左栏短一截 */
+.right-col > .detail-card {
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 .q-strip-card {

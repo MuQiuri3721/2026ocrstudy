@@ -27,9 +27,13 @@ public class AuthService {
     private static final Logger log = LoggerFactory.getLogger(AuthService.class);
 
     private static final Duration EMAIL_CODE_TTL = Duration.ofMinutes(10);
+    private static final Duration EMAIL_COOLDOWN = Duration.ofSeconds(60);
     private static final Duration SMS_CODE_TTL = Duration.ofMinutes(5);
     private static final Duration SMS_COOLDOWN = Duration.ofSeconds(60);
     private static final Duration SMS_DAILY_WINDOW = Duration.ofHours(24);
+    /** 同一账号连续失败上限与计数窗口：防止离线撞库。 */
+    private static final int LOGIN_MAX_FAILS = 5;
+    private static final Duration LOGIN_FAIL_WINDOW = Duration.ofMinutes(15);
 
     private final SysUserMapper userMapper;
     private final PasswordEncoder passwordEncoder;
@@ -64,8 +68,13 @@ public class AuthService {
     }
 
     public void sendEmailCode(String email) {
+        // 与短信对齐：60 秒冷却，避免被当成免费发信机
+        if (codeStore.get("email:cooldown:" + email) != null) {
+            throw new BizException(429, "验证码已发送，请 60 秒后再试");
+        }
         String code = String.format("%06d", random.nextInt(1_000_000));
         codeStore.put("email:code:" + email, code, EMAIL_CODE_TTL);
+        codeStore.put("email:cooldown:" + email, "1", EMAIL_COOLDOWN);
         emailSender.send(email, code);
     }
 
@@ -129,21 +138,42 @@ public class AuthService {
         return new AuthResponse(token, user.getId(), user.getUsername(), user.getNickname());
     }
 
-    /** 用户名或手机号 + 密码登录。 */
+    /** 用户名或手机号 + 密码登录；同一账号 15 分钟内连续失败 5 次即锁定到窗口结束。 */
     public AuthResponse login(LoginRequest request) {
         String account = request.username();
+        String failKey = "login:fail:" + account;
+        if (failCount(failKey) >= LOGIN_MAX_FAILS) {
+            throw new BizException(429, "密码错误次数过多，请 15 分钟后再试");
+        }
         SysUser user = userMapper.selectOne(new LambdaQueryWrapper<SysUser>()
                 .eq(SysUser::getUsername, account)
                 .or()
                 .eq(SysUser::getPhone, account));
         if (user == null || !passwordEncoder.matches(request.password(), user.getPassword())) {
+            long fails = codeStore.increment(failKey, LOGIN_FAIL_WINDOW);
+            if (fails >= LOGIN_MAX_FAILS) {
+                throw new BizException(429, "密码错误次数过多，请 15 分钟后再试");
+            }
             throw new BizException(401, "用户名或密码错误");
         }
         if (user.getStatus() == null || user.getStatus() != 1) {
             throw new BizException(403, "账号已停用");
         }
+        codeStore.delete(failKey);
         String token = jwtService.issue(user.getId(), user.getUsername());
         return new AuthResponse(token, user.getId(), user.getUsername(), user.getNickname());
+    }
+
+    private int failCount(String key) {
+        String raw = codeStore.get(key);
+        if (raw == null) {
+            return 0;
+        }
+        try {
+            return Integer.parseInt(raw.trim());
+        } catch (NumberFormatException ex) {
+            return 0;
+        }
     }
 
     public UserProfile profile(Long userId) {

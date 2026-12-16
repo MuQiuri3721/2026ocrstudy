@@ -40,8 +40,19 @@ class Settings(BaseSettings):
     vlm_api_key: str = ""
     vlm_model: str = "qwen3.5-ocr"
     vlm_timeout_sec: int = 15
+    vlm_max_tokens: int = 600
+    vlm_max_crops_per_page: int = 3
     vlm_max_crops_per_task: int = 5
     vlm_formula_enhance: bool = True
+    # 精档逐题 VLM 精读预算（0 表示不限制；默认 30 题，防止整卷逐题外呼费用失控）
+    precise_vlm_max_questions: int = 30
+
+    # MinerU 精档解析：独立虚拟环境子进程调用，默认从 PATH 或 MINERU_EXE 解析可执行文件
+    mineru_enabled: bool = True
+    mineru_exe: str = ""
+    mineru_cache_dir: str = ""
+    mineru_timeout_sec: int = 600
+    mineru_model_source: str = "modelscope"
 
     # 手写笔记识别：分块整页识别，主模型失败时回退 vlm_fallback（qwen3.5-plus 实测最稳）
     note_vlm_model: str = "qwen3.5-ocr"

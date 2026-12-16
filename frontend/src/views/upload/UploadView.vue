@@ -54,7 +54,7 @@ const cameraInput = ref<HTMLInputElement | null>(null)
 const galleryInput = ref<HTMLInputElement | null>(null)
 const previewUrl = ref<string | null>(null)
 const showPrivacyPreview = ref(false)
-const lightboxCursor = ref({ x: 0.5, y: 0.5, inside: false })
+const lightboxCursor = ref({ x: 0.5, y: 0.5, px: 0, py: 0, inside: false })
 const startBtnRef = ref<HTMLElement | null>(null)
 useMagnetic(() => startBtnRef.value, 0.14)
 
@@ -68,11 +68,9 @@ function onLightboxMove(e: PointerEvent) {
   if (!el) return
   const r = el.getBoundingClientRect()
   if (!r.width || !r.height) return
-  lightboxCursor.value = {
-    x: Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)),
-    y: Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)),
-    inside: true
-  }
+  const nx = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width))
+  const ny = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height))
+  lightboxCursor.value = { x: nx, y: ny, px: nx * r.width, py: ny * r.height, inside: true }
 }
 
 function onLightboxLeave() {
@@ -204,7 +202,7 @@ onBeforeUnmount(() => {
 
 <template>
   <OpticalClickSpark>
-    <div class="page-container">
+    <div class="page-container is-fill">
       <header class="page-header optical-frame">
         <div>
           <div class="telemetry-tag">OPTICAL DARKROOM // 试卷入库 · 异步解析</div>
@@ -331,8 +329,8 @@ onBeforeUnmount(() => {
                   v-if="lightboxCursor.inside"
                   class="lightbox-crosshair"
                   :style="{
-                    '--cx': `${(lightboxCursor.x * 100).toFixed(2)}%`,
-                    '--cy': `${(lightboxCursor.y * 100).toFixed(2)}%`
+                    '--cxpx': `${lightboxCursor.px.toFixed(1)}px`,
+                    '--cypx': `${lightboxCursor.py.toFixed(1)}px`
                   }"
                   aria-hidden="true"
                 />
@@ -589,7 +587,9 @@ onBeforeUnmount(() => {
   border-radius: var(--radius-md);
   background: var(--bg-surface-muted);
   cursor: pointer;
-  transition: all 0.18s ease;
+  /* 只过渡真正会变的两个属性：原来的 transition: all 会把悬停时每一次样式变更
+     都纳入过渡（包括大背景与阴影），在投放区这么大的元素上代价很高 */
+  transition: border-color 0.18s ease, background-color 0.18s ease;
 }
 
 .dropzone > *:not(.dissolve-aura) {
@@ -946,8 +946,9 @@ onBeforeUnmount(() => {
   grid-template-columns: 1.2fr 0.95fr;
   gap: 16px;
   align-items: stretch;
-  /* 内容不足一屏时把两栏撑满，避免主画布下方留一大块空白 */
-  min-height: calc(100vh - 210px);
+  /* 内容不足一屏时吃掉剩余高度铺到画布底部；内容超高时不收缩，交给主画布滚动 */
+  flex: 1 0 auto;
+  min-height: 0;
 }
 
 .config-card,
@@ -1297,18 +1298,22 @@ onBeforeUnmount(() => {
   background: rgba(56, 189, 248, 0.34);
 }
 
+/* 准星用 transform 位移而不是改 top/left：后者每帧都会触发重排，
+   前者只走合成，鼠标在投放区里移动时不再抖动主线程 */
 .lightbox-crosshair::before {
   left: 0;
   right: 0;
-  top: var(--cy);
+  top: 0;
   height: 1px;
+  transform: translate3d(0, var(--cypx, 0), 0);
 }
 
 .lightbox-crosshair::after {
   top: 0;
   bottom: 0;
-  left: var(--cx);
+  left: 0;
   width: 1px;
+  transform: translate3d(var(--cxpx, 0), 0, 0);
 }
 
 .archive-seal {

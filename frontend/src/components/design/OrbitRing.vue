@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { reduceMotion } from '@/composables/useMotion'
+import { reduceMotion, useScrollResume } from '@/composables/useMotion'
 
 export interface OrbitItem {
   id?: string
@@ -95,6 +95,9 @@ const boot = () => {
   last = 0
   raf = requestAnimationFrame(tick)
 }
+
+// 滚动期间主动停摆，停滚后叫醒，避免轨道图停在最后一帧
+useScrollResume(boot)
 
 watch(
   () => props.active,

@@ -101,6 +101,21 @@ class QuestionReviewTest {
     }
 
     @Test
+    void markingQuestionUngradedClearsScore() throws Exception {
+        String body = objectMapper.writeValueAsString(Map.of("markType", "none"));
+
+        mockMvc.perform(patch("/api/questions/" + questionId)
+                        .header("Authorization", "Bearer " + token)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(body))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.markType").value("none"));
+
+        Object score = jdbcTemplate.queryForObject("SELECT score FROM question WHERE id=?", Object.class, questionId);
+        org.junit.jupiter.api.Assertions.assertNull(score);
+    }
+
+    @Test
     void questionListIsScopedToOwner() throws Exception {
         mockMvc.perform(get("/api/tasks/" + taskId + "/questions").header("Authorization", "Bearer " + token))
                 .andExpect(status().isOk())

@@ -43,14 +43,17 @@ let scrollIdleTimer: number | null = null
    点导航立刻有反馈，不会出现"点完没反应"；已访问过的页面走 KeepAlive，不闪骨架。 */
 const routeSkeleton = ref(false)
 const visitedRoutes = new Set<string>()
+let skeletonRaf = 0
 
 watch(
   () => route.path,
   (path) => {
     if (!path || visitedRoutes.has(path)) return
     routeSkeleton.value = true
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
+    if (skeletonRaf) cancelAnimationFrame(skeletonRaf)
+    skeletonRaf = requestAnimationFrame(() => {
+      skeletonRaf = requestAnimationFrame(() => {
+        skeletonRaf = 0
         routeSkeleton.value = false
         visitedRoutes.add(path)
       })
@@ -117,6 +120,7 @@ onBeforeUnmount(() => {
   window.removeEventListener('keydown', handleGlobalShortcut)
   document.removeEventListener('visibilitychange', syncVisibility)
   if (scrollIdleTimer) window.clearTimeout(scrollIdleTimer)
+  if (skeletonRaf) cancelAnimationFrame(skeletonRaf)
   document.documentElement.classList.remove('is-scrolling', 'is-tab-hidden')
 })
 
@@ -194,7 +198,7 @@ function toggleMode() {
     toast.info('实时模式需要登录：demo / demo1234')
     return
   }
-  auth.setDemoMode(true)
+  auth.enterDemoMode()
   toast.info('已切换至离线完整演示模式')
 }
 
@@ -217,10 +221,11 @@ watch(() => auth.demoMode, syncSubjects)
 
 <template>
   <div class="app-shell">
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
     <!-- 单一可折叠侧边栏：展开 216px / 收起 58px，开关内置在左侧不遮挡主画布 -->
     <aside class="sidebar no-print" :class="{ collapsed }">
       <div class="side-head">
-        <button type="button" class="brand-btn" title="知阅启思 · 返回总览" @click="router.push('/dashboard')">
+        <button type="button" class="brand-btn" title="知阅启思 · 返回总览" aria-label="知阅启思 · 返回学情看板" @click="router.push('/dashboard')">
           <span class="brand-seal">知</span>
           <span v-if="!collapsed" class="brand-copy">
             <strong>知阅启思</strong>
@@ -233,6 +238,7 @@ watch(() => auth.demoMode, syncSubjects)
           type="button"
           class="toggle-btn"
           title="收起侧边栏"
+          aria-label="收起侧边栏"
           @click="collapsed = true"
         >
           <PanelLeftClose :size="15" />
@@ -245,6 +251,7 @@ watch(() => auth.demoMode, syncSubjects)
         type="button"
         class="rail-btn rail-btn--toggle"
         title="展开侧边栏"
+        aria-label="展开侧边栏"
         @click="collapsed = false"
       >
         <PanelLeftOpen :size="16" />
@@ -266,13 +273,14 @@ watch(() => auth.demoMode, syncSubjects)
         type="button"
         class="rail-btn"
         title="快捷搜索 (Ctrl+K)"
+        aria-label="快捷搜索"
         @click="cmdOpen = true"
       >
         <Search :size="16" />
       </button>
 
       <!-- 导航列表 -->
-      <nav ref="navListRef" class="nav-scroll" @mouseleave="onNavLeave">
+      <nav ref="navListRef" class="nav-scroll" aria-label="主导航" @mouseleave="onNavLeave">
         <span
           v-show="hoverPill.visible && !collapsed"
           class="nav-fluid-pill"
@@ -293,6 +301,7 @@ watch(() => auth.demoMode, syncSubjects)
             class="nav-item"
             :class="{ active: isActive(item), 'nav-item--icon': collapsed }"
             :title="collapsed ? item.label : undefined"
+            :aria-current="isActive(item) ? 'page' : undefined"
             @mouseenter="onNavEnter"
           >
             <component :is="item.icon" :size="collapsed ? 17 : 15" class="nav-item__icon" />
@@ -371,13 +380,13 @@ watch(() => auth.demoMode, syncSubjects)
               <div class="user-name">{{ auth.profile?.nickname || '演示学生' }}</div>
               <div class="user-meta">{{ subjectStore.activeLabel }}</div>
             </div>
-            <button type="button" class="logout-btn" title="退出登录" @click="handleLogout">
+            <button type="button" class="logout-btn" title="退出登录" aria-label="退出登录" @click="handleLogout">
               <LogOut :size="14" />
             </button>
           </div>
         </template>
         <template v-else>
-          <button type="button" class="rail-btn" title="评测与防幻觉审计" @click="auditOpen = true">
+          <button type="button" class="rail-btn" title="评测与防幻觉审计" aria-label="评测与防幻觉审计" @click="auditOpen = true">
             <ShieldCheck :size="16" />
           </button>
           <button
@@ -385,6 +394,7 @@ watch(() => auth.demoMode, syncSubjects)
             class="rail-btn"
             :class="{ live: !auth.demoMode }"
             :title="auth.demoMode ? '离线演示模式（点击切换）' : '实时后端 (/api)'"
+            :aria-label="auth.demoMode ? '切换到实时后端' : '切换到离线演示模式'"
             @click="toggleMode"
           >
             <Wifi v-if="!auth.demoMode" :size="16" />
@@ -394,6 +404,7 @@ watch(() => auth.demoMode, syncSubjects)
             type="button"
             class="rail-avatar"
             :title="`${auth.profile?.nickname || '演示学生'} · 退出登录`"
+            aria-label="退出登录"
             @click="handleLogout"
           >
             {{ (auth.profile?.nickname || '学').slice(0, 1) }}
@@ -403,7 +414,7 @@ watch(() => auth.demoMode, syncSubjects)
     </aside>
 
     <!-- 右侧悬浮圆角主画布（滚动瞬间暂歇装饰动画让渡合成帧，停稳后自动恢复全部动效） -->
-    <main class="main-canvas" @scroll.passive="onCanvasScroll">
+    <main id="main-content" class="main-canvas" tabindex="-1" @scroll.passive="onCanvasScroll">
       <div
         class="ambient-stage no-print"
         :style="{ left: collapsed ? '58px' : '216px' }"
@@ -451,6 +462,27 @@ watch(() => auth.demoMode, syncSubjects)
   width: 100%;
   overflow: hidden;
   background: #0d1520;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 9999;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #2f94ea;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-160%);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
 }
 
 /* 单一可折叠侧边栏（216px <-> 58px） */
@@ -953,6 +985,10 @@ watch(() => auth.demoMode, syncSubjects)
   box-shadow: 0 12px 36px rgba(3, 8, 16, 0.45);
 }
 
+.main-canvas:focus {
+  outline: none;
+}
+
 .main-canvas-inner {
   position: relative;
   z-index: 1;
@@ -1119,16 +1155,6 @@ watch(() => auth.demoMode, syncSubjects)
     padding-bottom: 2px;
   }
   .nav-scroll::-webkit-scrollbar {
-    display: none;
-  }
-  .nav-group {
-    display: flex;
-    flex-direction: row;
-    flex-shrink: 0;
-    gap: 4px;
-    margin: 0;
-  }
-  .nav-divider {
     display: none;
   }
   .nav-item {

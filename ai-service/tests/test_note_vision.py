@@ -1,7 +1,11 @@
 """手写笔记识别护栏与切块的单元测试（不访问外部模型）。"""
 import asyncio
+import base64
 
+import cv2
+import httpx
 import numpy as np
+import pytest
 
 from app.pipelines import note_vision
 from app.pipelines.note_vision import (
@@ -93,3 +97,120 @@ def test_recognize_note_without_api_key(monkeypatch):
     monkeypatch.setattr(note_vision.settings, "vlm_api_key", "")
     result = asyncio.run(recognize_note("any.png"))
     assert "未配置" in " ".join(result["warnings"]) or result["stats"].get("error")
+
+
+# ---------------- 以下覆盖编码 / 读页 / 路径解析 / 模型调用与重试兜底分支 ----------------
+
+
+def test_encode_downscales_to_max_side():
+    big = np.full((2000, 1200, 3), 210, dtype=np.uint8)
+    url = note_vision._encode(big)
+    assert url.startswith("data:image/jpeg;base64,")
+    raw = base64.b64decode(url.split(",", 1)[1])
+    decoded = cv2.imdecode(np.frombuffer(raw, dtype=np.uint8), cv2.IMREAD_COLOR)
+    assert max(decoded.shape[:2]) <= note_vision.MAX_SIDE
+
+
+def test_read_pages_reads_single_image(tmp_path):
+    path = tmp_path / "page.png"
+    cv2.imwrite(str(path), np.full((120, 90, 3), 255, dtype=np.uint8))
+    pages = note_vision._read_pages(path)
+    assert len(pages) == 1
+    assert pages[0].shape[1] == 90
+
+
+def test_read_pages_rejects_broken_file(tmp_path):
+    path = tmp_path / "bad.png"
+    path.write_bytes(b"not-an-image")
+    with pytest.raises(ValueError):
+        note_vision._read_pages(path)
+
+
+def test_resolve_note_path(tmp_path, monkeypatch):
+    target = tmp_path / "note.jpg"
+    target.write_bytes(b"x")
+    monkeypatch.setattr(note_vision.settings, "data_dir", str(tmp_path), raising=False)
+    assert note_vision._resolve_note_path("note.jpg") == target.resolve()
+    assert note_vision._resolve_note_path(str(target)) == target
+    assert note_vision._resolve_note_path("") is None
+    assert note_vision._resolve_note_path("missing.jpg") is None
+
+
+def test_call_model_parses_string_content():
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json={"choices": [{"message": {"content": "## 结果"}}]})
+
+    async def run() -> str:
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            return await note_vision._call_model(client, "qwen-plus", "data:image/jpeg;base64,AA", 5)
+
+    assert asyncio.run(run()) == "## 结果"
+
+
+def test_call_model_handles_list_content_and_empty_choices():
+    def list_handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json={"choices": [{"message": {"content": [{"text": "a"}, {"text": "b"}]}}]})
+
+    def empty_handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json={"choices": []})
+
+    async def run(handler) -> str:
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+            return await note_vision._call_model(client, "qwen-plus", "data:image/jpeg;base64,AA", 5)
+
+    assert asyncio.run(run(list_handler)) == "ab"
+    assert asyncio.run(run(empty_handler)) == ""
+
+
+STABLE_TEXT = "## 极值判定\n\n求 $z=x^2$ 的驻点，并用二阶偏导判断极大极小，说明判据依据。"
+
+
+def test_recognize_segment_retries_with_halves(monkeypatch):
+    calls: list[str] = []
+
+    async def fake_call(client, model, data_url, timeout):
+        calls.append(model)
+        if len(calls) == 1:
+            return "\\quad " * 12
+        return STABLE_TEXT
+
+    monkeypatch.setattr(note_vision, "_call_model", fake_call)
+    stats = {"segments": 1, "retries": 0, "fallbacks": 0, "degraded": 0, "reasons": []}
+    out = asyncio.run(note_vision._recognize_segment(None, np.zeros((1200, 800, 3), np.uint8), 0, stats, 5))
+    assert stats["retries"] == 1
+    assert stats["reasons"]
+    assert "极值判定" in out
+
+
+def test_recognize_segment_falls_back_to_other_model(monkeypatch):
+    fallback = note_vision.settings.note_vlm_fallback_model
+
+    async def fake_call(client, model, data_url, timeout):
+        if model == fallback:
+            return STABLE_TEXT
+        return "\\quad " * 12
+
+    monkeypatch.setattr(note_vision, "_call_model", fake_call)
+    stats = {"segments": 1, "retries": 0, "fallbacks": 0, "degraded": 0, "reasons": []}
+    # 高度不足无法再对半切，且 depth 已到 2，只能走换模型兜底
+    out = asyncio.run(note_vision._recognize_segment(None, np.zeros((300, 800, 3), np.uint8), 2, stats, 5))
+    assert stats["fallbacks"] == 1
+    assert "极值判定" in out
+
+
+def test_recognize_note_happy_path_flags_identical_options(monkeypatch, tmp_path):
+    path = tmp_path / "note.png"
+    cv2.imwrite(str(path), np.full((900, 700, 3), 250, dtype=np.uint8))
+    monkeypatch.setattr(note_vision.settings, "vlm_api_key", "test-key")
+    monkeypatch.setattr(note_vision.settings, "data_dir", str(tmp_path), raising=False)
+    monkeypatch.setattr(note_vision, "_encode", lambda image: "data:image/jpeg;base64,AA")
+
+    async def fake_call(client, model, data_url, timeout):
+        return "## 干涉条纹\n\nA. $\\frac{\\lambda d'}{n d}$\nB. $\\frac{\\lambda d'}{n d}$\nC. $\\frac{\\lambda d'}{n d}$\nD. 其它"
+
+    monkeypatch.setattr(note_vision, "_call_model", fake_call)
+    result = asyncio.run(recognize_note("note.png", segments_per_page=1))
+    assert result["markdown"]
+    assert result["stats"]["segments"] >= 1
+    assert result["stats"]["chars"] > 0
+    assert any("选项" in item for item in result["warnings"])

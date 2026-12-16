@@ -1,6 +1,7 @@
 package com.zhiyue.service;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.zhiyue.common.BizException;
 import com.zhiyue.common.UserContext;
 import com.zhiyue.dto.QuestionView;
@@ -130,10 +131,19 @@ public class QuestionService {
                 }
             }
         }
+        // 未批改题目不保留任何历史得分，避免前端把未批改卷显示成 0 分；也避免误触发掌握度更新
+        boolean ungraded = "none".equals(question.getMarkType());
         question.setNeedsReview(0);
         question.setIsReviewed(1);
         question.setReviewedAt(LocalDateTime.now());
         questionMapper.updateById(question);
+        if (ungraded) {
+            // MyBatis-Plus updateById 默认忽略 null 字段，必须显式置空 score 列
+            question.setScore(null);
+            questionMapper.update(null, new LambdaUpdateWrapper<Question>()
+                    .eq(Question::getId, question.getId())
+                    .set(Question::getScore, null));
+        }
 
         if ((markChanged || scoreChanged) && !"none".equals(question.getMarkType())) {
             recalculateMastery(question);

@@ -94,6 +94,41 @@ body,
   caret-color: #38BDF8;
 }
 
+/* 深色原生控件（滚动条、输入框光标、下拉面板）与整体深海蓝主题一致 */
+html {
+  color-scheme: dark;
+  scrollbar-color: rgba(98, 134, 170, 0.42) transparent;
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background-clip: padding-box;
+  background-color: rgba(98, 134, 170, 0.42);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(98, 134, 170, 0.64);
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+button,
+a,
+[role='button'],
+label {
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
   background-image:
     radial-gradient(ellipse 80% 45% at 50% -10%, rgba(47, 148, 234, 0.12), transparent 65%),
@@ -147,6 +182,39 @@ body {
   margin: 0 auto;
   padding: 18px 22px 36px;
   animation: pageFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 内容不足一屏时把主卡片拉满，避免大屏下方留一整片空白。
+   注意：TaskDetailView / HistoryView 的根节点依赖这几个类建立高度链，
+   一旦缺失，内部 flex:1 与 height:100% 全部失效，面板会被内容撑高后溢出视口。 */
+.page-container.is-fill {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+.page-container.is-fill > .fill-grow {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* 视口锁定型页面（如归因台）：整页正好一屏，滚动只发生在内部面板 */
+.page-container.is-fill.is-viewport {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.page-container.is-fill.is-viewport > .fill-grow {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* OpticalClickSpark 的包裹层夹在主画布与页面容器之间，它若为 auto 高度，
+   下面 is-viewport 页面的 height:100% 会失去参照，面板被内容撑高后溢出视口 */
+.spark-host {
+  height: 100%;
 }
 
 @keyframes pageFadeIn {
@@ -672,10 +740,40 @@ html.is-tab-hidden .beacon-pulse {
     overflow-x: clip;
   }
   .page-container {
-    padding: 12px 12px 72px;
+    padding: 12px 12px max(72px, calc(56px + env(safe-area-inset-bottom, 0px)));
   }
   .page-header__title {
     font-size: 15.5px;
+  }
+  /* 窄屏顶栏改为纵向排布，操作按钮组占满可用宽度并自动换行，避免被 overflow:hidden 裁切 */
+  .page-header,
+  .chat-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .page-header > *,
+  .chat-head > * {
+    min-width: 0 !important;
+    max-width: 100%;
+  }
+  .head-btns,
+  .header-actions,
+  .head-actions,
+  .head-telemetry,
+  .filters,
+  .chat-head__right {
+    width: 100%;
+    max-width: 100%;
+    flex-shrink: 1;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+  .page-header .el-button,
+  .chat-head .el-button {
+    margin-left: 0;
+    max-width: 100%;
+    white-space: normal;
   }
   .el-dialog {
     --el-dialog-width: calc(100vw - 24px) !important;

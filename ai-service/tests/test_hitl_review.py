@@ -202,3 +202,54 @@ def test_precise_read_questions_handles_empty_and_valid_crops():
     out = precise_read_questions(client, image, [(10, 10, 180, 100), (0, 0, 2, 2)])
     assert out[0] == "$x^2+1$"
     assert out[1] is None
+
+
+def test_vlm_budget_is_configurable_beyond_hardcoded_five():
+    image = np.full((800, 800, 3), 255, dtype=np.uint8)
+    blocks = [
+        OcrBlock(f"题{index}", (10, 10 + index * 80, 200, 60 + index * 80), 0.5, page_no=1)
+        for index in range(7)
+    ]
+    calls = 0
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        nonlocal calls
+        calls += 1
+        return httpx.Response(200, json={"choices": [{"message": {"content": "识别文本"}}]})
+
+    client = OpenAIVisionVlmClient(
+        base_url="https://example.com/v1",
+        api_key="sk-test",
+        max_crops=7,
+        max_crops_per_page=7,
+        concurrency=3,
+        transport=httpx.MockTransport(handler),
+    )
+    updated, stats = client.refine_blocks_sync(image, blocks)
+
+    assert client.max_crops == 7
+    assert len(updated) == 7
+    assert stats["checked"] == 7
+    assert calls == 7
+
+
+def test_precise_read_questions_respects_budget_and_reuses_client():
+    image = np.full((160, 240, 3), 255, dtype=np.uint8)
+    calls = 0
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        nonlocal calls
+        calls += 1
+        return httpx.Response(200, json={"choices": [{"message": {"content": "题干文本"}}]})
+
+    client = OpenAIVisionVlmClient(
+        base_url="https://example.com/v1",
+        api_key="sk-test",
+        transport=httpx.MockTransport(handler),
+    )
+    boxes = [(10, 10, 180, 80), (10, 90, 180, 150)]
+    out = precise_read_questions(client, image, boxes, max_questions=1)
+
+    assert out[0] == "题干文本"
+    assert out[1] is None
+    assert calls == 1

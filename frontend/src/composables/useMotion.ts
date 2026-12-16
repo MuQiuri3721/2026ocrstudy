@@ -9,6 +9,31 @@ export const reduceMotion = () =>
 
 const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3)
 
+/**
+ * 滚动节能开关的配套恢复钩子。
+ * 主画布滚动时 html 会挂上 is-scrolling，帧循环据此主动停摆；
+ * 停滚之后必须有东西把它们叫醒，否则画布会一直停在最后一帧。
+ */
+export function useScrollResume(resume: () => void, idle = 200) {
+  onMounted(() => {
+    if (typeof window === 'undefined') return
+    let timer = 0
+    const onScroll = () => {
+      if (timer) window.clearTimeout(timer)
+      timer = window.setTimeout(() => {
+        timer = 0
+        resume()
+      }, idle)
+    }
+    window.addEventListener('scroll', onScroll, { capture: true, passive: true })
+    onBeforeUnmount(() => {
+      window.removeEventListener('scroll', onScroll, { capture: true })
+      if (timer) window.clearTimeout(timer)
+    })
+  })
+}
+
+
 /** 数字滚动：来源变化时从当前显示值缓动到目标值 */
 export function useCountUp(source: () => number, duration = 820) {
   const value = ref(0)
@@ -52,8 +77,7 @@ export function useCountUp(source: () => number, duration = 820) {
   return value
 }
 
-/** 磁吸：指针靠近时元素向指针偏移，离开弹回 */
-export function useMagnetic(el: () => HTMLElement | null, strength = 0.22) {
+/** 磁吸：指针靠近时元素向指针偏移，离开弹回 */export function useMagnetic(el: () => HTMLElement | null, strength = 0.22) {
   onMounted(() => {
     const node = el()
     if (!node || reduceMotion()) return

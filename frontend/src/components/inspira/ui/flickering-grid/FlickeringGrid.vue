@@ -51,7 +51,8 @@ function setupCanvas(
   squares: Float32Array;
   dpr: number;
 } {
-  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  // 装饰性栅格不需要 HiDPI：按 1x 画，省下的是整屏像素填充与合成面积
+  const dpr = 1;
   canvas.width = Math.round(w * dpr);
   canvas.height = Math.round(h * dpr);
   canvas.style.width = `${w}px`;
@@ -67,13 +68,34 @@ function setupCanvas(
   return { cols, rows, squares, dpr };
 }
 
-function updateSquares(squares: Float32Array, deltaTime: number) {
+/** 只记录本帧真正跳变的格子，避免每帧重绘整屏 1 万多个小方块。 */
+function updateSquares(squares: Float32Array, deltaTime: number, changed: number[]) {
+  changed.length = 0;
   const threshold = flickerChance.value * deltaTime;
   for (let i = 0; i < squares.length; i++) {
     if (Math.random() < threshold) {
       squares[i] = Math.random() * maxOpacity.value;
+      changed.push(i);
     }
   }
+}
+
+function paintCell(
+  ctx: CanvasRenderingContext2D,
+  index: number,
+  rows: number,
+  squares: Float32Array,
+  step: number,
+  size: number,
+  prefix: string,
+) {
+  const col = Math.floor(index / rows);
+  const row = index % rows;
+  const x = col * step;
+  const y = row * step;
+  ctx.clearRect(x, y, size, size);
+  ctx.fillStyle = `${prefix}${squares[index]})`;
+  ctx.fillRect(x, y, size, size);
 }
 
 function drawGrid(
@@ -84,11 +106,19 @@ function drawGrid(
   rows: number,
   squares: Float32Array,
   dpr: number,
+  changed: number[],
+  full: boolean,
 ) {
-  ctx.clearRect(0, 0, w, h);
   const step = (squareSize.value + gridGap.value) * dpr;
   const size = squareSize.value * dpr;
   const prefix = computedColor.value;
+  if (!full) {
+    for (let k = 0; k < changed.length; k++) {
+      paintCell(ctx, changed[k], rows, squares, step, size, prefix);
+    }
+    return;
+  }
+  ctx.clearRect(0, 0, w, h);
   for (let i = 0; i < cols; i++) {
     const x = i * step;
     const baseIdx = i * rows;
@@ -109,6 +139,7 @@ function updateCanvasSize() {
 
   canvasSize.value = { width: newWidth, height: newHeight };
   gridParams.value = setupCanvas(canvasRef.value, newWidth, newHeight);
+  needsFullDraw = true;
 }
 
 let animationFrameId: number | null = null;
@@ -116,11 +147,18 @@ let resizeObserver: ResizeObserver | undefined;
 let intersectionObserver: IntersectionObserver | undefined;
 let lastTime = 0;
 let isTabVisible = true;
+let needsFullDraw = true;
+const changedCells: number[] = [];
 const FRAME_INTERVAL = 1000 / 24;
+
+function isPageScrolling() {
+  return document.documentElement.classList.contains('is-scrolling');
+}
 
 function animate(time: number) {
   animationFrameId = null;
-  if (!isInView.value || !isTabVisible || !gridParams.value || !context.value || !canvasRef.value) return;
+  // 滚动期间让出合成线程：固定底纹不重绘，图层可被整体缓存平移
+  if (!isInView.value || !isTabVisible || isPageScrolling() || !gridParams.value || !context.value || !canvasRef.value) return;
   animationFrameId = requestAnimationFrame(animate);
 
   const elapsed = time - lastTime;
@@ -128,7 +166,7 @@ function animate(time: number) {
   const deltaTime = lastTime === 0 ? 0.04 : Math.min(0.1, elapsed / 1000);
   lastTime = time;
 
-  updateSquares(gridParams.value.squares, deltaTime);
+  updateSquares(gridParams.value.squares, deltaTime, changedCells);
   drawGrid(
     context.value,
     canvasRef.value.width,
@@ -137,7 +175,10 @@ function animate(time: number) {
     gridParams.value.rows,
     gridParams.value.squares,
     gridParams.value.dpr,
+    changedCells,
+    needsFullDraw,
   );
+  needsFullDraw = false;
 }
 
 function startLoop() {
@@ -151,6 +192,16 @@ function stopLoop() {
     cancelAnimationFrame(animationFrameId);
     animationFrameId = null;
   }
+}
+
+let scrollIdleTimer = 0;
+function handleScroll() {
+  stopLoop();
+  if (scrollIdleTimer) window.clearTimeout(scrollIdleTimer);
+  scrollIdleTimer = window.setTimeout(() => {
+    scrollIdleTimer = 0;
+    startLoop();
+  }, 220);
 }
 
 function handleVisibilityChange() {
@@ -181,12 +232,16 @@ onMounted(() => {
   resizeObserver.observe(containerRef.value);
   intersectionObserver.observe(canvasRef.value);
   document.addEventListener("visibilitychange", handleVisibilityChange);
+  // 捕获阶段监听，任意滚动容器（主画布 / 页面）都能唤醒暂停的底纹
+  window.addEventListener("scroll", handleScroll, { capture: true, passive: true });
   isTabVisible = document.visibilityState === "visible";
 });
 
 onBeforeUnmount(() => {
   stopLoop();
+  if (scrollIdleTimer) window.clearTimeout(scrollIdleTimer);
   document.removeEventListener("visibilitychange", handleVisibilityChange);
+  window.removeEventListener("scroll", handleScroll, { capture: true });
   resizeObserver?.disconnect();
   intersectionObserver?.disconnect();
 });

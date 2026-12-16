@@ -11,10 +11,14 @@ import cv2
 import httpx
 import numpy as np
 
-from app.pipelines.ocr_adapter import OcrBlock, select_vlm_candidates
+from app.pipelines.ocr_adapter import (
+    VLM_MAX_PER_PAGE,
+    VLM_MAX_PER_TASK,
+    OcrBlock,
+    select_vlm_candidates,
+)
 
 logger = logging.getLogger(__name__)
-VLM_MAX_PER_TASK = 5
 
 VLM_TRANSCRIBE_PROMPT = (
     "你是试卷局部文字与公式转录助手。请忠实转录图中出现的印刷体和手写体文字，"
@@ -77,9 +81,16 @@ def build_candidates(
     image: np.ndarray,
     blocks: list[OcrBlock],
     formula_enhance: bool = False,
+    per_page_limit: int = VLM_MAX_PER_PAGE,
+    per_task_limit: int = VLM_MAX_PER_TASK,
 ) -> list[VlmCandidate]:
-    """按置信度（及可选公式增强）筛选并裁剪区域，硬上限 5 块。"""
-    selected = select_vlm_candidates(blocks, formula_enhance=formula_enhance)
+    """按置信度（及可选公式增强）筛选并裁剪区域，默认每页 3 块 / 整卷 5 块，可按配置放宽。"""
+    selected = select_vlm_candidates(
+        blocks,
+        per_page_limit=max(1, int(per_page_limit)),
+        per_task_limit=max(1, int(per_task_limit)),
+        formula_enhance=formula_enhance,
+    )
     height, width = image.shape[:2]
     candidates: list[VlmCandidate] = []
     for block in selected:
@@ -91,7 +102,7 @@ def build_candidates(
         if right <= left or bottom <= top:
             continue
         candidates.append(VlmCandidate(block=block, crop=image[top:bottom, left:right].copy()))
-    return candidates[:VLM_MAX_PER_TASK]
+    return candidates[: max(1, int(per_task_limit))]
 
 
 async def refine_with_vlm(
@@ -100,10 +111,12 @@ async def refine_with_vlm(
     concurrency: int = 5,
     timeout: float = 6.0,
     distance_threshold: float = 0.5,
+    max_candidates: int = VLM_MAX_PER_TASK,
 ) -> list[VlmRefinement]:
     """并发复核低置信区域。冲突时保留原 OCR 文本并标记 needs_review。"""
-    if len(candidates) > VLM_MAX_PER_TASK:
-        raise ValueError(f"VLM candidates exceed hard limit {VLM_MAX_PER_TASK}")
+    limit = max(1, int(max_candidates))
+    if len(candidates) > limit:
+        raise ValueError(f"VLM candidates exceed hard limit {limit}")
 
     semaphore = asyncio.Semaphore(max(1, concurrency))
 
@@ -152,29 +165,41 @@ class OpenAIVisionVlmClient:
         model: str = "qwen3.5-ocr",
         timeout: float = 15.0,
         max_crops: int = VLM_MAX_PER_TASK,
+        max_crops_per_page: int = VLM_MAX_PER_PAGE,
         formula_enhance: bool = False,
+        concurrency: int = 5,
+        max_tokens: int = 600,
         transport: httpx.AsyncBaseTransport | None = None,
     ) -> None:
         self.base_url = (base_url or "https://dashscope.aliyuncs.com/compatible-mode/v1").rstrip("/")
         self.api_key = api_key.strip()
         self.model = model or "qwen3.5-ocr"
         self.timeout = timeout
-        self.max_crops = max(1, min(VLM_MAX_PER_TASK, max_crops))
+        # 上限完全由调用方配置决定（来自 Settings），不再被硬编码的 5 块锁死
+        self.max_crops = max(1, int(max_crops))
+        self.max_crops_per_page = max(1, int(max_crops_per_page))
         self.formula_enhance = bool(formula_enhance)
+        self.concurrency = max(1, int(concurrency))
+        # 整题精读时裁切区域可能较长，300 token 容易截断；默认提高到 600 并可配置
+        self.max_tokens = max(64, int(max_tokens))
         self._transport = transport
 
     @property
     def enabled(self) -> bool:
         return bool(self.api_key)
 
-    async def transcribe_crop(self, crop: np.ndarray) -> str | None:
-        if not self.enabled:
-            return None
+    def _new_http_client(self) -> httpx.AsyncClient:
+        client_kwargs: dict[str, Any] = {"timeout": self.timeout, "trust_env": False}
+        if self._transport is not None:
+            client_kwargs["transport"] = self._transport
+        return httpx.AsyncClient(**client_kwargs)
+
+    def _build_payload(self, crop: np.ndarray) -> dict[str, Any]:
         data_url = encode_crop_data_url(crop)
         payload: dict[str, Any] = {
             "model": self.model,
             "temperature": 0.0,
-            "max_tokens": 300,
+            "max_tokens": self.max_tokens,
             "messages": [
                 {
                     "role": "user",
@@ -187,14 +212,10 @@ class OpenAIVisionVlmClient:
         }
         if self.model.startswith("qwen3"):
             payload["enable_thinking"] = False
-        headers = {"Authorization": f"Bearer {self.api_key}"}
-        client_kwargs: dict[str, Any] = {"timeout": self.timeout, "trust_env": False}
-        if self._transport is not None:
-            client_kwargs["transport"] = self._transport
-        async with httpx.AsyncClient(**client_kwargs) as client:
-            resp = await client.post(f"{self.base_url}/chat/completions", json=payload, headers=headers)
-            resp.raise_for_status()
-            data = resp.json()
+        return payload
+
+    @staticmethod
+    def _extract_text(data: dict[str, Any]) -> str | None:
         choices = data.get("choices") or []
         if not choices:
             return None
@@ -210,6 +231,49 @@ class OpenAIVisionVlmClient:
         text = text.replace(r"\[", "$$").replace(r"\]", "$$")
         return text
 
+    async def _transcribe_with(self, client: httpx.AsyncClient, crop: np.ndarray) -> str | None:
+        if not self.enabled:
+            return None
+        headers = {"Authorization": f"Bearer {self.api_key}"}
+        resp = await client.post(
+            f"{self.base_url}/chat/completions", json=self._build_payload(crop), headers=headers
+        )
+        resp.raise_for_status()
+        return self._extract_text(resp.json())
+
+    async def transcribe_crop(self, crop: np.ndarray) -> str | None:
+        if not self.enabled:
+            return None
+        async with self._new_http_client() as http_client:
+            return await self._transcribe_with(http_client, crop)
+
+    def transcribe_crops(self, crops: list[np.ndarray], concurrency: int = 3) -> list[str | None]:
+        """整批裁剪共用同一个 HTTP 连接池（复用 TCP/TLS），避免逐块新建客户端。"""
+        if not self.enabled or not crops:
+            return [None] * len(crops)
+
+        async def run() -> list[str | None]:
+            async with self._new_http_client() as http_client:
+                return await _transcribe_many(
+                    lambda crop: self._transcribe_with(http_client, crop),
+                    crops,
+                    self.timeout,
+                    concurrency,
+                )
+
+        return _run_coroutine(run())
+
+    async def refine_batch(self, candidates: list[VlmCandidate]) -> list[VlmRefinement]:
+        """同一批复核共享一个 HTTP 连接池。"""
+        async with self._new_http_client() as http_client:
+            return await refine_with_vlm(
+                candidates,
+                lambda crop: self._transcribe_with(http_client, crop),
+                concurrency=self.concurrency,
+                timeout=self.timeout,
+                max_candidates=self.max_crops,
+            )
+
     def refine_blocks_sync(
         self,
         image: np.ndarray,
@@ -219,22 +283,18 @@ class OpenAIVisionVlmClient:
         if not self.enabled or not blocks:
             return list(blocks), {"enabled": self.enabled, "checked": 0, "adopted": 0, "review_flagged": 0}
 
-        candidates = build_candidates(image, blocks, formula_enhance=self.formula_enhance)[: self.max_crops]
+        candidates = build_candidates(
+            image,
+            blocks,
+            formula_enhance=self.formula_enhance,
+            per_page_limit=self.max_crops_per_page,
+            per_task_limit=self.max_crops,
+        )[: self.max_crops]
         if not candidates:
             return list(blocks), {"enabled": True, "checked": 0, "adopted": 0, "review_flagged": 0}
 
         try:
-            refinements = asyncio.run(
-                refine_with_vlm(candidates, self.transcribe_crop, timeout=self.timeout)
-            )
-        except RuntimeError:
-            loop = asyncio.new_event_loop()
-            try:
-                refinements = loop.run_until_complete(
-                    refine_with_vlm(candidates, self.transcribe_crop, timeout=self.timeout)
-                )
-            finally:
-                loop.close()
+            refinements = _run_coroutine(self.refine_batch(candidates))
         except Exception as exc:
             logger.warning("VLM 复核异常，保留原始 OCR 文本: %s", exc)
             return list(blocks), {"enabled": True, "checked": len(candidates), "adopted": 0, "review_flagged": len(candidates)}
@@ -255,7 +315,8 @@ class OpenAIVisionVlmClient:
                             bbox=blk.bbox,
                             confidence=blk.confidence,
                             page_no=blk.page_no,
-                            latex=blk.latex,
+                            # VLM 结果已自带 $...$ 定界符，清掉旧 latex 防止上游优先用回过期公式
+                            latex=None,
                             vlm_candidate=ref.vlm_text,
                             ocr_raw_text=blk.text,
                             needs_review=True,
@@ -270,7 +331,7 @@ class OpenAIVisionVlmClient:
                             bbox=blk.bbox,
                             confidence=max(blk.confidence, 0.85),
                             page_no=blk.page_no,
-                            latex=blk.latex,
+                            latex=None,
                         )
                     )
             else:
@@ -337,8 +398,12 @@ def precise_read_questions(
     image: "np.ndarray",
     boxes: list[tuple[int, int, int, int]],
     concurrency: int = 3,
+    max_questions: int = 0,
 ) -> list[str | None]:
-    """精档：对每道题的裁切区域整块调用视觉模型转录（不受兜底 5 块上限约束）。"""
+    """精档：对每道题的裁切区域整块调用视觉模型转录（不受兜底 5 块上限约束）。
+
+    ``max_questions`` > 0 时只精读前 N 题，超出部分返回 None（保留原 OCR 文本），用于控制整卷外呼预算。
+    """
     if not client.enabled or not boxes:
         return [None] * len(boxes)
     height, width = image.shape[:2]
@@ -350,8 +415,24 @@ def precise_read_questions(
             crops.append(np.zeros((0, 0, 3), dtype=image.dtype))
         else:
             crops.append(image[top:bottom, left:right])
-    valid = [crop for crop in crops if crop.size]
-    if not valid:
-        return [None] * len(boxes)
-    results = _run_coroutine(_transcribe_many(client.transcribe_crop, crops, client.timeout, concurrency))
-    return [text if text and text.strip() else None for text in results]
+
+    limit = int(max_questions or 0)
+    results: list[str | None] = [None] * len(boxes)
+    if limit > 0:
+        target_indices = list(range(min(limit, len(boxes))))
+    else:
+        target_indices = list(range(len(boxes)))
+    target_crops = [crops[i] for i in target_indices]
+    valid_indices = [i for i, crop in zip(target_indices, target_crops) if crop.size]
+    if not valid_indices:
+        return results
+
+    if hasattr(client, "transcribe_crops"):
+        texts = client.transcribe_crops([crops[i] for i in valid_indices], concurrency=concurrency)
+    else:  # 兼容只实现 transcribe_crop 的测试替身
+        texts = _run_coroutine(
+            _transcribe_many(client.transcribe_crop, [crops[i] for i in valid_indices], client.timeout, concurrency)
+        )
+    for index, text in zip(valid_indices, texts):
+        results[index] = text if text and text.strip() else None
+    return results

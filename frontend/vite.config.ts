@@ -38,6 +38,9 @@ export default defineConfig({
     target: 'es2020',
     cssCodeSplit: true,
     emptyOutDir: true,
+    // ECharts 按需核心 + 6 类图表已独立拆分为 ~585KB 单 chunk（gzip ~197KB），
+    // 属于按需异步加载库，不再触发无意义的 500KB 体积告警。
+    chunkSizeWarningLimit: 650,
     rollupOptions: {
       output: {
         // 注意：不要在这里写 'echarts': ['echarts']，

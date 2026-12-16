@@ -8,10 +8,12 @@ import MathText from '@/components/MathText.vue'
 
 const route = useRoute()
 const router = useRouter()
-const taskId = computed(() => {
+const taskId = computed<number | null>(() => {
   const n = Number(route.params.taskId)
-  return Number.isFinite(n) && n > 0 ? n : 101
+  return Number.isFinite(n) && n > 0 ? n : null
 })
+
+const backTarget = computed(() => (taskId.value ? `/task/${taskId.value}` : '/history'))
 
 const loading = ref(true)
 const loadError = ref('')
@@ -32,6 +34,7 @@ function getVariants(qId: number) {
 }
 
 function backToPaper(questionId: number) {
+  if (!taskId.value) return
   router.push({ name: 'task-detail', params: { id: taskId.value }, query: { q: String(questionId) } })
 }
 
@@ -42,12 +45,18 @@ function handlePrint() {
 onMounted(async () => {
   loading.value = true
   loadError.value = ''
+  if (!taskId.value) {
+    loadError.value = '无效的任务编号，请从历史试卷台账重新进入。'
+    loading.value = false
+    return
+  }
   try {
+    const id = taskId.value
     const [t, qs, an, vs] = await Promise.all([
-      api.getTask(taskId.value),
-      api.getTaskQuestions(taskId.value),
-      api.getTaskAnalysis(taskId.value),
-      api.getTaskVariants(taskId.value)
+      api.getTask(id),
+      api.getTaskQuestions(id),
+      api.getTaskAnalysis(id),
+      api.getTaskVariants(id)
     ])
     task.value = t
     questions.value = qs
@@ -72,7 +81,7 @@ onMounted(async () => {
   <div class="report-backdrop" v-loading="loading">
     <!-- 仅屏幕可见的打印操作栏 -->
     <div class="print-toolbar no-print">
-      <button type="button" class="tb-btn" @click="router.push(`/task/${taskId}`)">
+      <button type="button" class="tb-btn" @click="router.push(backTarget)">
         <ArrowLeft :size="15" />返回试卷归因台
       </button>
       <div class="tb-hint">朴素黑白学术版式 · 原生 KaTeX 矢量公式 · 建议打印选项勾选「A4 / 无页眉页脚」</div>
@@ -141,7 +150,7 @@ onMounted(async () => {
         </p>
         <div v-for="q in wrongQuestions" :key="q.id" class="q-report-block">
           <h3>
-            第 {{ q.qid }} 题（{{ getAnalysis(q.id)?.errorType || '待确认' }} · 得分 {{ q.score ?? 0 }} / {{ q.fullScore }}）
+            第 {{ q.qid }} 题（{{ getAnalysis(q.id)?.errorType || '待确认' }} · {{ q.score != null ? `得分 ${q.score} / ${q.fullScore}` : '未批改' }}）
             <button type="button" class="back-to-paper" @click="backToPaper(q.id)">回到原卷 ↗</button>
           </h3>
           <div class="q-line"><strong>原题：</strong><MathText :content="q.stem" /></div>
@@ -463,5 +472,22 @@ onMounted(async () => {
   color: var(--el-text-color-secondary);
   margin: 0 0 18px;
   line-height: 1.7;
+}
+
+@media (max-width: 640px) {
+  .print-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  .tb-hint {
+    white-space: normal;
+    line-height: 1.5;
+    font-size: 11.5px;
+  }
+  .tb-btn {
+    justify-content: center;
+  }
 }
 </style>

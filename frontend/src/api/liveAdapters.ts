@@ -393,7 +393,7 @@ export function adaptLiveMasteryOverview(raw: AnyRec): MasteryOverview {
       ? Number(raw.overallMastery)
       : weakTop.length
         ? weakTop.reduce((s, w) => s + Number(w.mastery ?? 0.6), 0) / weakTop.length
-        : 0.65
+        : 0
 
   // 优先按真实 chapter 聚合展示（若无 chapter 字段则退化为知识点短名）
   const chapterBucket = new Map<string, { sum: number; cnt: number }>()
@@ -410,12 +410,13 @@ export function adaptLiveMasteryOverview(raw: AnyRec): MasteryOverview {
     analyzedTasks:
       raw.analyzedTasks != null
         ? Number(raw.analyzedTasks)
-        : Math.max(1, dist.reduce((s, d) => s + Number(d.count ?? 0), 0)),
+        : dist.reduce((s, d) => s + Number(d.count ?? 0), 0),
     totalQuestions:
       raw.totalQuestions != null
         ? Number(raw.totalQuestions)
         : Math.max(weakTop.length, errs.reduce((s, e) => s + Number(e.cnt ?? e.count ?? 0), 0)),
-    reviewedRate: raw.reviewedRate != null ? Number(raw.reviewedRate) : 0.85,
+    // 后端未返回时按 0 处理：空账号必须显示空，不能兜底成 85% 冒充已有学情
+    reviewedRate: raw.reviewedRate != null ? Number(raw.reviewedRate) : 0,
     // 后端未返回时按 0 处理，不再拿薄弱点数量冒充待复习数（会与复习页条数矛盾）
     dueReviewCount: raw.dueReviewCount != null ? Number(raw.dueReviewCount) : 0,
     chapterDistribution: Array.from(chapterBucket.entries())

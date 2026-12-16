@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import base64
+import json
 import logging
 import re
 from dataclasses import dataclass
@@ -26,6 +27,17 @@ VLM_TRANSCRIBE_PROMPT = (
     "严禁解题、严禁补充图中不存在的内容，只直接输出转录后的纯文本。"
 )
 
+# 单题精读：同一块裁切里既有印刷题干也有手写作答，必须分开返回，否则作答会被并进题干、
+# 下游「作答召回」永远上不去（评测集 answered 上仅 0.68）。
+VLM_QUESTION_PROMPT = (
+    "你是试卷单题区域的转录助手。图中可能同时包含印刷体题干与手写作答。"
+    '请严格只输出一个 JSON 对象：{"stem": "...", "answer": "..."}。'
+    "stem 只放印刷体题干（含题号），answer 只放学生手写的作答内容（含解答过程）。"
+    "若该题没有手写作答，answer 输出空字符串。"
+    "所有数学/物理/化学公式统一使用标准 LaTeX 行内格式（$...$）。"
+    "严禁解题、严禁补充图中不存在的内容，不要输出 JSON 以外的任何文字。"
+)
+
 
 @dataclass(frozen=True)
 class VlmCandidate:
@@ -46,6 +58,31 @@ class VlmRefinement:
 _LATEX_FORMULA_RE = re.compile(
     r"(\$[^$\n]+\$|\\(?:frac|sqrt|int|sum|prod|lim|alpha|beta|gamma|theta|lambda|pi|le|ge|ne|approx|times|cdot|Rightarrow|rightarrow)\b|[A-Za-z0-9)\]]\^\{?[A-Za-z0-9+-]+\}?|[A-Za-z]\s*_\s*\{?[A-Za-z0-9]+\}?)"
 )
+
+
+def parse_question_parts(content: str | None) -> dict[str, str]:
+    """解析单题精读的 JSON 输出；模型偶尔不按 JSON 返回时，整体当题干、作答留空。"""
+    if not content:
+        return {}
+    raw = content.strip()
+    if raw.startswith("```"):
+        raw = raw.strip("`").strip()
+        if raw.lower().startswith("json"):
+            raw = raw[4:].strip()
+    start, end = raw.find("{"), raw.rfind("}")
+    if start >= 0 and end > start:
+        try:
+            data = json.loads(raw[start : end + 1])
+        except Exception:  # noqa: BLE001 - 模型偶发非法 JSON 时退回纯文本
+            data = None
+        if isinstance(data, dict):
+            stem = str(data.get("stem") or "").strip()
+            answer = str(data.get("answer") or "").strip()
+            return {
+                "stem": OpenAIVisionVlmClient._normalize_latex(stem) if stem else "",
+                "answer": OpenAIVisionVlmClient._normalize_latex(answer) if answer else "",
+            }
+    return {"stem": OpenAIVisionVlmClient._normalize_latex(raw), "answer": ""}
 
 
 def has_latex_formula(text: str | None) -> bool:
@@ -194,7 +231,7 @@ class OpenAIVisionVlmClient:
             client_kwargs["transport"] = self._transport
         return httpx.AsyncClient(**client_kwargs)
 
-    def _build_payload(self, crop: np.ndarray) -> dict[str, Any]:
+    def _build_payload(self, crop: np.ndarray, prompt: str = VLM_TRANSCRIBE_PROMPT) -> dict[str, Any]:
         data_url = encode_crop_data_url(crop)
         payload: dict[str, Any] = {
             "model": self.model,
@@ -204,7 +241,7 @@ class OpenAIVisionVlmClient:
                 {
                     "role": "user",
                     "content": [
-                        {"type": "text", "text": VLM_TRANSCRIBE_PROMPT},
+                        {"type": "text", "text": prompt},
                         {"type": "image_url", "image_url": {"url": data_url}},
                     ],
                 }
@@ -215,7 +252,7 @@ class OpenAIVisionVlmClient:
         return payload
 
     @staticmethod
-    def _extract_text(data: dict[str, Any]) -> str | None:
+    def _extract_content(data: dict[str, Any]) -> str | None:
         choices = data.get("choices") or []
         if not choices:
             return None
@@ -224,22 +261,46 @@ class OpenAIVisionVlmClient:
             parts = [str(p.get("text", "")) for p in content if isinstance(p, dict)]
             content = "".join(parts)
         text = str(content).strip()
-        if not text:
-            return None
+        return text or None
+
+    @staticmethod
+    def _normalize_latex(text: str) -> str:
         # 统一把模型常返回的 \(...\) / \[...\] 转为通用 $...$ / $$...$$（兼容 KaTeX 与 Obsidian Markdown）
         text = text.replace(r"\(", "$").replace(r"\)", "$")
-        text = text.replace(r"\[", "$$").replace(r"\]", "$$")
-        return text
+        return text.replace(r"\[", "$$").replace(r"\]", "$$")
 
-    async def _transcribe_with(self, client: httpx.AsyncClient, crop: np.ndarray) -> str | None:
+    @classmethod
+    def _extract_text(cls, data: dict[str, Any]) -> str | None:
+        text = cls._extract_content(data)
+        return cls._normalize_latex(text) if text else None
+
+    async def _transcribe_with(
+        self,
+        client: httpx.AsyncClient,
+        crop: np.ndarray,
+        prompt: str = VLM_TRANSCRIBE_PROMPT,
+    ) -> str | None:
         if not self.enabled:
             return None
         headers = {"Authorization": f"Bearer {self.api_key}"}
         resp = await client.post(
-            f"{self.base_url}/chat/completions", json=self._build_payload(crop), headers=headers
+            f"{self.base_url}/chat/completions", json=self._build_payload(crop, prompt), headers=headers
         )
         resp.raise_for_status()
         return self._extract_text(resp.json())
+
+    async def _read_question_with(self, client: httpx.AsyncClient, crop: np.ndarray) -> dict[str, str]:
+        """单题精读：一次外呼同时拿回题干与手写作答，避免作答被并进题干。"""
+        if not self.enabled:
+            return {}
+        headers = {"Authorization": f"Bearer {self.api_key}"}
+        resp = await client.post(
+            f"{self.base_url}/chat/completions",
+            json=self._build_payload(crop, VLM_QUESTION_PROMPT),
+            headers=headers,
+        )
+        resp.raise_for_status()
+        return parse_question_parts(self._extract_content(resp.json()))
 
     async def transcribe_crop(self, crop: np.ndarray) -> str | None:
         if not self.enabled:
@@ -260,6 +321,25 @@ class OpenAIVisionVlmClient:
                     self.timeout,
                     concurrency,
                 )
+
+        return _run_coroutine(run())
+
+    def transcribe_question_crops(
+        self, crops: list[np.ndarray], concurrency: int = 3
+    ) -> list[dict[str, str]]:
+        """单题精读批处理：每块返回 {stem, answer}，共用同一连接池。"""
+        if not self.enabled or not crops:
+            return [{} for _ in crops]
+
+        async def run() -> list[dict[str, str]]:
+            async with self._new_http_client() as http_client:
+                reads = await _transcribe_many(
+                    lambda crop: self._read_question_with(http_client, crop),
+                    crops,
+                    self.timeout,
+                    concurrency,
+                )
+                return [read or {} for read in reads]
 
         return _run_coroutine(run())
 
@@ -399,8 +479,8 @@ def precise_read_questions(
     boxes: list[tuple[int, int, int, int]],
     concurrency: int = 3,
     max_questions: int = 0,
-) -> list[str | None]:
-    """精档：对每道题的裁切区域整块调用视觉模型转录（不受兜底 5 块上限约束）。
+) -> list[dict[str, str] | None]:
+    """精档：对每道题的裁切区域整块调用视觉模型，一次同时取回题干与手写作答。
 
     ``max_questions`` > 0 时只精读前 N 题，超出部分返回 None（保留原 OCR 文本），用于控制整卷外呼预算。
     """
@@ -417,7 +497,7 @@ def precise_read_questions(
             crops.append(image[top:bottom, left:right])
 
     limit = int(max_questions or 0)
-    results: list[str | None] = [None] * len(boxes)
+    results: list[dict[str, str] | None] = [None] * len(boxes)
     if limit > 0:
         target_indices = list(range(min(limit, len(boxes))))
     else:
@@ -427,12 +507,16 @@ def precise_read_questions(
     if not valid_indices:
         return results
 
-    if hasattr(client, "transcribe_crops"):
-        texts = client.transcribe_crops([crops[i] for i in valid_indices], concurrency=concurrency)
-    else:  # 兼容只实现 transcribe_crop 的测试替身
+    if hasattr(client, "transcribe_question_crops"):
+        reads = client.transcribe_question_crops(
+            [crops[i] for i in valid_indices], concurrency=concurrency
+        )
+    else:  # 兼容只实现 transcribe_crops 的测试替身
         texts = _run_coroutine(
             _transcribe_many(client.transcribe_crop, [crops[i] for i in valid_indices], client.timeout, concurrency)
         )
-    for index, text in zip(valid_indices, texts):
-        results[index] = text if text and text.strip() else None
+        reads = [parse_question_parts(text) if text else {} for text in texts]
+    for index, read in zip(valid_indices, reads):
+        if read and (read.get("stem") or read.get("answer")):
+            results[index] = read
     return results

@@ -170,12 +170,16 @@ class OfflinePipeline:
                 ):
                     vlm_boxes = [tuple(int(v) for v in q["bbox"]) for q in normalized]
                     budget = max(0, int(getattr(settings, "precise_vlm_max_questions", 30)))
-                    texts = precise_read_questions(
+                    reads = precise_read_questions(
                         self.vlm, pre.masked, vlm_boxes, max_questions=budget
                     )
                     adopted = 0
                     attempted = len(vlm_boxes) if budget <= 0 else min(len(vlm_boxes), budget)
-                    for question, vlm_text in zip(normalized, texts):
+                    for question, read in zip(normalized, reads):
+                        if not read:
+                            continue
+                        vlm_text = (read.get("stem") or "").strip()
+                        vlm_answer = (read.get("answer") or "").strip()
                         if vlm_text and len(vlm_text) >= 8:
                             # 精读结果覆盖题干时保留原 OCR 文本与 VLM 候选，供人工仲裁
                             if not question.get("original_stem"):
@@ -184,6 +188,13 @@ class OfflinePipeline:
                             question["text"] = vlm_text
                             question["precise"] = True
                             adopted += 1
+                        if vlm_answer and len(vlm_answer) >= 2:
+                            # 手写作答：OCR 常常只识出零散字符，精读结果优先，原 OCR 作答留档供校对
+                            ocr_answer = (question.get("answer") or "").strip()
+                            if ocr_answer and not question.get("original_answer"):
+                                question["original_answer"] = ocr_answer
+                            question["answer"] = vlm_answer
+                            question["precise"] = True
                     page_precise = {"checked": attempted, "adopted": adopted}
                 boxes = [
                     QuestionBox(

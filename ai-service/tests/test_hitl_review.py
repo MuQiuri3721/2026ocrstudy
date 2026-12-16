@@ -200,7 +200,7 @@ def test_precise_read_questions_handles_empty_and_valid_crops():
         transport=httpx.MockTransport(handler),
     )
     out = precise_read_questions(client, image, [(10, 10, 180, 100), (0, 0, 2, 2)])
-    assert out[0] == "$x^2+1$"
+    assert out[0] == {"stem": "$x^2+1$", "answer": ""}
     assert out[1] is None
 
 
@@ -250,6 +250,25 @@ def test_precise_read_questions_respects_budget_and_reuses_client():
     boxes = [(10, 10, 180, 80), (10, 90, 180, 150)]
     out = precise_read_questions(client, image, boxes, max_questions=1)
 
-    assert out[0] == "题干文本"
+    assert out[0]["stem"] == "题干文本"
+    assert out[0]["answer"] == ""
     assert out[1] is None
     assert calls == 1
+
+
+def test_precise_read_questions_splits_printed_stem_and_handwritten_answer():
+    image = np.full((160, 240, 3), 255, dtype=np.uint8)
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        payload = '```json\n{"stem": "3. 求 f(x)=x^2-4x 的单调区间", "answer": "f\'(x)=2x-4，x<2 递减"}\n```'
+        return httpx.Response(200, json={"choices": [{"message": {"content": payload}}]})
+
+    client = OpenAIVisionVlmClient(
+        base_url="https://example.com/v1",
+        api_key="sk-test",
+        transport=httpx.MockTransport(handler),
+    )
+    out = precise_read_questions(client, image, [(10, 10, 220, 140)])
+
+    assert out[0]["stem"] == "3. 求 f(x)=x^2-4x 的单调区间"
+    assert out[0]["answer"] == "f'(x)=2x-4，x<2 递减"

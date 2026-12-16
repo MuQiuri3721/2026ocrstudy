@@ -126,6 +126,26 @@ class TestMarkDetect:
 
         assert results[0].mark == MARK_NONE
 
+    def test_skin_toned_and_dark_red_blobs_are_not_marks(self):
+        image = np.full((400, 500, 3), 255, dtype=np.uint8)
+
+        def bgr_of(hsv):
+            return tuple(int(v) for v in cv2.cvtColor(np.uint8([[hsv]]), cv2.COLOR_HSV2BGR)[0, 0])
+
+        # 肤色手指：色相在红色区间但饱和度只有 ~90
+        cv2.circle(image, (150, 150), 45, bgr_of((7, 90, 235)), 6)
+        # 暗色桌面：亮度只有 ~70
+        cv2.ellipse(image, (380, 300), (60, 40), 0, 0, 360, bgr_of((5, 180, 70)), -1)
+        boxes = [
+            QuestionBox("Q1", 90, 100, 210, 200),
+            QuestionBox("Q2", 300, 250, 460, 350),
+        ]
+
+        results = {item.qid: item.mark for item in detect_red_marks(image, boxes)}
+
+        assert results["Q1"] == MARK_NONE
+        assert results["Q2"] == MARK_NONE
+
     def test_preprocessed_thin_circle_is_half(self):
         image = np.full((1000, 800, 3), 255, dtype=np.uint8)
         cv2.line(image, (760, 128), (804, 172), (0, 0, 255), 6)

@@ -22,6 +22,10 @@ HEADER_RATIO = 0.08
 MAX_MARK_FILL_RATIO = 0.72
 MAX_MARK_WIDTH_RATIO = 0.16
 MIN_STAMP_AREA_RATIO = 0.015
+# 实拍照片里手指(肤色)、红色印章、暗色桌面的色相也在红色区间，只能靠饱和度/亮度区分：
+# 实测红笔 S≈220+，红章 S≈110–120，肤色 S≈70–100；桌面亮度 V<110。
+MIN_MARK_SATURATION = 150
+MIN_MARK_VALUE = 110
 
 
 @dataclass(frozen=True)
@@ -134,6 +138,7 @@ def detect_red_marks(
     # 全局收集红色构件，再按「纵向题带」归属到题目：
     # 老师批改常写在题目右缘或卷边，按题目文字框裁剪会漏掉，必须整页找痕迹再分配。
     page_area = float(image.shape[0] * image.shape[1])
+    hsv_image = cv2.cvtColor(image, cv2.COLOR_BGR2HSV)
     components: list[tuple[float, float, str, int]] = []
     contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     for contour in contours:
@@ -144,6 +149,13 @@ def detect_red_marks(
             continue
         if pixels > page_area * MAX_PAGE_MARK_RATIO:
             # 超过整页 2% 的红色块多为印章或高亮，跳过
+            continue
+        # 饱和度/亮度门槛：红笔是纯红高饱和，肤色手指、红章、暗桌面都「红得不纯」
+        selected = local > 0
+        local_hsv = hsv_image[y:y + h, x:x + w]
+        if float(local_hsv[..., 1][selected].mean()) < MIN_MARK_SATURATION:
+            continue
+        if float(local_hsv[..., 2][selected].mean()) < MIN_MARK_VALUE:
             continue
         label = _classify(local, contour)
         if label == MARK_NONE:

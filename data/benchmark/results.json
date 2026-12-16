@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-13T19:14:28",
+  "generated_at": "2026-12-16T21:53:43",
   "mode": "fast",
   "pages": 10,
   "question_f1": 1.0,
   "question_precision": 1.0,
   "question_recall": 1.0,
   "layout_accuracy": 1.0,
-  "mark_accuracy": 0.9773,
+  "mark_accuracy": 1.0,
   "mark_pairs": [
-    43,
+    44,
     44
   ],
   "char_recall_avg": 0.9919,
   "answer_recall_avg": 0.0,
-  "latency_p50_s": 1.06,
-  "latency_p95_s": 1.73,
+  "latency_p50_s": 3.81,
+  "latency_p95_s": 6.13,
   "rows": [
     {
       "id": "P01",
@@ -46,8 +46,8 @@
       ],
       "char_recall": 0.992,
       "answer_recall": 0.0,
-      "latency_s": 1.65,
-      "image": "C:\\Users\\Cypress\\2026ocrstudy\\ocrstudy\\data\\samples\\papers\\P01_single_clear.png",
+      "latency_s": 5.85,
+      "image": "E:\\kaifa\\软件创新大赛\\zhiyue-qisi\\data\\samples\\papers\\P01_single_clear.png",
       "gt_boxes": [
         [
           0.07,
@@ -135,8 +135,8 @@
       ],
       "char_recall": 0.9888,
       "answer_recall": 0.0,
-      "latency_s": 1.15,
-      "image": "C:\\Users\\Cypress\\2026ocrstudy\\ocrstudy\\data\\samples\\papers\\P02_double_standard.png",
+      "latency_s": 4.88,
+      "image": "E:\\kaifa\\软件创新大赛\\zhiyue-qisi\\data\\samples\\papers\\P02_double_standard.png",
       "gt_boxes": [
         [
           0.06,
@@ -244,8 +244,8 @@
       ],
       "char_recall": 0.992,
       "answer_recall": 0.0,
-      "latency_s": 1.33,
-      "image": "C:\\Users\\Cypress\\2026ocrstudy\\ocrstudy\\data\\samples\\papers\\P03_perspective_tilt.png",
+      "latency_s": 5.21,
+      "image": "E:\\kaifa\\软件创新大赛\\zhiyue-qisi\\data\\samples\\papers\\P03_perspective_tilt.png",
       "gt_boxes": [
         [
           0.07,
@@ -329,8 +329,8 @@
       ],
       "char_recall": 0.992,
       "answer_recall": 0.0,
-      "latency_s": 0.52,
-      "image": "C:\\Users\\Cypress\\2026ocrstudy\\ocrstudy\\data\\samples\\papers\\P04_vignette_lighting.png",
+      "latency_s": 1.39,
+      "image": "E:\\kaifa\\软件创新大赛\\zhiyue-qisi\\data\\samples\\papers\\P04_vignette_lighting.png",
       "gt_boxes": [
         [
           0.07,
@@ -414,8 +414,8 @@
       ],
       "char_recall": 0.992,
       "answer_recall": 0.0,
-      "latency_s": 0.52,
-      "image": "C:\\Users\\Cypress\\2026ocrstudy\\ocrstudy\\data\\samples\\papers\\P05_header_seal_line.png",
+      "latency_s": 1.26,
+      "image": "E:\\kaifa\\软件创新大赛\\zhiyue-qisi\\data\\samples\\papers\\P05_header_seal_line.png",
       "gt_boxes": [
         [
           0.07,
@@ -482,14 +482,14 @@
       "layout_pred": "single_column",
       "layout_ok": true,
       "marks": [
-        3,
+        4,
         4
       ],
       "marks_pred": [
         "none",
         "none",
         "none",
-        "wrong"
+        "none"
       ],
       "marks_gt": [
         "none",
@@ -499,8 +499,8 @@
       ],
       "char_recall": 0.992,
       "answer_recall": 0.0,
-      "latency_s": 0.97,
-      "image": "C:\\Users\\Cypress\\2026ocrstudy\\ocrstudy\\data\\samples\\papers\\P06_red_stamp.png",
+      "latency_s": 3.47,
+      "image": "E:\\kaifa\\软件创新大赛\\zhiyue-qisi\\data\\samples\\papers\\P06_red_stamp.png",
       "gt_boxes": [
         [
           0.07,
@@ -584,8 +584,8 @@
       ],
       "char_recall": 0.992,
       "answer_recall": 0.0,
-      "latency_s": 0.74,
-      "image": "C:\\Users\\Cypress\\2026ocrstudy\\ocrstudy\\data\\samples\\papers\\P07_bw_scan.png",
+      "latency_s": 2.41,
+      "image": "E:\\kaifa\\软件创新大赛\\zhiyue-qisi\\data\\samples\\papers\\P07_bw_scan.png",
       "gt_boxes": [
         [
           0.07,
@@ -669,8 +669,8 @@
       ],
       "char_recall": 0.992,
       "answer_recall": 0.0,
-      "latency_s": 0.74,
-      "image": "C:\\Users\\Cypress\\2026ocrstudy\\ocrstudy\\data\\samples\\papers\\P08_red_marks_mix.png",
+      "latency_s": 2.09,
+      "image": "E:\\kaifa\\软件创新大赛\\zhiyue-qisi\\data\\samples\\papers\\P08_red_marks_mix.png",
       "gt_boxes": [
         [
           0.07,
@@ -754,8 +754,8 @@
       ],
       "char_recall": 0.992,
       "answer_recall": 0.0,
-      "latency_s": 1.49,
-      "image": "C:\\Users\\Cypress\\2026ocrstudy\\ocrstudy\\data\\samples\\papers\\P09_multipage.pdf",
+      "latency_s": 4.49,
+      "image": "E:\\kaifa\\软件创新大赛\\zhiyue-qisi\\data\\samples\\papers\\P09_multipage.pdf",
       "gt_boxes": [
         [
           0.07,
@@ -843,8 +843,8 @@
       ],
       "char_recall": 0.9944,
       "answer_recall": 0.0,
-      "latency_s": 1.25,
-      "image": "C:\\Users\\Cypress\\2026ocrstudy\\ocrstudy\\data\\samples\\papers\\P10_stress_combo.png",
+      "latency_s": 4.15,
+      "image": "E:\\kaifa\\软件创新大赛\\zhiyue-qisi\\data\\samples\\papers\\P10_stress_combo.png",
       "gt_boxes": [
         [
           0.06,

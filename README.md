@@ -259,7 +259,8 @@ docker compose -f docker-compose.lite.yml config --quiet
 ### 2026-12 交付增强（Wave 8）
 
 - **短信双因子注册**：手机号 + 短信验证码是必填通道，邮箱可选；发送短信前强制校验图形码，60 秒冷却 + 每日 5 条上限；短信发送支持 `log` / `aliyun`（RPC 签名直连）/ `webhook` 三种实现，测试覆盖注册全流程与频率限制。
-- **快 / 精双档解析**：`POST /api/tasks` 支持 `parseMode=fast|precise`；精档优先 MinerU（版面分析 + 公式转 LaTeX + 表格结构化 + 阅读顺序），MinerU 不可用或失败时自动回退「OCR 引擎链 + VLM 逐题精读」，任一步失败不拖垮整单，详见 [docs/PRECISE_PARSE_MINERU.md](docs/PRECISE_PARSE_MINERU.md)。
+- **快 / 精双档解析（默认精档）**：`POST /api/tasks` 支持 `parseMode=fast|precise`，**缺省即 precise**，显式传 `fast` 才降档。快档＝OpenCV 预处理 + OCR + 启发式切题（约 3s/页，印刷体空白卷适用）；精档＝OCR + 逐题 VLM 精读，一次外呼同时返回「印刷题干 + 手写作答」（约 10s/页，预算 30 题/卷）。MinerU 可选但默认关闭，任一步失败不拖垮整单，详见 [docs/PRECISE_PARSE_MINERU.md](docs/PRECISE_PARSE_MINERU.md) 与 [docs/DELIVERY_HANDOFF.md](docs/DELIVERY_HANDOFF.md)。
+- **手写友好**：精档把手写作答单独还原（answered 评测集召回 0.84，快档 0.68）；红笔检测增加饱和度/亮度门槛，肤色手指、红色印章、暗色桌面不再被误判成批改痕迹；服务启动自动预热 OCR，手机实拍单页约 22s。
 - **可校准预测与 What-if 沙盘**：`GET /api/mastery/prediction` 返回每个知识点的下次答对概率、把握度区间与回测校准误差 ECE；`GET /api/mastery/what-if/{code}` 按先修缺口与传导系数折算补齐后的提升空间，并逐项列出贡献。
 - **移动端工作台适配**：窄屏下侧栏折叠、任务详情与上传流程重排，保留真实登录与离线演示两种入口。
 - **4 个大学工科知识包**：模拟电子技术、数字电子技术、大学物理、程序设计基础（C 语言），合计 173 知识点 / 1,112 张卡片 / 197 条先修边，索引已按 bge 512 维重建并通过检索冒烟。

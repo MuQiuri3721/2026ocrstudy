@@ -326,4 +326,4 @@ CREATE INDEX IF NOT EXISTS idx_chat_thread_user_updated ON chat_thread (user_id,
 -- 幂等键：题目、归因、题目-知识点
 CREATE UNIQUE INDEX IF NOT EXISTS uk_question_task_qid ON question (task_id, qid);
 CREATE UNIQUE INDEX IF NOT EXISTS uk_analysis_question ON question_analysis (question_id);
-CREATE UNIQUE INDEX IF NOT EXISTS uk_question_kp ON question_kp (user_id, question_id, kp_code);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_question_kp_user ON question_kp (user_id, question_id, kp_code);

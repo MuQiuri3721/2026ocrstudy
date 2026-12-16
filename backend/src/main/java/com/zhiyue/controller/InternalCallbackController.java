@@ -56,7 +56,7 @@ public class InternalCallbackController {
             String stage = node.path("stage").asText(status);
             int progress = node.path("progress").asInt(0);
             int payloadRetry = node.path("retryCount").asInt(0);
-            String errorMsg = node.hasNonNull("errorMsg") ? node.get("errorMsg").asText() : null;
+            String errorMsg = node.hasNonNull("errorMsg") ? truncate(node.get("errorMsg").asText(), 480) : null;
 
             if (taskNo.isBlank()) {
                 return ResponseEntity.badRequest().body(Map.of("ok", false, "reason", "taskNo required"));
@@ -124,7 +124,7 @@ public class InternalCallbackController {
                 jdbcTemplate.update("""
                         INSERT INTO task_dead_letter (task_id, trace_id, stage, error_stack, retry_count)
                         VALUES (?, ?, ?, ?, ?)
-                        """, current.get("id"), effectiveTrace, stage, errorMsg, payloadRetry);
+                        """, current.get("id"), effectiveTrace, stage, truncate(errorMsg, 1900), payloadRetry);
             }
 
             log.info("callback applied: task={} status={} retry={} rows={} persisted={}",
@@ -142,7 +142,15 @@ public class InternalCallbackController {
             Map<String, Object> err = new LinkedHashMap<>();
             err.put("ok", false);
             err.put("reason", ex.getMessage() != null ? ex.getMessage() : ex.getClass().getSimpleName());
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(err);
+            // 内部错误必须用 5xx：Python 侧只在 >=500 时重试，400 会被当成「拒绝」直接丢弃结果
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(err);
         }
+    }
+
+    private static String truncate(String value, int max) {
+        if (value == null || value.length() <= max) {
+            return value;
+        }
+        return value.substring(0, max);
     }
 }

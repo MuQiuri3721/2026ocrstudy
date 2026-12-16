@@ -52,10 +52,12 @@ def _run_inline(payload: dict, trace_id: str) -> None:
         )
     except Exception as exc:
         logger.exception("inline pipeline failed: %s", task_no)
-        _INLINE_STATUS[task_no] = {"taskNo": task_no, "status": "FAILED", "stage": "FAILED", "progress": 0}
+        reason = str(exc)[:480]
+        _INLINE_STATUS[task_no] = {"taskNo": task_no, "status": "FAILED", "stage": "FAILED",
+                                   "progress": 0, "errorMsg": reason}
         post_callback(
             {"taskNo": task_no, "status": "FAILED", "stage": "FAILED", "progress": 0,
-             "retryCount": payload.get("retryCount", 0), "errorMsg": str(exc)},
+             "retryCount": payload.get("retryCount", 0), "errorMsg": reason},
             trace_id=trace_id,
         )
 

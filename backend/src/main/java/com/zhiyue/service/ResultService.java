@@ -128,7 +128,7 @@ public class ResultService {
     private Map<String, Integer> wrongCountByKp(Long taskId) {
         List<Question> wrongQuestions = questionMapper.selectList(new LambdaQueryWrapper<Question>()
                 .eq(Question::getTaskId, taskId)
-                .eq(Question::getMarkType, "wrong"));
+                .in(Question::getMarkType, "wrong", "half"));
         if (wrongQuestions.isEmpty()) {
             return Map.of();
         }

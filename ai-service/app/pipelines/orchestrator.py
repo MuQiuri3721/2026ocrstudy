@@ -28,7 +28,6 @@ from app.pipelines.ocr_adapter import (
     OcrBlock,
     PaperParserAdapter,
     build_configured_adapter,
-    get_adapter,
     is_formula_only,
 )
 from app.pipelines.pdf_loader import load_pdf

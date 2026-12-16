@@ -2,7 +2,6 @@ package com.zhiyue.service;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.zhiyue.common.BizException;
-import com.zhiyue.common.UserContext;
 import com.zhiyue.dto.KpPrediction;
 import com.zhiyue.dto.WhatIfResult;
 import com.zhiyue.entity.KnowledgePoint;

@@ -463,25 +463,6 @@ public class TaskService {
         return task;
     }
 
-    private void transition(ParseTask task, String to, String stage, int progress, boolean clearError) {
-        TaskStatusMachine.assertTransit(task.getStatus(), to);
-        LambdaUpdateWrapper<ParseTask> update = new LambdaUpdateWrapper<ParseTask>()
-                .eq(ParseTask::getId, task.getId())
-                .set(ParseTask::getStatus, to)
-                .set(ParseTask::getStage, stage)
-                .set(ParseTask::getProgress, progress);
-        if (clearError) {
-            update.set(ParseTask::getErrorMsg, null).set(ParseTask::getFinishedAt, null);
-        }
-        if (TaskStatusMachine.SUCCEEDED.equals(to) || TaskStatusMachine.FAILED.equals(to)) {
-            update.set(ParseTask::getFinishedAt, LocalDateTime.now());
-        }
-        taskMapper.update(null, update);
-        task.setStatus(to);
-        task.setStage(stage);
-        task.setProgress(progress);
-    }
-
     private void applyStatus(ParseTask task, String to, String stage, int progress,
                              int retryCount, boolean clearError) {
         TaskStatusMachine.assertTransit(task.getStatus(), to);

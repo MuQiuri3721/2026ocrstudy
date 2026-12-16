@@ -109,11 +109,15 @@ class CallbackResultPersistenceTest {
         // 模拟人工校对后重新归因（retryCount=1）：回调不得覆盖人工已校对的题干与批改
         jdbcTemplate.update(
                 "UPDATE question SET stem='人工校对后题干', is_reviewed=1, needs_review=0 WHERE qid='Q1'");
-        JsonNode reanalyzed = sendCallback(callbackBody("SUCCEEDED", 1));
+        JsonNode reanalyzed = sendCallback(callbackBody("SUCCEEDED", 1, "变式：求 f(x)=x^2-4x 的单调区间。"));
         assertTrue(reanalyzed.path("applied").asBoolean());
         String preservedStem = jdbcTemplate.queryForObject(
                 "SELECT stem FROM question WHERE qid='Q1'", String.class);
         assertEquals("人工校对后题干", preservedStem);
+        // 重新归因产生的新变式要替换旧变式，而不是按 stem 去重后越滚越多
+        assertEquals(1, count("variant_question"));
+        assertEquals("变式：求 f(x)=x^2-4x 的单调区间。", jdbcTemplate.queryForObject(
+                "SELECT stem FROM variant_question", String.class));
     }
 
     private void assertCounts(int pages, int questions, int kpLinks, int analyses, int variants, int reviews) {
@@ -144,6 +148,10 @@ class CallbackResultPersistenceTest {
     }
 
     private String callbackBody(String status, int retryCount) throws Exception {
+        return callbackBody(status, retryCount, "变式：求 f(x)=x^2+2x 的单调区间。");
+    }
+
+    private String callbackBody(String status, int retryCount, String variantStem) throws Exception {
         Map<String, Object> page = new LinkedHashMap<>();
         page.put("pageNo", 1);
         page.put("rawImagePath", "uploads/demo.png");
@@ -171,7 +179,7 @@ class CallbackResultPersistenceTest {
         variant.put("qid", "Q1");
         variant.put("kpCode", "HS-M-FUNC-001");
         variant.put("difficulty", 1.0);
-        variant.put("stem", "变式：求 f(x)=x^2+2x 的单调区间。");
+        variant.put("stem", variantStem);
         variant.put("answer", "x<-1");
         variant.put("explanation", "配方后看对称轴。");
 

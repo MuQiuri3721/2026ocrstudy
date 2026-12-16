@@ -233,6 +233,19 @@ public class CallbackPersistenceService {
     }
 
     private int persistVariants(long taskId, long userId, JsonNode variants, Map<String, Long> questionIds) {
+        // 重新归因/重试会再回调整卷变式：先按题清空旧变式，否则按 stem 去重会让变式列表越滚越多，
+        // 且上一轮的旧变式会一直留在报告里。
+        java.util.Set<Long> refreshed = new java.util.LinkedHashSet<>();
+        for (JsonNode variant : variants) {
+            Long questionId = questionIds.get(text(variant, "qid"));
+            if (questionId != null) {
+                refreshed.add(questionId);
+            }
+        }
+        for (Long questionId : refreshed) {
+            jdbcTemplate.update("DELETE FROM variant_question WHERE user_id=? AND task_id=? AND question_id=?",
+                    userId, taskId, questionId);
+        }
         int inserted = 0;
         for (JsonNode variant : variants) {
             Long questionId = questionIds.get(text(variant, "qid"));

@@ -32,7 +32,9 @@ class SchemaIndexTest {
             "IDX_REVIEW_ITEM_DUE",
             "IDX_FILE_RECORD_USER",
             "IDX_SOCRATIC_QUESTION",
-            "IDX_ANALYSIS_RESULT_TASK"
+            "IDX_ANALYSIS_RESULT_TASK",
+            "IDX_CHAT_MESSAGE_THREAD",
+            "IDX_CHAT_THREAD_USER_UPDATED"
     );
 
     @Autowired

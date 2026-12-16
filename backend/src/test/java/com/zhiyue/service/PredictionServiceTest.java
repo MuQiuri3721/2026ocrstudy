@@ -1,5 +1,6 @@
 package com.zhiyue.service;
 
+import com.zhiyue.common.BizException;
 import com.zhiyue.dto.KpPrediction;
 import com.zhiyue.dto.WhatIfResult;
 import com.zhiyue.entity.KnowledgePoint;
@@ -19,6 +20,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
@@ -149,14 +151,26 @@ class PredictionServiceTest {
     }
 
     @Test
-    void whatIfFallsBackWhenTargetHasNoData() {
+    void whatIfRejectsUnknownKnowledgePoint() {
         when(masteryMapper.selectList(any())).thenReturn(List.of());
         when(depMapper.selectList(any())).thenReturn(List.of());
         when(kpMapper.selectList(any())).thenReturn(List.of());
 
-        WhatIfResult result = service.whatIf("UNKNOWN");
+        BizException error = assertThrows(BizException.class, () -> service.whatIf("UNKNOWN"));
 
-        assertEquals("UNKNOWN", result.name());
+        assertEquals(404, error.getCode());
+    }
+
+    @Test
+    void whatIfFallsBackWhenKnowledgePointHasNoMastery() {
+        when(masteryMapper.selectList(any())).thenReturn(List.of());
+        when(depMapper.selectList(any())).thenReturn(List.of());
+        when(kpMapper.selectList(any())).thenReturn(List.of(
+                point("KP9", "math_high", "无数据点", "章节E", 1.0)));
+
+        WhatIfResult result = service.whatIf("KP9");
+
+        assertEquals("无数据点", result.name());
         assertEquals(0.0, result.current());
         assertTrue(result.steps().isEmpty());
     }

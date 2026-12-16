@@ -1,0 +1,926 @@
+{
+  "generated_at": "2026-12-16T18:57:00",
+  "mode": "fast",
+  "pages": 10,
+  "question_f1": 1.0,
+  "question_precision": 1.0,
+  "question_recall": 1.0,
+  "layout_accuracy": 1.0,
+  "mark_accuracy": 0.9773,
+  "mark_pairs": [
+    43,
+    44
+  ],
+  "char_recall_avg": 0.9919,
+  "answer_recall_avg": 0.0,
+  "latency_p50_s": 22.51,
+  "latency_p95_s": 34.7,
+  "rows": [
+    {
+      "id": "P01",
+      "file": "P01_single_clear.png",
+      "mode": "fast",
+      "error": null,
+      "gt_questions": 4,
+      "pred_questions": 4,
+      "matched": 4,
+      "avg_iou": 0.1514,
+      "layout_gt": "single_column",
+      "layout_pred": "single_column",
+      "layout_ok": true,
+      "marks": [
+        4,
+        4
+      ],
+      "marks_pred": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "marks_gt": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "char_recall": 0.992,
+      "answer_recall": 0.0,
+      "latency_s": 24.46,
+      "image": "E:\\kaifa\\软件创新大赛\\zhiyue-qisi\\data\\samples\\papers\\P01_single_clear.png",
+      "gt_boxes": [
+        [
+          0.07,
+          0.148515,
+          0.93,
+          0.300566
+        ],
+        [
+          0.07,
+          0.325318,
+          0.93,
+          0.477369
+        ],
+        [
+          0.07,
+          0.502122,
+          0.93,
+          0.654173
+        ],
+        [
+          0.07,
+          0.678925,
+          0.93,
+          0.830976
+        ]
+      ],
+      "pred_boxes": [
+        [
+          0.088,
+          0.1627,
+          0.397,
+          0.2228
+        ],
+        [
+          0.088,
+          0.3402,
+          0.424,
+          0.401
+        ],
+        [
+          0.087,
+          0.5177,
+          0.429,
+          0.5792
+        ],
+        [
+          0.088,
+          0.6945,
+          0.399,
+          0.756
+        ]
+      ]
+    },
+    {
+      "id": "P02",
+      "file": "P02_double_standard.png",
+      "mode": "fast",
+      "error": null,
+      "gt_questions": 6,
+      "pred_questions": 6,
+      "matched": 6,
+      "avg_iou": 0.2008,
+      "layout_gt": "double_column",
+      "layout_pred": "double_column",
+      "layout_ok": true,
+      "marks": [
+        6,
+        6
+      ],
+      "marks_pred": [
+        "wrong",
+        "correct",
+        "half",
+        "none",
+        "none",
+        "none"
+      ],
+      "marks_gt": [
+        "wrong",
+        "correct",
+        "half",
+        "none",
+        "none",
+        "none"
+      ],
+      "char_recall": 0.9888,
+      "answer_recall": 0.0,
+      "latency_s": 34.34,
+      "image": "E:\\kaifa\\软件创新大赛\\zhiyue-qisi\\data\\samples\\papers\\P02_double_standard.png",
+      "gt_boxes": [
+        [
+          0.06,
+          0.148515,
+          0.47,
+          0.388967
+        ],
+        [
+          0.06,
+          0.417256,
+          0.47,
+          0.657709
+        ],
+        [
+          0.06,
+          0.685997,
+          0.47,
+          0.92645
+        ],
+        [
+          0.53,
+          0.148515,
+          0.94,
+          0.388967
+        ],
+        [
+          0.53,
+          0.417256,
+          0.94,
+          0.657709
+        ],
+        [
+          0.53,
+          0.685997,
+          0.94,
+          0.92645
+        ]
+      ],
+      "pred_boxes": [
+        [
+          0.078,
+          0.1627,
+          0.387,
+          0.2228
+        ],
+        [
+          0.078,
+          0.4328,
+          0.415,
+          0.4929
+        ],
+        [
+          0.076,
+          0.7001,
+          0.418,
+          0.7631
+        ],
+        [
+          0.545,
+          0.1627,
+          0.86,
+          0.2242
+        ],
+        [
+          0.546,
+          0.4335,
+          0.858,
+          0.4929
+        ],
+        [
+          0.545,
+          0.6994,
+          0.867,
+          0.7631
+        ]
+      ]
+    },
+    {
+      "id": "P03",
+      "file": "P03_perspective_tilt.png",
+      "mode": "fast",
+      "error": null,
+      "gt_questions": 4,
+      "pred_questions": 4,
+      "matched": 4,
+      "avg_iou": 0.0612,
+      "layout_gt": "single_column",
+      "layout_pred": "single_column",
+      "layout_ok": true,
+      "marks": [
+        4,
+        4
+      ],
+      "marks_pred": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "marks_gt": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "char_recall": 0.992,
+      "answer_recall": 0.0,
+      "latency_s": 23.69,
+      "image": "E:\\kaifa\\软件创新大赛\\zhiyue-qisi\\data\\samples\\papers\\P03_perspective_tilt.png",
+      "gt_boxes": [
+        [
+          0.07,
+          0.148515,
+          0.93,
+          0.300566
+        ],
+        [
+          0.07,
+          0.325318,
+          0.93,
+          0.477369
+        ],
+        [
+          0.07,
+          0.502122,
+          0.93,
+          0.654173
+        ],
+        [
+          0.07,
+          0.678925,
+          0.93,
+          0.830976
+        ]
+      ],
+      "pred_boxes": [
+        [
+          0.0792,
+          0.1479,
+          0.355,
+          0.2018
+        ],
+        [
+          0.08,
+          0.3097,
+          0.38,
+          0.3618
+        ],
+        [
+          0.0775,
+          0.4679,
+          0.385,
+          0.5242
+        ],
+        [
+          0.0775,
+          0.6285,
+          0.3592,
+          0.6855
+        ]
+      ]
+    },
+    {
+      "id": "P04",
+      "file": "P04_vignette_lighting.png",
+      "mode": "fast",
+      "error": null,
+      "gt_questions": 4,
+      "pred_questions": 4,
+      "matched": 4,
+      "avg_iou": 0.151,
+      "layout_gt": "single_column",
+      "layout_pred": "single_column",
+      "layout_ok": true,
+      "marks": [
+        4,
+        4
+      ],
+      "marks_pred": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "marks_gt": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "char_recall": 0.992,
+      "answer_recall": 0.0,
+      "latency_s": 17.38,
+      "image": "E:\\kaifa\\软件创新大赛\\zhiyue-qisi\\data\\samples\\papers\\P04_vignette_lighting.png",
+      "gt_boxes": [
+        [
+          0.07,
+          0.148515,
+          0.93,
+          0.300566
+        ],
+        [
+          0.07,
+          0.325318,
+          0.93,
+          0.477369
+        ],
+        [
+          0.07,
+          0.502122,
+          0.93,
+          0.654173
+        ],
+        [
+          0.07,
+          0.678925,
+          0.93,
+          0.830976
+        ]
+      ],
+      "pred_boxes": [
+        [
+          0.088,
+          0.1627,
+          0.397,
+          0.2228
+        ],
+        [
+          0.088,
+          0.3402,
+          0.424,
+          0.401
+        ],
+        [
+          0.087,
+          0.5177,
+          0.429,
+          0.5792
+        ],
+        [
+          0.088,
+          0.6945,
+          0.399,
+          0.7553
+        ]
+      ]
+    },
+    {
+      "id": "P05",
+      "file": "P05_header_seal_line.png",
+      "mode": "fast",
+      "error": null,
+      "gt_questions": 4,
+      "pred_questions": 4,
+      "matched": 4,
+      "avg_iou": 0.1514,
+      "layout_gt": "single_column",
+      "layout_pred": "single_column",
+      "layout_ok": true,
+      "marks": [
+        4,
+        4
+      ],
+      "marks_pred": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "marks_gt": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "char_recall": 0.992,
+      "answer_recall": 0.0,
+      "latency_s": 17.93,
+      "image": "E:\\kaifa\\软件创新大赛\\zhiyue-qisi\\data\\samples\\papers\\P05_header_seal_line.png",
+      "gt_boxes": [
+        [
+          0.07,
+          0.148515,
+          0.93,
+          0.300566
+        ],
+        [
+          0.07,
+          0.325318,
+          0.93,
+          0.477369
+        ],
+        [
+          0.07,
+          0.502122,
+          0.93,
+          0.654173
+        ],
+        [
+          0.07,
+          0.678925,
+          0.93,
+          0.830976
+        ]
+      ],
+      "pred_boxes": [
+        [
+          0.088,
+          0.1627,
+          0.397,
+          0.2228
+        ],
+        [
+          0.088,
+          0.3402,
+          0.424,
+          0.401
+        ],
+        [
+          0.087,
+          0.5177,
+          0.429,
+          0.5792
+        ],
+        [
+          0.088,
+          0.6945,
+          0.399,
+          0.756
+        ]
+      ]
+    },
+    {
+      "id": "P06",
+      "file": "P06_red_stamp.png",
+      "mode": "fast",
+      "error": null,
+      "gt_questions": 4,
+      "pred_questions": 4,
+      "matched": 4,
+      "avg_iou": 0.2322,
+      "layout_gt": "single_column",
+      "layout_pred": "single_column",
+      "layout_ok": true,
+      "marks": [
+        3,
+        4
+      ],
+      "marks_pred": [
+        "none",
+        "none",
+        "none",
+        "wrong"
+      ],
+      "marks_gt": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "char_recall": 0.992,
+      "answer_recall": 0.0,
+      "latency_s": 20.14,
+      "image": "E:\\kaifa\\软件创新大赛\\zhiyue-qisi\\data\\samples\\papers\\P06_red_stamp.png",
+      "gt_boxes": [
+        [
+          0.07,
+          0.148515,
+          0.93,
+          0.300566
+        ],
+        [
+          0.07,
+          0.325318,
+          0.93,
+          0.477369
+        ],
+        [
+          0.07,
+          0.502122,
+          0.93,
+          0.654173
+        ],
+        [
+          0.07,
+          0.678925,
+          0.93,
+          0.830976
+        ]
+      ],
+      "pred_boxes": [
+        [
+          0.088,
+          0.1627,
+          0.397,
+          0.2228
+        ],
+        [
+          0.088,
+          0.3402,
+          0.424,
+          0.401
+        ],
+        [
+          0.085,
+          0.5156,
+          0.429,
+          0.5792
+        ],
+        [
+          0.086,
+          0.6917,
+          0.846,
+          0.9597
+        ]
+      ]
+    },
+    {
+      "id": "P07",
+      "file": "P07_bw_scan.png",
+      "mode": "fast",
+      "error": null,
+      "gt_questions": 4,
+      "pred_questions": 4,
+      "matched": 4,
+      "avg_iou": 0.1519,
+      "layout_gt": "single_column",
+      "layout_pred": "single_column",
+      "layout_ok": true,
+      "marks": [
+        4,
+        4
+      ],
+      "marks_pred": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "marks_gt": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "char_recall": 0.992,
+      "answer_recall": 0.0,
+      "latency_s": 21.51,
+      "image": "E:\\kaifa\\软件创新大赛\\zhiyue-qisi\\data\\samples\\papers\\P07_bw_scan.png",
+      "gt_boxes": [
+        [
+          0.07,
+          0.148515,
+          0.93,
+          0.300566
+        ],
+        [
+          0.07,
+          0.325318,
+          0.93,
+          0.477369
+        ],
+        [
+          0.07,
+          0.502122,
+          0.93,
+          0.654173
+        ],
+        [
+          0.07,
+          0.678925,
+          0.93,
+          0.830976
+        ]
+      ],
+      "pred_boxes": [
+        [
+          0.088,
+          0.1627,
+          0.397,
+          0.2228
+        ],
+        [
+          0.088,
+          0.3402,
+          0.424,
+          0.401
+        ],
+        [
+          0.087,
+          0.5177,
+          0.429,
+          0.5792
+        ],
+        [
+          0.087,
+          0.6931,
+          0.399,
+          0.7553
+        ]
+      ]
+    },
+    {
+      "id": "P08",
+      "file": "P08_red_marks_mix.png",
+      "mode": "fast",
+      "error": null,
+      "gt_questions": 4,
+      "pred_questions": 4,
+      "matched": 4,
+      "avg_iou": 0.1542,
+      "layout_gt": "single_column",
+      "layout_pred": "single_column",
+      "layout_ok": true,
+      "marks": [
+        4,
+        4
+      ],
+      "marks_pred": [
+        "wrong",
+        "correct",
+        "half",
+        "none"
+      ],
+      "marks_gt": [
+        "wrong",
+        "correct",
+        "half",
+        "none"
+      ],
+      "char_recall": 0.992,
+      "answer_recall": 0.0,
+      "latency_s": 19.32,
+      "image": "E:\\kaifa\\软件创新大赛\\zhiyue-qisi\\data\\samples\\papers\\P08_red_marks_mix.png",
+      "gt_boxes": [
+        [
+          0.07,
+          0.148515,
+          0.93,
+          0.300566
+        ],
+        [
+          0.07,
+          0.325318,
+          0.93,
+          0.477369
+        ],
+        [
+          0.07,
+          0.502122,
+          0.93,
+          0.654173
+        ],
+        [
+          0.07,
+          0.678925,
+          0.93,
+          0.830976
+        ]
+      ],
+      "pred_boxes": [
+        [
+          0.088,
+          0.1627,
+          0.397,
+          0.2228
+        ],
+        [
+          0.088,
+          0.3402,
+          0.424,
+          0.401
+        ],
+        [
+          0.085,
+          0.5156,
+          0.429,
+          0.5792
+        ],
+        [
+          0.086,
+          0.6917,
+          0.4,
+          0.7546
+        ]
+      ]
+    },
+    {
+      "id": "P09",
+      "file": "P09_multipage.pdf",
+      "mode": "fast",
+      "error": null,
+      "gt_questions": 4,
+      "pred_questions": 4,
+      "matched": 4,
+      "avg_iou": 0.1475,
+      "layout_gt": "single_column",
+      "layout_pred": "single_column",
+      "layout_ok": true,
+      "marks": [
+        4,
+        4
+      ],
+      "marks_pred": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "marks_gt": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "char_recall": 0.992,
+      "answer_recall": 0.0,
+      "latency_s": 23.52,
+      "image": "E:\\kaifa\\软件创新大赛\\zhiyue-qisi\\data\\samples\\papers\\P09_multipage.pdf",
+      "gt_boxes": [
+        [
+          0.07,
+          0.148515,
+          0.93,
+          0.300566
+        ],
+        [
+          0.07,
+          0.325318,
+          0.93,
+          0.477369
+        ],
+        [
+          0.07,
+          0.502122,
+          0.93,
+          0.654173
+        ],
+        [
+          0.07,
+          0.678925,
+          0.93,
+          0.830976
+        ]
+      ],
+      "pred_boxes": [
+        [
+          0.0885,
+          0.1638,
+          0.3951,
+          0.2238
+        ],
+        [
+          0.0892,
+          0.3409,
+          0.4228,
+          0.4003
+        ],
+        [
+          0.0885,
+          0.518,
+          0.4288,
+          0.5779
+        ],
+        [
+          0.0877,
+          0.6941,
+          0.3981,
+          0.754
+        ]
+      ]
+    },
+    {
+      "id": "P10",
+      "file": "P10_stress_combo.png",
+      "mode": "fast",
+      "error": null,
+      "gt_questions": 6,
+      "pred_questions": 6,
+      "matched": 6,
+      "avg_iou": 0.0769,
+      "layout_gt": "double_column",
+      "layout_pred": "double_column",
+      "layout_ok": true,
+      "marks": [
+        6,
+        6
+      ],
+      "marks_pred": [
+        "wrong",
+        "none",
+        "half",
+        "none",
+        "none",
+        "none"
+      ],
+      "marks_gt": [
+        "wrong",
+        "none",
+        "half",
+        "none",
+        "none",
+        "none"
+      ],
+      "char_recall": 0.9944,
+      "answer_recall": 0.0,
+      "latency_s": 34.59,
+      "image": "E:\\kaifa\\软件创新大赛\\zhiyue-qisi\\data\\samples\\papers\\P10_stress_combo.png",
+      "gt_boxes": [
+        [
+          0.06,
+          0.148515,
+          0.47,
+          0.388967
+        ],
+        [
+          0.06,
+          0.417256,
+          0.47,
+          0.657709
+        ],
+        [
+          0.06,
+          0.685997,
+          0.47,
+          0.92645
+        ],
+        [
+          0.53,
+          0.148515,
+          0.94,
+          0.388967
+        ],
+        [
+          0.53,
+          0.417256,
+          0.94,
+          0.657709
+        ],
+        [
+          0.53,
+          0.685997,
+          0.94,
+          0.92645
+        ]
+      ],
+      "pred_boxes": [
+        [
+          0.07,
+          0.1479,
+          0.3458,
+          0.2018
+        ],
+        [
+          0.0692,
+          0.3927,
+          0.3708,
+          0.4473
+        ],
+        [
+          0.0692,
+          0.6364,
+          0.3767,
+          0.6921
+        ],
+        [
+          0.4883,
+          0.1473,
+          0.7717,
+          0.2036
+        ],
+        [
+          0.4892,
+          0.3915,
+          0.7692,
+          0.4473
+        ],
+        [
+          0.4892,
+          0.6358,
+          0.7758,
+          0.6915
+        ]
+      ]
+    }
+  ]
+}

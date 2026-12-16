@@ -1,6 +1,7 @@
 package com.zhiyue.service;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.zhiyue.common.BizException;
 import com.zhiyue.common.UserContext;
 import com.zhiyue.dto.KpPrediction;
 import com.zhiyue.dto.WhatIfResult;
@@ -151,6 +152,10 @@ public class PredictionService {
         needPoints.add(kpCode);
         needPoints.addAll(prereqCodes);
         Map<String, KnowledgePoint> points = loadPoints(new ArrayList<>(needPoints));
+        // 知识点不存在就明确 404，别用 200 + 空 steps 让调用方以为算过了
+        if (!points.containsKey(kpCode)) {
+            throw new BizException(404, "知识点不存在：" + kpCode);
+        }
         List<WhatIfResult.Step> steps = new ArrayList<>();
         List<Double> levels = new ArrayList<>();
         for (String code : prereqCodes) {

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import re
 
 import httpx
@@ -32,7 +33,8 @@ class LlmClient:
             else "https://dashscope.aliyuncs.com/compatible-mode/v1"
         )
         self.base_url = (base_url or default_url).rstrip("/")
-        self.mock = bool(mock) or not self.api_key
+        # LLM_DISABLED=1 用于离线基准/回归：不发起任何外呼，直接走确定性 mock
+        self.mock = bool(mock) or not self.api_key or os.environ.get("LLM_DISABLED") == "1"
         self.timeout = timeout
         self._transport = transport
 

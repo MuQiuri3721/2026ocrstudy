@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import logging
+from functools import lru_cache
 from pathlib import Path
 from typing import Protocol
 
@@ -12,6 +13,7 @@ logger = logging.getLogger(__name__)
 DEFAULT_DIM = 2048
 ONNX_DIM = 512
 ONNX_MAX_TOKENS = 512
+EMBED_CACHE_SIZE = 2048
 QUERY_INSTRUCTION = "为这个句子生成表示以用于检索相关文章："
 
 
@@ -68,13 +70,20 @@ class OnnxEmbedder:
         self._tokenizer = Tokenizer.from_file(str(tokenizer_path))
         self._tokenizer.enable_truncation(max_length=ONNX_MAX_TOKENS)
         self._input_names = {item.name for item in self._session.get_inputs()}
+        self._cache: dict[str, np.ndarray] = {}
 
     def encode(self, texts: list[str]) -> np.ndarray:
         if not texts:
             return np.zeros((0, self.dim), dtype=np.float32)
+        # 双防线校验会对同一批知识卡反复编码，缓存命中直接跳过推理
+        missing = [text for text in dict.fromkeys(texts) if text not in self._cache]
+        if missing:
+            self._encode_uncached(missing)
+        return np.vstack([self._cache[text] for text in texts])
+
+    def _encode_uncached(self, texts: list[str]) -> None:
         # 大分片（数千张卡）一次性编码会撑爆内存，按 32 条小批量推理
         batch_size = 32
-        outputs: list[np.ndarray] = []
         for start in range(0, len(texts), batch_size):
             batch = texts[start:start + batch_size]
             encodings = self._tokenizer.encode_batch(batch)
@@ -89,11 +98,14 @@ class OnnxEmbedder:
             feeds = {"input_ids": input_ids, "attention_mask": attention}
             if "token_type_ids" in self._input_names:
                 feeds["token_type_ids"] = np.zeros_like(input_ids)
-            outputs.append(self._session.run(None, feeds)[0][:, 0])
-        pooled = np.vstack(outputs)
-        # bge 系列官方使用 CLS pooling，而非 mean pooling
-        norms = np.linalg.norm(pooled, axis=1, keepdims=True)
-        return (pooled / np.clip(norms, 1e-6, None)).astype(np.float32)
+            pooled = self._session.run(None, feeds)[0][:, 0]
+            # bge 系列官方使用 CLS pooling，而非 mean pooling
+            norms = np.linalg.norm(pooled, axis=1, keepdims=True)
+            normalized = (pooled / np.clip(norms, 1e-6, None)).astype(np.float32)
+            for text, vector in zip(batch, normalized):
+                if len(self._cache) >= EMBED_CACHE_SIZE:
+                    self._cache.clear()
+                self._cache[text] = vector
 
     def encode_query(self, texts: list[str]) -> np.ndarray:
         """bge 检索建议给查询加指令前缀，文档侧仍用原始卡片文本编码。"""
@@ -121,12 +133,22 @@ def _resolve_embedding_paths(
     return resolved_model, resolved_tokenizer
 
 
-def get_embedder(model_path: str | Path | None = None, tokenizer_path: str | Path | None = None) -> Embedder:
-    """优先加载 ONNX bge-small-zh；未配置、文件缺失或加载失败时降级为 HashingEmbedder。"""
-    resolved_model, resolved_tokenizer = _resolve_embedding_paths(model_path, tokenizer_path)
+@lru_cache(maxsize=4)
+def _cached_embedder(model_file: str, tokenizer_file: str) -> Embedder:
+    resolved_model, resolved_tokenizer = Path(model_file), Path(tokenizer_file)
     if resolved_model.is_file() and resolved_tokenizer.is_file():
         try:
             return OnnxEmbedder(resolved_model, resolved_tokenizer)
         except Exception as exc:  # onnxruntime/tokenizers 缺失或模型损坏
             logger.warning("ONNX 嵌入模型加载失败，降级 HashingEmbedder: %s", exc)
     return HashingEmbedder()
+
+
+def get_embedder(model_path: str | Path | None = None, tokenizer_path: str | Path | None = None) -> Embedder:
+    """优先加载 ONNX bge-small-zh；未配置、文件缺失或加载失败时降级为 HashingEmbedder。
+
+    按「解析后的模型文件路径」缓存实例：ONNX session 初始化要几百毫秒，
+    重复构造会拖慢每次识别；配置变更会解析出不同路径，自然绕过缓存。
+    """
+    resolved_model, resolved_tokenizer = _resolve_embedding_paths(model_path, tokenizer_path)
+    return _cached_embedder(str(resolved_model), str(resolved_tokenizer))

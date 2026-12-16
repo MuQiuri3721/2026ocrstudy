@@ -93,10 +93,14 @@ def test_paddle_adapter_calls_predict_with_input_keyword():
     engine = FakeEngine()
     adapter = PaddleOcrAdapter(lambda: engine)
     image = np.zeros((12, 12, 3), dtype=np.uint8)
+    image[:, :, 0] = 10  # 蓝色通道非零，便于验证通道转换
 
     result = adapter.parse_image(image, page_no=3)
 
-    assert engine.image is image
+    # PP-OCRv5 的 predict 期望 RGB，适配器必须把 BGR 输入转过去
+    assert engine.image is not image
+    assert engine.image[:, :, 0].max() == 0
+    assert engine.image[:, :, 2].max() == 10
     assert result.blocks[0].text == "识别成功"
     assert result.blocks[0].page_no == 3
 

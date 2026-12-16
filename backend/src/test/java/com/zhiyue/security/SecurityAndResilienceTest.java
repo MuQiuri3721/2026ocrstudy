@@ -270,6 +270,47 @@ class SecurityAndResilienceTest {
         assertTrue(p95 < 500, "P95 应低于 500ms，实测 " + p95 + "ms");
     }
 
+    @Test
+    void unauthenticatedRequestReturnsUnifiedBody() throws Exception {
+        MvcResult result = mockMvc.perform(get("/api/tasks"))
+                .andExpect(status().isUnauthorized())
+                .andReturn();
+        JsonNode node = objectMapper.readTree(result.getResponse().getContentAsString());
+        assertEquals(401, node.path("code").asInt(), "未登录也必须返回统一响应体");
+        assertTrue(node.hasNonNull("message"));
+        assertTrue(node.has("traceId"));
+    }
+
+    @Test
+    void concurrentSameStatusCallbacksApplyOnce() throws Exception {
+        postCallback(callbackBody("GENERATING", 60, 0), "tr-sec");
+
+        String terminal = callbackBody("SUCCEEDED", 100, 0);
+        int threads = 5;
+        ExecutorService pool = Executors.newFixedThreadPool(threads);
+        CountDownLatch start = new CountDownLatch(1);
+        List<Boolean> applied = Collections.synchronizedList(new ArrayList<>());
+        for (int i = 0; i < threads; i++) {
+            pool.submit(() -> {
+                try {
+                    start.await();
+                    applied.add(postCallback(terminal, "tr-sec").path("applied").asBoolean());
+                } catch (Exception ignored) {
+                    // 数量断言会暴露失败
+                }
+            });
+        }
+        start.countDown();
+        pool.shutdown();
+        assertTrue(pool.awaitTermination(20, TimeUnit.SECONDS));
+
+        assertEquals(threads, applied.size());
+        assertEquals(1, applied.stream().filter(Boolean::booleanValue).count(),
+                "并发重复回调只能有一条真正推进状态");
+        assertEquals("SUCCEEDED", jdbcTemplate.queryForObject(
+                "SELECT status FROM parse_task WHERE id=?", String.class, taskId));
+    }
+
     private JsonNode postCallback(String body, String traceId) throws Exception {
         String timestamp = String.valueOf(Instant.now().getEpochSecond());
         MvcResult result = mockMvc.perform(post("/internal/callback")

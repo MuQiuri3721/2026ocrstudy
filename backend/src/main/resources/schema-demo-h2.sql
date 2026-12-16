@@ -319,6 +319,9 @@ CREATE INDEX IF NOT EXISTS idx_review_item_due ON review_item (user_id, due_at);
 CREATE INDEX IF NOT EXISTS idx_file_record_user ON file_record (user_id, id);
 CREATE INDEX IF NOT EXISTS idx_socratic_question ON socratic_message (question_id, id);
 CREATE INDEX IF NOT EXISTS idx_analysis_result_task ON analysis_result (task_id);
+-- 会话消息按 thread_id 拉取、会话列表按 user_id + updated_at 排序，缺索引就是全表扫
+CREATE INDEX IF NOT EXISTS idx_chat_message_thread ON chat_message (thread_id, id);
+CREATE INDEX IF NOT EXISTS idx_chat_thread_user_updated ON chat_thread (user_id, updated_at);
 
 -- 幂等键：题目、归因、题目-知识点
 CREATE UNIQUE INDEX IF NOT EXISTS uk_question_task_qid ON question (task_id, qid);

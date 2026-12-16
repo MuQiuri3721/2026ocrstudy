@@ -552,15 +552,24 @@ class PaddleOcrAdapter:
     def parse_image(self, image: np.ndarray, page_no: int = 1) -> OcrResult:
         engine = self._engine_factory()
         capped, scale = limit_long_side(image)
-        raw: Any
+        # PP-OCRv5 的 predict() 把 ndarray 当 RGB 处理，而 cv2 读进来是 BGR：
+        # 直接喂 BGR 会让检测几乎全丢（同一张卷实测 9 块 → 0 块），这里统一转 RGB；
+        # 若某版本引擎按 BGR 解释，首轮为空时再回退一次原通道顺序。
+        result = parse_paddleocr_result(self._run(engine, cv2.cvtColor(capped, cv2.COLOR_BGR2RGB)), page_no=page_no)
+        if not result.blocks and image is not None and getattr(image, "size", 0):
+            fallback = parse_paddleocr_result(self._run(engine, capped), page_no=page_no)
+            if fallback.blocks:
+                result = fallback
+        return restore_boxes(result, scale)
+
+    @staticmethod
+    def _run(engine: Any, image: np.ndarray) -> Any:
         if hasattr(engine, "predict"):
             try:
-                raw = engine.predict(input=capped)
+                return engine.predict(input=image)
             except TypeError:
-                raw = engine.predict(capped)
-        else:
-            raw = engine.ocr(capped, cls=True)
-        return restore_boxes(parse_paddleocr_result(raw, page_no=page_no), scale)
+                return engine.predict(image)
+        return engine.ocr(image, cls=True)
 
 
 def _read_image_b64(image_or_path: str | np.ndarray) -> str:
@@ -749,6 +758,20 @@ def build_configured_adapter(
 # ---------- 自定义训练扩展点（用户自行 fine-tune 后挂入） ----------
 
 # Pix2Tex 公式引擎：pip install pix2tex 后自动可用，OcrBlock.latex 被填充
+def is_formula_only(text: str, max_chars: int = 24) -> bool:
+    """判断是否为「纯公式短片段」：不含中文且长度有限。
+
+    Pix2Tex 只适合处理孤立公式裁剪；中文题干一旦被 LaTeX 顶替，
+    题号与题干会整体丢失（实测整卷 4 题 → 0 题）。
+    """
+    if not text:
+        return False
+    stripped = text.strip()
+    if not stripped or len(stripped) > max_chars:
+        return False
+    return not any("\u4e00" <= ch <= "\u9fff" for ch in stripped)
+
+
 def enhance_formula_blocks(image: np.ndarray, blocks: list[OcrBlock]) -> None:
     """对包含数理符号的 OcrBlock 跑 Pix2Tex 填充 block.latex；未安装时空操作。"""
 
@@ -768,12 +791,16 @@ try:  # pragma: no cover - Pix2Tex 可选依赖，未装时空操作，覆盖在
         return _pix2tex_instance
 
     def enhance_formula_blocks(image: np.ndarray, blocks: list[OcrBlock]) -> None:  # noqa: F811
+        # Pix2Tex 每次都要过一遍视觉模型（CPU 上单块数秒），默认关闭；
+        # 需要 LaTeX 精修时显式设置 PIX2TEX_ENABLED=1。
+        if os.environ.get("PIX2TEX_ENABLED", "0") != "1":
+            return
         enhancer = _get_pix2tex()
         if enhancer is None:
             return
         h, w = image.shape[:2]
         for index, block in enumerate(blocks):
-            if block.latex or not has_formula_hint(block.text):
+            if block.latex or not has_formula_hint(block.text) or not is_formula_only(block.text):
                 continue
             x1, y1, x2, y2 = [int(max(0, min(v, w if i % 2 == 0 else h))) for i, v in enumerate(block.bbox)]
             if x2 - x1 < 10 or y2 - y1 < 5:

@@ -29,6 +29,7 @@ from app.pipelines.ocr_adapter import (
     PaperParserAdapter,
     build_configured_adapter,
     get_adapter,
+    is_formula_only,
 )
 from app.pipelines.pdf_loader import load_pdf
 from app.pipelines.preprocess import preprocess, detect_document_quad
@@ -583,6 +584,8 @@ class OfflinePipeline:
             image = cv2.imdecode(data, cv2.IMREAD_COLOR)
             if image is not None:
                 return image
+        # 占位白图容易让上游误以为"识别没结果"，这里必须留下线索
+        logger.warning("原图不存在或无法解码，回退空白占位页: %s", candidate)
         return np.full((1400, 1000, 3), 255, dtype=np.uint8)
 
 
@@ -685,10 +688,10 @@ def _filter_page_noise(lines: list[TextLine], page_height: int, edge_ratio: floa
 
 
 def _to_text_line(block: OcrBlock) -> TextLine:
-    """把 OcrBlock 转成 TextLine：公式引擎/MinerU 的 latex 优先进入题干，同时保留 OCR 原文。"""
+    """把 OcrBlock 转成 TextLine：纯公式片段才用 latex 顶替，中文题干保留 OCR 原文。"""
     display = block.text
     latex = (block.latex or "").strip()
-    if latex and "$" not in display:
+    if latex and "$" not in display and is_formula_only(display):
         display = latex if "$" in latex else f"${latex}$"
     ocr_raw = block.ocr_raw_text
     if display != block.text and ocr_raw is None:

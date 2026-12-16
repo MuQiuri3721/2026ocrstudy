@@ -155,8 +155,49 @@ public class TaskService {
         }
         Page<ParseTask> result = taskMapper.selectPage(query, wrapper);
         Page<TaskResponse> response = new Page<>(result.getCurrent(), result.getSize(), result.getTotal());
-        response.setRecords(result.getRecords().stream().map(this::toResponse).toList());
+        response.setRecords(toResponses(result.getRecords()));
         return response;
+    }
+
+    /** 列表批量装配：题目计数与文件名各一次查询，避免每条任务 2 次额外查库（N+1）。 */
+    private List<TaskResponse> toResponses(List<ParseTask> tasks) {
+        if (tasks.isEmpty()) {
+            return List.of();
+        }
+        Map<Long, int[]> counts = new HashMap<>();
+        StringBuilder placeholders = new StringBuilder();
+        Object[] ids = new Object[tasks.size()];
+        for (int i = 0; i < tasks.size(); i++) {
+            placeholders.append(i == 0 ? "?" : ",?");
+            ids[i] = tasks.get(i).getId();
+        }
+        jdbcTemplate.query("""
+                SELECT task_id,
+                       COUNT(*) AS total,
+                       COALESCE(SUM(CASE WHEN mark_type IN ('wrong','half') THEN 1 ELSE 0 END), 0) AS wrong
+                FROM question WHERE task_id IN (%s) GROUP BY task_id
+                """.formatted(placeholders), rs -> {
+            counts.put(rs.getLong("task_id"), new int[]{rs.getInt("total"), rs.getInt("wrong")});
+        }, ids);
+
+        Set<Long> fileIds = new java.util.HashSet<>();
+        for (ParseTask task : tasks) {
+            if (task.getFileId() != null) {
+                fileIds.add(task.getFileId());
+            }
+        }
+        Map<Long, String> fileNames = new HashMap<>();
+        if (!fileIds.isEmpty()) {
+            for (FileRecord file : fileRecordMapper.selectBatchIds(fileIds)) {
+                fileNames.put(file.getId(), file.getOriginalName());
+            }
+        }
+        return tasks.stream().map(task -> {
+            int[] c = counts.getOrDefault(task.getId(), new int[]{0, 0});
+            return new TaskResponse(task.getId(), task.getTaskNo(), task.getStatus(), task.getStage(),
+                    task.getProgress(), task.getFileId(), task.getSubject(), task.getPageRange(),
+                    task.getErrorMsg(), task.getCreatedAt(), fileNames.get(task.getFileId()), c[0], c[1]);
+        }).toList();
     }
 
     public TaskDetailResponse detail(Long id) {

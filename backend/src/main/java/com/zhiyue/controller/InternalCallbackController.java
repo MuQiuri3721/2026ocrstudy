@@ -68,12 +68,14 @@ public class InternalCallbackController {
             Map<String, Object> current;
             try {
                 current = jdbcTemplate.queryForMap(
-                        "SELECT id, user_id, status, retry_count, trace_id FROM parse_task WHERE task_no=? AND deleted=0", taskNo);
+                        "SELECT id, user_id, status, stage, progress, retry_count, trace_id FROM parse_task WHERE task_no=? AND deleted=0", taskNo);
             } catch (Exception notFound) {
                 return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("ok", false, "reason", "task not found"));
             }
 
             String currentStatus = String.valueOf(current.get("status"));
+            String currentStage = String.valueOf(current.get("stage"));
+            int currentProgress = ((Number) current.get("progress")).intValue();
             int currentRetry = ((Number) current.get("retry_count")).intValue();
 
             // 幂等去重：taskNo + stage + retry_count；同轮次内状态只能前进，不能回退或重放
@@ -88,18 +90,32 @@ public class InternalCallbackController {
             boolean terminal = TaskStatusMachine.SUCCEEDED.equals(status)
                     || TaskStatusMachine.FAILED.equals(status)
                     || TaskStatusMachine.PARTIAL.equals(status);
+            // 条件更新就是原子抢占：并发重复回调里只有一条能把状态推过去，其余拿到 rows=0 直接放行不落库
+            String sql = terminal
+                    ? "UPDATE parse_task SET status=?, stage=?, progress=?, error_msg=?, updated_at=NOW(), finished_at=NOW() "
+                      + "WHERE task_no=? AND deleted=0 AND status=? AND retry_count=?"
+                    : "UPDATE parse_task SET status=?, stage=?, progress=?, error_msg=?, updated_at=NOW() "
+                      + "WHERE task_no=? AND deleted=0 AND status=? AND retry_count=?";
+            int rows = jdbcTemplate.update(sql, status, stage, progress, errorMsg, taskNo, currentStatus, currentRetry);
+            if (rows == 0) {
+                return ResponseEntity.ok(Map.of("ok", true, "applied", false, "reason", "concurrent"));
+            }
+
             Map<String, Object> persisted = null;
             if ((TaskStatusMachine.SUCCEEDED.equals(status) || TaskStatusMachine.PARTIAL.equals(status))
                     && node.hasNonNull("result")) {
                 long userId = ((Number) current.get("user_id")).longValue();
-                persisted = persistenceService.persist(((Number) current.get("id")).longValue(), userId, node.get("result"));
+                try {
+                    persisted = persistenceService.persist(((Number) current.get("id")).longValue(), userId, node.get("result"));
+                } catch (Exception persistError) {
+                    // 落库失败要把状态退回去，否则 Python 重试时会被判成 duplicate，结果永久丢失
+                    jdbcTemplate.update("""
+                            UPDATE parse_task SET status=?, stage=?, progress=?, error_msg=NULL, finished_at=NULL
+                            WHERE task_no=? AND deleted=0
+                            """, currentStatus, currentStage, currentProgress, taskNo);
+                    throw persistError;
+                }
             }
-            String sql = terminal
-                    ? "UPDATE parse_task SET status=?, stage=?, progress=?, error_msg=?, updated_at=NOW(), finished_at=NOW() "
-                      + "WHERE task_no=? AND deleted=0"
-                    : "UPDATE parse_task SET status=?, stage=?, progress=?, error_msg=?, updated_at=NOW() "
-                      + "WHERE task_no=? AND deleted=0";
-            int rows = jdbcTemplate.update(sql, status, stage, progress, errorMsg, taskNo);
 
             if (TaskStatusMachine.FAILED.equals(status)) {
                 String effectiveTrace = traceId != null && !traceId.isBlank()

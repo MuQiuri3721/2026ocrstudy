@@ -310,7 +310,9 @@ class OfflinePipeline:
             analysis_out = {
                 "qid": question["qid"],
                 "kpCode": kp_code,
-                "errorType": result_payload.get("error_type"),
+                # 错因只对批改过的错题有意义：正确/未批改的题不输出 errorType，
+                # 否则报告里会出现「正确 · 归因：方法缺失」这种自相矛盾的标签
+                "errorType": result_payload.get("error_type") if mark_type in (MARK_WRONG, MARK_HALF) else None,
                 "claims": result_payload.get("analysis") or [],
                 "citations": result_payload.get("citations") or [],
                 "rootCauseChain": [],

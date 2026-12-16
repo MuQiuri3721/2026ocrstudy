@@ -141,10 +141,19 @@ public class LearnerProfileService {
             }
         }
 
-        // 1. 错因基因分布
+        // 1. 错因基因分布（只统计错题：正确/未批改的题没有错因，不能默认塞进「概念混淆」）
+        Set<Long> wrongQuestionIds = new HashSet<>();
+        for (Question question : questions) {
+            if ("wrong".equals(question.getMarkType()) || "half".equals(question.getMarkType())) {
+                wrongQuestionIds.add(question.getId());
+            }
+        }
         Map<String, Integer> errCounts = new LinkedHashMap<>();
         for (QuestionAnalysis qa : analyses) {
-            String et = (qa.getErrorType() == null || qa.getErrorType().isBlank()) ? "概念混淆" : qa.getErrorType().trim();
+            if (!wrongQuestionIds.contains(qa.getQuestionId())) {
+                continue;
+            }
+            String et = (qa.getErrorType() == null || qa.getErrorType().isBlank()) ? "未归因" : qa.getErrorType().trim();
             errCounts.merge(et, 1, Integer::sum);
         }
         int totalErrors = errCounts.values().stream().mapToInt(Integer::intValue).sum();

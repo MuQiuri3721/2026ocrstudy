@@ -218,8 +218,13 @@ public class ResultService {
                     .append("（").append(question.getScore()).append("/").append(question.getFullScore()).append("）\n")
                     .append("- 知识点：").append(kpByQuestion.getOrDefault(question.getId(), "待映射")).append("\n");
             QuestionAnalysis analysis = analysisByQuestion.get(question.getId());
-            if (analysis != null) {
-                markdown.append("- 归因：").append(analysis.getErrorType()).append("\n")
+            // 归因/引用/先修根因只属于错题：正确或未批改的题没有错因可归，打出来就是自相矛盾
+            boolean needsAttribution = "wrong".equals(question.getMarkType())
+                    || "half".equals(question.getMarkType());
+            if (analysis != null && needsAttribution) {
+                String errorType = analysis.getErrorType();
+                markdown.append("- 归因：")
+                        .append(errorType == null || errorType.isBlank() ? "待确认" : errorType).append("\n")
                         .append("- 引用：").append(JsonText.citations(analysis.getCitationsJson())).append("\n")
                         .append("- 先修根因：").append(JsonText.rootCause(analysis.getRootCauseChain())).append("\n");
             }

@@ -34,6 +34,10 @@ def test_offline_pipeline_returns_callback_result(tmp_path):
     assert payload["preciseStats"]["engine"] == "fast"
     assert len(payload["analyses"]) == 3
     assert all(analysis["citations"] for analysis in payload["analyses"])
+    # 错因只挂在错题上：正确 / 未批改的题不能带 errorType，否则报告会出现「正确 · 归因：方法缺失」
+    assert payload["analyses"][0]["errorType"]
+    assert payload["analyses"][1]["errorType"] is None
+    assert payload["analyses"][2]["errorType"] is None
     assert payload["variants"]
     assert payload["summary"].startswith("本次识别 3 道题")
     assert payload["model"] == "mock"

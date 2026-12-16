@@ -92,19 +92,25 @@ public class MasteryService {
 
         Long userId = UserContext.getUserId();
         List<Map<String, Object>> errorTypes;
+        // 只统计真正错题的错因：正确/未批改的题没有错因，历史数据里即便写了也不能算进分布
         if (subject == null || subject.isBlank()) {
             errorTypes = jdbcTemplate.queryForList("""
-                    SELECT error_type AS type, COUNT(*) AS count
-                    FROM question_analysis
-                    WHERE user_id = ?
-                    GROUP BY error_type
+                    SELECT qa.error_type AS type, COUNT(*) AS count
+                    FROM question_analysis qa
+                    JOIN question q ON q.id = qa.question_id
+                    WHERE qa.user_id = ? AND qa.error_type IS NOT NULL AND qa.error_type <> ''
+                      AND q.mark_type IN ('wrong', 'half')
+                    GROUP BY qa.error_type
                     """, userId);
         } else {
             errorTypes = jdbcTemplate.queryForList("""
                     SELECT qa.error_type AS type, COUNT(*) AS count
                     FROM question_analysis qa
+                    JOIN question q ON q.id = qa.question_id
                     JOIN parse_task t ON t.id = qa.task_id
                     WHERE qa.user_id = ? AND t.subject = ?
+                      AND qa.error_type IS NOT NULL AND qa.error_type <> ''
+                      AND q.mark_type IN ('wrong', 'half')
                     GROUP BY qa.error_type
                     """, userId, subject);
         }

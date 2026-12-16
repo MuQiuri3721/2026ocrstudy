@@ -98,4 +98,26 @@ class MarkdownExportTest {
         assertTrue(markdown.contains("CHK-0001"));
         assertTrue(markdown.contains("## 三、关联知识卡片"));
     }
+
+    @Test
+    void correctQuestionExportsWithoutAttribution() {
+        long taskId = jdbcTemplate.queryForObject("SELECT id FROM parse_task WHERE task_no='T-MD-1'", Long.class);
+        jdbcTemplate.update("""
+                INSERT INTO question(user_id, task_id, page_id, qid, stem, answer_text, mark_type, score, full_score)
+                VALUES (1, ?, 1, 'Q2', '已知函数 $g(x)=x^3$', 'x=0', 'correct', 6, 6)
+                """, taskId);
+        long questionId = jdbcTemplate.queryForObject("SELECT id FROM question WHERE qid='Q2'", Long.class);
+        // 历史数据/模型仍可能给正确题写错因，导出必须无视它，否则报告会出现「正确 · 归因：方法缺失」
+        jdbcTemplate.update("""
+                INSERT INTO question_analysis(user_id, task_id, question_id, error_type, claims_json,
+                                              citations_json, root_cause_chain, min_support_sim, is_refused)
+                VALUES (1, ?, ?, '方法缺失', '[]', '[]', '[]', 0.8, 0)
+                """, taskId, questionId);
+
+        String markdown = resultService.exportMarkdown(taskId);
+
+        assertTrue(markdown.contains("### Q2"));
+        long attributionCount = markdown.lines().filter(line -> line.startsWith("- 归因：")).count();
+        org.junit.jupiter.api.Assertions.assertEquals(1, attributionCount);
+    }
 }

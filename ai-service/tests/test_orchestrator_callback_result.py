@@ -19,7 +19,9 @@ def test_offline_pipeline_returns_callback_result(tmp_path):
     paper = tmp_path / "paper.png"
     _write_paper(paper)
 
-    result = get_default_pipeline().run({"filePath": str(paper), "taskNo": "T-UNIT-RESULT"}, None)
+    result = get_default_pipeline().run(
+        {"filePath": str(paper), "taskNo": "T-UNIT-RESULT", "parseMode": "fast"}, None
+    )
     payload = result["result"]
 
     assert len(payload["pages"]) == 1
@@ -43,6 +45,16 @@ def test_offline_pipeline_returns_callback_result(tmp_path):
     assert payload["model"] == "mock"
     assert payload["promptVer"] == "v1"
     assert result["status"] in {"SUCCEEDED", "PARTIAL"}
+
+
+def test_parse_mode_defaults_to_precise():
+    from app.pipelines.orchestrator import _resolve_parse_mode
+
+    assert _resolve_parse_mode({}) == "precise"
+    assert _resolve_parse_mode({"parseMode": ""}) == "precise"
+    assert _resolve_parse_mode({"parseMode": "turbo"}) == "precise"
+    assert _resolve_parse_mode({"parseMode": "FAST"}) == "fast"
+    assert _resolve_parse_mode({"parseMode": "precise"}) == "precise"
 
 
 def test_mark_score_latex_passthrough_and_page_noise_filter():

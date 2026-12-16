@@ -89,7 +89,8 @@ public class TaskService {
         subjectService.requireEnabled(subject);
         FileRecord file = storageService.requireOwned(fileId);
         String range = (pageRange == null || pageRange.isBlank()) ? DEFAULT_PAGE_RANGE : pageRange;
-        boolean precise = "precise".equalsIgnoreCase(parseMode == null ? "" : parseMode.trim());
+        // 产品主打手写卷：未指定档位时默认精档；显式传 fast 才降档
+        boolean precise = parseMode == null || parseMode.isBlank() || !"fast".equalsIgnoreCase(parseMode.trim());
         String pipelineVersion = precise ? PIPELINE_VERSION + "-precise" : PIPELINE_VERSION;
         String idempotentKey = sha256Hex(String.join(":",
                 file.getSha256(), String.valueOf(userId), subject, range, pipelineVersion));

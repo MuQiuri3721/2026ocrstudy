@@ -67,9 +67,7 @@ class OfflinePipeline:
                 emit(stage, progress)
 
         subject = _normalize_subject(payload.get("subject"))
-        parse_mode = str(payload.get("parseMode") or "fast").strip().lower()
-        if parse_mode not in {"fast", "precise"}:
-            parse_mode = "fast"
+        parse_mode = _resolve_parse_mode(payload)
         self._resolve_index(subject)  # 尽早校验索引/分片可用性
 
         notify("PARSING", 20)
@@ -603,6 +601,12 @@ class OfflinePipeline:
 
 def _normalize_subject(subject: str | None) -> str:
     return (subject or DEFAULT_SUBJECT).strip() or DEFAULT_SUBJECT
+
+
+def _resolve_parse_mode(payload: dict) -> str:
+    """产品主打手写卷：未指定或非法档位一律按精档（逐题 VLM 读题干+手写作答）。"""
+    mode = str(payload.get("parseMode") or "precise").strip().lower()
+    return mode if mode in {"fast", "precise"} else "precise"
 
 
 def _mastery_estimate(mark: str | None) -> float:

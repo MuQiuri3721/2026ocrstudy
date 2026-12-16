@@ -25,6 +25,14 @@ router = APIRouter(prefix="/internal", tags=["internal"])
 
 VALID_MODES = {"full", "agent_only"}
 _INLINE_STATUS: dict[str, dict] = {}
+# 内联模式没有 Redis，状态只能放进程内存；长跑进程要限制条目数，否则任务越做越多会一直涨
+_INLINE_STATUS_LIMIT = 256
+
+
+def _remember_status(task_no: str, payload: dict) -> None:
+    _INLINE_STATUS[task_no] = payload
+    while len(_INLINE_STATUS) > _INLINE_STATUS_LIMIT:
+        _INLINE_STATUS.pop(next(iter(_INLINE_STATUS)), None)
 
 
 def _run_inline(payload: dict, trace_id: str) -> None:
@@ -32,7 +40,7 @@ def _run_inline(payload: dict, trace_id: str) -> None:
     task_no = payload["taskNo"]
 
     def emit(stage: str, progress: int) -> None:
-        _INLINE_STATUS[task_no] = {"taskNo": task_no, "status": stage, "stage": stage, "progress": progress}
+        _remember_status(task_no, {"taskNo": task_no, "status": stage, "stage": stage, "progress": progress})
         post_callback(
             {"taskNo": task_no, "status": stage, "stage": stage, "progress": progress,
              "retryCount": payload.get("retryCount", 0), "errorMsg": None},
@@ -42,8 +50,8 @@ def _run_inline(payload: dict, trace_id: str) -> None:
     try:
         result = get_default_pipeline().run(payload, emit)
         final = "SUCCEEDED" if result.get("refused", 0) == 0 else "PARTIAL"
-        _INLINE_STATUS[task_no] = {"taskNo": task_no, "status": final, "stage": final,
-                                   "progress": 100, "result": result.get("result")}
+        _remember_status(task_no, {"taskNo": task_no, "status": final, "stage": final,
+                                   "progress": 100, "result": result.get("result")})
         post_callback(
             {"taskNo": task_no, "status": final, "stage": final, "progress": 100,
              "retryCount": payload.get("retryCount", 0), "errorMsg": None,
@@ -53,8 +61,8 @@ def _run_inline(payload: dict, trace_id: str) -> None:
     except Exception as exc:
         logger.exception("inline pipeline failed: %s", task_no)
         reason = str(exc)[:480]
-        _INLINE_STATUS[task_no] = {"taskNo": task_no, "status": "FAILED", "stage": "FAILED",
-                                   "progress": 0, "errorMsg": reason}
+        _remember_status(task_no, {"taskNo": task_no, "status": "FAILED", "stage": "FAILED",
+                                   "progress": 0, "errorMsg": reason})
         post_callback(
             {"taskNo": task_no, "status": "FAILED", "stage": "FAILED", "progress": 0,
              "retryCount": payload.get("retryCount", 0), "errorMsg": reason},
@@ -98,7 +106,7 @@ async def submit_task(
         raise HTTPException(status_code=400, detail=f"mode must be one of {sorted(VALID_MODES)}")
 
     if settings.inline_exec_mode:
-        _INLINE_STATUS[task_no] = {"taskNo": task_no, "status": "QUEUED", "stage": "QUEUED", "progress": 0}
+        _remember_status(task_no, {"taskNo": task_no, "status": "QUEUED", "stage": "QUEUED", "progress": 0})
         threading.Thread(target=_run_inline, args=(payload, x_trace_id), daemon=True).start()
         logger.info("inline task accepted: %s mode=%s trace=%s", task_no, mode, x_trace_id)
         return JSONResponse(status_code=202,

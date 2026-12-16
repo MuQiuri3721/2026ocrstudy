@@ -133,7 +133,7 @@ public class InteractiveStudyController {
 
         QuestionAnalysis qa = analysisMapper.selectOne(new LambdaQueryWrapper<QuestionAnalysis>()
                 .eq(QuestionAnalysis::getQuestionId, id));
-        String errorType = qa != null && qa.getErrorType() != null ? qa.getErrorType() : "概念混淆";
+        String errorType = qa != null && qa.getErrorType() != null ? qa.getErrorType().trim() : "";
 
         List<String> prereqNames = new ArrayList<>();
         if (!primaryKp.isEmpty()) {
@@ -195,7 +195,11 @@ public class InteractiveStudyController {
         String question;
         if (step == 1) {
             stepTitle = "审题与前置定位";
-            guide = roundPrefix + ack + "先不急着出最终答案。本题易触发「" + errorType + "」" + prereqHint
+            // 正确/未批改的题没有错因：这时不硬贴一个错因标签，改说关键步骤完整性
+            String riskHint = errorType.isEmpty()
+                    ? "本题重点是关键推导步骤的完整性"
+                    : "本题易触发「" + errorType + "」";
+            guide = roundPrefix + ack + "先不急着出最终答案。" + riskHint + prereqHint
                     + "，请对照题干重新核查隐含约束或前提条件，看看原卷作答的第一步漏掉了哪个前提？";
             question = "在「" + (kpName.isEmpty() ? "本题" : kpName) + "」的适用前提中，最容易被忽略的边界条件是什么？";
         } else if (step == 2) {

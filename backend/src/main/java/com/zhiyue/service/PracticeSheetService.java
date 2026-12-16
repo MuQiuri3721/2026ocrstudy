@@ -67,6 +67,7 @@ public class PracticeSheetService {
             Long questionId,
             Long variantId,
             String itemType,
+            String markType,
             String subject,
             String kpCode,
             String kpName,
@@ -90,14 +91,18 @@ public class PracticeSheetService {
             String kpCode = mappings.isEmpty() || mappings.get(0).getKpCode() == null
                     ? "GENERAL" : mappings.get(0).getKpCode();
             QuestionAnalysis analysis = context.analysisByQuestion().get(question.getId());
-            String errorType = analysis == null || analysis.getErrorType() == null
-                    ? "未归因" : analysis.getErrorType();
+            // 练习卷里也会打包正确/未批改的题：它们没有错因，标「无」而不是「未归因」
+            boolean isMistake = "wrong".equals(question.getMarkType()) || "half".equals(question.getMarkType());
+            String errorType = !isMistake ? "无"
+                    : (analysis == null || analysis.getErrorType() == null || analysis.getErrorType().isBlank()
+                            ? "未归因" : analysis.getErrorType());
 
             items.add(new SheetItem(
                     question.getTaskId(),
                     question.getId(),
                     null,
                     "question",
+                    question.getMarkType(),
                     subject,
                     kpCode,
                     context.kpName(kpCode),
@@ -119,6 +124,7 @@ public class PracticeSheetService {
                         question.getId(),
                         variant.getId(),
                         "variant",
+                        question.getMarkType(),
                         subject,
                         variantKp,
                         context.kpName(variantKp),
@@ -134,6 +140,19 @@ public class PracticeSheetService {
             }
         }
         return items;
+    }
+
+    /** 练习卷条目标签：变式题单独标，普通题按批改结果标，避免把正确题印成「错题」。 */
+    private static String itemLabel(SheetItem item) {
+        if ("variant".equals(item.itemType())) {
+            return "变式";
+        }
+        return switch (item.markType() == null ? "none" : item.markType()) {
+            case "wrong" -> "错题";
+            case "half" -> "半对";
+            case "correct" -> "正确";
+            default -> "未批改";
+        };
     }
 
     public Map<String, Object> preview(String subject, Long taskId) {
@@ -173,6 +192,7 @@ public class PracticeSheetService {
                 }
                 view.put("kpCode", item.kpCode());
                 view.put("kpName", item.kpName());
+                view.put("markType", item.markType());
                 view.put("errorType", item.errorType());
                 view.put("difficulty", item.difficulty());
                 view.put("stem", item.stem());
@@ -228,9 +248,12 @@ public class PracticeSheetService {
                 int index = 1;
                 for (SheetItem item : items) {
                     writer.ensure(96);
-                    writer.paragraph(index + ". [" + ("variant".equals(item.itemType()) ? "变式" : "错题")
-                            + "] " + item.stem(), 11.5f);
-                    writer.paragraph("知识点：" + item.kpName() + "    错因：" + item.errorType(), 9.5f);
+                    writer.paragraph(index + ". [" + itemLabel(item) + "] " + item.stem(), 11.5f);
+                    String meta = "知识点：" + item.kpName();
+                    if (!"无".equals(item.errorType())) {
+                        meta += "    错因：" + item.errorType();
+                    }
+                    writer.paragraph(meta, 9.5f);
                     for (int line = 0; line < item.answerSpaceLines(); line++) {
                         writer.answerLine();
                     }

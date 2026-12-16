@@ -81,7 +81,10 @@ public class AnkiExportService {
             StringBuilder back = new StringBuilder();
             back.append("<div class=\"answer\">参考答案：").append(escapeHtml(item.referenceAnswer()))
                     .append("</div>");
-            back.append("<div class=\"error\">错因：").append(escapeHtml(item.errorType())).append("</div>");
+            // 非错题没有错因，不输出「错因：无」这种空卡片
+            if (item.errorType() != null && !item.errorType().isBlank() && !"无".equals(item.errorType())) {
+                back.append("<div class=\"error\">错因：").append(escapeHtml(item.errorType())).append("</div>");
+            }
             back.append("<div class=\"explain\">解析：").append(escapeHtml(item.explanation())).append("</div>");
             appendPrerequisites(back, context, item.kpCode());
             List<String> tags = new ArrayList<>();

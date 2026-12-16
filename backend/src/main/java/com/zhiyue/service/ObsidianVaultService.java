@@ -680,7 +680,11 @@ public class ObsidianVaultService {
                                         List<String> kpCodes, Map<String, KnowledgePoint> kpByCode,
                                         QuestionAnalysis qa, List<VariantQuestion> variants,
                                         Map<String, List<String>> prereqsByKp) {
-        String errType = qa != null && qa.getErrorType() != null ? qa.getErrorType() : "待归因";
+        // 小卷（≤4 题）也会给正确/未批改的题建卡片：这类题没有错因，不能写「待归因」
+        boolean isMistake = "wrong".equals(q.getMarkType()) || "half".equals(q.getMarkType());
+        String errType = !isMistake ? "无"
+                : (qa != null && qa.getErrorType() != null && !qa.getErrorType().isBlank()
+                        ? qa.getErrorType() : "待归因");
         StringBuilder md = new StringBuilder();
         md.append("---\n")
                 .append("type: mistake-card\n")
@@ -689,8 +693,11 @@ public class ObsidianVaultService {
                 .append("qid: Q").append(seq).append("\n")
                 .append("mark: ").append(q.getMarkType() == null ? "none" : q.getMarkType()).append("\n")
                 .append("error_type: ").append(errType).append("\n")
-                .append("tags: [zhiyue/mistake, zhiyue/").append(task.getSubject())
-                .append(", error/").append(sanitize(errType)).append(", flashcard]\n")
+                .append("tags: [zhiyue/mistake, zhiyue/").append(task.getSubject());
+        if (isMistake) {
+            md.append(", error/").append(sanitize(errType));
+        }
+        md.append(", flashcard]\n")
                 .append("---\n\n")
                 .append("# Q").append(seq).append(" · ").append(noteTitle).append("\n\n")
                 .append("> 来源：[[")

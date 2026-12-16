@@ -119,5 +119,18 @@ class MarkdownExportTest {
         assertTrue(markdown.contains("### Q2"));
         long attributionCount = markdown.lines().filter(line -> line.startsWith("- 归因：")).count();
         org.junit.jupiter.api.Assertions.assertEquals(1, attributionCount);
+
+        // 接口读时同样收敛：正确题的 errorType 必须为空，错题保留原错因
+        @SuppressWarnings("unchecked")
+        java.util.List<com.zhiyue.entity.QuestionAnalysis> items =
+                (java.util.List<com.zhiyue.entity.QuestionAnalysis>) resultService.analysis(taskId).get("items");
+        long q1Id = jdbcTemplate.queryForObject("SELECT id FROM question WHERE qid='Q1'", Long.class);
+        java.util.List<String> q1Types = items.stream().filter(item -> item.getQuestionId() == q1Id)
+                .map(com.zhiyue.entity.QuestionAnalysis::getErrorType).toList();
+        java.util.List<String> q2Types = items.stream().filter(item -> item.getQuestionId() == questionId)
+                .map(com.zhiyue.entity.QuestionAnalysis::getErrorType).toList();
+        org.junit.jupiter.api.Assertions.assertEquals(java.util.List.of("概念混淆"), q1Types);
+        org.junit.jupiter.api.Assertions.assertEquals(1, q2Types.size());
+        org.junit.jupiter.api.Assertions.assertNull(q2Types.get(0));
     }
 }

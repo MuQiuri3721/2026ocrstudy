@@ -75,6 +75,18 @@ public class ResultService {
                 .eq(AnalysisResult::getTaskId, taskId));
         List<QuestionAnalysis> items = questionAnalysisMapper.selectList(
                 new LambdaQueryWrapper<QuestionAnalysis>().eq(QuestionAnalysis::getTaskId, taskId));
+        // 旧模型/历史数据会给正确、未批改的题也写错因：读接口时统一收敛，
+        // 否则前端会把这些题显示成「方法缺失」（导出和统计侧已各自过滤）
+        Map<Long, String> markByQuestion = questionMapper.selectList(new LambdaQueryWrapper<Question>()
+                        .eq(Question::getTaskId, taskId)).stream()
+                .collect(Collectors.toMap(Question::getId,
+                        q -> q.getMarkType() == null ? "none" : q.getMarkType(), (a, b) -> a));
+        for (QuestionAnalysis item : items) {
+            String mark = markByQuestion.getOrDefault(item.getQuestionId(), "none");
+            if (!"wrong".equals(mark) && !"half".equals(mark)) {
+                item.setErrorType(null);
+            }
+        }
 
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("taskId", task.getId());

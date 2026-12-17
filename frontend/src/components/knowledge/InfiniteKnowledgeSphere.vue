@@ -1117,7 +1117,8 @@ onBeforeUnmount(() => {
   width: 100%;
   height: 100%;
   cursor: grab;
-  touch-action: none;
+  /* 纵向手势交给页面滚动，横向手势留给球体旋转 */
+  touch-action: pan-y;
 }
 
 .inf-sphere__canvas:active {

@@ -216,8 +216,12 @@ const boot = () => {
     const ratio = Math.min(props.dpr || window.devicePixelRatio || 1, 2)
     const w = Math.max(1, el.clientWidth)
     const h = Math.max(1, el.clientHeight)
-    cv.width = Math.max(1, Math.round(w * ratio))
-    cv.height = Math.max(1, Math.round(h * ratio))
+    const nextW = Math.max(1, Math.round(w * ratio))
+    const nextH = Math.max(1, Math.round(h * ratio))
+    // 尺寸未变时跳过写入，避免 ResizeObserver 回调里反复重置画布缓冲
+    if (cv.width === nextW && cv.height === nextH) return
+    cv.width = nextW
+    cv.height = nextH
   }
 
   const render = () => {
@@ -269,10 +273,15 @@ const boot = () => {
     if (!raf && visible && !document.hidden) raf = requestAnimationFrame(frame)
   }
 
+  let roRaf = 0
   const ro = new ResizeObserver(() => {
-    fit()
-    render()
-    wake()
+    if (roRaf) return
+    roRaf = requestAnimationFrame(() => {
+      roRaf = 0
+      fit()
+      render()
+      wake()
+    })
   })
   ro.observe(el)
   const io = new IntersectionObserver((entries) => {
@@ -290,6 +299,7 @@ const boot = () => {
 
   cleanup = () => {
     cancelAnimationFrame(raf)
+    cancelAnimationFrame(roRaf)
     ro.disconnect()
     io.disconnect()
     gl.deleteBuffer(buf)

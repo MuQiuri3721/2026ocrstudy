@@ -162,6 +162,34 @@ function onCanvasScroll() {
   markScrolling()
 }
 
+/* 主画布之外的「滚动死区」兜底。
+   主画布的滚动链只包含它自己：左侧栏、画布 8px 外边距、圆角外的空白都不在链上
+   （body 是 100% 高且不滚），滚轮落在这些位置时页面完全不动——实测鼠标停在侧栏上
+   滚轮时 main-canvas 的 scrollTop 一次都不变。长页面滚到底后指针很容易移到边缘，
+   体感就是「划不动」。这里把这类滚轮转给主画布；导航列表、内部目录等自身可滚的
+   区域保持原生行为，弹层打开时也不接管。 */
+function hasScrollableAncestor(el: HTMLElement): boolean {
+  let cur: HTMLElement | null = el
+  while (cur && cur !== document.body) {
+    const style = window.getComputedStyle(cur)
+    if (/(auto|scroll)/.test(style.overflowY) && cur.scrollHeight > cur.clientHeight + 1) return true
+    cur = cur.parentElement
+  }
+  return false
+}
+
+function onShellWheel(e: WheelEvent) {
+  const target = e.target as HTMLElement | null
+  const canvas = document.getElementById('main-content')
+  if (!target || !canvas || !e.deltaY) return
+  if (canvas.contains(target)) return
+  if (document.body.style.overflow === 'hidden') return
+  if (document.body.classList.contains('el-popup-parent--hidden')) return
+  if (hasScrollableAncestor(target)) return
+  if (canvas.scrollHeight <= canvas.clientHeight + 1) return
+  canvas.scrollTop += e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY
+}
+
 function handleGlobalShortcut(e: KeyboardEvent) {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault()
@@ -322,7 +350,7 @@ watch(() => auth.demoMode, syncSubjects)
 </script>
 
 <template>
-  <div class="app-shell">
+  <div class="app-shell" @wheel.passive="onShellWheel">
     <a class="skip-link" href="#main-content">跳到主要内容</a>
 
     <!-- 移动端顶栏：抽屉菜单入口 + 当前页标题 + 学科名（桌面端隐藏） -->
@@ -1128,6 +1156,10 @@ watch(() => auth.demoMode, syncSubjects)
   border: 1px solid rgba(46, 67, 92, 0.85);
   overflow-y: auto;
   overflow-x: hidden;
+  /* 常驻滚动条槽位：数据加载完成前后内容高度会跨过滚动阈值，
+     不预留槽位时滚动条出现/消失会让整页内容宽度瞬间变化约 10px，
+     视觉上就是页面一打开「上面的东西在收缩」。 */
+  scrollbar-gutter: stable;
   background: var(--bg-canvas);
   box-shadow: 0 12px 36px rgba(3, 8, 16, 0.45);
 }

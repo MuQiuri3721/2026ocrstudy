@@ -143,6 +143,7 @@ let lastTs = 0
 let lastDrawTs = 0
 const IDLE_FRAME_MS = 33
 let ro: ResizeObserver | null = null
+let roRaf = 0
 
 function syncCanvasSize() {
   const wrap = wrapRef.value
@@ -150,11 +151,18 @@ function syncCanvasSize() {
   if (!wrap || !canvas) return
   const rect = wrap.getBoundingClientRect()
   if (rect.width <= 0 || rect.height <= 0) return
+  dpr = Math.min(2, window.devicePixelRatio || 1)
+  const nextW = Math.round(rect.width * dpr)
+  const nextH = Math.round(rect.height * dpr)
+  // 尺寸没变化时不写 canvas.width/height：写入会清空画布并触发一次布局，
+  // 在 ResizeObserver 回调里同步写会喂出 "loop completed with undelivered notifications"
+  if (canvas.width === nextW && canvas.height === nextH && width.value === rect.width && height.value === rect.height) {
+    return
+  }
   width.value = rect.width
   height.value = rect.height
-  dpr = Math.min(2, window.devicePixelRatio || 1)
-  canvas.width = Math.round(rect.width * dpr)
-  canvas.height = Math.round(rect.height * dpr)
+  canvas.width = nextW
+  canvas.height = nextH
 }
 
 function drawScene(now: number) {
@@ -452,9 +460,14 @@ watch(
 onMounted(() => {
   syncCanvasSize()
   if (wrapRef.value && typeof ResizeObserver !== 'undefined') {
+    // 回调里推迟到下一帧再改尺寸/重绘，避免同帧内「观察 → 改写 → 再次观察」形成 RO 循环
     ro = new ResizeObserver(() => {
-      syncCanvasSize()
-      drawScene(performance.now())
+      if (roRaf) return
+      roRaf = window.requestAnimationFrame(() => {
+        roRaf = 0
+        syncCanvasSize()
+        drawScene(performance.now())
+      })
     })
     ro.observe(wrapRef.value)
   }
@@ -466,6 +479,10 @@ onBeforeUnmount(() => {
   if (rafId) {
     window.cancelAnimationFrame(rafId)
     rafId = 0
+  }
+  if (roRaf) {
+    window.cancelAnimationFrame(roRaf)
+    roRaf = 0
   }
   ro?.disconnect()
   ro = null
@@ -534,7 +551,9 @@ onBeforeUnmount(() => {
   overflow: hidden;
   cursor: grab;
   user-select: none;
-  touch-action: none;
+  /* 纵向手势还给页面滚动：触屏从星核上起手也能正常上下滑页面；
+     横向手势仍交给脚本做旋转，避免整块区域变成「滑动黑洞」。 */
+  touch-action: pan-y;
 }
 
 .core3d:active {

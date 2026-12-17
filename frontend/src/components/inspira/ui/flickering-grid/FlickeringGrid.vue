@@ -136,6 +136,8 @@ function updateCanvasSize() {
   const newWidth = width.value || containerRef.value.clientWidth;
   const newHeight = height.value || containerRef.value.clientHeight;
   if (newWidth <= 0 || newHeight <= 0) return;
+  // 尺寸未变时跳过重设画布，避免 ResizeObserver 回调里反复重建缓冲形成循环
+  if (gridParams.value && canvasSize.value.width === newWidth && canvasSize.value.height === newHeight) return;
 
   canvasSize.value = { width: newWidth, height: newHeight };
   gridParams.value = setupCanvas(canvasRef.value, newWidth, newHeight);

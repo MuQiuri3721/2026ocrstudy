@@ -766,7 +766,8 @@ onBeforeUnmount(() => {
   place-items: center;
   cursor: ew-resize;
   z-index: 6;
-  touch-action: none;
+  /* 对比分割线只吃横向拖动；纵向手势留给页面滚动 */
+  touch-action: pan-y;
 }
 
 .split-handle {

@@ -165,27 +165,48 @@ function onCanvasScroll() {
 /* 主画布之外的「滚动死区」兜底。
    主画布的滚动链只包含它自己：左侧栏、画布 8px 外边距、圆角外的空白都不在链上
    （body 是 100% 高且不滚），滚轮落在这些位置时页面完全不动——实测鼠标停在侧栏上
-   滚轮时 main-canvas 的 scrollTop 一次都不变。长页面滚到底后指针很容易移到边缘，
-   体感就是「划不动」。这里把这类滚轮转给主画布；导航列表、内部目录等自身可滚的
-   区域保持原生行为，弹层打开时也不接管。 */
-function hasScrollableAncestor(el: HTMLElement): boolean {
+   滚轮时 main-canvas 的 scrollTop 一次都不变。
+   侧栏导航（.nav-scroll）这类自身可滚的区域，滚到边界后同样断链（父级是 overflow:hidden），
+   继续滚也不会带动页面，鼠标停在哪就决定能不能滚，体感就是「时好时坏」。
+   这里统一兜底：目标不在主画布内、且沿途所有可滚容器都已到边界时，把滚动转给主画布。 */
+function hasUnfinishedScroller(el: HTMLElement, deltaY: number): boolean {
   let cur: HTMLElement | null = el
   while (cur && cur !== document.body) {
     const style = window.getComputedStyle(cur)
-    if (/(auto|scroll)/.test(style.overflowY) && cur.scrollHeight > cur.clientHeight + 1) return true
+    if (/(auto|scroll)/.test(style.overflowY) && cur.scrollHeight > cur.clientHeight + 1) {
+      if (deltaY > 0 && cur.scrollTop + cur.clientHeight < cur.scrollHeight - 1) return true
+      if (deltaY < 0 && cur.scrollTop > 0) return true
+    }
     cur = cur.parentElement
   }
   return false
 }
 
+/* 关闭的 Element Plus 对话框会把 .el-overlay 留在 DOM 里（display:none），
+   必须按可见性判断，否则会把所有兜底转发全部挡掉。 */
+function hasVisibleOverlay(): boolean {
+  const nodes = document.querySelectorAll<HTMLElement>('.cmd-backdrop, .el-overlay')
+  for (const node of nodes) {
+    const style = window.getComputedStyle(node)
+    if (style.display !== 'none' && style.visibility !== 'hidden') return true
+  }
+  return false
+}
+
 function onShellWheel(e: WheelEvent) {
-  const target = e.target as HTMLElement | null
+  const target = e.target instanceof HTMLElement ? e.target : null
   const canvas = document.getElementById('main-content')
   if (!target || !canvas || !e.deltaY) return
+  // 主画布内交给原生滚动链（内部面板到边界后会自动带动画布）
   if (canvas.contains(target)) return
   if (document.body.style.overflow === 'hidden') return
   if (document.body.classList.contains('el-popup-parent--hidden')) return
-  if (hasScrollableAncestor(target)) return
+  // 全局弹层（命令面板 / Element Plus 遮罩）打开时不接管
+  if (hasVisibleOverlay()) return
+  // 表单控件上的滚轮可能是调节数值，保持原生行为
+  if (target.closest('input, textarea, select, [role="slider"], .el-input-number, .el-slider')) return
+  // 沿途还有没滚到头的容器：让浏览器原生滚它
+  if (hasUnfinishedScroller(target, e.deltaY)) return
   if (canvas.scrollHeight <= canvas.clientHeight + 1) return
   canvas.scrollTop += e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY
 }
@@ -227,6 +248,8 @@ onMounted(() => {
   visitedRoutes.add(route.path)
   window.addEventListener('keydown', handleGlobalShortcut)
   document.addEventListener('visibilitychange', syncVisibility)
+  // 挂在 document 上：滚轮落在 Teleport 到 body 的浮层（提示、toast 等）里也能兜底
+  document.addEventListener('wheel', onShellWheel, { passive: true })
   syncVisibility()
   scheduleRoutePrefetch()
 })
@@ -234,6 +257,7 @@ onMounted(() => {
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', handleGlobalShortcut)
   document.removeEventListener('visibilitychange', syncVisibility)
+  document.removeEventListener('wheel', onShellWheel)
   if (scrollIdleTimer) window.clearTimeout(scrollIdleTimer)
   if (skeletonRaf) cancelAnimationFrame(skeletonRaf)
   document.documentElement.classList.remove('is-scrolling', 'is-tab-hidden')
@@ -350,7 +374,7 @@ watch(() => auth.demoMode, syncSubjects)
 </script>
 
 <template>
-  <div class="app-shell" @wheel.passive="onShellWheel">
+  <div class="app-shell">
     <a class="skip-link" href="#main-content">跳到主要内容</a>
 
     <!-- 移动端顶栏：抽屉菜单入口 + 当前页标题 + 学科名（桌面端隐藏） -->

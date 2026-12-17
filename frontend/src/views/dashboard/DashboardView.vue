@@ -5,6 +5,8 @@ import { toast } from 'vue-sonner'
 import echarts, { type EChartsType } from '@/utils/echarts'
 import { ArrowRight, Box, Clock3, FileText, FileUp, GitBranch, LayoutGrid, X } from 'lucide-vue-next'
 import { api } from '@/api/client'
+import LoadErrorState from '@/components/LoadErrorState.vue'
+import { useLoadError } from '@/composables/useLoadError'
 import type {
   KpPrediction,
   KpPredictionItem,
@@ -679,10 +681,17 @@ function onChapterViewEntered() {
   })
 }
 
+/* 窗口缩放会连续触发大量 resize 事件，ECharts 每次 resize 都要重算 transform 与画布尺寸；
+   用 rAF 合并到每帧最多一次，视觉结果完全一致但省掉成批的重算。 */
+let resizeRaf = 0
 function handleResize() {
-  barChart?.resize()
-  pieChart?.resize()
-  lineChart?.resize()
+  if (resizeRaf) return
+  resizeRaf = requestAnimationFrame(() => {
+    resizeRaf = 0
+    barChart?.resize()
+    pieChart?.resize()
+    lineChart?.resize()
+  })
 }
 
 function triggerCalibrationSweep() {
@@ -698,12 +707,16 @@ function triggerCalibrationSweep() {
 
 let dashboardRequest: Promise<void> | null = null
 
+/* 看板接口挂了时概览/趋势/热力图全空，若不区分就会被读成「今天还没学习」 */
+const { error: loadError, capture: captureLoadError, clear: clearLoadError } = useLoadError('加载学情看板失败')
+
 function loadDashboard(): Promise<void> {
   if (dashboardRequest) return dashboardRequest
   dashboardRequest = (async () => {
     loading.value = true
     profile.value = null
     focusedChapter.value = null
+    clearLoadError()
     try {
       const sub = subjectStore.activeSubject
       const [ov, tr, hm] = await Promise.all([
@@ -721,6 +734,7 @@ function loadDashboard(): Promise<void> {
         })
         .catch(() => null)
     } catch (err) {
+      captureLoadError(err, '加载学情看板失败')
       toast.error(err instanceof Error ? err.message : '加载学情看板失败')
     } finally {
       loading.value = false
@@ -783,6 +797,8 @@ onDeactivated(() => {
 onBeforeUnmount(() => {
   viewActive.value = false
   if (calibTimer) window.clearTimeout(calibTimer)
+  if (resizeRaf) cancelAnimationFrame(resizeRaf)
+  resizeRaf = 0
   window.removeEventListener('resize', handleResize)
   barChart?.dispose()
   pieChart?.dispose()
@@ -793,6 +809,13 @@ onBeforeUnmount(() => {
 <template>
   <OpticalClickSpark>
     <div class="page-container" v-loading="loading">
+      <LoadErrorState
+        v-if="!loading && loadError"
+        style="margin-bottom: 14px"
+        :message="loadError"
+        title="学情看板数据没能加载出来"
+        @retry="loadDashboard()"
+      />
       <!-- 学科切换校准扫描线 -->
       <div v-if="calibrating" class="calibration-sweep" aria-hidden="true" />
 

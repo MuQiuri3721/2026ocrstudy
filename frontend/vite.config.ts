@@ -1,10 +1,41 @@
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import tailwindcss from '@tailwindcss/vite'
 import { fileURLToPath, URL } from 'node:url'
 
+// 构建指纹：每次 build 生成唯一 id。
+// 1) 注入 index.html 的 meta 标签，让前端知道自己跑的是哪一次构建；
+// 2) 产出 build-info.json，让前端能对比「服务器上的最新构建」并提示用户刷新。
+// 目的：vite preview 不热更新，标签页很容易长期停留在旧构建上而无人察觉
+//       （旧构建 = 旧动效 + 旧优化，体感就是「滚动卡、切页卡」）。
+const buildId = new Date().toISOString().replace(/[-:.]/g, '').slice(0, 15) + '-' + Math.random().toString(36).slice(2, 8)
+
+function buildStampPlugin(): Plugin {
+  return {
+    name: 'zhiyue-build-stamp',
+    apply: 'build',
+    transformIndexHtml(html) {
+      return html.replace('</head>', `  <meta name="zhiyue-build-id" content="${buildId}" />\n</head>`)
+    },
+    generateBundle() {
+      this.emitFile({
+        type: 'asset',
+        fileName: 'build-info.json',
+        source: JSON.stringify({ id: buildId, builtAt: new Date().toISOString() })
+      })
+    }
+  }
+}
+
+// 说明：Vite 的 preview / dev 服务器对所有响应都发
+//   Cache-Control: no-cache + ETag（已实测：/、/login、/build-info.json、
+//   /assets/*.js 全部是 no-cache），所以「刷新一次就一定拿到最新构建」
+//   本来就是服务端保证的，不需要额外的缓存中间件。
+// 真正的问题不是缓存，而是**标签页从未被刷新过**——这由下面的构建指纹
+// 与新版本提示条来解决。
+
 export default defineConfig({
-  plugins: [vue(), tailwindcss()],
+  plugins: [vue(), tailwindcss(), buildStampPlugin()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url))

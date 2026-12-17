@@ -38,6 +38,9 @@ data/knowledge/sources/
 # 卡片增强中间产物（可由 generate_cards.py 重建）
 data/knowledge/subjects/*/chunks.base.json
 
+# 文档改写前的本地备份（勿入库）
+*.bak-20261217
+
 # 本地缓存与产物（勿入库）
 ai-service/.pipcache/
 ai-service/.tmp/

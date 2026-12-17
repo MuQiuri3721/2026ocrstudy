@@ -179,8 +179,8 @@
       "indexPath": "subjects/college_math/index/faiss.index",
       "chunkCount": 225,
       "vectorDim": 512,
-      "p50Ms": 16.8111,
-      "p95Ms": 22.3329,
+      "p50Ms": 1.3598,
+      "p95Ms": 12.3717,
       "indexBytes": 460845,
       "faissReady": true
     },
@@ -399,8 +399,8 @@
       "indexPath": "subjects/linear_algebra/index/faiss.index",
       "chunkCount": 157,
       "vectorDim": 512,
-      "p50Ms": 14.1857,
-      "p95Ms": 17.6733,
+      "p50Ms": 1.2777,
+      "p95Ms": 9.8572,
       "indexBytes": 321581,
       "faissReady": true
     },

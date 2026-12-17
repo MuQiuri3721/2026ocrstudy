@@ -12,14 +12,37 @@ $PidFile = Join-Path $Root ".demo_pids.json"
 function Stop-DemoServices {
     if (Test-Path $PidFile) {
         try {
-            $pids = Get-Content $PidFile -Raw -Encoding UTF8 | ConvertFrom-Json
-            foreach ($p in $pids) {
-                $proc = Get-Process -Id $p -ErrorAction SilentlyContinue
-                if ($proc) {
-                    # 连子进程一起结束，避免只关掉 PowerShell 窗口、java/uvicorn/node 残留占端口
-                    & taskkill /F /T /PID $p 2>&1 | Out-Null
-                    Write-Host "[已停止] PID=$p ($($proc.ProcessName) 及子进程)"
+            # 注意：PowerShell 5.1 的 ConvertFrom-Json 不解包顶层数组，
+            # 若用 @( ) 包裹会把整个数组当成单个元素，导致只处理第一条记录。
+            $records = Get-Content $PidFile -Raw -Encoding UTF8 | ConvertFrom-Json
+            if ($records -isnot [array]) { $records = @($records) }
+            foreach ($rec in $records) {
+                # 旧版纯数字记录没有进程身份信息；Windows 会回收并复用 PID，
+                # 仅凭 PID 结束进程可能误杀系统服务（实测 svchost 曾占用已释放的 PID）。
+                # 无法校验身份时一律不自动结束，交由人工确认。
+                if ($rec -is [string] -or $rec -is [int] -or $rec -is [long]) {
+                    Write-Warning "PID 记录为旧格式（缺少进程身份信息），为避免误杀系统进程已跳过：PID=$rec。请手动关闭对应终端窗口。"
+                    continue
                 }
+                $targetPid = [int]$rec.pid
+                $proc = Get-Process -Id $targetPid -ErrorAction SilentlyContinue
+                if (-not $proc) { continue }
+                # 三重校验：PID + 进程名 + 启动时间，任一不符即判定为 PID 复用并跳过
+                $nameOk = ([string]$rec.name -eq $proc.ProcessName)
+                $startOk = $true
+                if ($rec.startTime) {
+                    try {
+                        $expected = [datetime]::Parse([string]$rec.startTime)
+                        $startOk = ([Math]::Abs(($proc.StartTime - $expected).TotalSeconds) -le 2)
+                    } catch { $startOk = $true }
+                }
+                if (-not ($nameOk -and $startOk)) {
+                    Write-Warning ("PID={0} 当前为 '{1}'（记录期望 '{2}'），疑似 PID 复用，已跳过以免误杀，请手动确认。" -f $targetPid, $proc.ProcessName, $rec.name)
+                    continue
+                }
+                # 连子进程一起结束，避免只关掉 PowerShell 窗口、java/uvicorn/node 残留占端口
+                & taskkill /F /T /PID $targetPid 2>&1 | Out-Null
+                Write-Host "[已停止] PID=$targetPid ($($proc.ProcessName) 及子进程)"
             }
         } catch {
             Write-Warning "读取 PID 记录失败，请手动关闭弹出的终端窗口。"
@@ -125,7 +148,19 @@ Write-Host "[3/3] 前端端口：$FrontPort"
 $FrontCmd = "Set-Location '$FrontendDir'; npm run dev -- --host 127.0.0.1 --port $FrontPort"
 $FrontProc = Start-Process powershell -ArgumentList "-NoExit", "-Command", $FrontCmd -PassThru
 $StartedPids += $FrontProc.Id
-$StartedPids | ConvertTo-Json | Set-Content -Path $PidFile -Encoding UTF8
+# PID 记录附带进程名与启动时间；停止时据此校验进程身份，
+# 避免 Windows 回收复用 PID 后 taskkill 误杀无关进程（如系统 svchost）。
+$procRecords = foreach ($sp in $StartedPids) {
+    $spProc = Get-Process -Id $sp -ErrorAction SilentlyContinue
+    if ($spProc) {
+        [PSCustomObject]@{
+            pid       = $sp
+            name      = $spProc.ProcessName
+            startTime = $spProc.StartTime.ToString("o")
+        }
+    }
+}
+$procRecords | ConvertTo-Json | Set-Content -Path $PidFile -Encoding UTF8
 # 5. 等服务真正就绪再打开页面（后端冷启动可能要十几秒）
 Write-Host ""
 Write-Host "已拉起全部进程，等待服务就绪..." -ForegroundColor Green

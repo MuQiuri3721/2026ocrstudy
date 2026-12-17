@@ -14,6 +14,8 @@ import {
   Sparkles
 } from 'lucide-vue-next'
 import { api } from '@/api/client'
+import LoadErrorState from '@/components/LoadErrorState.vue'
+import { useLoadError } from '@/composables/useLoadError'
 import type { ReviewItem } from '@/types/domain'
 import { useSubjectStore } from '@/stores/subject'
 import MathText from '@/components/MathText.vue'
@@ -100,14 +102,19 @@ function jumpToCard(id: number) {
 
 let queueRequest: Promise<void> | null = null
 
+/* 队列拉不到时牌堆是空的 —— 那是「服务挂了」，不是「今天没到复习时间」 */
+const { error: loadError, capture: captureLoadError, clear: clearLoadError } = useLoadError('加载今日复习队列失败')
+
 function loadQueue(): Promise<void> {
   if (queueRequest) return queueRequest
   queueRequest = (async () => {
     loading.value = true
+    clearLoadError()
     try {
       queue.value = await api.getTodayReviews(subjectStore.activeSubject)
       showAnswer.value = false
     } catch (err) {
+      captureLoadError(err, '加载今日复习队列失败')
       toast.error(err instanceof Error ? err.message : '加载今日复习队列失败')
     } finally {
       loading.value = false
@@ -210,6 +217,13 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="page-container is-fill" v-loading="loading">
+    <LoadErrorState
+      v-if="!loading && loadError"
+      style="margin-bottom: 14px"
+      :message="loadError"
+      title="今日复习队列没能加载出来"
+      @retry="loadQueue()"
+    />
     <header class="page-header">
       <div>
         <div class="page-header__eyebrow">FSRS 记忆闭环 · 靶向特训中心</div>

@@ -110,6 +110,12 @@ class TestSubjectRegistryIntegration:
         assert codes <= set(SUBJECT_LABELS)
         assert subject_label("science_primary") == "小学科学"
 
+    def test_unknown_subject_label_does_not_fall_back_to_math(self):
+        """未知学科码要显示自身，不能静默套用「高中数学」——否则故障提示会误导用户。"""
+        assert subject_label("no_such_subject_xyz") == "no_such_subject_xyz"
+        assert subject_label("") == "高中数学"
+        assert subject_label(None) == "高中数学"
+
     def test_unknown_subject_uses_its_own_taxonomy_questions(self):
         questions = demo_questions("science_primary")
         assert len(questions) == 3

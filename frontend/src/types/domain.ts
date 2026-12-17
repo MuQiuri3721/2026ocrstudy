@@ -445,6 +445,10 @@ export interface ChatTurn {
   model?: string
   grounded?: boolean
   tier?: TierInfo
+  /** 知识库检索环节的工程故障描述；非空表示本条回复没有知识卡片依据 */
+  retrievalError?: string
+  /** 是否召回了候选知识卡片；用于区分「没写引用编号」与「确实未命中知识卡」 */
+  retrieved?: boolean
   createdAt?: number
 }
 
@@ -455,6 +459,10 @@ export interface ChatReply {
   model?: string
   grounded?: boolean
   tier?: TierInfo
+  /** 知识库检索环节的工程故障描述；非空表示本条回复没有知识卡片依据 */
+  retrievalError?: string
+  /** 是否召回了候选知识卡片；用于区分「没写引用编号」与「确实未命中知识卡」 */
+  retrieved?: boolean
   threadId?: number
 }
 

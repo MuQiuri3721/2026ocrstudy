@@ -2,6 +2,8 @@
 import { computed, defineAsyncComponent, nextTick, onActivated, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
+import LoadErrorState from '@/components/LoadErrorState.vue'
+import { useLoadError } from '@/composables/useLoadError'
 import {
   ArrowRight,
   Brain,
@@ -90,8 +92,12 @@ function renderRadar() {
   })
 }
 
+/* 画像拉不到时雷达/靶点/错因全是空态文案，会被读成「这个学科没有数据」 */
+const { error: loadError, capture: captureLoadError, clear: clearLoadError } = useLoadError('加载个人认知画像失败')
+
 async function loadAll() {
   loading.value = true
+  clearLoadError()
   try {
     const p = await api.getLearnerProfile(subjectStore.activeSubject)
     profile.value = p
@@ -100,6 +106,7 @@ async function loadAll() {
     await nextTick()
     renderRadar()
   } catch (err) {
+    captureLoadError(err, '加载个人认知画像失败')
     toast.error(err instanceof Error ? err.message : '加载个人认知画像失败')
   } finally {
     loading.value = false
@@ -140,6 +147,13 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="page-container is-fill" v-loading="loading">
+    <LoadErrorState
+      v-if="!loading && loadError"
+      style="margin-bottom: 14px"
+      :message="loadError"
+      title="个人认知画像没能加载出来"
+      @retry="loadAll()"
+    />
     <header class="page-header">
       <div>
         <h1 class="page-header__title">个人认知画像 · {{ subjectStore.activeLabel }}</h1>

@@ -113,4 +113,10 @@ def _taxonomy_demo_questions(subject: str) -> list[str]:
 
 
 def subject_label(subject: str | None) -> str:
-    return SUBJECT_LABELS.get(subject or "math_high", "高中数学")
+    """学科码 -> 中文名。
+
+    未知学科码回退成学科码本身，不要静默套用「高中数学」：
+    检索故障提示里写错学科名会直接误导用户（实测曾把任意未知学科报成高中数学）。
+    """
+    code = (subject or "math_high").strip() or "math_high"
+    return SUBJECT_LABELS.get(code, code)

@@ -335,6 +335,8 @@ async function send() {
       model: reply.model,
       grounded: reply.grounded,
       tier: reply.tier,
+      retrievalError: reply.retrievalError,
+      retrieved: reply.retrieved,
       createdAt: Date.now()
     })
     if (!auth.demoMode && thread.serverId) {
@@ -483,6 +485,16 @@ onMounted(async () => {
                 >
                   [{{ c }}] 查看知识卡
                 </button>
+              </div>
+              <div
+                v-else-if="m.role === 'assistant' && m.retrievalError"
+                class="msg-nocite msg-nocite--warn"
+                :title="m.retrievalError"
+              >
+                知识库检索异常 · 本条未作讲解（{{ m.retrievalError }}）
+              </div>
+              <div v-else-if="m.role === 'assistant' && m.retrieved" class="msg-nocite">
+                已检索到知识卡 · 本条未标注引用编号，请对照卡片核对
               </div>
               <div v-else-if="m.role === 'assistant'" class="msg-nocite">
                 未命中知识卡 · 本条为通用引导
@@ -951,6 +963,11 @@ onMounted(async () => {
   margin-top: 7px;
   font-size: 10.5px;
   color: var(--ink-subtle);
+}
+
+.msg-nocite--warn {
+  color: var(--vermilion);
+  word-break: break-all;
 }
 
 .cite-btn {

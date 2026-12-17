@@ -141,6 +141,63 @@ function execute(item: PaletteAction) {
   close()
 }
 
+/* 键盘导航：↑↓ 选择、Enter 执行、Home/End 跳首尾。
+   之前面板只支持鼠标点击，等于把「快捷搜索」的键盘路径整个断了：
+   Ctrl+K 打开 → 输入关键词 → 结果出来了，按回车却没有任何反应。 */
+const activeIndex = ref(-1)
+const listRef = ref<HTMLElement | null>(null)
+
+const flatItems = computed(() => filtered.value)
+const activeId = computed(() => (activeIndex.value >= 0 ? flatItems.value[activeIndex.value]?.id ?? '' : ''))
+
+function scrollActiveIntoView() {
+  nextTick(() => {
+    const el = listRef.value?.querySelector('.cmd-item.is-active') as HTMLElement | null
+    el?.scrollIntoView({ block: 'nearest' })
+  })
+}
+
+function moveActive(delta: number) {
+  const n = flatItems.value.length
+  if (!n) {
+    activeIndex.value = -1
+    return
+  }
+  const cur = activeIndex.value
+  activeIndex.value = cur < 0 ? (delta > 0 ? 0 : n - 1) : (cur + delta + n) % n
+  scrollActiveIntoView()
+}
+
+function handleInputKey(e: KeyboardEvent) {
+  if (e.key === 'ArrowDown') {
+    e.preventDefault()
+    moveActive(1)
+    return
+  }
+  if (e.key === 'ArrowUp') {
+    e.preventDefault()
+    moveActive(-1)
+    return
+  }
+  if (e.key === 'Home') {
+    e.preventDefault()
+    activeIndex.value = flatItems.value.length ? 0 : -1
+    scrollActiveIntoView()
+    return
+  }
+  if (e.key === 'End') {
+    e.preventDefault()
+    activeIndex.value = flatItems.value.length - 1
+    scrollActiveIntoView()
+    return
+  }
+  if (e.key === 'Enter') {
+    e.preventDefault()
+    const item = flatItems.value[activeIndex.value]
+    if (item) execute(item)
+  }
+}
+
 function handleGlobalKey(e: KeyboardEvent) {
   if (e.key === 'Escape' && props.modelValue) {
     close()
@@ -152,6 +209,7 @@ watch(
   async (open) => {
     if (open) {
       query.value = ''
+      activeIndex.value = 0
       await nextTick()
       inputRef.value?.focus()
       void ensureSearchIndex()
@@ -159,6 +217,12 @@ watch(
   },
   { immediate: true }
 )
+
+// 查询词一变就回到第一条（与常见命令面板一致），并把索引夹回有效范围
+watch(filtered, (list) => {
+  if (!props.modelValue) return
+  activeIndex.value = list.length ? 0 : -1
+})
 
 onMounted(() => window.addEventListener('keydown', handleGlobalKey))
 onBeforeUnmount(() => window.removeEventListener('keydown', handleGlobalKey))
@@ -177,10 +241,11 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleGlobalKey))
               type="text"
               class="cmd-input"
               placeholder="搜索页面、笔记、试卷或学科包..."
+              @keydown="handleInputKey"
             />
             <kbd class="cmd-kbd">ESC</kbd>
           </div>
-          <div class="cmd-body">
+          <div class="cmd-body" ref="listRef">
             <div v-for="[group, items] in grouped" :key="group" class="cmd-group">
               <div class="cmd-group-title">{{ group }}</div>
               <button
@@ -188,7 +253,10 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleGlobalKey))
                 :key="item.id"
                 type="button"
                 class="cmd-item"
+                :class="{ 'is-active': item.id === activeId }"
+                :aria-selected="item.id === activeId"
                 @click="execute(item)"
+                @mousemove="activeIndex = flatItems.indexOf(item)"
               >
                 <component :is="item.icon" :size="15" class="cmd-item-icon" />
                 <span class="cmd-item-label">{{ item.label }}</span>
@@ -293,7 +361,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleGlobalKey))
   transition: background-color 0.12s ease;
 }
 
-.cmd-item:hover {
+.cmd-item:hover,
+.cmd-item.is-active {
   background: var(--bg-surface-muted);
 }
 

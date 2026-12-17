@@ -21,6 +21,8 @@ import {
   XCircle
 } from 'lucide-vue-next'
 import { api } from '@/api/client'
+import LoadErrorState from '@/components/LoadErrorState.vue'
+import { useLoadError } from '@/composables/useLoadError'
 import type {
   ParseTaskItem,
   QuestionItem,
@@ -174,6 +176,9 @@ const taskId = computed(() => {
   return Number.isFinite(n) && n > 0 ? n : null
 })
 const emptyNoTasks = ref(false)
+/* 后端不可用时不能显示成「暂无试卷」——那是空态文案，会把用户往「去上传试卷」的错误方向引导。
+   这里单独留一份持久的失败态，并给一个就地重试入口。 */
+const { error: loadError, capture: captureLoadError, clear: clearLoadError } = useLoadError('加载试卷解析结果失败')
 
 const filteredQuestions = computed(() => {
   if (filterMode.value === 'wrong') return questions.value.filter((q) => q.markType === 'wrong' || q.markType === 'half')
@@ -220,7 +225,11 @@ async function resolveFallbackTaskId(): Promise<number | null> {
     const list = await api.listTasks()
     const preferred = list.find((t) => t.status === 'SUCCEEDED') || list[0]
     return preferred ? preferred.id : null
-  } catch {
+  } catch (err) {
+    /* 接口挂了 ≠ 没有任务。原来这里直接吞掉错误返回 null，
+       外层只能走「暂无试卷」分支 —— 后端一挂就把故障显示成空态，
+       还引导用户「去上传试卷」，方向完全错了。这里把失败态记下来。 */
+    captureLoadError(err, '加载试卷列表失败')
     return null
   }
 }
@@ -229,6 +238,7 @@ async function loadAll() {
   if (route.name !== 'task-detail') return
   loading.value = true
   emptyNoTasks.value = false
+  clearLoadError()
   try {
     let resolvedId = taskId.value
     if (!resolvedId) {
@@ -282,6 +292,7 @@ async function loadAll() {
       document.querySelector('.viewer-shell')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
     }
   } catch (err) {
+    captureLoadError(err, '加载试卷解析结果失败')
     toast.error(err instanceof Error ? err.message : '加载试卷解析结果失败')
   } finally {
     loading.value = false
@@ -483,7 +494,16 @@ onBeforeUnmount(() => {
 <template>
   <OpticalClickSpark>
   <div class="page-container is-fill" v-loading="loading">
-    <div v-if="!loading && emptyNoTasks" class="paper-card" style="padding: 48px 24px; text-align: center">
+    <!-- 失败态：接口异常时不能落到下面的「暂无试卷」空态里 -->
+    <div v-if="!loading && loadError" class="paper-card" style="padding: 24px">
+      <LoadErrorState
+        :message="loadError"
+        title="试卷归因数据没能加载出来"
+        retry-label="重新加载"
+        @retry="loadAll()"
+      />
+    </div>
+    <div v-if="!loading && emptyNoTasks && !loadError" class="paper-card" style="padding: 48px 24px; text-align: center">
       <div style="font-family: var(--font-serif); font-size: 18px; font-weight: 600; color: var(--ink-primary)">
         当前账号暂无已完成解析的试卷
       </div>

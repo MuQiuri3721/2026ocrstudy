@@ -59,7 +59,7 @@
 - **结果/分析**：结论回原卷 bbox 高亮；可校准预测（90% 置信区间 + ECE）；what-if 先修沙盘；90 天热力图；多卷成长对比（AI 评语后台异步，首次 `coachPending=true`，十几秒后缓存替换为 `model=qwen-plus`）；提示词分层 Triage T0–T4。
 - **注册**：图形验证码（easy-captcha）+ 短信验证码（阿里云 dypns 短信认证服务，签名「恒创联众」、模板 `100001`，需带 `${min}` 参数）；本地也支持 `log` 提供方在日志回显验证码。
 - **2026-12-16 改动**：错因只归属错题（接口/导出/统计/笔记/练习卷/Anki 全出口一致）；重新归因按题替换变式；默认档改精档；精档一次外呼同时取题干与手写作答；红笔检测加饱和度/亮度门槛（肤色/红章/暗桌面不再误判）；启动预热 OCR。
-- **测试**：后端 `mvn test` 148 通过（1 skip）；AI `pytest` 217 通过（覆盖率 ~86%）；前端 vitest 32 通过 + `npm run build` 通过；接口冒烟 15 项全通。
+- **测试**：后端 `mvn test` 148 通过（1 skip）；AI `pytest` 226 通过（覆盖率 86.78%）；前端 vitest 32 通过 + `npm run build` 通过；接口冒烟 15 项全通。
 - **文档**：`docs/DELIVERY_HANDOFF.md`（当前状态/启动/指标/交接清单，**先读这个**）；`docs/HANDOFF_AI_WORKLOG.md`（工作记录）；`docs/plan/project-plan.tex` 与 `知阅启思-项目计划书.pdf`（初赛材料）；`docs/BENCHMARK_*.md`；`docs/PROFILE_METHODOLOGY.md`；`docs/SMS_SETUP.md`；`docs/PRECISE_PARSE_MINERU.md`；`docs/FINAL_ACCEPTANCE_REPORT.md`。
 
 ## 5. 已知问题

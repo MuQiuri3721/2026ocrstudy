@@ -27,22 +27,24 @@ SOCRATIC_SYSTEM = (
     "1) 不直接给出最终答案或完整解题步骤；\n"
     "2) 每轮只推进一小步：先用一句话复述学生的卡点，再给 1 个聚焦追问或极小的提示；\n"
     "3) 需要给公式骨架时，最多留一个空位让学生自己补全；\n"
-    "4) 只能引用下方知识卡片的编号，格式如 [PHY-MAG-04-0003]，没有依据就不要编号；\n"
+    "4) 用下方知识卡片的编号标注依据，格式如 [PHY-MAG-04-0003]，每轮至少引用一个编号；确实没有可用卡片时才不引用；\n"
     "5) 中文，{limit} 字以内，公式用 $...$ 包裹；\n"
     "6) 学生明确说“直接告诉我”时，也只给方法方向，仍留一步让他自己算；\n"
     "7) 本题层级 {tier_label}：最多推进 {steps} 个小步，不要一次给完整解答。\n"
-    "可用知识卡片：\n{cards}"
+    "可用知识卡片：\n{cards}\n"
+    "本轮可引用的编号（必须从中选择）：{codes}"
 )
 
 DIRECT_SYSTEM = (
     "你是「知阅启思」{subject}学科的讲解答疑助手。\n"
     "要求：\n"
     "1) 先给结论或核心公式，再给 2–4 步推导/要点，避免空话；\n"
-    "2) 引用下方知识卡片编号（如 [PHY-MAG-04-0003]），没有依据时说明“以下为通用讲解”；\n"
+    "2) 用下方知识卡片编号标注依据（如 [PHY-MAG-04-0003]），每条结论后至少引用一个编号；确实没有任何可用卡片时才说明“以下为通用讲解”；\n"
     "3) 中文，{limit} 字以内，公式用 $...$ 包裹；\n"
     "4) 结尾给 1 条自查建议（学生可以立刻做的一步）；\n"
     "5) 本题层级 {tier_label}：{tier_rule}\n"
-    "可用知识卡片：\n{cards}"
+    "可用知识卡片：\n{cards}\n"
+    "本轮可引用的编号（必须从中选择）：{codes}"
 )
 
 
@@ -50,6 +52,13 @@ def _card_lines(chunks: list[RetrievedChunk]) -> str:
     if not chunks:
         return "（暂无知识卡片，请基于学科常识作答并说明没有引用依据）"
     return "\n".join(f"[{c.chunk_code}] {c.content[:200]}" for c in chunks[:5])
+
+
+def _card_code_list(chunks: list[RetrievedChunk]) -> str:
+    """把候选编号单独列出，降低模型漏写引用编号的概率。"""
+    if not chunks:
+        return "（无）"
+    return "、".join(f"[{c.chunk_code}]" for c in chunks[:5])
 
 
 def _normalize_messages(messages: list[dict] | None) -> list[dict[str, str]]:
@@ -103,6 +112,7 @@ def _mock_reply(mode: str, question: str, chunks: list[RetrievedChunk],
             "citations": [code] if code else [],
             "model": "offline-socratic",
             "grounded": bool(chunks),
+            "retrieved": bool(chunks),
             "tier": tier,
         }
 
@@ -138,6 +148,7 @@ def _mock_reply(mode: str, question: str, chunks: list[RetrievedChunk],
         "citations": [code] if code else [],
         "model": "offline-direct",
         "grounded": bool(chunks),
+        "retrieved": bool(chunks),
         "tier": tier,
     }
 
@@ -149,8 +160,14 @@ def generate_chat_reply(
     messages: list[dict] | None,
     subject: str = "math_high",
     retrievals: list[RetrievedChunk] | None = None,
+    retrieval_error: str | None = None,
 ) -> dict[str, Any]:
-    """生成一轮对话回复，返回统一结构给 Java 侧。"""
+    """生成一轮对话回复，返回统一结构给 Java 侧。
+
+    retrieval_error 非空表示分片检索环节发生工程故障（而非语义未命中）。
+    故障时回复拿不到任何知识卡片约束，调用方必须能感知这一降级，
+    不能把它与「正常检索到 0 条、模型声明无引用依据」混为一谈。
+    """
     normalized_mode = "socratic" if str(mode).lower() == "socratic" else "direct"
     history = _normalize_messages(messages)
     question = next((m["content"] for m in reversed(history) if m["role"] == "user"), "").strip()
@@ -163,11 +180,35 @@ def generate_chat_reply(
     default_limit = SOCRATIC_LIMIT if normalized_mode == "socratic" else spec.reply_limit
     limit = min(default_limit, spec.reply_limit)
 
+    if retrieval_error:
+        # 检索环节发生工程故障（分片缺失 / 索引未构建 / 向量维度不匹配 / 嵌入模型损坏）：
+        # 此时既拿不到知识卡片，也没有引用闭合校验约束模型输出，让模型继续作答等于
+        # 绕过整套防幻觉机制——实测会凭空编造题目与解法，且用户无从分辨。
+        # 与单题归因 analyze_with_guard「无召回即拒答」的处理取向保持一致。
+        return {
+            "reply": (
+                f"「{subject_label(subject)}」的知识库检索暂时不可用（{retrieval_error}），"
+                "本次不给出讲解，以免提供没有知识卡片依据的内容。"
+                "请稍后重试，或改问其他学科。"
+            ),
+            "mode": normalized_mode,
+            "citations": [],
+            "model": "degraded-no-retrieval",
+            "grounded": False,
+            "retrieved": False,
+            "tier": tier,
+            "retrievalError": retrieval_error,
+        }
+
     if getattr(llm, "mock", True):
-        return _mock_reply(normalized_mode, question, chunks, spec)
+        result = _mock_reply(normalized_mode, question, chunks, spec)
+        if retrieval_error:
+            result["retrievalError"] = retrieval_error
+        return result
 
     template = SOCRATIC_SYSTEM if normalized_mode == "socratic" else DIRECT_SYSTEM
     system = template.format(subject=subject_label(subject), limit=limit, cards=_card_lines(chunks),
+                             codes=_card_code_list(chunks),
                              tier_label=spec.label, tier_rule=spec.rule, steps=max(spec.steps, 1))
     payload_messages: list[dict[str, str]] = [{"role": "system", "content": system}]
     payload_messages += history[-MAX_HISTORY:]
@@ -190,14 +231,23 @@ def generate_chat_reply(
         if not reply:
             raise ValueError("empty reply")
         citations = _extract_citations(reply, allowed)
-        return {
+        result = {
             "reply": reply,
             "mode": normalized_mode,
             "citations": citations,
             "model": llm.model,
             "grounded": bool(citations),
+            # retrieved 区分「检索到候选卡片但模型没写编号」与「确实没有召回卡片」：
+            # 前者答案本身有依据，只是没标注引用编号，不能与未命中知识卡混为一谈。
+            "retrieved": bool(chunks),
             "tier": tier,
         }
+        if retrieval_error:
+            result["retrievalError"] = retrieval_error
+        return result
     except Exception as exc:  # noqa: BLE001 - 任何异常都降级到确定性回复
         logger.warning("对话 LLM 调用降级: %s", exc)
-        return _mock_reply(normalized_mode, question, chunks, spec)
+        result = _mock_reply(normalized_mode, question, chunks, spec)
+        if retrieval_error:
+            result["retrievalError"] = retrieval_error
+        return result

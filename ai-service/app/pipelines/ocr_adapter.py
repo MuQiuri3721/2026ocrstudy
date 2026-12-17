@@ -205,14 +205,27 @@ class MockDemoAdapter:
 
 
 class HttpAdapter:
-    """真实供应商适配器：把 HTTP 调用注入进来，便于测试与替换。"""
+    """真实供应商适配器：把 HTTP 调用注入进来，便于测试与替换。
 
-    def __init__(self, name: str, request: Callable[[str], dict]) -> None:
+    fallback 非空时，远程识别失败会回退到该适配器（仅 auto 模式启用）。
+    """
+
+    def __init__(self, name: str, request: Callable[[str], dict],
+                 fallback: "PaperParserAdapter | None" = None) -> None:
         self.name = name
         self._request = request
+        self._fallback = fallback
 
     def parse(self, image_path: str) -> OcrResult:
-        payload = self._request(image_path)
+        try:
+            payload = self._request(image_path)
+        except Exception as exc:
+            # auto 模式下远程 OCR 不可用（服务没起 / DNS 解析失败 / 超时）时回退本地引擎，
+            # 避免整张试卷的解析任务直接 FAILED。
+            if self._fallback is None:
+                raise
+            logger.warning("%s 识别失败（%s），回退本地 OCR 引擎", self.name, exc)
+            return self._fallback.parse(image_path)
         if self.name == "baidu_paper":
             return parse_baidu_paper(payload)
         if self.name == "baidu_general":
@@ -693,6 +706,24 @@ def get_adapter(name: str, request: Callable[[str], dict] | None = None) -> Pape
     raise ValueError(f"unknown provider: {name}")
 
 
+def _umi_ocr_reachable(base_url: str, timeout: float = 2.0) -> bool:
+    """探测 Umi-OCR 服务是否可达。
+
+    只做一次 HTTP 握手，不发送识别请求；拿到任何 HTTP 响应即视为服务在跑
+    （404 / 405 说明端口通，只是路径不对），连接或 DNS 失败则视为不可达。
+    """
+    if not base_url:
+        return False
+    try:
+        with httpx.Client(timeout=timeout, trust_env=False) as client:
+            client.get(f"{base_url.rstrip('/')}/health")
+            return True
+    except httpx.HTTPError:
+        return False
+    except Exception:
+        return False
+
+
 def build_configured_adapter(
     provider: str = "mock_demo",
     *,
@@ -718,11 +749,19 @@ def build_configured_adapter(
             paddleocr_det_model, paddleocr_rec_model, paddleocr_enable_mkldnn,
         )
 
-    if name == "auto":
+    auto_mode = name == "auto"
+    if auto_mode:
+        # 真正的降级链：百度云 → Umi-OCR → 本地 PaddleOCR → RapidOCR → mock。
+        # 每一级都要先确认「真的可用」再选中——配置存在不等于服务在跑：
+        # 仓库根 .env 的 UMI_OCR_BASE_URL 指向 Docker 内的 umi-ocr 主机名，
+        # 本机直跑时该主机名无法解析，若照配置直接选中会让整单解析任务 FAILED。
         if baidu_api_key and baidu_secret_key:
             name = "baidu_paper"
-        elif umi_base_url:
+        elif umi_base_url and _umi_ocr_reachable(umi_base_url):
             name = "umi_ocr"
+        elif umi_base_url:
+            logger.warning("Umi-OCR %s 不可达，auto 自动回退本地 OCR 引擎", umi_base_url)
+            return local()
         else:
             return local()
 
@@ -742,13 +781,15 @@ def build_configured_adapter(
 
     if name in {"baidu_paper", "baidu_general"}:
         if baidu_api_key and baidu_secret_key:
-            return HttpAdapter(name, make_baidu_requester(name, baidu_api_key, baidu_secret_key, timeout=timeout))
+            requester = make_baidu_requester(name, baidu_api_key, baidu_secret_key, timeout=timeout)
+            return HttpAdapter(name, requester, fallback=local() if auto_mode else None)
         logger.warning("%s 未配置 BAIDU_OCR_API_KEY / SECRET_KEY，回退本地可用引擎", name)
         return local()
 
     if name == "umi_ocr":
         if umi_base_url:
-            return HttpAdapter(name, make_umi_ocr_requester(umi_base_url, timeout=timeout))
+            requester = make_umi_ocr_requester(umi_base_url, timeout=timeout)
+            return HttpAdapter(name, requester, fallback=local() if auto_mode else None)
         logger.warning("umi_ocr 未配置 UMI_OCR_BASE_URL，回退本地可用引擎")
         return local()
 

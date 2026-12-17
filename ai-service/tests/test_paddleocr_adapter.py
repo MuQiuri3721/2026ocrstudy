@@ -9,9 +9,11 @@ import sys
 from types import SimpleNamespace
 
 import numpy as np
+import pytest
 
 from app.pipelines import ocr_adapter
 from app.pipelines.ocr_adapter import (
+    HttpAdapter,
     MockDemoAdapter,
     PaddleOcrAdapter,
     RapidOcrAdapter,
@@ -156,6 +158,48 @@ def test_build_configured_adapter_prefers_paddleocr(monkeypatch):
 
     assert isinstance(explicit, PaddleOcrAdapter)
     assert isinstance(automatic, PaddleOcrAdapter)
+
+
+def test_auto_skips_unreachable_umi_ocr_and_uses_local_engine(monkeypatch):
+    """auto 降级链必须探测可达性：配了 URL 但服务不可达时回退本地引擎。
+
+    回归场景：根 .env 的 UMI_OCR_BASE_URL 指向 Docker 内的 umi-ocr 主机名，
+    本机直跑时 DNS 解析失败；旧实现照配置直接选中该 provider，整单解析直接 FAILED。
+    """
+    monkeypatch.setattr(ocr_adapter, "_umi_ocr_reachable", lambda *a, **k: False)
+    adapter = build_configured_adapter("auto", umi_base_url="http://umi-ocr:1224")
+    assert not isinstance(adapter, HttpAdapter)
+    assert isinstance(adapter, (PaddleOcrAdapter, RapidOcrAdapter, MockDemoAdapter))
+
+
+def test_auto_uses_umi_ocr_when_reachable(monkeypatch):
+    monkeypatch.setattr(ocr_adapter, "_umi_ocr_reachable", lambda *a, **k: True)
+    adapter = build_configured_adapter("auto", umi_base_url="http://127.0.0.1:1224")
+    assert isinstance(adapter, HttpAdapter)
+    assert adapter.name == "umi_ocr"
+
+
+def test_http_adapter_falls_back_to_local_when_remote_fails():
+    """auto 模式下远程识别失败要回退本地引擎，而不是让整单解析抛错。"""
+
+    def _fail(_path: str) -> dict:
+        raise RuntimeError("connection refused")
+
+    adapter = HttpAdapter("umi_ocr", _fail, fallback=MockDemoAdapter())
+    result = adapter.parse("whatever.png")
+    assert result.provider == "mock_demo"
+    assert len(result.blocks) == 3
+
+
+def test_explicit_umi_ocr_has_no_fallback():
+    """显式指定 provider 时尊重用户意图，不静默换引擎。"""
+
+    def _fail(_path: str) -> dict:
+        raise RuntimeError("connection refused")
+
+    adapter = HttpAdapter("umi_ocr", _fail)
+    with pytest.raises(RuntimeError):
+        adapter.parse("whatever.png")
 
 
 def test_build_configured_adapter_falls_back_to_rapid_then_mock(monkeypatch):

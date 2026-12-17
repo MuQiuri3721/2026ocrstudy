@@ -10,6 +10,7 @@ import {
   FileUp,
   Layers,
   LogOut,
+  Menu,
   MessageSquare,
   Network,
   PanelLeftClose,
@@ -22,6 +23,9 @@ import {
   WifiOff
 } from 'lucide-vue-next'
 import { api } from '@/api/client'
+import { releaseViewport, useViewport } from '@/composables/useViewport'
+import { detectRenderBackend, renderBackendLabel } from '@/utils/renderBackend'
+import UpdateNotice from '@/components/UpdateNotice.vue'
 import { useAuthStore } from '@/stores/auth'
 import { useSubjectStore } from '@/stores/subject'
 
@@ -37,7 +41,85 @@ const auditOpen = ref(false)
 const catalogOpen = ref(false)
 const cmdOpen = ref(false)
 const collapsed = ref(false)
+/* 多端适配：手机端侧栏改为抽屉（collapsed 不生效），平板端自动收成图标条 */
+const { isMobile, isTablet } = useViewport()
+const drawerOpen = ref(false)
 let scrollIdleTimer: number | null = null
+
+/* 渲染后端提示：仅当浏览器退回软件渲染（GPU 加速未开启 / 跑在核显 / 远程虚拟显示器）时出现。
+   硬件加速正常时不渲染任何提示条，因此不影响现有界面。 */
+const HINT_KEY = 'zhiyue_render_hint_dismissed_v1'
+const softwareRender = ref(false)
+const hintDismissed = ref(false)
+try {
+  hintDismissed.value = localStorage.getItem(HINT_KEY) === '1'
+} catch {
+  hintDismissed.value = false
+}
+onMounted(() => {
+  softwareRender.value = detectRenderBackend() === 'software'
+})
+function dismissRenderHint() {
+  hintDismissed.value = true
+  try {
+    localStorage.setItem(HINT_KEY, '1')
+  } catch {
+    /* 忽略隐私模式下的写入失败 */
+  }
+}
+
+/* 路由切换后复位主画布的滚动位置。
+   本应用的滚动容器是布局里的 <main class="main-canvas">（overflow-y:auto），
+   **不是 window** —— 浏览器的原生复位与 vue-router 的 scrollBehavior 都只作用于
+   window，够不到这个自定义容器，于是切页后滚动位置会被上一页「带过去」：
+     · 切到短页面 → 直接停在底部，滚轮怎么划都不动（体感就是「划不动」）
+     · 切到长页面 → 停在上一页的深度，页面顶部整块看不见
+   这里按「切页回顶部」复位；因为路由组件是异步 chunk + KeepAlive，
+   可视高度要等内容真正挂载后才确定，所以在 nextTick 与两帧 rAF 后各补一次。 */
+function resetCanvasScroll() {
+  const canvas = document.getElementById('main-content')
+  if (canvas && canvas.scrollTop !== 0) canvas.scrollTop = 0
+}
+
+function scheduleCanvasScrollReset() {
+  resetCanvasScroll()
+  nextTick(() => {
+    resetCanvasScroll()
+    requestAnimationFrame(() => {
+      resetCanvasScroll()
+      requestAnimationFrame(resetCanvasScroll)
+    })
+  })
+}
+
+/* 路由切换后收起移动端抽屉，避免遮住新页面；同时复位主画布滚动位置 */
+watch(
+  () => route.path,
+  () => {
+    drawerOpen.value = false
+    scheduleCanvasScrollReset()
+  }
+)
+
+/* 抽屉打开时锁住背景滚动，避免手指在遮罩上滑动时页面跟着滚 */
+watch(drawerOpen, (open) => {
+  document.body.style.overflow = open ? 'hidden' : ''
+})
+
+/* 转屏或拉宽到非手机宽度时收起抽屉，否则会留下一个空的遮罩 */
+watch(isMobile, (mobile) => {
+  if (!mobile) drawerOpen.value = false
+})
+
+/* 进入平板宽度自动收起侧栏；退回桌面宽度恢复展开 */
+watch(
+  isTablet,
+  (narrow) => {
+    if (narrow) collapsed.value = true
+    else if (!isMobile.value) collapsed.value = false
+  },
+  { immediate: true }
+)
 
 /* 首次进入某页时先画一帧骨架，再把页面组件挂上去：
    点导航立刻有反馈，不会出现"点完没反应"；已访问过的页面走 KeepAlive，不闪骨架。 */
@@ -56,6 +138,8 @@ watch(
         skeletonRaf = 0
         routeSkeleton.value = false
         visitedRoutes.add(path)
+        // 骨架屏撤下、内容真正挂载后再复位一次（此时容器高度才是最终值）
+        resetCanvasScroll()
       })
     })
   }
@@ -94,7 +178,10 @@ const ROUTE_PREFETCH: Array<() => Promise<unknown>> = [
   () => import('@/views/history/HistoryView.vue'),
   () => import('@/views/profile/ProfileView.vue'),
   () => import('@/views/dashboard/DashboardView.vue'),
-  () => import('@/views/upload/UploadView.vue')
+  () => import('@/views/upload/UploadView.vue'),
+  // ChatView 是单路由里最大的一个 chunk（约 205KB，还带全屏字符画引擎），
+  // 漏掉它会让「第一次点进 AI 对话」明显比其它页面慢一拍。
+  () => import('@/views/chat/ChatView.vue')
 ]
 
 function scheduleRoutePrefetch() {
@@ -122,6 +209,7 @@ onBeforeUnmount(() => {
   if (scrollIdleTimer) window.clearTimeout(scrollIdleTimer)
   if (skeletonRaf) cancelAnimationFrame(skeletonRaf)
   document.documentElement.classList.remove('is-scrolling', 'is-tab-hidden')
+  releaseViewport()
 })
 
 const navGroups = computed(() => [
@@ -144,6 +232,20 @@ const navGroups = computed(() => [
     ]
   }
 ])
+
+/* 移动端顶栏显示当前页标题：按路由在导航项里找匹配项 */
+const currentTitle = computed(() => {
+  const path = route.path
+  const items = navGroups.value.flatMap((group) => group.items) as Array<{
+    path: string
+    label: string
+    matchPrefix?: string
+  }>
+  for (const item of items) {
+    if (item.matchPrefix ? path.startsWith(item.matchPrefix) : path === item.path) return item.label
+  }
+  return '知阅启思'
+})
 
 const quickPacks = computed(() => subjectStore.packs.slice(0, 4))
 const currentPath = computed(() => route.path)
@@ -222,8 +324,35 @@ watch(() => auth.demoMode, syncSubjects)
 <template>
   <div class="app-shell">
     <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+    <!-- 移动端顶栏：抽屉菜单入口 + 当前页标题 + 学科名（桌面端隐藏） -->
+    <header v-if="isMobile" class="mobile-topbar no-print">
+      <button
+        type="button"
+        class="mobile-topbar__menu"
+        title="打开导航菜单"
+        aria-label="打开导航菜单"
+        :aria-expanded="drawerOpen"
+        @click="drawerOpen = true"
+      >
+        <Menu :size="20" />
+      </button>
+      <span class="mobile-topbar__title">{{ currentTitle }}</span>
+      <span class="mobile-topbar__subject">{{ subjectStore.activeLabel }}</span>
+    </header>
+
+    <!-- 抽屉遮罩：仅手机端且抽屉打开时出现 -->
+    <div
+      v-if="isMobile && drawerOpen"
+      class="sidebar-scrim no-print"
+      @click="drawerOpen = false"
+    />
+
     <!-- 单一可折叠侧边栏：展开 216px / 收起 58px，开关内置在左侧不遮挡主画布 -->
-    <aside class="sidebar no-print" :class="{ collapsed }">
+    <aside
+      class="sidebar no-print"
+      :class="{ collapsed: collapsed && !isMobile, 'is-mobile': isMobile, 'is-open': drawerOpen }"
+    >
       <div class="side-head">
         <button type="button" class="brand-btn" title="知阅启思 · 返回总览" aria-label="知阅启思 · 返回学情看板" @click="router.push('/dashboard')">
           <span class="brand-seal">知</span>
@@ -424,6 +553,24 @@ watch(() => auth.demoMode, syncSubjects)
         <span class="ambient-orb ambient-orb--b" />
       </div>
       <div class="main-canvas-inner">
+        <!-- 渲染后端提示（仅软件渲染时出现，绝对定位不占布局、不推动内容） -->
+        <div
+          v-if="softwareRender && !hintDismissed"
+          class="render-hint"
+          role="status"
+        >
+          <span class="render-hint__dot" />
+          <span class="render-hint__text">
+            当前浏览器为<strong>{{ renderBackendLabel('software') }}</strong>，大面积渐变与粒子动画会退化为 CPU 光栅化，帧率约 30 FPS。
+            常见成因：本机双显卡浏览器跑在核显上、或通过远程桌面 / 虚拟显示器使用而拿不到 GPU。
+            建议：浏览器设置里确认「使用图形加速功能」为开，显卡控制面板把浏览器指定到独立显卡；远程场景请提高远程软件的画质与帧率。
+          </span>
+          <button type="button" class="render-hint__close" aria-label="关闭提示" @click="dismissRenderHint">
+            知道了
+          </button>
+        </div>
+        <!-- 新版本提示（仅当服务端构建比当前页面新时出现；绝对定位不占布局） -->
+        <UpdateNotice />
         <router-view v-slot="{ Component }">
           <KeepAlive :max="5" exclude="TaskDetailView">
             <component
@@ -1175,5 +1322,189 @@ watch(() => auth.demoMode, syncSubjects)
   .ambient-stage {
     display: none;
   }
+}
+
+/* ==========================================================================
+   多端适配补充
+   ========================================================================== */
+
+/* 窄屏（≤900px）沿用顶部横向滚动标签栏，补安全区与触摸目标 */
+@media (max-width: 900px) {
+  .sidebar,
+  .sidebar.collapsed {
+    padding-top: calc(10px + var(--safe-top));
+    padding-bottom: calc(10px + var(--safe-bottom));
+    padding-left: calc(12px + var(--safe-left));
+    padding-right: calc(12px + var(--safe-right));
+  }
+
+  .nav-item {
+    min-height: var(--touch-target);
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .main-canvas {
+    padding-bottom: var(--safe-bottom);
+  }
+}
+
+/* 手机（≤560px）：8 个导航入口在横向标签栏里放不下，侧栏改抽屉 */
+@media (max-width: 560px) {
+  .mobile-topbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    height: calc(52px + var(--safe-top));
+    padding: var(--safe-top) calc(12px + var(--safe-right)) 0 calc(12px + var(--safe-left));
+    background: var(--bg-sidebar);
+    border-bottom: 1px solid rgba(46, 67, 92, 0.85);
+  }
+
+  .mobile-topbar__menu {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--touch-target);
+    height: var(--touch-target);
+    flex-shrink: 0;
+    border: 1px solid rgba(46, 67, 92, 0.9);
+    border-radius: 10px;
+    background: rgba(47, 148, 234, 0.12);
+    color: var(--ink-primary);
+    cursor: pointer;
+  }
+
+  .mobile-topbar__title {
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mobile-topbar__subject {
+    flex-shrink: 0;
+    font-size: 11px;
+    color: var(--ink-subtle);
+    font-family: var(--font-mono);
+  }
+
+  .sidebar-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    background: rgba(6, 11, 18, 0.58);
+    backdrop-filter: blur(2px);
+  }
+
+  /* 抽屉形态的侧栏：脱离文档流覆盖在画布之上 */
+  .sidebar.is-mobile,
+  .sidebar.is-mobile.collapsed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(84vw, 300px);
+    height: 100dvh;
+    z-index: 1200;
+    flex-direction: column;
+    align-items: stretch;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: calc(14px + var(--safe-top)) 12px calc(14px + var(--safe-bottom));
+    box-shadow: 0 0 48px rgba(0, 0, 0, 0.55);
+    transform: translateX(-100%);
+    transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .sidebar.is-mobile.is-open {
+    transform: translateX(0);
+  }
+
+  /* 抽屉里导航恢复纵向排列 */
+  .sidebar.is-mobile .nav-scroll {
+    flex-direction: column;
+    align-items: stretch;
+    overflow-x: visible;
+    overflow-y: auto;
+    gap: 4px;
+  }
+
+  .sidebar.is-mobile .nav-item {
+    width: 100%;
+  }
+
+  .sidebar.is-mobile .group-label {
+    display: block;
+  }
+
+  /* 抽屉模式下顶栏遮住画布顶部，主画布不再自带留白 */
+  .main-canvas {
+    margin: 0;
+    border-radius: 0;
+    border: none;
+  }
+}
+
+/* 渲染后端提示条：仅软件渲染时出现；绝对定位，不占布局、不推动既有内容 */
+.render-hint {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  max-width: min(760px, calc(100% - 24px));
+  padding: 9px 12px;
+  border: 1px solid var(--amber-border);
+  border-radius: 10px;
+  background: rgba(28, 22, 10, 0.94);
+  color: var(--ink-secondary);
+  font-size: 12px;
+  line-height: 1.55;
+  box-shadow: 0 10px 30px rgba(3, 8, 16, 0.5);
+}
+
+.render-hint__dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 8px rgba(245, 183, 49, 0.6);
+}
+
+.render-hint__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.render-hint__text strong {
+  color: var(--amber);
+  font-weight: 600;
+}
+
+.render-hint__close {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border: 1px solid var(--amber-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--amber);
+  font-size: 11.5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.render-hint__close:hover {
+  background: var(--amber-soft);
 }
 </style>

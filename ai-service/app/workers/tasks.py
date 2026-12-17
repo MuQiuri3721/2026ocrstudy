@@ -33,6 +33,22 @@ def _write_status(task_no: str, **fields) -> None:
     client.set(key, json.dumps(data, ensure_ascii=False), ex=7 * 24 * 3600)
 
 
+def _reset_status(task_no: str) -> None:
+    """新一轮执行开始时清掉上一轮残留的错误信息。
+
+    _write_status 是增量更新（data.update），不带 errorMsg 的写入不会清除旧值；
+    重试成功后状态里仍留着 FAILED 的 errorMsg，Java 侧 reconcile 会把它写回
+    parse_task，导致「已成功」的任务仍显示上一次失败的错误。
+    """
+    key = f"task:{task_no}:status"
+    client = _redis()
+    payload = client.get(key)
+    data = json.loads(payload) if payload else {}
+    data.update({"status": "RUNNING", "stage": "RUNNING", "progress": 0, "errorMsg": None})
+    data["updatedAt"] = int(time.time())
+    client.set(key, json.dumps(data, ensure_ascii=False), ex=7 * 24 * 3600)
+
+
 def _notify(payload: dict, status: str, stage: str, progress: int,
             error_msg: str | None = None, result: dict | None = None) -> None:
     body = {
@@ -62,11 +78,12 @@ def _emit(payload: dict):
 def run_vision(self, payload: dict) -> dict:
     """视觉 + 生成完整流水线（mode=full）。"""
     task_no = payload["taskNo"]
+    _reset_status(task_no)
     try:
         result = get_default_pipeline().run(payload, _emit(payload))
         final = "SUCCEEDED" if result.get("refused", 0) == 0 else "PARTIAL"
         progress = 100 if final == "SUCCEEDED" else 90
-        _write_status(task_no, status=final, stage=final, progress=progress,
+        _write_status(task_no, status=final, stage=final, progress=progress, errorMsg=None,
                       layout=result.get("layout"), questions=result.get("questions"),
                       result=result.get("result"))
         _notify(payload, final, final, progress, result=result.get("result"))
@@ -86,10 +103,11 @@ def run_vision(self, payload: dict) -> dict:
 def run_agent(self, payload: dict) -> dict:
     """仅重跑检索与生成（mode=agent_only）。"""
     task_no = payload["taskNo"]
+    _reset_status(task_no)
     try:
         result = get_default_pipeline().run(payload, _emit(payload))
         final = "SUCCEEDED" if result.get("refused", 0) == 0 else "PARTIAL"
-        _write_status(task_no, status=final, stage=final, progress=100,
+        _write_status(task_no, status=final, stage=final, progress=100, errorMsg=None,
                       layout=result.get("layout"), questions=result.get("questions"),
                       result=result.get("result"))
         _notify(payload, final, final, 100, result=result.get("result"))

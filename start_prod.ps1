@@ -25,13 +25,35 @@ function Stop-ProdServices {
         Write-Host "未检测到 .prod_pids.json，无需停止。"
         return
     }
-    $pids = Get-Content $PidFile -Raw -Encoding UTF8 | ConvertFrom-Json
-    foreach ($p in $pids) {
-        $proc = Get-Process -Id $p -ErrorAction SilentlyContinue
-        if ($proc) {
-            & taskkill /F /T /PID $p 2>&1 | Out-Null
-            Write-Host "[已停止] PID=$p ($($proc.ProcessName) 及子进程)"
+    # 注意：PowerShell 5.1 的 ConvertFrom-Json 不解包顶层数组，
+    # 若用 @( ) 包裹会把整个数组当成单个元素，导致只处理第一条记录。
+    $records = Get-Content $PidFile -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ($records -isnot [array]) { $records = @($records) }
+    foreach ($rec in $records) {
+        # 旧版纯数字记录没有进程身份信息；Windows 会回收并复用 PID，
+        # 仅凭 PID 结束进程可能误杀系统服务（实测 svchost 曾占用已释放的 PID）。
+        if ($rec -is [string] -or $rec -is [int] -or $rec -is [long]) {
+            Write-Warning "PID 记录为旧格式（缺少进程身份信息），为避免误杀系统进程已跳过：PID=$rec。请手动确认并结束对应进程。"
+            continue
         }
+        $targetPid = [int]$rec.pid
+        $proc = Get-Process -Id $targetPid -ErrorAction SilentlyContinue
+        if (-not $proc) { continue }
+        # 三重校验：PID + 进程名 + 启动时间，任一不符即判定为 PID 复用并跳过
+        $nameOk = ([string]$rec.name -eq $proc.ProcessName)
+        $startOk = $true
+        if ($rec.startTime) {
+            try {
+                $expected = [datetime]::Parse([string]$rec.startTime)
+                $startOk = ([Math]::Abs(($proc.StartTime - $expected).TotalSeconds) -le 2)
+            } catch { $startOk = $true }
+        }
+        if (-not ($nameOk -and $startOk)) {
+            Write-Warning ("PID={0} 当前为 '{1}'（记录期望 '{2}'），疑似 PID 复用，已跳过以免误杀，请手动确认。" -f $targetPid, $proc.ProcessName, $rec.name)
+            continue
+        }
+        & taskkill /F /T /PID $targetPid 2>&1 | Out-Null
+        Write-Host "[已停止] PID=$targetPid ($($proc.ProcessName) 及子进程)"
     }
     Remove-Item $PidFile -Force -ErrorAction SilentlyContinue
 }
@@ -87,6 +109,36 @@ if (Test-Path $redisCli) {
 } else {
     Write-Warning "未找到 redis-cli，跳过 Redis 探活"
 }
+# ---------- 数据库迁移（幂等，老库缺列/缺索引时自动补齐） ----------
+# 事故背景：2026-12-16 之前的库缺 question.vlm_candidate_* 等 4 列，
+# 回调落库 SQL 报错 500 → 解析任务卡在 GENERATING、数据不落库、导出接口全部失败。
+# migrate.sql 只补缺失项，可重复执行，不改动已有数据。
+$migrateSql = Join-Path $Root "deploy\migrate.sql"
+if (Test-Path $migrateSql) {
+    Write-Host "[迁移] 执行 deploy/migrate.sql（幂等）..."
+    $oldPwd2 = $env:MYSQL_PWD
+    $env:MYSQL_PWD = $MysqlPassword
+    try {
+        # 仓库路径含中文，mysql 客户端的 SOURCE 无法打开，改用 cmd 的字节级重定向
+        $migrateCmd = '"' + $mysqlCli + '" --host=' + $MysqlHost + ' --port=' + $MysqlPort +
+                      ' --user=' + $MysqlUser + ' --database=' + $MysqlDb +
+                      ' --default-character-set=utf8mb4 < "' + $migrateSql + '"'
+        $migrateOut = & cmd /c $migrateCmd 2>&1
+        if ($LASTEXITCODE -ne 0) {
+            Write-Warning "迁移脚本执行返回非 0（可能是 mysql 警告）；请手工核对 deploy/migrate.sql"
+            $migrateOut | Select-Object -First 5 | ForEach-Object { Write-Warning "  $_" }
+        } else {
+            $applied = @($migrateOut | Where-Object { $_ -match '[migrate]' })
+            if ($applied.Count -gt 0) {
+                $applied | ForEach-Object { Write-Host "  $_" }
+            } else {
+                Write-Host "  schema 已是最新，无需补列/补索引。"
+            }
+        }
+    } finally {
+        $env:MYSQL_PWD = $oldPwd2
+    }
+}
 # ---------- 构建 ----------
 $NeedJar = $ForceBuild -or (-not (Test-Path $JarPath))
 if (-not $NeedJar) {
@@ -126,6 +178,10 @@ $env:INTERNAL_SIGN_SECRET = $InternalSecret
 $env:JAVA_CALLBACK_URL = "http://127.0.0.1:8080/internal/callback"
 $env:MINERU_EXE = Get-Setting "MINERU_EXE" ([Environment]::GetEnvironmentVariable('MINERU_EXE', 'User'))
 $env:OCR_PROVIDER = Get-Setting "OCR_PROVIDER" "auto"
+# 根 .env 的 UMI_OCR_BASE_URL 指向 Docker 内的 umi-ocr 主机名（umi-ocr:1224），
+# 本机直跑时该主机名无法解析；显式置空让 auto 链直接走本地 PaddleOCR/RapidOCR，
+# 避免每个任务都去探测一个不可达的容器地址。Docker 模式由 compose 注入，不受影响。
+$env:UMI_OCR_BASE_URL = ""
 $env:PYTHONIOENCODING = "utf-8"
 $aiPython = Join-Path $Root "ai-service\.venv\Scripts\python.exe"
 $backendEnv = @{
@@ -158,7 +214,19 @@ $f = Start-Process -FilePath "npm.cmd" -ArgumentList @("run", "preview", "--", "
     -WorkingDirectory (Join-Path $Root "frontend") -WindowStyle Hidden -PassThru `
     -RedirectStandardOutput (Join-Path $LogDir "frontend.log") -RedirectStandardError (Join-Path $LogDir "frontend.err.log")
 $started += $f.Id
-$started | ConvertTo-Json | Set-Content -Path $PidFile -Encoding UTF8
+# PID 记录附带进程名与启动时间；停止时据此校验进程身份，
+# 避免 Windows 回收复用 PID 后 taskkill 误杀无关进程（如系统 svchost）。
+$procRecords = foreach ($sp in $started) {
+    $spProc = Get-Process -Id $sp -ErrorAction SilentlyContinue
+    if ($spProc) {
+        [PSCustomObject]@{
+            pid       = $sp
+            name      = $spProc.ProcessName
+            startTime = $spProc.StartTime.ToString("o")
+        }
+    }
+}
+$procRecords | ConvertTo-Json | Set-Content -Path $PidFile -Encoding UTF8
 # ---------- 就绪等待 ----------
 Write-Host "等待服务就绪..."
 $deadline = (Get-Date).AddSeconds(120)

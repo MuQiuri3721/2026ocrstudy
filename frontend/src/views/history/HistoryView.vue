@@ -5,6 +5,8 @@ import { ElMessageBox } from 'element-plus'
 import { toast } from 'vue-sonner'
 import { Download, ExternalLink, Printer, RefreshCw, Trash2 } from 'lucide-vue-next'
 import { api } from '@/api/client'
+import LoadErrorState from '@/components/LoadErrorState.vue'
+import { useLoadError } from '@/composables/useLoadError'
 import type { ParseTaskItem, TaskStatus } from '@/types/domain'
 import { triggerMarkdownDownload } from '@/utils/markdownExport'
 import ExamComparisonCard from '@/components/ExamComparisonCard.vue'
@@ -17,6 +19,8 @@ const loading = ref(true)
 const tasks = ref<ParseTaskItem[]>([])
 const statusFilter = ref<string>('ALL')
 const keyword = ref('')
+/* 台账加载失败时，列表会是空的 —— 不能让用户以为「没有试卷」，所以单独留一份失败态 */
+const { error: loadError, capture: captureLoadError, clear: clearLoadError } = useLoadError('加载历史试卷失败')
 
 const filtered = computed(() =>
   tasks.value.filter((t) => {
@@ -62,9 +66,11 @@ function loadTasks(): Promise<void> {
   if (tasksRequest) return tasksRequest
   tasksRequest = (async () => {
     loading.value = true
+    clearLoadError()
     try {
       tasks.value = await api.listTasks(undefined, subjectStore.activeSubject)
     } catch (err) {
+      captureLoadError(err, '加载历史试卷失败')
       toast.error(err instanceof Error ? err.message : '加载历史试卷失败')
     } finally {
       loading.value = false
@@ -216,7 +222,10 @@ onBeforeUnmount(() => {
             </div>
           </div>
         </div>
-        <div v-if="!filtered.length" class="empty-cell">暂无匹配的试卷解析任务</div>
+        <div v-if="loadError" class="empty-cell">
+          <LoadErrorState :message="loadError" title="历史台账没能加载出来" @retry="loadTasks()" />
+        </div>
+        <div v-else-if="!filtered.length" class="empty-cell">暂无匹配的试卷解析任务</div>
       </div>
     </div>
 
@@ -240,6 +249,20 @@ onBeforeUnmount(() => {
     flex: 1 1 140px;
     width: auto !important;
     max-width: 100%;
+  }
+}
+
+/* 手机竖屏：两个筛选控件并排时各只剩约 178px，
+   搜索框放不下「搜索试卷名、任务号或学科」而把 placeholder 裁掉，改为上下排列 */
+@media (max-width: 560px) {
+  .filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .filters :deep(.el-input),
+  .filters :deep(.el-select) {
+    flex: 0 0 auto;
+    width: 100% !important;
   }
 }
 

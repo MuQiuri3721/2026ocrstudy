@@ -15,6 +15,18 @@ export function createSurface(target: HTMLElement, config: SurfaceConfig, initia
   let scale = 1;
   const owner = target.ownerDocument;
   const browser = owner.defaultView!;
+  /* 媒体查询实例缓存：引擎每帧都会问一次 prefers-reduced-motion，
+     原来每次都新建 MediaQueryList + Proxy（每帧一次分配），白造 GC 压力。 */
+  const mediaCache = new Map<string, MediaQueryList>();
+  const mediaProxyCache = new Map<string, MediaQueryList>();
+  const mediaOf = (query: string): MediaQueryList => {
+    let mql = mediaCache.get(query);
+    if (!mql) {
+      mql = browser.matchMedia(query);
+      mediaCache.set(query, mql);
+    }
+    return mql;
+  };
   const element = owner.createElement("div");
   element.dataset.motionSurface = "";
   element.style.cssText = "display:block;position:relative;width:100%;min-width:0;overflow:hidden;isolation:isolate;";
@@ -38,7 +50,7 @@ export function createSurface(target: HTMLElement, config: SurfaceConfig, initia
   let painted = false;
   const timeouts = new Set<number>();
   const intervals = new Set<number>();
-  const observers = new Set<ResizeObserver | IntersectionObserver>();
+  const observers = new Set<ResizeObserver | IntersectionObserver | MutationObserver>();
   const cleanups: (() => void)[] = [];
   for (const rule of config.css.matchAll(/@font-face\s*\{([^}]+)\}/g)) {
     const name = rule[1].match(/font-family:\s*["']?([^;"']+)/)?.[1]?.trim();
@@ -58,7 +70,11 @@ export function createSurface(target: HTMLElement, config: SurfaceConfig, initia
   };
   const requestFrame: typeof requestAnimationFrame = (callback) => {
     if (destroyed) return 0;
-    if (owner.hidden || (painted && reduced())) { deferredFrames.add(callback); return 0; }
+    /* 画布是 JS 逐帧绘制的，不受 CSS animation-play-state 约束；
+       主画布滚动时按既有节能开关（html.is-scrolling）一起让出帧，
+       与其他装饰动效的滚动让帧策略保持一致。 */
+    const scrolling = owner.documentElement?.classList.contains("is-scrolling");
+    if (owner.hidden || scrolling || (painted && reduced())) { deferredFrames.add(callback); return 0; }
     const id = browser.requestAnimationFrame(time => { frames.delete(id); painted = true; if (!destroyed) callback(time); });
     frames.add(id); return id;
   };
@@ -90,17 +106,30 @@ export function createSurface(target: HTMLElement, config: SurfaceConfig, initia
       return typeof value === "function" ? value.bind(original) : value;
     },
   });
-  const reduced = () => options.reducedMotion ?? browser.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduced = () => options.reducedMotion ?? mediaOf("(prefers-reduced-motion: reduce)").matches;
   const resume = () => { if (!owner.hidden && !reduced()) { const callbacks = [...deferredFrames]; deferredFrames.clear(); callbacks.forEach(requestFrame); } };
   on(owner, "visibilitychange", resume);
+  /* 滚动结束（html.is-scrolling 被移除）时把让出的帧补回来 */
+  const rootEl = owner.documentElement;
+  if (rootEl) {
+    const classWatcher = new browser.MutationObserver(() => {
+      if (!rootEl.classList.contains("is-scrolling")) resume();
+    });
+    classWatcher.observe(rootEl, { attributes: true, attributeFilter: ["class"] });
+    observers.add(classWatcher);
+  }
   const matchMedia = (query: string) => {
-    const media = browser.matchMedia(query);
-    return new Proxy(media, { get(original, key) {
+    const cached = mediaProxyCache.get(query);
+    if (cached) return cached;
+    const media = mediaOf(query);
+    const proxy = new Proxy(media, { get(original, key) {
       if (key === "matches" && query.includes("prefers-reduced-motion")) return reduced();
       if (key === "addEventListener") return (type: string, listener: EventListener) => on(media, type, listener);
       const value = Reflect.get(original, key, original);
       return typeof value === "function" ? value.bind(original) : value;
     } });
+    mediaProxyCache.set(query, proxy);
+    return proxy;
   };
   const window = new Proxy(browser, { get(original, key) {
     if (key === "document") return document;

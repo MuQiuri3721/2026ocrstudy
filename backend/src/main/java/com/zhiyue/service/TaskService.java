@@ -246,6 +246,12 @@ public class TaskService {
                 ? task.getStage() : String.valueOf(remote.get("stage"));
         String error = remote.get("errorMsg") == null
                 ? null : String.valueOf(remote.get("errorMsg"));
+        // 成功终态不保留历史错误信息：上一轮 FAILED 的 errorMsg 会残留在 AI 侧任务状态里
+        // （_write_status 是增量更新），对账时若原样写回，已成功的任务仍会显示上一次失败的错误。
+        if (TaskStatusMachine.SUCCEEDED.equals(remoteStatus)
+                || TaskStatusMachine.PARTIAL.equals(remoteStatus)) {
+            error = null;
+        }
         if (remoteStatus.equals(task.getStatus()) && progress == task.getProgress()) {
             return;
         }

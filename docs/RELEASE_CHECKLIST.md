@@ -2,21 +2,21 @@
 
 > 版本：v1.0.0　验证时间：2026-12-12
 > 环境：Windows 10 / JDK 21（release 17）/ Maven 3.9.14 / Python 3.11.9 / Node 20
-> 平台定位：全学段·多学科通用课程文档智能研学平台（内置小学 / 初中 / 高中 / 大学 28 个学科包，4,500 知识点）
+> 平台定位：全学段·多学科通用课程文档智能研学平台（内置小学 / 初中 / 高中 / 大学 30 个学科包，4,556 知识点）
 
 ## 一、自动化验证结果
 
 | 项目 | 命令 | 实测结果 |
 |---|---|---|
-| 后端单元与集成测试 | `mvn -f zhiyue-qisi/backend/pom.xml test` | 103 项，Failures 0，Errors 0；JaCoCo LINE 85.21% / BRANCH 34.84%（门禁 80% / 28%）；BUILD SUCCESS |
-| AI 服务测试 | `cd ai-service; python -m pytest tests/ -q` | 160 passed；pytest-cov 总覆盖率 85.68%（门禁 85%） |
+| 后端单元与集成测试 | `mvn -f zhiyue-qisi/backend/pom.xml test` | 148 项（1 跳过），Failures 0，Errors 0；JaCoCo LINE 83.01% / BRANCH 38.44%（门禁 80% / 28%）；BUILD SUCCESS（2026-12-17 复测） |
+| AI 服务测试 | `cd ai-service; python -m pytest tests/ -q` | 230 passed；pytest-cov 总覆盖率 86.49%（门禁 85%） |
 | 检索增强与属性测试 | `cd ai-service; python -m pytest -q` | 新增 ONNX 接线/维度守卫 5 项、BM25 混合检索 7 项、Hypothesis 属性测试 5 项，全部通过 |
 | 前端单元测试与生产构建 | `npm test && npm run build`（`frontend/`） | Vitest 7 文件 32/32 passed；`vue-tsc --noEmit && vite build` 0 错误 |
-| 28 学科包知识点 | `python scripts/import_taxonomy.py --all-k12` | 28 包合计 4,500 知识点（K-12 全 11 科 × 学段 + 大学 408 + 2026-12 新增模拟电子 / 数字电子 / 大学物理 / 程序设计） |
+| 30 学科包知识点 | `python scripts/import_taxonomy.py --all-k12` | 30 包合计 4,556 知识点（K-12 全 11 科 × 学段 + 大学 408 + 2026-12 新增模拟电子 / 数字电子 / 大学物理 / 程序设计 / 高等数学 / 线性代数） |
 | 开源课程数据同步 | `python scripts/fetch_cn_taxonomy.py --ref main` | 拉取 topics/questions/课标 4 份 JSON（21.6MB）并写入 sha256 manifest，源目录不入库 |
-| 知识卡片规模 | `python scripts/generate_cards.py --multi-subject` + `python scripts/enrich_knowledge_chunks.py` | 40,066 条卡片：5 类基础卡各 4,327（21,635）、example 12,689（真实题干+答案+解析）、curriculum 4,534（课标原文）、cs_408 自建 96，以及新增 4 个工科包 1,112 张 |
-| 全量知识入库 | `python scripts/export_knowledge_sql.py` | 4,500 知识点 / 6,466 先修边 / 40,066 卡片写入 11.71MB SQL，Docker 01/02/03 与 H2 demo 自动加载 |
-| 分片 FAISS 索引 | `python scripts/build_index.py --multi-subject` | 28 包全部 faiss=True，bge-small-zh-v1.5 ONNX 512 维，索引文件合计 78.26 MB（最大三片 19.63 MB） |
+| 知识卡片规模 | `python scripts/generate_cards.py --multi-subject` + `python scripts/enrich_knowledge_chunks.py` | 40,448 条卡片（2026-12-17 按 chunks.json 实测）：definition / criteria / method / pitfall / context 各 4,556（22,780）、example 13,014（真实题干+答案+解析）、curriculum 4,534（课标原文）、formula 120 |
+| 全量知识入库 | `python scripts/export_knowledge_sql.py` | 4,556 知识点 / 6,462 先修边 / 40,448 卡片写入 SQL，Docker 01/02/03 与 H2 demo 自动加载 |
+| 分片 FAISS 索引 | `python scripts/build_index.py --multi-subject` | 30 包全部 faiss=True（2026-12-17 复测，30/30 可加载），bge-small-zh-v1.5 ONNX 512 维，索引文件合计 79.00 MB（最大三片 19.63 MB） |
 | 多学科召回延迟 | `python scripts/bench_faiss.py --multi-subject --report docs/EVAL_REPORT.md` | 每科 200 轮：FAISS P95 0.2053–1.4601 ms；混合检索 P95 11.57–18.70 ms（含在线编码），Recall@5 100%；LRU≤3 最坏常驻 19.63 MB |
 | 多学科语义改写 | `python scripts/eval_semantic_paraphrase.py --per-subject 10` | 千问生成 90 条无原词改写提问，覆盖 9 学科：Recall@5 78.89%，稳态 P95 13.08 ms；报告 `docs/SEMANTIC_EVAL_REPORT.md` |
 | 七类指标 | `python scripts/run_eval.py` | 切分 100%、红笔 100%、Top-3 97.73%、Top-5 97.73%、双校验违规率 0.00%、拒答率 9.09%、P95 29.163 ms（含 ONNX 编码） |
@@ -39,8 +39,8 @@
 | Compose 镜像构建 | `docker compose -f deploy/docker-compose.yml build` | 4 个服务镜像（ai-api / ai-worker / backend / frontend）全部构建成功；backend 多阶段镜像使用 Maven 阿里云镜像源 + BuildKit 依赖缓存，约 89s 完成；ai-api 容器内 FAISS/BM25 冒烟通过 |
 | Docker 整栈运行（24 包时点） | fresh volume + `HTTP_PORT=18089` | 7 容器 Up；MySQL/Redis healthy；Celery worker 已连 Redis 并监听 vision/agent；`subject_config` 24 科，DB 4,357 知识点 / 38,998 卡片 / 6,294 先修边（+30/+44/+25 为 demo 演示数据）；12/12 HTTP 验收 PASS（含完整试卷流水线经 Celery 终态 PARTIAL、4 题 4 引用、1 条拒答属引用校验预期）；Windows `7998–8097` 为 Hyper-V 保留段，`8088` 绑定失败，改用 `18089` 通过。当前 registry 已扩至 28 包（4,500/40,066/6,466），seed 已同步，整栈复验待重跑 |
 | 真实模型冒烟 | 一次性容器加载 `ai-service/.env` | qwen-plus 真实调用成功（model=qwen-plus）；RapidOCR 真实图片返回 provider=rapidocr/5 blocks；bge-small-zh-v1.5 ONNX（95.9 MB）随仓库与镜像交付，容器内 `OnnxEmbedder 512`、FAISS 常驻、`vectors (0,512)`、混合检索 Top3 0.86/0.82/0.81 实测通过；Hash 2048 仍为缺模型时的兜底 |
-| 本地生产模式（MySQL + Redis + Celery，非 Docker，新增） | `.\start_prod.ps1 -NoBrowser` + 端到端脚本 | **8/8 PASS**：MySQL 8.4 导入 28 学科（4,530 知识点 / 40,110 卡片 / 6,491 先修边）；Redis UP；Celery worker 监听 vision/agent；真实上传任务经队列 SUCCEEDED（4 题）并落库 `parse_task` / `question`；`qwen-plus` 对话带引用；前端生产构建 200；日志 `.cache/prod/` |
-| 真实运行时回归（新增） | `start_demo.ps1 -NoBrowser` 一键栈 + 临时脚本拉起 Java demo + FastAPI inline | **一键栈 15/15 PASS**：前端/后端/AI 就绪、28 学科、可校准预测（6 项 / ECE 0.024）、What-if（gain 0.306）、404/400 统一响应、真实样卷上传、快档真实任务 SUCCEEDED（4 题）、真实 `qwen-plus` 对话带引用、精档 MinerU SUCCEEDED（4 题）；另有临时脚本 22/22 PASS（含短信图形码 OCR + 注册 + 越权 404、非法 parseMode 400）。期间发现并修复：Paddle 与 ONNX 同进程 OpenMP 冲突（入口设置 `KMP_DUPLICATE_LIB_OK=TRUE`）、`start_demo` 未传 `DATA_DIR` 导致任务成功但 0 题、校验消息重复字段名 |
+| 本地生产模式（MySQL + Redis + Celery，非 Docker，新增） | `.\start_prod.ps1 -NoBrowser` + 端到端脚本 | **8/8 PASS**：MySQL 8.4 导入 28 学科（4,530 知识点 / 40,110 卡片 / 6,491 先修边）；Redis UP；Celery worker 监听 vision/agent；真实上传任务经队列 SUCCEEDED（4 题）并落库 `parse_task` / `question`；`qwen-plus` 对话带引用；前端生产构建 200；日志 `.cache/prod/`。本行为 2026-12-12 实测口径，当前 registry 已扩至 30 包（4,556 知识点 / 40,448 卡片 / 6,462 先修边） |
+| 真实运行时回归（新增） | `start_demo.ps1 -NoBrowser` 一键栈 + 临时脚本拉起 Java demo + FastAPI inline | **一键栈 15/15 PASS**：前端/后端/AI 就绪、28 学科、可校准预测（6 项 / ECE 0.024）、What-if（gain 0.306）、404/400 统一响应、真实样卷上传、快档真实任务 SUCCEEDED（4 题）、真实 `qwen-plus` 对话带引用、精档 MinerU SUCCEEDED（4 题）；另有临时脚本 22/22 PASS（含短信图形码 OCR + 注册 + 越权 404、非法 parseMode 400）。2026-12-17 复跑一键栈并追加 34 项端到端验收，34/34 PASS：三端健康、30 学科分片 30/30 加载、学科对话引用闭合、检索故障拒答、完整试卷流水线 SUCCEEDED（4 题）。期间发现并修复：Paddle 与 ONNX 同进程 OpenMP 冲突（入口设置 `KMP_DUPLICATE_LIB_OK=TRUE`）、`start_demo` 未传 `DATA_DIR` 导致任务成功但 0 题、校验消息重复字段名 |
 | PaddleOCR 可选适配器 | 主 venv + PP-OCRv5 mobile | paddleocr 3.8.0 / paddlepaddle 3.3.1 已装入 `ai-service/.venv`（`pip check` 无冲突，faiss/onnxruntime 正常）；样卷 P01 识别 18 blocks、平均置信度 0.985、首轮 12.9s（含建模型），双栏 P02 14 blocks / 7.1s；Windows CPU 关闭 oneDNN 后稳定；Docker 镜像未打包 Paddle，`OCR_PROVIDER=auto/paddleocr` 时自动回退 RapidOCR；真实整卷任务（快档）已跑通 4 题 / 15 变式 |
 | 精档解析 MinerU（可选） | 独立 venv + pipeline 模型 | MinerU 2.7.6（PyPI 4.x 为同名不同产品，需锁 2.x）；样卷 P01 真实解析 9 blocks、provider=mineru，首次约 100s（含模型加载），多页走 `parse_many` 单进程批量；真实任务（精档）status=SUCCEEDED、4 题；未安装或失败时精档自动回退 OCR + VLM 精读 |
 | OpenAPI 契约 | YAML 解析统计 | 59 条路径 / 65 个操作 / 35 个 Schema（补齐短信验证码、可校准预测、What-if、`parseMode`、手写笔记识别与入库，以及 `pageWidth/pageHeight`、`weakPoints` 与 `dueReviewCount` 字段） |
@@ -95,7 +95,7 @@
 ## 六、已知边界
 
 1. demo 与离线评测使用 `mock_demo` OCR 适配器与本地 mock 大模型；真实 OCR / VLM / DeepSeek / qwen-plus 需在 `.env` 配置密钥后联调。
-2. 28 个学科包的分片索引、subject_config、知识点、先修边与引用卡片均已全量就绪（新增 4 个工科包索引已重建并冒烟通过）。
+2. 30 个学科包的分片索引、subject_config、知识点、先修边与引用卡片均已全量就绪（2026-12-17 已补建高等数学 / 线性代数两个分片索引并做 30/30 加载冒烟）。
 3. Docker 守护进程已在本机启动并完成完整版 / Lite 编排实测：镜像构建成功，fresh volume 下 7 容器 Up（详见上表 Docker 整栈运行行）。
 4. 前端工作台（7 大视图 + 5 大核心组件 + 工程评测审计抽屉）：Vitest 32/32、TypeScript 零错误构建、实时全栈浏览器 E2E 通过。
 5. 手写潦草字迹仍依赖人工校对，不承诺全自动识别。
@@ -122,6 +122,6 @@
 
 ## 八、封版结论
 
-后端 103 项、AI 服务 160 项，合计 **263 项本次实测全绿**；前端 32 项本机复跑全绿；物理与 408 跨进程 Inline HMAC 闭环各 **16/16 PASS**，Celery 队列闭环 14/14 PASS，真实运行时回归 22/22 PASS，全栈实时浏览器 E2E 已通过。Wave 6 的个人画像、Obsidian 双向同步、多轮苏格拉底、AI 变式真批改与自适应组卷均已纳入自动化回归，学科 AI 对话双模式、服务端会话持久化与引用闭合纳入最终验收，PaddleOCR（PP-OCRv5）与 MinerU 2.7.6 可选精档均完成真实样卷/样页冒烟，28 学科分片知识库、16 表租户隔离、零硬编码密钥与零告警卫生审计均已核验，具备整栈演示条件。
+后端 148 项（1 跳过）、AI 服务 230 项、前端 32 项，合计 **410 项本次实测全绿**；物理与 408 跨进程 Inline HMAC 闭环各 **16/16 PASS**，Celery 队列闭环 14/14 PASS，真实运行时回归 22/22 PASS，全栈实时浏览器 E2E 已通过。Wave 6 的个人画像、Obsidian 双向同步、多轮苏格拉底、AI 变式真批改与自适应组卷均已纳入自动化回归，学科 AI 对话双模式、服务端会话持久化与引用闭合纳入最终验收，PaddleOCR（PP-OCRv5）与 MinerU 2.7.6 可选精档均完成真实样卷/样页冒烟，30 学科分片知识库、16 表租户隔离、零硬编码密钥与零告警卫生审计均已核验，具备整栈演示条件。
 
 2026-12-15 追加全站回归（详见第七节）：12 个页面 0 网络异常 / 0 报错、原卷页图 7/7 可用、题框按页图尺寸精确对齐、报告薄弱点结构化、看板与复习页待复习条数一致（11=11）、手写笔记「识别 → 校对 → 入库 → 知识库可见」闭环通过，**无需新增已知边界**。

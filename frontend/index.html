@@ -2,8 +2,18 @@
 <html lang="zh-CN" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- viewport-fit=cover：配合 responsive.css 的 safe-area-inset 变量避让刘海屏与底部横条 -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
     <meta name="theme-color" content="#121d2b" />
+    <!-- iOS 添加到主屏后按原生应用渲染 -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="知阅启思" />
+    <meta name="format-detection" content="telephone=no" />
     <meta
       name="description"
       content="知阅启思 — 多模态全学科课程文档智能研学平台，融合隐私脱敏矫正、分片 FAISS 知识检索、引用双校验归因与 FSRS 间隔复习闭环。"

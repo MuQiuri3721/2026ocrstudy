@@ -36,6 +36,7 @@ import '@vue-flow/controls/dist/style.css'
 import 'splitpanes/dist/splitpanes.css'
 import 'vue-sonner/style.css'
 import '@/styles/main.css'
+import '@/styles/responsive.css'
 import App from './App.vue'
 import router from './router'
 
@@ -60,4 +61,8 @@ for (const plugin of [
   app.use(plugin)
 }
 app.use(autoAnimatePlugin)
+
+// 渲染后端自检：软件渲染时给出根因提示（只加标记与控制台警告，不改任何既有显示）
+import { reportRenderBackend } from './utils/renderBackend'
+reportRenderBackend()
 app.mount('#app')

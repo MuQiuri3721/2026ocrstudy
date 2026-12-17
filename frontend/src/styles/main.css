@@ -553,6 +553,20 @@ html.is-tab-hidden .beacon-pulse {
   animation-play-state: paused !important;
 }
 
+/* ------------------------------------------------------------------
+   滚动/后台期间关掉毛玻璃（backdrop-filter）。
+   背景模糊必须在每一帧重新采样并模糊背后的像素，是滚动帧时间的头号噪声源：
+   在 /knowledge（玻璃卡片文件夹列表）实测 p95 帧时间 8.0ms → 4.4ms。
+   静止时完全保持原样，视觉零变化；只有正在滚动/标签页在后台时才降级。
+   ------------------------------------------------------------------ */
+html.is-scrolling *,
+html.is-tab-hidden * {
+  /* 只写标准属性：Lightning CSS 会自行补 -webkit- 前缀。
+     若同时手写 -webkit-backdrop-filter，它会把两条去重成只剩前缀版，
+     导致只认标准属性的浏览器（Firefox）失效。 */
+  backdrop-filter: none !important;
+}
+
 .el-button--primary:hover {
   background: linear-gradient(180deg, #4CB0FF 0%, #2F91E6 100%) !important;
   border-color: #60C3FF !important;

@@ -1,12 +1,30 @@
 from functools import lru_cache
+from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+# 仓库根目录与 ai-service 目录（按文件位置定位，不依赖当前工作目录）。
+# 后端 application.yml 用 spring.config.import 读取仓库根 .env，
+# 两侧必须同源：INTERNAL_SIGN_SECRET 不一致会让所有 /internal/* 调用返回 401。
+_AI_DIR = Path(__file__).resolve().parents[2]
+_PROJECT_ROOT = _AI_DIR.parent
+
+
+def _env_files() -> tuple[str, ...]:
+    """收集 env 文件候选，按「仓库根 .env 优先」排序。
+
+    pydantic-settings 2.x 对多个 env_file 采用 last-wins（后者覆盖前者），
+    所以仓库根 .env 放在最后、优先级最高；ai-service/.env 作为本机覆盖项排在前。
+    容器内两者都不存在，全部配置走真实环境变量（compose 用 env_file 注入根 .env）。
+    """
+    candidates = [_AI_DIR / ".env", _PROJECT_ROOT / ".env"]
+    return tuple(str(p) for p in candidates if p.exists())
 
 
 class Settings(BaseSettings):
     """运行期配置，全部来自环境变量。"""
 
-    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+    model_config = SettingsConfigDict(env_file=_env_files(), extra="ignore")
 
     app_name: str = "zhiyue-ai-service"
     env: str = "dev"

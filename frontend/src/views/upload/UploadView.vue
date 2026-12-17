@@ -26,7 +26,6 @@ import { buildDemoMathPaperFile } from '@/utils/samplePaperFile'
 import { useSubjectStore } from '@/stores/subject'
 import { useMagnetic, useScramble } from '@/composables/useMotion'
 import BorderBeam from '@/components/motion/BorderBeam.vue'
-import DissolveUploadAura from '@/components/motion/DissolveUploadAura.vue'
 import DotGridLoader from '@/components/motion/DotGridLoader.vue'
 import DotWorkingIndicator from '@/components/motion/DotWorkingIndicator.vue'
 import OpticalClickSpark from '@/components/motion/OpticalClickSpark.vue'
@@ -146,7 +145,16 @@ function startPolling() {
     if (!activeTask.value) return
     try {
       const latest = await api.getTask(activeTask.value.id)
-      activeTask.value = latest
+      /* 只有状态/阶段/进度真的变了才替换整个任务对象：
+         每秒整体替换会触发整页响应式更新（含原卷预览与大 canvas），
+         而解析期间这些字段多数时候并没有变化。 */
+      const current = activeTask.value
+      const unchanged =
+        latest.status === current.status &&
+        latest.stage === current.stage &&
+        latest.progress === current.progress &&
+        latest.finishedAt === current.finishedAt
+      if (!unchanged) activeTask.value = latest
       if (latest.status === 'SUCCEEDED' || latest.status === 'FAILED' || latest.status === 'PARTIAL') {
         stopPolling()
       }
@@ -270,12 +278,6 @@ onBeforeUnmount(() => {
             @drop="dropzoneHover = false"
             @pointermove="onLightboxMove"
           >
-            <DissolveUploadAura
-              v-if="!previewUrl"
-              :converge="dropzoneHover || Boolean(selectedFile)"
-              :processing="isProcessing"
-              :paused="!pageActive"
-            />
             <input type="file" accept=".jpg,.jpeg,.png,.pdf" class="file-input" @change="onFileChange" />
 
             <!-- 暗房取景器顶部遥测条 -->
@@ -380,7 +382,7 @@ onBeforeUnmount(() => {
                 </el-option-group>
               </el-select>
             </div>
-            <div class="form-group" style="width: 190px; flex: 0 0 190px">
+            <div class="form-group form-group--fixed">
               <label>解析页码范围（PDF）</label>
               <el-input v-model="pageRange" placeholder="如 1-4 或 1,3" />
             </div>
@@ -595,7 +597,7 @@ onBeforeUnmount(() => {
   transition: border-color 0.18s ease, background-color 0.18s ease;
 }
 
-.dropzone > *:not(.dissolve-aura) {
+.dropzone > * {
   position: relative;
   z-index: 1;
 }
@@ -923,8 +925,11 @@ onBeforeUnmount(() => {
     margin-top: 16px;
   }
   .form-group,
-  .form-group[style] {
+  .form-group--fixed {
     width: 100% !important;
+    /* 单列布局下 flex-basis 作用于高度，必须退回内容自然高度，
+       否则固定值会变成撑空的硬高度 */
+    flex: 0 0 auto !important;
   }
   .privacy-notice {
     font-size: 12px;
@@ -1112,6 +1117,14 @@ onBeforeUnmount(() => {
 
 .config-card .form-row .form-group:first-child {
   min-width: 190px;
+}
+
+/* 「解析页码范围」在桌面 row 布局里固定 190px 宽，与左侧下拉框对齐。
+   固定值必须放在类里而不是内联 style：窄屏下 .form-row 变成 column 布局，
+   flex-basis 会从「宽度」变成「高度」，把表单项撑出一块空洞。 */
+.form-group--fixed {
+  width: 190px;
+  flex: 0 0 190px;
 }
 
 /* ============ 光学暗房看片台 & 双档物理拨片 ============ */

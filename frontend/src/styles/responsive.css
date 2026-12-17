@@ -1,0 +1,142 @@
+/* ==========================================================================
+   知阅启思 · 多端适配基础层
+   统一断点体系（此前全项目散落 600/640/720/760/768/900/960/1024/1080/1100/
+   1120/1160/1180 共 13 个值，页面之间互不对齐），并补齐移动端基础体验：
+   安全区、动态视口高度、触摸目标尺寸、表格横向滚动、弹层宽度。
+   断点定义在 :root 变量里，改这里即可整体对齐。
+   ========================================================================== */
+
+:root {
+  /* 统一断点（与 src/composables/useViewport.ts 一一对应） */
+  --bp-compact: 1280px;  /* 紧凑桌面：看板类多列页面收拢 */
+  --bp-tablet: 1024px;   /* 平板：侧栏收成图标条 */
+  --bp-narrow: 900px;    /* 窄屏：侧栏改顶部横向滚动标签栏 */
+  --bp-mobile: 560px;    /* 手机：侧栏改抽屉（横向标签栏放不下 8 个入口） */
+  --bp-small: 480px;     /* 小屏：进一步压缩留白 */
+
+  /* 刘海屏 / 底部横条安全区 */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  /* 最小可点击尺寸（iOS HIG / WCAG 2.5.5 建议 44px） */
+  --touch-target: 44px;
+}
+
+/* ---------- 视口与滚动 ---------- */
+
+html {
+  /* 移动端浏览器地址栏收放时 100vh 不准确，dvh 跟随实际可视高度 */
+  height: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100%;
+  overscroll-behavior-y: none;   /* 禁掉移动端整页橡皮筋，交给内部滚动容器 */
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 触摸设备：去掉 hover 依赖，避免「点完残留高亮」 */
+@media (hover: none) {
+  body {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* ---------- 通用滚动容器 ---------- */
+
+.scroll-x {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 宽表格在窄屏改为横向滚动，不撑破布局 */
+@media (max-width: 768px) {
+  .el-table {
+    font-size: 12px;
+  }
+
+  .el-table__cell {
+    padding: 7px 0;
+  }
+
+  .el-table .cell {
+    word-break: break-word;
+  }
+
+  /* Element Plus 表格容器默认不滚动，这里打开横向滚动 */
+  .el-table__inner-wrapper,
+  .el-scrollbar__wrap {
+    overflow-x: auto;
+  }
+
+  /* 弹层贴顶并留出安全区，避免被刘海遮住 */
+  .el-dialog {
+    width: calc(100vw - 24px) !important;
+    margin-top: calc(12px + var(--safe-top)) !important;
+    max-height: calc(100dvh - 24px);
+  }
+
+  .el-message-box {
+    width: calc(100vw - 32px) !important;
+    max-width: 420px;
+  }
+
+  .el-drawer.rtl,
+  .el-drawer.ltr {
+    width: min(88vw, 380px) !important;
+  }
+
+  .el-message {
+    width: calc(100vw - 32px);
+    max-width: 520px;
+  }
+}
+
+/* ---------- 触摸目标 ---------- */
+
+@media (pointer: coarse) {
+  button,
+  a,
+  [role='button'],
+  .el-button {
+    min-height: var(--touch-target);
+  }
+
+  /* 纯图标按钮放宽点击区，但不改视觉尺寸 */
+  button.el-button.is-circle,
+  button.el-button--small {
+    min-width: var(--touch-target);
+  }
+
+  /* 原卷 bbox 查看器的缩放按钮：默认 20px 宽，手指几乎点不中，
+     触摸设备上放宽到 44px（工具条横向排列，不会挤坏布局） */
+  .icon-btn {
+    min-width: var(--touch-target);
+    min-height: var(--touch-target);
+  }
+
+  /* 触摸设备没有物理键盘，Enter / Shift+Enter 键位提示纯属挤占输入区空间 */
+  .kbd-hint {
+    display: none;
+  }
+}
+
+/* ---------- 小屏留白压缩 ---------- */
+
+@media (max-width: 480px) {
+  :root {
+    --touch-target: 40px;
+  }
+}
+
+/* ---------- 打印 ---------- */
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

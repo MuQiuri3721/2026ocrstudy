@@ -261,10 +261,19 @@ async def chat(
             break
 
     pipeline = get_default_pipeline()
+    retrieval_error: str | None = None
     try:
         retrievals = pipeline.search(subject, last_user or "学科知识", top_k=4)
-    except Exception:
+    except Exception as exc:
+        # 检索失败（分片缺失 / 索引未构建 / 向量维度不匹配 / 嵌入模型损坏）属于工程故障，
+        # 与「语义未命中、检索到 0 条」是两种完全不同的情况：
+        #   · 0 条命中是正常的语义未命中，回复仍受知识卡片编号约束；
+        #   · 检索失败会让模型拿不到任何卡片，系统提示退化为「基于学科常识作答」，
+        #     此时回复完全不受引用闭合校验约束，三层防幻觉在这条路径上失效。
+        # 因此必须留痕并把故障透传给调用方，不能与正常降级混为一谈。
+        logger.error("学科对话检索失败 subject=%s: %s", subject, exc, exc_info=True)
         retrievals = []
+        retrieval_error = f"{type(exc).__name__}: {exc}"
 
     return generate_chat_reply(
         pipeline.llm,
@@ -272,6 +281,7 @@ async def chat(
         messages=messages,
         subject=subject,
         retrievals=retrievals,
+        retrieval_error=retrieval_error,
     )
 
 

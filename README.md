@@ -2,7 +2,7 @@
 
 面向初中 / 高中 / 大学纸质试卷与课程文档的智能研学系统：拍照上传 → 透视矫正与页眉 PII 脱敏 → 分级 OCR / VLM 识别 → 双栏切分与红笔批改结构化 → 多学科知识点映射与 3 层先修链回溯 → 三层防幻觉引用双校验归因 → 学情诊断看板 → FSRS 间隔复习排程 → 打印级 PDF 与 Obsidian Markdown 导出；并支持**手写笔记整页识别 → 逐段校对 → 一键存入双链知识库**。
 
-当前版本：`v1.0.0`（软件创新大赛完整交付版）。后端（SpringBoot 3.2）、AI 服务（FastAPI + Celery）、前端（Vue 3 + TypeScript 学术墨韵纸面工作台）、**小学 / 初中 / 高中 / 大学 28 个学科分片包（4,500 知识点 / 40,066 卡片 / 6,466 先修边，其中 12,689 道真实题解与 4,534 条课标原文来自开源课程图谱适配）**、快 / 精双档解析与 60 题评测基准均已全链路打通并通过自动化回归验收；检索层按学科 LRU ≤ 3 懒加载分片索引，K-12 全 11 科已完成内容构建，2026-12 新增模拟电子、数字电子、大学物理、程序设计 4 个大学工科包。
+当前版本：`v1.0.0`（软件创新大赛完整交付版）。后端（SpringBoot 3.2）、AI 服务（FastAPI + Celery）、前端（Vue 3 + TypeScript 学术墨韵纸面工作台）、**小学 / 初中 / 高中 / 大学 30 个学科分片包（4,556 知识点 / 40,448 卡片 / 6,462 先修边，其中 13,014 道真实题解与 4,534 条课标原文来自开源课程图谱适配）**、快 / 精双档解析与 60 题评测基准均已全链路打通并通过自动化回归验收；检索层按学科 LRU ≤ 3 懒加载分片索引，K-12 全 11 科已完成内容构建，2026-12 新增模拟电子、数字电子、大学物理、程序设计 4 个大学工科包与高等数学、线性代数 2 个大学理科包。
 
 ---
 
@@ -13,7 +13,7 @@ zhiyue-qisi/
 ├─ frontend/            Vue 3 + Vite + TypeScript + Element Plus + ECharts + KaTeX + Vitest
 ├─ backend/             SpringBoot 3.2 + Spring Security + MyBatis-Plus（16 表 user_id 租户隔离）
 ├─ ai-service/          FastAPI + Celery（vision / agent 双队列，OpenCV + FAISS + 三层引用校验）
-├─ data/                28 学科分片（subjects/<code>/{taxonomy,chunks,index}）与 K-12 全量导入源
+├─ data/                30 学科分片（subjects/<code>/{taxonomy,chunks,index}）与 K-12 全量导入源
 ├─ deploy/              MySQL 22 表 DDL（init.sql）、seed_demo.sql、seed_knowledge_full.sql（全量知识图谱）、Docker Compose（完整版 / 8GB Lite）、Nginx
 └─ docs/                OpenAPI 3.0 契约、评测报告、3 分钟演示脚本、代码卫生审计、开源协议归档与规划文档（docs/planning）
 ```
@@ -53,6 +53,26 @@ Vue 3 + Element Plus + ECharts + KaTeX（学术出版物风格前端工作台）
 ---
 
 ## 三、快速启动
+
+### 0. 多端适配（移动终端优先）
+
+赛题面向移动终端，前端按四档视口做了适配。新增代码的断点基准收敛在 `src/styles/responsive.css`（`--bp-*` 变量）与 `src/composables/useViewport.ts`（单一真源，resize 监听为模块级单例）两处——此前全项目散落 13 个断点值、页面之间互不对齐。**注：CSS 媒体查询不支持 `var()`，既有页面的局部断点未强制迁移**（避免大面积回归），本次新增与改动一律走新基线。
+
+| 视口 | 断点 | 导航形态 | 关键处理 |
+|---|---|---|---|
+| 手机 | ≤560px | 汉堡 + **抽屉式侧栏**（带遮罩、抽屉内导航纵向排列、打开时锁背景滚动） | 顶栏显示当前页标题与学科名；原卷 bbox 缩放按钮放宽到 44px；隐藏无意义的 Enter/Shift+Enter 键位提示 |
+| 窄屏 | ≤900px | 顶部**横向滚动标签栏** | 刘海屏与底部横条安全区避让；触摸目标最小 44px |
+| 平板 | ≤1024px | 侧栏收成图标条 | 表格与图表降列 |
+| 桌面 | >1024px | 完整侧栏 | 桌面不受窄屏规则影响 |
+
+全局还补齐了：动态视口高度（`100dvh`，避免移动端地址栏收放留白）、`safe-area-inset` 安全区、iOS 添加到主屏的 PWA meta（`viewport-fit=cover`）、Element Plus 弹层与表格的窄屏宽度、触摸设备禁用 hover 残留高亮。
+
+> 实测：8 个页面 × 4 档视口共 32 组组合，**页面级横向溢出均为 0px**，手机与平板端**小于 32px 的触摸目标为 0**，placeholder 与文本裁剪、console 错误、资源加载失败均为 0。截图存档见工作区 `.screenshots/multi-end-20261217/`。
+>
+> 窄屏另有两处已修：上传页表单项的固定宽度在单列布局下会变成固定高度（曾撑出约 140px 空洞），历史页筛选区在手机竖屏改为上下排列（曾把 placeholder 裁掉半行）。
+> 性能方面另有一轮零视觉变化优化（媒体查询缓存、指针事件 rAF 合并、ECharts resize 节流、解析轮询增量更新、画布滚动让帧），详见交接文档 §3.5。
+>
+> **卡顿自查**：若浏览器里出现「滚动卡 / 切页卡」，先按交接文档 §3.8 走一遍 —— 实测根因有两个：① 标签页跑的是旧构建（vite preview 不热更新，现在应用会自己检测并弹出「立即刷新」）；② 浏览器扩展注入脚本（AI 浏览器助手类扩展实测能把 238 FPS 打到 1–80 FPS）。
 
 ### 1. 一键本地 Demo（零 MySQL / Redis / 外网，推荐答辩演示）
 
@@ -157,7 +177,7 @@ mysql --default-character-set=utf8mb4 -uroot -p zhiyue_qisi < deploy/seed_knowle
 # 缺图时任务详情页的原卷页图接口返回 404，其余题目/归因数据不受影响）
 python tools/gen_demo_pages.py
 
-# 全新克隆首次部署前置步骤：生成 28 学科向量索引
+# 全新克隆首次部署前置步骤：生成 30 学科向量索引
 # data/knowledge/subjects/*/index/ 下的 faiss.index 与 vectors.npy（合计约 152 MB）不入库，
 # 缺少索引时上传任务会在检索阶段报「学科分片不存在或未构建索引」
 cd ai-service
@@ -174,7 +194,7 @@ docker compose up -d --build
 docker compose -f docker-compose.lite.yml up -d --build
 ```
 
-启动完成后：完整版访问 `http://localhost`（默认 80），Lite 版访问 `http://localhost:18088`；如需改端口，在执行 compose 前设置 `$env:HTTP_PORT=xxxx`（`.env.example` 已默认 `18088`，避开 Windows 保留段）。首次启动会自动执行 01 建表 → 02 demo 账号/28 学科配置 → 03 全量知识图谱；若沿用旧数据卷，03 不会重跑，需 `docker compose down -v` 或手工导入 `deploy/seed_knowledge_full.sql`。停止服务用 `docker compose down`，清空数据库重来用 `docker compose down -v`。注意：前端「离线演示」使用浏览器本地数据，要体验 28 学科、真实入库与千问链路，请用 `demo / demo1234` 真实登录或切到实时模式。
+启动完成后：完整版访问 `http://localhost`（默认 80），Lite 版访问 `http://localhost:18088`；如需改端口，在执行 compose 前设置 `$env:HTTP_PORT=xxxx`（`.env.example` 已默认 `18088`，避开 Windows 保留段）。首次启动会自动执行 01 建表 → 02 demo 账号/30 学科配置 → 03 全量知识图谱；若沿用旧数据卷，03 不会重跑，需 `docker compose down -v` 或手工导入 `deploy/seed_knowledge_full.sql`。停止服务用 `docker compose down`，清空数据库重来用 `docker compose down -v`。注意：前端「离线演示」使用浏览器本地数据，要体验 30 学科、真实入库与千问链路，请用 `demo / demo1234` 真实登录或切到实时模式。
 
 > **Windows 端口提示**：若启动报 `ports are not available ... forbidden by its access permissions`，通常是 Hyper-V/WinNAT 保留了 `7998–8097` 等端口段（旧默认 `8088` 正好落在其中）。用 `netsh interface ipv4 show excludedportrange protocol=tcp` 查看，改 `$env:HTTP_PORT=18089`（或其他非保留端口）即可；此前 24 学科整栈即在 `18089` 上完成验收。
 
@@ -229,14 +249,14 @@ docker compose -f docker-compose.lite.yml config --quiet
 
 详见 [docs/EVAL_REPORT.md](docs/EVAL_REPORT.md)、[docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) 与 [docs/CODE_HYGIENE.md](docs/CODE_HYGIENE.md)：
 
-- **多学科知识图谱与检索**：已落地 **28 个学科包（小学 / 初中 / 高中 / 大学，含 408 与 2026-12 新增的模拟电子、数字电子、大学物理、程序设计）**，合计 **4,500 知识点 / 40,066 张知识卡片 / 6,466 条先修边**；卡片层除定义、掌握标准、定位、方法与误区外，还包含 **12,689 道真实题解** 与 **4,534 条课标原文**（由 `fetch_cn_taxonomy.py` + `enrich_knowledge_chunks.py` 对齐 cn-math-taxonomy 开源课程图谱，CC BY-NC 4.0）；向量层默认使用仓库内置 **bge-small-zh-v1.5 ONNX（512 维，CLS pooling + 查询指令）**，28 包 FAISS `IndexFlatIP` 重建后单科编码+检索 `P95 7.09–11.49 ms`（新增 4 包实测 9.44–10.09 ms），按学科 LRU ≤ 3 懒加载；索引文件合计 78.26 MB、最大三片合计 19.63 MB，附加 FAISS 后释放 NumPy 向量副本，满足 8 GB Lite；检索层叠加向量化 BM25 混合重排，混合检索 `P95 11.57–18.70 ms`（含在线编码）、自查询 `Recall@5 100%`，融合分不低于原余弦分，0.20 召回阈值语义不变。
+- **多学科知识图谱与检索**：已落地 **30 个学科包（小学 / 初中 / 高中 / 大学，含 408 与 2026-12 新增的模拟电子、数字电子、大学物理、程序设计、高等数学、线性代数）**，合计 **4,556 知识点 / 40,448 张知识卡片 / 6,462 条先修边**；卡片层除定义、掌握标准、定位、方法与误区外，还包含 **13,014 道真实题解** 与 **4,534 条课标原文**（由 `fetch_cn_taxonomy.py` + `enrich_knowledge_chunks.py` 对齐 cn-math-taxonomy 开源课程图谱，CC BY-NC 4.0）；向量层默认使用仓库内置 **bge-small-zh-v1.5 ONNX（512 维，CLS pooling + 查询指令）**，30 包 FAISS `IndexFlatIP` 重建后单科编码+检索 `P95 7.09–11.49 ms`（新增包实测 9.44–12.37 ms），按学科 LRU ≤ 3 懒加载；索引文件合计 79.00 MB、最大三片合计 19.63 MB，附加 FAISS 后释放 NumPy 向量副本，满足 8 GB Lite；检索层叠加向量化 BM25 混合重排，混合检索 `P95 11.57–18.70 ms`（含在线编码）、自查询 `Recall@5 100%`，融合分不低于原余弦分，0.20 召回阈值语义不变。
 - **60 题评测基准**：双栏切分准确率 `100.0%`，红笔批改召回 `100.0%`，知识点 Top-3 `97.73%` / Top-5 `97.73%`，端到端（含 ONNX 编码与三层校验）`P95 29.2 ms`。
 - **多学科语义改写评测**：千问生成 90 条不含知识点原词的同义提问，覆盖 9 个学科，混合检索 `Recall@5 78.89%`、稳态 `P95 13.08 ms`，报告见 [docs/SEMANTIC_EVAL_REPORT.md](docs/SEMANTIC_EVAL_REPORT.md)。
 - **防幻觉消融实验**：启用三层引用校验（检索阈值 + ID 闭合 + 语义支撑度校验，超限拒答）后，越界引用率由 Baseline `4.55%` 降至 `0.00%`。
 - **多学科跨进程闭环**：`physics_high` 与 `cs_408` 真实拉起 Java + Python，16/16 步 PASS；题目知识点与引用 chunk_code 全部归属对应学科分片，Markdown 导出 5,060 / 4,673 字节。
 - **安全与性能压测**：MyBatis-Plus 16 表 `user_id` 白名单隔离跨用户越权全部返回 `404`；伪装 `.exe` 改后缀 `.jpg` 文件 100% 拦截；5 线程并发创建严格幂等；并发读接口实测 `P50 11 ms` / `P95 19–24 ms`。
 - **最终全链路验收**：`scripts/final_acceptance.py` 真实拉起 Java demo + FastAPI，**28/28 项 PASS**（2026-12-15 重跑：30 学科配置、全量卡片回跳、知识点与先修图、画像、打卡、星图、Vault 同步、批注回流、多轮苏格拉底、学科对话双模式与引用闭合、真批改、自适应组卷、完整试卷流水线、Anki `.apkg` 77 notes / 77 cards、PDF 复习卷 48,035 bytes、5 份试卷成长对比、90 天热力图 26 events），报告见 [docs/FINAL_ACCEPTANCE_REPORT.md](docs/FINAL_ACCEPTANCE_REPORT.md)；浏览器真实登录 E2E（demo 账号 + H2/8080 + Vite/5173）实测通过：多学科知识包、`/task/4` 引用抽屉回跳知识卡、`/profile` 五维画像与 Obsidian 均正常。
-- **测试基线**：后端 103 项、AI 服务 160 项，合计 **263 项全绿**；覆盖率门禁 Java JaCoCo **LINE 85.21% / BRANCH 34.84%**、AI pytest-cov **85.68%** 全部达标；代码卫生审计 **296 个文件**，待办标记、修复标记、硬编码密钥均为 0。
+- **测试基线（2026-12-17 实测）**：后端 148 项（1 跳过）、AI 服务 230 项、前端 32 项，合计 **410 项全绿**；覆盖率门禁 Java JaCoCo **LINE 83.01% / BRANCH 38.44%**、AI pytest-cov **86.78%** 全部达标；代码卫生审计 **296 个文件**，待办标记、修复标记、硬编码密钥均为 0。
 - **Docker 整栈（24 包时点实测）**：12/12 HTTP 验收 PASS（24 科、卡片回跳、五维画像、`qwen-plus` 学科对话、Anki/PDF/热力图/成长对比，以及 MySQL + Redis + Celery + 真实模型的完整试卷流水线，终态 PARTIAL + 4 题 4 引用，1 条拒答属三层引用校验预期）。此后 registry 已扩展至 28 包（4,500 知识点 / 40,066 卡片 / 6,466 先修边，`deploy/seed_demo.sql` 与 `seed_knowledge_full.sql` 已同步），新增 4 包索引已在宿主机重建并通过检索冒烟，Docker 全栈复验待重跑。Windows 的 `7998–8097` 被 Hyper-V 保留，`HTTP_PORT=8088` 会绑定失败，实测改用 `18089` 通过。
 - **真实公开试卷评测**：`data/samples/real/` 收入 3 份公开高考数学真题 PDF（CC BY 4.0，含署名说明），经 Docker 全栈跑通上传 → 脱敏 → OCR → 归因 → 引用落库，3 份全部 `SUCCEEDED`、每份 2 题 2 条带引用归因，耗时 27.4–45.6s，报告见 [docs/REAL_PAPER_EVAL.md](docs/REAL_PAPER_EVAL.md)。
 

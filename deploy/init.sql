@@ -406,18 +406,40 @@ ON DUPLICATE KEY UPDATE
  prompt_version = VALUES(prompt_version), question_regex = VALUES(question_regex),
  enabled = VALUES(enabled);
 
--- ===== 二级索引 =====
-CREATE INDEX idx_parse_task_user ON parse_task (user_id, id);
-CREATE INDEX idx_parse_task_status ON parse_task (user_id, status);
-CREATE INDEX idx_question_task ON question (task_id, id);
-CREATE INDEX idx_question_user_task ON question (user_id, task_id);
-CREATE INDEX idx_qa_question ON question_analysis (question_id);
-CREATE INDEX idx_qa_task ON question_analysis (task_id);
-CREATE INDEX idx_qkp_question ON question_kp (question_id);
-CREATE INDEX idx_variant_question ON variant_question (question_id);
-CREATE INDEX idx_doc_page_task ON doc_page (task_id, page_no);
-CREATE INDEX idx_mastery_snapshot_user_time ON mastery_snapshot (user_id, created_at);
-CREATE INDEX idx_review_item_due ON review_item (user_id, due_at);
-CREATE INDEX idx_file_record_user ON file_record (user_id, id);
-CREATE INDEX idx_socratic_question ON socratic_message (question_id, id);
-CREATE INDEX idx_analysis_result_task ON analysis_result (task_id);
+-- ===== 二级索引（幂等） =====
+-- 老库上直接重跑本脚本会因为 Duplicate key name 报错；改用存储过程按 information_schema 判断后再建。
+-- 2026-12-16 新增列同样需要补齐，迁移入口见 deploy/migrate.sql。
+DELIMITER $$
+
+DROP PROCEDURE IF EXISTS zhiyue_ensure_index$$
+CREATE PROCEDURE zhiyue_ensure_index(
+  IN p_index VARCHAR(64), IN p_table VARCHAR(64), IN p_columns VARCHAR(512)
+)
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM information_schema.statistics
+     WHERE table_schema = DATABASE() AND table_name = p_table AND index_name = p_index
+  ) THEN
+    SET @ddl = CONCAT('CREATE INDEX `', p_index, '` ON `', p_table, '` (', p_columns, ')');
+    PREPARE stmt FROM @ddl; EXECUTE stmt; DEALLOCATE PREPARE stmt;
+  END IF;
+END$$
+
+DELIMITER ;
+
+CALL zhiyue_ensure_index('idx_parse_task_user', 'parse_task', 'user_id, id');
+CALL zhiyue_ensure_index('idx_parse_task_status', 'parse_task', 'user_id, status');
+CALL zhiyue_ensure_index('idx_question_task', 'question', 'task_id, id');
+CALL zhiyue_ensure_index('idx_question_user_task', 'question', 'user_id, task_id');
+CALL zhiyue_ensure_index('idx_qa_question', 'question_analysis', 'question_id');
+CALL zhiyue_ensure_index('idx_qa_task', 'question_analysis', 'task_id');
+CALL zhiyue_ensure_index('idx_qkp_question', 'question_kp', 'question_id');
+CALL zhiyue_ensure_index('idx_variant_question', 'variant_question', 'question_id');
+CALL zhiyue_ensure_index('idx_doc_page_task', 'doc_page', 'task_id, page_no');
+CALL zhiyue_ensure_index('idx_mastery_snapshot_user_time', 'mastery_snapshot', 'user_id, created_at');
+CALL zhiyue_ensure_index('idx_review_item_due', 'review_item', 'user_id, due_at');
+CALL zhiyue_ensure_index('idx_file_record_user', 'file_record', 'user_id, id');
+CALL zhiyue_ensure_index('idx_socratic_question', 'socratic_message', 'question_id, id');
+CALL zhiyue_ensure_index('idx_analysis_result_task', 'analysis_result', 'task_id');
+
+DROP PROCEDURE IF EXISTS zhiyue_ensure_index;

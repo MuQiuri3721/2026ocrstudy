@@ -108,6 +108,14 @@ CREATE TABLE IF NOT EXISTS question (
   vlm_edit_ratio DECIMAL(4,3)
 );
 
+-- 幂等补列：CREATE TABLE IF NOT EXISTS 不会给既有表加新列，
+-- 老库（首次建表早于本次改动的 H2 文件库）必须靠这段 ALTER 升级，
+-- 否则回调落库会因缺列报 500，任务卡在 GENERATING。
+ALTER TABLE question ADD COLUMN IF NOT EXISTS vlm_candidate_stem VARCHAR(4000);
+ALTER TABLE question ADD COLUMN IF NOT EXISTS vlm_candidate_answer VARCHAR(2000);
+ALTER TABLE question ADD COLUMN IF NOT EXISTS review_reason VARCHAR(32);
+ALTER TABLE question ADD COLUMN IF NOT EXISTS vlm_edit_ratio DECIMAL(4,3);
+
 CREATE TABLE IF NOT EXISTS knowledge_point (
   id BIGINT AUTO_INCREMENT PRIMARY KEY,
   code VARCHAR(32) NOT NULL UNIQUE,

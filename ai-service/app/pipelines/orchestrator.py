@@ -400,10 +400,13 @@ class OfflinePipeline:
                           self._load_prerequisites(subject))
 
         notify("GENERATING", 80)
-        summary = (
-            f"本次识别 {len(questions_out)} 道题，拒答 {refused} 道，"
-            f"覆盖知识点 {len(covered_kps)} 个。"
-        )
+        if len(questions_out) == 0:
+            summary = "未识别出有效题目，建议切换精档重试或检查图片清晰度。"
+        else:
+            summary = (
+                f"本次识别 {len(questions_out)} 道题，拒答 {refused} 道，"
+                f"覆盖知识点 {len(covered_kps)} 个。"
+            )
         result_payload = {
             "subject": subject,
             "subjectLabel": subject_label(subject),
@@ -429,7 +432,7 @@ class OfflinePipeline:
             "vlm_stats": vlm_summary,
             "parseMode": parse_mode,
             "precise": precise_stats,
-            "status": "SUCCEEDED" if refused < max(1, len(analyses)) else "PARTIAL",
+            "status": "SUCCEEDED" if (len(questions_out) > 0 and refused < max(1, len(analyses))) else "PARTIAL",
             "result": result_payload,
         }
 

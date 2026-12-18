@@ -84,6 +84,10 @@ onBeforeUnmount(() => {
 .ig-card {
   position: relative;
   overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   border-radius: 10px;
   border: 1px solid var(--border-hairline);
   background: linear-gradient(150deg, rgba(28, 41, 57, 0.94) 0%, rgba(20, 30, 43, 0.96) 100%);
@@ -97,52 +101,19 @@ onBeforeUnmount(() => {
 
 .ig-ambient {
   position: absolute;
-  inset: -12%;
+  inset: 0;
   background:
     radial-gradient(circle at 20% 22%, rgba(75, 163, 227, 0.13), transparent 48%),
     radial-gradient(circle at 82% 80%, rgba(61, 165, 153, 0.1), transparent 50%);
   pointer-events: none;
   z-index: 0;
-  will-change: transform;
-  animation: igDrift 20s ease-in-out infinite alternate;
-}
-
-/* 离屏时冻结漂移，避免看不见的卡片继续消耗合成帧 */
-.ig-card--idle .ig-ambient {
-  animation-play-state: paused;
-}
-
-@keyframes igDrift {
-  0% {
-    transform: translate3d(-2%, -1%, 0);
-  }
-  100% {
-    transform: translate3d(2%, 1.5%, 0);
-  }
-}
-
-/* Pure GPU-composited spotlight (zero Vue re-render, zero radial-gradient repaint) */
-.ig-spotlight {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 280px;
-  height: 280px;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0;
-  will-change: transform, opacity;
-  transition: opacity 0.24s ease;
-  background: radial-gradient(circle, rgba(95, 174, 227, 0.14) 0%, transparent 70%);
-}
-
-.ig-card--hover .ig-spotlight {
-  opacity: 1;
 }
 
 .ig-content {
   position: relative;
   z-index: 1;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 </style>

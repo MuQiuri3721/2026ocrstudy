@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed, onActivated, onBeforeUnmount, onDeactivated, ref } from 'vue'
+import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
 import {
+  AlertTriangle,
   ArrowRight,
   Camera,
   CheckCircle2,
@@ -15,6 +16,8 @@ import {
   Images,
   Layers,
   Loader2,
+  NotebookPen,
+  RefreshCw,
   ScanLine,
   ShieldCheck,
   Sparkles,
@@ -23,7 +26,10 @@ import {
 import { api } from '@/api/client'
 import type { ParseTaskItem, TaskStatus } from '@/types/domain'
 import { buildDemoMathPaperFile } from '@/utils/samplePaperFile'
+import { compressImageForUpload } from '@/utils/imageCompress'
+import { formatTaskStatus } from '@/utils/displayLabels'
 import { useSubjectStore } from '@/stores/subject'
+import { releaseViewport, useViewport } from '@/composables/useViewport'
 import { useMagnetic, useScramble } from '@/composables/useMotion'
 import BorderBeam from '@/components/motion/BorderBeam.vue'
 import DotGridLoader from '@/components/motion/DotGridLoader.vue'
@@ -34,6 +40,7 @@ import TransferGlowOverlay from '@/components/motion/TransferGlowOverlay.vue'
 
 const router = useRouter()
 const subjectStore = useSubjectStore()
+const { isMobile } = useViewport()
 
 const selectedFile = ref<File | null>(null)
 const dropzoneHover = ref(false)
@@ -42,11 +49,14 @@ const pageRange = ref('1-2')
 const parseMode = ref<'fast' | 'precise'>('precise')
 const subject = ref(subjectStore.activeSubject === 'all' ? 'math_high' : subjectStore.activeSubject)
 const uploading = ref(false)
+const retrying = ref(false)
 const submitGlowOpen = ref(false)
 const activeTask = ref<ParseTaskItem | null>(null)
+const statusCardRef = ref<HTMLElement | null>(null)
 /* 页面被 KeepAlive 缓存时暂停纯装饰动画（画面定格，动效本身不删） */
 const pageActive = ref(true)
 let pollTimer: number | null = null
+let consecutivePollErrors = 0
 
 /* 移动端拍照 / 相册入口：capture="environment" 直接调起后置摄像头 */
 const cameraInput = ref<HTMLInputElement | null>(null)
@@ -84,12 +94,12 @@ function releasePreview() {
 }
 
 const pipelineStages: Array<{ status: TaskStatus; title: string; desc: string }> = [
-  { status: 'CREATED', title: 'CREATED · 文件校验', desc: 'Magic Number 校验、EXIF 剥离重编码与 SHA256 幂等建单' },
-  { status: 'QUEUED', title: 'QUEUED · 双队列投递', desc: 'HMAC-SHA256 签名投递至 Celery queue:vision' },
-  { status: 'PARSING', title: 'PARSING · 视觉脱敏与结构化', desc: 'OpenCV 矫正 + 页眉脱敏 + 双栏切分 + HSV 红笔判错 + VLM 复核' },
-  { status: 'RETRIEVING', title: 'RETRIEVING · 知识卡片召回', desc: 'bge-small-zh ONNX 编码 + FAISS IndexFlatIP 精确检索' },
-  { status: 'GENERATING', title: 'GENERATING · 双校验归因', desc: 'DeepSeek JSON 归因 + 3 变式题 + ID 闭合与语义支撑校验' },
-  { status: 'SUCCEEDED', title: 'SUCCEEDED · 档案就绪', desc: '掌握度快照与 FSRS 错题队列写入完成' }
+  { status: 'CREATED', title: '文件校验', desc: '完成图像格式校验、隐私位置剥离与安全建单' },
+  { status: 'QUEUED', title: '任务入队', desc: '解析任务已完成签名入队，等待视觉识别引擎处理' },
+  { status: 'PARSING', title: '视觉脱敏与结构化', desc: '自动透视矫正、页眉脱敏遮罩、双栏切题与红笔批改识别' },
+  { status: 'RETRIEVING', title: '知识卡片召回', desc: '结合题目考点在分片学科知识库中精准召回课标与定理依据' },
+  { status: 'GENERATING', title: '双校验归因', desc: '生成错因分析与 3 道巩固变式，并完成引用闭合与支撑度校验' },
+  { status: 'SUCCEEDED', title: '档案就绪', desc: '掌握度快照与错题记忆复习队列已同步更新' }
 ]
 
 const stageOrder: Record<TaskStatus, number> = {
@@ -105,20 +115,88 @@ const stageOrder: Record<TaskStatus, number> = {
 
 const currentStageIndex = computed(() => (activeTask.value ? stageOrder[activeTask.value.status] ?? 0 : -1))
 
-function onFileChange(e: Event) {
-  const input = e.target as HTMLInputElement
-  const f = input.files?.[0]
-  if (!f) return
-  if (f.size > 20 * 1024 * 1024) {
+const ACTIVE_UPLOAD_TASK_KEY = 'zhiyue_active_upload_task_id'
+
+function validatePageRange(raw: string): string | null {
+  const trimmed = raw.trim()
+  if (!trimmed) return null
+  if (!/^\d{1,2}(\s*-\s*\d{1,2})?(\s*,\s*\d{1,2}(\s*-\s*\d{1,2})?)*$/.test(trimmed)) {
+    return '页码范围格式无效，请输入如 1-2 或 1,3（1–50 页）'
+  }
+  for (const part of trimmed.split(',')) {
+    const nums = part.split('-').map((s) => Number(s.trim()))
+    const start = nums[0]
+    const end = nums.length > 1 ? nums[1] : start
+    if (!Number.isInteger(start) || !Number.isInteger(end) || start < 1 || end > 50 || start > end) {
+      return `页码范围「${part.trim()}」无效，需满足 1 ≤ 起始页 ≤ 结束页 ≤ 50`
+    }
+  }
+  return null
+}
+
+function saveActiveUploadTaskId(id: number | null) {
+  if (typeof sessionStorage === 'undefined') return
+  if (id == null) sessionStorage.removeItem(ACTIVE_UPLOAD_TASK_KEY)
+  else sessionStorage.setItem(ACTIVE_UPLOAD_TASK_KEY, String(id))
+}
+
+async function restoreActiveTaskIfAny() {
+  if (typeof sessionStorage === 'undefined' || activeTask.value) return
+  const saved = Number(sessionStorage.getItem(ACTIVE_UPLOAD_TASK_KEY) || '')
+  if (!Number.isFinite(saved) || saved <= 0) return
+  try {
+    const t = await api.getTask(saved)
+    activeTask.value = t
+    if (['SUCCEEDED', 'FAILED', 'PARTIAL'].includes(t.status)) {
+      saveActiveUploadTaskId(null)
+    } else {
+      startPolling()
+    }
+  } catch {
+    saveActiveUploadTaskId(null)
+  }
+}
+
+const ALLOWED_EXT_RE = /\.(jpe?g|png|webp|bmp|pdf)$/i
+
+async function handleSelectedFile(raw: File) {
+  const isImageOrPdf = raw.type.startsWith('image/') || raw.type === 'application/pdf' || ALLOWED_EXT_RE.test(raw.name)
+  if (!isImageOrPdf) {
+    toast.warning('仅支持 JPG / PNG / PDF 格式文件')
+    return
+  }
+  if (raw.size > 20 * 1024 * 1024) {
     toast.error('文件体积超过 20 MB 限制')
     return
   }
+  const compressed = await compressImageForUpload(raw)
+  const f = compressed.file
   selectedFile.value = f
   uploadedInfo.value = null
+  saveActiveUploadTaskId(null)
   releasePreview()
   if (f.type.startsWith('image/')) {
     previewUrl.value = URL.createObjectURL(f)
   }
+  if (compressed.compressed) {
+    toast.info(
+      `已压缩至 ${Math.max(1, Math.round(compressed.finalBytes / 1024))} KB（原 ${(compressed.originalBytes / 1024 / 1024).toFixed(1)} MB），识别精度无损`
+    )
+  }
+}
+
+async function onFileChange(e: Event) {
+  const input = e.target as HTMLInputElement
+  const raw = input.files?.[0]
+  if (!raw) return
+  await handleSelectedFile(raw)
+}
+
+async function onDrop(e: DragEvent) {
+  dropzoneHover.value = false
+  const raw = e.dataTransfer?.files?.[0]
+  if (!raw) return
+  await handleSelectedFile(raw)
 }
 
 async function loadDemoSample() {
@@ -141,10 +219,12 @@ function startPolling() {
   stopPolling()
   if (!activeTask.value) return
   if (['SUCCEEDED', 'FAILED', 'PARTIAL'].includes(activeTask.value.status)) return
+  consecutivePollErrors = 0
   pollTimer = window.setInterval(async () => {
     if (!activeTask.value) return
     try {
       const latest = await api.getTask(activeTask.value.id)
+      consecutivePollErrors = 0
       /* 只有状态/阶段/进度真的变了才替换整个任务对象：
          每秒整体替换会触发整页响应式更新（含原卷预览与大 canvas），
          而解析期间这些字段多数时候并没有变化。 */
@@ -153,20 +233,60 @@ function startPolling() {
         latest.status === current.status &&
         latest.stage === current.stage &&
         latest.progress === current.progress &&
-        latest.finishedAt === current.finishedAt
+        latest.finishedAt === current.finishedAt &&
+        latest.errorMsg === current.errorMsg
       if (!unchanged) activeTask.value = latest
       if (latest.status === 'SUCCEEDED' || latest.status === 'FAILED' || latest.status === 'PARTIAL') {
         stopPolling()
+        saveActiveUploadTaskId(null)
+        if (latest.status === 'SUCCEEDED') {
+          toast.success(`任务 ${latest.taskNo} 解析完成，可进入归因工作台`)
+        } else if (latest.status === 'PARTIAL') {
+          toast.warning(`任务 ${latest.taskNo} 部分完成，可进入工作台查看或重试`)
+        } else {
+          toast.error(latest.errorMsg || `任务 ${latest.taskNo} 解析失败，请稍后重试`)
+        }
       }
     } catch {
-      stopPolling()
+      consecutivePollErrors += 1
+      if (consecutivePollErrors >= 5) {
+        stopPolling()
+        toast.error('解析进度查询连续失败，请前往历史台账查看状态')
+      }
     }
-  }, 1000)
+  }, 1500)
+}
+
+async function retryActiveTask() {
+  if (!activeTask.value) return
+  retrying.value = true
+  try {
+    const retried = await api.retryTask(activeTask.value.id)
+    activeTask.value = {
+      ...activeTask.value,
+      status: retried?.status || 'QUEUED',
+      stage: retried?.stage || 'QUEUED',
+      progress: retried?.progress ?? 5,
+      errorMsg: null
+    }
+    toast.success(`已重新投递任务 ${activeTask.value.taskNo}`)
+    saveActiveUploadTaskId(activeTask.value.id)
+    startPolling()
+  } catch (err) {
+    toast.error(err instanceof Error ? err.message : '重试失败')
+  } finally {
+    retrying.value = false
+  }
 }
 
 async function startPipeline() {
   if (!selectedFile.value) {
     toast.warning('请先选择 JPG / PNG / PDF 试卷文件，或载入演示样本')
+    return
+  }
+  const rangeErr = validatePageRange(pageRange.value)
+  if (rangeErr) {
+    toast.warning(rangeErr)
     return
   }
   uploading.value = true
@@ -182,9 +302,14 @@ async function startPipeline() {
       parseMode: parseMode.value
     })
     activeTask.value = task
+    saveActiveUploadTaskId(task.id)
     submitGlowOpen.value = true
     toast.success(`任务 ${task.taskNo} 已入队，实时轮询 8 态管线进度`)
     startPolling()
+    if (isMobile.value) {
+      await nextTick()
+      statusCardRef.value?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+    }
   } catch (err) {
     toast.error(err instanceof Error ? err.message : '任务提交失败')
   } finally {
@@ -192,17 +317,45 @@ async function startPipeline() {
   }
 }
 
+async function handlePasteScreenshot(e: ClipboardEvent) {
+  const items = e.clipboardData?.items
+  if (!items) return
+  for (const item of items) {
+    if (!item.type.startsWith('image/')) continue
+    const blob = item.getAsFile()
+    if (!blob) continue
+    e.preventDefault()
+    const raw = new File([blob], `clipboard-${Date.now()}.png`, { type: blob.type || 'image/png' })
+    const compressed = await compressImageForUpload(raw)
+    selectedFile.value = compressed.file
+    uploadedInfo.value = null
+    releasePreview()
+    previewUrl.value = URL.createObjectURL(compressed.file)
+    toast.success('已从剪贴板粘贴截图，可直接点击开始解析')
+    return
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('paste', handlePasteScreenshot)
+  void restoreActiveTaskIfAny()
+})
+
 onActivated(() => {
   pageActive.value = true
+  window.addEventListener('paste', handlePasteScreenshot)
   startPolling()
 })
 
 onDeactivated(() => {
   pageActive.value = false
+  window.removeEventListener('paste', handlePasteScreenshot)
   stopPolling()
 })
 
 onBeforeUnmount(() => {
+  releaseViewport()
+  window.removeEventListener('paste', handlePasteScreenshot)
   stopPolling()
   releasePreview()
 })
@@ -211,9 +364,9 @@ onBeforeUnmount(() => {
 <template>
   <OpticalClickSpark>
     <div class="page-container is-fill">
-      <header class="page-header optical-frame">
+      <header v-if="!isMobile" class="page-header optical-frame">
         <div>
-          <div class="telemetry-tag">OPTICAL DARKROOM // 试卷入库 · 异步解析</div>
+          <div class="telemetry-tag">试卷入库 · 异步解析</div>
           <h1 class="page-header__title">{{ decodedTitle }}</h1>
           <p class="page-header__subtitle">
             支持 JPG / PNG / PDF（≤ 20 MB，PDF ≤ 50 页），自动剥离 EXIF 并对页眉姓名与密封线执行 OpenCV 脱敏。
@@ -227,7 +380,7 @@ onBeforeUnmount(() => {
       <div class="upload-grid">
         <!-- 左侧上传配置与光学看片台 -->
         <section class="paper-card optical-frame config-card">
-          <!-- 移动端：拍照 / 相册 双入口 -->
+          <!-- 移动端：蓝晒光学取景框 + 简洁双辅助入口 -->
           <div class="mobile-capture">
             <input
               ref="cameraInput"
@@ -244,38 +397,69 @@ onBeforeUnmount(() => {
               class="file-input"
               @change="onFileChange"
             />
-            <button type="button" class="capture-btn capture-btn--primary" @click="cameraInput?.click()">
-              <Camera :size="22" class="capture-btn__icon" />
-              <span class="capture-btn__text">
-                <span class="capture-btn__title">拍照上传试卷</span>
-                <span class="capture-btn__sub">调起后置摄像头，拍完直接解析</span>
-              </span>
-            </button>
-            <button type="button" class="capture-btn" @click="galleryInput?.click()">
-              <Images :size="22" class="capture-btn__icon" />
-              <span class="capture-btn__text">
-                <span class="capture-btn__title">从相册 / 文件选择</span>
-                <span class="capture-btn__sub">JPG / PNG / PDF，单文件 ≤ 20 MB</span>
-              </span>
-            </button>
-            <div v-if="selectedFile" class="capture-preview">
-              <img v-if="previewUrl" :src="previewUrl" alt="试卷预览" class="capture-preview__img" />
-              <div v-else class="capture-preview__doc"><FileCheck2 :size="22" /></div>
-              <div class="capture-preview__meta">
-                <strong>{{ selectedFile.name }}</strong>
-                <span>{{ Math.max(1, Math.round(selectedFile.size / 1024)) }} KB · 点击上方按钮可重拍</span>
+            <button
+              type="button"
+              class="m-viewfinder"
+              :class="{ 'has-file': Boolean(selectedFile) }"
+              @click="cameraInput?.click()"
+            >
+              <span class="m-vf-corner m-vf-corner--tl" aria-hidden="true" />
+              <span class="m-vf-corner m-vf-corner--tr" aria-hidden="true" />
+              <span class="m-vf-corner m-vf-corner--bl" aria-hidden="true" />
+              <span class="m-vf-corner m-vf-corner--br" aria-hidden="true" />
+
+              <div class="m-vf-top num-tabular">
+                <span>拍卷取景</span>
+                <span v-if="selectedFile" class="m-vf-retake">点击重拍</span>
               </div>
+
+              <div v-if="selectedFile" class="m-vf-preview">
+                <img v-if="previewUrl" :src="previewUrl" alt="试卷预览" class="m-vf-img" />
+                <div v-else class="m-vf-doc">
+                  <FileCheck2 :size="28" />
+                </div>
+                <div class="m-vf-meta">
+                  <strong>{{ selectedFile.name }}</strong>
+                  <span class="num-tabular">{{ Math.max(1, Math.round(selectedFile.size / 1024)) }} KB · 已就绪</span>
+                </div>
+              </div>
+
+              <div v-else class="m-vf-empty">
+                <span class="m-vf-shutter">
+                  <Camera :size="24" />
+                </span>
+                <strong>拍摄试卷 / 作业</strong>
+                <span>后置相机 · 自动矫正与脱敏</span>
+              </div>
+            </button>
+
+            <div class="m-capture-subrow">
+              <button type="button" class="m-sub-capture-btn" @click="galleryInput?.click()">
+                <Images :size="16" />
+                <span>相册 / PDF</span>
+              </button>
+              <button
+                v-if="isMobile"
+                type="button"
+                class="m-sub-capture-btn"
+                @click="router.push('/knowledge?import=1')"
+              >
+                <NotebookPen :size="16" />
+                <span>拍手写笔记</span>
+              </button>
             </div>
           </div>
 
           <label
+            v-if="!isMobile"
             class="dropzone optical-lightbox desktop-only"
             :class="{ filled: Boolean(selectedFile), 'has-preview': Boolean(previewUrl), 'is-scanning': isProcessing }"
             @mouseenter="dropzoneHover = true"
             @mouseleave="dropzoneHover = false; onLightboxLeave()"
-            @dragenter="dropzoneHover = true"
+            @dragenter.prevent="dropzoneHover = true"
+            @dragover.prevent="dropzoneHover = true"
             @dragleave="dropzoneHover = false"
-            @drop="dropzoneHover = false"
+            @drop.prevent="onDrop"
             @pointermove="onLightboxMove"
           >
             <input type="file" accept=".jpg,.jpeg,.png,.pdf" class="file-input" @change="onFileChange" />
@@ -284,7 +468,7 @@ onBeforeUnmount(() => {
             <div class="lightbox-top num-tabular">
               <span class="telemetry-tag">
                 <Crosshair :size="10" style="display: inline; vertical-align: -1px; margin-right: 4px" />
-                LIGHTBOX // {{ previewUrl ? 'SPECIMEN LOADED' : 'VIEWFINDER' }}
+                {{ previewUrl ? '试卷预览已就绪' : '试卷取景框' }}
               </span>
               <div class="lightbox-top-ops">
                 <span v-if="previewUrl && lightboxCursor.inside" class="coord-pill">
@@ -322,7 +506,7 @@ onBeforeUnmount(() => {
                 <!-- 解析中青蓝激光扫描线 -->
                 <div v-if="isProcessing" class="scan-beam" aria-hidden="true">
                   <span class="scan-badge num-tabular">
-                    <ScanLine :size="11" />{{ activeTask?.status }} · {{ activeTask?.progress }}%
+                    <ScanLine :size="11" />{{ formatTaskStatus(activeTask?.status) }} · {{ activeTask?.progress }}%
                   </span>
                 </div>
 
@@ -339,7 +523,7 @@ onBeforeUnmount(() => {
 
                 <!-- 解析完成印章 -->
                 <span v-if="activeTask?.status === 'SUCCEEDED'" class="archive-seal num-tabular">
-                  ARCHIVE READY
+                  解析已归档
                 </span>
               </div>
 
@@ -362,7 +546,7 @@ onBeforeUnmount(() => {
                   大小 {{ Math.max(1, Math.round(selectedFile.size / 1024)) }} KB · 点击可重新选择
                 </template>
                 <template v-else>
-                  支持多学科单双栏试卷、红笔批改件与 PDF 讲义，单页端到端 P95 ≤ 30 秒
+                  支持多学科单双栏试卷、红笔批改件与 PDF 讲义，桌面端可直接 <code>Ctrl+V</code> 粘贴截图
                 </template>
               </div>
             </template>
@@ -370,8 +554,8 @@ onBeforeUnmount(() => {
 
           <div class="form-row">
             <div class="form-group">
-              <label>学科知识包 · 分片 FAISS</label>
-              <el-select v-model="subject" style="width: 100%">
+              <label>所属学科知识包</label>
+              <el-select v-model="subject" filterable style="width: 100%">
                 <el-option-group v-for="[stage, items] in subjectStore.groupedPacks" :key="stage" :label="stage">
                   <el-option
                     v-for="pack in items"
@@ -382,7 +566,7 @@ onBeforeUnmount(() => {
                 </el-option-group>
               </el-select>
             </div>
-            <div class="form-group form-group--fixed">
+            <div v-if="!isMobile" class="form-group form-group--fixed">
               <label>解析页码范围（PDF）</label>
               <el-input v-model="pageRange" placeholder="如 1-4 或 1,3" />
             </div>
@@ -392,9 +576,27 @@ onBeforeUnmount(() => {
           <div class="mode-block">
             <div class="mode-block__label">
               <span>双档解析引擎</span>
-              <span class="telemetry-tag">{{ parseMode === 'fast' ? 'OCR FAST' : 'VLM 逐题精读' }}</span>
+              <span class="telemetry-tag">{{ parseMode === 'fast' ? 'OCR 快读' : '视觉模型精读' }}</span>
             </div>
-            <div class="mode-cards">
+            <div v-if="isMobile" class="mobile-mode-pills">
+              <button
+                type="button"
+                class="m-mode-pill m-mode-pill--precise"
+                :class="{ active: parseMode === 'precise' }"
+                @click="parseMode = 'precise'"
+              >
+                精档 · 手写首选
+              </button>
+              <button
+                type="button"
+                class="m-mode-pill"
+                :class="{ active: parseMode === 'fast' }"
+                @click="parseMode = 'fast'"
+              >
+                快档 · 极速印刷
+              </button>
+            </div>
+            <div v-else class="mode-cards">
               <button
                 type="button"
                 class="mode-card"
@@ -417,20 +619,20 @@ onBeforeUnmount(() => {
               >
                 <div class="mc-head">
                   <span class="mc-title"><ScanLine :size="13" />精档 · 视觉模型精读</span>
-                  <span class="mc-tag mc-tag--formula num-tabular">HANDWRITING++</span>
+                  <span class="mc-tag mc-tag--formula num-tabular">手写增强</span>
                 </div>
                 <p class="mc-desc">逐题视觉模型精读，题干与手写作答分开还原，手写卷首选</p>
               </button>
             </div>
-            <p class="mode-hint">
+            <p v-if="!isMobile" class="mode-hint">
               拍摄的是手写笔记而非试卷？请用「知识库 → 导入笔记」，那里按整页笔记识别（含公式），比试卷解析更准。
             </p>
           </div>
 
-          <div class="privacy-notice">
+          <div v-if="!isMobile" class="privacy-notice">
             <ShieldCheck :size="16" class="privacy-icon" />
             <span>
-              <strong>隐私边界保障：</strong>上传后立即在服务端重编码剥离 GPS/设备 EXIF；外呼 OCR/VLM 前由 OpenCV 自动遮盖页眉姓名与左侧密封线学号。
+              <strong>隐私边界保障：</strong>上传后立即剥离定位与设备隐私信息；识别前自动遮盖页眉姓名与左侧密封线学号。
             </span>
           </div>
 
@@ -440,27 +642,79 @@ onBeforeUnmount(() => {
                 <Cpu :size="16" style="margin-right: 6px" />开始脱敏解析与归因
               </el-button>
             </span>
-            <el-button v-if="activeTask?.status === 'SUCCEEDED'" type="success" size="large" @click="router.push(`/task/${activeTask.id}`)">
+            <el-button
+              v-if="activeTask?.status === 'SUCCEEDED' || activeTask?.status === 'PARTIAL'"
+              type="success"
+              size="large"
+              @click="router.push(`/task/${activeTask.id}`)"
+            >
               进入试卷归因工作台
               <ArrowRight :size="16" style="margin-left: 6px" />
             </el-button>
+            <el-button
+              v-else-if="activeTask && isProcessing"
+              size="large"
+              plain
+              @click="router.push(`/task/${activeTask.id}`)"
+            >
+              查看实时任务页
+              <ArrowRight :size="16" style="margin-left: 6px" />
+            </el-button>
+            <el-button
+              v-else-if="activeTask?.status === 'FAILED'"
+              type="warning"
+              size="large"
+              :loading="retrying"
+              @click="retryActiveTask"
+            >
+              <RefreshCw :size="15" style="margin-right: 6px" />重新解析
+            </el-button>
+          </div>
+
+          <!-- 移动端首屏内联进度条：避免状态卡在首屏之下看不到变化 -->
+          <div v-if="activeTask && isMobile" class="m-inline-status" role="status">
+            <div class="m-inline-status__head num-tabular">
+              <span>{{ activeTask.taskNo }}</span>
+              <strong>
+                {{
+                  activeTask.status === 'SUCCEEDED'
+                    ? '已完成 · 100%'
+                    : activeTask.status === 'PARTIAL'
+                      ? '部分完成 · 可查看/重试'
+                      : activeTask.status === 'FAILED'
+                        ? '解析失败'
+                        : `${formatTaskStatus(activeTask.status)} · ${activeTask.progress}%`
+                }}
+              </strong>
+            </div>
+            <el-progress
+              :percentage="activeTask.progress"
+              :stroke-width="6"
+              :status="activeTask.status === 'SUCCEEDED' ? 'success' : activeTask.status === 'FAILED' ? 'exception' : activeTask.status === 'PARTIAL' ? 'warning' : undefined"
+            />
+            <div v-if="activeTask.status === 'FAILED'" class="m-inline-status__err">
+              {{ activeTask.errorMsg || '解析服务暂时不可用，请点击重试' }}
+            </div>
+            <div v-else-if="isProcessing" class="m-inline-status__hint">
+              正在实时执行图像脱敏、OCR 切题与双校验归因，请稍候…
+            </div>
           </div>
         </section>
 
         <!-- 右侧 8 态流水线实时进度 -->
-        <section class="paper-card optical-frame status-card">
+        <section ref="statusCardRef" class="paper-card optical-frame status-card">
           <div class="status-head">
             <div>
-              <div class="telemetry-tag">PIPELINE TELEMETRY // 异步状态机</div>
+              <div class="telemetry-tag">异步解析进度</div>
               <h2 class="editorial-title status-title">全链路可观测状态机</h2>
             </div>
             <DotWorkingIndicator
-              :state="!activeTask ? 'idle' : activeTask.status === 'SUCCEEDED' ? 'done' : activeTask.status === 'FAILED' ? 'error' : 'working'"
-              :label="activeTask ? `${activeTask.status} · ${activeTask.progress}%` : '等待提交'"
+              :state="!activeTask ? 'idle' : activeTask.status === 'SUCCEEDED' || activeTask.status === 'PARTIAL' ? 'done' : activeTask.status === 'FAILED' ? 'error' : 'working'"
+              :label="activeTask ? `${formatTaskStatus(activeTask.status)} · ${activeTask.progress}%` : '等待提交'"
             />
           </div>
 
-          <div class="pipeline-motion-bar">
+          <div v-if="!isMobile" class="pipeline-motion-bar">
             <BorderBeam
               v-if="isProcessing"
               :duration="3"
@@ -473,21 +727,43 @@ onBeforeUnmount(() => {
               <DotGridLoader :size="32" :grid="8" />
             </div>
             <div class="pipeline-motion-copy">
-              <strong>{{ activeTask ? (activeTask.status === 'SUCCEEDED' ? '全链路归因已完成' : '多模态引擎实时解析中…') : 'OCR + RAG 归因引擎待命' }}</strong>
-              <span>OpenCV 脱敏矫正 · 双栏结构化识别 · 引用闭合校验</span>
+              <strong>
+                {{
+                  activeTask
+                    ? activeTask.status === 'SUCCEEDED'
+                      ? '全链路归因已完成'
+                      : activeTask.status === 'PARTIAL'
+                        ? '解析部分完成（请进入工作台核对或重试）'
+                        : activeTask.status === 'FAILED'
+                          ? '解析任务异常中断'
+                          : '多模态引擎实时解析中…'
+                    : '多模态归因引擎待命'
+                }}
+              </strong>
+              <span>自动脱敏矫正 · 双栏结构化识别 · 引用闭合校验</span>
             </div>
           </div>
 
           <div v-if="activeTask" class="trace-strip num-tabular">
             <span>任务号：{{ activeTask.taskNo }}</span>
-            <span>traceId：{{ activeTask.traceId }}</span>
+            <span>追踪号：{{ activeTask.traceId }}</span>
+          </div>
+
+          <div v-if="activeTask?.status === 'FAILED'" class="status-error-box">
+            <AlertTriangle :size="15" />
+            <div class="status-error-box__body">
+              <strong>解析失败：{{ activeTask.errorMsg || '解析服务暂时不可用，请稍后重试' }}</strong>
+              <button type="button" class="status-retry-btn" :disabled="retrying" @click="retryActiveTask">
+                <RefreshCw :size="12" />{{ retrying ? '正在重投...' : '立即重试解析' }}
+              </button>
+            </div>
           </div>
 
           <el-progress
             v-if="activeTask"
             :percentage="activeTask.progress"
             :stroke-width="8"
-            :status="activeTask.status === 'SUCCEEDED' ? 'success' : activeTask.status === 'FAILED' ? 'exception' : undefined"
+            :status="activeTask.status === 'SUCCEEDED' ? 'success' : activeTask.status === 'FAILED' ? 'exception' : activeTask.status === 'PARTIAL' ? 'warning' : undefined"
             style="margin: 14px 0 18px"
           />
 
@@ -497,12 +773,14 @@ onBeforeUnmount(() => {
               :key="st.status"
               class="timeline-step"
               :class="{
-                done: currentStageIndex > idx || (activeTask?.status === 'SUCCEEDED' && idx === 5),
-                active: currentStageIndex === idx && activeTask?.status !== 'SUCCEEDED'
+                done: currentStageIndex > idx || ((activeTask?.status === 'SUCCEEDED' || activeTask?.status === 'PARTIAL') && idx === 5),
+                active: currentStageIndex === idx && !['SUCCEEDED', 'PARTIAL', 'FAILED'].includes(activeTask?.status || ''),
+                error: currentStageIndex === idx && activeTask?.status === 'FAILED'
               }"
             >
               <div class="step-dot">
-                <CheckCircle2 v-if="currentStageIndex > idx || (activeTask?.status === 'SUCCEEDED' && idx === 5)" :size="16" />
+                <CheckCircle2 v-if="currentStageIndex > idx || ((activeTask?.status === 'SUCCEEDED' || activeTask?.status === 'PARTIAL') && idx === 5)" :size="16" />
+                <AlertTriangle v-else-if="currentStageIndex === idx && activeTask?.status === 'FAILED'" :size="15" />
                 <Loader2 v-else-if="currentStageIndex === idx" :size="15" class="spin" />
                 <Layers v-else :size="14" />
               </div>
@@ -1444,7 +1722,7 @@ onBeforeUnmount(() => {
 
 .mc-tag {
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: 11px;
   padding: 1px 6px;
   border-radius: 4px;
   background: rgba(56, 189, 248, 0.14);
@@ -1458,7 +1736,7 @@ onBeforeUnmount(() => {
 
 .mc-desc {
   margin: 0;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.45;
   color: var(--ink-muted);
 }
@@ -1471,7 +1749,7 @@ onBeforeUnmount(() => {
 .step-code {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11.5px;
   color: #38bdf8;
   margin-right: 5px;
 }
@@ -1495,5 +1773,300 @@ onBeforeUnmount(() => {
     border-color: rgba(75, 163, 227, 0.5);
     color: #eef6ff;
   }
+}
+
+.m-viewfinder {
+  position: relative;
+  width: 100%;
+  min-height: 168px;
+  padding: 12px 14px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  background-color: rgba(13, 22, 35, 0.94);
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+  background-size: 22px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.m-viewfinder:active {
+  border-color: rgba(56, 189, 248, 0.55);
+}
+
+.m-vf-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  border-color: rgba(56, 189, 248, 0.72);
+  border-style: solid;
+  border-width: 0;
+}
+
+.m-vf-corner--tl {
+  top: 7px;
+  left: 7px;
+  border-top-width: 2px;
+  border-left-width: 2px;
+  border-top-left-radius: 3px;
+}
+
+.m-vf-corner--tr {
+  top: 7px;
+  right: 7px;
+  border-top-width: 2px;
+  border-right-width: 2px;
+  border-top-right-radius: 3px;
+}
+
+.m-vf-corner--bl {
+  bottom: 7px;
+  left: 7px;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+  border-bottom-left-radius: 3px;
+}
+
+.m-vf-corner--br {
+  bottom: 7px;
+  right: 7px;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+  border-bottom-right-radius: 3px;
+}
+
+.m-vf-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: rgba(125, 211, 252, 0.8);
+  padding: 0 4px;
+}
+
+.m-vf-retake {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.14);
+  color: #e0f2fe;
+}
+
+.m-vf-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 0 4px;
+}
+
+.m-vf-shutter {
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: linear-gradient(160deg, #38bdf8 0%, #1d64b8 100%);
+  border: 2px solid rgba(224, 242, 254, 0.6);
+  box-shadow: 0 0 0 4px rgba(13, 22, 35, 0.95), 0 0 0 5.5px rgba(56, 189, 248, 0.38);
+  margin-bottom: 4px;
+}
+
+.m-vf-empty strong {
+  font-size: 14.5px;
+  font-weight: 650;
+  color: var(--ink-primary);
+}
+
+.m-vf-empty span:last-child {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.m-vf-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 6px;
+  text-align: left;
+}
+
+.m-vf-img {
+  width: 72px;
+  height: 88px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  flex-shrink: 0;
+}
+
+.m-vf-doc {
+  width: 64px;
+  height: 76px;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  background: rgba(56, 189, 248, 0.1);
+  color: #38bdf8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.m-vf-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.m-vf-meta strong {
+  font-size: 13px;
+  color: var(--ink-primary);
+  word-break: break-all;
+}
+
+.m-vf-meta span {
+  font-size: 11.5px;
+  color: #7dd3fc;
+}
+
+.m-capture-subrow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.m-sub-capture-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 86, 118, 0.45);
+  background: rgba(15, 25, 39, 0.88);
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mobile-mode-pills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.m-mode-pill {
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--border-hairline);
+  background: rgba(15, 25, 38, 0.75);
+  color: var(--ink-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.m-mode-pill.active {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.16);
+  color: #e0f2fe;
+}
+
+.m-mode-pill--precise.active {
+  border-color: rgba(244, 63, 94, 0.55);
+  background: rgba(244, 63, 94, 0.14);
+  color: #ffe4e6;
+}
+
+.m-inline-status {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  background: rgba(15, 25, 38, 0.86);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.m-inline-status__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.m-inline-status__head strong {
+  color: #7dd3fc;
+}
+
+.m-inline-status__hint {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.m-inline-status__err {
+  font-size: 12px;
+  color: #fca5a5;
+}
+
+.status-error-box {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(244, 63, 94, 0.42);
+  background: rgba(244, 63, 94, 0.1);
+  color: #fda4af;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.status-error-box__body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.status-retry-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(244, 63, 94, 0.55);
+  background: rgba(244, 63, 94, 0.16);
+  color: #ffe4e6;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.timeline-step.error {
+  opacity: 1;
+  background: rgba(244, 63, 94, 0.1);
+  border-color: rgba(244, 63, 94, 0.45);
+}
+
+.timeline-step.error .step-dot {
+  color: #fb7185;
 }
 </style>

@@ -589,6 +589,8 @@ export interface ExamComparisonRow {
   createdAt: string
   questionCount: number
   wrongCount: number
+  gradedCount?: number
+  ungradedCount?: number
   accuracyRate: number
   avgMastery: number
   masteryDeltaFromPrev: number

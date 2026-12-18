@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
+import { useSwipe } from '@vueuse/core'
 import { toast } from 'vue-sonner'
+import { releaseViewport, useViewport } from '@/composables/useViewport'
+import { formatReviewState } from '@/utils/displayLabels'
+import { triggerHaptic } from '@/utils/deviceCapabilities'
 import {
   Activity,
   BookOpen,
@@ -32,6 +36,8 @@ const PracticeSheetDrawer = defineAsyncComponent(() => import('@/components/Prac
 
 const router = useRouter()
 const subjectStore = useSubjectStore()
+const { isMobile } = useViewport()
+const reviewCardEl = ref<HTMLElement | null>(null)
 const loading = ref(true)
 const queue = ref<ReviewItem[]>([])
 const completedCount = ref(0)
@@ -74,10 +80,10 @@ const ratingChoices: Array<{
   hint: string
   tone: 'coral' | 'ochre' | 'blue' | 'teal'
 }> = [
-  { score: 1, label: '1 · 忘记 (Again)', hint: '移回本轮队尾再练', tone: 'coral' },
-  { score: 2, label: '2 · 困难 (Hard)', hint: '较短间隔巩固', tone: 'ochre' },
-  { score: 3, label: '3 · 良好 (Good)', hint: '标准记忆曲线', tone: 'blue' },
-  { score: 4, label: '4 · 简单 (Easy)', hint: '拉长复习周期', tone: 'teal' }
+  { score: 1, label: '1 · 忘记', hint: '移回本轮队尾再练', tone: 'coral' },
+  { score: 2, label: '2 · 困难', hint: '较短间隔巩固', tone: 'ochre' },
+  { score: 3, label: '3 · 良好', hint: '标准记忆曲线', tone: 'blue' },
+  { score: 4, label: '4 · 简单', hint: '拉长复习周期', tone: 'teal' }
 ]
 
 function skipCardToBottom() {
@@ -211,7 +217,22 @@ onDeactivated(() => {
 })
 
 onBeforeUnmount(() => {
+  releaseViewport()
   window.removeEventListener('keydown', handleKeyNav)
+})
+
+useSwipe(reviewCardEl, {
+  threshold: 64,
+  onSwipeEnd(_e, dir) {
+    if (!isMobile.value || !showAnswer.value || ratingBusy.value || !currentItem.value) return
+    if (dir === 'left') {
+      triggerHaptic('warning')
+      void submitRating(1)
+    } else if (dir === 'right') {
+      triggerHaptic('success')
+      void submitRating(3)
+    }
+  }
 })
 </script>
 
@@ -224,9 +245,9 @@ onBeforeUnmount(() => {
       title="今日复习队列没能加载出来"
       @retry="loadQueue()"
     />
-    <header class="page-header">
+    <header v-if="!isMobile" class="page-header">
       <div>
-        <div class="page-header__eyebrow">FSRS 记忆闭环 · 靶向特训中心</div>
+        <div class="page-header__eyebrow">错题记忆闭环 · 靶向特训中心</div>
         <h1 class="page-header__title">FSRS 复习与靶向特训中心</h1>
         <p class="page-header__subtitle">
           集错题闪卡牌堆、实时记忆衰减曲线、同考点自适应微测验与 A4 错题组卷于一体，打通从「改错」到「长期记住」的完整闭环。
@@ -254,6 +275,18 @@ onBeforeUnmount(() => {
       </div>
     </header>
 
+    <div v-else class="m-review-bar">
+      <div class="m-review-bar__left num-tabular">
+        <span>进度 {{ completedCount }}/{{ totalToday }}</span>
+        <el-progress :percentage="progressPct" :show-text="false" style="width: 68px" />
+        <span v-if="streak >= 2" class="streak-pill">连击 {{ streak }}</span>
+      </div>
+      <div class="m-review-bar__actions">
+        <el-button size="small" @click="sheetOpen = true">组卷</el-button>
+        <el-button size="small" type="primary" @click="quizOpen = true">微测</el-button>
+      </div>
+    </div>
+
     <div v-if="lastResultMsg" class="schedule-toast num-tabular">
       <Sparkles :size="15" />
       <span>{{ lastResultMsg }}</span>
@@ -271,13 +304,13 @@ onBeforeUnmount(() => {
           @skip="skipCardToBottom"
         >
           <InteractiveGradientCard>
-            <article class="flashcard">
+            <article ref="reviewCardEl" class="flashcard">
               <div class="card-meta">
                 <div class="meta-left">
                   <span v-if="currentItem.subjectName" class="pill-badge pill-badge--jade">{{ currentItem.subjectName }}</span>
                   <span class="pill-badge pill-badge--indigo">{{ currentItem.kpName }}</span>
                   <span class="pill-badge pill-badge--vermilion">{{ currentItem.errorType }}</span>
-                  <span class="pill-badge pill-badge--muted">{{ currentItem.state }}</span>
+                  <span class="pill-badge pill-badge--muted">{{ formatReviewState(currentItem.state) }}</span>
                 </div>
                 <div class="meta-right num-tabular">
                   S = {{ currentItem.stability }} · D = {{ currentItem.difficulty }} · 已练 {{ currentItem.reps }} 次
@@ -293,9 +326,12 @@ onBeforeUnmount(() => {
               </div>
 
               <div v-if="!showAnswer" class="reveal-zone">
-                <el-button type="primary" size="large" @click="showAnswer = true">
+                <el-button type="primary" size="large" @click="triggerHaptic('light'); showAnswer = true">
                   <Eye :size="16" style="margin-right: 6px" />回忆完成 · 核对原错因与规范解析
                 </el-button>
+                <p v-if="isMobile" class="m-swipe-tip">
+                  翻面后可左滑「忘记」，右滑「良好」并触发触觉反馈
+                </p>
               </div>
 
               <div v-else class="solution-zone">
@@ -527,7 +563,7 @@ onBeforeUnmount(() => {
 
 .kbd-hint kbd {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   padding: 1px 5px;
   border-radius: 4px;
   border: 1px solid var(--border-hairline);
@@ -541,7 +577,7 @@ onBeforeUnmount(() => {
   border-radius: 999px;
   background: rgba(61, 165, 153, 0.22);
   color: #6ce0cc;
-  font-size: 10.5px;
+  font-size: 11.5px;
 }
 
 .schedule-toast {
@@ -567,10 +603,13 @@ onBeforeUnmount(() => {
   /* 配合 .page-container.is-fill：工作台吃掉剩余高度，右栏队列与左栏同高并铺到页面底部 */
   flex: 1 1 auto;
   min-height: 0;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .review-main {
   min-width: 0;
+  max-width: 100%;
   display: flex;
   flex-direction: column;
   gap: 34px;
@@ -586,6 +625,9 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   height: 100%;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   box-sizing: border-box;
 }
 
@@ -593,6 +635,8 @@ onBeforeUnmount(() => {
   display: flex;
   flex: 1 1 auto;
   min-height: 0;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .review-main :deep(.ig-card),
@@ -601,10 +645,15 @@ onBeforeUnmount(() => {
   flex: 1 1 auto;
   flex-direction: column;
   min-height: 0;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .review-main .flashcard {
   flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .main-sub-grid {
@@ -612,6 +661,8 @@ onBeforeUnmount(() => {
   grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.95fr);
   gap: 14px;
   align-items: stretch;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .curve-body {
@@ -663,12 +714,53 @@ onBeforeUnmount(() => {
   background: var(--bg-surface-muted);
   border: 1px solid var(--border-hairline);
   font-size: 15.5px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  box-sizing: border-box;
+}
+
+.card-stem :deep(.katex-display) {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
 }
 
 .reveal-zone {
   margin-top: 24px;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.m-review-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  background: rgba(15, 25, 38, 0.9);
+}
+
+.m-review-bar__left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.m-review-bar__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 .solution-zone {
@@ -761,6 +853,8 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   padding-top: 28px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .queue-card {
@@ -1138,6 +1232,39 @@ onBeforeUnmount(() => {
 @media (max-width: 760px) {
   .rating-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .review-main {
+    gap: 16px;
+  }
+  .flashcard {
+    padding: 16px 14px 18px;
+  }
+  .card-stem {
+    padding: 14px;
+    font-size: 14.5px;
+  }
+  .reveal-zone {
+    margin-top: 16px;
+    gap: 10px;
+  }
+  .reveal-zone :deep(.el-button) {
+    width: 100%;
+    max-width: 340px;
+    height: auto !important;
+    min-height: 44px;
+    padding: 11px 16px;
+    white-space: normal;
+    line-height: 1.4;
+  }
+  .m-swipe-tip {
+    margin: 2px 0 0;
+    font-size: 11.5px;
+    line-height: 1.45;
+    text-align: center;
+    color: var(--ink-subtle);
   }
 }
 </style>

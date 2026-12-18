@@ -213,33 +213,33 @@ onBeforeUnmount(() => {
           <span class="line-mask"><span class="line" style="--i: 1">成为可溯源的认知诊断档案。</span></span>
         </h1>
         <p class="hero-lead">
-          融合 OpenCV 脱敏矫正、双栏结构化识别、可插拔多学科分片知识库与引用双校验引擎，
-          横跨初中、高中与大学考研，把错题精准转化为先修根因图谱与 FSRS 间隔复习闭环。
+          融合自动脱敏矫正、双栏结构化识别、可插拔多学科分片知识库与引用双校验引擎，
+          横跨初中、高中与大学考研，把错题精准转化为先修根因图谱与间隔记忆复习闭环。
         </p>
 
         <div class="feature-list">
           <div class="feat-item">
             <div>
-              <div class="feat-title">页眉隐私脱敏 · 16 表 SQL 强隔离</div>
-              <div class="feat-desc">上传自动剥离 EXIF 并遮盖密封线与姓名学号，轻量零 PyTorch 容器基线。</div>
+              <div class="feat-title">页眉隐私脱敏 · 个人数据强隔离</div>
+              <div class="feat-desc">上传自动清除定位等隐私元数据并遮盖密封线与姓名学号，轻量化本地即可运行。</div>
             </div>
           </div>
           <div class="feat-item">
             <div>
-              <div class="feat-title">引用 ID 闭合 + 语义支撑双校验</div>
+              <div class="feat-title">引用闭合 + 语义支撑双校验</div>
               <div class="feat-desc">每条归因角标均可回跳课标原文知识卡片，低支撑自动重试或降级拒答。</div>
             </div>
           </div>
           <div class="feat-item">
             <div>
-              <div class="feat-title">确定性掌握度 · 先修图谱 BFS 溯源</div>
+              <div class="feat-title">确定性掌握度 · 先修图谱逐层溯源</div>
               <div class="feat-desc">贝叶斯平滑与指数滑动精确追踪学情，沿交互式先修链直击薄弱根因。</div>
             </div>
           </div>
         </div>
 
         <div class="metric-strip num-tabular">
-          <span>FAISS IndexFlatIP &lt; 1ms</span>
+          <span>毫秒级知识图谱检索</span>
           <span>·</span>
           <span>引用违规率 0.00%</span>
           <span>·</span>

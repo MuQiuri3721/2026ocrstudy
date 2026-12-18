@@ -614,6 +614,57 @@ public class ObsidianVaultService {
                     List.of("zhiyue/exam", "zhiyue/" + task.getSubject()), taskMd.toString()));
         }
 
+        // 若选定单个学科但暂无试卷/只关联少量考点，自动补充本学科内置核心知识点（含先修图谱节点），
+        // 避免切到其他学科后星图与知识点卡变空壳
+        if (taskId == null && sub != null && referencedKps.size() < 24) {
+            List<KnowledgePoint> subjectKps = new ArrayList<>();
+            for (KnowledgePoint kp : kpByCode.values()) {
+                if (sub.equals(kp.getSubject())) {
+                    subjectKps.add(kp);
+                }
+            }
+            subjectKps.sort((a, b) -> {
+                boolean aLinked = !prereqsByKp.getOrDefault(a.getCode(), List.of()).isEmpty()
+                        || !unlocksByKp.getOrDefault(a.getCode(), List.of()).isEmpty();
+                boolean bLinked = !prereqsByKp.getOrDefault(b.getCode(), List.of()).isEmpty()
+                        || !unlocksByKp.getOrDefault(b.getCode(), List.of()).isEmpty();
+                if (aLinked != bLinked) {
+                    return aLinked ? -1 : 1;
+                }
+                return String.valueOf(a.getCode()).compareTo(String.valueOf(b.getCode()));
+            });
+            for (KnowledgePoint kp : subjectKps) {
+                if (referencedKps.size() >= 36) {
+                    break;
+                }
+                String code = kp.getCode();
+                if (code == null || code.isBlank()) {
+                    continue;
+                }
+                referencedKps.add(code);
+                for (String pre : prereqsByKp.getOrDefault(code, List.of())) {
+                    if (referencedKps.size() >= 36) {
+                        break;
+                    }
+                    KnowledgePoint preKp = kpByCode.get(pre);
+                    if (preKp != null && sub.equals(preKp.getSubject())) {
+                        referencedKps.add(pre);
+                    }
+                }
+            }
+        }
+
+        Map<String, List<KpChunk>> chunksByKp = new HashMap<>();
+        if (!referencedKps.isEmpty()) {
+            for (KpChunk ch : chunkMapper.selectList(new LambdaQueryWrapper<KpChunk>()
+                    .in(KpChunk::getKpCode, referencedKps))) {
+                List<KpChunk> list = chunksByKp.computeIfAbsent(ch.getKpCode(), k -> new ArrayList<>());
+                if (list.size() < 3) {
+                    list.add(ch);
+                }
+            }
+        }
+
         // 03-知识点星图（带双向先修链接，Obsidian Graph View 直接生成知识星图）
         List<String> kpLinks = new ArrayList<>();
         for (String kpCode : referencedKps) {
@@ -622,8 +673,7 @@ public class ObsidianVaultService {
             kpLinks.add(noteName);
             Mastery m = masteryByKp.get(kpCode);
             double score = m == null || m.getScore() == null ? 0.5 : m.getScore().doubleValue();
-            List<KpChunk> chunks = chunkMapper.selectList(new LambdaQueryWrapper<KpChunk>()
-                    .eq(KpChunk::getKpCode, kpCode));
+            List<KpChunk> chunks = chunksByKp.getOrDefault(kpCode, List.of());
 
             StringBuilder kpMd = new StringBuilder();
             kpMd.append("---\n")
@@ -792,8 +842,11 @@ public class ObsidianVaultService {
                 .append("- 个人画像与 7 日处方：[[认知画像与7日攻坚处方]]\n")
                 .append("- 试卷归档：").append(taskLinks.size()).append(" 份\n")
                 .append("- 错题原子卡：").append(mistakeLinks.size()).append(" 张（均带 `#flashcard` 标签）\n")
-                .append("- 知识点星图节点：").append(kpLinks.size()).append(" 个\n\n")
-                .append("## Obsidian Dataview 动态错题台账\n\n")
+                .append("- 知识点星图节点：").append(kpLinks.size()).append(" 个\n\n");
+        if (taskLinks.isEmpty() && !kpLinks.isEmpty()) {
+            md.append("> 当前学科暂未上传个人试卷归档，下方已自动载入本学科核心知识点图谱与权威知识卡片；上传本学科试卷后将自动生成试卷归档与错题原子卡。\n\n");
+        }
+        md.append("## Obsidian Dataview 动态错题台账\n\n")
                 .append("```dataview\n")
                 .append("TABLE subject AS \"学科\", error_type AS \"错因\", mark AS \"批改\"\n")
                 .append("FROM #zhiyue/mistake\n")

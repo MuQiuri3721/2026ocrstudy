@@ -166,7 +166,7 @@ onBeforeUnmount(() => {
       >
         <header class="plate-head">
           <div>
-            <div class="telemetry-tag">{{ slide.code }} // {{ slide.key.toUpperCase() }}</div>
+            <div class="telemetry-tag">{{ slide.code }}</div>
             <h2 class="plate-title">{{ slide.title }}</h2>
           </div>
           <p class="plate-sub">{{ slide.subtitle }}</p>

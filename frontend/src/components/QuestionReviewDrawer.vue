@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed, nextTick, reactive, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import { toast } from 'vue-sonner'
 import { Check, ChevronDown, ChevronUp, RefreshCw, RotateCcw, Sparkles } from 'lucide-vue-next'
 import { api } from '@/api/client'
+import { releaseViewport, useViewport } from '@/composables/useViewport'
 import type { MarkType, QuestionItem } from '@/types/domain'
 import MathText from './MathText.vue'
 
@@ -21,6 +22,8 @@ const emit = defineEmits<{
 
 const saving = ref(false)
 const showCrop = ref(true)
+const { isMobile } = useViewport()
+onBeforeUnmount(() => releaseViewport())
 const cropReady = ref(false)
 const cropCanvasRef = ref<HTMLCanvasElement | null>(null)
 const stemInputRef = ref<{ textarea?: HTMLTextAreaElement | null } | null>(null)
@@ -231,7 +234,8 @@ async function handleSave(andReanalyze = false) {
 <template>
   <el-drawer
     :model-value="modelValue"
-    size="min(96vw, 660px)"
+    :direction="isMobile ? 'btt' : 'rtl'"
+    :size="isMobile ? '90vh' : 'min(96vw, 660px)'"
     title="人工校对与双候选仲裁"
     @update:model-value="emit('update:modelValue', $event)"
   >
@@ -588,7 +592,8 @@ async function handleSave(andReanalyze = false) {
 }
 
 .symbol-chip {
-  padding: 2px 8px;
+  padding: 4px 9px;
+  min-height: 32px;
   border-radius: 6px;
   border: 1px solid var(--border-hairline);
   background: var(--bg-canvas);

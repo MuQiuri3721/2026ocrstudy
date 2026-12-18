@@ -42,7 +42,8 @@ async function handleDownloadPdf() {
     const blob = await api.downloadPracticeSheetPdf(props.subject, props.taskId, includeAnswers.value)
     const ext = auth.demoMode ? 'md' : 'pdf'
     const suffix = includeAnswers.value ? '含答案' : '空白卷'
-    const name = `${sheet.value?.sheetId || 'zhiyue-practice-sheet'}-${suffix}.${ext}`
+    const subName = sheet.value?.subjectName || '全学科'
+    const name = `知阅启思-${subName}错题复习卷-${suffix}.${ext}`
     triggerBlobDownload(name, blob)
     toast.success(
       auth.demoMode
@@ -152,7 +153,6 @@ watch(
         <section v-for="sec in sheet.sections" :key="sec.kpCode" class="a4-section">
           <h4 class="a4-sec-title">
             {{ sec.sectionTitle }}
-            <span class="a4-kp-code">{{ sec.kpCode }}</span>
           </h4>
           <div v-for="item in sec.items" :key="`${item.kpCode}-${item.index}`" class="a4-item">
             <div class="a4-item-head">

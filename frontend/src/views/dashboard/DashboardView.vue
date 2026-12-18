@@ -3,10 +3,12 @@ import { computed, defineAsyncComponent, nextTick, onActivated, onBeforeUnmount,
 import { useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
 import echarts, { type EChartsType } from '@/utils/echarts'
-import { ArrowRight, Box, Clock3, FileText, FileUp, GitBranch, LayoutGrid, X } from 'lucide-vue-next'
+import { ArrowRight, Box, Clock3, FileText, FileUp, GitBranch, LayoutGrid, Share2, X } from 'lucide-vue-next'
 import { api } from '@/api/client'
 import LoadErrorState from '@/components/LoadErrorState.vue'
 import { useLoadError } from '@/composables/useLoadError'
+import { shareStudySummary, triggerHaptic } from '@/utils/deviceCapabilities'
+import { formatDayLabel } from '@/utils/displayLabels'
 import type {
   KpPrediction,
   KpPredictionItem,
@@ -17,6 +19,7 @@ import type {
   WhatIfResult
 } from '@/types/domain'
 import { useSubjectStore } from '@/stores/subject'
+import { releaseViewport, useViewport } from '@/composables/useViewport'
 import { useMagnetic, useScramble, useTilt } from '@/composables/useMotion'
 import AnimatedNumber from '@/components/AnimatedNumber.vue'
 import ActivityRings, { type ActivityRingItem } from '@/components/board/ActivityRings.vue'
@@ -36,6 +39,7 @@ const PracticeSheetDrawer = defineAsyncComponent(() => import('@/components/Prac
 
 const router = useRouter()
 const subjectStore = useSubjectStore()
+const { isMobile } = useViewport()
 const loading = ref(true)
 const overview = ref<MasteryOverview | null>(null)
 const trend = ref<MasteryTrendPoint[]>([])
@@ -84,28 +88,28 @@ useTilt(() => teleRef2.value, 3.2)
 const deckSlides = computed<StageSlide[]>(() => [
   {
     key: 'diagnostic',
-    code: 'SLIDE·01',
+    code: '第 01 屏',
     title: '蓝晒主诊断仪与 3D 星核',
     subtitle: '综合掌握度游标标尺 · 交互式考点球体 · 今日优先行动',
     tone: 'cyan'
   },
   {
     key: 'topology',
-    code: 'SLIDE·02',
+    code: '第 02 屏',
     title: '章节拓扑星环与薄弱队列',
     subtitle: '可拖拽 3D 章节星环 · 考纲权重排序 · 点击直达先修根因链',
     tone: 'vermilion'
   },
   {
     key: 'sandbox',
-    code: 'SLIDE·03',
+    code: '第 03 屏',
     title: '可校准预测与反事实沙盘',
     subtitle: '90% 置信区间 · ECE 校准误差 · 先修补齐跃升推演',
     tone: 'cyan'
   },
   {
     key: 'growth',
-    code: 'SLIDE·04',
+    code: '第 04 屏',
     title: '闭环圆环与 90 天成长档案',
     subtitle: '学习活跃热力图 · 多卷成长对比 · AI 考前冲刺评语',
     tone: 'teal'
@@ -191,6 +195,22 @@ const todayPlanChecked = computed(() => {
 
 const todayEvents = ref(0)
 
+async function handleMobileShareDashboard() {
+  triggerHaptic('light')
+  const topWeak = overview.value?.weakTopList?.[0]
+  const text = topWeak
+    ? `【知阅启思】${subjectStore.activeLabel}综合掌握度 ${masteryPct.value.toFixed(1)}%，当前重点突破「${topWeak.kpName}」（待复习 ${overview.value?.dueReviewCount ?? 0} 题）。`
+    : `【知阅启思】${subjectStore.activeLabel}综合掌握度 ${masteryPct.value.toFixed(1)}%，已归档 ${archivedTasks.value} 份试卷。`
+  const outcome = await shareStudySummary({ title: '知阅启思 · 今日学情速报', text })
+  if (outcome === 'shared') {
+    triggerHaptic('success')
+    toast.success('已调起系统分享')
+  } else if (outcome === 'copied') {
+    triggerHaptic('success')
+    toast.success('学情速报已复制，可直接粘贴发送')
+  }
+}
+
 const masteryPct = computed(() => Math.round((overview.value?.overallMastery ?? 0) * 1000) / 10)
 // 归档卷/题与校对闭环一律取 /profile/overview 的真实统计；
 // overview 里的 analyzedTasks/totalQuestions 是前端按掌握度分布估的，会和历史列表对不上。
@@ -209,6 +229,13 @@ const masteryTone = computed(() => {
   if (masteryPct.value < 75) return 'amber'
   return 'cyan'
 })
+const MOBILE_ARC_LEN = Math.PI * 46
+const mobileArcOffset = computed(
+  () => MOBILE_ARC_LEN * (1 - Math.max(0, Math.min(100, masteryPct.value)) / 100)
+)
+const mobileGaugeColor = computed(() =>
+  masteryTone.value === 'vermilion' ? '#F43F5E' : masteryTone.value === 'amber' ? '#F59E0B' : '#38BDF8'
+)
 
 const masteryDelta = computed(() => {
   const points = trend.value
@@ -795,6 +822,7 @@ onDeactivated(() => {
 })
 
 onBeforeUnmount(() => {
+  releaseViewport()
   viewActive.value = false
   if (calibTimer) window.clearTimeout(calibTimer)
   if (resizeRaf) cancelAnimationFrame(resizeRaf)
@@ -819,6 +847,8 @@ onBeforeUnmount(() => {
       <!-- 学科切换校准扫描线 -->
       <div v-if="calibrating" class="calibration-sweep" aria-hidden="true" />
 
+      <!-- 桌面端重视觉底纹、顶栏与双模式工作台（手机端直接卸载以保流畅） -->
+      <template v-if="!isMobile">
       <!-- 科技底纹：极淡的青色像素栅格 -->
       <div class="tech-bg" aria-hidden="true">
         <FlickeringGrid
@@ -837,7 +867,7 @@ onBeforeUnmount(() => {
           <DotGridLoader :size="30" :grid="6" />
           <div>
             <div class="telemetry-tag">
-              OPTICAL LAB // {{ subjectStore.activeSubject.toUpperCase() }} · {{ todayLabel }}
+              {{ subjectStore.activeLabel }} · {{ todayLabel }}
             </div>
             <h1 class="page-header__title">{{ decodedTitle }}</h1>
             <p class="page-header__subtitle">
@@ -884,7 +914,7 @@ onBeforeUnmount(() => {
           <div class="hero-instrument optical-frame">
             <div class="instrument-left">
               <div class="inst-top">
-                <span class="telemetry-tag">SEC·01 // COGNITIVE DIAGNOSTIC</span>
+                <span class="telemetry-tag">综合学情诊断</span>
                 <span
                   v-if="masteryDelta !== null"
                   class="inst-delta num-tabular"
@@ -972,7 +1002,7 @@ onBeforeUnmount(() => {
                 </span>
               </button>
               <div v-else class="vermilion-focus vermilion-focus--calm">
-                <span class="telemetry-tag">STATUS // CLEAR</span>
+                <span class="telemetry-tag">状态良好</span>
                 <span class="vf-copy">
                   <strong>当前学科暂无红色薄弱靶点</strong>
                   <span>上传并解析一份试卷后将自动标定根因节点</span>
@@ -1000,8 +1030,8 @@ onBeforeUnmount(() => {
                 :gradient-opacity="0.24"
               >
                 <div class="tele-head">
-                  <span class="telemetry-tag">01 // 归档档案</span>
-                  <span class="tele-chip">SQL 隔离</span>
+                  <span class="telemetry-tag">01 归档档案</span>
+                  <span class="tele-chip">账号独立隔离</span>
                 </div>
                 <div class="tele-main">
                   <div class="tele-val">
@@ -1029,8 +1059,8 @@ onBeforeUnmount(() => {
                 :gradient-opacity="0.24"
               >
                 <div class="tele-head">
-                  <span class="telemetry-tag">02 // 校对闭环</span>
-                  <span class="tele-chip tele-chip--teal">免 OCR 重算</span>
+                  <span class="telemetry-tag">02 校对闭环</span>
+                  <span class="tele-chip tele-chip--teal">校对极速重算</span>
                 </div>
                 <div class="tele-main">
                   <div class="tele-val tele-val--teal">
@@ -1052,7 +1082,7 @@ onBeforeUnmount(() => {
                 <div class="tele-head">
                   <span class="telemetry-tag telemetry-tag--vermilion">
                     <span class="beacon-pulse" aria-hidden="true" />
-                    03 // FSRS 待复习
+                    03 FSRS 待复习
                   </span>
                   <ArrowRight :size="13" class="tele-arrow" />
                 </div>
@@ -1073,7 +1103,6 @@ onBeforeUnmount(() => {
           <div class="panel optical-frame">
             <div class="panel-head">
               <div>
-                <div class="telemetry-tag">SEC·02 // CHAPTER TOPOLOGY</div>
                 <h2 class="panel-title">各章节掌握度分布</h2>
                 <p class="panel-sub">点击柱条或 3D 星环节点可聚焦章节 · 薄弱（&lt;50%）以朱砂红标出</p>
               </div>
@@ -1115,7 +1144,7 @@ onBeforeUnmount(() => {
 
             <Transition name="tip-fade">
               <div v-if="focusedChapter" class="chapter-focus-bar num-tabular">
-                <span class="telemetry-tag">FOCUSED</span>
+                <span class="telemetry-tag">当前聚焦</span>
                 <strong>{{ focusedChapter.chapter }}</strong>
                 <span
                   class="pill-badge"
@@ -1134,10 +1163,9 @@ onBeforeUnmount(() => {
             <div class="panel panel--compact optical-frame">
               <div class="panel-head panel-head--tight">
                 <div>
-                  <div class="telemetry-tag">ACTION QUEUE</div>
                   <h2 class="panel-title">今日优先行动</h2>
                 </div>
-                <span class="panel-meta">{{ todayPlan ? todayPlan.day : '推荐路径' }}</span>
+                <span class="panel-meta">{{ todayPlan ? formatDayLabel(todayPlan.day) : '推荐路径' }}</span>
               </div>
               <div class="action-list">
                 <button type="button" class="action-row" data-spark="vermilion" @click="router.push('/review')">
@@ -1175,7 +1203,6 @@ onBeforeUnmount(() => {
             <div class="panel panel--compact optical-frame">
               <div class="panel-head panel-head--tight">
                 <div>
-                  <div class="telemetry-tag">ERROR TAXONOMY</div>
                   <h2 class="panel-title">错题成因结构</h2>
                 </div>
                 <span class="panel-meta">共 {{ totalErrorCount }} 题</span>
@@ -1245,7 +1272,6 @@ onBeforeUnmount(() => {
           <div class="panel optical-frame">
             <div class="panel-head">
               <div>
-                <div class="telemetry-tag">SEC·04 // PRIORITY QUEUE</div>
                 <h2 class="panel-title">薄弱知识点攻克优先级</h2>
                 <p class="panel-sub">按「薄弱缺口 × 考纲权重」排序 · 点击任意考点溯源先修链</p>
               </div>
@@ -1266,7 +1292,7 @@ onBeforeUnmount(() => {
         <section class="panel optical-frame deep-panel">
           <div class="deep-head">
             <div class="deep-title-wrap">
-              <span class="telemetry-tag">SEC·05 // DEEP LAB</span>
+              <span class="telemetry-tag">深度分析</span>
               <GlassTabs
                 :model-value="deepTab"
                 :options="[
@@ -1428,7 +1454,7 @@ onBeforeUnmount(() => {
           <template #slide-1>
             <div class="deck-grid-two">
               <div class="deck-subcard">
-                <div class="telemetry-tag">CHAPTER ORBIT · 拖拽旋转</div>
+                <div class="telemetry-tag">章节星环 · 拖拽旋转</div>
                 <OrbitRing
                   v-if="orbitChapterItems.length"
                   :items="orbitChapterItems"
@@ -1438,7 +1464,7 @@ onBeforeUnmount(() => {
                 <p v-else class="chart-empty chart-empty--inline">当前学科暂无章节数据</p>
               </div>
               <div class="deck-subcard">
-                <div class="telemetry-tag">PRIORITY QUEUE · 点击看根因</div>
+                <div class="telemetry-tag">薄弱优先队列 · 点击看根因</div>
                 <BoardBarList
                   v-if="weakBarItems.length"
                   style="margin-top: 8px"
@@ -1525,6 +1551,137 @@ onBeforeUnmount(() => {
           </template>
         </BlueprintStageDeck>
       </section>
+      </template>
+
+      <!-- ======================== 移动端轻盈蓝晒焦点视图（≤640px） ======================== -->
+      <div v-if="isMobile" class="m-dash">
+        <section v-if="overview" class="m-hero-card">
+          <div class="m-hero-top">
+            <span class="m-eyebrow">{{ subjectStore.activeLabel }} · 今日学情</span>
+            <div style="display: inline-flex; align-items: center; gap: 6px">
+              <span v-if="masteryDelta !== null" class="inst-delta num-tabular" :class="{ down: masteryDelta < 0 }">
+                {{ masteryDelta >= 0 ? '▲ +' : '▼ ' }}{{ masteryDelta.toFixed(1) }}%
+              </span>
+              <button type="button" class="m-share-pill" @click="handleMobileShareDashboard">
+                <Share2 :size="12" />分享
+              </button>
+            </div>
+          </div>
+          <div class="m-score-row num-tabular">
+            <div class="m-gauge-wrap">
+              <svg class="m-gauge-svg" viewBox="0 0 120 74" aria-hidden="true">
+                <path
+                  d="M 14 62 A 46 46 0 0 1 106 62"
+                  fill="none"
+                  stroke="rgba(56, 86, 118, 0.35)"
+                  stroke-width="6.5"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M 14 62 A 46 46 0 0 1 106 62"
+                  fill="none"
+                  :stroke="mobileGaugeColor"
+                  stroke-width="6.5"
+                  stroke-linecap="round"
+                  :stroke-dasharray="MOBILE_ARC_LEN"
+                  :stroke-dashoffset="mobileArcOffset"
+                />
+                <line x1="72.7" y1="23" x2="75.5" y2="14.4" stroke="rgba(148, 163, 184, 0.55)" stroke-width="1.2" />
+                <line x1="93.2" y1="37.9" x2="100.5" y2="32.6" stroke="rgba(56, 189, 248, 0.65)" stroke-width="1.2" />
+              </svg>
+              <div class="m-gauge-readout">
+                <div class="m-score-val" :class="`inst-val--${masteryTone}`">{{ masteryPct.toFixed(1) }}<span>%</span></div>
+                <span class="m-gauge-caption">综合掌握度</span>
+              </div>
+            </div>
+            <div class="m-kpi-pills">
+              <div class="m-kpi-pill"><span>归档卷/题</span><strong>{{ archivedTasks }} / {{ archivedQuestions }}</strong></div>
+              <div class="m-kpi-pill"><span>校对闭环</span><strong>{{ reviewedRatePct }}%</strong></div>
+            </div>
+          </div>
+          <div class="m-hero-actions">
+            <button type="button" class="m-btn m-btn--primary" @click="router.push('/upload')">
+              <FileUp :size="16" />拍卷诊断
+            </button>
+            <button type="button" class="m-btn m-btn--ghost" @click="router.push('/review')">
+              <Clock3 :size="16" />今日复习 ({{ overview.dueReviewCount }})
+            </button>
+          </div>
+        </section>
+
+        <section v-else-if="!loading && !loadError" class="m-empty-card">
+          <strong>还没有学习诊断数据</strong>
+          <p>用手机拍一张试卷或手写笔记，30 秒生成错题归因与复习队列。</p>
+          <button type="button" class="m-btn m-btn--primary" @click="router.push('/upload')">
+            <FileUp :size="16" />立即拍卷上传
+          </button>
+        </section>
+
+        <button
+          v-if="topTarget"
+          type="button"
+          class="m-vermilion-focus"
+          @click="openKpGraph(topTarget.kpCode, topTarget.kpName)"
+        >
+          <span class="red-stamp">朱砂根因</span>
+          <span class="m-vf-copy">
+            <strong>{{ topTarget.kpName }}</strong>
+            <span class="num-tabular">掌握 {{ Math.round(topTarget.mastery * 100) }}% · 权重 {{ topTarget.examWeight.toFixed(2) }}</span>
+          </span>
+          <span class="m-vf-cta">溯源 <ArrowRight :size="12" /></span>
+        </button>
+
+        <section v-if="overview?.weakTopList?.length" class="m-card">
+          <div class="m-card-head">
+            <strong>优先突破薄弱考点</strong>
+            <span class="m-card-sub">点击溯源先修链</span>
+          </div>
+          <div class="m-weak-list">
+            <button
+              v-for="w in overview.weakTopList.slice(0, 3)"
+              :key="w.kpCode"
+              type="button"
+              class="m-weak-item"
+              @click="openKpGraph(w.kpCode, w.kpName)"
+            >
+              <div class="m-weak-row">
+                <div class="m-weak-copy">
+                  <strong>{{ w.kpName }}</strong>
+                  <span>{{ w.chapter }}</span>
+                </div>
+                <span class="m-weak-pct num-tabular">{{ Math.round(w.mastery * 100) }}%</span>
+              </div>
+              <div class="m-weak-bar">
+                <span class="m-weak-fill" :style="{ width: `${Math.max(4, Math.min(100, Math.round(w.mastery * 100)))}%` }" />
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <section v-if="overview" class="m-card">
+          <div class="m-card-head">
+            <strong>今日行动清单</strong>
+            <button type="button" class="m-link-btn" @click="sheetOpen = true">导出复习卷</button>
+          </div>
+          <div class="m-action-list">
+            <button v-if="topTarget" type="button" class="m-action-row" @click="router.push('/review')">
+              <span class="m-dot m-dot--red" />
+              <span>优先攻克「{{ topTarget.kpName }}」错题变式</span>
+              <ArrowRight :size="14" />
+            </button>
+            <button v-if="todayPlan" type="button" class="m-action-row" @click="router.push('/review')">
+              <span class="m-dot" :class="todayPlanChecked ? 'm-dot--jade' : 'm-dot--cyan'" />
+              <span>{{ todayPlan.focus || '完成今日 FSRS 间隔复习卡片' }}</span>
+              <ArrowRight :size="14" />
+            </button>
+            <button type="button" class="m-action-row" @click="router.push('/knowledge')">
+              <span class="m-dot m-dot--cyan" />
+              <span>拍手写笔记或复盘错题原子卡入库</span>
+              <ArrowRight :size="14" />
+            </button>
+          </div>
+        </section>
+      </div>
 
       <PracticeSheetDrawer v-model="sheetOpen" :subject="subjectStore.activeSubject" />
 
@@ -1549,8 +1706,376 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.render-hint__close:hover,
 .page-container {
   position: relative;
+}
+
+.m-dash {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.m-hero-card {
+  padding: 15px 14px;
+  border-radius: 14px;
+  background-color: rgba(16, 28, 44, 0.94);
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.m-card,
+.m-empty-card {
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: rgba(15, 25, 39, 0.86);
+  border: 1px solid rgba(56, 86, 118, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.m-hero-top,
+.m-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.m-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  color: #38bdf8;
+}
+
+.m-score-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.m-gauge-wrap {
+  position: relative;
+  width: 134px;
+  height: 82px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.m-gauge-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.m-gauge-readout {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 2px;
+}
+
+.m-score-val {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  color: #38bdf8;
+}
+
+.m-score-val span {
+  font-size: 12px;
+  margin-left: 1px;
+}
+
+.m-gauge-caption {
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: var(--ink-subtle);
+}
+
+.m-kpi-pills {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 7px;
+}
+
+.m-kpi-pill {
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: rgba(12, 20, 32, 0.78);
+  border: 1px solid rgba(56, 86, 118, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.m-kpi-pill span {
+  font-size: 11.5px;
+  color: var(--ink-subtle);
+}
+
+.m-kpi-pill strong {
+  font-size: 13px;
+  color: var(--ink-primary);
+}
+
+.m-hero-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.m-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+.m-btn--primary {
+  background: linear-gradient(135deg, #2f94ea 0%, #1d64b8 100%);
+  color: #ffffff;
+  border-color: rgba(56, 189, 248, 0.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.m-btn--ghost {
+  background: rgba(15, 25, 38, 0.9);
+  color: #e2e8f0;
+}
+
+.m-card-head strong {
+  font-size: 13.5px;
+  color: var(--ink-primary);
+}
+
+.m-card-sub {
+  font-size: 11.5px;
+  color: var(--ink-subtle);
+}
+
+.m-link-btn {
+  border: none;
+  background: transparent;
+  color: #38bdf8;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.m-weak-list,
+.m-action-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.m-vermilion-focus {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1px solid rgba(244, 63, 94, 0.36);
+  background: linear-gradient(135deg, rgba(244, 63, 94, 0.1) 0%, rgba(15, 25, 39, 0.9) 100%);
+  text-align: left;
+  cursor: pointer;
+}
+
+.m-vf-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.m-vf-copy strong {
+  font-size: 13px;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.m-vf-copy span {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.m-vf-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fda4af;
+}
+
+.m-weak-item {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 86, 118, 0.36);
+  background: rgba(12, 20, 32, 0.72);
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink-primary);
+}
+
+.m-weak-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+}
+
+.m-weak-bar {
+  width: 100%;
+  height: 3px;
+  border-radius: 99px;
+  background: rgba(56, 86, 118, 0.32);
+  overflow: hidden;
+}
+
+.m-weak-fill {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #f43f5e 0%, #38bdf8 100%);
+}
+
+.m-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 86, 118, 0.36);
+  background: rgba(12, 20, 32, 0.72);
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink-primary);
+}
+
+.m-weak-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.m-weak-copy strong {
+  font-size: 13px;
+  color: var(--ink-primary);
+}
+
+.m-weak-copy span {
+  font-size: 11px;
+  color: var(--ink-subtle);
+}
+
+.m-weak-pct {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fda4af;
+  flex-shrink: 0;
+}
+
+.m-action-row {
+  justify-content: flex-start;
+  font-size: 12.5px;
+}
+
+.m-action-row span:nth-child(2) {
+  flex: 1;
+}
+
+.m-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.m-dot--red {
+  background: #f43f5e;
+}
+
+.m-dot--cyan {
+  background: #38bdf8;
+}
+
+.m-dot--jade {
+  background: #2dd4bf;
+}
+
+.m-empty-card {
+  text-align: center;
+  align-items: center;
+  padding: 24px 16px;
+}
+
+.m-empty-card p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.m-share-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  background: rgba(56, 189, 248, 0.12);
+  color: #7dd3fc;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 380px) {
+  .m-score-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .m-gauge-wrap {
+    margin: 0 auto;
+  }
+  .m-hero-actions {
+    grid-template-columns: 1fr;
+  }
 }
 
 .calibration-sweep {
@@ -1751,7 +2276,7 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  font-size: 10.5px;
+  font-size: 11.5px;
   color: var(--ink-muted);
   margin-bottom: 7px;
 }
@@ -1767,7 +2292,7 @@ onBeforeUnmount(() => {
   border: 1px solid var(--border-hairline);
   background: transparent;
   color: var(--ink-muted);
-  font-size: 10px;
+  font-size: 11.5px;
   font-family: var(--font-mono);
   cursor: pointer;
   transition: all 0.14s ease;
@@ -1893,7 +2418,7 @@ onBeforeUnmount(() => {
 }
 
 .vf-copy span {
-  font-size: 10.5px;
+  font-size: 11.5px;
   color: var(--ink-muted);
 }
 
@@ -1901,7 +2426,7 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 600;
   color: #fda4af;
   flex-shrink: 0;
@@ -2289,7 +2814,7 @@ onBeforeUnmount(() => {
 
 .action-code {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11.5px;
   color: var(--ink-subtle);
   flex-shrink: 0;
 }
@@ -2331,7 +2856,7 @@ onBeforeUnmount(() => {
 }
 
 .action-text span {
-  font-size: 10.5px;
+  font-size: 11.5px;
   color: var(--ink-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -2380,7 +2905,7 @@ onBeforeUnmount(() => {
 }
 
 .donut-center span {
-  font-size: 10px;
+  font-size: 11.5px;
   color: var(--ink-subtle);
   margin-top: 2px;
 }
@@ -2711,7 +3236,7 @@ onBeforeUnmount(() => {
 }
 
 .dm-pill span {
-  font-size: 10.5px;
+  font-size: 11.5px;
   color: var(--ink-muted);
 }
 

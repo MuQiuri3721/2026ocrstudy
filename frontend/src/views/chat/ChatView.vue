@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed, nextTick, onActivated, onDeactivated, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, watch } from 'vue'
 import { toast } from 'vue-sonner'
 import { ArrowUp, History, MessageSquarePlus, PanelLeftClose, Trash2, Waves } from 'lucide-vue-next'
 import { api } from '@/api/client'
+import { releaseViewport, useViewport } from '@/composables/useViewport'
 import { useAuthStore } from '@/stores/auth'
 import { useSubjectStore } from '@/stores/subject'
 import MathText from '@/components/MathText.vue'
@@ -30,6 +31,7 @@ const MAX_THREADS = 20
 
 const auth = useAuthStore()
 const subjectStore = useSubjectStore()
+const { isMobile } = useViewport()
 
 const threads = ref<ChatThread[]>([])
 const activeId = ref('')
@@ -378,16 +380,39 @@ onMounted(async () => {
   await loadThreads()
   nextTick(scrollToBottom)
 })
+
+onBeforeUnmount(() => {
+  releaseViewport()
+})
+const MODEL_LABELS: Record<string, string> = {
+  'degraded-no-retrieval': '检索降级',
+  'offline-direct': '知识库直答',
+  'offline-socratic': '苏格拉底引导',
+  deterministic_rule: '规则引擎'
+}
+
+function formatModelBadge(model?: string): string {
+  const raw = (model || '').trim()
+  if (!raw) return ''
+  if (MODEL_LABELS[raw]) return MODEL_LABELS[raw]
+  const lower = raw.toLowerCase()
+  if (lower.includes('degraded')) return '检索降级'
+  if (lower.includes('socratic')) return '苏格拉底引导'
+  if (lower.includes('offline')) return '知识库直答'
+  if (lower.includes('rule')) return '规则引擎'
+  if (!/[\u4e00-\u9fa5]/.test(raw)) return '智能推理引擎'
+  return raw
+}
 </script>
 
 <template>
   <div class="chat-page">
-    <div class="sharks-backdrop" :class="{ 'sharks-backdrop--ambient': hasMessages }" aria-hidden="true">
+    <div v-if="!isMobile" class="sharks-backdrop" :class="{ 'sharks-backdrop--ambient': hasMessages }" aria-hidden="true">
       <AsciiSharks :options="sharksOptions" class="sharks-canvas" />
       <div class="sharks-vignette" />
     </div>
 
-    <header class="chat-head">
+    <header v-if="!isMobile" class="chat-head">
       <div>
         <div class="page-header__eyebrow">学科对话 · {{ activeLabel }}</div>
         <h1 class="page-header__title">AI 学科导师</h1>
@@ -405,6 +430,16 @@ onMounted(async () => {
         </el-button>
       </div>
     </header>
+
+    <div v-else class="m-chat-bar">
+      <el-button size="small" @click="railOpen = !railOpen">
+        <History :size="13" style="margin-right: 4px" />历史 ({{ threads.length }})
+      </el-button>
+      <span class="m-chat-mode">{{ effort === 'deep' ? '深度拆解' : effort === 'light' ? '轻提示' : '苏格拉底' }}</span>
+      <el-button size="small" type="primary" @click="newThread">
+        <MessageSquarePlus :size="13" style="margin-right: 4px" />新对话
+      </el-button>
+    </div>
 
     <div class="chat-shell" :class="{ 'chat-shell--rail-open': railOpen }">
       <aside v-show="railOpen" class="thread-rail">
@@ -469,8 +504,8 @@ onMounted(async () => {
                   v-if="m.role === 'assistant' && m.tier"
                   class="msg-tier"
                   :title="`本题判定为 ${m.tier.label}，按该层级控制讲解深度`"
-                >{{ m.tier.code }} · {{ m.tier.label }}</span>
-                <span v-if="m.role === 'assistant' && m.model" class="msg-model">{{ m.model }}</span>
+                >{{ m.tier.label }}</span>
+                <span v-if="m.role === 'assistant' && m.model" class="msg-model">{{ formatModelBadge(m.model) }}</span>
               </div>
               <div class="msg-body">
                 <MathText :content="m.content" block />
@@ -525,7 +560,7 @@ onMounted(async () => {
           <BorderBeam v-if="thinking" :duration="2.8" color-from="#38BDF8" color-to="#2DD4BF" :border-width="1.3" />
           <div class="composer-top">
             <ReasoningEffortSlider :model-value="effort" @update:model-value="onEffortChange" />
-            <span class="composer-subject">{{ activeLabel }}</span>
+            <span v-if="!isMobile" class="composer-subject">{{ activeLabel }}</span>
           </div>
           <textarea
             ref="inputRef"
@@ -566,7 +601,8 @@ onMounted(async () => {
 
 .chat-head {
   position: relative;
-  z-index: 1;
+  z-index: 2;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -597,6 +633,7 @@ onMounted(async () => {
   gap: 14px;
   flex: 1;
   min-height: 0;
+  overflow: hidden;
   margin-top: 12px;
 }
 
@@ -736,9 +773,10 @@ onMounted(async () => {
   display: flex;
   flex-direction: column;
   min-height: 0;
+  min-width: 0;
   padding: 0;
   background: transparent;
-  overflow: visible;
+  overflow: hidden;
 }
 
 .sharks-backdrop {
@@ -781,6 +819,7 @@ onMounted(async () => {
 
 .chat-scroll {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   padding-right: 6px;
   scroll-behavior: smooth;
@@ -902,19 +941,20 @@ onMounted(async () => {
 .msg-head {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 6px 8px;
   margin-bottom: 6px;
 }
 
 .msg-role {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--ink-muted);
 }
 
 .msg-mode {
-  font-size: 10px;
-  padding: 1px 7px;
+  font-size: 11.5px;
+  padding: 1px 8px;
   border-radius: 999px;
   border: 1px solid var(--border-hairline);
   color: var(--ink-subtle);
@@ -922,12 +962,12 @@ onMounted(async () => {
 
 .msg-model {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11.5px;
   color: var(--ink-subtle);
 }
 .msg-tier {
-  font-size: 10px;
-  padding: 1px 7px;
+  font-size: 11.5px;
+  padding: 1px 8px;
   border-radius: 999px;
   background: rgba(47, 148, 234, 0.16);
   color: #7cd4fd;
@@ -961,7 +1001,7 @@ onMounted(async () => {
 
 .msg-nocite {
   margin-top: 7px;
-  font-size: 10.5px;
+  font-size: 11.5px;
   color: var(--ink-subtle);
 }
 
@@ -971,13 +1011,13 @@ onMounted(async () => {
 }
 
 .cite-btn {
-  padding: 2px 9px;
+  padding: 3px 10px;
   border: 1px solid var(--jade-border);
   border-radius: 999px;
   background: var(--jade-soft);
   color: var(--jade);
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11.5px;
   cursor: pointer;
 }
 
@@ -995,6 +1035,7 @@ onMounted(async () => {
 .composer {
   position: relative;
   overflow: hidden;
+  flex-shrink: 0;
   margin-top: 12px;
   padding: 12px 14px;
   border-radius: 10px;
@@ -1084,7 +1125,7 @@ onMounted(async () => {
 
 .kbd-hint kbd {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   padding: 1px 5px;
   border: 1px solid var(--border-hairline);
   border-radius: 4px;
@@ -1115,5 +1156,99 @@ onMounted(async () => {
 .thought {
   padding: 0 2px 10px;
   color: var(--ink-secondary);
+}
+
+.m-chat-bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  background: rgba(14, 23, 34, 0.94);
+  flex-shrink: 0;
+}
+
+.m-chat-mode {
+  font-size: 11.5px;
+  color: #7dd3fc;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .chat-page {
+    padding: 8px 12px 18px;
+  }
+  .chat-shell {
+    margin-top: 8px;
+    gap: 8px;
+  }
+  .thread-rail {
+    max-height: 136px;
+  }
+  .chat-scroll {
+    padding-right: 0;
+  }
+  .chat-empty {
+    justify-content: flex-start;
+    padding: 6px 0 10px;
+  }
+  .empty-card {
+    padding: 14px;
+  }
+  .empty-title {
+    font-size: 16px;
+  }
+  .composer {
+    margin-top: 8px;
+    padding: 10px;
+  }
+  .composer-top {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .composer-input {
+    min-height: 52px;
+    padding: 8px 12px;
+  }
+  .composer-foot {
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  .composer-foot-left {
+    flex-shrink: 0;
+  }
+  .composer-foot :deep(.el-button) {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 900px) and (max-height: 460px) {
+  .chat-page {
+    padding: 6px 10px 8px;
+  }
+  .chat-shell {
+    margin-top: 6px;
+    gap: 6px;
+  }
+  .composer {
+    margin-top: 6px;
+    padding: 6px 10px;
+  }
+  .composer-top {
+    margin-bottom: 5px;
+  }
+  .composer-input {
+    min-height: 36px;
+    padding: 6px 10px;
+    line-height: 1.5;
+  }
+  .composer-foot {
+    margin-top: 5px;
+  }
 }
 </style>

@@ -279,7 +279,6 @@ onBeforeUnmount(() => {
           <div v-for="c in comparison.conqueredKps" :key="c.kpCode" class="kp-row num-tabular">
             <div class="kp-main">
               <strong>{{ c.kpName }}</strong>
-              <span class="kp-sub">{{ c.kpCode }}</span>
             </div>
             <span class="gain-tag">
               {{ Math.round(c.firstMastery * 100) }}% → {{ Math.round(c.latestMastery * 100) }}%
@@ -297,7 +296,6 @@ onBeforeUnmount(() => {
           <div v-for="w in comparison.recurringWeakKps" :key="w.kpCode" class="kp-row num-tabular">
             <div class="kp-main">
               <strong>{{ w.kpName }}</strong>
-              <span class="kp-sub">{{ w.kpCode }}</span>
             </div>
             <span class="risk-tag">{{ w.appearances }} 次 · {{ Math.round(w.latestMastery * 100) }}%</span>
           </div>
@@ -669,6 +667,20 @@ onBeforeUnmount(() => {
   .growth-top-row,
   .growth-bottom-row {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .sub-card {
+    padding: 12px 13px;
+  }
+  .hm-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .breakdown-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
   }
 }
 </style>

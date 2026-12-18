@@ -17,6 +17,7 @@ import {
 import type { EChartsType } from '@/utils/echarts'
 import { CHART_INK, autoResize, initChart } from '@/utils/chart'
 import { api } from '@/api/client'
+import { formatDayLabel } from '@/utils/displayLabels'
 import StudyHeatmapCard from '@/components/StudyHeatmapCard.vue'
 import InteractiveGradientCard from '@/components/motion/InteractiveGradientCard.vue'
 import GlassTabs from '@/components/motion/GlassTabs.vue'
@@ -197,7 +198,6 @@ onBeforeUnmount(() => {
                 <h2 class="archetype-title">{{ profile.archetype.title }}</h2>
                 <span class="archetype-pill"><Brain :size="11" />元认知原型</span>
                 <AvatarStatusPicker />
-                <span v-if="profile.insight?.model" class="model-tag">{{ profile.insight.model }}</span>
               </div>
               <p class="archetype-tagline">{{ profile.archetype.tagline }}</p>
               <div class="motto-line">
@@ -362,7 +362,7 @@ onBeforeUnmount(() => {
             @click="toggleDay(item.day)"
           >
             <div class="plan-card__head">
-              <span class="plan-day num-tabular">{{ item.day }}</span>
+              <span class="plan-day num-tabular">{{ formatDayLabel(item.day) }}</span>
               <span class="plan-min num-tabular">{{ item.estMinutes }}m</span>
             </div>
             <div class="plan-focus">{{ item.focus }}</div>
@@ -445,6 +445,9 @@ onBeforeUnmount(() => {
 
 .hero-wrap {
   margin-bottom: 14px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .hero-compact {
@@ -453,6 +456,9 @@ onBeforeUnmount(() => {
   gap: 20px;
   align-items: center;
   padding: 16px 20px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .hero-left {
@@ -565,16 +571,19 @@ onBeforeUnmount(() => {
   border-left: 1px solid var(--border-hairline);
   padding-left: 16px;
   gap: 10px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .m-item {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  min-width: 0;
 }
 
 .m-item span {
-  font-size: 10.5px;
+  font-size: 11.5px;
   color: var(--ink-subtle);
 }
 
@@ -586,7 +595,7 @@ onBeforeUnmount(() => {
 
 .m-item em {
   font-style: normal;
-  font-size: 10.5px;
+  font-size: 11.5px;
   color: var(--ink-muted);
 }
 
@@ -1023,11 +1032,43 @@ onBeforeUnmount(() => {
 }
 
 @media (max-width: 720px) {
+  .hero-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 12px;
+  }
+  .m-item strong {
+    font-size: 15px;
+  }
   .plan-grid {
     grid-template-columns: 1fr;
   }
   .dim-chips {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .page-header__eyebrow,
+  .page-header__title,
+  .page-header__subtitle {
+    display: none;
+  }
+  .panel {
+    padding: 12px;
+  }
+  .bottom-head :deep(.glass-tabs) {
+    width: 100%;
+  }
+  .bottom-head :deep(.glass-tabs__btn) {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 5px 6px;
+    font-size: 11px;
+    gap: 3px;
+  }
+  .bottom-head :deep(.glass-tabs__badge) {
+    font-size: 9.5px;
+    padding: 0 4px;
   }
 }
 </style>

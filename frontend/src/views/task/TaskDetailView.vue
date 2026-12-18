@@ -1,21 +1,27 @@
 <script setup lang="ts">
 import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { useSwipe } from '@vueuse/core'
 import { toast } from 'vue-sonner'
 import { Splitpanes, Pane } from 'splitpanes'
 import {
   AlertTriangle,
   BookOpen,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Clock3,
   Download,
   Edit3,
+  Eye,
   FolderTree,
   GitBranch,
   Lightbulb,
+  PenTool,
   Printer,
   RefreshCw,
   Send,
+  Share2,
   ShieldCheck,
   Sparkles,
   XCircle
@@ -33,12 +39,16 @@ import type {
 } from '@/types/domain'
 import { triggerMarkdownDownload } from '@/utils/markdownExport'
 import { triggerBlobDownload } from '@/utils/obsidianVault'
+import { formatTaskStatus } from '@/utils/displayLabels'
+import { shareStudySummary, triggerHaptic } from '@/utils/deviceCapabilities'
 import { useSubjectStore } from '@/stores/subject'
+import { releaseViewport, useViewport } from '@/composables/useViewport'
 import ImageBboxViewer from '@/components/ImageBboxViewer.vue'
 import MathText from '@/components/MathText.vue'
 import PrerequisiteGraph from '@/components/PrerequisiteGraph.vue'
 import CitationDrawer from '@/components/CitationDrawer.vue'
 import QuestionReviewDrawer from '@/components/QuestionReviewDrawer.vue'
+import TabletScratchpad from '@/components/tablet/TabletScratchpad.vue'
 import GlassTabs from '@/components/motion/GlassTabs.vue'
 import NotesHighlighter from '@/components/motion/NotesHighlighter.vue'
 import OpticalClickSpark from '@/components/motion/OpticalClickSpark.vue'
@@ -47,10 +57,18 @@ import TransferGlowOverlay from '@/components/motion/TransferGlowOverlay.vue'
 const route = useRoute()
 const router = useRouter()
 const subjectStore = useSubjectStore()
+const { isMobile, isTablet } = useViewport()
+const mobilePageExpanded = ref(false)
+const mobileImageLightboxOpen = ref(false)
+const mobileSwipeEl = ref<HTMLElement | null>(null)
+const scratchpadOpen = ref(false)
 
 const loading = ref(true)
 const reanalyzing = ref(false)
+const retryingTask = ref(false)
+const exportingMd = ref(false)
 const task = ref<ParseTaskItem | null>(null)
+let statusPollTimer: number | null = null
 const questions = ref<QuestionItem[]>([])
 const analysis = ref<TaskAnalysisBundle | null>(null)
 const variants = ref<VariantQuestionItem[]>([])
@@ -64,6 +82,12 @@ const detailTabOptions = computed(() => [
   { value: 'graph', label: '先修链根因图谱' },
   { value: 'variants', label: '变式微测', badge: selectedVariants.value.length },
   { value: 'socratic', label: '苏格拉底启发' }
+])
+const mobileDetailTabOptions = computed(() => [
+  { value: 'diagnosis', label: '归因溯源' },
+  { value: 'graph', label: '先修链' },
+  { value: 'variants', label: '变式微测', badge: selectedVariants.value.length },
+  { value: 'socratic', label: '苏格拉底' }
 ])
 const revealedVariants = ref<Record<number, boolean>>({})
 const variantAnswers = ref<Record<number, string>>({})
@@ -156,8 +180,30 @@ async function handleEnqueueReview() {
 }
 
 function handleKeyNav(e: KeyboardEvent) {
-  const tag = (e.target as HTMLElement | null)?.tagName
-  if (tag === 'INPUT' || tag === 'TEXTAREA' || reviewOpen.value) return
+  const target = e.target as HTMLElement | null
+  const tag = target?.tagName
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || target?.isContentEditable || reviewOpen.value) return
+  if (e.metaKey || e.ctrlKey || e.altKey) return
+
+  if (e.key === 'e' || e.key === 'E') {
+    if (selectedQuestion.value) {
+      e.preventDefault()
+      reviewOpen.value = true
+    }
+    return
+  }
+  const tabMap: Record<string, typeof activeTab.value> = {
+    '1': 'diagnosis',
+    '2': 'graph',
+    '3': 'variants',
+    '4': 'socratic'
+  }
+  if (tabMap[e.key]) {
+    e.preventDefault()
+    activeTab.value = tabMap[e.key]
+    return
+  }
+
   const list = filteredQuestions.value
   if (!list.length) return
   const idx = list.findIndex((q) => q.id === selectedQuestionId.value)
@@ -189,6 +235,11 @@ const filteredQuestions = computed(() => {
 const selectedQuestion = computed(
   () => questions.value.find((q) => q.id === selectedQuestionId.value) || questions.value[0] || null
 )
+const visibleKnowledgePoints = computed(() =>
+  (selectedQuestion.value?.knowledgePoints || []).filter(
+    (kp) => kp.kpName && !/^[a-z0-9_.:-]+$/i.test(kp.kpName.trim())
+  )
+)
 
 const selectedAnalysis = computed(() => {
   if (!selectedQuestion.value || !analysis.value) return null
@@ -217,6 +268,59 @@ const scoreSummary = computed(() => {
   return { earned, full, wrongCnt, hasGraded: graded.length > 0 }
 })
 
+const isTaskRunning = computed(() =>
+  Boolean(task.value && ['CREATED', 'QUEUED', 'PARSING', 'RETRIEVING', 'GENERATING'].includes(task.value.status))
+)
+const isTaskFailed = computed(() => task.value?.status === 'FAILED')
+
+function stopTaskPolling() {
+  if (statusPollTimer !== null) {
+    window.clearInterval(statusPollTimer)
+    statusPollTimer = null
+  }
+}
+
+function startTaskPolling(id: number) {
+  stopTaskPolling()
+  statusPollTimer = window.setInterval(async () => {
+    if (route.name !== 'task-detail' || task.value?.id !== id) {
+      stopTaskPolling()
+      return
+    }
+    try {
+      const latest = await api.getTask(id)
+      task.value = latest
+      if (['SUCCEEDED', 'PARTIAL', 'FAILED'].includes(latest.status)) {
+        stopTaskPolling()
+        await loadAll()
+      }
+    } catch {
+      // transient poll error ignored; keep polling while active
+    }
+  }, 2500)
+}
+
+async function handleRetryFailedTask() {
+  if (!task.value) return
+  retryingTask.value = true
+  try {
+    await api.retryTask(task.value.id)
+    task.value = {
+      ...task.value,
+      status: 'QUEUED',
+      stage: 'QUEUED',
+      progress: 5,
+      errorMsg: null
+    }
+    toast.success(`任务 ${task.value.taskNo} 已重新入队解析`)
+    startTaskPolling(task.value.id)
+  } catch (err) {
+    toast.error(err instanceof Error ? err.message : '重试失败')
+  } finally {
+    retryingTask.value = false
+  }
+}
+
 async function resolveFallbackTaskId(): Promise<number | null> {
   try {
     const scoped = await api.listTasks(undefined, subjectStore.activeSubject)
@@ -236,12 +340,27 @@ async function resolveFallbackTaskId(): Promise<number | null> {
 
 async function loadAll() {
   if (route.name !== 'task-detail') return
+  stopTaskPolling()
   loading.value = true
   emptyNoTasks.value = false
   clearLoadError()
   try {
     let resolvedId = taskId.value
     if (!resolvedId) {
+      const param = rawTaskParam.value.trim()
+      if (param && param.toLowerCase() !== 'latest') {
+        try {
+          const allTasks = await api.listTasks()
+          const matched = allTasks.find((item) => item.taskNo.toLowerCase() === param.toLowerCase())
+          if (matched) {
+            if (route.name !== 'task-detail') return
+            await router.replace(`/task/${matched.id}`)
+            return
+          }
+        } catch {
+          // 列表查询失败时继续走兜底
+        }
+      }
       resolvedId = await resolveFallbackTaskId()
       if (!resolvedId) {
         emptyNoTasks.value = true
@@ -266,15 +385,33 @@ async function loadAll() {
       throw firstErr
     }
 
+    if (hydrateOwnerTaskId !== resolvedId) {
+      clearBlobUrls()
+      hydrateOwnerTaskId = resolvedId
+    }
+
+    if (['CREATED', 'QUEUED', 'PARSING', 'RETRIEVING', 'GENERATING'].includes(t.status)) {
+      task.value = t
+      questions.value = []
+      analysis.value = null
+      variants.value = []
+      startTaskPolling(resolvedId)
+      return
+    }
+
+    if (t.status === 'FAILED') {
+      task.value = t
+      questions.value = []
+      analysis.value = null
+      variants.value = []
+      return
+    }
+
     const [qs, an, vs] = await Promise.all([
       api.getTaskQuestions(resolvedId),
       api.getTaskAnalysis(resolvedId),
       api.getTaskVariants(resolvedId)
     ])
-    if (hydrateOwnerTaskId !== resolvedId) {
-      clearBlobUrls()
-      hydrateOwnerTaskId = resolvedId
-    }
     task.value = t
     questions.value = qs
     analysis.value = an
@@ -317,7 +454,7 @@ async function handleReanalyze() {
     const id = task.value.id
     await api.reanalyzeTask(id)
     reanalyzeGlow.value = true
-    toast.success('已按校对后文本直投 queue:agent 重新归因（跳过 OCR，零额外识别费）')
+    toast.success('已按校对后文本重新提交归因（跳过重复识别，极速重算）')
     const deadline = Date.now() + 30000
     while (Date.now() < deadline) {
       await new Promise((resolve) => window.setTimeout(resolve, 1400))
@@ -347,13 +484,16 @@ function reviewReasonBadge(q: QuestionItem): string {
 }
 
 async function handleExportMarkdown() {
-  if (!task.value) return
+  if (!task.value || exportingMd.value) return
+  exportingMd.value = true
   try {
     const md = await api.exportTaskMarkdown(task.value.id)
     triggerMarkdownDownload(`${task.value.taskNo}-错题归因笔记.md`, md)
     toast.success('Markdown 错题与知识卡片包已导出（兼容 Obsidian / Notion）')
   } catch (err) {
     toast.error(err instanceof Error ? err.message : '导出失败')
+  } finally {
+    exportingMd.value = false
   }
 }
 
@@ -482,12 +622,52 @@ onActivated(() => {
   window.addEventListener('keydown', handleKeyNav)
 })
 onDeactivated(() => {
+  stopTaskPolling()
   window.removeEventListener('keydown', handleKeyNav)
 })
 onBeforeUnmount(() => {
+  stopTaskPolling()
+  releaseViewport()
   hydrateOwnerTaskId = null
   clearBlobUrls()
   window.removeEventListener('keydown', handleKeyNav)
+})
+
+function switchQuestionByOffset(delta: -1 | 1) {
+  const list = filteredQuestions.value
+  if (!list.length) return
+  const idx = list.findIndex((q) => q.id === selectedQuestion.value?.id)
+  const base = idx >= 0 ? idx : 0
+  const next = list[(base + delta + list.length) % list.length]
+  if (next) {
+    triggerHaptic('light')
+    selectedQuestionId.value = next.id
+  }
+}
+
+async function handleShareQuestion() {
+  if (!selectedQuestion.value) return
+  triggerHaptic('light')
+  const q = selectedQuestion.value
+  const advice = selectedAnalysis.value?.diagnosticAdvice || ''
+  const text = [`第 ${q.qid} 题：${q.stem}`, advice ? `归因：${advice}` : ''].filter(Boolean).join('\n')
+  const outcome = await shareStudySummary({ title: `知阅启思 · ${task.value?.fileName || '错题诊断'}`, text })
+  if (outcome === 'shared') {
+    triggerHaptic('success')
+    toast.success('已调起系统分享')
+  } else if (outcome === 'copied') {
+    triggerHaptic('success')
+    toast.success('题目与归因摘要已复制到剪贴板')
+  }
+}
+
+useSwipe(mobileSwipeEl, {
+  threshold: 48,
+  onSwipeEnd(_e, dir) {
+    if (!isMobile.value) return
+    if (dir === 'left') switchQuestionByOffset(1)
+    else if (dir === 'right') switchQuestionByOffset(-1)
+  }
 })
 </script>
 
@@ -513,32 +693,94 @@ onBeforeUnmount(() => {
       <el-button type="primary" @click="router.push('/upload')">前往上传试卷</el-button>
     </div>
 
-    <header v-if="task" class="page-header optical-frame task-header">
+    <header v-if="task && !isMobile" class="page-header optical-frame task-header">
       <div class="task-header__main">
         <div class="telemetry-tag num-tabular">
-          SPECIMEN AUDIT // {{ task.subjectName || subjectStore.getSubjectName(task.subject) }} · {{ task.taskNo }} · {{ task.traceId }} · {{ analysis?.model || 'DeepSeek Guard' }}
+          试卷归因 · {{ task.subjectName || subjectStore.getSubjectName(task.subject) }}
         </div>
         <h1 class="page-header__title">{{ task.fileName }}</h1>
         <p class="page-header__subtitle">{{ analysis?.summary }}</p>
       </div>
       <div class="header-actions">
-        <el-button size="small" :loading="reanalyzing" @click="handleReanalyze">
+        <el-button v-if="!isTaskRunning && !isTaskFailed" size="small" :loading="reanalyzing" @click="handleReanalyze">
           <RefreshCw :size="13" style="margin-right: 5px" />免 OCR 重新归因
         </el-button>
-        <el-button size="small" @click="handleExportMarkdown">
-          <Download :size="13" style="margin-right: 5px" />导出 MD
-        </el-button>
-        <el-button size="small" :loading="exportingVault" @click="handleExportObsidianVault">
-          <FolderTree :size="13" style="margin-right: 5px" />Obsidian Vault
-        </el-button>
-        <el-button size="small" type="primary" @click="router.push(`/report/${task.id}`)">
-          <Printer :size="13" style="margin-right: 5px" />打印级 PDF 报告
-        </el-button>
+        <template v-if="!isMobile && !isTaskRunning && !isTaskFailed">
+          <el-button
+            size="small"
+            :type="scratchpadOpen ? 'primary' : undefined"
+            @click="scratchpadOpen = !scratchpadOpen"
+          >
+            <PenTool :size="13" style="margin-right: 5px" />{{ isTablet ? '分屏手写草稿' : '草稿演算板' }}
+          </el-button>
+          <el-button size="small" :loading="exportingMd" @click="handleExportMarkdown">
+            <Download :size="13" style="margin-right: 5px" />导出 MD
+          </el-button>
+          <el-button size="small" :loading="exportingVault" @click="handleExportObsidianVault">
+            <FolderTree :size="13" style="margin-right: 5px" />导出双链笔记包
+          </el-button>
+          <el-button size="small" type="primary" @click="router.push(`/report/${task.id}`)">
+            <Printer :size="13" style="margin-right: 5px" />打印级 PDF 报告
+          </el-button>
+        </template>
       </div>
     </header>
 
-    <!-- 紧凑单行工程指标条（首屏即见核心工作台） -->
-    <section v-if="analysis" class="metrics-bar paper-card optical-frame num-tabular">
+    <div v-else-if="task && isMobile" class="m-task-head no-print">
+      <div class="m-task-head__info">
+        <span class="m-task-head__tag">{{ task.subjectName || subjectStore.getSubjectName(task.subject) }}</span>
+        <h1 class="m-task-head__title">{{ task.fileName }}</h1>
+      </div>
+      <el-button v-if="!isTaskRunning && !isTaskFailed" size="small" :loading="reanalyzing" @click="handleReanalyze">
+        <RefreshCw :size="12" style="margin-right: 4px" />重算归因
+      </el-button>
+    </div>
+
+    <!-- 解析进行中状态卡（阻止 /task/:id 出现整页空白） -->
+    <section v-if="task && isTaskRunning" class="paper-card optical-frame task-state-card">
+      <div class="task-state-card__head">
+        <div>
+          <div class="telemetry-tag num-tabular">{{ formatTaskStatus(task.status) }}</div>
+          <h2 class="task-state-card__title">正在后台执行图像脱敏、OCR 切题与双校验归因</h2>
+        </div>
+        <strong class="task-state-card__pct num-tabular">{{ task.progress }}%</strong>
+      </div>
+      <el-progress :percentage="task.progress" :stroke-width="8" />
+      <p class="task-state-card__desc">
+        当前阶段：{{ task.stage || formatTaskStatus(task.status) }}。页面每隔 2.5 秒自动刷新进度，完成后将自动展示完整归因工作台。
+      </p>
+      <div class="task-state-card__ops">
+        <el-button @click="router.push('/upload')">返回上传页</el-button>
+        <el-button type="primary" plain @click="router.push('/history')">查看历史台账</el-button>
+      </div>
+    </section>
+
+    <!-- 解析失败状态卡 -->
+    <section v-else-if="task && isTaskFailed" class="paper-card optical-frame task-state-card task-state-card--error">
+      <div class="task-state-card__head">
+        <div>
+          <div class="telemetry-tag num-tabular">解析失败</div>
+          <h2 class="task-state-card__title">试卷解析失败</h2>
+        </div>
+        <AlertTriangle :size="22" color="#fb7185" />
+      </div>
+      <p class="task-state-card__err">
+        失败原因：{{ task.errorMsg || '解析服务暂时不可用或图像识别超时，请重试。' }}
+      </p>
+      <p class="task-state-card__desc">
+        文件名：{{ task.fileName }} · 已自动重试次数：{{ task.retryCount ?? 0 }}
+      </p>
+      <div class="task-state-card__ops">
+        <el-button type="primary" :loading="retryingTask" @click="handleRetryFailedTask">
+          <RefreshCw :size="14" style="margin-right: 5px" />重试解析
+        </el-button>
+        <el-button @click="router.push('/upload')">重新上传试卷</el-button>
+        <el-button plain @click="router.push('/history')">返回历史台账</el-button>
+      </div>
+    </section>
+
+    <!-- 紧凑单行工程指标条（手机端隐藏冗余遥测列） -->
+    <section v-if="analysis && !isTaskRunning && !isTaskFailed && !isMobile" class="metrics-bar paper-card optical-frame num-tabular">
       <div class="metric-cell">
         <span class="metric-label">卷面得分</span>
         <strong class="metric-val">{{ scoreSummary.hasGraded ? `${scoreSummary.earned} / ${scoreSummary.full}` : '未批改' }}</strong>
@@ -548,7 +790,7 @@ onBeforeUnmount(() => {
         <strong class="metric-val metric-val--red">{{ scoreSummary.wrongCnt }} / {{ questions.length }} 题</strong>
       </div>
       <div class="metric-cell">
-        <span class="metric-label">低置信 VLM 复核</span>
+        <span class="metric-label">低置信视觉复核</span>
         <strong class="metric-val">{{ (analysis.vlmTriggerRate * 100).toFixed(1) }}%</strong>
       </div>
       <div class="metric-cell">
@@ -561,8 +803,8 @@ onBeforeUnmount(() => {
       </div>
     </section>
 
-    <!-- 核心可拖拽双栏工作台（Splitpanes） -->
-    <Splitpanes v-if="task" class="workbench-split fill-grow">
+    <!-- 核心可拖拽双栏工作台（桌面端；手机端切换下方的滑动单卡 + 底部校对抽屉） -->
+    <Splitpanes v-if="task && !isTaskRunning && !isTaskFailed && !isMobile" class="workbench-split fill-grow">
       <Pane :size="47" :min-size="32" class="split-col">
         <ImageBboxViewer
           v-if="activePage"
@@ -663,9 +905,9 @@ onBeforeUnmount(() => {
             <MathText :content="selectedQuestion.answerText" />
           </div>
 
-          <div class="kp-row">
-            <span v-for="kp in selectedQuestion.knowledgePoints" :key="kp.kpCode" class="kp-tag">
-              {{ kp.kpName }}<code v-if="kp.kpName !== kp.kpCode">{{ kp.kpCode }}</code>
+          <div v-if="visibleKnowledgePoints.length" class="kp-row">
+            <span v-for="kp in visibleKnowledgePoints" :key="kp.kpCode" class="kp-tag">
+              {{ kp.kpName }}
             </span>
           </div>
 
@@ -924,8 +1166,222 @@ onBeforeUnmount(() => {
           </div>
           </Transition>
         </div>
+        <div v-else class="paper-card optical-frame zero-q-empty">
+          <AlertTriangle :size="24" color="#f59e0b" />
+          <h3>未从当前卷面识别出有效题目</h3>
+          <p>可能是手写批注密集、图片光线不足或当前档位未能切分出题号。可核对左侧原卷影像，或尝试以下操作：</p>
+          <div class="zero-q-empty__ops">
+            <el-button type="primary" :loading="retryingTask" @click="handleRetryFailedTask">
+              <RefreshCw :size="14" style="margin-right: 5px" />重试解析
+            </el-button>
+            <el-button @click="router.push('/knowledge?import=1')">按手写笔记导入</el-button>
+            <el-button plain @click="router.push('/upload')">重新上传</el-button>
+          </div>
+        </div>
       </Pane>
     </Splitpanes>
+
+    <!-- ======================== 移动端单列滑卡归因台（≤640px） ======================== -->
+    <div v-if="task && !isTaskRunning && !isTaskFailed && isMobile" class="m-task">
+      <div class="m-export-strip no-print">
+        <button type="button" class="m-export-btn" :disabled="exportingMd" @click="handleExportMarkdown">
+          <Download :size="13" />{{ exportingMd ? '导出中...' : '导出 MD' }}
+        </button>
+        <button type="button" class="m-export-btn" :disabled="exportingVault" @click="handleExportObsidianVault">
+          <FolderTree :size="13" />{{ exportingVault ? '打包中...' : '双链笔记包' }}
+        </button>
+        <button type="button" class="m-export-btn m-export-btn--accent" @click="router.push(`/report/${task.id}`)">
+          <Printer :size="13" />打印级 PDF
+        </button>
+      </div>
+      <!-- 可折叠原卷预览条（点击放大全屏看原图/红笔标记） -->
+      <section v-if="activePage" class="m-paper-bar">
+        <button type="button" class="m-paper-toggle" @click="mobilePageExpanded = !mobilePageExpanded">
+          <span>原卷影像（第 {{ activePage.pageNo }} 页）</span>
+          <span class="m-paper-toggle__ops">
+            <span class="m-score-inline num-tabular">{{ scoreSummary.hasGraded ? `${scoreSummary.earned}/${scoreSummary.full}分` : `${questions.length}题` }}</span>
+            <component :is="mobilePageExpanded ? ChevronUp : ChevronDown" :size="16" />
+          </span>
+        </button>
+        <div v-if="mobilePageExpanded" class="m-paper-thumb-wrap" @click="mobileImageLightboxOpen = true">
+          <img
+            v-if="activePage.processedImageUrl || activePage.rawImageUrl"
+            :src="activePage.processedImageUrl || activePage.rawImageUrl"
+            alt="原卷影像预览"
+            class="m-paper-thumb"
+          />
+          <span class="m-paper-zoom-tip"><Eye :size="13" />点击全屏查看原卷批注</span>
+        </div>
+      </section>
+
+      <!-- 筛选与横向题目胶囊条 -->
+      <div class="m-filter-row">
+        <button type="button" class="m-filter-pill" :class="{ active: filterMode === 'all' }" @click="filterMode = 'all'">
+          全部 {{ questions.length }}
+        </button>
+        <button type="button" class="m-filter-pill" :class="{ active: filterMode === 'wrong' }" @click="filterMode = 'wrong'">
+          错/半 {{ scoreSummary.wrongCnt }}
+        </button>
+        <button type="button" class="m-filter-pill" :class="{ active: filterMode === 'review' }" @click="filterMode = 'review'">
+          待校对
+        </button>
+      </div>
+
+      <div class="m-q-strip">
+        <button
+          v-for="q in filteredQuestions"
+          :key="q.id"
+          type="button"
+          class="q-chip num-tabular"
+          :class="[`q-chip--${q.markType}`, { active: q.id === selectedQuestion?.id, review: q.needsReview }]"
+          @click="selectedQuestionId = q.id"
+        >
+          <span>Q{{ q.qid }}</span>
+          <span v-if="q.needsReview" class="review-dot" />
+        </button>
+      </div>
+
+      <!-- 支持左右滑动切题的当前题卡 -->
+      <div v-if="selectedQuestion" ref="mobileSwipeEl" class="m-q-card">
+        <div class="m-q-head">
+          <div class="detail-badges">
+            <span class="q-index-tag num-tabular">第 {{ selectedQuestion.qid }} 题</span>
+            <span :class="selectedQuestion.markType === 'wrong' ? 'red-stamp' : ['pill-badge', markBadge(selectedQuestion.markType).cls]">
+              {{ markBadge(selectedQuestion.markType).label }}
+            </span>
+          </div>
+          <span class="m-swipe-hint">左右滑动切题</span>
+        </div>
+
+        <div class="stem-box">
+          <MathText :content="selectedQuestion.stem" block />
+        </div>
+
+        <div class="student-answer">
+          <span class="ans-label">原卷作答：</span>
+          <MathText :content="selectedQuestion.answerText" />
+        </div>
+
+        <div class="m-q-ops">
+          <button type="button" class="m-op-btn m-op-btn--primary" @click="reviewOpen = true">
+            <Edit3 :size="14" />人工校对
+          </button>
+          <button
+            type="button"
+            class="m-op-btn"
+            :disabled="Boolean(enqueuedIds[selectedQuestion.id])"
+            @click="handleEnqueueReview"
+          >
+            <Clock3 :size="14" />{{ enqueuedIds[selectedQuestion.id] ? '已入复习' : '加入复习' }}
+          </button>
+          <button type="button" class="m-op-btn" @click="handleShareQuestion">
+            <Share2 :size="14" />分享
+          </button>
+        </div>
+
+        <div class="sub-tabs-glass">
+          <GlassTabs
+            :model-value="activeTab"
+            :options="mobileDetailTabOptions"
+            size="sm"
+            @update:model-value="(v) => (activeTab = v as typeof activeTab)"
+          />
+        </div>
+
+        <div v-if="activeTab === 'diagnosis'" class="tab-panel">
+          <template v-if="selectedAnalysis">
+            <div class="diag-banner">
+              <span class="red-stamp">{{ selectedAnalysis.errorType }}</span>
+            </div>
+            <div class="advice-box">
+              <MathText :content="selectedAnalysis.diagnosticAdvice" block />
+            </div>
+          </template>
+          <div v-else class="correct-placeholder">
+            本题作答正确，无需错题归因。
+          </div>
+        </div>
+
+        <div v-else-if="activeTab === 'graph'" class="tab-panel">
+          <PrerequisiteGraph
+            v-if="selectedAnalysis && selectedAnalysis.rootCauseChain.length"
+            :nodes="selectedAnalysis.rootCauseChain"
+            :edges="selectedAnalysis.rootCauseEdges"
+          />
+          <div v-else class="correct-placeholder">本题无上游薄弱根因告警。</div>
+        </div>
+
+        <div v-else-if="activeTab === 'variants'" class="tab-panel">
+          <div v-if="selectedVariants.length" class="variants-list">
+            <div v-for="v in selectedVariants" :key="v.id" class="variant-card">
+              <div class="variant-head">
+                <span class="pill-badge pill-badge--indigo">{{ v.kpName }}</span>
+              </div>
+              <MathText :content="v.stem" block />
+              <button type="button" class="reveal-btn" @click="revealedVariants[v.id] = !revealedVariants[v.id]">
+                {{ revealedVariants[v.id] ? '收起解析' : '查看解析' }}
+              </button>
+              <div v-if="revealedVariants[v.id]" class="variant-solution">
+                <div><strong>参考答案：</strong><MathText :content="v.answer" /></div>
+                <div style="margin-top: 6px"><strong>解析：</strong><MathText :content="v.explanation" /></div>
+              </div>
+            </div>
+          </div>
+          <div v-else class="correct-placeholder">该题暂无关联变式题。</div>
+        </div>
+
+        <div v-else class="tab-panel socratic-panel">
+          <div class="socratic-steps">
+            <button type="button" class="step-btn" :class="{ active: socraticStep === 1 }" :disabled="socraticLoading" @click="handleSocraticRequest(1)">
+              <span class="step-idx">01</span>审题定位
+            </button>
+            <button type="button" class="step-btn" :class="{ active: socraticStep === 2 }" :disabled="socraticLoading" @click="handleSocraticRequest(2)">
+              <span class="step-idx">02</span>思路脚手架
+            </button>
+            <button type="button" class="step-btn" :class="{ active: socraticStep === 3 }" :disabled="socraticLoading" @click="handleSocraticRequest(3)">
+              <span class="step-idx">03</span>核对溯源
+            </button>
+          </div>
+          <div v-if="selectedQuestion && (socraticHistory[selectedQuestion.id] || []).length" class="socratic-feed">
+            <div v-for="(item, idx) in socraticHistory[selectedQuestion.id]" :key="idx" class="socratic-card">
+              <div class="socratic-guide"><MathText :content="item.guide" block /></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div v-else class="m-q-card zero-q-empty">
+        <AlertTriangle :size="22" color="#f59e0b" />
+        <h3>未识别出有效题目</h3>
+        <p>请检查图片清晰度或上方原卷影像，可点击重试解析或改用纯手写笔记入库。</p>
+        <div class="zero-q-empty__ops">
+          <el-button size="small" type="primary" :loading="retryingTask" @click="handleRetryFailedTask">重试解析</el-button>
+          <el-button size="small" @click="router.push('/knowledge?import=1')">手写笔记入库</el-button>
+          <el-button size="small" plain @click="router.push('/upload')">重新拍卷</el-button>
+        </div>
+      </div>
+    </div>
+
+    <el-dialog v-model="mobileImageLightboxOpen" title="原卷高清对照" fullscreen>
+      <div v-if="activePage" style="text-align: center">
+        <img
+          :src="activePage.processedImageUrl || activePage.rawImageUrl"
+          alt="原卷高清"
+          style="max-width: 100%; height: auto; border-radius: 8px"
+        />
+      </div>
+    </el-dialog>
+
+    <el-drawer
+      v-if="!isMobile"
+      v-model="scratchpadOpen"
+      direction="rtl"
+      :size="isTablet ? '52vw' : '480px'"
+      :modal="false"
+      title="手写草稿演算板（不遮挡左侧原题，支持触控笔压感）"
+    >
+      <TabletScratchpad :title="selectedQuestion ? `第${selectedQuestion.qid}题草稿` : '试卷草稿'" />
+    </el-drawer>
 
     <CitationDrawer v-model="citationOpen" :chunk-code="activeChunkCode" :support-sim="activeSupportSim" />
     <QuestionReviewDrawer
@@ -1725,8 +2181,335 @@ onBeforeUnmount(() => {
     width: 100% !important;
     height: auto !important;
   }
+  .workbench-split :deep(> .splitpanes__pane:first-child) {
+    height: min(40vh, 420px) !important;
+    max-height: 420px;
+  }
   .workbench-split :deep(> .splitpanes__splitter) {
     display: none !important;
   }
+}
+
+@media (max-width: 1024px) {
+  .task-header {
+    padding: 12px 16px;
+    margin-bottom: 10px;
+  }
+  .metrics-bar {
+    margin-bottom: 10px;
+    padding: 6px 4px;
+  }
+}
+
+.m-task-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  background: rgba(15, 25, 38, 0.9);
+}
+
+.m-task-head__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.m-task-head__tag {
+  flex-shrink: 0;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: #7dd3fc;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.m-task-head__title {
+  margin: 0;
+  min-width: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.m-task {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.m-paper-bar {
+  border-radius: 12px;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  background: rgba(15, 25, 38, 0.9);
+  overflow: hidden;
+}
+
+.m-paper-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border: none;
+  background: transparent;
+  color: var(--ink-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.m-paper-toggle__ops {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.m-score-inline {
+  font-size: 12px;
+  color: #38bdf8;
+}
+
+.m-paper-thumb-wrap {
+  padding: 0 12px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.m-paper-thumb {
+  width: 100%;
+  max-height: 200px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #0d1520;
+}
+
+.m-paper-zoom-tip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  color: #7dd3fc;
+}
+
+.m-filter-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.m-filter-pill {
+  min-height: 34px;
+  border-radius: 9px;
+  border: 1px solid var(--border-hairline);
+  background: rgba(15, 25, 38, 0.8);
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.m-filter-pill.active {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.16);
+  color: #e0f2fe;
+}
+
+.m-q-strip {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+
+.m-q-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.m-q-card {
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(15, 25, 39, 0.9);
+  border: 1px solid rgba(56, 86, 118, 0.42);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.m-q-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.m-swipe-hint {
+  font-size: 11px;
+  color: var(--ink-subtle);
+}
+
+.m-q-ops {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 0.8fr;
+  gap: 6px;
+}
+
+.m-op-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--border-hairline);
+  background: rgba(15, 25, 38, 0.88);
+  color: var(--ink-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.m-op-btn--primary {
+  background: linear-gradient(135deg, #2f94ea 0%, #1d64b8 100%);
+  border-color: rgba(56, 189, 248, 0.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.m-q-card .sub-tabs-glass :deep(.glass-tabs) {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.m-q-card .sub-tabs-glass :deep(.glass-tabs__btn) {
+  padding: 6px 4px;
+  justify-content: center;
+  font-size: 11.5px;
+  gap: 3px;
+}
+
+.task-state-card {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-state-card--error {
+  border-color: rgba(244, 63, 94, 0.42);
+}
+
+.task-state-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.task-state-card__title {
+  margin: 4px 0 0;
+  font-size: 17px;
+  color: var(--ink-primary);
+}
+
+.task-state-card__pct {
+  font-size: 20px;
+  color: #38bdf8;
+}
+
+.task-state-card__desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.task-state-card__err {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(244, 63, 94, 0.1);
+  border: 1px solid rgba(244, 63, 94, 0.35);
+  color: #fda4af;
+  font-size: 13px;
+}
+
+.task-state-card__ops {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.zero-q-empty {
+  padding: 28px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.zero-q-empty h3 {
+  margin: 0;
+  font-size: 15.5px;
+  color: var(--ink-primary);
+}
+
+.zero-q-empty p {
+  margin: 0;
+  max-width: 460px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.zero-q-empty__ops {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.m-export-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.m-export-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 36px;
+  border-radius: 9px;
+  border: 1px solid var(--border-hairline);
+  background: rgba(15, 25, 38, 0.88);
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.m-export-btn--accent {
+  border-color: rgba(56, 189, 248, 0.4);
+  background: rgba(56, 189, 248, 0.14);
+  color: #e0f2fe;
 }
 </style>

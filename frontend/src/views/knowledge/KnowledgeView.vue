@@ -25,6 +25,7 @@ import { initChart } from '@/utils/chart'
 import { api } from '@/api/client'
 import { useSubjectStore } from '@/stores/subject'
 import { triggerBlobDownload } from '@/utils/obsidianVault'
+import { formatCategoryLabel, formatKnowledgeTag, formatKnowledgeTitle, formatVaultFolder } from '@/utils/displayLabels'
 import SailingToc from '@/components/motion/SailingToc.vue'
 import GlassFolderCard, { type FolderCardItem } from '@/components/motion/GlassFolderCard.vue'
 import CollectionLayoutMorph, { type MorphCardItem } from '@/components/motion/CollectionLayoutMorph.vue'
@@ -40,6 +41,8 @@ import { renderLatex } from '@/utils/mathRender'
 import MarkdownInline from '@/components/MarkdownInline.vue'
 import PrerequisiteGraph from '@/components/PrerequisiteGraph.vue'
 import { defineAsyncComponent } from 'vue'
+import MobileBottomSheet from '@/components/mobile/MobileBottomSheet.vue'
+import { releaseViewport, useViewport } from '@/composables/useViewport'
 import type { PrerequisiteGraph as PrereqGraphData } from '@/types/domain'
 
 const AdaptiveQuizDrawer = defineAsyncComponent(() => import('@/components/AdaptiveQuizDrawer.vue'))
@@ -56,6 +59,58 @@ import type {
 } from '@/types/domain'
 
 const subjectStore = useSubjectStore()
+const { isMobile } = useViewport()
+const mobileTab = ref<'cards' | 'graph'>('cards')
+const mobileFolder = ref('all')
+const mobileSheetOpen = ref(false)
+const mobileActiveFile = ref<ObsidianVaultFile | null>(null)
+
+const mobileGraphDegree = computed(() => {
+  const map = new Map<string, number>()
+  for (const e of vaultGraph.value?.edges || []) {
+    map.set(e.source, (map.get(e.source) || 0) + 1)
+    map.set(e.target, (map.get(e.target) || 0) + 1)
+  }
+  return map
+})
+
+const mobileGraphNodes = computed(() => {
+  const q = fileQuery.value.trim().toLowerCase()
+  return (vaultGraph.value?.nodes || [])
+    .filter((n) => !q || `${n.label}${n.folder}${n.type}`.toLowerCase().includes(q))
+    .slice(0, 60)
+})
+
+function switchMobileTab(tab: 'cards' | 'graph') {
+  mobileTab.value = tab
+  if (tab === 'graph' && !vaultGraph.value && !graphLoading.value) {
+    void loadGraph()
+  }
+}
+
+function openMobileGraphNode(node: ObsidianGraphNode) {
+  const matched = (vault.value?.files || []).find((f) => f.path === node.path)
+  if (matched) {
+    openMobileFileSheet(matched)
+  } else {
+    toast.info(`${node.label}（${node.folder || node.type}）`)
+  }
+}
+
+const mobileFlatFiles = computed(() => {
+  const q = fileQuery.value.trim().toLowerCase()
+  return (vault.value?.files || []).filter((f) => {
+    if (mobileFolder.value !== 'all' && f.folder !== mobileFolder.value) return false
+    if (q && !`${f.title}${f.path}${f.tags.join(' ')}`.toLowerCase().includes(q)) return false
+    return true
+  })
+})
+
+function openMobileFileSheet(file: ObsidianVaultFile) {
+  selectedPath.value = file.path
+  mobileActiveFile.value = file
+  mobileSheetOpen.value = true
+}
 
 const loading = ref(true)
 const downloading = ref(false)
@@ -122,6 +177,7 @@ const FOLDER_ACCENTS = ['#4BA3E3', '#3DA599', '#D96B76', '#D4A24C', '#818CF8']
 const folderCards = computed<FolderCardItem[]>(() =>
   groupedFiles.value.slice(0, 4).map(([folder, list], idx) => ({
     folder,
+    label: formatVaultFolder(folder),
     count: list.length,
     previews: list.slice(0, 3).map((f) => displayTitle(f.title)),
     accent: FOLDER_ACCENTS[idx % FOLDER_ACCENTS.length]
@@ -132,7 +188,7 @@ const morphPackItems = computed<MorphCardItem[]>(() =>
   subjectStore.packs.map((p) => ({
     id: p.code,
     title: p.name,
-    subtitle: `${p.stage} · ${p.category} · ${p.description}`,
+    subtitle: `${p.stage} · ${formatCategoryLabel(p.category)} · ${p.description}`,
     badge: `${p.kpCount} 考点`,
     meta: `${p.chunkCount} 卡片 · ${p.edgeCount} 先修边`,
     active: subjectStore.activeSubject === p.code
@@ -173,7 +229,11 @@ function selectFolderCard(folder: string) {
 
 function selectSubjectPack(code: string) {
   subjectStore.setActiveSubject(code)
+  toast.info(code === 'all' ? '已切换至「全学段聚合」视角' : `已切换至「${subjectStore.getSubjectName(code)}」学科视角`)
 }
+
+const examArchiveCount = computed(() => (vault.value?.files || []).filter((f) => f.folder === '01-试卷归档').length)
+const kpCardCount = computed(() => (vault.value?.files || []).filter((f) => f.folder === '03-知识点星图').length)
 
 /** 目录默认只展开当前阅读文件所在分组，搜索时全部展开，避免一屏 35 条把人看晕 */
 const folderState = ref<Record<string, boolean>>({})
@@ -189,11 +249,11 @@ function toggleFolder(folder: string) {
   folderState.value = { ...folderState.value, [folder]: !isFolderOpen(folder) }
 }
 
-/** 去掉 TSK-20261210-0104- 这类任务前缀，只留学生看得懂的考点名 */
+/** 去掉 TSK-20261210-0104- / T20261218...- / T-DEMO-001- 这类内部任务前缀，只留学生看得懂的考点名 */
 function displayTitle(title: string): string {
-  const clean = title.replace(/^TSK-\d{8}-\d{4}-/, '')
-  const sep = clean.lastIndexOf(' · ')
-  return sep >= 0 ? clean.slice(sep + 3) : clean
+  const sep = title.lastIndexOf(' · ')
+  const tail = sep >= 0 ? title.slice(sep + 3) : title
+  return formatKnowledgeTitle(tail)
 }
 
 const linkDensity = computed(() => {
@@ -271,7 +331,7 @@ function tagTone(tag: string): string {
 
 /** 标签只展示最后一段，避免满屏 zhiyue/ 前缀 */
 function shortTag(tag: string): string {
-  return tag.replace(/^(zhiyue|error|status)\//, '')
+  return formatKnowledgeTag(tag)
 }
 
 /** 任务号太长，正文里只留 4 位流水号 */
@@ -462,13 +522,17 @@ watch(
 )
 
 function jumpToWikilink(targetTitle: string) {
-  const hit = vault.value?.files.find((f) => f.title === targetTitle || f.path.endsWith(`/${targetTitle}.md`))
+  const hit = vault.value?.files.find(
+    (f) => f.title === targetTitle || displayTitle(f.title) === targetTitle || f.path.endsWith(`/${targetTitle}.md`)
+  )
   if (hit) {
     selectedPath.value = hit.path
     studioTab.value = 'tree'
-    toast.success(`已沿双链跳转至 [[${targetTitle}]]`)
+    toast.success(`已沿双链跳转至 ${displayTitle(hit.title)}`)
+  } else if (targetTitle.includes('认知画像') || targetTitle.includes('攻坚处方')) {
+    void router.push('/profile')
   } else {
-    toast.info(`[[${targetTitle}]] 将在导出到 Obsidian Vault 后自动建立关联节点`)
+    toast.info(`「${targetTitle}」将在导出 Obsidian Vault 后自动建立关联节点`)
   }
 }
 
@@ -768,14 +832,16 @@ async function handleUploadMdFile(ev: Event) {
   }
 }
 
-async function copyDataviewSnippet() {
-  const snippet = [
-    '```dataview',
-    'TABLE subject AS "学科", error_type AS "错因", mark AS "批改"',
-    'FROM #zhiyue/mistake',
-    'SORT file.mtime DESC',
-    '```'
-  ].join('\n')
+async function copyDataviewSnippet(customText?: string) {
+  const snippet =
+    customText ||
+    [
+      '```dataview',
+      'TABLE subject AS "学科", error_type AS "错因", mark AS "批改"',
+      'FROM #zhiyue/mistake',
+      'SORT file.mtime DESC',
+      '```'
+    ].join('\n')
   try {
     await navigator.clipboard.writeText(snippet)
     toast.success('Obsidian Dataview 动态错题查询块已复制')
@@ -804,11 +870,13 @@ let knowledgeActivatedOnce = false
 
 onMounted(async () => {
   viewActive.value = true
+  if (route.query.import === '1') noteOpen.value = true
   await loadAll()
 })
 
 onActivated(() => {
   viewActive.value = true
+  if (route.query.import === '1') noteOpen.value = true
   if (!knowledgeActivatedOnce) {
     knowledgeActivatedOnce = true
     return
@@ -821,6 +889,7 @@ onDeactivated(() => {
 })
 
 onBeforeUnmount(() => {
+  releaseViewport()
   viewActive.value = false
   resizeObserver?.disconnect()
   resizeObserver = null
@@ -831,6 +900,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="page-container" v-loading="loading">
+    <template v-if="!isMobile">
     <header class="page-header">
       <div>
         <div class="page-header__eyebrow">知识库 · {{ subjectStore.activeLabel }}</div>
@@ -889,6 +959,21 @@ onBeforeUnmount(() => {
       />
     </section>
 
+    <div
+      v-if="subjectStore.activeSubject !== 'all' && !loading && vault && examArchiveCount === 0"
+      class="subject-empty-banner"
+      role="status"
+    >
+      <div class="subject-empty-banner__copy">
+        <strong>当前为「{{ subjectStore.activeLabel }}」学科视角：</strong>
+        已自动载入 {{ kpCardCount }} 个本学科核心知识点与权威卡片，暂无个人试卷归档。
+      </div>
+      <div class="subject-empty-banner__ops">
+        <el-button size="small" type="primary" @click="router.push('/upload')">上传本学科试卷</el-button>
+        <el-button size="small" @click="selectSubjectPack('all')">切回全学段聚合</el-button>
+      </div>
+    </div>
+
     <section class="studio">
       <div class="studio-head">
         <GlassTabs
@@ -936,7 +1021,7 @@ onBeforeUnmount(() => {
           <div v-for="[folder, list] in groupedFiles" :key="folder" class="tree-group">
             <button type="button" class="tree-folder" @click="toggleFolder(folder)">
               <ChevronRight :size="12" class="tree-caret" :class="{ open: isFolderOpen(folder) }" />
-              <span class="tree-folder__name">{{ folder }}</span>
+              <span class="tree-folder__name">{{ formatVaultFolder(folder) }}</span>
               <span class="tree-folder__count num-tabular">{{ list.length }}</span>
             </button>
             <div v-show="isFolderOpen(folder)" class="tree-files">
@@ -960,7 +1045,7 @@ onBeforeUnmount(() => {
         <div v-if="activeFile" class="vault-preview">
           <div class="preview-bar">
             <div class="preview-crumb">
-              <span class="crumb-folder">{{ activeFile.folder }}</span>
+              <span class="crumb-folder">{{ formatVaultFolder(activeFile.folder) }}</span>
               <span class="crumb-sep">/</span>
               <span class="crumb-title">{{ displayTitle(activeFile.title) }}</span>
             </div>
@@ -994,7 +1079,6 @@ onBeforeUnmount(() => {
             <button v-if="isMistakeCard" type="button" class="note-action" @click="quizOpen = true">
               <PlayCircle :size="13" />同考点变式特训
             </button>
-            <span v-if="kpCode" class="note-action__code num-tabular">{{ kpCode }}</span>
           </div>
 
           <div class="preview-split">
@@ -1034,6 +1118,18 @@ onBeforeUnmount(() => {
                 <blockquote v-else-if="b.type === 'quote'" class="md-quote">
                   <MarkdownInline :segs="b.inlines" @wikilink="jumpToWikilink" />
                 </blockquote>
+
+                <div v-else-if="b.type === 'code' && b.lang?.toLowerCase() === 'dataview'" class="md-dataview-card">
+                  <div class="md-dataview-card__head">
+                    <strong>Obsidian 动态汇总视图（Dataview）</strong>
+                    <button type="button" class="md-dataview-card__btn" @click="copyDataviewSnippet(b.text)">
+                      复制查询语句
+                    </button>
+                  </div>
+                  <p class="md-dataview-card__desc">
+                    导出本知识库至 Obsidian 并启用 Dataview 插件后，此处将自动按学科、错因与批改状态生成实时错题透视表。
+                  </p>
+                </div>
 
                 <pre v-else-if="b.type === 'code'" class="md-pre"><code>{{ b.text }}</code></pre>
 
@@ -1088,7 +1184,7 @@ onBeforeUnmount(() => {
           <div class="ve-icon"><FolderTree :size="26" /></div>
           <p class="ve-title">当前学科还没有可展示的双链笔记</p>
           <p class="ve-desc">
-            双链笔记由解析成功的试卷自动生成（错题原子卡 / 考点星图 / 先修图）。传一份试卷并跑完解析，这里会自动出现 00-MOC 总图与各科分册。
+            双链笔记由解析成功的试卷自动生成（错题原子卡 / 考点星图 / 先修图）。传一份试卷并跑完解析，这里会自动出现知识总览图与各科分册。
           </p>
           <div class="ve-notes">
             <span class="ve-notes__label">已存入手写笔记 <b class="num-tabular">{{ userNotes.length }}</b> 篇</span>
@@ -1213,6 +1309,150 @@ onBeforeUnmount(() => {
         @select="selectSubjectPack"
       />
     </section>
+    </template>
+
+    <!-- ======================== 移动端原子卡片流视图（≤560px，零 WebGL） ======================== -->
+    <div v-if="isMobile" class="m-know">
+      <div
+        v-if="subjectStore.activeSubject !== 'all' && !loading && vault && examArchiveCount === 0"
+        class="subject-empty-banner subject-empty-banner--mobile"
+        role="status"
+      >
+        <div class="subject-empty-banner__copy">
+          当前「{{ subjectStore.activeLabel }}」已载入 {{ kpCardCount }} 张学科知识卡，暂无个人试卷归档。
+        </div>
+        <div class="subject-empty-banner__ops">
+          <button type="button" class="m-sheet-action" @click="router.push('/upload')">上传本学科试卷</button>
+          <button type="button" class="m-sheet-action" @click="selectSubjectPack('all')">切回全学段</button>
+        </div>
+      </div>
+
+      <div class="m-know-actions">
+        <button type="button" class="m-kbtn m-kbtn--primary" @click="noteOpen = true">
+          <NotebookPen :size="16" />拍手写笔记入库
+        </button>
+        <button type="button" class="m-kbtn" @click="notesOpen = true">
+          <FileText :size="16" />我的笔记 ({{ userNotes.length }})
+        </button>
+      </div>
+
+      <div class="m-know-tabs" role="tablist" aria-label="知识库移动端视图">
+        <button
+          type="button"
+          class="m-know-tab"
+          :class="{ active: mobileTab === 'cards' }"
+          @click="switchMobileTab('cards')"
+        >
+          原子知识卡 ({{ vault?.totalFiles ?? 0 }})
+        </button>
+        <button
+          type="button"
+          class="m-know-tab"
+          :class="{ active: mobileTab === 'graph' }"
+          @click="switchMobileTab('graph')"
+        >
+          <Sparkles :size="14" />知识星图 ({{ vaultGraph?.stats?.nodeCount ?? 0 }})
+        </button>
+      </div>
+
+      <div class="m-search-box">
+        <Search :size="15" />
+        <input v-model="fileQuery" type="text" placeholder="搜索错题卡、知识点或标签…" />
+      </div>
+
+      <template v-if="mobileTab === 'cards'">
+      <div class="m-folder-strip">
+        <button type="button" class="m-folder-pill" :class="{ active: mobileFolder === 'all' }" @click="mobileFolder = 'all'">
+          全部 ({{ vault?.totalFiles ?? 0 }})
+        </button>
+        <button
+          v-for="[folder, list] in groupedFiles"
+          :key="folder"
+          type="button"
+          class="m-folder-pill"
+          :class="{ active: mobileFolder === folder }"
+          @click="mobileFolder = folder"
+        >
+          {{ formatVaultFolder(folder) }} ({{ list.length }})
+        </button>
+      </div>
+
+      <div v-if="mobileFlatFiles.length" class="m-card-stream">
+        <button
+          v-for="f in mobileFlatFiles"
+          :key="f.path"
+          type="button"
+          class="m-note-card"
+          @click="openMobileFileSheet(f)"
+        >
+          <div class="m-note-card__top">
+            <span class="m-note-folder">{{ formatVaultFolder(f.folder) }}</span>
+            <ChevronRight :size="15" class="m-note-arrow" />
+          </div>
+          <strong class="m-note-title">{{ displayTitle(f.title) }}</strong>
+          <div v-if="f.tags?.length" class="m-note-tags">
+            <span v-for="t in f.tags.slice(0, 3)" :key="t" class="m-note-tag">#{{ shortTag(t) }}</span>
+          </div>
+        </button>
+      </div>
+      <div v-else class="m-know-empty">
+        {{ vaultError ? '知识库加载失败，请稍后重试' : '没有匹配的知识点卡片，点上方直接拍手写笔记入库' }}
+      </div>
+      </template>
+
+      <template v-else>
+        <div v-if="graphLoading" class="m-know-empty">正在加载知识星图节点…</div>
+        <div v-else-if="graphError" class="m-know-empty">
+          <p style="margin: 0 0 8px">{{ graphError }}</p>
+          <button type="button" class="m-sheet-action" @click="loadGraph()">重试加载</button>
+        </div>
+        <div v-else-if="mobileGraphNodes.length" class="m-card-stream">
+          <div class="m-graph-summary num-tabular">
+            <span>节点 {{ vaultGraph?.stats?.nodeCount ?? mobileGraphNodes.length }}</span>
+            <span>双链边 {{ vaultGraph?.stats?.edgeCount ?? 0 }}</span>
+          </div>
+          <button
+            v-for="node in mobileGraphNodes"
+            :key="node.id"
+            type="button"
+            class="m-note-card"
+            @click="openMobileGraphNode(node)"
+          >
+            <div class="m-note-card__top">
+              <span class="m-note-folder">{{ formatVaultFolder(node.folder || node.type) }}</span>
+              <span class="m-graph-deg num-tabular">
+                {{ mobileGraphDegree.get(node.id) || 0 }} 关联
+                <template v-if="node.mastery != null"> · {{ Math.round(node.mastery * 100) }}%</template>
+              </span>
+            </div>
+            <strong class="m-note-title">{{ node.label }}</strong>
+          </button>
+        </div>
+        <div v-else class="m-know-empty">暂无匹配的知识星图节点</div>
+      </template>
+    </div>
+
+    <MobileBottomSheet
+      v-if="isMobile"
+      :open="mobileSheetOpen"
+      :title="mobileActiveFile ? displayTitle(mobileActiveFile.title) : '知识卡片详情'"
+      @update:open="mobileSheetOpen = $event"
+    >
+      <template v-if="mobileActiveFile">
+        <div class="m-sheet-meta">
+          <span class="m-note-folder">{{ formatVaultFolder(mobileActiveFile.folder) }}</span>
+          <button v-if="isMistakeCard" type="button" class="m-sheet-action" :disabled="reviewBusy" @click="handleEnqueueReview">
+            <Clock3 :size="13" />加入复习
+          </button>
+          <button v-if="kpCode" type="button" class="m-sheet-action" @click="mobileSheetOpen = false; handleOpenKpGraph()">
+            <GitBranch :size="13" />先修图谱
+          </button>
+        </div>
+        <div class="m-sheet-body">
+          <NoteMarkdownPreview :markdown="mobileActiveFile.content" />
+        </div>
+      </template>
+    </MobileBottomSheet>
 
     <el-dialog v-model="kpGraphOpen" :title="kpGraphTitle" width="880px">
       <div v-loading="kpGraphLoading">
@@ -1427,7 +1667,7 @@ onBeforeUnmount(() => {
   gap: 7px;
   min-width: 260px;
   padding: 0 12px;
-  min-height: 32px;
+  min-height: 36px;
   border-radius: 999px;
   border: 1px solid var(--border-hairline);
   background: var(--bg-surface);
@@ -1467,9 +1707,9 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 10.5px;
+  font-size: 11.5px;
   color: var(--ink-secondary);
-  padding: 1px 8px 1px 6px;
+  padding: 2px 8px 2px 6px;
   border: 1px solid var(--border-hairline);
   border-radius: 999px;
 }
@@ -1512,11 +1752,12 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 5px;
   width: 100%;
+  min-height: 32px;
   padding: 5px 2px;
   border: none;
   background: transparent;
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 600;
   color: var(--ink-muted);
   cursor: pointer;
@@ -1545,7 +1786,7 @@ onBeforeUnmount(() => {
 }
 
 .tree-folder__count {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
   color: var(--ink-subtle);
 }
@@ -1559,6 +1800,7 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 6px;
   width: 100%;
+  min-height: 34px;
   padding: 6px 9px;
   border: none;
   border-radius: 8px;
@@ -2699,5 +2941,290 @@ onBeforeUnmount(() => {
   .vault-preview {
     padding-left: 0;
   }
+}
+
+.m-know {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.m-know-actions {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 8px;
+}
+
+.m-kbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  background: rgba(15, 25, 38, 0.9);
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.m-kbtn--primary {
+  background: linear-gradient(135deg, #2f94ea 0%, #1d64b8 100%);
+  border-color: rgba(56, 189, 248, 0.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.m-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  min-height: 42px;
+  border-radius: 12px;
+  border: 1px solid var(--border-hairline);
+  background: rgba(13, 21, 32, 0.85);
+  color: var(--ink-muted);
+}
+
+.m-search-box input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--ink-primary);
+  font-size: 13px;
+  outline: none;
+}
+
+.m-folder-strip {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.m-folder-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.m-folder-pill {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-hairline);
+  background: rgba(15, 25, 38, 0.78);
+  color: var(--ink-muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.m-folder-pill.active {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.16);
+  color: #e0f2fe;
+  font-weight: 600;
+}
+
+.m-card-stream {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.m-note-card {
+  padding: 12px 13px;
+  border-radius: 12px;
+  border: 1px solid rgba(56, 86, 118, 0.38);
+  background: rgba(15, 25, 39, 0.84);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.m-note-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.m-note-folder {
+  font-size: 11px;
+  color: #38bdf8;
+  font-family: var(--font-mono);
+}
+
+.m-note-arrow {
+  color: var(--ink-subtle);
+}
+
+.m-note-title {
+  font-size: 14px;
+  color: var(--ink-primary);
+  line-height: 1.4;
+}
+
+.m-note-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.m-note-tag {
+  font-size: 11px;
+  color: #93c5fd;
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid rgba(56, 189, 248, 0.16);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.m-know-empty {
+  padding: 28px 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-muted);
+  border-radius: 12px;
+  border: 1px dashed var(--border-hairline);
+}
+
+.m-sheet-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.m-sheet-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  background: rgba(56, 189, 248, 0.12);
+  color: #7dd3fc;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.m-sheet-body {
+  max-height: 58dvh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.m-know-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.m-know-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--border-hairline);
+  background: rgba(15, 25, 38, 0.8);
+  color: var(--ink-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.m-know-tab.active {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.16);
+  color: #e0f2fe;
+}
+
+.m-graph-summary {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(15, 25, 38, 0.72);
+  border: 1px solid var(--border-hairline);
+  font-size: 11.5px;
+  color: #7dd3fc;
+}
+
+.m-graph-deg {
+  font-size: 11px;
+  color: var(--ink-subtle);
+}
+
+.md-dataview-card {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  background: rgba(15, 25, 38, 0.72);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.md-dataview-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  color: #7dd3fc;
+}
+
+.md-dataview-card__btn {
+  padding: 3px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.14);
+  color: #e0f2fe;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.md-dataview-card__desc {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.subject-empty-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  background: rgba(15, 25, 38, 0.82);
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
+.subject-empty-banner strong {
+  color: #7dd3fc;
+}
+
+.subject-empty-banner__ops {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.subject-empty-banner--mobile {
+  margin-bottom: 2px;
+  padding: 10px 12px;
+  font-size: 12px;
 }
 </style>

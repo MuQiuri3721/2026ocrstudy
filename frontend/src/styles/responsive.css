@@ -9,10 +9,10 @@
 :root {
   /* 统一断点（与 src/composables/useViewport.ts 一一对应） */
   --bp-compact: 1280px;  /* 紧凑桌面：看板类多列页面收拢 */
-  --bp-tablet: 1024px;   /* 平板：侧栏收成图标条 */
-  --bp-narrow: 900px;    /* 窄屏：侧栏改顶部横向滚动标签栏 */
-  --bp-mobile: 560px;    /* 手机：侧栏改抽屉（横向标签栏放不下 8 个入口） */
-  --bp-small: 480px;     /* 小屏：进一步压缩留白 */
+  --bp-tablet: 1024px;   /* 平板：左侧固定图标栏 + 手写草稿板联动 */
+  --bp-narrow: 900px;    /* 窄平板 */
+  --bp-mobile: 640px;    /* 全型号手机：底部 TabBar + 单手流 */
+  --bp-small: 380px;     /* 小屏手机：进一步压缩留白 */
 
   /* 刘海屏 / 底部横条安全区 */
   --safe-top: env(safe-area-inset-top, 0px);
@@ -87,7 +87,7 @@ body {
 
   .el-drawer.rtl,
   .el-drawer.ltr {
-    width: min(88vw, 380px) !important;
+    width: min(92vw, 390px) !important;
   }
 
   .el-message {
@@ -112,6 +112,21 @@ body {
     min-width: var(--touch-target);
   }
 
+  /* 侧栏收起/退出按钮、知识库条目、搜索框等在触屏上保持 44px 触控面积 */
+  .toggle-btn,
+  .logout-btn,
+  .rail-close-btn {
+    min-width: var(--touch-target);
+    min-height: var(--touch-target);
+  }
+
+  input,
+  .el-input__wrapper,
+  .file-search,
+  .tree-file {
+    min-height: var(--touch-target);
+  }
+
   /* 原卷 bbox 查看器的缩放按钮：默认 20px 宽，手指几乎点不中，
      触摸设备上放宽到 44px（工具条横向排列，不会挤坏布局） */
   .icon-btn {
@@ -125,11 +140,23 @@ body {
   }
 }
 
-/* ---------- 小屏留白压缩 ---------- */
+/* 手机窄屏视口同样隐藏桌面快捷键提示（兼容桌面窄窗与模拟调试） */
+@media (max-width: 640px) {
+  .kbd-hint {
+    display: none !important;
+  }
+}
 
-@media (max-width: 480px) {
+/* ---------- 小屏手机留白压缩（iPhone SE / 小屏安卓 ≤380px） ---------- */
+
+@media (max-width: 380px) {
   :root {
     --touch-target: 40px;
+  }
+
+  .page-container {
+    padding-left: 10px;
+    padding-right: 10px;
   }
 }
 

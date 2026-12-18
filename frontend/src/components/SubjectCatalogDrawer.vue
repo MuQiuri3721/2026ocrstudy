@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { Check, Layers, Sparkles } from 'lucide-vue-next'
+import { toast } from 'vue-sonner'
+import { formatCategoryLabel } from '@/utils/displayLabels'
 import { useSubjectStore } from '@/stores/subject'
 
 defineProps<{
@@ -19,6 +21,7 @@ const totalEdges = computed(() => subjectStore.packs.reduce((s, p) => s + p.edge
 
 function selectPack(code: string) {
   subjectStore.setActiveSubject(code)
+  toast.info(code === 'all' ? '已切换至「全学段聚合」视角' : `已切换至「${subjectStore.getSubjectName(code)}」学科视角`)
   emit('update:modelValue', false)
 }
 </script>
@@ -36,7 +39,7 @@ function selectPack(code: string) {
           <div class="catalog-eyebrow">学科知识包 · 分片检索</div>
           <h2 class="catalog-title">全学段 · 多学科知识包注册表</h2>
           <p class="catalog-sub">
-            底层视觉脱敏、引用双校验、先修回溯与 FSRS 引擎完全学科无关；按学科分片懒加载 FAISS 索引，单机 8 GB 内存下亦可无缝切换初中、高中与大学考研课程。
+            按学段与学科独立切分知识图谱，保持跨学科先修链路隔离，支持在初中、高中与大学课程间快速切换。
           </p>
         </div>
         <button type="button" class="close-btn" @click="emit('update:modelValue', false)">关闭</button>
@@ -90,10 +93,10 @@ function selectPack(code: string) {
             <div class="pack-top">
               <div>
                 <div class="pack-name">{{ pack.name }}</div>
-                <div class="pack-code num-tabular">{{ pack.code }} · {{ pack.category }}</div>
+                <div class="pack-code num-tabular">{{ formatCategoryLabel(pack.category) }}</div>
               </div>
               <span v-if="subjectStore.activeSubject === pack.code" class="active-tag">当前视角</span>
-              <span v-else-if="pack.hasMathFormula" class="formula-tag">KaTeX</span>
+              <span v-else-if="pack.hasMathFormula" class="formula-tag">公式支持</span>
             </div>
             <p class="pack-desc">{{ pack.description }}</p>
             <div class="pack-stats num-tabular">
@@ -101,13 +104,12 @@ function selectPack(code: string) {
               <span>{{ pack.chunkCount }} 卡片</span>
               <span>{{ pack.edgeCount }} 先修边</span>
             </div>
-            <div class="pack-lic">{{ pack.sourceLicense }}</div>
           </article>
         </div>
       </section>
 
       <footer class="catalog-footer">
-        <strong>一键全量扩展能力：</strong>本机已集成 <code>cn-math-taxonomy</code> 完整 K-12 11 学科（小/初/高共 4,234 知识点、6,671 先修边、17,104 题），可通过 <code>import_taxonomy.py --all-k12</code> 扩展启用；并支持按统一 JSON 协议挂载任意大学专业课（如 <code>cs_408</code>）。
+        <strong>全学段知识体系支持：</strong>已覆盖小学、初中、高中与大学/考研主流学科，各学科均内置先修依赖图谱、课标知识卡片与错因变式题库。
       </footer>
     </div>
   </el-drawer>
@@ -337,5 +339,60 @@ function selectPack(code: string) {
   padding: 1px 4px;
   border-radius: 3px;
   background: var(--bg-surface-inset);
+}
+
+@media (max-width: 640px) {
+  .catalog-drawer {
+    padding: 16px 14px 24px;
+  }
+  .catalog-head {
+    padding-bottom: 12px;
+    gap: 10px;
+  }
+  .catalog-title {
+    font-size: 17px;
+  }
+  .catalog-sub,
+  .catalog-footer {
+    display: none;
+  }
+  .summary-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .sum-cell {
+    padding: 8px 10px;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .sum-val {
+    font-size: 14.5px;
+    white-space: nowrap;
+  }
+  .all-row {
+    margin-bottom: 14px;
+  }
+  .all-btn {
+    padding: 10px 12px;
+    font-size: 12.5px;
+    text-align: left;
+  }
+  .pack-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .pack-card {
+    padding: 11px 12px;
+  }
+  .pack-desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 6px 0;
+  }
 }
 </style>

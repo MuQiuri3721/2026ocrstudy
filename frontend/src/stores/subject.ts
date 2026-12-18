@@ -21,7 +21,7 @@ export const DEFAULT_SUBJECT_PACKS: SubjectPack[] = [
     chunkCount: 2439,
     edgeCount: 389,
     hasMathFormula: true,
-    description: '必修 + 选必全册 14 大模块，支持跨学段回溯初中数学先修根因（FAISS P95 7.1 ms）',
+    description: '必修 + 选必全册 14 大模块，支持跨学段回溯初中数学先修根因',
     sourceLicense: 'CC BY-NC 4.0 (cn-math-taxonomy)',
     enabled: true
   },
@@ -34,7 +34,7 @@ export const DEFAULT_SUBJECT_PACKS: SubjectPack[] = [
     chunkCount: 2897,
     edgeCount: 563,
     hasMathFormula: true,
-    description: '七至九年级代数、平面几何与函数基础体系，衔接高中先修图谱（FAISS P95 7.5 ms）',
+    description: '七至九年级代数、平面几何与函数基础体系，衔接高中先修图谱',
     sourceLicense: 'CC BY-NC 4.0 (cn-math-taxonomy)',
     enabled: true
   },
@@ -47,7 +47,7 @@ export const DEFAULT_SUBJECT_PACKS: SubjectPack[] = [
     chunkCount: 1651,
     edgeCount: 409,
     hasMathFormula: true,
-    description: '力学、能量动量、电磁场与近代物理公式推演及受力分析归因（FAISS P95 8.5 ms）',
+    description: '力学、能量动量、电磁场与近代物理公式推演及受力分析归因',
     sourceLicense: 'CC BY-NC 4.0 (cn-math-taxonomy)',
     enabled: true
   },
@@ -60,7 +60,7 @@ export const DEFAULT_SUBJECT_PACKS: SubjectPack[] = [
     chunkCount: 966,
     edgeCount: 180,
     hasMathFormula: true,
-    description: '反应原理、电化学、有机合成与物质结构方程式及易错辨析（FAISS P95 7.3 ms）',
+    description: '反应原理、电化学、有机合成与物质结构方程式及易错辨析',
     sourceLicense: 'CC BY-NC 4.0 (cn-math-taxonomy)',
     enabled: true
   },
@@ -73,7 +73,7 @@ export const DEFAULT_SUBJECT_PACKS: SubjectPack[] = [
     chunkCount: 2331,
     edgeCount: 277,
     hasMathFormula: false,
-    description: '长难句语法、非谓语从句、阅读理解逻辑与 FSRS 高频易错巩固（FAISS P95 7.1 ms）',
+    description: '长难句语法、非谓语从句、阅读理解逻辑与 FSRS 高频易错巩固',
     sourceLicense: 'CC BY-NC 4.0 (cn-math-taxonomy)',
     enabled: true
   },
@@ -86,7 +86,7 @@ export const DEFAULT_SUBJECT_PACKS: SubjectPack[] = [
     chunkCount: 1296,
     edgeCount: 183,
     hasMathFormula: false,
-    description: '文言实虚词、诗歌鉴赏与现代文论证结构卡片溯源诊断（FAISS P95 8.1 ms）',
+    description: '文言实虚词、诗歌鉴赏与现代文论证结构卡片溯源诊断',
     sourceLicense: 'CC BY-NC 4.0 (cn-math-taxonomy)',
     enabled: true
   },
@@ -99,8 +99,60 @@ export const DEFAULT_SUBJECT_PACKS: SubjectPack[] = [
     chunkCount: 576,
     edgeCount: 114,
     hasMathFormula: true,
-    description: '数据结构、计算机组成原理、操作系统、计算机网络四科跨科先修图谱（FAISS P95 8.1 ms）',
+    description: '数据结构、计算机组成原理、操作系统、计算机网络四科跨科先修图谱',
     sourceLicense: 'Apache-2.0（自建原创）',
+    enabled: true
+  },
+  {
+    code: 'college_math',
+    name: '高等数学',
+    stage: '大学 / 考研',
+    category: '大学数学',
+    kpCount: 120,
+    chunkCount: 1080,
+    edgeCount: 165,
+    hasMathFormula: true,
+    description: '极限连续、微积分、微分方程与无穷级数分片知识图谱',
+    sourceLicense: 'CC BY-NC 4.0',
+    enabled: true
+  },
+  {
+    code: 'college_physics',
+    name: '大学物理',
+    stage: '大学 / 考研',
+    category: '大学理工基础',
+    kpCount: 98,
+    chunkCount: 882,
+    edgeCount: 132,
+    hasMathFormula: true,
+    description: '质点力学、刚体、电磁学、波动光学与热力学公式溯源',
+    sourceLicense: 'CC BY-NC 4.0',
+    enabled: true
+  },
+  {
+    code: 'digital_circuit',
+    name: '数字电子技术',
+    stage: '大学 / 考研',
+    category: '电子信息核心',
+    kpCount: 84,
+    chunkCount: 756,
+    edgeCount: 118,
+    hasMathFormula: true,
+    description: '逻辑代数、组合/时序逻辑电路、触发器与状态机先修链',
+    sourceLicense: 'CC BY-NC 4.0',
+    enabled: true
+  },
+  {
+    code: 'programming',
+    name: '程序设计(C)',
+    stage: '大学 / 考研',
+    category: '程序设计基础',
+    kpCount: 76,
+    chunkCount: 684,
+    edgeCount: 96,
+    hasMathFormula: false,
+    description: '指针内存模型、数组结构体、文件操作与常见编译/运行错误归因',
+    sourceLicense: 'Apache-2.0',
     enabled: true
   }
 ]

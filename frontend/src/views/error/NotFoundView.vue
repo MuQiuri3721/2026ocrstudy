@@ -15,7 +15,7 @@ const router = useRouter()
     </div>
 
     <div class="orbit-copy">
-      <div class="orbit-eyebrow">ORBIT SIGNAL LOST · 页面未在星图中</div>
+      <div class="orbit-eyebrow">页面未找到 · 未在知识星图中</div>
       <h1 class="orbit-title">未找到该知识坐标</h1>
       <p class="orbit-desc">
         当前访问路径不存在或已归档。你可以返回学情诊断看板，或回到双链知识库重新检索目标节点。

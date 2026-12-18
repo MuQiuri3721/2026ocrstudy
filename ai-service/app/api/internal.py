@@ -18,6 +18,7 @@ from app.llm.socratic import generate_socratic_hint
 from app.llm.variant_grader import grade_variant
 from app.pipelines.note_vision import recognize_note
 from app.pipelines.orchestrator import get_default_pipeline
+from app.pipelines.subject_templates import subject_label
 from app.workers.tasks import run_agent, run_vision
 
 logger = logging.getLogger(__name__)
@@ -49,7 +50,11 @@ def _run_inline(payload: dict, trace_id: str) -> None:
 
     try:
         result = get_default_pipeline().run(payload, emit)
-        final = "SUCCEEDED" if result.get("refused", 0) == 0 else "PARTIAL"
+        explicit_status = result.get("status")
+        if explicit_status in {"SUCCEEDED", "PARTIAL", "FAILED"}:
+            final = explicit_status
+        else:
+            final = "SUCCEEDED" if result.get("refused", 0) == 0 else "PARTIAL"
         _remember_status(task_no, {"taskNo": task_no, "status": final, "stage": final,
                                    "progress": 100, "result": result.get("result")})
         post_callback(
@@ -234,6 +239,52 @@ async def notes_ocr(
     return {"code": 0, "message": "ok", "data": result, "traceId": x_trace_id or "notes"}
 
 
+_CHAT_SUBJECT_HINTS: tuple[tuple[tuple[str, ...], str], ...] = (
+    (("物理", "牛顿", "加速度", "磁场", "电场", "安培", "洛伦兹", "简谐", "楞次"), "physics_high"),
+    (("化学", "氧化", "还原", "离子", "电解", "平衡常数", "硫酸", "原电池"), "chemistry_high"),
+    (("生物", "细胞", "光合", "有丝分裂", "染色体", "基因", "酶", "生态"), "biology_high"),
+    (("英语", "语法", "从句", "非谓语", "时态", "倒装", "完形", "阅读理解"), "english_high"),
+    (("语文", "文言", "虚词", "古诗", "古文", "修辞", "赤壁赋", "论证"), "chinese_high"),
+    (("408", "操作系统", "进程", "线程", "页表", "虚拟内存", "快表", "tcp", "b+树", "二叉树", "栈", "队列"), "cs_408"),
+    (("数电", "触发器", "卡诺图", "时序逻辑", "组合逻辑", "门电路"), "digital_circuit"),
+    (("模电", "三极管", "运算放大器", "共射", "差分放大"), "analog_circuit"),
+    (("线性代数", "矩阵", "特征值", "行列式", "向量组", "秩"), "linear_algebra"),
+    (("高数", "微积分", "无穷级数", "微分方程", "偏导数", "二重积分"), "college_math"),
+)
+
+
+def _infer_question_subject(question: str) -> str | None:
+    lowered = question.lower()
+    for keywords, target in _CHAT_SUBJECT_HINTS:
+        if any(k in lowered for k in keywords):
+            return target
+    return None
+
+
+def _discipline_family(subject_code: str) -> str:
+    if subject_code.startswith(("physics", "college_physics")):
+        return "physics"
+    if subject_code.startswith(("math", "college_math", "linear_algebra")):
+        return "math"
+    if subject_code.startswith("chemistry"):
+        return "chemistry"
+    if subject_code.startswith("biology"):
+        return "biology"
+    if subject_code.startswith("english"):
+        return "english"
+    if subject_code.startswith("chinese"):
+        return "chinese"
+    return subject_code
+
+
+def _resolve_chat_subject(raw_subject: str, question: str) -> str:
+    """全学段聚合视角（all）不对应单个物理索引，按提问学科线索路由并兜底高中数学。"""
+    cleaned = raw_subject.strip()
+    if cleaned and cleaned.lower() not in {"all", "default", "any"}:
+        return cleaned
+    return _infer_question_subject(question) or "math_high"
+
+
 @router.post("/chat")
 async def chat(
     request: Request,
@@ -253,13 +304,14 @@ async def chat(
         raise HTTPException(status_code=400, detail="messages required")
 
     mode = str(payload.get("mode") or "direct").strip().lower()
-    subject = str(payload.get("subject") or "math_high").strip() or "math_high"
+    raw_subject = str(payload.get("subject") or "math_high").strip() or "math_high"
     last_user = ""
     for item in reversed(messages):
         if isinstance(item, dict) and item.get("role") == "user" and item.get("content"):
             last_user = str(item["content"])[:500]
             break
 
+    subject = _resolve_chat_subject(raw_subject, last_user)
     pipeline = get_default_pipeline()
     retrieval_error: str | None = None
     try:
@@ -275,7 +327,7 @@ async def chat(
         retrievals = []
         retrieval_error = f"{type(exc).__name__}: {exc}"
 
-    return generate_chat_reply(
+    res = generate_chat_reply(
         pipeline.llm,
         mode=mode,
         messages=messages,
@@ -283,6 +335,20 @@ async def chat(
         retrievals=retrievals,
         retrieval_error=retrieval_error,
     )
+    if raw_subject.strip().lower() not in {"all", "default", "any", ""}:
+        inferred = _infer_question_subject(last_user)
+        if (
+            inferred
+            and inferred != subject
+            and _discipline_family(inferred) != _discipline_family(subject)
+            and isinstance(res.get("reply"), str)
+        ):
+            res["reply"] = (
+                f"{res['reply']}\n\n"
+                f"> 提示：当前学科视角为「{subject_label(subject)}」，检测到问题偏向「{subject_label(inferred)}」；"
+                "如需对应学科教材卡片，可在左侧切换学科视角。"
+            )
+    return res
 
 
 def _profile_llm() -> LlmClient:

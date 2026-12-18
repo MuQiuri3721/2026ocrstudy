@@ -11,6 +11,17 @@ router = APIRouter(tags=["health"])
 
 @router.get("/health")
 def health() -> dict:
+    if settings.inline_exec_mode:
+        return {
+            "service": settings.app_name,
+            "status": "UP",
+            "env": settings.env,
+            "redis": "SKIPPED_INLINE",
+            "inlineExecMode": True,
+            "redisError": None,
+            "timestamp": int(time.time()),
+        }
+
     redis_ok = True
     redis_error = None
     try:
@@ -31,6 +42,7 @@ def health() -> dict:
         "status": "UP" if redis_ok else "DEGRADED",
         "env": settings.env,
         "redis": "UP" if redis_ok else "DOWN",
+        "inlineExecMode": False,
         "redisError": redis_error,
         "timestamp": int(time.time()),
     }

@@ -16,6 +16,7 @@ import { useSubjectStore } from '@/stores/subject'
 const router = useRouter()
 const subjectStore = useSubjectStore()
 const loading = ref(true)
+const exportingId = ref<number | null>(null)
 const tasks = ref<ParseTaskItem[]>([])
 const statusFilter = ref<string>('ALL')
 const keyword = ref('')
@@ -94,12 +95,16 @@ async function handleRetry(t: ParseTaskItem) {
 }
 
 async function handleExport(t: ParseTaskItem) {
+  if (exportingId.value === t.id) return
+  exportingId.value = t.id
   try {
     const md = await api.exportTaskMarkdown(t.id)
     triggerMarkdownDownload(`${t.taskNo}-${t.fileName.replace(/\.[^.]+$/, '')}.md`, md)
-    toast.success('Markdown 笔记已导出')
+    toast.success(`已导出 ${t.taskNo} Markdown 笔记`)
   } catch (err) {
     toast.error(err instanceof Error ? err.message : '导出失败')
+  } finally {
+    exportingId.value = null
   }
 }
 
@@ -162,17 +167,28 @@ onBeforeUnmount(() => {
         <div class="page-header__eyebrow">试卷档案 · 笔记导出</div>
         <h1 class="page-header__title">历史试卷台账</h1>
         <p class="page-header__subtitle">
-          全链路 traceId 追踪每次解析记录；支持 PARTIAL 免 OCR 续跑、打印级 PDF 报告与 Obsidian / Notion Markdown 一键导出。
+          完整记录每次试卷解析与归因档案；支持部分完成任务免重识续跑、打印级 PDF 报告与双链笔记一键导出。
         </p>
       </div>
       <div class="filters">
         <el-input v-model="keyword" placeholder="搜索试卷名、任务号或学科" clearable style="width: 220px" />
-        <el-select v-model="statusFilter" style="width: 140px">
-          <el-option label="全部状态" value="ALL" />
-          <el-option label="已完成" value="SUCCEEDED" />
-          <el-option label="部分完成" value="PARTIAL" />
-          <el-option label="失败" value="FAILED" />
-        </el-select>
+        <div class="status-pills" role="group" aria-label="任务状态筛选">
+          <button
+            v-for="opt in [
+              { label: '全部状态', value: 'ALL' },
+              { label: '已完成', value: 'SUCCEEDED' },
+              { label: '部分完成', value: 'PARTIAL' },
+              { label: '失败', value: 'FAILED' }
+            ]"
+            :key="opt.value"
+            type="button"
+            class="status-pill"
+            :class="{ active: statusFilter === opt.value }"
+            @click="statusFilter = opt.value"
+          >
+            {{ opt.label }}
+          </button>
+        </div>
       </div>
     </header>
 
@@ -210,8 +226,14 @@ onBeforeUnmount(() => {
               <button v-if="t.status === 'PARTIAL' || t.status === 'FAILED'" type="button" class="op-btn" @click="handleRetry(t)">
                 <RefreshCw :size="12" />重试
               </button>
-              <button type="button" class="op-btn" title="导出 Markdown" @click="handleExport(t)">
-                <Download :size="12" />MD
+              <button
+                type="button"
+                class="op-btn"
+                title="导出 Markdown"
+                :disabled="exportingId === t.id"
+                @click="handleExport(t)"
+              >
+                <Download :size="12" />{{ exportingId === t.id ? '导出中' : 'MD' }}
               </button>
               <button type="button" class="op-btn" title="打印级 PDF 报告" @click="router.push(`/report/${t.id}`)">
                 <Printer :size="12" />PDF
@@ -229,7 +251,7 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <ExamComparisonCard />
+    <ExamComparisonCard :keyword="keyword" />
   </div>
 </template>
 
@@ -237,7 +259,37 @@ onBeforeUnmount(() => {
 .filters {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 10px;
+}
+
+.status-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 8px;
+  border: 1px solid var(--border-hairline);
+  background: rgba(15, 25, 38, 0.72);
+  flex-wrap: wrap;
+}
+
+.status-pill {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.status-pill.active {
+  background: rgba(56, 189, 248, 0.18);
+  color: #e0f2fe;
+  font-weight: 600;
 }
 
 @media (max-width: 900px) {
@@ -254,7 +306,10 @@ onBeforeUnmount(() => {
 
 /* 手机竖屏：两个筛选控件并排时各只剩约 178px，
    搜索框放不下「搜索试卷名、任务号或学科」而把 placeholder 裁掉，改为上下排列 */
-@media (max-width: 560px) {
+@media (max-width: 640px) {
+  .page-header > div:first-child {
+    display: none;
+  }
   .filters {
     flex-direction: column;
     align-items: stretch;
@@ -263,6 +318,9 @@ onBeforeUnmount(() => {
   .filters :deep(.el-select) {
     flex: 0 0 auto;
     width: 100% !important;
+  }
+  .ops-wrap {
+    flex-wrap: wrap !important;
   }
 }
 

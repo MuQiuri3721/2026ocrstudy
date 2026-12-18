@@ -1007,7 +1007,7 @@ onBeforeUnmount(() => {
     <!-- Top Blueprint Overlay Controls -->
     <div class="inf-top" @pointerenter="hudHovered = true" @pointerleave="hudHovered = false">
       <div class="inf-top__left">
-        <span class="telemetry-tag">INFINITE SPHERE // {{ nodes.length }} 节点 · {{ edges.length }} 条关联</span>
+        <span class="telemetry-tag">知识球面 · {{ nodes.length }} 节点 · {{ edges.length }} 条关联</span>
         <span class="inf-tip">按住拖拽 360° 漫游 · 单击卡片聚焦 / 再点打开</span>
       </div>
 

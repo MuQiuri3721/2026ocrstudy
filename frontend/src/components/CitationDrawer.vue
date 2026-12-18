@@ -51,13 +51,13 @@ watch(
     <div class="drawer-shell" v-loading="loading">
       <div class="drawer-head">
         <div class="drawer-head__meta">
-          <span class="chunk-code-tag">{{ chunkCode }}</span>
+          <span class="chunk-code-tag">课标依据</span>
           <span v-if="detail" class="pill-badge" :class="typeMeta[detail.chunkType]?.cls || 'pill-badge--indigo'">
             {{ typeMeta[detail.chunkType]?.label || detail.chunkType }}
           </span>
         </div>
         <h3 class="editorial-title drawer-head__title">{{ detail?.kpName || '知识卡片溯源' }}</h3>
-        <p v-if="detail" class="drawer-head__chapter">{{ detail.chapter }} · 知识点编码 {{ detail.kpCode }}</p>
+        <p v-if="detail" class="drawer-head__chapter">{{ detail.chapter }}</p>
       </div>
 
       <div v-if="detail" class="drawer-body">
@@ -67,7 +67,7 @@ watch(
             <div class="verify-strip__title">引用双校验通过（ID 闭合 + 语义支撑校验）</div>
             <div class="verify-strip__sub num-tabular">
               本次召回集合精确命中
-              <template v-if="supportSim"> · bge-small-zh 语义余弦相似度 <strong>{{ supportSim.toFixed(3) }}</strong></template>
+              <template v-if="supportSim"> · 语义支撑匹配度 <strong>{{ supportSim.toFixed(3) }}</strong></template>
             </div>
           </div>
         </div>
@@ -101,7 +101,7 @@ watch(
 
         <div class="drawer-foot-note">
           <CheckCircle2 :size="14" />
-          <span>所有归因结论均受 FAISS 离线知识库强约束，杜绝大模型编造教材定理。</span>
+          <span>所有归因结论均受权威教材与课标知识库强约束，杜绝无据编造。</span>
         </div>
       </div>
     </div>

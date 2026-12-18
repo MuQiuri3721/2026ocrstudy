@@ -308,12 +308,12 @@ onBeforeUnmount(() => {
           Q{{ selectedQuestionObj.qid }}
         </span>
         <span class="spec-meta">
-          P0{{ page.pageNo }} · BBOX [{{ selectedBoxCoords.x }}, {{ selectedBoxCoords.y }}, {{ selectedBoxCoords.w }}×{{ selectedBoxCoords.h }}]
+          第 {{ page.pageNo }} 页 · 区域 [{{ selectedBoxCoords.x }}, {{ selectedBoxCoords.y }}, {{ selectedBoxCoords.w }}×{{ selectedBoxCoords.h }}]
         </span>
         <span class="spec-conf">OCR {{ (selectedQuestionObj.ocrConfidence * 100).toFixed(0) }}%</span>
       </template>
       <template v-else>
-        <span class="telemetry-tag">SPECIMEN // P0{{ page.pageNo }} · 共 {{ pageQuestions.length }} 题 · 点击任意题框联动归因</span>
+        <span class="telemetry-tag">第 {{ page.pageNo }} 页 · 共 {{ pageQuestions.length }} 题 · 点击任意题框联动归因</span>
       </template>
       <button v-if="zoom !== 1" type="button" class="spec-reset" @click="zoom = 1">
         重置 100%

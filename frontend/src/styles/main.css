@@ -178,7 +178,10 @@ body {
 
 /* 页面主容器：紧凑高信息密度 */
 .page-container {
+  width: 100%;
   max-width: 1480px;
+  min-width: 0;
+  box-sizing: border-box;
   margin: 0 auto;
   padding: 18px 22px 36px;
   animation: pageFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -258,10 +261,9 @@ body {
 
 .page-header__eyebrow {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 500;
   letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--accent-indigo);
   margin-bottom: 2px;
 }
@@ -444,10 +446,9 @@ body {
 
 .telemetry-tag {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 500;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  letter-spacing: 0.06em;
   color: var(--accent-indigo);
 }
 
@@ -458,7 +459,7 @@ body {
   padding: 2px 8px;
   border-radius: 3px;
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 0.05em;
   color: #FDA4AF;

@@ -130,7 +130,7 @@ watch(
       <header class="quiz-head">
         <div>
           <div class="quiz-eyebrow">
-            <Target :size="13" />ADAPTIVE MICRO-QUIZ · 高杠杆薄弱点 AI 靶向特训
+            <Target :size="13" />高杠杆薄弱点 AI 靶向特训
           </div>
           <h2 class="quiz-title">个性化自适应微测验</h2>
           <p class="quiz-sub">
@@ -142,7 +142,7 @@ watch(
 
       <template v-if="quiz && quiz.items.length">
         <div class="quiz-meta-bar num-tabular">
-          <span>卷号 {{ quiz.quizId }}</span>
+          <span>AI 靶向微测</span>
           <span><Clock3 :size="12" />预计 {{ quiz.estimatedMinutes }} 分钟</span>
           <span>进度 {{ gradedCount }} / {{ quiz.totalCount }} 题</span>
           <span v-if="gradedCount > 0" class="avg-score"><Trophy :size="12" />均分 {{ avgScore }}</span>
@@ -168,7 +168,7 @@ watch(
 
         <div v-if="currentItem" class="quiz-body">
           <div class="item-tags">
-            <span class="kp-badge">{{ currentItem.kpName }}（{{ currentItem.kpCode }}）</span>
+            <span class="kp-badge">{{ currentItem.kpName }}</span>
             <span class="lev-badge"><Sparkles :size="11" />{{ currentItem.leverageReason }}</span>
             <span class="diff-badge num-tabular">难度 {{ currentItem.difficulty.toFixed(2) }}</span>
           </div>

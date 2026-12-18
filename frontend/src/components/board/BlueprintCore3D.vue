@@ -505,12 +505,12 @@ onBeforeUnmount(() => {
     <canvas ref="canvasRef" class="core3d__canvas" />
 
     <div class="core3d__hud-top num-tabular" aria-hidden="true">
-      <span>CORE·3D</span>
+      <span>三维掌握度</span>
       <span>θ {{ angleHud.theta }}° · φ {{ angleHud.phi }}°</span>
     </div>
 
     <div class="core3d__hud-bottom" aria-hidden="true">
-      <span>DRAG 360° · 点击红点溯源先修链</span>
+      <span>拖动旋转 · 点击红点溯源先修链</span>
     </div>
 
     <div v-if="!nodes.length" class="core3d__empty">

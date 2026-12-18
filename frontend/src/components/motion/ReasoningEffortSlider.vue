@@ -152,4 +152,17 @@ onBeforeUnmount(() => {
   color: #f0f8ff;
   font-weight: 600;
 }
+
+@media (max-width: 640px) {
+  .effort-slider {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .effort-btn {
+    padding: 5px 6px;
+    font-size: 11.5px;
+    gap: 4px;
+  }
+}
 </style>

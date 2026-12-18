@@ -10,7 +10,6 @@ import {
   FileUp,
   Layers,
   LogOut,
-  Menu,
   MessageSquare,
   Network,
   PanelLeftClose,
@@ -32,6 +31,8 @@ import { useSubjectStore } from '@/stores/subject'
 const EvalAuditDrawer = defineAsyncComponent(() => import('@/components/EvalAuditDrawer.vue'))
 const SubjectCatalogDrawer = defineAsyncComponent(() => import('@/components/SubjectCatalogDrawer.vue'))
 const CommandPalette = defineAsyncComponent(() => import('@/components/CommandPalette.vue'))
+const MobileTabBar = defineAsyncComponent(() => import('@/components/mobile/MobileTabBar.vue'))
+const MobileMoreSheet = defineAsyncComponent(() => import('@/components/mobile/MobileMoreSheet.vue'))
 
 const route = useRoute()
 const router = useRouter()
@@ -40,9 +41,10 @@ const subjectStore = useSubjectStore()
 const auditOpen = ref(false)
 const catalogOpen = ref(false)
 const cmdOpen = ref(false)
+const moreSheetOpen = ref(false)
 const collapsed = ref(false)
-/* 多端适配：手机端侧栏改为抽屉（collapsed 不生效），平板端自动收成图标条 */
-const { isMobile, isTablet } = useViewport()
+/* 多端适配：全型号手机 + 横屏手机（isMobile）走底部 5 槽 TabBar，平板（641px–1024px）统一收成左侧图标条 */
+const { isMobile, isTablet, isOnline } = useViewport()
 const drawerOpen = ref(false)
 let scrollIdleTimer: number | null = null
 
@@ -97,6 +99,7 @@ watch(
   () => route.path,
   () => {
     drawerOpen.value = false
+    moreSheetOpen.value = false
     scheduleCanvasScrollReset()
   }
 )
@@ -108,7 +111,10 @@ watch(drawerOpen, (open) => {
 
 /* 转屏或拉宽到非手机宽度时收起抽屉，否则会留下一个空的遮罩 */
 watch(isMobile, (mobile) => {
-  if (!mobile) drawerOpen.value = false
+  if (!mobile) {
+    drawerOpen.value = false
+    moreSheetOpen.value = false
+  }
 })
 
 /* 进入平板宽度自动收起侧栏；退回桌面宽度恢复展开 */
@@ -377,33 +383,29 @@ watch(() => auth.demoMode, syncSubjects)
   <div class="app-shell">
     <a class="skip-link" href="#main-content">跳到主要内容</a>
 
-    <!-- 移动端顶栏：抽屉菜单入口 + 当前页标题 + 学科名（桌面端隐藏） -->
+    <!-- 移动端 App 顶栏：品牌印章 + 当前页标题 + 可点击学科胶囊 + 状态点 -->
     <header v-if="isMobile" class="mobile-topbar no-print">
       <button
         type="button"
-        class="mobile-topbar__menu"
-        title="打开导航菜单"
-        aria-label="打开导航菜单"
-        :aria-expanded="drawerOpen"
-        @click="drawerOpen = true"
+        class="mobile-brand-seal"
+        title="返回学情看板"
+        aria-label="返回学情看板"
+        @click="router.push('/dashboard')"
       >
-        <Menu :size="20" />
+        知
       </button>
       <span class="mobile-topbar__title">{{ currentTitle }}</span>
-      <span class="mobile-topbar__subject">{{ subjectStore.activeLabel }}</span>
+      <button type="button" class="mobile-topbar__subject" @click="catalogOpen = true">
+        <span class="mobile-status-dot" :class="{ live: !auth.demoMode }" />
+        <span>{{ subjectStore.activeLabel }}</span>
+      </button>
     </header>
 
-    <!-- 抽屉遮罩：仅手机端且抽屉打开时出现 -->
-    <div
-      v-if="isMobile && drawerOpen"
-      class="sidebar-scrim no-print"
-      @click="drawerOpen = false"
-    />
-
-    <!-- 单一可折叠侧边栏：展开 216px / 收起 58px，开关内置在左侧不遮挡主画布 -->
+    <!-- 桌面端单侧边栏（手机端直接卸载，改由底部 5 槽 TabBar + Vaul 抽屉接管） -->
     <aside
+      v-if="!isMobile"
       class="sidebar no-print"
-      :class="{ collapsed: collapsed && !isMobile, 'is-mobile': isMobile, 'is-open': drawerOpen }"
+      :class="{ collapsed: collapsed }"
     >
       <div class="side-head">
         <button type="button" class="brand-btn" title="知阅启思 · 返回总览" aria-label="知阅启思 · 返回学情看板" @click="router.push('/dashboard')">
@@ -597,6 +599,7 @@ watch(() => auth.demoMode, syncSubjects)
     <!-- 右侧悬浮圆角主画布（滚动瞬间暂歇装饰动画让渡合成帧，停稳后自动恢复全部动效） -->
     <main id="main-content" class="main-canvas" tabindex="-1" @scroll.passive="onCanvasScroll">
       <div
+        v-if="!isMobile"
         class="ambient-stage no-print"
         :style="{ left: collapsed ? '58px' : '216px' }"
         aria-hidden="true"
@@ -607,7 +610,7 @@ watch(() => auth.demoMode, syncSubjects)
       <div class="main-canvas-inner">
         <!-- 渲染后端提示（仅软件渲染时出现，绝对定位不占布局、不推动内容） -->
         <div
-          v-if="softwareRender && !hintDismissed"
+          v-if="!isMobile && softwareRender && !hintDismissed"
           class="render-hint"
           role="status"
         >
@@ -620,6 +623,11 @@ watch(() => auth.demoMode, syncSubjects)
           <button type="button" class="render-hint__close" aria-label="关闭提示" @click="dismissRenderHint">
             知道了
           </button>
+        </div>
+        <!-- 离线状态提示条（PWA/弱网断网时出现） -->
+        <div v-if="!isOnline" class="offline-banner no-print" role="status">
+          <WifiOff :size="13" />
+          <span>当前处于离线状态：已缓存静态工作台，网络恢复后自动恢复同步与解析。</span>
         </div>
         <!-- 新版本提示（仅当服务端构建比当前页面新时出现；绝对定位不占布局） -->
         <UpdateNotice />
@@ -646,10 +654,22 @@ watch(() => auth.demoMode, syncSubjects)
     <EvalAuditDrawer v-if="auditOpen" v-model="auditOpen" />
     <SubjectCatalogDrawer v-if="catalogOpen" v-model="catalogOpen" />
     <CommandPalette
-      v-if="cmdOpen"
+      v-if="cmdOpen && !isMobile"
       v-model="cmdOpen"
       @open-audit="auditOpen = true"
       @open-catalog="catalogOpen = true"
+    />
+    <MobileTabBar v-if="isMobile" @open-more="moreSheetOpen = true" />
+    <MobileMoreSheet
+      v-if="isMobile"
+      v-model:open="moreSheetOpen"
+      :demo-mode="auth.demoMode"
+      :nickname="auth.profile?.nickname || '演示学生'"
+      :active-subject-label="subjectStore.activeLabel"
+      @open-catalog="catalogOpen = true"
+      @open-audit="auditOpen = true"
+      @toggle-mode="toggleMode"
+      @logout="handleLogout"
     />
   </div>
 </template>
@@ -765,9 +785,9 @@ watch(() => auth.demoMode, syncSubjects)
 }
 
 .toggle-btn {
-  width: 26px;
-  height: 26px;
-  border-radius: 6px;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
   border: none;
   background: transparent;
   color: var(--ink-muted);
@@ -815,8 +835,8 @@ watch(() => auth.demoMode, syncSubjects)
 
 .cmd-trigger__kbd {
   font-family: var(--font-mono);
-  font-size: 9.5px;
-  padding: 1px 4px;
+  font-size: 11px;
+  padding: 1px 5px;
   border-radius: 4px;
   background: rgba(75, 163, 227, 0.12);
   color: #7cd4fd;
@@ -854,7 +874,7 @@ watch(() => auth.demoMode, syncSubjects)
 .group-label {
   position: relative;
   z-index: 1;
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 600;
   color: var(--ink-subtle);
   padding: 4px 8px 3px;
@@ -1152,9 +1172,9 @@ watch(() => auth.demoMode, syncSubjects)
 }
 
 .logout-btn {
-  width: 26px;
-  height: 26px;
-  border-radius: 6px;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
   border: none;
   background: transparent;
   color: var(--ink-muted);
@@ -1326,44 +1346,14 @@ watch(() => auth.demoMode, syncSubjects)
   }
 }
 
-@media (max-width: 900px) {
+/* 全型号手机（≤640px）与横屏小手机（≤900x460）：顶部栏 + 底部 5 槽 TabBar */
+@media (max-width: 640px), (max-width: 900px) and (max-height: 460px) {
   .app-shell {
     flex-direction: column;
-    /* 窄屏也保持"整屏高 + 画布内部滚动"，这样页内 100% 高度才成立，底部不会留一截空白 */
     height: 100vh;
     height: 100dvh;
     min-height: 0;
     overflow: hidden;
-  }
-  .sidebar,
-  .sidebar.collapsed {
-    width: 100%;
-    height: auto;
-    padding: 10px 12px;
-    align-items: stretch;
-  }
-  .toggle-btn,
-  .rail-btn--toggle,
-  .cmd-trigger,
-  .group-label {
-    display: none;
-  }
-  .nav-scroll {
-    flex-direction: row;
-    align-items: center;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-    gap: 6px;
-    padding-bottom: 2px;
-  }
-  .nav-scroll::-webkit-scrollbar {
-    display: none;
-  }
-  .nav-item {
-    width: auto;
-    flex-shrink: 0;
-    white-space: nowrap;
   }
   .main-canvas {
     flex: 1;
@@ -1374,39 +1364,16 @@ watch(() => auth.demoMode, syncSubjects)
     border: none;
     overflow-y: auto;
     overflow-x: hidden;
+    scrollbar-gutter: auto;
+    scrollbar-width: none;
+    padding-bottom: calc(82px + var(--safe-bottom));
+  }
+  .main-canvas::-webkit-scrollbar {
+    display: none;
   }
   .ambient-stage {
     display: none;
   }
-}
-
-/* ==========================================================================
-   多端适配补充
-   ========================================================================== */
-
-/* 窄屏（≤900px）沿用顶部横向滚动标签栏，补安全区与触摸目标 */
-@media (max-width: 900px) {
-  .sidebar,
-  .sidebar.collapsed {
-    padding-top: calc(10px + var(--safe-top));
-    padding-bottom: calc(10px + var(--safe-bottom));
-    padding-left: calc(12px + var(--safe-left));
-    padding-right: calc(12px + var(--safe-right));
-  }
-
-  .nav-item {
-    min-height: var(--touch-target);
-    display: inline-flex;
-    align-items: center;
-  }
-
-  .main-canvas {
-    padding-bottom: var(--safe-bottom);
-  }
-}
-
-/* 手机（≤560px）：8 个导航入口在横向标签栏里放不下，侧栏改抽屉 */
-@media (max-width: 560px) {
   .mobile-topbar {
     display: flex;
     align-items: center;
@@ -1417,94 +1384,69 @@ watch(() => auth.demoMode, syncSubjects)
     background: var(--bg-sidebar);
     border-bottom: 1px solid rgba(46, 67, 92, 0.85);
   }
-
-  .mobile-topbar__menu {
+  .mobile-brand-seal {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: none;
+    background: linear-gradient(135deg, #2f94ea 0%, #1d64b8 100%);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 14px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: var(--touch-target);
-    height: var(--touch-target);
     flex-shrink: 0;
-    border: 1px solid rgba(46, 67, 92, 0.9);
-    border-radius: 10px;
-    background: rgba(47, 148, 234, 0.12);
-    color: var(--ink-primary);
     cursor: pointer;
   }
-
   .mobile-topbar__title {
     flex: 1;
     min-width: 0;
-    font-size: 14px;
+    font-size: 14.5px;
     font-weight: 600;
     color: var(--ink-primary);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-
   .mobile-topbar__subject {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     flex-shrink: 0;
-    font-size: 11px;
-    color: var(--ink-subtle);
-    font-family: var(--font-mono);
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    background: rgba(15, 25, 38, 0.85);
+    font-size: 11.5px;
+    color: #cbd5e1;
+    font-family: var(--font-sans);
+    cursor: pointer;
   }
+  .mobile-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #94a3b8;
+  }
+  .mobile-status-dot.live {
+    background: #2dd4bf;
+    box-shadow: 0 0 6px rgba(45, 212, 191, 0.7);
+  }
+}
 
-  .sidebar-scrim {
-    position: fixed;
-    inset: 0;
-    z-index: 1100;
-    background: rgba(6, 11, 18, 0.58);
-    backdrop-filter: blur(2px);
-  }
-
-  /* 抽屉形态的侧栏：脱离文档流覆盖在画布之上 */
-  .sidebar.is-mobile,
-  .sidebar.is-mobile.collapsed {
-    position: fixed;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    width: min(84vw, 300px);
-    height: 100dvh;
-    z-index: 1200;
-    flex-direction: column;
-    align-items: stretch;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    padding: calc(14px + var(--safe-top)) 12px calc(14px + var(--safe-bottom));
-    box-shadow: 0 0 48px rgba(0, 0, 0, 0.55);
-    transform: translateX(-100%);
-    transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .sidebar.is-mobile.is-open {
-    transform: translateX(0);
-  }
-
-  /* 抽屉里导航恢复纵向排列 */
-  .sidebar.is-mobile .nav-scroll {
-    flex-direction: column;
-    align-items: stretch;
-    overflow-x: visible;
-    overflow-y: auto;
-    gap: 4px;
-  }
-
-  .sidebar.is-mobile .nav-item {
-    width: 100%;
-  }
-
-  .sidebar.is-mobile .group-label {
-    display: block;
-  }
-
-  /* 抽屉模式下顶栏遮住画布顶部，主画布不再自带留白 */
-  .main-canvas {
-    margin: 0;
-    border-radius: 0;
-    border: none;
-  }
+.offline-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 7px 14px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background: rgba(245, 183, 49, 0.14);
+  border: 1px solid rgba(245, 183, 49, 0.35);
+  color: #fde68a;
+  font-size: 12px;
 }
 
 /* 渲染后端提示条：仅软件渲染时出现；绝对定位，不占布局、不推动既有内容 */

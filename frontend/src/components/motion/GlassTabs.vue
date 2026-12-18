@@ -42,20 +42,43 @@ function updateLens(animate = true) {
   }
 }
 
+let rafId: number | null = null
+let settleTimer: number | null = null
+
+function scheduleLensMeasure(animate = false) {
+  if (rafId !== null) cancelAnimationFrame(rafId)
+  rafId = requestAnimationFrame(() => {
+    rafId = null
+    updateLens(animate)
+  })
+}
+
 watch(
-  () => [props.modelValue, props.options.length],
+  () => [props.modelValue, props.options.map((o) => `${o.value}:${o.label}:${o.badge ?? ''}`).join('|')],
   async () => {
     await nextTick()
     updateLens(true)
+    scheduleLensMeasure(false)
   }
 )
 
 onMounted(async () => {
   await nextTick()
   updateLens(false)
+  scheduleLensMeasure(false)
+  settleTimer = window.setTimeout(() => {
+    settleTimer = null
+    updateLens(false)
+  }, 380)
+  if (typeof document !== 'undefined' && document.fonts?.ready) {
+    void document.fonts.ready.then(() => updateLens(false))
+  }
   if (trackRef.value && typeof ResizeObserver !== 'undefined') {
     ro = new ResizeObserver(() => updateLens(false))
     ro.observe(trackRef.value)
+    for (const btn of btnRefs.value) {
+      if (btn) ro.observe(btn)
+    }
   }
 })
 
@@ -71,6 +94,8 @@ function onKeydown(e: KeyboardEvent) {
 
 onBeforeUnmount(() => {
   if (moveTimer) window.clearTimeout(moveTimer)
+  if (settleTimer) window.clearTimeout(settleTimer)
+  if (rafId !== null) cancelAnimationFrame(rafId)
   ro?.disconnect()
 })
 </script>

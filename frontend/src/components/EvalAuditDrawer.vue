@@ -35,7 +35,7 @@ const securityRows = [
   { item: '多租户水平越权隔离（IDOR）', method: 'MyBatis-Plus 16 表 user_id 全局隔离拦截器', result: '跨用户读写全部返回 HTTP 404' },
   { item: '伪装文件与 50 页 PDF 上限防御', method: 'Magic-Byte + ImageIO EXIF 剥离 + PDFBox 校验', result: '伪装 .exe 与 51 页 PDF 100% 拦截' },
   { item: '并发注册竞态与任务幂等锁', method: '10 线程同账号压测 + 64 分段锁', result: '仅 1 成功其余 400 · 无脏数据/零 500' },
-  { item: 'FSRS 长周期数值与校对重算闭环', method: 'stability∈[0.5,36500] 封顶 + 同源重算快照', result: '连评 20 次无 NaN/溢出 · 校对即时更新趋势' },
+  { item: 'FSRS 长周期数值与校对重算闭环', method: 'stability∈[0.5,36500] 封顶 + 同源重算快照', result: '连评 20 次无异常值/溢出 · 校对即时更新趋势' },
   { item: '开源合规与代码卫生零违规', method: 'MariaDB LGPL-2.1 + pypdfium2 + 296 文件扫描', result: '零 GPL/AGPL · TODO=0 · 硬编码密钥=0' }
 ]
 </script>
@@ -111,27 +111,29 @@ const securityRows = [
           <Gauge :size="15" />
           <span>三、视觉回归、多页 PDF 与跨语言闭环实测</span>
         </div>
-        <table class="audit-table">
-          <thead>
-            <tr>
-              <th>评测维度</th>
-              <th>目标</th>
-              <th>实测结果</th>
-              <th>实跑细节</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="r in evalRows" :key="r.metric">
-              <td class="col-strong">{{ r.metric }}</td>
-              <td class="num-tabular col-muted">{{ r.target }}</td>
-              <td class="num-tabular col-pass">
-                <CheckCircle2 :size="13" />
-                <span>{{ r.actual }}</span>
-              </td>
-              <td class="col-muted">{{ r.note }}</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="scroll-x">
+          <table class="audit-table">
+            <thead>
+              <tr>
+                <th>评测维度</th>
+                <th>目标</th>
+                <th>实测结果</th>
+                <th>实跑细节</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="r in evalRows" :key="r.metric">
+                <td class="col-strong">{{ r.metric }}</td>
+                <td class="num-tabular col-muted">{{ r.target }}</td>
+                <td class="num-tabular col-pass">
+                  <CheckCircle2 :size="13" />
+                  <span>{{ r.actual }}</span>
+                </td>
+                <td class="col-muted">{{ r.note }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <!-- 四、安全隔离与鲁棒性验证 -->
@@ -420,5 +422,37 @@ const securityRows = [
   border-radius: 3px;
   background: var(--bg-surface-inset);
   color: var(--ink-secondary);
+}
+
+@media (max-width: 640px) {
+  .audit-drawer {
+    padding: 16px 14px 24px;
+  }
+  .audit-header {
+    padding-bottom: 12px;
+    gap: 10px;
+  }
+  .audit-title {
+    font-size: 17px;
+  }
+  .audit-sub {
+    display: none;
+  }
+  .audit-section {
+    margin-top: 16px;
+  }
+  .metric-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .metric-box {
+    padding: 10px 12px;
+  }
+  .metric-box__value {
+    font-size: 18px;
+  }
+  .ablation-card {
+    padding: 12px;
+  }
 }
 </style>

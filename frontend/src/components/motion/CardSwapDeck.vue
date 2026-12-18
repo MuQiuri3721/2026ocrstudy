@@ -47,6 +47,10 @@ const emit = defineEmits<{
 .swap-deck {
   position: relative;
   padding-top: 28px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .deck-bar {
@@ -117,13 +121,16 @@ const emit = defineEmits<{
   position: absolute;
   right: 14px;
   bottom: 6px;
-  font-size: 10.5px;
+  font-size: 11.5px;
   color: #6b88a5;
 }
 
 .deck-front {
   position: relative;
   z-index: 3;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .card-swap-enter-active {

@@ -289,9 +289,19 @@ export function adaptLiveAnalysis(raw: AnyRec, taskId: number): TaskAnalysisBund
     }
   })
 
+  const taskStatus = String(raw.status || '')
+  const defaultSummary =
+    taskStatus === 'FAILED'
+      ? ''
+      : taskStatus === 'PARTIAL'
+        ? '部分题目已完成解析，请检查识别结果或重试。'
+        : ['CREATED', 'QUEUED', 'PARSING', 'RETRIEVING', 'GENERATING'].includes(taskStatus)
+          ? '正在解析试卷并生成双校验归因…'
+          : '已完成整卷结构化解析与双校验归因分析。'
+
   return {
     taskId,
-    summary: String(raw.summary || '已完成整卷结构化解析与双校验归因分析。'),
+    summary: String(raw.summary || defaultSummary),
     weakPoints: weakRaw.map((w) => ({
       kpCode: String(w.kpCode ?? w.code ?? 'KP'),
       kpName: String(w.kpName ?? w.name ?? w.kpCode ?? '核心知识点'),

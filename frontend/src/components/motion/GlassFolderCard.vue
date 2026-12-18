@@ -3,6 +3,7 @@ import { FolderOpen } from 'lucide-vue-next'
 
 export interface FolderCardItem {
   folder: string
+  label?: string
   count: number
   previews: string[]
   accent: string
@@ -33,7 +34,7 @@ const emit = defineEmits<{
         class="gf-sheet"
         :class="`gf-sheet--${idx}`"
       >
-        <span class="gf-sheet-line">{{ title }}</span>
+        <span v-if="idx === Math.min(2, item.previews.length - 1)" class="gf-sheet-line">{{ title }}</span>
       </div>
     </div>
 
@@ -42,7 +43,7 @@ const emit = defineEmits<{
         <span class="gf-icon"><FolderOpen :size="14" /></span>
         <span class="gf-count num-tabular">{{ item.count }} 篇</span>
       </div>
-      <div class="gf-name">{{ item.folder }}</div>
+      <div class="gf-name">{{ item.label || item.folder }}</div>
     </div>
   </button>
 </template>
@@ -130,7 +131,7 @@ const emit = defineEmits<{
 
 .gf-sheet-line {
   display: block;
-  font-size: 10.5px;
+  font-size: 11.5px;
   color: #b7d0e8;
   white-space: nowrap;
   overflow: hidden;

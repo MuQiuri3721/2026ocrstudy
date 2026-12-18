@@ -41,6 +41,11 @@ const blocks = computed(() => parseMarkdown(props.markdown || '').blocks.filter(
         <p v-for="(line, i) in b.lines" :key="i" class="np-p"><MarkdownInline :segs="line" /></p>
       </div>
 
+      <div v-else-if="b.type === 'code' && b.lang?.toLowerCase() === 'dataview'" class="np-callout">
+        <div class="np-callout__title">Obsidian 动态汇总视图</div>
+        <p class="np-p">导出至 Obsidian 并启用 Dataview 插件后，此处将自动生成学科错题与批改透视表。</p>
+      </div>
+
       <pre v-else-if="b.type === 'code'" class="np-code"><code>{{ b.text }}</code></pre>
 
       <div v-else-if="b.type === 'math'" class="np-math" v-html="renderLatex(b.text, true)" />

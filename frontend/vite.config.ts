@@ -1,6 +1,7 @@
 import { defineConfig, type Plugin } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import tailwindcss from '@tailwindcss/vite'
+import { VitePWA } from 'vite-plugin-pwa'
 import { fileURLToPath, URL } from 'node:url'
 
 // 构建指纹：每次 build 生成唯一 id。
@@ -35,7 +36,42 @@ function buildStampPlugin(): Plugin {
 // 与新版本提示条来解决。
 
 export default defineConfig({
-  plugins: [vue(), tailwindcss(), buildStampPlugin()],
+  plugins: [
+    vue(),
+    tailwindcss(),
+    buildStampPlugin(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      includeAssets: ['pwa-icon.svg'],
+      manifest: {
+        name: '知阅启思',
+        short_name: '知阅启思',
+        description: '多模态课程文档智能研学助手',
+        theme_color: '#121d2b',
+        background_color: '#0e1726',
+        display: 'standalone',
+        start_url: '/',
+        icons: [
+          {
+            src: '/pwa-icon.svg',
+            sizes: 'any',
+            type: 'image/svg+xml',
+            purpose: 'any maskable'
+          }
+        ]
+      },
+      workbox: {
+        navigateFallback: '/index.html',
+        maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
+        runtimeCaching: [
+          {
+            urlPattern: /^\/api\/.*/i,
+            handler: 'NetworkOnly'
+          }
+        ]
+      }
+    })
+  ],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url))

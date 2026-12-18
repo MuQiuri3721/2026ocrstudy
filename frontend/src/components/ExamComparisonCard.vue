@@ -4,19 +4,40 @@ import { api } from '@/api/client'
 import type { ExamComparisonResponse } from '@/types/domain'
 import { useSubjectStore } from '@/stores/subject'
 
+const props = defineProps<{
+  keyword?: string
+}>()
+
 const subjectStore = useSubjectStore()
 const loading = ref(true)
 const data = ref<ExamComparisonResponse | null>(null)
 const error = ref('')
 
 const hasData = computed(() => (data.value?.examCount ?? 0) > 0)
-const exams = computed(() => data.value?.exams ?? [])
+const exams = computed(() => {
+  const list = data.value?.exams ?? []
+  const q = (props.keyword || '').trim().toLowerCase()
+  if (!q) return list
+  return list.filter(
+    (e) =>
+      e.title.toLowerCase().includes(q) ||
+      e.taskNo.toLowerCase().includes(q) ||
+      e.subjectName.toLowerCase().includes(q) ||
+      e.subject.toLowerCase().includes(q)
+  )
+})
 
 function pct(v: number | undefined | null): string {
   if (v === undefined || v === null || Number.isNaN(v)) return '—'
   // 后端 accuracyRate 为 0–100，掌握度为 0–1，这里统一归一化
   const ratio = v > 1 ? v / 100 : v
   return `${Math.round(ratio * 100)}%`
+}
+
+function formatAccuracy(exam: ExamComparisonResponse['exams'][number]): string {
+  if (!exam.questionCount || exam.questionCount <= 0) return '—'
+  if (exam.gradedCount === 0) return '未批改'
+  return pct(exam.accuracyRate)
 }
 
 function delta(v: number | undefined | null): string {
@@ -96,7 +117,7 @@ watch(() => subjectStore.activeSubject, load)
               <td class="exam-title">{{ exam.title }}</td>
               <td>{{ exam.createdAt?.slice(0, 10) }}</td>
               <td>{{ exam.questionCount }} 题</td>
-              <td>{{ pct(exam.accuracyRate) }}</td>
+              <td>{{ formatAccuracy(exam) }}</td>
               <td>
                 <div class="mini-bar-cell">
                   <div class="bar-track" style="max-width: 90px">
@@ -138,14 +159,15 @@ watch(() => subjectStore.activeSubject, load)
 </template>
 
 <style scoped>
-.compare-body { display: flex; flex-direction: column; gap: 14px; }
+.exam-compare { width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; overflow: hidden; }
+.compare-body { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .compare-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .sum-item { background: var(--el-fill-color-lighter); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
 .sum-label { font-size: 12px; color: var(--el-text-color-secondary); }
 .sum-value { font-size: 20px; }
 .sum-value.up, .up { color: var(--jade); }
 .sum-value.down, .down { color: var(--vermilion); }
-.table-wrap { overflow-x: auto; }
+.table-wrap { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .compare-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .compare-table th, .compare-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--el-border-color-lighter); }
 .compare-table th { font-weight: 600; color: var(--el-text-color-secondary); font-size: 12px; }

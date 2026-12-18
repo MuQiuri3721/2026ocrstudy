@@ -135,8 +135,13 @@ export function buildDemoExamComparison(
 
   for (const t of scoped) {
     const qs = questionsMap[t.id] || []
+    const qCount = qs.length || t.questionCount || 0
+    const gradedCount = qs.filter((q) => q.markType !== 'none').length
     const wrongCount = qs.filter((q) => q.markType === 'wrong' || q.markType === 'half').length
-    const accuracyRate = qs.length ? Number((((qs.length - wrongCount) / qs.length) * 100).toFixed(1)) : 70
+    const accuracyRate =
+      qCount > 0 && gradedCount > 0
+        ? Number((((qCount - wrongCount) / qCount) * 100).toFixed(1))
+        : 0
     const avgMastery = Number((t.avgMastery ?? 0.65).toFixed(3))
     const delta = prevMastery == null ? 0 : Number((avgMastery - prevMastery).toFixed(3))
     prevMastery = avgMastery
@@ -168,8 +173,10 @@ export function buildDemoExamComparison(
       subject: t.subject,
       subjectName: SUBJECT_NAMES[t.subject] || t.subject,
       createdAt: t.createdAt,
-      questionCount: qs.length,
+      questionCount: qCount,
       wrongCount,
+      gradedCount,
+      ungradedCount: Math.max(0, qCount - gradedCount),
       accuracyRate,
       avgMastery,
       masteryDeltaFromPrev: delta,

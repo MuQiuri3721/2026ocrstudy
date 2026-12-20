@@ -24,7 +24,6 @@ import type { ReviewItem } from '@/types/domain'
 import { useSubjectStore } from '@/stores/subject'
 import MathText from '@/components/MathText.vue'
 import CitationDrawer from '@/components/CitationDrawer.vue'
-import InteractiveGradientCard from '@/components/motion/InteractiveGradientCard.vue'
 import CardSwapDeck from '@/components/motion/CardSwapDeck.vue'
 import TactilePushButton from '@/components/motion/TactilePushButton.vue'
 import TransferGlowOverlay from '@/components/motion/TransferGlowOverlay.vue'
@@ -237,7 +236,8 @@ useSwipe(reviewCardEl, {
 </script>
 
 <template>
-  <div class="page-container is-fill" v-loading="loading">
+  <div class="page-container is-fill review-page" v-loading="loading">
+    <div class="rv-atmo" aria-hidden="true" />
     <LoadErrorState
       v-if="!loading && loadError"
       style="margin-bottom: 14px"
@@ -245,11 +245,11 @@ useSwipe(reviewCardEl, {
       title="今日复习队列没能加载出来"
       @retry="loadQueue()"
     />
-    <header v-if="!isMobile" class="page-header">
+    <header v-if="!isMobile" class="page-header rv-masthead">
       <div>
-        <div class="page-header__eyebrow">错题记忆闭环 · 靶向特训中心</div>
-        <h1 class="page-header__title">FSRS 复习与靶向特训中心</h1>
-        <p class="page-header__subtitle">
+        <div class="page-header__eyebrow rv-eyebrow">错题记忆闭环 · 靶向特训舞台</div>
+        <h1 class="page-header__title rv-title">FSRS 复习与靶向特训中心</h1>
+        <p class="page-header__subtitle rv-subtitle">
           集错题闪卡牌堆、实时记忆衰减曲线、同考点自适应微测验与 A4 错题组卷于一体，打通从「改错」到「长期记住」的完整闭环。
         </p>
       </div>
@@ -264,14 +264,19 @@ useSwipe(reviewCardEl, {
         </div>
         <div class="head-telemetry">
           <div class="progress-badge num-tabular">
-            <span>今日进度 {{ completedCount }} / {{ totalToday }}</span>
-            <el-progress :percentage="progressPct" :show-text="false" style="width: 110px" />
+            <span class="rv-progress-num">{{ completedCount }}</span>
+            <span class="rv-progress-sep">/</span>
+            <span class="rv-progress-total">{{ totalToday }}</span>
+            <span class="rv-progress-label">今日完成 · {{ progressPct }}%</span>
           </div>
           <div class="kbd-hint">
             <kbd>空格</kbd>翻面 · <kbd>1</kbd>–<kbd>4</kbd>评分
             <span v-if="streak >= 2" class="streak-pill num-tabular">连击 {{ streak }}</span>
           </div>
         </div>
+      </div>
+      <div class="rv-progress-rail" aria-hidden="true">
+        <span class="rv-progress-fill" :style="{ width: `${progressPct}%` }" />
       </div>
     </header>
 
@@ -303,8 +308,7 @@ useSwipe(reviewCardEl, {
           :swapping="swappingCard"
           @skip="skipCardToBottom"
         >
-          <InteractiveGradientCard>
-            <article ref="reviewCardEl" class="flashcard">
+          <article ref="reviewCardEl" class="flashcard rv-stage-card">
               <div class="card-meta">
                 <div class="meta-left">
                   <span v-if="currentItem.subjectName" class="pill-badge pill-badge--jade">{{ currentItem.subjectName }}</span>
@@ -374,13 +378,12 @@ useSwipe(reviewCardEl, {
                   </div>
                 </div>
               </div>
-            </article>
-          </InteractiveGradientCard>
+          </article>
         </CardSwapDeck>
 
-        <!-- 左栏底部等高双卡：FSRS 交互记忆曲线 + 联动靶向强化 -->
+        <!-- 左栏底部开放式桌面仪器：FSRS 交互记忆曲线 + 联动靶向强化 -->
         <div class="main-sub-grid">
-          <InteractiveGradientCard class="sub-card-shell">
+          <div class="sub-card-shell sub-card-shell--curve">
             <section class="rail-card rail-card--stretch">
               <div class="rail-head">
                 <h2 class="rail-title"><Activity :size="14" class="ico-teal" />FSRS 14日记忆保留预测</h2>
@@ -415,9 +418,9 @@ useSwipe(reviewCardEl, {
                 </div>
               </div>
             </section>
-          </InteractiveGradientCard>
+          </div>
 
-          <InteractiveGradientCard class="sub-card-shell">
+          <div class="sub-card-shell sub-card-shell--actions">
             <section class="rail-card rail-card--stretch rail-card--actions">
               <div class="rail-head">
                 <h2 class="rail-title"><Sparkles :size="14" class="ico-blue" />联动靶向强化</h2>
@@ -448,7 +451,7 @@ useSwipe(reviewCardEl, {
                 </button>
               </div>
             </section>
-          </InteractiveGradientCard>
+          </div>
         </div>
       </section>
 
@@ -488,7 +491,7 @@ useSwipe(reviewCardEl, {
     </div>
 
     <!-- 全部复习完成空态 -->
-    <div v-else class="paper-card done-state">
+    <div v-else class="done-state rv-done-stage">
       <CheckCircle2 :size="44" class="done-icon" />
       <h2 class="editorial-title">今日待复习错题已全部巩固完毕</h2>
       <p>所有错题均已按 FSRS 记忆曲线排入下一周期。你可以发起一轮靶向变式微测，或导出 A4 错题卷巩固。</p>
@@ -513,6 +516,87 @@ useSwipe(reviewCardEl, {
 </template>
 
 <style scoped>
+/* ── 桌面聚光灯氛围层：顶灯锥形蒙版 + 胶片微粒 ── */
+.review-page {
+  position: relative;
+  isolation: isolate;
+}
+
+.review-page > :not(.rv-atmo) {
+  position: relative;
+  z-index: 1;
+}
+
+.rv-atmo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.rv-atmo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(64% 48% at 38% 0%, rgba(56, 189, 248, 0.14) 0%, rgba(45, 212, 191, 0.05) 38%, transparent 74%),
+    radial-gradient(45% 42% at 86% 8%, rgba(251, 191, 36, 0.06) 0%, transparent 66%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 50%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 50%, transparent 100%);
+}
+
+.rv-atmo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: 0.04;
+}
+
+.rv-masthead {
+  position: relative;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 6px 0 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.rv-eyebrow {
+  letter-spacing: 0.12em;
+  color: rgba(125, 211, 252, 0.85);
+}
+
+.rv-title {
+  letter-spacing: -0.02em;
+}
+
+.rv-subtitle {
+  max-width: 820px;
+}
+
+.rv-progress-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background: rgba(148, 163, 184, 0.12);
+  overflow: hidden;
+}
+
+.rv-progress-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8 0%, #2dd4bf 100%);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.55);
+  transition: width 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .head-right {
   display: flex;
   flex-direction: column;
@@ -536,21 +620,43 @@ useSwipe(reviewCardEl, {
 .head-telemetry {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   flex-wrap: wrap;
 }
 
 .progress-badge {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 12.5px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--ink-muted);
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.rv-progress-num {
+  font-size: 20px;
+  font-weight: 700;
+  color: #e2e8f0;
+  line-height: 1;
+}
+
+.rv-progress-sep {
+  color: rgba(148, 163, 184, 0.45);
+  font-size: 13px;
+}
+
+.rv-progress-total {
+  font-size: 13px;
   font-weight: 600;
   color: var(--ink-secondary);
-  background: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
-  padding: 6px 12px;
-  border-radius: 9px;
+}
+
+.rv-progress-label {
+  margin-left: 6px;
+  font-size: 11.5px;
+  color: var(--ink-subtle);
 }
 
 .kbd-hint {
@@ -656,13 +762,33 @@ useSwipe(reviewCardEl, {
   box-sizing: border-box;
 }
 
+.rv-stage-card {
+  position: relative;
+  background:
+    radial-gradient(90% 55% at 50% 0%, rgba(56, 189, 248, 0.085) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(16, 26, 42, 0.94) 0%, rgba(10, 17, 29, 0.96) 100%);
+  border: none;
+  border-top: 1px solid rgba(226, 232, 240, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(226, 232, 240, 0.12),
+    0 24px 60px rgba(2, 8, 23, 0.48);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+}
+
 .main-sub-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.95fr);
-  gap: 14px;
+  gap: 24px;
   align-items: stretch;
   min-width: 0;
   max-width: 100%;
+  padding-top: 20px;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.sub-card-shell--actions {
+  border-left: 1px solid rgba(148, 163, 184, 0.12);
+  padding-left: 22px;
 }
 
 .curve-body {
@@ -678,7 +804,7 @@ useSwipe(reviewCardEl, {
 }
 
 .flashcard {
-  padding: 24px 26px 26px;
+  padding: 26px 28px 28px;
 }
 
 .card-meta {
@@ -708,11 +834,12 @@ useSwipe(reviewCardEl, {
 }
 
 .card-stem {
-  margin-top: 14px;
-  padding: 20px 22px;
-  border-radius: var(--radius-md);
-  background: var(--bg-surface-muted);
-  border: 1px solid var(--border-hairline);
+  margin-top: 16px;
+  padding: 20px 22px 20px 20px;
+  border-radius: 0;
+  background: rgba(7, 13, 23, 0.62);
+  border: none;
+  border-left: 2px solid rgba(56, 189, 248, 0.58);
   font-size: 15.5px;
   min-width: 0;
   max-width: 100%;
@@ -772,18 +899,22 @@ useSwipe(reviewCardEl, {
 
 .mistake-box {
   padding: 13px 16px;
-  border-radius: var(--radius-md);
-  background: var(--vermilion-soft);
-  border: 1px solid var(--vermilion-border);
+  border-radius: 0;
+  background: linear-gradient(90deg, rgba(244, 63, 94, 0.12) 0%, rgba(244, 63, 94, 0.03) 100%);
+  border: none;
+  border-left: 2px solid var(--vermilion);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
   font-size: 13.5px;
   margin-bottom: 12px;
 }
 
 .correct-box {
   padding: 15px 16px;
-  border-radius: var(--radius-md);
-  background: var(--jade-soft);
-  border: 1px solid var(--jade-border);
+  border-radius: 0;
+  background: linear-gradient(90deg, rgba(45, 212, 191, 0.1) 0%, rgba(45, 212, 191, 0.025) 100%);
+  border: none;
+  border-left: 2px solid var(--jade);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
   font-size: 14px;
 }
 
@@ -848,11 +979,13 @@ useSwipe(reviewCardEl, {
   color: var(--ink-muted);
 }
 
-/* 右侧 4 列通高队列侧栏 */
+/* 右侧 4 列开放式细线队列栏 */
 .review-rail {
   display: flex;
   flex-direction: column;
-  padding-top: 28px;
+  padding-top: 4px;
+  padding-left: 18px;
+  border-left: 1px solid rgba(148, 163, 184, 0.12);
   min-width: 0;
   max-width: 100%;
 }
@@ -860,21 +993,25 @@ useSwipe(reviewCardEl, {
 .queue-card {
   flex: 1;
   justify-content: flex-start;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 4px 0 0;
 }
 
 .queue-list {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 2px;
   flex: 1;
   overflow-y: auto;
-  max-height: 520px;
+  max-height: 540px;
 }
 
 .queue-foot {
   margin-top: auto;
-  padding-top: 10px;
-  border-top: 1px solid rgba(56, 86, 118, 0.3);
+  padding-top: 12px;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
   display: flex;
   align-items: center;
   gap: 6px;
@@ -884,13 +1021,13 @@ useSwipe(reviewCardEl, {
 }
 
 .rail-card {
-  padding: 15px 16px;
-  border-radius: 14px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  border: none;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .rail-head {
@@ -917,33 +1054,37 @@ useSwipe(reviewCardEl, {
 .rail-meta {
   font-size: 11px;
   color: var(--ink-muted);
-  padding: 2px 8px;
-  border-radius: 99px;
-  background: rgba(15, 24, 36, 0.72);
-  border: 1px solid rgba(56, 86, 118, 0.35);
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  border: none;
 }
 
 .queue-row {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 8px 10px;
-  border-radius: 9px;
-  border: 1px solid rgba(56, 86, 118, 0.3);
-  background: rgba(14, 23, 35, 0.65);
+  gap: 10px;
+  padding: 10px 10px 10px 12px;
+  border-radius: 0;
+  border: none;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+  border-left: 2px solid transparent;
+  background: transparent;
   text-align: left;
   cursor: pointer;
   transition: border-color 0.16s ease, background-color 0.16s ease;
 }
 
 .queue-row:hover {
-  border-color: rgba(75, 163, 227, 0.55);
-  background: rgba(24, 40, 60, 0.8);
+  background: rgba(56, 189, 248, 0.055);
+  border-left-color: rgba(56, 189, 248, 0.45);
 }
 
 .queue-row.is-active {
-  border-color: rgba(75, 163, 227, 0.7);
-  background: rgba(30, 54, 82, 0.85);
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.14) 0%, transparent 100%);
+  border-left-color: #38bdf8;
+  box-shadow: inset 2px 0 12px rgba(56, 189, 248, 0.25);
 }
 
 .queue-idx {
@@ -988,17 +1129,18 @@ useSwipe(reviewCardEl, {
   width: 100%;
   height: auto;
   display: block;
-  border-radius: 10px;
-  background: rgba(13, 22, 34, 0.82);
-  border: 1px solid rgba(56, 86, 118, 0.34);
-  padding: 8px 10px 6px;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  padding: 4px 0;
 }
 
 .target-focus-box {
-  padding: 10px 12px;
-  border-radius: 9px;
-  background: rgba(13, 22, 34, 0.78);
-  border: 1px solid rgba(56, 86, 118, 0.32);
+  padding: 10px 0 10px 12px;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  border-left: 2px solid rgba(45, 212, 191, 0.5);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -1071,7 +1213,7 @@ useSwipe(reviewCardEl, {
 .rail-metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: 18px;
 }
 
 .sub-card-shell {
@@ -1084,15 +1226,16 @@ useSwipe(reviewCardEl, {
   height: 100%;
   background: transparent;
   border: none;
-  padding: 16px 18px;
+  padding: 2px 0;
   gap: 12px;
 }
 
 .rm-cell {
-  padding: 9px 11px;
-  border-radius: 9px;
-  background: rgba(11, 20, 33, 0.85);
-  border: 1px solid rgba(72, 114, 156, 0.28);
+  padding: 8px 0;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -1185,6 +1328,15 @@ useSwipe(reviewCardEl, {
   text-align: center;
 }
 
+.rv-done-stage {
+  background:
+    radial-gradient(80% 70% at 50% 0%, rgba(45, 212, 191, 0.12) 0%, transparent 70%),
+    rgba(13, 22, 36, 0.84);
+  border-top: 1px solid rgba(45, 212, 191, 0.32);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+  box-shadow: 0 24px 60px rgba(2, 8, 23, 0.45);
+}
+
 .done-icon {
   color: var(--jade);
   margin-bottom: 12px;
@@ -1212,8 +1364,17 @@ useSwipe(reviewCardEl, {
   .curve-body {
     grid-template-columns: 1fr;
   }
+  .sub-card-shell--actions {
+    border-left: none;
+    border-top: 1px solid rgba(148, 163, 184, 0.12);
+    padding-left: 0;
+    padding-top: 18px;
+  }
   .review-rail {
-    padding-top: 0;
+    padding-top: 18px;
+    padding-left: 0;
+    border-left: none;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
   }
 }
 

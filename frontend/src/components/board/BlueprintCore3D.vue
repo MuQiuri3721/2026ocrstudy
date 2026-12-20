@@ -16,8 +16,9 @@ const props = withDefaults(
     mastery: number
     nodes: BlueprintNode[]
     active?: boolean
+    borderless?: boolean
   }>(),
-  { active: true }
+  { active: true, borderless: false }
 )
 
 const emit = defineEmits<{
@@ -494,7 +495,7 @@ onBeforeUnmount(() => {
   <div
     ref="wrapRef"
     class="core3d"
-    :class="{ 'is-hovering-node': Boolean(hovered && !hovered.isPlaceholder) }"
+    :class="{ 'is-hovering-node': Boolean(hovered && !hovered.isPlaceholder), 'is-borderless': borderless }"
     :data-spark="hovered?.node.kind === 'weak' || (hovered && hovered.node.value < 50) ? 'vermilion' : undefined"
     @pointerdown="onPointerDown"
     @pointermove="onPointerMove"
@@ -593,6 +594,28 @@ onBeforeUnmount(() => {
   bottom: 6px;
   justify-content: flex-start;
   color: rgba(115, 144, 172, 0.85);
+}
+
+.core3d.is-borderless {
+  border: none;
+  background: transparent;
+  border-radius: 0;
+}
+
+.core3d.is-borderless .core3d__hud-top,
+.core3d.is-borderless .core3d__hud-bottom {
+  left: 16px;
+  right: 18px;
+  opacity: 0.72;
+}
+
+.core3d.is-borderless .core3d__hud-top {
+  top: 14px;
+}
+
+.core3d.is-borderless .core3d__hud-bottom {
+  bottom: 14px;
+  justify-content: flex-end;
 }
 
 .core3d__empty {

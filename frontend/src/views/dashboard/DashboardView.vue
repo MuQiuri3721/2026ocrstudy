@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, nextTick, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
+import { TransitionPresets, useTransition } from '@vueuse/core'
 import { toast } from 'vue-sonner'
 import echarts, { type EChartsType } from '@/utils/echarts'
-import { ArrowRight, Box, Clock3, FileText, FileUp, GitBranch, LayoutGrid, Share2, X } from 'lucide-vue-next'
+import { ArrowRight, Box, Clock3, FileText, FileUp, GitBranch, LayoutGrid, Maximize2, Share2, X } from 'lucide-vue-next'
 import { api } from '@/api/client'
 import LoadErrorState from '@/components/LoadErrorState.vue'
 import { useLoadError } from '@/composables/useLoadError'
@@ -20,18 +21,13 @@ import type {
 } from '@/types/domain'
 import { useSubjectStore } from '@/stores/subject'
 import { releaseViewport, useViewport } from '@/composables/useViewport'
-import { useMagnetic, useScramble, useTilt } from '@/composables/useMotion'
+import { useMagnetic, useScramble } from '@/composables/useMotion'
 import AnimatedNumber from '@/components/AnimatedNumber.vue'
 import ActivityRings, { type ActivityRingItem } from '@/components/board/ActivityRings.vue'
 import BlueprintCore3D, { type BlueprintNode } from '@/components/board/BlueprintCore3D.vue'
 import BlueprintStageDeck, { type StageSlide } from '@/components/board/BlueprintStageDeck.vue'
 import BoardBarList, { type BoardBarItem } from '@/components/board/BoardBarList.vue'
-import KpiSparkline from '@/components/board/KpiSparkline.vue'
 import OrbitRing, { type OrbitItem } from '@/components/design/OrbitRing.vue'
-import CardSpotlight from '@/components/inspira/ui/card-spotlight/CardSpotlight.vue'
-import FlickeringGrid from '@/components/inspira/ui/flickering-grid/FlickeringGrid.vue'
-import DotGridLoader from '@/components/motion/DotGridLoader.vue'
-import GlassTabs from '@/components/motion/GlassTabs.vue'
 import OpticalClickSpark from '@/components/motion/OpticalClickSpark.vue'
 import PrerequisiteGraph from '@/components/PrerequisiteGraph.vue'
 import GrowthAnalyticsSection from '@/components/GrowthAnalyticsSection.vue'
@@ -53,20 +49,19 @@ const vernierTarget = ref<60 | 80>(80)
 const calibrating = ref(false)
 let calibTimer: number | null = null
 
-const deepTab = ref<'rings' | 'prediction' | 'growth'>('rings')
-const deepSlideDir = ref<'slide-next' | 'slide-prev'>('slide-next')
-const DEEP_ORDER: Record<'rings' | 'prediction' | 'growth', number> = {
-  rings: 0,
-  prediction: 1,
-  growth: 2
-}
-
-function setDeepTab(next: string) {
-  const target = next as 'rings' | 'prediction' | 'growth'
-  if (target === deepTab.value) return
-  deepSlideDir.value = DEEP_ORDER[target] >= DEEP_ORDER[deepTab.value] ? 'slide-next' : 'slide-prev'
-  deepTab.value = target
-}
+const mainStageTab = ref<'chapters' | 'trend' | 'growth'>('chapters')
+const inspectedKp = ref<{
+  kpCode: string
+  kpName: string
+  chapter: string
+  mastery: number
+  examWeight: number
+} | null>(null)
+const inspectorGraph = ref<PrereqGraphData | null>(null)
+const inspectorGraphLoading = ref(false)
+const inspectorWhatIf = ref<WhatIfResult | null>(null)
+const inspectorWhatIfLoading = ref(false)
+const kpInspectorRef = ref<HTMLElement | null>(null)
 
 const trendViewMode = ref<'envelope' | 'topics'>('envelope')
 const hoveredExamIdx = ref<number | null>(null)
@@ -77,13 +72,7 @@ const rawTitle = computed(() =>
 const decodedTitle = useScramble(() => rawTitle.value, 620)
 
 const uploadMagnetRef = ref<HTMLElement | null>(null)
-const teleRef0 = ref<HTMLElement | null>(null)
-const teleRef1 = ref<HTMLElement | null>(null)
-const teleRef2 = ref<HTMLElement | null>(null)
 useMagnetic(() => uploadMagnetRef.value, 0.16)
-useTilt(() => teleRef0.value, 2.8)
-useTilt(() => teleRef1.value, 2.8)
-useTilt(() => teleRef2.value, 3.2)
 
 const deckSlides = computed<StageSlide[]>(() => [
   {
@@ -229,6 +218,34 @@ const masteryTone = computed(() => {
   if (masteryPct.value < 75) return 'amber'
   return 'cyan'
 })
+const animatedMasterySource = ref(0)
+const animatedMastery = useTransition(animatedMasterySource, {
+  duration: 720,
+  transition: TransitionPresets.easeOutCubic
+})
+watch(
+  masteryPct,
+  (val) => {
+    animatedMasterySource.value = Number.isFinite(val) ? val : 0
+  },
+  { immediate: true }
+)
+const heroMasteryParts = computed(() => {
+  const fixed = Math.max(0, animatedMastery.value).toFixed(1)
+  const dotIdx = fixed.indexOf('.')
+  return {
+    intPart: dotIdx >= 0 ? fixed.slice(0, dotIdx) : fixed,
+    decPart: dotIdx >= 0 ? fixed.slice(dotIdx) : '.0'
+  }
+})
+
+function onCardPointerMove(e: MouseEvent) {
+  const el = e.currentTarget as HTMLElement | null
+  if (!el) return
+  const rect = el.getBoundingClientRect()
+  el.style.setProperty('--mx', `${e.clientX - rect.left}px`)
+  el.style.setProperty('--my', `${e.clientY - rect.top}px`)
+}
 const MOBILE_ARC_LEN = Math.PI * 46
 const mobileArcOffset = computed(
   () => MOBILE_ARC_LEN * (1 - Math.max(0, Math.min(100, masteryPct.value)) / 100)
@@ -243,11 +260,6 @@ const masteryDelta = computed(() => {
   const last = points[points.length - 1].overall
   const prev = points[points.length - 2].overall
   return Math.round((last - prev) * 1000) / 10
-})
-
-const masterySpark = computed(() => {
-  if (trend.value.length >= 2) return trend.value.map((p) => p.overall)
-  return [0.58, 0.61, 0.64, 0.63, 0.68, 0.67]
 })
 
 const coreNodes = computed<BlueprintNode[]>(() => {
@@ -269,9 +281,95 @@ const coreNodes = computed<BlueprintNode[]>(() => {
   return [...weakNodes, ...chapterNodes]
 })
 
+const filteredWeakList = computed(() => {
+  const all = overview.value?.weakTopList ?? []
+  const chap = focusedChapter.value?.chapter
+  if (!chap) return all
+  return all.filter((w) => w.chapter === chap)
+})
+
+const inspectedPrediction = computed(() => {
+  const code = inspectedKp.value?.kpCode
+  if (!code) return null
+  return prediction.value?.items?.find((item) => item.kpCode === code) ?? null
+})
+
+const inspectorPrereqNodes = computed(() => {
+  const nodes = inspectorGraph.value?.nodes ?? []
+  return [...nodes].sort((a, b) => b.depth - a.depth)
+})
+
+async function selectInspectorKp(
+  kp: {
+    kpCode: string
+    kpName: string
+    chapter?: string
+    mastery?: number
+    examWeight?: number
+  },
+  scrollToPanel = false
+) {
+  const targetCode = kp.kpCode
+  const fallbackWeak = overview.value?.weakTopList?.find((w) => w.kpCode === targetCode)
+  inspectedKp.value = {
+    kpCode: targetCode,
+    kpName: kp.kpName,
+    chapter: kp.chapter ?? fallbackWeak?.chapter ?? '',
+    mastery: kp.mastery ?? fallbackWeak?.mastery ?? 0,
+    examWeight: kp.examWeight ?? fallbackWeak?.examWeight ?? 0
+  }
+  if (scrollToPanel) {
+    void nextTick(() => {
+      kpInspectorRef.value?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+    })
+  }
+  inspectorGraph.value = null
+  inspectorWhatIf.value = null
+  inspectorGraphLoading.value = true
+  inspectorWhatIfLoading.value = true
+
+  const graphPromise = api
+    .getKpPrerequisites(targetCode)
+    .then((res) => {
+      if (inspectedKp.value?.kpCode === targetCode) inspectorGraph.value = res
+    })
+    .catch(() => {
+      if (inspectedKp.value?.kpCode === targetCode) inspectorGraph.value = null
+    })
+    .finally(() => {
+      if (inspectedKp.value?.kpCode === targetCode) inspectorGraphLoading.value = false
+    })
+
+  const whatIfPromise = api
+    .getWhatIf(targetCode)
+    .then((res) => {
+      if (inspectedKp.value?.kpCode === targetCode) inspectorWhatIf.value = res
+    })
+    .catch(() => {
+      if (inspectedKp.value?.kpCode === targetCode) inspectorWhatIf.value = null
+    })
+    .finally(() => {
+      if (inspectedKp.value?.kpCode === targetCode) inspectorWhatIfLoading.value = false
+    })
+
+  await Promise.all([graphPromise, whatIfPromise])
+}
+
 function onCoreNodeSelect(node: BlueprintNode) {
   if (node.kind === 'weak') {
-    void openKpGraph(node.id, node.label)
+    if (stageMode.value === 'deck') {
+      void openKpGraph(node.id, node.label)
+      return
+    }
+    void selectInspectorKp(
+      {
+        kpCode: node.id,
+        kpName: node.label,
+        chapter: node.sub || '',
+        mastery: node.value / 100
+      },
+      true
+    )
     return
   }
   focusedChapter.value = { chapter: node.label, mastery: node.value }
@@ -754,6 +852,15 @@ function loadDashboard(): Promise<void> {
       overview.value = ov
       trend.value = tr
       todayEvents.value = pickTodayCell(hm?.cells)
+      if (subjectStore.activeSubject === sub) {
+        if (ov?.weakTopList?.length) {
+          void selectInspectorKp(ov.weakTopList[0])
+        } else {
+          inspectedKp.value = null
+          inspectorGraph.value = null
+          inspectorWhatIf.value = null
+        }
+      }
       void api
         .getLearnerProfile(sub)
         .then((prof) => {
@@ -782,6 +889,9 @@ watch(
   () => {
     whatIf.value = null
     whatIfCode.value = ''
+    inspectedKp.value = null
+    inspectorGraph.value = null
+    inspectorWhatIf.value = null
     triggerCalibrationSweep()
     if (!viewActive.value) {
       dirtyOnActivate = true
@@ -791,6 +901,12 @@ watch(
     void loadPrediction()
   }
 )
+
+watch([mainStageTab], async () => {
+  await nextTick()
+  renderCharts()
+  handleResize()
+})
 
 watch(trendViewMode, () => nextTick(() => renderCharts()))
 watch(stageMode, async (mode) => {
@@ -847,483 +963,428 @@ onBeforeUnmount(() => {
       <!-- 学科切换校准扫描线 -->
       <div v-if="calibrating" class="calibration-sweep" aria-hidden="true" />
 
-      <!-- 桌面端重视觉底纹、顶栏与双模式工作台（手机端直接卸载以保流畅） -->
+      <!-- 桌面端工作台：扁平顶栏 + 四列指标带 + 双栏 Master-Detail 与联动 Inspector -->
       <template v-if="!isMobile">
-      <!-- 科技底纹：极淡的青色像素栅格 -->
-      <div class="tech-bg" aria-hidden="true">
-        <FlickeringGrid
-          :square-size="4"
-          :grid-gap="7"
-          :flicker-chance="0.14"
-          color="#38BDF8"
-          :max-opacity="0.18"
-          class="tech-bg__grid"
-        />
-      </div>
-
-      <!-- 顶栏：蓝晒光学实验室抬头 + 舞台模式切换 -->
-      <header class="page-header optical-frame">
-        <div class="header-left-row">
-          <DotGridLoader :size="30" :grid="6" />
-          <div>
-            <div class="telemetry-tag">
-              {{ subjectStore.activeLabel }} · {{ todayLabel }}
-            </div>
-            <h1 class="page-header__title">{{ decodedTitle }}</h1>
-            <p class="page-header__subtitle">
-              今日记录 {{ todayEvents }} 次学习事件 · 贝叶斯冷启动平滑 + 指数滑动融合 · 点击任意节点可沿先修链溯源
+        <header class="ws-header">
+          <div class="ws-header__left">
+            <h1 class="ws-title">{{ decodedTitle }}</h1>
+            <p class="ws-meta num-tabular">
+              {{ subjectStore.activeLabel }} · {{ todayLabel }} · 今日记录 {{ todayEvents }} 次学习事件
             </p>
           </div>
-        </div>
-        <div class="head-btns">
-          <div class="stage-switch" role="group" aria-label="看板视图模式">
-            <button
-              type="button"
-              :class="{ active: stageMode === 'bento' }"
-              @click="stageMode = 'bento'"
-            >
-              <LayoutGrid :size="12" />精密看板
-            </button>
-            <button
-              type="button"
-              :class="{ active: stageMode === 'deck' }"
-              @click="stageMode = 'deck'"
-            >
-              <Box :size="12" />3D 剧场
-            </button>
-          </div>
+          <div class="head-btns">
+            <div class="stage-switch" role="group" aria-label="看板视图模式">
+              <button
+                type="button"
+                :class="{ active: stageMode === 'bento' }"
+                @click="stageMode = 'bento'"
+              >
+                <LayoutGrid :size="12" />工作台
+              </button>
+              <button
+                type="button"
+                :class="{ active: stageMode === 'deck' }"
+                @click="stageMode = 'deck'"
+              >
+                <Box :size="12" />3D 剧场
+              </button>
+            </div>
 
-          <el-button size="small" @click="sheetOpen = true">
-            <FileText :size="13" style="margin-right: 5px" />复习卷 / Anki
-          </el-button>
-          <el-button size="small" data-spark="vermilion" @click="router.push('/review')">
-            <Clock3 :size="13" style="margin-right: 5px" />待复习 ({{ overview?.dueReviewCount ?? 0 }})
-          </el-button>
-          <span ref="uploadMagnetRef" class="magnet-wrap">
-            <el-button size="small" type="primary" @click="router.push('/upload')">
-              <FileUp :size="13" style="margin-right: 5px" />上传新试卷
+            <el-button size="small" @click="sheetOpen = true">
+              <FileText :size="13" style="margin-right: 5px" />复习卷 / Anki
             </el-button>
-          </span>
-        </div>
-      </header>
+            <span ref="uploadMagnetRef" class="magnet-wrap">
+              <el-button size="small" type="primary" @click="router.push('/upload')">
+                <FileUp :size="13" style="margin-right: 5px" />上传新试卷
+              </el-button>
+            </span>
+          </div>
+        </header>
 
-      <!-- ======================== 模式 A：精密 Bento 蓝晒诊断台 ======================== -->
-      <template v-if="overview && stageMode === 'bento'">
-        <!-- 首屏非对称主诊断仪 + 右侧 3 张 3D 倾角遥测卡 -->
-        <section class="hero-console">
-          <div class="hero-instrument optical-frame">
-            <div class="instrument-left">
-              <div class="inst-top">
-                <span class="telemetry-tag">综合学情诊断</span>
-                <span
-                  v-if="masteryDelta !== null"
-                  class="inst-delta num-tabular"
-                  :class="{ down: masteryDelta < 0 }"
-                >
-                  {{ masteryDelta >= 0 ? '▲ +' : '▼ ' }}{{ masteryDelta.toFixed(1) }}%
-                </span>
-              </div>
-
-              <div class="inst-score-row num-tabular">
-                <div class="inst-val" :class="`inst-val--${masteryTone}`">
-                  <AnimatedNumber :value="overview.overallMastery * 100" :decimals="1" /><span>%</span>
-                </div>
-                <KpiSparkline :data="masterySpark" color="#38BDF8" :width="96" :height="28" />
-              </div>
-
-              <!-- 交互式游标刻度尺（可切换 60% 达标线 / 80% 优良线） -->
-              <div class="vernier-box">
-                <div class="vernier-head num-tabular">
-                  <span>游标基准校准</span>
-                  <div class="vernier-targets">
+        <!-- ======================== 模式 A：Editorial Bento 错落展板 + 联动工作台 ======================== -->
+        <template v-if="overview && stageMode === 'bento'">
+          <!-- 顶部 12 列非对称展板拼盘（Apple Keynote + 精密仪器排印） -->
+          <section class="bento-mosaic" aria-label="学情主展板">
+            <!-- 7×2 C 位主视觉：超大拆分艺术数字 + 嵌入式无界 3D 星核 -->
+            <div class="bm-card bm-hero" style="--reveal-i: 0" @mousemove="onCardPointerMove">
+              <div class="bm-hero__copy">
+                <div class="bm-hero__top">
+                  <span class="bm-kicker">综合学情诊断</span>
+                  <span
+                    v-if="masteryDelta !== null"
+                    class="ws-kpi__delta num-tabular"
+                    :class="{ down: masteryDelta < 0 }"
+                  >
+                    {{ masteryDelta >= 0 ? '▲ +' : '▼ ' }}{{ masteryDelta.toFixed(1) }}%
+                  </span>
+                  <div class="ws-bench-switch">
                     <button
                       type="button"
                       :class="{ active: vernierTarget === 60 }"
                       @click="vernierTarget = 60"
                     >
-                      60% 达标
+                      60%
                     </button>
                     <button
                       type="button"
                       :class="{ active: vernierTarget === 80 }"
                       @click="vernierTarget = 80"
                     >
-                      80% 优良
+                      80%
                     </button>
                   </div>
                 </div>
-                <div class="vernier-track">
-                  <div
-                    class="vernier-fill"
-                    :style="{ width: `${Math.min(100, Math.max(2, masteryPct))}%` }"
-                  />
-                  <span
-                    class="vernier-target-pin"
-                    :style="{ left: `${vernierTarget}%` }"
-                    aria-hidden="true"
-                  />
-                  <span
-                    class="vernier-needle"
-                    :style="{ left: `${Math.min(99, Math.max(1, masteryPct))}%` }"
-                    aria-hidden="true"
-                  />
-                </div>
-                <div class="vernier-scale num-tabular">
-                  <span>0</span>
-                  <span :class="{ active: vernierTarget === 60 }">60 达标</span>
-                  <span :class="{ active: vernierTarget === 80 }">80 优良</span>
-                  <span>100</span>
-                </div>
-                <div class="vernier-status num-tabular">
-                  <template v-if="vernierDelta >= 0">
-                    已高于 {{ vernierTarget }}% 基准线 <strong class="up">+{{ vernierDelta.toFixed(1) }}%</strong>
-                  </template>
-                  <template v-else>
-                    距 {{ vernierTarget }}% 基准线尚差 <strong class="down">{{ Math.abs(vernierDelta).toFixed(1) }}%</strong>
-                  </template>
-                </div>
-              </div>
 
-              <!-- 朱砂批阅首要靶点 -->
-              <button
-                v-if="topTarget"
-                type="button"
-                class="vermilion-focus"
-                data-spark="vermilion"
-                @click="openKpGraph(topTarget.kpCode, topTarget.kpName)"
-              >
-                <span class="red-stamp">朱砂根因</span>
-                <span class="vf-copy">
-                  <strong>{{ topTarget.kpName }}</strong>
-                  <span>掌握 {{ Math.round(topTarget.mastery * 100) }}% · 权重 {{ topTarget.examWeight.toFixed(2) }}</span>
-                </span>
-                <span class="vf-cta">
-                  溯源 <ArrowRight :size="12" />
-                </span>
-              </button>
-              <div v-else class="vermilion-focus vermilion-focus--calm">
-                <span class="telemetry-tag">状态良好</span>
-                <span class="vf-copy">
-                  <strong>当前学科暂无红色薄弱靶点</strong>
-                  <span>上传并解析一份试卷后将自动标定根因节点</span>
-                </span>
-              </div>
-            </div>
-
-            <div class="instrument-core">
-              <BlueprintCore3D
-                :mastery="masteryPct"
-                :nodes="coreNodes"
-                :active="viewActive && stageMode === 'bento'"
-                @select="onCoreNodeSelect"
-              />
-            </div>
-          </div>
-
-          <!-- 右侧 3 张紧凑 3D 倾角遥测卡 -->
-          <div class="telemetry-stack num-tabular">
-            <div ref="teleRef0" class="tele-tilt">
-              <CardSpotlight
-                class="tele-card optical-frame"
-                :gradient-size="200"
-                gradient-color="#38BDF8"
-                :gradient-opacity="0.24"
-              >
-                <div class="tele-head">
-                  <span class="telemetry-tag">01 归档档案</span>
-                  <span class="tele-chip">账号独立隔离</span>
+                <div class="bm-display-num num-tabular">
+                  <span class="bm-num-int" :class="`inst-val--${masteryTone}`">{{ heroMasteryParts.intPart }}</span>
+                  <span class="bm-num-dec">{{ heroMasteryParts.decPart }}<small>%</small></span>
                 </div>
-                <div class="tele-main">
-                  <div class="tele-val">
-                    <AnimatedNumber :value="archivedTasks" /><span>卷</span>
-                    <em class="kpi-slash">/</em>
-                    <AnimatedNumber :value="archivedQuestions" /><span>题</span>
+
+                <div class="bm-hero__bench">
+                  <p class="bm-diagnosis num-tabular">
+                    <template v-if="vernierDelta >= 0">
+                      已越过 {{ vernierTarget }}% 基准线 <em class="up">+{{ vernierDelta.toFixed(1) }}%</em>
+                    </template>
+                    <template v-else>
+                      距 {{ vernierTarget }}% 优良线尚差 <em class="down">{{ Math.abs(vernierDelta).toFixed(1) }}%</em>
+                    </template>
+                  </p>
+                  <div class="ws-bench-bar" aria-hidden="true">
+                    <div
+                      class="ws-bench-bar__fill"
+                      :class="`is-${masteryTone}`"
+                      :style="{ width: `${Math.min(100, Math.max(2, masteryPct))}%` }"
+                    />
+                    <span class="ws-bench-bar__tick" :style="{ left: `${vernierTarget}%` }" />
                   </div>
-                  <KpiSparkline :data="[12, 22, 31, 40, 49, archivedQuestions || 58]" color="#7D95B2" :width="72" :height="22" />
                 </div>
-                <div class="tele-sub">
+
+                <button
+                  v-if="topTarget"
+                  type="button"
+                  class="bm-root-pill"
+                  data-spark="vermilion"
+                  @click="selectInspectorKp(topTarget, true)"
+                >
+                  <span class="bm-root-dot" aria-hidden="true" />
+                  <span class="bm-root-text">
+                    <b>首要根因</b>
+                    <strong>{{ topTarget.kpName }}</strong>
+                    <em class="num-tabular">{{ Math.round(topTarget.mastery * 100) }}%</em>
+                  </span>
+                  <ArrowRight :size="13" class="bm-root-arrow" />
+                </button>
+                <div v-else class="bm-root-pill bm-root-pill--calm">
+                  <span class="bm-root-text">
+                    <b>状态良好</b>
+                    <strong>当前学科暂无红色薄弱靶点</strong>
+                  </span>
+                </div>
+              </div>
+
+              <div class="bm-hero__art">
+                <BlueprintCore3D
+                  :mastery="masteryPct"
+                  :nodes="coreNodes"
+                  :active="viewActive && stageMode === 'bento'"
+                  :borderless="true"
+                  @select="onCoreNodeSelect"
+                />
+              </div>
+            </div>
+
+            <!-- 宣言砖（5列×1行）：待复习>0 为朱砂陶瓷，清零时切换为翡翠青瓷 -->
+            <button
+              type="button"
+              class="bm-card bm-tile-review"
+              :class="{ 'is-clear': overview.dueReviewCount === 0 }"
+              style="--reveal-i: 1"
+              :data-spark="overview.dueReviewCount > 0 ? 'vermilion' : undefined"
+              @mousemove="onCardPointerMove"
+              @click="router.push('/review')"
+            >
+              <div class="bm-review-left">
+                <span class="bm-kicker is-on-crimson">
+                  <span class="beacon-pulse beacon-pulse--white" aria-hidden="true" />
+                  FSRS 待复习
+                </span>
+                <div class="bm-big-stat num-tabular">
+                  <AnimatedNumber :value="overview.dueReviewCount" />
+                  <span class="bm-unit is-on-crimson">题</span>
+                </div>
+              </div>
+              <div class="bm-review-right">
+                <span class="bm-review-cta">
+                  立即进入 <ArrowRight :size="14" />
+                </span>
+                <svg class="bm-pulse-svg" viewBox="0 0 180 42" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 36 C32 36, 44 8, 72 13 C96 17, 108 33, 134 20 C150 12, 162 8, 176 5"
+                    stroke="rgba(255, 255, 255, 0.78)"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M4 36 C32 36, 44 8, 72 13 C96 17, 108 33, 134 20 C150 12, 162 8, 176 5 L176 42 L4 42 Z"
+                    fill="rgba(255, 255, 255, 0.12)"
+                  />
+                  <circle cx="176" cy="5" r="3.4" fill="#ffffff" />
+                </svg>
+                <span class="bm-tile-sub is-on-crimson">
+                  {{ overview.dueReviewCount > 0 ? '按遗忘曲线优先级排序' : '今日队列已清空 · 可做变式巩固' }}
+                </span>
+              </div>
+            </button>
+
+            <!-- 哑光黑曜石精密砖（2列×1行）：归档档案 + 校对闭环 -->
+            <div class="bm-card bm-tile-archive" style="--reveal-i: 2" @mousemove="onCardPointerMove">
+              <div class="bm-arch-top">
+                <span class="bm-kicker">归档档案</span>
+                <strong class="bm-arch-val num-tabular">
+                  <AnimatedNumber :value="archivedTasks" /><span class="ws-kpi__unit">卷</span>
+                  <em class="kpi-slash">/</em>
+                  <AnimatedNumber :value="archivedQuestions" /><span class="ws-kpi__unit">题</span>
+                </strong>
+                <span class="bm-tile-sub">
                   {{
                     subjectStore.activePack
-                      ? `${subjectStore.activePack.kpCount} 考点实时加权`
+                      ? `${subjectStore.activePack.kpCount} 考点加权`
                       : `${subjectStore.packs.reduce((s, p) => s + p.kpCount, 0).toLocaleString()} 多学科考点`
                   }}
-                </div>
-              </CardSpotlight>
-            </div>
-
-            <div ref="teleRef1" class="tele-tilt">
-              <CardSpotlight
-                class="tele-card optical-frame"
-                :gradient-size="200"
-                gradient-color="#2DD4BF"
-                :gradient-opacity="0.24"
-              >
-                <div class="tele-head">
-                  <span class="telemetry-tag">02 校对闭环</span>
-                  <span class="tele-chip tele-chip--teal">校对极速重算</span>
-                </div>
-                <div class="tele-main">
-                  <div class="tele-val tele-val--teal">
-                    <AnimatedNumber :value="reviewedRatePct" /><span>%</span>
-                  </div>
-                  <KpiSparkline :data="[68, 74, 79, 84, 87, reviewedRatePct]" color="#2DD4BF" :width="76" :height="22" />
-                </div>
-                <div class="tele-sub">低置信 OCR 支持直接文本改写并重跑归因</div>
-              </CardSpotlight>
-            </div>
-
-            <div ref="teleRef2" class="tele-tilt" data-spark="vermilion" @click="router.push('/review')">
-              <CardSpotlight
-                class="tele-card tele-card--clickable optical-frame optical-frame--vermilion"
-                :gradient-size="200"
-                gradient-color="#F43F5E"
-                :gradient-opacity="0.28"
-              >
-                <div class="tele-head">
-                  <span class="telemetry-tag telemetry-tag--vermilion">
-                    <span class="beacon-pulse" aria-hidden="true" />
-                    03 FSRS 待复习
-                  </span>
-                  <ArrowRight :size="13" class="tele-arrow" />
-                </div>
-                <div class="tele-main">
-                  <div class="tele-val tele-val--coral">
-                    <AnimatedNumber :value="overview.dueReviewCount" /><span>题</span>
-                  </div>
-                  <KpiSparkline :data="[11, 9, 8, 6, 5, Math.max(1, overview.dueReviewCount)]" color="#F43F5E" :width="76" :height="22" />
-                </div>
-                <div class="tele-sub">按遗忘曲线优先级排序 · 点击进入复习牌堆</div>
-              </CardSpotlight>
-            </div>
-          </div>
-        </section>
-
-        <!-- 主视口 Bento 行 1：左侧 章节柱图 ⇄ 3D 星环切换 + 右侧 今日优先行动 & 错因环图 -->
-        <section class="bento-row bento-row--primary">
-          <div class="panel optical-frame">
-            <div class="panel-head">
-              <div>
-                <h2 class="panel-title">各章节掌握度分布</h2>
-                <p class="panel-sub">点击柱条或 3D 星环节点可聚焦章节 · 薄弱（&lt;50%）以朱砂红标出</p>
-              </div>
-              <div class="mini-seg">
-                <button
-                  type="button"
-                  :class="{ active: chapterViewMode === 'bar' }"
-                  @click="chapterViewMode = 'bar'"
-                >
-                  轨道柱图
-                </button>
-                <button
-                  type="button"
-                  :class="{ active: chapterViewMode === 'orbit' }"
-                  @click="chapterViewMode = 'orbit'"
-                >
-                  3D 星环
-                </button>
-              </div>
-            </div>
-
-            <Transition name="view-flip" mode="out-in" @after-enter="onChapterViewEntered">
-              <div v-if="chapterViewMode === 'bar'" key="bar" class="chart-wrap">
-                <div ref="barRef" class="chart-box-tall" />
-                <p v-if="!overview.chapterDistribution?.length" class="chart-empty">
-                  当前学科暂无章节数据，上传并解析一份试卷后自动生成
-                </p>
-              </div>
-              <div v-else key="orbit" class="orbit-stage">
-                <OrbitRing
-                  v-if="orbitChapterItems.length"
-                  :items="orbitChapterItems"
-                  :active="viewActive && stageMode === 'bento' && chapterViewMode === 'orbit'"
-                  @select="onOrbitSelect"
-                />
-                <p v-else class="chart-empty chart-empty--inline">当前学科暂无章节数据</p>
-              </div>
-            </Transition>
-
-            <Transition name="tip-fade">
-              <div v-if="focusedChapter" class="chapter-focus-bar num-tabular">
-                <span class="telemetry-tag">当前聚焦</span>
-                <strong>{{ focusedChapter.chapter }}</strong>
-                <span
-                  class="pill-badge"
-                  :class="focusedChapter.mastery < 50 ? 'pill-badge--vermilion' : focusedChapter.mastery < 70 ? 'pill-badge--amber' : 'pill-badge--jade'"
-                >
-                  掌握度 {{ Math.round(focusedChapter.mastery) }}%
                 </span>
-                <button type="button" class="focus-clear" title="清除聚焦" @click="focusedChapter = null">
-                  <X :size="12" />
-                </button>
               </div>
-            </Transition>
-          </div>
-
-          <div class="right-stack">
-            <div class="panel panel--compact optical-frame">
-              <div class="panel-head panel-head--tight">
-                <div>
-                  <h2 class="panel-title">今日优先行动</h2>
+              <div class="bm-arch-bottom num-tabular">
+                <div class="bm-arch-meta">
+                  <span>校对闭环</span>
+                  <b class="is-teal">{{ reviewedRatePct }}%</b>
                 </div>
-                <span class="panel-meta">{{ todayPlan ? formatDayLabel(todayPlan.day) : '推荐路径' }}</span>
+                <div class="bm-arch-bar" aria-hidden="true">
+                  <i :style="{ width: `${Math.min(100, Math.max(2, reviewedRatePct))}%` }" />
+                </div>
               </div>
-              <div class="action-list">
-                <button type="button" class="action-row" data-spark="vermilion" @click="router.push('/review')">
-                  <span class="action-code num-tabular">A1</span>
-                  <span class="action-dot action-dot--coral" />
-                  <span class="action-text">
-                    <strong>{{ overview.dueReviewCount > 0 ? `清空 ${overview.dueReviewCount} 道 FSRS 待复习` : '今日复习已清空' }}</strong>
-                    <span>{{ overview.dueReviewCount > 0 ? '约 10 分钟一轮' : '可做同考点变式巩固' }}</span>
+            </div>
+
+            <!-- 磨砂行动轨（3列×1行）：今日优先行动 -->
+            <div class="bm-card bm-actions" style="--reveal-i: 3" @mousemove="onCardPointerMove">
+              <div class="bm-card__head">
+                <span class="bm-kicker">今日优先行动</span>
+                <span class="panel-meta">{{ todayPlan ? formatDayLabel(todayPlan.day) : '推荐' }}</span>
+              </div>
+
+              <div class="bm-act-list">
+                <button type="button" class="bm-act-row" data-spark="vermilion" @click="router.push('/review')">
+                  <span class="bm-act-idx num-tabular is-coral">01</span>
+                  <span class="bm-act-copy">
+                    <strong>{{ overview.dueReviewCount > 0 ? `清空 ${overview.dueReviewCount} 道待复习` : '今日复习已清空' }}</strong>
+                    <span>{{ overview.dueReviewCount > 0 ? '约 10 分钟一轮' : '可做变式巩固' }}</span>
                   </span>
-                  <ArrowRight :size="13" class="action-arrow" />
+                  <ArrowRight :size="12" class="bm-act-arrow" />
                 </button>
 
-                <button v-if="topTarget" type="button" class="action-row" @click="openKpGraph(topTarget.kpCode, topTarget.kpName)">
-                  <span class="action-code num-tabular">A2</span>
-                  <span class="action-dot action-dot--blue" />
-                  <span class="action-text">
+                <button v-if="topTarget" type="button" class="bm-act-row" @click="selectInspectorKp(topTarget, true)">
+                  <span class="bm-act-idx num-tabular is-blue">02</span>
+                  <span class="bm-act-copy">
                     <strong>攻克「{{ topTarget.kpName }}」</strong>
-                    <span>掌握 {{ Math.round(topTarget.mastery * 100) }}% · 沿先修链补上游</span>
+                    <span>掌握 {{ Math.round(topTarget.mastery * 100) }}% · 先修溯源</span>
                   </span>
-                  <ArrowRight :size="13" class="action-arrow" />
+                  <ArrowRight :size="12" class="bm-act-arrow" />
                 </button>
 
-                <button v-if="todayPlan" type="button" class="action-row" @click="router.push('/profile')">
-                  <span class="action-code num-tabular">A3</span>
-                  <span class="action-dot action-dot--teal" />
-                  <span class="action-text">
+                <button v-if="todayPlan" type="button" class="bm-act-row" @click="router.push('/profile')">
+                  <span class="bm-act-idx num-tabular is-teal">03</span>
+                  <span class="bm-act-copy">
                     <strong>{{ todayPlan.focus }}</strong>
-                    <span>{{ todayPlanChecked ? '今日已打卡' : `${todayPlan.estMinutes} 分钟 · ${todayPlan.targetKp}` }}</span>
+                    <span>{{ todayPlanChecked ? '今日已打卡' : `${todayPlan.estMinutes} 分钟` }}</span>
                   </span>
-                  <ArrowRight :size="13" class="action-arrow" />
+                  <ArrowRight :size="12" class="bm-act-arrow" />
                 </button>
               </div>
             </div>
+          </section>
 
-            <div class="panel panel--compact optical-frame">
-              <div class="panel-head panel-head--tight">
-                <div>
-                  <h2 class="panel-title">错题成因结构</h2>
-                </div>
-                <span class="panel-meta">共 {{ totalErrorCount }} 题</span>
-              </div>
-              <div class="donut-layout">
-                <div class="donut-wrap">
-                  <div ref="pieRef" class="donut-canvas" />
-                  <div class="donut-center num-tabular">
-                    <strong>{{ totalErrorCount }}</strong>
-                    <span>错题</span>
+          <!-- 行 2：7:5 等高图表层（左：主舞台图表；右：错题成因 + 预测校准 / 学情闭环摘要） -->
+          <section class="ws-row ws-row--charts">
+            <div class="ws-panel ws-stage">
+                <div class="ws-stage__head">
+                  <div class="ws-tabs" role="tablist" aria-label="主诊断视图">
+                    <button
+                      type="button"
+                      role="tab"
+                      :aria-selected="mainStageTab === 'chapters'"
+                      :class="{ active: mainStageTab === 'chapters' }"
+                      @click="mainStageTab = 'chapters'"
+                    >
+                      章节分布
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      :aria-selected="mainStageTab === 'trend'"
+                      :class="{ active: mainStageTab === 'trend' }"
+                      @click="mainStageTab = 'trend'"
+                    >
+                      跨次演进
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      :aria-selected="mainStageTab === 'growth'"
+                      :class="{ active: mainStageTab === 'growth' }"
+                      @click="mainStageTab = 'growth'"
+                    >
+                      成长与对比
+                    </button>
                   </div>
-                  <p v-if="totalErrorCount === 0" class="chart-empty chart-empty--donut">暂无错因样本</p>
-                </div>
-                <ul class="donut-legend num-tabular">
-                  <li
-                    v-for="(err, idx) in overview.errorTypeDistribution"
-                    :key="err.type"
-                    class="legend-item"
-                    @mouseenter="highlightPieSlice(err.type)"
-                    @mouseleave="downplayPieSlice"
-                  >
-                    <span
-                      class="legend-swatch"
-                      :style="{
-                        background: ['#4BA3E3', '#D4A24C', '#F43F5E', '#3DA599', '#7D95B2'][idx % 5]
-                      }"
-                    />
-                    <span class="legend-name">{{ err.type }}</span>
-                    <span class="legend-val">{{ err.count }} 题</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
 
-        <!-- Bento 行 2：左侧演进趋势 + 右侧薄弱考点优先级条形榜 -->
-        <section class="bento-row">
-          <div class="panel optical-frame">
-            <div class="panel-head">
-              <div>
-                <h2 class="panel-title">跨次考试掌握度演进</h2>
-                <div v-if="activeExamHud" class="exam-hud num-tabular">
-                  <span class="hud-tag">{{ activeExamHud.date }} {{ activeExamHud.label }}</span>
-                  <span>综合 <strong class="hud-blue">{{ activeExamHud.overall }}%</strong></span>
-                  <span v-if="activeExamHud.delta !== null" :class="activeExamHud.delta >= 0 ? 'hud-up' : 'hud-down'">
-                    {{ activeExamHud.delta >= 0 ? '+' : '' }}{{ activeExamHud.delta.toFixed(1) }}%
+                  <div v-if="mainStageTab === 'chapters'" class="mini-seg">
+                    <button
+                      type="button"
+                      :class="{ active: chapterViewMode === 'bar' }"
+                      @click="chapterViewMode = 'bar'"
+                    >
+                      轨道柱图
+                    </button>
+                    <button
+                      type="button"
+                      :class="{ active: chapterViewMode === 'orbit' }"
+                      @click="chapterViewMode = 'orbit'"
+                    >
+                      3D 星环
+                    </button>
+                  </div>
+
+                  <div v-else-if="mainStageTab === 'trend'" class="ws-stage__right">
+                    <div v-if="activeExamHud" class="ws-hud num-tabular">
+                      <span>{{ activeExamHud.label }}</span>
+                      <strong>{{ activeExamHud.overall }}%</strong>
+                      <span
+                        v-if="activeExamHud.delta !== null"
+                        :class="activeExamHud.delta >= 0 ? 'hud-up' : 'hud-down'"
+                      >
+                        {{ activeExamHud.delta >= 0 ? '+' : '' }}{{ activeExamHud.delta.toFixed(1) }}%
+                      </span>
+                    </div>
+                    <div class="mini-seg">
+                      <button
+                        type="button"
+                        :class="{ active: trendViewMode === 'envelope' }"
+                        @click="trendViewMode = 'envelope'"
+                      >
+                        区间包络
+                      </button>
+                      <button
+                        type="button"
+                        :class="{ active: trendViewMode === 'topics' }"
+                        @click="trendViewMode = 'topics'"
+                      >
+                        专题拆解
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ws-stage__body">
+                  <template v-if="mainStageTab === 'chapters'">
+                    <Transition name="view-flip" mode="out-in" @after-enter="onChapterViewEntered">
+                      <div v-if="chapterViewMode === 'bar'" key="bar" class="chart-wrap">
+                        <div ref="barRef" class="ws-chart-stage" />
+                        <p v-if="!overview.chapterDistribution?.length" class="chart-empty">
+                          当前学科暂无章节数据，上传并解析一份试卷后自动生成
+                        </p>
+                      </div>
+                      <div v-else key="orbit" class="ws-orbit-stage">
+                        <OrbitRing
+                          v-if="orbitChapterItems.length"
+                          :items="orbitChapterItems"
+                          :active="viewActive && stageMode === 'bento' && mainStageTab === 'chapters' && chapterViewMode === 'orbit'"
+                          @select="onOrbitSelect"
+                        />
+                        <p v-else class="chart-empty chart-empty--inline">当前学科暂无章节数据</p>
+                      </div>
+                    </Transition>
+
+                    <Transition name="tip-fade">
+                      <div v-if="focusedChapter" class="chapter-focus-bar num-tabular">
+                        <span class="telemetry-tag">已筛选章节</span>
+                        <strong>{{ focusedChapter.chapter }}</strong>
+                        <span
+                          class="pill-badge"
+                          :class="focusedChapter.mastery < 50 ? 'pill-badge--vermilion' : focusedChapter.mastery < 70 ? 'pill-badge--amber' : 'pill-badge--jade'"
+                        >
+                          掌握度 {{ Math.round(focusedChapter.mastery) }}%
+                        </span>
+                        <button type="button" class="focus-clear" title="清除筛选" @click="focusedChapter = null">
+                          <X :size="12" />
+                        </button>
+                      </div>
+                    </Transition>
+                  </template>
+
+                  <div v-else-if="mainStageTab === 'trend'" class="chart-wrap">
+                    <div ref="lineRef" class="ws-chart-stage" />
+                    <p v-if="!trend.length" class="chart-empty">
+                      暂无阶段性测验数据，完成两轮以上试卷归因后生成趋势
+                    </p>
+                  </div>
+
+                  <div v-else class="ws-growth-stage">
+                    <GrowthAnalyticsSection :subject="subjectStore.activeSubject" />
+                  </div>
+                </div>
+            </div>
+
+            <!-- 右侧等高配对卡：错题成因结构 + 预测校准 / 学情闭环摘要（永不留黑洞） -->
+            <div class="ws-panel ws-errors-panel">
+              <div class="ws-err-block">
+                <div class="insp-head">
+                  <h2 class="insp-title">错题成因结构</h2>
+                  <span class="panel-meta num-tabular">共 {{ totalErrorCount }} 题</span>
+                </div>
+                <div class="donut-layout">
+                  <div class="donut-wrap">
+                    <div ref="pieRef" class="donut-canvas" />
+                    <div class="donut-center num-tabular">
+                      <strong>{{ totalErrorCount }}</strong>
+                      <span>错题</span>
+                    </div>
+                    <p v-if="totalErrorCount === 0" class="chart-empty chart-empty--donut">暂无错因样本</p>
+                  </div>
+                  <ul class="donut-legend num-tabular">
+                    <li
+                      v-for="(err, idx) in overview.errorTypeDistribution"
+                      :key="err.type"
+                      class="legend-item"
+                      @mouseenter="highlightPieSlice(err.type)"
+                      @mouseleave="downplayPieSlice"
+                    >
+                      <span
+                        class="legend-swatch"
+                        :style="{
+                          background: ['#4BA3E3', '#D4A24C', '#F43F5E', '#3DA599', '#7D95B2'][idx % 5]
+                        }"
+                      />
+                      <span class="legend-name">{{ err.type }}</span>
+                      <span class="legend-val">{{ err.count }} 题</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="ws-err-divider" />
+
+              <div v-if="prediction && prediction.items.length" class="ws-err-sub">
+                <div class="insp-head">
+                  <h3 class="insp-title">预测校准概览</h3>
+                  <span class="panel-meta num-tabular" :title="prediction.calibration.note">
+                    误差 {{ prediction.calibration.samples ? pct(prediction.calibration.ece) : '—' }}
                   </span>
-                  <span class="hud-spread">专题带 {{ activeExamHud.low }}%–{{ activeExamHud.high }}%</span>
                 </div>
-              </div>
-              <div class="mini-seg">
-                <button type="button" :class="{ active: trendViewMode === 'envelope' }" @click="trendViewMode = 'envelope'">
-                  区间包络
-                </button>
-                <button type="button" :class="{ active: trendViewMode === 'topics' }" @click="trendViewMode = 'topics'">
-                  专题拆解
-                </button>
-              </div>
-            </div>
-            <div class="chart-wrap">
-              <div ref="lineRef" class="chart-box-mid" />
-              <p v-if="!trend.length" class="chart-empty">暂无阶段性测验数据，完成两轮以上试卷归因后生成趋势</p>
-            </div>
-          </div>
-
-          <div class="panel optical-frame">
-            <div class="panel-head">
-              <div>
-                <h2 class="panel-title">薄弱知识点攻克优先级</h2>
-                <p class="panel-sub">按「薄弱缺口 × 考纲权重」排序 · 点击任意考点溯源先修链</p>
-              </div>
-              <button type="button" class="text-link" @click="router.push('/task/latest')">
-                试卷归因 <ArrowRight :size="12" />
-              </button>
-            </div>
-            <BoardBarList
-              v-if="weakBarItems.length"
-              :items="weakBarItems"
-              @select="(item) => openKpGraph(item.id, item.title)"
-            />
-            <p v-else class="chart-empty chart-empty--inline">当前学科暂无薄弱考点，上传试卷归因后自动排序</p>
-          </div>
-        </section>
-
-        <!-- 底部深度分析区：GlassTabs + 方向感知翻页过渡 -->
-        <section class="panel optical-frame deep-panel">
-          <div class="deep-head">
-            <div class="deep-title-wrap">
-              <span class="telemetry-tag">深度分析</span>
-              <GlassTabs
-                :model-value="deepTab"
-                :options="[
-                  { value: 'rings', label: '学情闭环活动圆环' },
-                  { value: 'prediction', label: '可校准预测与先修沙盘' },
-                  { value: 'growth', label: '90 天学习热力图与多卷对比' }
-                ]"
-                size="sm"
-                @update:model-value="setDeepTab"
-              />
-            </div>
-            <div v-if="deepTab === 'prediction' && prediction" class="calib-inline num-tabular" :title="prediction.calibration.note">
-              <span>校准误差 ECE</span>
-              <strong>{{ prediction.calibration.samples ? pct(prediction.calibration.ece) : '—' }}</strong>
-              <span>· {{ prediction.calibration.samples }} 条样本</span>
-            </div>
-          </div>
-
-          <Transition :name="deepSlideDir" mode="out-in">
-            <div v-if="deepTab === 'rings'" key="rings" class="deep-body">
-              <ActivityRings :rings="activityRings" :size="152" />
-            </div>
-
-            <div v-else-if="deepTab === 'prediction'" key="prediction" class="deep-body">
-              <div v-if="prediction && prediction.items.length" class="prediction-grid">
-                <ul class="prediction-list">
+                <ul class="insp-pred-list">
                   <li
-                    v-for="item in prediction.items.slice(0, 4)"
+                    v-for="item in prediction.items.slice(0, 2)"
                     :key="item.kpCode"
-                    :class="{ active: whatIfCode === item.kpCode }"
-                    @click="selectPrediction(item)"
+                    class="insp-pred-item"
+                    @click="selectInspectorKp({ kpCode: item.kpCode, kpName: item.name, chapter: item.chapter ?? '', mastery: item.mastery, examWeight: item.examWeight }, true)"
                   >
                     <div class="pred-head">
                       <span class="pred-name">{{ item.name }}</span>
@@ -1334,71 +1395,202 @@ onBeforeUnmount(() => {
                       <span class="interval-dot" :style="{ left: `${Math.min(99, item.mastery * 100)}%` }" />
                     </div>
                     <div class="pred-meta num-tabular">
-                      掌握度 {{ pct(item.mastery) }} · 区间 {{ pct(item.lower) }}–{{ pct(item.upper) }} · 把握度 {{ pct(item.confidence) }}
+                      {{ pct(item.mastery) }} · 区间 {{ pct(item.lower) }}–{{ pct(item.upper) }}
                     </div>
                   </li>
                 </ul>
+              </div>
 
-                <div v-loading="whatIfLoading" class="whatif-panel">
-                  <template v-if="whatIf">
-                    <div class="whatif-head">
-                      <span class="whatif-title">{{ whatIf.name }}</span>
-                      <span class="whatif-gain num-tabular">+{{ pct(whatIf.gain) }}</span>
+              <div v-else class="ws-err-sub">
+                <div class="insp-head">
+                  <h3 class="insp-title">学情闭环摘要</h3>
+                  <span class="panel-meta num-tabular">{{ subjectStore.activeLabel }}</span>
+                </div>
+                <div class="ws-closure-list num-tabular">
+                  <div v-for="ring in activityRings" :key="ring.label" class="ws-closure-item">
+                    <div class="ws-closure-meta">
+                      <span>{{ ring.label }}</span>
+                      <b :style="{ color: ring.color }">{{ Math.round(ring.value) }}%</b>
                     </div>
-                    <div class="whatif-projection num-tabular">
-                      <span class="whatif-now">{{ pct(whatIf.current) }}</span>
-                      <ArrowRight :size="14" class="whatif-arrow" />
-                      <span class="whatif-after">{{ pct(whatIf.projected) }}</span>
-                      <span class="whatif-note">若先修补到 {{ pct(whatIf.targetLevel) }}</span>
-                    </div>
-                    <!-- 推演进度对比双层条 -->
-                    <div class="whatif-gauge" aria-hidden="true">
-                      <div
-                        class="whatif-gauge__proj"
-                        :style="{ width: `${Math.min(100, Math.round(whatIf.projected * 100))}%` }"
-                      />
-                      <div
-                        class="whatif-gauge__now"
-                        :style="{ width: `${Math.min(100, Math.round(whatIf.current * 100))}%` }"
+                    <div class="ws-closure-track">
+                      <i
+                        :style="{
+                          width: `${Math.max(4, Math.min(100, Math.round(ring.value)))}%`,
+                          background: ring.color
+                        }"
                       />
                     </div>
-                    <table v-if="whatIf.steps.length" class="simple-table num-tabular">
-                      <thead>
-                        <tr>
-                          <th>先修知识点</th>
-                          <th>当前</th>
-                          <th>缺口</th>
-                          <th style="text-align: right">预计贡献</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr v-for="step in whatIf.steps" :key="step.kpCode">
-                          <td>{{ step.name }}</td>
-                          <td>{{ pct(step.mastery) }}</td>
-                          <td>{{ pct(step.gap) }}</td>
-                          <td style="text-align: right" class="whatif-contrib">+{{ pct(step.contribution) }}</td>
-                        </tr>
-                      </tbody>
-                    </table>
-                    <p v-else class="whatif-empty-tip">上游先修已达到目标水平，无额外可压缩缺口。</p>
-                  </template>
-                  <div v-else class="whatif-placeholder">
-                    <GitBranch :size="15" style="color: #4ba3e3" />
-                    <p>点击左侧任意知识点，模拟将上游先修补至 {{ pct(0.8) }} 后的预期掌握度跃升。</p>
                   </div>
                 </div>
               </div>
-              <p v-else class="pred-empty">
-                完成一次试卷归因后，这里会给出各考点的置信区间与反事实先修提分模拟。
-              </p>
             </div>
+          </section>
 
-            <div v-else key="growth" class="deep-body">
-              <GrowthAnalyticsSection :subject="subjectStore.activeSubject" />
-            </div>
-          </Transition>
-        </section>
-      </template>
+          <!-- 行 3：7:5 对称攻克层（左：薄弱考点队列；右：常驻考点根因与提分沙盘，自动预选首项） -->
+          <section class="ws-row ws-row--detail">
+              <div class="ws-panel ws-kp-list">
+                <div class="ws-kp-list__head">
+                  <div class="ws-kp-list__title-wrap">
+                    <h2 class="panel-title">薄弱知识点攻克队列</h2>
+                    <span v-if="focusedChapter" class="ws-filter-chip">
+                      {{ focusedChapter.chapter }}
+                      <button type="button" aria-label="清除章节筛选" @click="focusedChapter = null">
+                        <X :size="11" />
+                      </button>
+                    </span>
+                    <span class="panel-meta num-tabular">{{ filteredWeakList.length }} 项</span>
+                  </div>
+                  <button type="button" class="text-link" @click="router.push('/task/latest')">
+                    前往试卷归因台 <ArrowRight :size="12" />
+                  </button>
+                </div>
+
+                <div v-if="filteredWeakList.length" class="ws-kp-table">
+                  <div class="ws-kp-row ws-kp-row--head" aria-hidden="true">
+                    <span>知识点</span>
+                    <span>掌握度</span>
+                    <span>权重</span>
+                    <span style="text-align: right">状态</span>
+                  </div>
+                  <button
+                    v-for="row in filteredWeakList"
+                    :key="row.kpCode"
+                    type="button"
+                    class="ws-kp-row"
+                    :class="{ active: inspectedKp?.kpCode === row.kpCode }"
+                    @click="selectInspectorKp(row)"
+                  >
+                    <span class="ws-kp-name">
+                      <strong>{{ row.kpName }}</strong>
+                      <em>{{ row.chapter }}</em>
+                    </span>
+                    <span class="ws-kp-mastery num-tabular">
+                      <span class="ws-kp-bar">
+                        <i
+                          :style="{
+                            width: `${Math.max(4, Math.min(100, Math.round(row.mastery * 100)))}%`,
+                            background: row.mastery < 0.5 ? '#f43f5e' : row.mastery < 0.7 ? '#d4a24c' : '#4ba3e3'
+                          }"
+                        />
+                      </span>
+                      <b>{{ Math.round(row.mastery * 100) }}%</b>
+                    </span>
+                    <span class="ws-kp-weight num-tabular">{{ row.examWeight.toFixed(2) }}</span>
+                    <span class="ws-kp-status">
+                      <template v-if="inspectedKp?.kpCode === row.kpCode">
+                        <em class="is-inspecting">检视中</em>
+                      </template>
+                      <template v-else>
+                        根因溯源 <ArrowRight :size="12" />
+                      </template>
+                    </span>
+                  </button>
+                </div>
+                <div v-else-if="focusedChapter && overview.weakTopList?.length" class="ws-empty-inline">
+                  <span>章节「{{ focusedChapter.chapter }}」下暂无薄弱考点。</span>
+                  <button type="button" class="text-link" @click="focusedChapter = null">查看全部</button>
+                </div>
+                <p v-else class="ws-empty-inline">当前学科暂无薄弱考点，上传试卷归因后自动排序。</p>
+              </div>
+
+            <!-- 右侧常驻：考点根因与提分沙盘 -->
+            <aside ref="kpInspectorRef" class="ws-panel ws-kp-inspector" aria-label="考点根因与提分沙盘">
+              <Transition name="insp-morph" mode="out-in">
+                <div v-if="inspectedKp" :key="inspectedKp.kpCode" class="insp-pane">
+                  <div class="insp-kp-topbar">
+                    <div class="insp-kp-header">
+                      <h2 class="insp-kp-name">{{ inspectedKp.kpName }}</h2>
+                      <div class="insp-kp-meta num-tabular">
+                        <span v-if="inspectedKp.chapter" class="ws-chip">{{ inspectedKp.chapter }}</span>
+                        <span class="ws-chip ws-chip--accent">掌握 {{ Math.round(inspectedKp.mastery * 100) }}%</span>
+                        <span v-if="inspectedKp.examWeight > 0" class="ws-chip">权重 {{ inspectedKp.examWeight.toFixed(2) }}</span>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      class="insp-expand-btn"
+                      @click="openKpGraph(inspectedKp.kpCode, inspectedKp.kpName)"
+                    >
+                      <Maximize2 :size="12" />展开大图
+                    </button>
+                  </div>
+
+                  <p v-if="inspectedPrediction" class="insp-interval-note num-tabular">
+                    90% 置信区间 {{ pct(inspectedPrediction.lower) }}–{{ pct(inspectedPrediction.upper) }} · 把握度 {{ pct(inspectedPrediction.confidence) }}
+                  </p>
+
+                  <section v-loading="inspectorGraphLoading" class="insp-sub">
+                    <div class="insp-head">
+                      <h3 class="insp-title">先修根因链</h3>
+                      <span class="panel-meta num-tabular">{{ inspectorPrereqNodes.length }} 个节点</span>
+                    </div>
+                    <ul v-if="inspectorPrereqNodes.length" class="insp-prereq-list">
+                      <li
+                        v-for="node in inspectorPrereqNodes"
+                        :key="node.code"
+                        class="insp-prereq-item"
+                        :class="{ 'is-root': node.isRootCause, 'is-target': node.depth === 0 }"
+                      >
+                        <span class="insp-prereq-depth num-tabular">L{{ node.depth }}</span>
+                        <span class="insp-prereq-copy">
+                          <strong>{{ node.name }}</strong>
+                          <em>{{ node.chapter }}</em>
+                        </span>
+                        <span v-if="node.isRootCause" class="insp-root-tag">根因</span>
+                        <span class="insp-prereq-pct num-tabular">{{ Math.round(node.mastery * 100) }}%</span>
+                      </li>
+                    </ul>
+                    <p v-else-if="!inspectorGraphLoading" class="insp-empty">暂无上游先修依赖节点。</p>
+                  </section>
+
+                  <section v-loading="inspectorWhatIfLoading" class="insp-sub">
+                    <div class="insp-head">
+                      <h3 class="insp-title">提分沙盘推演</h3>
+                      <span v-if="inspectorWhatIf" class="whatif-gain num-tabular">+{{ pct(inspectorWhatIf.gain) }}</span>
+                    </div>
+                    <template v-if="inspectorWhatIf">
+                      <div class="whatif-projection num-tabular">
+                        <span class="whatif-now">{{ pct(inspectorWhatIf.current) }}</span>
+                        <ArrowRight :size="14" class="whatif-arrow" />
+                        <span class="whatif-after">{{ pct(inspectorWhatIf.projected) }}</span>
+                        <span class="whatif-note">补至 {{ pct(inspectorWhatIf.targetLevel) }}</span>
+                      </div>
+                      <div class="whatif-gauge" aria-hidden="true">
+                        <div
+                          class="whatif-gauge__proj"
+                          :style="{ width: `${Math.min(100, Math.round(inspectorWhatIf.projected * 100))}%` }"
+                        />
+                        <div
+                          class="whatif-gauge__now"
+                          :style="{ width: `${Math.min(100, Math.round(inspectorWhatIf.current * 100))}%` }"
+                        />
+                      </div>
+                      <ul v-if="inspectorWhatIf.steps.length" class="insp-step-list num-tabular">
+                        <li v-for="step in inspectorWhatIf.steps" :key="step.kpCode">
+                          <span class="insp-step-name">{{ step.name }}</span>
+                          <span class="insp-step-gap">缺口 {{ pct(step.gap) }}</span>
+                          <span class="whatif-contrib">+{{ pct(step.contribution) }}</span>
+                        </li>
+                      </ul>
+                      <p v-else class="whatif-empty-tip">上游先修已达到目标水平，无额外可压缩缺口。</p>
+                    </template>
+                    <p v-else-if="!inspectorWhatIfLoading" class="insp-empty">暂无可推演的反事实路径。</p>
+                  </section>
+
+                  <div class="insp-footer-actions">
+                    <el-button size="small" @click="router.push('/task/latest')">试卷归因台</el-button>
+                    <el-button size="small" type="primary" @click="router.push('/review')">进入复习</el-button>
+                  </div>
+                </div>
+
+                <div v-else key="empty" class="ws-kp-empty">
+                  <GitBranch :size="18" style="color: #4ba3e3" />
+                  <p>当前学科暂无薄弱考点，上传试卷完成归因后，这里会自动展示首要根因链与提分沙盘。</p>
+                </div>
+              </Transition>
+            </aside>
+          </section>
+        </template>
 
       <!-- ======================== 模式 B：3D 剧场透视翻页模式 ======================== -->
       <section v-else-if="overview && stageMode === 'deck'" class="deck-shell">
@@ -1545,7 +1737,7 @@ onBeforeUnmount(() => {
 
           <template #slide-3>
             <div class="deck-growth-wrap">
-              <ActivityRings :rings="activityRings" :size="128" />
+              <ActivityRings :rings="activityRings" :size="148" />
               <GrowthAnalyticsSection :subject="subjectStore.activeSubject" />
             </div>
           </template>
@@ -3364,6 +3556,1579 @@ onBeforeUnmount(() => {
   }
   .deck-core-box {
     min-height: 260px;
+  }
+}
+
+/* ============ Master-Detail 工作台与右侧 Sticky Inspector ============ */
+.ws-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 4px 0 16px;
+  margin-bottom: 8px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.ws-header__left {
+  min-width: 0;
+  flex: 1;
+}
+
+.ws-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: #f8fafc;
+}
+
+.ws-meta {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* 统一四列指标带 */
+.ws-kpi-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) repeat(3, minmax(0, 1fr));
+  margin-bottom: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 10px;
+  background: rgba(15, 23, 36, 0.72);
+  overflow: hidden;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.ws-kpi {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 13px 16px;
+  min-width: 0;
+  border-right: 1px solid rgba(148, 163, 184, 0.12);
+  box-sizing: border-box;
+}
+
+.ws-kpi:last-child {
+  border-right: none;
+}
+
+.ws-kpi--action {
+  border-top: none;
+  border-bottom: none;
+  border-left: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: background-color 0.15s ease;
+}
+
+.ws-kpi--action:hover {
+  background: rgba(244, 63, 94, 0.06);
+}
+
+.ws-kpi__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ws-kpi__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.ws-kpi__label--alert {
+  color: #fda4af;
+}
+
+.ws-kpi__delta {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #2dd4bf;
+}
+
+.ws-kpi__delta.down {
+  color: #fda4af;
+}
+
+.ws-bench-switch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 1px;
+  border-radius: 5px;
+  background: rgba(10, 16, 26, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.ws-bench-switch button {
+  padding: 1px 6px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 11.5px;
+  font-family: var(--font-mono);
+  cursor: pointer;
+}
+
+.ws-bench-switch button.active {
+  background: rgba(56, 189, 248, 0.2);
+  color: #edf5fe;
+  font-weight: 600;
+}
+
+.ws-kpi__val-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ws-kpi__val {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.ws-kpi__val--lg {
+  font-size: 30px;
+}
+
+.ws-kpi__val .ws-kpi__unit {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-left: 3px;
+}
+
+.ws-kpi__val--teal {
+  color: #2dd4bf;
+}
+
+.ws-kpi__val--coral {
+  color: #fda4af;
+}
+
+.ws-kpi__hint {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.ws-kpi__hint em {
+  font-style: normal;
+  font-weight: 600;
+}
+
+.ws-kpi__hint em.up {
+  color: #2dd4bf;
+}
+
+.ws-kpi__hint em.down {
+  color: #fda4af;
+}
+
+.ws-kpi__sub {
+  font-size: 11.5px;
+  color: var(--ink-subtle);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ws-bench-bar {
+  position: relative;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(148, 163, 184, 0.14);
+  margin-top: 2px;
+}
+
+.ws-bench-bar__fill {
+  height: 100%;
+  border-radius: 99px;
+  background: #4ba3e3;
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ws-bench-bar__fill.is-amber {
+  background: #d4a24c;
+}
+
+.ws-bench-bar__fill.is-vermilion {
+  background: #f43f5e;
+}
+
+.ws-bench-bar__tick {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 1.5px;
+  background: rgba(241, 245, 249, 0.72);
+}
+
+/* 两行等高 7:5 网格（与上方 Bento 同用 12 列纵缝，杜绝右侧黑洞） */
+.ws-row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.ws-row--charts {
+  margin-bottom: 16px;
+}
+
+.ws-stage,
+.ws-kp-list {
+  grid-column: span 7;
+  display: flex;
+  flex-direction: column;
+}
+
+.ws-errors-panel,
+.ws-kp-inspector {
+  grid-column: span 5;
+  display: flex;
+  flex-direction: column;
+}
+
+.ws-errors-panel {
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.ws-err-divider {
+  height: 1px;
+  background: rgba(148, 163, 184, 0.11);
+}
+
+.ws-err-sub {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ws-closure-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.ws-closure-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ws-closure-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.ws-closure-meta b {
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+.ws-closure-track {
+  height: 5px;
+  border-radius: 99px;
+  background: rgba(148, 163, 184, 0.14);
+  overflow: hidden;
+}
+
+.ws-closure-track i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ws-kp-inspector .insp-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.ws-kp-inspector .insp-kp-topbar {
+  padding: 0 0 12px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.11);
+  background: transparent;
+  align-items: flex-start;
+}
+
+.ws-kp-inspector .insp-sub {
+  padding-top: 2px;
+}
+
+.ws-kp-inspector .insp-footer-actions {
+  margin-top: auto;
+  padding: 12px 0 0;
+  border-top: 1px solid rgba(148, 163, 184, 0.11);
+  background: transparent;
+}
+
+.ws-kp-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  padding: 28px 18px;
+  color: var(--ink-muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.ws-panel {
+  border: none;
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(20, 31, 47, 0.88) 0%, rgba(12, 20, 32, 0.92) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 10px 28px -16px rgba(2, 6, 14, 0.72);
+  padding: 18px 20px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.ws-stage__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.ws-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.ws-tabs button {
+  padding: 5px 11px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.ws-tabs button:hover {
+  color: var(--ink-primary);
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.ws-tabs button.active {
+  background: rgba(56, 189, 248, 0.16);
+  color: #edf5fe;
+  font-weight: 600;
+}
+
+.ws-stage__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ws-hud {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.ws-hud strong {
+  color: #7dd3fc;
+}
+
+.ws-chart-stage {
+  width: 100%;
+  height: 270px;
+}
+
+.ws-orbit-stage {
+  min-height: 270px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ws-core-stage {
+  height: 310px;
+  min-width: 0;
+}
+
+.ws-growth-stage {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+/* 薄弱考点结构化列表 */
+.ws-kp-list__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.ws-kp-list__title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ws-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 11.5px;
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+.ws-filter-chip button {
+  display: inline-flex;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+.ws-kp-table {
+  display: flex;
+  flex-direction: column;
+}
+
+.ws-kp-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(110px, 0.95fr) 64px 92px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 10px;
+  border: none;
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  background: transparent;
+  color: var(--ink-primary);
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: background-color 0.14s ease;
+  box-sizing: border-box;
+}
+
+.ws-kp-row:hover {
+  background: rgba(148, 163, 184, 0.06);
+}
+
+.ws-kp-row.active {
+  background: rgba(56, 189, 248, 0.1);
+}
+
+.ws-kp-row--head {
+  padding-top: 4px;
+  padding-bottom: 8px;
+  border-top: none;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-subtle);
+  cursor: default;
+}
+
+.ws-kp-row--head:hover {
+  background: transparent;
+}
+
+.ws-kp-name {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ws-kp-name strong {
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ws-kp-name em {
+  font-style: normal;
+  font-size: 11.5px;
+  color: var(--ink-subtle);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ws-kp-mastery {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ws-kp-bar {
+  flex: 1;
+  height: 5px;
+  border-radius: 99px;
+  background: rgba(148, 163, 184, 0.14);
+  overflow: hidden;
+}
+
+.ws-kp-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+}
+
+.ws-kp-mastery b {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  width: 34px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.ws-kp-weight {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.ws-kp-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.ws-kp-status .is-inspecting {
+  font-style: normal;
+  color: #7dd3fc;
+  font-weight: 600;
+}
+
+.ws-empty-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 4px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* 右侧 Sticky Inspector */
+.ws-inspector {
+  grid-column: span 5;
+  position: sticky;
+  top: 16px;
+  border: none;
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(20, 31, 47, 0.88) 0%, rgba(12, 20, 32, 0.92) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 10px 28px -16px rgba(2, 6, 14, 0.72);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.insp-section {
+  padding: 14px 15px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  min-width: 0;
+}
+
+.insp-section:last-child {
+  border-bottom: none;
+}
+
+.insp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.insp-title {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.insp-pred-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.insp-pred-item {
+  padding: 8px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(10, 16, 26, 0.42);
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.insp-pred-item:hover {
+  border-color: rgba(56, 189, 248, 0.42);
+  background: rgba(56, 189, 248, 0.06);
+}
+
+.insp-kp-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(10, 16, 26, 0.35);
+}
+
+.insp-back-btn,
+.insp-expand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 11.5px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+}
+
+.insp-back-btn:hover,
+.insp-expand-btn:hover {
+  color: var(--ink-primary);
+  background: rgba(148, 163, 184, 0.1);
+}
+
+.insp-kp-name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--ink-primary);
+}
+
+.insp-kp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.ws-chip {
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+  background: rgba(148, 163, 184, 0.1);
+}
+
+.ws-chip--accent {
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.14);
+}
+
+.insp-interval-note {
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.insp-prereq-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.insp-prereq-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 6px;
+  background: rgba(10, 16, 26, 0.42);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.insp-prereq-item.is-root {
+  border-color: rgba(244, 63, 94, 0.36);
+  background: rgba(244, 63, 94, 0.08);
+}
+
+.insp-prereq-item.is-target {
+  border-color: rgba(56, 189, 248, 0.32);
+}
+
+.insp-prereq-depth {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-subtle);
+  flex-shrink: 0;
+}
+
+.insp-prereq-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.insp-prereq-copy strong {
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.insp-prereq-copy em {
+  font-style: normal;
+  font-size: 11.5px;
+  color: var(--ink-subtle);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.insp-root-tag {
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #fda4af;
+  background: rgba(244, 63, 94, 0.16);
+  flex-shrink: 0;
+}
+
+.insp-prereq-pct {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  flex-shrink: 0;
+}
+
+.insp-step-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.insp-step-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.insp-step-list li:last-child {
+  border-bottom: none;
+}
+
+.insp-step-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-secondary);
+}
+
+.insp-step-gap {
+  font-size: 11.5px;
+  color: var(--ink-subtle);
+  flex-shrink: 0;
+}
+
+.insp-empty {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.insp-footer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 15px;
+  background: rgba(10, 16, 26, 0.35);
+}
+
+@media (max-width: 1120px) {
+  .ws-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ws-kpi:nth-child(2) {
+    border-right: none;
+  }
+  .ws-kpi:nth-child(1),
+  .ws-kpi:nth-child(2) {
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  }
+  .ws-row {
+    grid-template-columns: 1fr;
+  }
+  .ws-stage,
+  .ws-kp-list,
+  .ws-errors-panel,
+  .ws-kp-inspector {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .ws-kp-row {
+    grid-template-columns: minmax(0, 1fr) 92px;
+  }
+  .ws-kp-row--head span:nth-child(3),
+  .ws-kp-row--head span:nth-child(4),
+  .ws-kp-weight,
+  .ws-kp-status {
+    display: none;
+  }
+}
+
+/* ============ Editorial Bento 错落展板拼盘（无框雕塑感 · 与下方 7:5 纵缝对齐） ============ */
+.bento-mosaic {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: minmax(146px, auto) minmax(186px, auto);
+  gap: 16px;
+  margin-bottom: 16px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.bm-card {
+  position: relative;
+  border: none;
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(20, 31, 47, 0.88) 0%, rgba(12, 20, 32, 0.92) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 10px 28px -16px rgba(2, 6, 14, 0.72);
+  padding: 16px 18px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  animation: bentoReveal 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--reveal-i, 0) * 55ms);
+  transition: box-shadow 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bm-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    300px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(125, 211, 252, 0.1),
+    transparent 65%
+  );
+  transition: opacity 0.24s ease;
+}
+
+.bm-card:hover::before {
+  opacity: 1;
+}
+
+.bm-card:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(186, 230, 253, 0.14),
+    0 14px 32px -14px rgba(2, 6, 14, 0.8);
+}
+
+@keyframes bentoReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bm-card__head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bm-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 550;
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
+}
+
+.bm-kicker.is-alert {
+  color: #fda4af;
+}
+
+/* 7×2 C 位主视觉 */
+.bm-hero {
+  grid-column: span 7;
+  grid-row: span 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(240px, 1fr);
+  gap: 10px;
+  padding: 22px 24px;
+  box-shadow:
+    inset 0 1px 0 rgba(186, 230, 253, 0.12),
+    0 14px 36px -18px rgba(2, 6, 14, 0.8);
+  background:
+    radial-gradient(ellipse 75% 70% at 12% 14%, rgba(56, 189, 248, 0.12), transparent 65%),
+    radial-gradient(circle at 82% 52%, rgba(56, 189, 248, 0.08), transparent 58%),
+    linear-gradient(155deg, rgba(21, 33, 50, 0.94) 0%, rgba(11, 18, 30, 0.96) 100%);
+}
+
+.bm-hero__copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  min-width: 0;
+}
+
+.bm-hero__top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bm-display-num {
+  display: flex;
+  align-items: baseline;
+  gap: 1px;
+  margin-top: 2px;
+}
+
+.bm-num-int {
+  font-size: 92px;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  color: #f8fafc;
+}
+
+.bm-num-int.inst-val--vermilion {
+  color: #fff1f2;
+  text-shadow: 0 0 42px rgba(244, 63, 94, 0.28);
+}
+
+.bm-num-int.inst-val--amber {
+  color: #fef3c7;
+}
+
+.bm-num-int.inst-val--cyan {
+  color: #e0f2fe;
+}
+
+.bm-num-dec {
+  font-size: 36px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink-muted);
+}
+
+.bm-num-dec small {
+  font-size: 18px;
+  margin-left: 2px;
+  color: var(--ink-subtle);
+}
+
+.bm-hero__bench {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bm-diagnosis {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
+.bm-diagnosis em {
+  font-style: normal;
+  font-weight: 650;
+}
+
+.bm-diagnosis em.up {
+  color: #2dd4bf;
+}
+
+.bm-diagnosis em.down {
+  color: #fda4af;
+}
+
+.bm-root-pill {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(244, 63, 94, 0.28);
+  background: rgba(244, 63, 94, 0.08);
+  color: var(--ink-primary);
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.bm-root-pill:hover {
+  background: rgba(244, 63, 94, 0.14);
+  border-color: rgba(244, 63, 94, 0.52);
+  transform: translateX(2px);
+}
+
+.bm-root-pill--calm {
+  cursor: default;
+  border-color: rgba(148, 163, 184, 0.16);
+  background: rgba(148, 163, 184, 0.06);
+}
+
+.bm-root-pill--calm:hover {
+  transform: none;
+  border-color: rgba(148, 163, 184, 0.16);
+  background: rgba(148, 163, 184, 0.06);
+}
+
+.bm-root-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f43f5e;
+  box-shadow: 0 0 10px rgba(244, 63, 94, 0.8);
+  flex-shrink: 0;
+}
+
+.bm-root-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  overflow: hidden;
+}
+
+.bm-root-text b {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #fda4af;
+  flex-shrink: 0;
+}
+
+.bm-root-text strong {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bm-root-text em {
+  font-style: normal;
+  font-size: 11.5px;
+  color: #fda4af;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.bm-root-arrow {
+  color: #fda4af;
+  flex-shrink: 0;
+}
+
+.bm-hero__art {
+  position: relative;
+  z-index: 1;
+  margin: -20px -22px -20px -8px;
+  min-height: 310px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 磨砂行动轨（3列×1行） */
+.bm-actions {
+  grid-column: span 3;
+  grid-row: span 1;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bm-act-list {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.bm-act-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 8px 4px;
+  border: none;
+  border-top: 1px solid rgba(148, 163, 184, 0.11);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  transition: background-color 0.14s ease, padding-left 0.16s ease;
+}
+
+.bm-act-row:first-child {
+  border-top: none;
+}
+
+.bm-act-row:hover {
+  background: rgba(148, 163, 184, 0.05);
+  padding-left: 8px;
+}
+
+.bm-act-idx {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.bm-act-idx.is-coral {
+  color: #fda4af;
+}
+
+.bm-act-idx.is-blue {
+  color: #7dd3fc;
+}
+
+.bm-act-idx.is-teal {
+  color: #5eead4;
+}
+
+.bm-act-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bm-act-copy strong {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bm-act-copy span {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bm-act-arrow {
+  color: var(--ink-subtle);
+  flex-shrink: 0;
+  transition: transform 0.16s ease, color 0.16s ease;
+}
+
+.bm-act-row:hover .bm-act-arrow {
+  transform: translateX(3px);
+  color: var(--ink-primary);
+}
+
+.bm-act-foot {
+  position: relative;
+  z-index: 1;
+  padding-top: 10px;
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  font-size: 11.5px;
+  color: var(--ink-subtle);
+}
+
+.bm-act-foot b {
+  color: var(--ink-secondary);
+}
+
+/* 宣言砖（5列×1行）：待复习>0 朱砂陶瓷，清零态翡翠青瓷 */
+.bm-tile-review {
+  grid-column: span 5;
+  grid-row: span 1;
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  border: none;
+  background: linear-gradient(135deg, #e11d48 0%, #9f1239 58%, #4c0519 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 12px 30px -14px rgba(225, 29, 72, 0.45);
+}
+
+.bm-tile-review:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 16px 34px -14px rgba(225, 29, 72, 0.56);
+}
+
+.bm-tile-review.is-clear {
+  background: linear-gradient(135deg, #0d9488 0%, #115e59 58%, #042f2e 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 12px 30px -14px rgba(13, 148, 136, 0.42);
+}
+
+.bm-tile-review.is-clear:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 16px 34px -14px rgba(13, 148, 136, 0.52);
+}
+
+.bm-review-left {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.bm-review-right {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  min-width: 0;
+  flex: 1;
+}
+
+.bm-review-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.bm-kicker.is-on-crimson {
+  color: rgba(255, 241, 242, 0.88);
+}
+
+.beacon-pulse--white {
+  background: #ffffff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+}
+
+.bm-big-stat {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 62px;
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  color: #ffffff;
+  margin-top: 6px;
+}
+
+.bm-unit {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+  letter-spacing: 0;
+}
+
+.bm-unit.is-on-crimson {
+  color: rgba(255, 241, 242, 0.85);
+}
+
+.bm-tile-sub {
+  position: relative;
+  z-index: 1;
+  font-size: 11.5px;
+  color: var(--ink-subtle);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bm-tile-sub.is-on-crimson {
+  color: rgba(255, 241, 242, 0.8);
+}
+
+.bm-pulse-svg {
+  width: 100%;
+  max-width: 190px;
+  height: 40px;
+  pointer-events: none;
+  opacity: 0.95;
+}
+
+/* 哑光黑曜石精密砖（2列×1行）：归档档案 + 校对闭环 */
+.bm-tile-archive {
+  grid-column: span 2;
+  grid-row: span 1;
+  padding: 16px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  border: none;
+  background: #080c13;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 10px 26px -16px rgba(0, 0, 0, 0.85);
+}
+
+.bm-arch-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.bm-arch-val {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #f1f5f9;
+  white-space: nowrap;
+}
+
+.bm-arch-bottom {
+  position: relative;
+  z-index: 1;
+  padding-top: 9px;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bm-arch-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.bm-arch-meta b.is-teal {
+  color: #2dd4bf;
+  font-weight: 650;
+}
+
+.bm-arch-bar {
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(148, 163, 184, 0.14);
+  overflow: hidden;
+}
+
+.bm-arch-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: #2dd4bf;
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Inspector 变形过渡 */
+.insp-pane {
+  display: flex;
+  flex-direction: column;
+}
+
+.insp-morph-enter-active,
+.insp-morph-leave-active {
+  transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.insp-morph-enter-from {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.insp-morph-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+@media (max-width: 1220px) {
+  .bento-mosaic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+  }
+  .bm-hero,
+  .bm-tile-review {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .bm-tile-archive,
+  .bm-actions {
+    grid-column: span 1;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 900px) {
+  .bento-mosaic {
+    grid-template-columns: 1fr;
+  }
+  .bm-hero {
+    grid-template-columns: 1fr;
+  }
+  .bm-hero__art {
+    margin: 0;
+    min-height: 230px;
+  }
+  .bm-tile-review {
+    flex-direction: column;
+  }
+  .bm-review-right {
+    align-items: flex-start;
+  }
+  .bm-num-int {
+    font-size: 68px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bm-card,
+  .insp-morph-enter-active,
+  .insp-morph-leave-active {
+    animation: none !important;
+    transition: none !important;
   }
 }
 </style>

@@ -180,7 +180,7 @@ onBeforeUnmount(() => {
 <template>
   <div class="growth-bento" v-loading="loading">
     <!-- 第一行：5:7 等高双栏（左：90天热力图 + 事件构成；右：多卷成长对比趋势图） -->
-    <div class="growth-top-row">
+    <div class="growth-top-row" :class="{ 'is-single': !(comparison && comparison.exams.length) }">
       <section v-if="heatmap" class="sub-card heatmap-card">
         <div class="card-head">
           <div>
@@ -334,6 +334,10 @@ onBeforeUnmount(() => {
   grid-template-columns: minmax(320px, 5fr) minmax(380px, 7fr);
   gap: 14px;
   align-items: stretch;
+}
+
+.growth-top-row.is-single {
+  grid-template-columns: 1fr;
 }
 
 .growth-bottom-row {

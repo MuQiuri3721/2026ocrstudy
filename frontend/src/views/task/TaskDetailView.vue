@@ -673,7 +673,8 @@ useSwipe(mobileSwipeEl, {
 
 <template>
   <OpticalClickSpark>
-  <div class="page-container is-fill" v-loading="loading">
+  <div class="page-container is-fill task-page" v-loading="loading">
+    <div class="td-atmo" aria-hidden="true" />
     <!-- 失败态：接口异常时不能落到下面的「暂无试卷」空态里 -->
     <div v-if="!loading && loadError" class="paper-card" style="padding: 24px">
       <LoadErrorState
@@ -693,13 +694,13 @@ useSwipe(mobileSwipeEl, {
       <el-button type="primary" @click="router.push('/upload')">前往上传试卷</el-button>
     </div>
 
-    <header v-if="task && !isMobile" class="page-header optical-frame task-header">
+    <header v-if="task && !isMobile" class="page-header task-header td-masthead">
       <div class="task-header__main">
         <div class="telemetry-tag num-tabular">
           试卷归因 · {{ task.subjectName || subjectStore.getSubjectName(task.subject) }}
         </div>
-        <h1 class="page-header__title">{{ task.fileName }}</h1>
-        <p class="page-header__subtitle">{{ analysis?.summary }}</p>
+        <h1 class="page-header__title td-title">{{ task.fileName }}</h1>
+        <p v-if="analysis?.summary" class="page-header__subtitle td-summary-clamp" :title="analysis.summary">{{ analysis.summary }}</p>
       </div>
       <div class="header-actions">
         <el-button v-if="!isTaskRunning && !isTaskFailed" size="small" :loading="reanalyzing" @click="handleReanalyze">
@@ -711,7 +712,7 @@ useSwipe(mobileSwipeEl, {
             :type="scratchpadOpen ? 'primary' : undefined"
             @click="scratchpadOpen = !scratchpadOpen"
           >
-            <PenTool :size="13" style="margin-right: 5px" />{{ isTablet ? '分屏手写草稿' : '草稿演算板' }}
+            <PenTool :size="13" style="margin-right: 5px" />草稿演算板
           </el-button>
           <el-button size="small" :loading="exportingMd" @click="handleExportMarkdown">
             <Download :size="13" style="margin-right: 5px" />导出 MD
@@ -779,8 +780,8 @@ useSwipe(mobileSwipeEl, {
       </div>
     </section>
 
-    <!-- 紧凑单行工程指标条（手机端隐藏冗余遥测列） -->
-    <section v-if="analysis && !isTaskRunning && !isTaskFailed && !isMobile" class="metrics-bar paper-card optical-frame num-tabular">
+    <!-- 紧凑单行光学遥测条（无外框，释放 ~90px 纵向阅卷空间） -->
+    <section v-if="analysis && !isTaskRunning && !isTaskFailed && !isMobile" class="metrics-bar td-telemetry-strip num-tabular">
       <div class="metric-cell">
         <span class="metric-label">卷面得分</span>
         <strong class="metric-val">{{ scoreSummary.hasGraded ? `${scoreSummary.earned} / ${scoreSummary.full}` : '未批改' }}</strong>
@@ -794,11 +795,11 @@ useSwipe(mobileSwipeEl, {
         <strong class="metric-val">{{ (analysis.vlmTriggerRate * 100).toFixed(1) }}%</strong>
       </div>
       <div class="metric-cell">
-        <span class="metric-label">引用 ID 违规率</span>
-        <strong class="metric-val metric-val--jade">{{ (analysis.citationViolationRate * 100).toFixed(1) }}% 闭合</strong>
+        <span class="metric-label">知识依据闭合度</span>
+        <strong class="metric-val metric-val--jade">{{ ((1 - analysis.citationViolationRate) * 100).toFixed(1) }}% 闭合</strong>
       </div>
       <div class="metric-cell">
-        <span class="metric-label">二次校验拒答率</span>
+        <span class="metric-label">低置信转校对率</span>
         <strong class="metric-val">{{ (analysis.refusalRate * 100).toFixed(1) }}%</strong>
       </div>
     </section>
@@ -816,7 +817,7 @@ useSwipe(mobileSwipeEl, {
       </Pane>
 
       <Pane :size="53" :min-size="38" class="split-col right-col">
-        <div class="paper-card optical-frame q-strip-card">
+        <div class="q-strip-card td-darkroom-strip">
           <div class="q-strip-head">
             <div class="filter-pills">
               <button type="button" :class="{ active: filterMode === 'all' }" @click="filterMode = 'all'">
@@ -852,7 +853,7 @@ useSwipe(mobileSwipeEl, {
         </div>
 
         <!-- 当前选中题目详情与深度归因 -->
-        <div v-if="selectedQuestion" class="paper-card optical-frame detail-card">
+        <div v-if="selectedQuestion" class="detail-card td-darkroom-pane">
           <div class="detail-head">
             <div class="detail-badges">
               <span class="q-index-tag num-tabular">第 {{ selectedQuestion.qid }} 题</span>
@@ -906,9 +907,16 @@ useSwipe(mobileSwipeEl, {
           </div>
 
           <div v-if="visibleKnowledgePoints.length" class="kp-row">
-            <span v-for="kp in visibleKnowledgePoints" :key="kp.kpCode" class="kp-tag">
-              {{ kp.kpName }}
-            </span>
+            <button
+              v-for="kp in visibleKnowledgePoints"
+              :key="kp.kpCode"
+              type="button"
+              class="kp-tag kp-tag--link"
+              :title="`前往知识库查看「${kp.kpName}」卡片与先修链`"
+              @click="router.push({ path: '/knowledge', query: { kp: kp.kpCode, subject: task.subject } })"
+            >
+              {{ kp.kpName }} <span aria-hidden="true">↗</span>
+            </button>
           </div>
 
           <!-- 诊断四标签：GlassTabs 液态透镜切换 + 平滑过渡 -->
@@ -967,6 +975,7 @@ useSwipe(mobileSwipeEl, {
               v-if="selectedAnalysis && selectedAnalysis.rootCauseChain.length"
               :nodes="selectedAnalysis.rootCauseChain"
               :edges="selectedAnalysis.rootCauseEdges"
+              @navigate-kp="(code) => router.push({ path: '/knowledge', query: { kp: code, subject: task?.subject || subjectStore.activeSubject } })"
             />
             <div v-else class="correct-placeholder">本题无上游薄弱根因告警。</div>
           </div>
@@ -1307,6 +1316,7 @@ useSwipe(mobileSwipeEl, {
             v-if="selectedAnalysis && selectedAnalysis.rootCauseChain.length"
             :nodes="selectedAnalysis.rootCauseChain"
             :edges="selectedAnalysis.rootCauseEdges"
+            @navigate-kp="(code) => router.push({ path: '/knowledge', query: { kp: code, subject: task?.subject || subjectStore.activeSubject } })"
           />
           <div v-else class="correct-placeholder">本题无上游薄弱根因告警。</div>
         </div>
@@ -1404,8 +1414,74 @@ useSwipe(mobileSwipeEl, {
 </template>
 
 <style scoped>
+/* ── 精密审阅暗房氛围层：顶边光学微晕 + 胶片微粒 ── */
+.task-page {
+  position: relative;
+  isolation: isolate;
+}
+
+.task-page > :not(.td-atmo) {
+  position: relative;
+  z-index: 1;
+}
+
+.td-atmo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.td-atmo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(62% 38% at 24% 0%, rgba(56, 189, 248, 0.1) 0%, transparent 72%),
+    radial-gradient(46% 32% at 86% 0%, rgba(45, 212, 191, 0.06) 0%, transparent 70%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+}
+
+.td-atmo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: 0.036;
+}
+
 .task-header {
-  align-items: flex-start;
+  align-items: center;
+}
+
+.td-masthead {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 2px 0 10px;
+  margin-bottom: 0;
+  gap: 12px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.td-title {
+  font-size: 20px;
+  line-height: 1.25;
+  margin: 2px 0;
+}
+
+.td-summary-clamp {
+  margin: 0;
+  font-size: 12.5px;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .sub-tabs-glass {
@@ -1465,17 +1541,24 @@ useSwipe(mobileSwipeEl, {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   align-items: center;
-  padding: 8px 4px;
-  margin-bottom: 16px;
+  padding: 0;
+  margin-bottom: 10px;
+}
+
+.td-telemetry-strip {
+  min-height: 36px;
+  background: rgba(8, 14, 24, 0.48);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
 }
 
 .metric-cell {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  padding: 4px 12px;
-  border-right: 1px solid var(--border-hairline);
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+  border-right: 1px solid rgba(148, 163, 184, 0.12);
   min-width: 0;
 }
 
@@ -1484,13 +1567,13 @@ useSwipe(mobileSwipeEl, {
 }
 
 .metric-label {
-  font-size: 12px;
-  color: var(--ink-muted);
+  font-size: 11.5px;
+  color: var(--ink-subtle);
   white-space: nowrap;
 }
 
 .metric-val {
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 700;
   color: var(--ink-primary);
   white-space: nowrap;
@@ -1532,7 +1615,13 @@ useSwipe(mobileSwipeEl, {
 }
 
 .q-strip-card {
-  padding: 14px 16px;
+  padding: 12px 16px;
+}
+
+.td-darkroom-strip {
+  background: rgba(11, 19, 31, 0.72);
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
 }
 
 .q-strip-head {
@@ -1551,19 +1640,19 @@ useSwipe(mobileSwipeEl, {
 }
 
 .filter-pills button {
-  border: 1px solid var(--border-hairline);
-  background: var(--bg-surface-muted);
+  border: 1px solid transparent;
+  background: rgba(148, 163, 184, 0.08);
   color: var(--ink-secondary);
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: 4px;
   font-size: 12px;
   cursor: pointer;
 }
 
 .filter-pills button.active {
-  background: var(--brand-indigo);
-  color: #FFFFFF;
-  border-color: var(--brand-indigo);
+  background: rgba(56, 189, 248, 0.18);
+  color: #e0f2fe;
+  border-color: rgba(56, 189, 248, 0.45);
 }
 
 .strip-hint {
@@ -1574,19 +1663,19 @@ useSwipe(mobileSwipeEl, {
 .q-num-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 7px;
 }
 
 .q-chip {
   position: relative;
-  min-width: 48px;
-  height: 34px;
-  padding: 0 12px;
-  border-radius: 8px;
-  border: 1px solid var(--border-hairline);
-  background: var(--bg-surface);
+  min-width: 46px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 4px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(15, 23, 38, 0.78);
   font-weight: 700;
-  font-size: 12.5px;
+  font-size: 12px;
   cursor: pointer;
   color: var(--ink-primary);
   transition: all 0.15s ease;
@@ -1629,7 +1718,12 @@ useSwipe(mobileSwipeEl, {
 }
 
 .detail-card {
-  padding: 20px 22px 24px;
+  padding: 18px 20px 22px;
+}
+
+.td-darkroom-pane {
+  background: rgba(11, 19, 31, 0.72);
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
 }
 
 .detail-head {
@@ -1666,9 +1760,10 @@ useSwipe(mobileSwipeEl, {
 
 .stem-box {
   padding: 14px 16px;
-  background: var(--bg-surface-muted);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-md);
+  background: rgba(7, 13, 23, 0.56);
+  border: none;
+  border-left: 2px solid rgba(148, 163, 184, 0.34);
+  border-radius: 0;
   font-size: 14.5px;
 }
 
@@ -1724,6 +1819,18 @@ useSwipe(mobileSwipeEl, {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+.kp-tag--link {
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.kp-tag--link:hover {
+  border-color: rgba(56, 189, 248, 0.55);
+  color: #e0f2fe;
+  background: rgba(56, 189, 248, 0.14);
 }
 
 .kp-tag {
@@ -1789,10 +1896,12 @@ useSwipe(mobileSwipeEl, {
 }
 
 .advice-box {
-  padding: 12px 14px;
-  border-radius: var(--radius-md);
-  background: rgba(245, 183, 49, 0.1);
-  border: 1px solid rgba(245, 183, 49, 0.32);
+  padding: 12px 15px;
+  border-radius: 0;
+  background: linear-gradient(90deg, rgba(245, 183, 49, 0.11) 0%, rgba(245, 183, 49, 0.025) 100%);
+  border: none;
+  border-left: 2px solid rgba(245, 183, 49, 0.72);
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
   font-size: 13.5px;
   margin-bottom: 14px;
 }
@@ -1806,10 +1915,12 @@ useSwipe(mobileSwipeEl, {
 .claim-item {
   display: flex;
   gap: 12px;
-  padding: 12px 14px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-hairline);
-  background: var(--bg-surface);
+  padding: 12px 15px;
+  border-radius: 0;
+  border: none;
+  border-left: 2px solid rgba(56, 189, 248, 0.5);
+  background: rgba(15, 25, 40, 0.68);
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
 }
 
 .claim-no {

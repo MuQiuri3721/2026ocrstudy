@@ -29,10 +29,10 @@ const activeRing = computed(() => {
 
 const ringMetrics = computed(() => {
   const cx = props.size / 2
-  const stroke = 10
-  const gap = 4.5
+  const stroke = props.size < 148 ? 7.5 : 9
+  const gap = props.size < 148 ? 3.5 : 4.5
   return props.rings.slice(0, 3).map((item, idx) => {
-    const r = cx - stroke / 2 - 4 - idx * (stroke + gap)
+    const r = cx - stroke / 2 - 3 - idx * (stroke + gap)
     const c = 2 * Math.PI * r
     const clamped = Math.max(0, Math.min(100, item.value))
     const offset = c * (1 - clamped / 100)
@@ -134,22 +134,22 @@ const ringMetrics = computed(() => {
 }
 
 .rings-center__val {
-  font-size: 20px;
+  font-size: 17px;
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.05;
 }
 
 .rings-center__val span {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 500;
   margin-left: 1px;
 }
 
 .rings-center__lbl {
-  margin-top: 3px;
-  font-size: 10.5px;
+  margin-top: 2px;
+  font-size: 10px;
   color: var(--ink-muted);
-  max-width: 72px;
+  max-width: 62px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

@@ -287,7 +287,7 @@ onBeforeUnmount(() => {
 
 .deck-viewport {
   position: relative;
-  min-height: 540px;
+  min-height: 590px;
   perspective: 1450px;
   transform-style: preserve-3d;
   overflow: hidden;
@@ -300,9 +300,12 @@ onBeforeUnmount(() => {
   left: 50%;
   width: min(1040px, 88%);
   margin-left: calc(min(1040px, 88%) / -2);
-  min-height: 510px;
-  padding: 16px 20px 20px;
-  border-radius: 10px;
+  height: 572px;
+  min-height: 572px;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 20px 18px;
+  border-radius: 14px;
   border: 1px solid var(--border-strong);
   background: linear-gradient(175deg, rgba(28, 42, 60, 0.96) 0%, rgba(19, 30, 44, 0.98) 100%);
   box-shadow: 0 22px 48px rgba(4, 10, 18, 0.58);
@@ -342,6 +345,13 @@ onBeforeUnmount(() => {
   color: var(--ink-muted);
 }
 
+.plate-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
 .plate-body.is-dimmed {
   pointer-events: none;
   opacity: 0.72;
@@ -360,6 +370,7 @@ onBeforeUnmount(() => {
     left: auto;
     width: 100%;
     margin-left: 0;
+    height: auto;
     min-height: 0;
     transform: none !important;
     display: none;

@@ -39,6 +39,14 @@ const filtered = computed(() =>
   })
 )
 
+const archiveStats = computed(() => {
+  const total = tasks.value.length
+  const doneCount = tasks.value.filter((t) => t.status === 'SUCCEEDED').length
+  const totalQuestions = tasks.value.reduce((acc, t) => acc + (t.questionCount ?? 0), 0)
+  const totalWrong = tasks.value.reduce((acc, t) => acc + (t.wrongCount ?? 0), 0)
+  return { total, doneCount, totalQuestions, totalWrong }
+})
+
 function statusMeta(st: TaskStatus): { label: string; cls: string } {
   if (st === 'SUCCEEDED') return { label: '已完成', cls: 'pill-badge--jade' }
   if (st === 'PARTIAL') return { label: '部分完成', cls: 'pill-badge--amber' }
@@ -161,12 +169,13 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="page-container is-fill" v-loading="loading">
-    <header class="page-header">
+  <div class="page-container is-fill history-page" v-loading="loading">
+    <div class="hx-atmo" aria-hidden="true" />
+    <header class="page-header hx-masthead">
       <div>
-        <div class="page-header__eyebrow">试卷档案 · 笔记导出</div>
-        <h1 class="page-header__title">历史试卷台账</h1>
-        <p class="page-header__subtitle">
+        <div class="page-header__eyebrow hx-eyebrow">试卷档案 · 杂志索引目录</div>
+        <h1 class="page-header__title hx-title">历史试卷台账</h1>
+        <p class="page-header__subtitle hx-subtitle">
           完整记录每次试卷解析与归因档案；支持部分完成任务免重识续跑、打印级 PDF 报告与双链笔记一键导出。
         </p>
       </div>
@@ -192,7 +201,26 @@ onBeforeUnmount(() => {
       </div>
     </header>
 
-    <div class="paper-card ledger-list num-tabular fill-grow">
+    <section class="hx-summary-strip num-tabular" aria-label="档案总览统计">
+      <div class="hx-stat">
+        <span class="hx-stat__label">归档卷数</span>
+        <strong class="hx-stat__val">{{ archiveStats.total }}<em class="hx-stat__unit">卷</em></strong>
+      </div>
+      <div class="hx-stat">
+        <span class="hx-stat__label">已完成分析</span>
+        <strong class="hx-stat__val hx-stat__val--jade">{{ archiveStats.doneCount }}<em class="hx-stat__unit">卷</em></strong>
+      </div>
+      <div class="hx-stat">
+        <span class="hx-stat__label">累计识别题数</span>
+        <strong class="hx-stat__val">{{ archiveStats.totalQuestions }}<em class="hx-stat__unit">题</em></strong>
+      </div>
+      <div class="hx-stat">
+        <span class="hx-stat__label">累计归因错题</span>
+        <strong class="hx-stat__val hx-stat__val--coral">{{ archiveStats.totalWrong }}<em class="hx-stat__unit">题</em></strong>
+      </div>
+    </section>
+
+    <div class="ledger-list num-tabular fill-grow">
       <div class="ledger-head">
         <span class="col-info">试卷与任务信息</span>
         <span class="col-meta">页码 / 题数</span>
@@ -200,9 +228,10 @@ onBeforeUnmount(() => {
         <span class="col-ops">操作</span>
       </div>
       <div v-auto-animate class="ledger-body">
-        <div v-for="t in filtered" :key="t.id" class="ledger-row">
+        <div v-for="(t, rowIdx) in filtered" :key="t.id" class="ledger-row">
           <div class="col-info">
             <div class="file-title">
+              <span class="hx-row-index">{{ String(rowIdx + 1).padStart(2, '0') }}</span>
               <span class="file-title__name" :title="t.fileName">{{ t.fileName }}</span>
               <StackedMetadataTags :tags="rowTags(t)" />
             </div>
@@ -214,7 +243,7 @@ onBeforeUnmount(() => {
             <div class="file-sub">共 {{ t.questionCount ?? '-' }} 题 · 错 {{ t.wrongCount ?? '-' }} 题</div>
           </div>
           <div class="col-status">
-            <span class="pill-badge" :class="statusMeta(t.status).cls">
+            <span class="pill-badge hx-status-chamfer" :class="statusMeta(t.status).cls">
               {{ statusMeta(t.status).label }} {{ t.progress }}%
             </span>
           </div>
@@ -223,22 +252,22 @@ onBeforeUnmount(() => {
               <button type="button" class="op-btn op-btn--primary" @click="router.push(`/task/${t.id}`)">
                 <ExternalLink :size="12" />工作台
               </button>
-              <button v-if="t.status === 'PARTIAL' || t.status === 'FAILED'" type="button" class="op-btn" @click="handleRetry(t)">
+              <button v-if="t.status === 'PARTIAL' || t.status === 'FAILED'" type="button" class="op-btn op-btn--ghost" @click="handleRetry(t)">
                 <RefreshCw :size="12" />重试
               </button>
               <button
                 type="button"
-                class="op-btn"
+                class="op-btn op-btn--ghost"
                 title="导出 Markdown"
                 :disabled="exportingId === t.id"
                 @click="handleExport(t)"
               >
                 <Download :size="12" />{{ exportingId === t.id ? '导出中' : 'MD' }}
               </button>
-              <button type="button" class="op-btn" title="打印级 PDF 报告" @click="router.push(`/report/${t.id}`)">
+              <button type="button" class="op-btn op-btn--ghost" title="打印级 PDF 报告" @click="router.push(`/report/${t.id}`)">
                 <Printer :size="12" />PDF
               </button>
-              <button type="button" class="op-btn op-btn--danger" title="逻辑删除" @click="handleDelete(t)">
+              <button type="button" class="op-btn op-btn--ghost op-btn--danger" title="逻辑删除" @click="handleDelete(t)">
                 <Trash2 :size="12" />
               </button>
             </div>
@@ -251,11 +280,127 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <ExamComparisonCard :keyword="keyword" />
+    <section class="hx-comparison-band">
+      <ExamComparisonCard :keyword="keyword" />
+    </section>
   </div>
 </template>
 
 <style scoped>
+/* ── 档案索引氛围层：左上角纸面光晕 + 胶片微粒 ── */
+.history-page {
+  position: relative;
+  isolation: isolate;
+}
+
+.history-page > :not(.hx-atmo) {
+  position: relative;
+  z-index: 1;
+}
+
+.hx-atmo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hx-atmo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(58% 46% at 14% 0%, rgba(148, 163, 184, 0.11) 0%, rgba(56, 189, 248, 0.05) 40%, transparent 72%),
+    radial-gradient(40% 35% at 88% 4%, rgba(45, 212, 191, 0.05) 0%, transparent 65%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+}
+
+.hx-atmo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: 0.038;
+}
+
+.hx-masthead {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 6px 0 16px;
+  margin-bottom: 0;
+}
+
+.hx-eyebrow {
+  letter-spacing: 0.12em;
+  color: rgba(148, 163, 184, 0.85);
+}
+
+.hx-title {
+  letter-spacing: -0.02em;
+}
+
+.hx-subtitle {
+  max-width: 640px;
+}
+
+.hx-summary-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  margin-bottom: 18px;
+}
+
+.hx-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 20px 14px 0;
+  border-right: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.hx-stat + .hx-stat {
+  padding-left: 20px;
+}
+
+.hx-stat:last-child {
+  border-right: none;
+}
+
+.hx-stat__label {
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--ink-subtle);
+}
+
+.hx-stat__val {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #f1f5f9;
+}
+
+.hx-stat__val--jade {
+  color: #5eead4;
+}
+
+.hx-stat__val--coral {
+  color: #fb7185;
+}
+
+.hx-stat__unit {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-left: 4px;
+}
+
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -266,28 +411,36 @@ onBeforeUnmount(() => {
 .status-pills {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 3px;
-  border-radius: 8px;
-  border: 1px solid var(--border-hairline);
-  background: rgba(15, 25, 38, 0.72);
+  gap: 2px;
+  padding: 0;
+  border-radius: 0;
+  border: none;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  background: transparent;
   flex-wrap: wrap;
 }
 
 .status-pill {
   border: none;
+  border-bottom: 2px solid transparent;
   background: transparent;
   color: var(--ink-muted);
   font-size: 12px;
   font-weight: 500;
-  padding: 5px 10px;
-  border-radius: 6px;
+  padding: 6px 10px;
+  border-radius: 0;
+  margin-bottom: -1px;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.status-pill:hover {
+  color: var(--ink-primary);
 }
 
 .status-pill.active {
-  background: rgba(56, 189, 248, 0.18);
+  background: transparent;
+  border-bottom-color: #38bdf8;
   color: #e0f2fe;
   font-weight: 600;
 }
@@ -307,8 +460,30 @@ onBeforeUnmount(() => {
 /* 手机竖屏：两个筛选控件并排时各只剩约 178px，
    搜索框放不下「搜索试卷名、任务号或学科」而把 placeholder 裁掉，改为上下排列 */
 @media (max-width: 640px) {
+  .hx-masthead {
+    padding: 4px 0 12px;
+  }
   .page-header > div:first-child {
     display: none;
+  }
+  .hx-summary-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hx-stat {
+    padding: 10px 12px 10px 0;
+  }
+  .hx-stat:nth-child(2n) {
+    border-right: none;
+    padding-left: 12px;
+  }
+  .hx-stat:nth-child(2n + 1) {
+    padding-left: 0;
+  }
+  .hx-stat:nth-child(-n + 2) {
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  }
+  .hx-stat__val {
+    font-size: 21px;
   }
   .filters {
     flex-direction: column;
@@ -325,20 +500,24 @@ onBeforeUnmount(() => {
 }
 
 .ledger-list {
-  overflow: hidden;
+  overflow: visible;
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 
 .ledger-head {
   display: grid;
-  grid-template-columns: minmax(220px, 1.8fr) 128px 118px auto;
+  grid-template-columns: minmax(220px, 1fr) 132px 118px 304px;
   align-items: center;
-  gap: 12px;
-  padding: 11px 16px;
-  font-size: 11.5px;
+  gap: 14px;
+  padding: 10px 12px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
   font-weight: 600;
-  color: var(--ink-muted);
-  background: var(--bg-surface-muted);
-  border-bottom: 1px solid var(--border-hairline);
+  color: var(--ink-subtle);
+  background: transparent;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
 }
 
 .ledger-head .col-ops {
@@ -347,12 +526,12 @@ onBeforeUnmount(() => {
 
 .ledger-row {
   display: grid;
-  grid-template-columns: minmax(220px, 1.8fr) 128px 118px auto;
+  grid-template-columns: minmax(220px, 1fr) 132px 118px 304px;
   align-items: center;
-  gap: 12px;
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--border-hairline);
-  transition: background-color 0.14s ease;
+  gap: 14px;
+  padding: 16px 12px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  transition: background-color 0.15s ease;
 }
 
 .ledger-row:last-child {
@@ -360,7 +539,20 @@ onBeforeUnmount(() => {
 }
 
 .ledger-row:hover {
-  background: rgba(47, 148, 234, 0.08);
+  background: rgba(56, 189, 248, 0.05);
+}
+
+.hx-row-index {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: rgba(148, 163, 184, 0.52);
+  margin-right: 4px;
+}
+
+.hx-status-chamfer {
+  border-radius: 0;
+  padding: 3px 12px;
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
 }
 
 .col-info,
@@ -446,42 +638,71 @@ onBeforeUnmount(() => {
 }
 
 .ops-wrap {
-  display: inline-flex;
+  display: flex;
+  width: 100%;
   justify-content: flex-end;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   flex-wrap: nowrap;
 }
 
 .op-btn {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  padding: 4px 7px;
-  border-radius: 6px;
-  border: 1px solid var(--border-hairline);
-  background: var(--bg-surface);
-  color: var(--ink-secondary);
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-muted);
   font-size: 11.5px;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .op-btn:hover {
-  border-color: var(--border-strong);
   color: var(--ink-primary);
+  background: rgba(148, 163, 184, 0.1);
 }
 
 .op-btn--primary {
-  background: var(--brand-indigo-soft);
-  border-color: #C7D7E9;
-  color: var(--brand-indigo);
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.36);
+  color: #bae6fd;
+  padding: 5px 11px;
+}
+
+.op-btn--primary:hover {
+  background: rgba(56, 189, 248, 0.24);
+  border-color: rgba(56, 189, 248, 0.62);
+  color: #f0f9ff;
+}
+
+.op-btn--ghost {
+  color: rgba(148, 163, 184, 0.8);
 }
 
 .op-btn--danger:hover {
   border-color: var(--vermilion-border);
   background: var(--vermilion-soft);
   color: var(--vermilion);
+}
+
+.hx-comparison-band {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.hx-comparison-band :deep(.paper-card) {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding-left: 0;
+  padding-right: 0;
 }
 
 .empty-cell {

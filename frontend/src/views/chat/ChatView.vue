@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import { toast } from 'vue-sonner'
 import { ArrowUp, History, MessageSquarePlus, PanelLeftClose, Trash2, Waves } from 'lucide-vue-next'
 import { api } from '@/api/client'
@@ -30,6 +31,7 @@ const STORAGE_KEY = 'zhiyue_chat_threads_v1'
 const MAX_THREADS = 20
 
 const auth = useAuthStore()
+const route = useRoute()
 const subjectStore = useSubjectStore()
 const { isMobile } = useViewport()
 
@@ -63,8 +65,28 @@ onDeactivated(() => {
 
 let chatActivatedOnce = false
 
+function applyRouteQuery() {
+  const qSub = typeof route.query.subject === 'string' ? route.query.subject.trim() : ''
+  if (qSub && qSub !== subjectStore.activeSubject) {
+    subjectStore.setActiveSubject(qSub)
+  }
+  const qText = typeof route.query.q === 'string' ? route.query.q.trim() : ''
+  if (qText) {
+    draft.value = qText
+    nextTick(() => inputRef.value?.focus())
+  }
+}
+
+watch(
+  () => route.query.q,
+  () => {
+    if (route.name === 'chat') applyRouteQuery()
+  }
+)
+
 onActivated(() => {
   sharksPaused.value = sharksUserPaused.value
+  applyRouteQuery()
   if (!chatActivatedOnce) {
     chatActivatedOnce = true
     return
@@ -377,6 +399,7 @@ watch(
 )
 
 onMounted(async () => {
+  applyRouteQuery()
   await loadThreads()
   nextTick(scrollToBottom)
 })

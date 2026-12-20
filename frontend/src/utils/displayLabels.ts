@@ -57,7 +57,8 @@ const VAULT_FOLDER_MAP: Record<string, string> = {
   '01-试卷归档': '试卷归档',
   '02-错题原子卡': '错题原子卡',
   '03-知识点星图': '知识点星图',
-  '04-个人画像': '个人画像'
+  '04-个人画像': '个人画像',
+  '05-手写笔记': '手写笔记'
 }
 
 export function formatVaultFolder(folder?: string | null): string {
@@ -83,6 +84,8 @@ const TAG_MAP: Record<string, string> = {
   'zhiyue/mistake': '错题',
   'zhiyue/paper': '试卷',
   'zhiyue/kp': '知识点',
+  'zhiyue/note': '笔记',
+  'zhiyue/handwriting': '手写',
   flashcard: '闪卡',
   'status/mastered': '已掌握',
   'status/weak': '待加强',

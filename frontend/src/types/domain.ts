@@ -385,7 +385,7 @@ export interface ObsidianVaultPreview {
 export interface ObsidianGraphNode {
   id: string
   label: string
-  type: 'moc' | 'exam' | 'mistake' | 'kp' | 'knowledge' | 'profile' | 'file'
+  type: 'moc' | 'exam' | 'mistake' | 'kp' | 'knowledge' | 'profile' | 'note' | 'file'
   folder: string
   path: string
   mastery?: number | null

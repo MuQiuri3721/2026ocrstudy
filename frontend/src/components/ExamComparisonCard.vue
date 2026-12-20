@@ -167,7 +167,22 @@ watch(() => subjectStore.activeSubject, load)
 .sum-value { font-size: 20px; }
 .sum-value.up, .up { color: var(--jade); }
 .sum-value.down, .down { color: var(--vermilion); }
-.table-wrap { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 12px;
+  mask-image: linear-gradient(to right, #000 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 94%, transparent 100%);
+}
+@media (min-width: 769px) {
+  .table-wrap {
+    padding-right: 0;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+}
 .compare-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .compare-table th, .compare-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--el-border-color-lighter); }
 .compare-table th { font-weight: 600; color: var(--el-text-color-secondary); font-size: 12px; }

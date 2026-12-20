@@ -242,6 +242,28 @@ async def _recognize_segment(
     return _clean(fallback_text)
 
 
+async def _recognize_pages_with_local_ocr(pages: list[np.ndarray]) -> str:
+    """当未配置视觉模型密钥或远端调用失败时，使用本地 RapidOCR 提取笔记正文。"""
+    from app.pipelines.ocr_adapter import _local_adapter
+
+    def _run() -> str:
+        adapter = _local_adapter()
+        page_md: list[str] = []
+        for idx, page in enumerate(pages, start=1):
+            if hasattr(adapter, "parse_image"):
+                result = adapter.parse_image(page, page_no=idx)
+            else:
+                result = adapter.parse("")
+            blocks = sorted(result.blocks or [], key=lambda b: (round(b.bbox[1] / 18.0), b.bbox[0]))
+            lines = [b.text.strip() for b in blocks if (b.text or "").strip()]
+            if lines:
+                body = "\n".join(lines)
+                page_md.append(f"## 第 {idx} 页\n\n{body}" if len(pages) > 1 else body)
+        return "\n\n".join(page_md).strip()
+
+    return await asyncio.to_thread(_run)
+
+
 async def recognize_note(
     file_path: str,
     segments_per_page: int = 2,
@@ -249,31 +271,59 @@ async def recognize_note(
 ) -> dict:
     """识别手写笔记，返回 markdown 与质量统计。"""
     started = time.perf_counter()
-    if not settings.vlm_api_key:
-        return {"markdown": "", "stats": {"error": "视觉模型未配置"}, "warnings": ["未配置 VLM_API_KEY"]}
-
     path = _resolve_note_path(file_path)
     if path is None:
         return {"markdown": "", "stats": {"error": "文件不存在"}, "warnings": []}
 
     timeout = float(timeout or getattr(settings, "note_vlm_timeout_sec", 60))
     max_segments = int(getattr(settings, "note_max_segments", 12))
-    stats = {"segments": 0, "retries": 0, "fallbacks": 0, "degraded": 0, "reasons": [], "model": settings.note_vlm_model}
+    api_key = (getattr(settings, "vlm_api_key", "") or getattr(settings, "llm_api_key", "") or "").strip()
+    stats = {
+        "segments": 0,
+        "retries": 0,
+        "fallbacks": 0,
+        "degraded": 0,
+        "reasons": [],
+        "model": settings.note_vlm_model,
+    }
 
     pages = _read_pages(path)
-    page_texts: list[str] = []
-    async with httpx.AsyncClient(trust_env=False) as client:
-        for page in pages:
-            pieces: list[str] = []
-            for segment in _split_page(page, segments_per_page)[:max_segments]:
-                stats["segments"] += 1
-                pieces.append(await _recognize_segment(client, segment, 0, stats, timeout))
-            page_texts.append(_merge(pieces))
+    warnings: list[str] = []
+    markdown = ""
 
-    markdown = "\n\n".join(text for text in page_texts if text).strip()
-    warnings = _option_warnings(markdown)
-    if stats["degraded"]:
-        warnings.append("部分片段两次识别均不稳定，已保留原始输出，建议人工校对")
+    if api_key:
+        try:
+            page_texts: list[str] = []
+            async with httpx.AsyncClient(trust_env=False) as client:
+                for page in pages:
+                    pieces: list[str] = []
+                    for segment in _split_page(page, segments_per_page)[:max_segments]:
+                        stats["segments"] += 1
+                        pieces.append(await _recognize_segment(client, segment, 0, stats, timeout))
+                    page_texts.append(_merge(pieces))
+            markdown = "\n\n".join(text for text in page_texts if text).strip()
+            warnings = _option_warnings(markdown)
+            if stats["degraded"]:
+                warnings.append("部分片段两次识别均不稳定，已保留原始输出，建议人工校对")
+        except Exception:  # noqa: BLE001 - 远端视觉模型不可用时优雅回退本地 OCR
+            stats["fallbacks"] += 1
+            markdown = ""
+
+    if not markdown:
+        try:
+            local_md = await _recognize_pages_with_local_ocr(pages)
+        except Exception:  # noqa: BLE001
+            local_md = ""
+        if local_md:
+            markdown = local_md
+            stats["model"] = "rapidocr-local"
+            stats["segments"] = max(stats["segments"], len(pages))
+            warnings.append("当前使用本地光学识别引擎提取笔记正文，复杂公式或潦草字迹可在源码区微调后保存")
+        else:
+            stats["model"] = "rapidocr-local"
+            stats["segments"] = max(stats["segments"], len(pages))
+            warnings.append("未识别到清晰文字，可切换至「源码（可编辑）」直接录入并保存")
+
     stats["elapsedMs"] = int((time.perf_counter() - started) * 1000)
     stats["chars"] = len(markdown)
     return {"markdown": markdown, "stats": stats, "warnings": warnings}

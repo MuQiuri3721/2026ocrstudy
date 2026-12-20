@@ -1,7 +1,9 @@
 package com.zhiyue.service;
 
+import com.zhiyue.common.BizException;
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -37,5 +39,16 @@ class TaskStatusMachineTest {
         assertFalse(TaskStatusMachine.canTransit(TaskStatusMachine.QUEUED, TaskStatusMachine.CREATED));
         assertThrows(Exception.class,
                 () -> TaskStatusMachine.assertTransit(TaskStatusMachine.CREATED, TaskStatusMachine.GENERATING));
+    }
+
+    @Test
+    void validatesPageRange() {
+        assertEquals("1-4", TaskService.normalizeAndValidatePageRange("1-4"));
+        assertEquals("1,3", TaskService.normalizeAndValidatePageRange("1，3"));
+        assertEquals("1-2", TaskService.normalizeAndValidatePageRange("1–2"));
+        assertEquals("1-10", TaskService.normalizeAndValidatePageRange("  "));
+        assertThrows(BizException.class, () -> TaskService.normalizeAndValidatePageRange("0-99"));
+        assertThrows(BizException.class, () -> TaskService.normalizeAndValidatePageRange("abc"));
+        assertThrows(BizException.class, () -> TaskService.normalizeAndValidatePageRange("5-2"));
     }
 }

@@ -352,16 +352,25 @@ class OfflinePipeline:
                     variant = {"stem": variant}
                 if not isinstance(variant, dict):
                     continue
+                raw_diff = variant.get("difficulty")
+                try:
+                    diff_val = float(raw_diff) if raw_diff is not None else 1.0
+                except (TypeError, ValueError):
+                    diff_val = 1.0
                 variants.append(
                     {
                         "qid": question["qid"],
                         "kpCode": kp_code,
-                        "difficulty": variant.get("difficulty", 1.0),
+                        "difficulty": diff_val,
                         "stem": variant.get("stem", ""),
                         "answer": variant.get("answer", ""),
                         "explanation": variant.get("explanation", ""),
                     }
                 )
+            if len(variants) >= 2 and len({round(v["difficulty"], 2) for v in variants}) == 1:
+                ladder = (0.8, 1.0, 1.2)
+                for idx, v in enumerate(variants):
+                    v["difficulty"] = ladder[min(idx, len(ladder) - 1)]
             return {
                 "question": question,
                 "outcome": outcome,

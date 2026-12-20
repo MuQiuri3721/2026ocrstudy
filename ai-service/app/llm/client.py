@@ -74,8 +74,11 @@ class LlmClient:
 
     def _mock_response(self, stem: str, retrievals: list[RetrievedChunk]) -> dict:
         first = retrievals[0] if retrievals else None
+        second = retrievals[1] if len(retrievals) > 1 else first
         chunk_code = first.chunk_code if first else "CHK-0000"
         basis = first.content if first else "暂无知识卡片"
+        basis_alt = second.content if second else basis
+        topic = (stem or "当前考点").strip().replace("\n", " ")[:26]
         return {
             "error_type": "概念混淆",
             "analysis": [
@@ -86,9 +89,21 @@ class LlmClient:
             ],
             "citations": [{"claim_id": "c1", "chunk_codes": [chunk_code]}],
             "variants": [
-                {"stem": f"变式一（同知识点）：{stem[:24]} 的条件改为逆向求解。", "answer": "见解析", "explanation": basis[:60]},
-                {"stem": f"变式二（同知识点）：{stem[:24]} 增加一个限制条件。", "answer": "见解析", "explanation": basis[:60]},
-                {"stem": f"变式三（同知识点）：{stem[:24]} 改为证明题。", "answer": "见解析", "explanation": basis[:60]},
+                {
+                    "stem": f"【基础复现】结合核心定义判断：针对「{topic}」，写出解题第一步必须验证的前提条件与核心公式。",
+                    "answer": f"先确认题设满足定义域/适用条件，再套用核心结论：{basis[:55]}",
+                    "explanation": basis[:90],
+                },
+                {
+                    "stem": f"【条件逆向】若将原题「{topic}」中的已知条件与待求目标互换，请重新列式并讨论临界情况。",
+                    "answer": "逆向反推时需按等式/不等式等价变形，并对边界点单独代入检验。",
+                    "explanation": f"可对照相关结论核查逆命题是否成立：{basis_alt[:80]}",
+                },
+                {
+                    "stem": f"【易错防坑】请找出求解「{topic}」时最易遗漏的边界或符号陷阱，并给出一条自查反例。",
+                    "answer": "重点检查正负号、开闭区间端点、分母非零与定义域限制，避免增根/漏解。",
+                    "explanation": f"回归依据：{basis[:80]}；建议代入特殊值快速排除边界错误。",
+                },
             ],
         }
 

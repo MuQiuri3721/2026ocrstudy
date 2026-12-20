@@ -93,7 +93,10 @@ async function runOne(job: NoteJob): Promise<boolean> {
     job.draft = result.markdown
     job.title = makeTitle(result.markdown)
     job.status = result.markdown ? 'done' : 'error'
-    if (!result.markdown) job.error = '没有识别到内容'
+    if (!result.markdown) {
+      job.error = '未识别到清晰文字，已切换至源码编辑区，可直接录入后保存'
+      viewMode.value = 'source'
+    }
     return Boolean(result.markdown)
   } catch (err) {
     job.status = 'error'

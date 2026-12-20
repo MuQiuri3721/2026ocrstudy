@@ -187,9 +187,9 @@ def generate_chat_reply(
         # 与单题归因 analyze_with_guard「无召回即拒答」的处理取向保持一致。
         return {
             "reply": (
-                f"「{subject_label(subject)}」的知识库检索暂时不可用（{retrieval_error}），"
+                f"「{subject_label(subject)}」的知识库检索暂时不可用，"
                 "本次不给出讲解，以免提供没有知识卡片依据的内容。"
-                "请稍后重试，或改问其他学科。"
+                "请稍后重试，或切换到具体学科后再试。"
             ),
             "mode": normalized_mode,
             "citations": [],

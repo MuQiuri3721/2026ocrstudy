@@ -151,6 +151,16 @@ def test_chat_retrieval_failure_is_refused_not_free_generated():
     assert "retrievalError" in result
     assert "college_math" in result["retrievalError"]
     assert "知识库检索暂时不可用" in result["reply"]
+    assert "学科分片不存在" not in result["reply"]
+
+
+def test_discipline_family_distinguishes_college_and_high_school():
+    from app.api.internal import _discipline_family, _infer_question_subject
+
+    assert _infer_question_subject("洛必达法则的适用条件是什么？") == "college_math"
+    assert _discipline_family("math_high") != _discipline_family("college_math")
+    assert _discipline_family("math_high") != _discipline_family("linear_algebra")
+    assert _discipline_family("physics_high") != _discipline_family("college_physics")
 
 
 def test_chat_endpoint_surfaces_retrieval_error(monkeypatch):

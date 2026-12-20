@@ -118,12 +118,15 @@ const currentStageIndex = computed(() => (activeTask.value ? stageOrder[activeTa
 const ACTIVE_UPLOAD_TASK_KEY = 'zhiyue_active_upload_task_id'
 
 function validatePageRange(raw: string): string | null {
-  const trimmed = raw.trim()
-  if (!trimmed) return null
-  if (!/^\d{1,2}(\s*-\s*\d{1,2})?(\s*,\s*\d{1,2}(\s*-\s*\d{1,2})?)*$/.test(trimmed)) {
+  const normalized = raw
+    .trim()
+    .replace(/[—–－]/g, '-')
+    .replace(/，/g, ',')
+  if (!normalized) return null
+  if (!/^\d{1,2}(\s*-\s*\d{1,2})?(\s*,\s*\d{1,2}(\s*-\s*\d{1,2})?)*$/.test(normalized)) {
     return '页码范围格式无效，请输入如 1-2 或 1,3（1–50 页）'
   }
-  for (const part of trimmed.split(',')) {
+  for (const part of normalized.split(',')) {
     const nums = part.split('-').map((s) => Number(s.trim()))
     const start = nums[0]
     const end = nums.length > 1 ? nums[1] : start
@@ -133,6 +136,8 @@ function validatePageRange(raw: string): string | null {
   }
   return null
 }
+
+const pageRangeError = computed(() => validatePageRange(pageRange.value))
 
 function saveActiveUploadTaskId(id: number | null) {
   if (typeof sessionStorage === 'undefined') return
@@ -569,6 +574,7 @@ onBeforeUnmount(() => {
             <div v-if="!isMobile" class="form-group form-group--fixed">
               <label>解析页码范围（PDF）</label>
               <el-input v-model="pageRange" placeholder="如 1-4 或 1,3" />
+              <p v-if="pageRangeError" class="field-error" role="alert">{{ pageRangeError }}</p>
             </div>
           </div>
 
@@ -638,7 +644,7 @@ onBeforeUnmount(() => {
 
           <div class="action-bar">
             <span ref="startBtnRef" class="magnet-wrap">
-              <el-button type="primary" size="large" :loading="uploading" @click="startPipeline">
+              <el-button type="primary" size="large" :loading="uploading" :disabled="uploading || Boolean(pageRangeError)" @click="startPipeline">
                 <Cpu :size="16" style="margin-right: 6px" />开始脱敏解析与归因
               </el-button>
             </span>
@@ -798,9 +804,9 @@ onBeforeUnmount(() => {
 
       <TransferGlowOverlay
         :visible="submitGlowOpen"
-        step-one-text="正在剥离 EXIF 并投递脱敏队列…"
-        step-two-text="试卷解析任务已入队"
-        detail="右侧 8 态可观测状态机已自动开启实时追踪"
+        step-one-text="正在处理并投递解析队列…"
+        step-two-text="任务已入队 · 正在解析"
+        detail="右侧可实时查看解析与归因进度"
         @done="submitGlowOpen = false"
       />
     </div>
@@ -1041,6 +1047,13 @@ onBeforeUnmount(() => {
   font-size: 12.5px;
   font-weight: 600;
   color: var(--ink-secondary);
+}
+
+.field-error {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: #fb7185;
 }
 
 .privacy-notice {

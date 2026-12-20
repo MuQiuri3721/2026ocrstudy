@@ -207,6 +207,7 @@ onBeforeUnmount(() => {
           @click="isEraser = !isEraser"
         >
           <Eraser :size="14" />
+          <span>橡皮</span>
         </button>
       </div>
 
@@ -229,15 +230,19 @@ onBeforeUnmount(() => {
           @click="showGrid = !showGrid"
         >
           <Grid :size="14" />
+          <span>网格</span>
         </button>
         <button type="button" class="pad-tool-btn" title="撤销上一笔" :disabled="!strokes.length" @click="undo">
           <RotateCcw :size="14" />
+          <span>撤销</span>
         </button>
         <button type="button" class="pad-tool-btn" title="清空画布" :disabled="!strokes.length" @click="clearAll">
           <Trash2 :size="14" />
+          <span>清空</span>
         </button>
         <button type="button" class="pad-tool-btn pad-tool-btn--save" title="导出草稿图" @click="exportPng">
           <Download :size="14" />
+          <span>导出</span>
         </button>
       </div>
     </div>

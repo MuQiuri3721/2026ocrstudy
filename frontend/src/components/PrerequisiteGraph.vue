@@ -10,6 +10,10 @@ const props = defineProps<{
   edges: PrerequisiteEdge[]
 }>()
 
+const emit = defineEmits<{
+  (e: 'navigate-kp', code: string): void
+}>()
+
 const { fitView, onNodesInitialized } = useVueFlow()
 
 onNodesInitialized(() => {
@@ -151,6 +155,13 @@ function masteryColor(score: number): string {
                 {{ Math.round(data.mastery * 100) }}%
               </span>
             </div>
+            <button
+              type="button"
+              class="kp-node__jump nodrag"
+              @click.stop="emit('navigate-kp', data.code)"
+            >
+              查看知识卡 →
+            </button>
           </div>
         </template>
       </VueFlow>
@@ -319,6 +330,25 @@ function masteryColor(score: number): string {
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
+}
+
+.kp-node__jump {
+  margin-top: 7px;
+  width: 100%;
+  padding: 4px 6px;
+  border-radius: 6px;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  background: rgba(56, 189, 248, 0.08);
+  color: #7dd3fc;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.kp-node__jump:hover {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.55);
+  color: #e0f2fe;
 }
 
 :deep(.vue-flow__controls) {

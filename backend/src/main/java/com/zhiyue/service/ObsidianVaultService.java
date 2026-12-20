@@ -473,6 +473,7 @@ public class ObsidianVaultService {
             case "02-错题原子卡" -> "mistake";
             case "03-知识点星图" -> "knowledge";
             case "04-个人画像" -> "profile";
+            case "05-手写笔记" -> "note";
             default -> "file";
         };
     }
@@ -614,6 +615,49 @@ public class ObsidianVaultService {
                     List.of("zhiyue/exam", "zhiyue/" + task.getSubject()), taskMd.toString()));
         }
 
+        // 05-手写笔记：独立拍图识别/保存的笔记自动进入双链知识库与 3D 星图，并按标题与正文匹配关联知识点
+        List<String> noteLinks = new ArrayList<>();
+        if (taskId == null) {
+            List<UserStudyNote> allNotes = noteMapper.selectList(new LambdaQueryWrapper<UserStudyNote>()
+                    .orderByDesc(UserStudyNote::getUpdatedAt));
+            for (UserStudyNote note : allNotes) {
+                String key = note.getNoteKey() == null ? "" : note.getNoteKey();
+                if (isVaultCardKey(key)) {
+                    continue;
+                }
+                String title = (note.getTitle() == null || note.getTitle().isBlank()) ? "手写笔记-" + note.getId() : note.getTitle().trim();
+                String body = note.getContent() == null ? "" : note.getContent().trim();
+                if (body.isBlank()) {
+                    continue;
+                }
+                List<String> matchedKps = matchNoteKnowledgePoints(note, title, body, sub, kpByCode);
+                referencedKps.addAll(matchedKps);
+                String noteName = sanitize(title) + "-" + note.getId();
+                noteLinks.add(noteName);
+
+                StringBuilder noteMd = new StringBuilder();
+                noteMd.append("---\n")
+                        .append("type: study-note\n")
+                        .append("subject: ").append(sub == null ? "all" : sub).append("\n")
+                        .append("source: ").append(note.getSource() == null ? "handwriting" : note.getSource()).append("\n")
+                        .append("tags: [zhiyue/note, zhiyue/handwriting]\n")
+                        .append("updated: ").append(LocalDate.now()).append("\n")
+                        .append("---\n\n")
+                        .append("# ").append(title).append("\n\n")
+                        .append("> 导航：[[知阅学习地图]] ｜ [[认知画像与7日攻坚处方]]\n\n");
+                if (!matchedKps.isEmpty()) {
+                    noteMd.append("## 自动关联知识点\n\n");
+                    for (String code : matchedKps) {
+                        noteMd.append("- [[").append(kpNoteName(code, kpByCode)).append("]]\n");
+                    }
+                    noteMd.append("\n");
+                }
+                noteMd.append(body).append("\n");
+                out.add(toVaultFile("05-手写笔记/" + noteName + ".md", "05-手写笔记", noteName,
+                        List.of("zhiyue/note", "zhiyue/handwriting"), noteMd.toString()));
+            }
+        }
+
         // 若选定单个学科但暂无试卷/只关联少量考点，自动补充本学科内置核心知识点（含先修图谱节点），
         // 避免切到其他学科后星图与知识点卡变空壳
         if (taskId == null && sub != null && referencedKps.size() < 24) {
@@ -719,7 +763,7 @@ public class ObsidianVaultService {
         out.add(buildProfileNote(sub, profile));
 
         // 00-MOC 总入口（放在列表最前面）
-        VaultFile moc = buildMocNote(sub, taskLinks, mistakeLinks, kpLinks);
+        VaultFile moc = buildMocNote(sub, taskLinks, mistakeLinks, kpLinks, noteLinks);
         List<VaultFile> ordered = new ArrayList<>();
         ordered.add(moc);
         ordered.addAll(out);
@@ -828,7 +872,43 @@ public class ObsidianVaultService {
                 List.of("zhiyue/profile", "metacognition"), md.toString());
     }
 
-    private VaultFile buildMocNote(String sub, List<String> taskLinks, List<String> mistakeLinks, List<String> kpLinks) {
+    private boolean isVaultCardKey(String noteKey) {
+        return noteKey.startsWith("00-MOC/")
+                || noteKey.startsWith("01-试卷归档/")
+                || noteKey.startsWith("02-错题原子卡/")
+                || noteKey.startsWith("03-知识点星图/")
+                || noteKey.startsWith("04-个人画像/")
+                || noteKey.startsWith("05-手写笔记/");
+    }
+
+    private List<String> matchNoteKnowledgePoints(UserStudyNote note, String title, String body,
+                                                  String sub, Map<String, KnowledgePoint> kpByCode) {
+        List<String> matched = new ArrayList<>();
+        if (note.getKpCode() != null && !note.getKpCode().isBlank() && kpByCode.containsKey(note.getKpCode().trim())) {
+            matched.add(note.getKpCode().trim());
+        }
+        String haystack = (title + "\n" + body).toLowerCase();
+        for (KnowledgePoint kp : kpByCode.values()) {
+            if (matched.size() >= 3) {
+                break;
+            }
+            if (sub != null && !sub.equals(kp.getSubject())) {
+                continue;
+            }
+            String code = kp.getCode();
+            String name = kp.getName();
+            if (code == null || matched.contains(code) || name == null || name.trim().length() < 2) {
+                continue;
+            }
+            if (haystack.contains(name.trim().toLowerCase())) {
+                matched.add(code);
+            }
+        }
+        return matched;
+    }
+
+    private VaultFile buildMocNote(String sub, List<String> taskLinks, List<String> mistakeLinks,
+                                   List<String> kpLinks, List<String> noteLinks) {
         StringBuilder md = new StringBuilder();
         md.append("---\n")
                 .append("type: moc\n")
@@ -842,6 +922,7 @@ public class ObsidianVaultService {
                 .append("- 个人画像与 7 日处方：[[认知画像与7日攻坚处方]]\n")
                 .append("- 试卷归档：").append(taskLinks.size()).append(" 份\n")
                 .append("- 错题原子卡：").append(mistakeLinks.size()).append(" 张（均带 `#flashcard` 标签）\n")
+                .append("- 手写笔记：").append(noteLinks.size()).append(" 篇\n")
                 .append("- 知识点星图节点：").append(kpLinks.size()).append(" 个\n\n");
         if (taskLinks.isEmpty() && !kpLinks.isEmpty()) {
             md.append("> 当前学科暂未上传个人试卷归档，下方已自动载入本学科核心知识点图谱与权威知识卡片；上传本学科试卷后将自动生成试卷归档与错题原子卡。\n\n");
@@ -855,6 +936,12 @@ public class ObsidianVaultService {
                 .append("## 试卷归档列表\n\n");
         for (String l : taskLinks) {
             md.append("- [[").append(l).append("]]\n");
+        }
+        if (!noteLinks.isEmpty()) {
+            md.append("\n## 手写笔记索引\n\n");
+            for (String l : noteLinks) {
+                md.append("- [[").append(l).append("]]\n");
+            }
         }
         md.append("\n## 知识点星图索引\n\n");
         for (String l : kpLinks) {

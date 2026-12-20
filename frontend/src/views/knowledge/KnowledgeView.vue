@@ -13,11 +13,13 @@ import {
   FolderTree,
   GitBranch,
   Globe,
+  MessageSquare,
   Network,
   NotebookPen,
   PlayCircle,
   Search,
   Share2,
+  Sparkles,
   Upload
 } from 'lucide-vue-next'
 import type { EChartsType } from '@/utils/echarts'
@@ -101,7 +103,7 @@ const mobileFlatFiles = computed(() => {
   const q = fileQuery.value.trim().toLowerCase()
   return (vault.value?.files || []).filter((f) => {
     if (mobileFolder.value !== 'all' && f.folder !== mobileFolder.value) return false
-    if (q && !`${f.title}${f.path}${f.tags.join(' ')}`.toLowerCase().includes(q)) return false
+    if (q && !`${f.title}${f.path}${f.tags.join(' ')}${f.content}`.toLowerCase().includes(q)) return false
     return true
   })
 })
@@ -143,7 +145,8 @@ const GRAPH_CATEGORIES = [
   { key: 'exam', name: '01-试卷归档', color: '#B25BF5' },
   { key: 'mistake', name: '02-错题原子卡', color: '#F43F5E' },
   { key: 'kp', name: '03-知识点星图', color: '#2DD4BF' },
-  { key: 'profile', name: '04-个人画像', color: '#F5B731' }
+  { key: 'profile', name: '04-个人画像', color: '#F5B731' },
+  { key: 'note', name: '05-手写笔记', color: '#F472B6' }
 ]
 
 const activeAnchor = ref('')
@@ -158,11 +161,26 @@ const activeFile = computed<ObsidianVaultFile | null>(() => {
   return vault.value.files.find((f) => f.path === selectedPath.value) || vault.value.files[0]
 })
 
+const treeFilter = ref<'all' | 'weak' | 'noted'>('all')
+const notedPathSet = computed(() => new Set(userNotes.value.map((n) => n.noteKey)))
+
+function fileMasteryTone(f: ObsidianVaultFile): 'weak' | 'ok' | '' {
+  if (f.tags.some((t) => t.startsWith('status/weak'))) return 'weak'
+  if (f.tags.some((t) => t.startsWith('status/mastered'))) return 'ok'
+  return ''
+}
+
 const groupedFiles = computed(() => {
   const q = fileQuery.value.trim().toLowerCase()
   const map = new Map<string, ObsidianVaultFile[]>()
   for (const f of vault.value?.files || []) {
-    if (q && !`${f.title}${f.path}${f.tags.join(' ')}`.toLowerCase().includes(q)) continue
+    if (treeFilter.value === 'weak' && !f.tags.some((t) => t.startsWith('status/weak')) && f.folder !== '02-错题原子卡') {
+      continue
+    }
+    if (treeFilter.value === 'noted' && f.folder !== '05-手写笔记' && !notedPathSet.value.has(f.path)) {
+      continue
+    }
+    if (q && !`${f.title}${f.path}${f.tags.join(' ')}${f.content}`.toLowerCase().includes(q)) continue
     const list = map.get(f.folder) || []
     list.push(f)
     map.set(f.folder, list)
@@ -343,8 +361,10 @@ function shortMeta(m: { key: string; value: string }): string {
   return m.value
 }
 
-/** 从双链里抽出形如 PHY-MAG-04 的考点编码 */
+/** 优先读 frontmatter 的 kp_code，再兼容 30 学科多种考点编码格式 */
 const kpCode = computed(() => {
+  const fmCode = rawMeta('kp_code').trim()
+  if (fmCode) return fmCode
   for (const b of blocks.value) {
     const groups: InlineSeg[][] = []
     if ('inlines' in b) groups.push(b.inlines)
@@ -355,13 +375,25 @@ const kpCode = computed(() => {
     for (const g of groups) {
       for (const s of g) {
         if (s.type !== 'wikilink') continue
-        const hit = /^([A-Z]{2,4}-[A-Z0-9]{2,6}-\d{2})-/.exec(s.value)
+        const hit = /^(cnm_[a-z0-9]+|[A-Z]{2,}(?:_[A-Z]+)*-[A-Z0-9-]+?-\d{2,4}|[A-Z]{2,4}-\d{2,3})(?:-|$)/i.exec(s.value)
         if (hit) return hit[1]
       }
     }
   }
   return ''
 })
+
+function handleAskAiFromCard() {
+  const title = activeFile.value ? displayTitle(activeFile.value.title) : (mobileActiveFile.value ? displayTitle(mobileActiveFile.value.title) : '这个知识点')
+  const sub = rawMeta('subject') || subjectStore.activeSubject
+  void router.push({
+    path: '/chat',
+    query: {
+      q: `请帮我深入讲解「${title}」的核心要点与常见易错点。`,
+      subject: sub && sub !== 'all' ? sub : undefined
+    }
+  })
+}
 
 const previewBodyRef = ref<HTMLElement | null>(null)
 
@@ -464,10 +496,21 @@ async function handleOpenKpGraph() {
 
 function applyRouteFile() {
   const target = typeof route.query.file === 'string' ? route.query.file : ''
-  if (!target) return
-  if (vault.value?.files.some((f) => f.path === target)) {
+  if (target && vault.value?.files.some((f) => f.path === target)) {
     selectedPath.value = target
     studioTab.value = 'tree'
+    return
+  }
+  const kpParam = typeof route.query.kp === 'string' ? route.query.kp.trim() : ''
+  if (kpParam && vault.value?.files?.length) {
+    const hit = vault.value.files.find(
+      (f) => f.content.includes(`kp_code: ${kpParam}`) || f.title.startsWith(kpParam)
+    )
+    if (hit) {
+      selectedPath.value = hit.path
+      folderState.value = { ...folderState.value, [hit.folder]: true }
+      studioTab.value = 'tree'
+    }
   }
 }
 
@@ -746,7 +789,7 @@ async function refreshNotes() {
 
 function onNoteImportToggle(open: boolean) {
   noteOpen.value = open
-  if (!open) void refreshNotes()
+  if (!open) void loadAll()
 }
 
 /** 列表只给一眼可辨的摘要，完整内容在预览里看 */
@@ -860,7 +903,7 @@ watch(
 )
 
 watch(
-  () => route.query.file,
+  () => [route.query.file, route.query.kp],
   () => {
     if (route.name === 'knowledge') applyRouteFile()
   }
@@ -870,18 +913,27 @@ let knowledgeActivatedOnce = false
 
 onMounted(async () => {
   viewActive.value = true
+  const qSub = typeof route.query.subject === 'string' ? route.query.subject.trim() : ''
+  if (qSub && qSub !== subjectStore.activeSubject) {
+    subjectStore.setActiveSubject(qSub)
+  }
   if (route.query.import === '1') noteOpen.value = true
   await loadAll()
+  applyRouteFile()
 })
 
 onActivated(() => {
   viewActive.value = true
+  const qSub = typeof route.query.subject === 'string' ? route.query.subject.trim() : ''
+  if (qSub && qSub !== subjectStore.activeSubject) {
+    subjectStore.setActiveSubject(qSub)
+  }
   if (route.query.import === '1') noteOpen.value = true
   if (!knowledgeActivatedOnce) {
     knowledgeActivatedOnce = true
     return
   }
-  void loadAll()
+  void loadAll().then(() => applyRouteFile())
 })
 
 onDeactivated(() => {
@@ -1018,6 +1070,22 @@ onBeforeUnmount(() => {
       <!-- 笔记与双链预览 -->
       <div v-if="studioTab === 'tree'" class="studio-split">
         <aside class="vault-tree">
+          <div class="tree-filter-bar" role="group" aria-label="知识库筛选">
+            <button
+              v-for="opt in [
+                { key: 'all', label: '全部' },
+                { key: 'weak', label: '待加强' },
+                { key: 'noted', label: '手写/批注' }
+              ]"
+              :key="opt.key"
+              type="button"
+              class="tree-filter-pill"
+              :class="{ active: treeFilter === opt.key }"
+              @click="treeFilter = opt.key as 'all' | 'weak' | 'noted'"
+            >
+              {{ opt.label }}
+            </button>
+          </div>
           <div v-for="[folder, list] in groupedFiles" :key="folder" class="tree-group">
             <button type="button" class="tree-folder" @click="toggleFolder(folder)">
               <ChevronRight :size="12" class="tree-caret" :class="{ open: isFolderOpen(folder) }" />
@@ -1034,7 +1102,8 @@ onBeforeUnmount(() => {
                 :title="f.title"
                 @click="selectedPath = f.path"
               >
-                <FileText :size="12" />
+                <span v-if="fileMasteryTone(f)" class="tree-dot" :class="`tree-dot--${fileMasteryTone(f)}`" />
+                <FileText v-else :size="12" />
                 <span class="tree-file__name">{{ displayTitle(f.title) }}</span>
               </button>
             </div>
@@ -1078,6 +1147,9 @@ onBeforeUnmount(() => {
             </button>
             <button v-if="isMistakeCard" type="button" class="note-action" @click="quizOpen = true">
               <PlayCircle :size="13" />同考点变式特训
+            </button>
+            <button type="button" class="note-action" @click="handleAskAiFromCard">
+              <MessageSquare :size="13" />问 AI 导师
             </button>
           </div>
 
@@ -1446,6 +1518,9 @@ onBeforeUnmount(() => {
           </button>
           <button v-if="kpCode" type="button" class="m-sheet-action" @click="mobileSheetOpen = false; handleOpenKpGraph()">
             <GitBranch :size="13" />先修图谱
+          </button>
+          <button type="button" class="m-sheet-action" @click="mobileSheetOpen = false; handleAskAiFromCard()">
+            <MessageSquare :size="13" />问 AI 导师
           </button>
         </div>
         <div class="m-sheet-body">
@@ -1827,6 +1902,47 @@ onBeforeUnmount(() => {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.tree-filter-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.tree-filter-pill {
+  border: 1px solid var(--border-hairline);
+  background: rgba(15, 25, 38, 0.72);
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 2px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.tree-filter-pill.active {
+  border-color: rgba(56, 189, 248, 0.55);
+  background: rgba(56, 189, 248, 0.16);
+  color: #e0f2fe;
+}
+
+.tree-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.tree-dot--weak {
+  background: #fb7185;
+  box-shadow: 0 0 6px rgba(251, 113, 133, 0.65);
+}
+
+.tree-dot--ok {
+  background: #2dd4bf;
+  box-shadow: 0 0 6px rgba(45, 212, 191, 0.55);
 }
 
 .tree-empty {
@@ -3003,6 +3119,9 @@ onBeforeUnmount(() => {
   gap: 6px;
   overflow-x: auto;
   scrollbar-width: none;
+  padding-right: 18px;
+  mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
 }
 
 .m-folder-strip::-webkit-scrollbar {

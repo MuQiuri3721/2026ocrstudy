@@ -39,6 +39,8 @@ public class TaskService {
     private static final DateTimeFormatter TASK_NO_FORMAT = DateTimeFormatter.ofPattern("yyyyMMddHHmmss");
     private static final String PIPELINE_VERSION = "v1";
     private static final String DEFAULT_PAGE_RANGE = "1-10";
+    private static final java.util.regex.Pattern PAGE_RANGE_PATTERN =
+            java.util.regex.Pattern.compile("^\\d{1,2}(\\s*-\\s*\\d{1,2})?(\\s*,\\s*\\d{1,2}(\\s*-\\s*\\d{1,2})?)*$");
     private static final Logger log = LoggerFactory.getLogger(TaskService.class);
     private static final Set<String> INTERMEDIATE = Set.of(
             TaskStatusMachine.QUEUED, TaskStatusMachine.PARSING,
@@ -88,7 +90,7 @@ public class TaskService {
     public TaskResponse create(Long userId, Long fileId, String subject, String pageRange, String parseMode) {
         subjectService.requireEnabled(subject);
         FileRecord file = storageService.requireOwned(fileId);
-        String range = (pageRange == null || pageRange.isBlank()) ? DEFAULT_PAGE_RANGE : pageRange;
+        String range = normalizeAndValidatePageRange(pageRange);
         // 产品主打手写卷：未指定档位时默认精档；显式传 fast 才降档
         boolean precise = parseMode == null || parseMode.isBlank() || !"fast".equalsIgnoreCase(parseMode.trim());
         String pipelineVersion = precise ? PIPELINE_VERSION + "-precise" : PIPELINE_VERSION;
@@ -142,6 +144,29 @@ public class TaskService {
             }
             return toResponse(task);
         }
+    }
+
+    static String normalizeAndValidatePageRange(String pageRange) {
+        if (pageRange == null || pageRange.isBlank()) {
+            return DEFAULT_PAGE_RANGE;
+        }
+        String normalized = pageRange.trim()
+                .replace('—', '-')
+                .replace('–', '-')
+                .replace('－', '-')
+                .replace('，', ',');
+        if (!PAGE_RANGE_PATTERN.matcher(normalized).matches()) {
+            throw new BizException(400, "页码范围无效：请输入如 1-4 或 1,3（1–50 页，且起始页 ≤ 结束页）");
+        }
+        for (String part : normalized.split(",")) {
+            String[] bounds = part.trim().split("-");
+            int start = Integer.parseInt(bounds[0].trim());
+            int end = bounds.length > 1 ? Integer.parseInt(bounds[1].trim()) : start;
+            if (start < 1 || end > 50 || start > end) {
+                throw new BizException(400, "页码范围「" + part.trim() + "」无效：需满足 1 ≤ 起始页 ≤ 结束页 ≤ 50");
+            }
+        }
+        return normalized.replaceAll("\\s+", "");
     }
 
     public Page<TaskResponse> list(int page, int size, String status, String subject) {

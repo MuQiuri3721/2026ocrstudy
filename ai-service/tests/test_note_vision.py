@@ -93,10 +93,21 @@ def test_recognize_note_missing_file():
     assert result["stats"].get("error")
 
 
-def test_recognize_note_without_api_key(monkeypatch):
+def test_recognize_note_without_api_key(monkeypatch, tmp_path):
+    path = tmp_path / "note_fallback.png"
+    cv2.imwrite(str(path), np.full((120, 90, 3), 255, dtype=np.uint8))
     monkeypatch.setattr(note_vision.settings, "vlm_api_key", "")
-    result = asyncio.run(recognize_note("any.png"))
-    assert "未配置" in " ".join(result["warnings"]) or result["stats"].get("error")
+    monkeypatch.setattr(note_vision.settings, "llm_api_key", "")
+    monkeypatch.setattr(note_vision.settings, "data_dir", str(tmp_path), raising=False)
+
+    async def fake_local(pages):
+        return "矩阵行列式定义"
+
+    monkeypatch.setattr(note_vision, "_recognize_pages_with_local_ocr", fake_local)
+    result = asyncio.run(recognize_note("note_fallback.png"))
+    assert result["markdown"] == "矩阵行列式定义"
+    assert result["stats"]["model"] == "rapidocr-local"
+    assert "VLM_API_KEY" not in " ".join(result["warnings"])
 
 
 # ---------------- 以下覆盖编码 / 读页 / 路径解析 / 模型调用与重试兜底分支 ----------------

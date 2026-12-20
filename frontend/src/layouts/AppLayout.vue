@@ -1452,7 +1452,7 @@ watch(() => auth.demoMode, syncSubjects)
 /* 渲染后端提示条：仅软件渲染时出现；绝对定位，不占布局、不推动既有内容 */
 .render-hint {
   position: absolute;
-  top: 10px;
+  bottom: 14px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 60;

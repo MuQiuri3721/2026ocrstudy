@@ -249,7 +249,8 @@ _CHAT_SUBJECT_HINTS: tuple[tuple[tuple[str, ...], str], ...] = (
     (("数电", "触发器", "卡诺图", "时序逻辑", "组合逻辑", "门电路"), "digital_circuit"),
     (("模电", "三极管", "运算放大器", "共射", "差分放大"), "analog_circuit"),
     (("线性代数", "矩阵", "特征值", "行列式", "向量组", "秩"), "linear_algebra"),
-    (("高数", "微积分", "无穷级数", "微分方程", "偏导数", "二重积分"), "college_math"),
+    (("高数", "微积分", "无穷级数", "微分方程", "偏导数", "二重积分", "洛必达", "极限", "泰勒", "导数", "不定积分", "定积分", "中值定理", "罗尔", "拉格朗日"), "college_math"),
+    (("c语言", "指针", "结构体", "malloc", "递归", "链表", "数组"), "programming"),
 )
 
 
@@ -262,9 +263,13 @@ def _infer_question_subject(question: str) -> str | None:
 
 
 def _discipline_family(subject_code: str) -> str:
-    if subject_code.startswith(("physics", "college_physics")):
+    # 大学课程（高数/线代/大物）与高中课程分片独立，不合并为同一家族，
+    # 否则在「高中数学」下问「洛必达法则」会静默跳过跨学科切换提示。
+    if subject_code in {"college_math", "linear_algebra", "college_physics"}:
+        return subject_code
+    if subject_code.startswith("physics"):
         return "physics"
-    if subject_code.startswith(("math", "college_math", "linear_algebra")):
+    if subject_code.startswith("math"):
         return "math"
     if subject_code.startswith("chemistry"):
         return "chemistry"

@@ -6,18 +6,20 @@
 ## 1. 当前状态
 
 - 仓库：`https://github.com/MuQiuri3721/2026ocrstudy`（`main`），本文对应提交 `7e2bf86`（合并远程三批功能：多端 PWA 外壳、看板/画像/复习/历史/归因台重做、笔记图谱与 P1/P2 验收修复）。
-- 三端均可运行：后端 8080（demo profile，H2 文件库）、AI 服务 8000（`INLINE_EXEC_MODE=true`）、前端 5173。
+- 三端均可运行：后端 8080（**默认 profile → MySQL `zhiyue_qisi`**，2026-12-21 由 H2 迁移）、AI 服务 8000（`INLINE_EXEC_MODE=true`，`JAVA_CALLBACK_URL` 指向本机 8080）、前端 5173。
 - 自检基线（2026-12-21 复测）：后端 149 通过（1 跳过）、AI 231 通过（覆盖率 85.84%）、前端 36 通过 + `npm run build`（含 vue-tsc，PWA 产物）通过。
 - **真实账号全流程验收已通过**（非注入会话，浏览器真实输入账号密码 + 逐页操作）：登录 → 看板 → 历史 → 归因台 → 报告 → 知识库 → 复习 → 画像 → 上传解析 → AI 对话 → 导出 → 退出，明细见 §3.11。
-- 数据底座：H2 文件库 `backend/data/demo/h2/zhiyue.mv.db`（`public` 22 张表：3 用户 / 18 任务 / 51 题 / 4592 知识点 / 6559 先修边），账号 `sa`、密码为空；生产 MySQL 配置见 §2 的数据库说明。
+- 数据底座：**MySQL 8.4 `zhiyue_qisi`**（22 表；`muqiuri` 迁移后 id=11，13 条有效任务 / 41 题 / 9 条待复习 / 4592 知识点），迁移与验证明细见 §3.12。原 H2 演示库 `backend/data/demo/h2` 保留为备份，加 `--spring.profiles.active=demo` 可切回。
 
 ## 2. 本机启动
 
 ```powershell
-# 1) 后端（在 zhiyue-qisi/backend）
+# 1) 后端（在 zhiyue-qisi/backend）——默认 profile 走 MySQL
 mvn -B "-Djacoco.skip=true" "-DskipTests" package
 $env:AI_SERVICE_BASE_URL='http://localhost:8000'
-java -jar target\zhiyue-backend-0.1.0.jar --spring.profiles.active=demo --server.port=8080
+$env:DATA_DIR='<repo>\zhiyue-qisi\backend\data\demo'   # 复用已上传原卷，否则页图 404
+java -jar target\zhiyue-backend-0.1.0.jar --server.port=8080
+# 需要切回 H2 演示库时追加：--spring.profiles.active=demo
 
 # 2) AI 服务（在 zhiyue-qisi/ai-service）
 $env:INLINE_EXEC_MODE='true'
@@ -32,11 +34,11 @@ npm run dev -- --port 5173
 ```
 
 - 演示账号：`muqiuri / 12345678`（学情数据最全）、`demo / demo1234`（种子 4 任务）、`qa_high_01 / demo1234`（空态）。
-- 数据库：`backend/data/demo/h2/zhiyue`（文件型 H2，删除该目录即重置；种子在 `deploy/seed_*.sql`）。
-  - **H2 账号 `sa`、密码为空**；`public` schema 22 张表（16 张业务表 + `analysis_result` / `doc_page` / `file_record` / `task_dead_letter` 等）。
-  - **生产 MySQL**：库 `zhiyue_qisi`，账号密码通过 `.env` 的 `MYSQL_USER` / `MYSQL_PASSWORD` / `MYSQL_ROOT_PASSWORD` 注入（`docker-compose*.yml` 里带的是仅限本机演示的弱默认值，**生产必须覆盖**）。本机 3306 上的 MySQL 8.4 未接入项目，22 表 DDL 尚未在本机实跑。
+- 数据库（当前运行）：**MySQL 8.4 `zhiyue_qisi`**，连接信息来自根 `.env` 的 `MYSQL_HOST` / `MYSQL_PORT` / `MYSQL_DB` / `MYSQL_USER` / `MYSQL_PASSWORD`；建表与种子在 `deploy/init.sql` + `deploy/seed_*.sql`。
+- 备份/演示库：H2 文件 `backend/data/demo/h2/zhiyue.mv.db`（账号 `sa`、密码为空，`public` 22 表），加 `--spring.profiles.active=demo` 可切回；删除该目录即重置。
+- 上传文件：MySQL 模式启动时 `DATA_DIR` 指向 `backend/data/demo`，复用已有 `uploads` 目录（否则任务详情原卷图会 404）。
 - **本地非 Docker 运行必须设置 `JAVA_CALLBACK_URL=http://127.0.0.1:8080/internal/callback`**：根 `.env` 里是 `http://backend:8080/...`（Docker 服务名），本机 DNS 解析不了，AI 回调失败会让任务卡在 `GENERATING 80%`（10 分钟后由 TaskGuard 置 FAILED 并自动重试）。
-- 密钥：根 `zhiyue-qisi/.env`（JWT、内部签名、短信）与 `ai-service/.env`（OCR/VLM/LLM）。**不入库**。
+- 密钥：根 `zhiyue-qisi/.env`（JWT、内部签名、短信、MySQL）与 `ai-service/.env`（OCR/VLM/LLM）。**不入库**。
 
 ## 3. 最近一轮改动（按提交）
 
@@ -446,6 +448,22 @@ function resetCanvasScroll() {
 - **修复**：启动 AI 服务时显式覆盖 `JAVA_CALLBACK_URL=http://127.0.0.1:8080/internal/callback`（已写入 §2 启动命令）。修复后新任务 1018 全链路 127 秒完成。
 - **兜底验证**：卡住的任务 `1017` 在 10 分钟后被 `TaskGuard` 置为 FAILED（「任务超时，可重新发起」），2 分钟后自动重试成功（PARTIAL，1 题），说明超时看护与自动重试链路有效。
 
+## 3.12 2026-12-21 迁移到 MySQL（muqiuri 全量数据）
+
+背景：交付要求改为 MySQL 持久化；原运行库是 demo profile 的 H2 文件库。
+
+1. **备份**（本机 TEMP，不入库）：H2 `SCRIPT` 导出 19.3 MB；`mysqldump zhiyue_qisi` 12.9 MB。
+2. **迁移方式**：一次性 Java 程序（JDBC 同时连 H2 与 MySQL），处理三类 id 冲突：
+   - 用户：`muqiuri` 在 MySQL 分配新 `id=11`，所有 `user_id=2` 重映射；
+   - 文件：`file_record` 与 MySQL 已有 1–35 冲突，全部重新分配并回写 `parse_task.file_id`；
+   - 任务：H2 为 `1001+`，与 MySQL 1–21 不冲突，原样保留；页/题/归因/变式/复习/掌握度/会话等主键重新分配并同步引用。
+   - 知识点补差：`knowledge_point` +6、`kp_chunk` +10、`kp_dependency` +3（迁移后 4592 / 40,458 / 6,562）。
+3. **迁移结果**：17 任务（含 4 条已删，有效 13）/ 41 题 / 32 归因 / 13 页 / 65 变式 / 42 题-知识点 / 9 复习 / 21 掌握度 / 23 快照 / 1 会话 / 4 消息 / 1 苏格拉底 / 2 死信。
+4. **验证**（默认 profile + MySQL）：
+   - 登录 `muqiuri` 200（userId=11）；任务列表 13 条；`overview.dueReviewCount=9`；`review/today` 9 条；任务 1018 SUCCEEDED / 3 题 / 1 页。
+   - 浏览器真实登录：看板无错误态、历史 10 行、任务详情两张原卷图加载成功（复用 `backend/data/demo/uploads`），0 失败请求、0 控制台错误。
+5. **回滚**：停后端 → 加 `--spring.profiles.active=demo` 即回到 H2；数据文件与备份 SQL 都保留。
+
 ## 4. 识别能力与指标（2026-12-16 实测）
 
 | 场景 | 档位 | 题号 F1 | 红笔 | 字符召回 | 作答召回 | 延迟 |
@@ -496,5 +514,5 @@ $env:LLM_DISABLED='1'; $env:MINERU_ENABLED='0'
 
 ## 8. 演示数据说明
 
-- 当前库内 18 条有效任务（`muqiuri` 名下 13 条）：`1001–1005` 种子（多学科）、`1006` P01 真卷、`1007` P02 双栏、`1009` P03 透视倾斜、`1011` 手写作答卷（精档）、`1012` 实拍解答题卷（PARTIAL，1 题归因证据不足）；另有真实流程验收产生的 `1017`（合成卷，回调故障后由 TaskGuard 置失败并自动重试 → PARTIAL，1 题）与 `1018`（合成 3 题卷，SUCCEEDED，127 秒）。
-- 重置演示环境：停后端 → 删除 `backend/data/demo/h2/` → 重启，种子自动重建（上传文件仍在 `backend/data/demo/uploads`，可一并清空）。
+- 当前运行库为 MySQL `zhiyue_qisi`：`muqiuri`（id=11）名下 17 条任务（有效 13 条）、41 题、9 条待复习、21 条掌握度；另含 seed 的 `demo` 与真实环境联调残留账号。
+- H2 演示库仍保留在 `backend/data/demo/h2`（有效 18 条任务），用于回滚/离线演示；重置方式：停后端 → 删除该目录 → 以 demo profile 启动，种子自动重建（上传文件在 `backend/data/demo/uploads`，两份库共用）。

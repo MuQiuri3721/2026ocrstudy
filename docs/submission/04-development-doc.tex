@@ -1,0 +1,503 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\input{style.tex}
+
+\begin{document}
+
+\submissioncover{项目开发文档}{需求 · 设计 · 数据 · 接口 · 部署的完整工程说明}{多模态课程文档智能研学助手}
+
+\tocpage
+
+% ============================================================
+\section{项目概述}
+
+\subsection{项目背景}
+
+大学生的纸质学习材料（板书照片、纸笔作业、打印试卷、PDF 讲义）信息完整却机器不可读。现有工具分三类且各有短板：通用对话式 AI 看不到卷面、结论无依据；扫描 OCR 输出无结构文本；错题本 App 依赖手工录入、几乎无诊断能力。结果是学生做完一套卷子只得到分数，得不到"哪个知识点没掌握、欠哪块先修、下次有多大把握"。
+
+\subsection{项目定位}
+
+\subsubsection{应用场景}
+
+\begin{enumerate}
+\item \textbf{课后即时复盘}：拍下当天作业或小测，当天拿到错题归因与薄弱知识点清单；
+\item \textbf{周期真题复盘}：以整卷为单位导入，观察掌握度随时间的曲线；
+\item \textbf{移动场景续学}：通勤、排队时用手机按复习队列刷错题卡，断网也能看；
+\item \textbf{知识沉淀}：手写笔记拍照入库，自动与知识点建立双链，形成个人知识网络。
+\end{enumerate}
+
+\subsubsection{目标人群}
+
+主用户为在校大学生（高等数学、线性代数、大学物理、数电、模电、计算机专业基础 408、程序设计等课程）；扩展用户为备考学生与需要班级共性分析的教师/机构。
+
+\subsection{项目方案}
+
+采用"移动优先 PWA + Java 业务后端 + Python AI 服务"的三段式结构：端侧负责采集与呈现，Java 侧负责鉴权、档案、统计与导出，Python 侧负责版面、识别、检索与归因；两侧通过带签名的内部接口与异步回调通信。
+
+\subsection{项目目标}
+
+\begin{itemize}
+\item 一张试卷照片在 30 秒内产出结构化题目、知识点映射与错因归因；
+\item 每条归因结论都能回到"知识点编号 + 卡片原文 + 原卷坐标"；
+\item 掌握度输出带区间的估计并报告校准误差；
+\item 同一套代码在手机、平板、桌面三端提供差异化交互；
+\item 主线不依赖 GPU，8 GB 内存笔记本可完整运行。
+\end{itemize}
+
+\subsection{项目价值}
+
+对学生，把抄题、标重点、找资料的低价值劳动压缩为一次拍照；对教学者，把"感觉学生没学好"变成可量化结论；对行业，验证了"以教材知识库约束大模型输出"的工程路径。
+
+% ============================================================
+\section{开发计划}
+
+\subsection{最终呈现形式}
+
+\begin{itemize}
+\item \textbf{Web/PWA 应用}：可安装到手机桌面，支持离线打开历史档案；
+\item \textbf{在线演示环境}：HTTPS 域名部署，可供评审直接访问；
+\item \textbf{可交付源码}：仓库含三端代码、测试、脚本与部署编排文件。
+\end{itemize}
+
+\subsection{主要功能描述}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{3.0cm}p{4.4cm}Y@{}}
+\toprule
+模块 & 核心能力 & 关键输出 \\
+\midrule
+上传解析 & 拍照/相册上传、页范围选择、快档与精档 & 结构化题目、页图、状态进度 \\
+归因诊断 & 错因分类、知识点映射、证据卡片 & 归因结论 + 原卷坐标 + 卡片引用 \\
+学情看板 & 掌握度、热力图、预测、反事实沙盘 & 区间估计、ECE、补漏优先级 \\
+复习调度 & FSRS 队列、A4 错题卷、Anki 导出 & 可打印试卷、\texttt{.apkg} 卡片包 \\
+知识库 & 双链笔记、知识星图、先修链 & 知识点网络与检索 \\
+AI 对话 & 上下文追问、三档变式 & 苏格拉底式引导与变式题 \\
+\bottomrule
+\end{tabularx}
+\caption{主要功能模块}
+\end{table}
+
+\subsection{运行环境}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{3.2cm}YY@{}}
+\toprule
+端 & 开发环境 & 运行要求 \\
+\midrule
+后端 & JDK 17、Maven 3.9 & 2 核 / 1 GB 起，MySQL 8.4 或 MariaDB 10.11 \\
+AI 服务 & Python 3.11、venv & 2 核 / 1.5 GB，CPU 推理，可选 GPU \\
+前端 & Node 18+、Vite 5 & 任意现代浏览器 \\
+移动端 & — & Android 10+ / iOS 15+，Chrome / Safari \\
+中间件 & Redis 6+ & 队列与缓存，可选（进程内模式亦可运行） \\
+\bottomrule
+\end{tabularx}
+\caption{运行环境要求}
+\end{table}
+
+\subsection{验收标准}
+
+\begin{enumerate}
+\item 三端自动化测试全绿：后端 149 项、AI 231 项（覆盖率 85.84\%）、前端 36 项，前端构建含类型检查；
+\item 核心链路端到端可跑：上传 → 解析 → 归因 → 看板 → 复习 → 导出；
+\item 接口契约一致：统一响应体 \texttt{\{code, message, data, traceId\}}，错误码可读；
+\item 性能达标：快档单页 P95 $\le 10$ s，4 接口 $\times$ 20 并发 0 失败；
+\item 越权不可达：跨用户访问任务/页图/导出返回 404 而非 403 泄露存在性。
+\end{enumerate}
+
+\subsection{关键问题}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{4.2cm}p{4.0cm}Y@{}}
+\toprule
+问题 & 影响 & 应对 \\
+\midrule
+手写与公式识别不稳 & 作答召回约 0.84 & 双候选 LaTeX 人工校对，低置信显式标注 \\
+长解答漏提 & 4--5 行解答可能为空 & 标记"待补全"，列入后续切片方案 \\
+无 GPU 的算力约束 & 精档时延高 & 双档设计，快档本地轻量模型 \\
+长任务易超时 & 请求阻塞 & Celery 队列 + 状态机 + 重试 + 死信 \\
+多端适配成本 & 体验割裂 & 同一代码基 + 设备能力探测 \\
+\bottomrule
+\end{tabularx}
+\caption{关键问题与应对}
+\end{table}
+
+\subsection{进度安排}
+
+按里程碑推进，每个里程碑都有可运行的产物与验收动作：
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{2.2cm}p{4.6cm}Y@{}}
+\toprule
+里程碑 & 内容 & 验收动作 \\
+\midrule
+M1 & 需求收敛、知识包结构、接口契约 & 契约评审通过，用例可描述 \\
+M2 & 后端骨架、鉴权、任务状态机 & 上传即建任务，状态可查 \\
+M3 & 视觉链路：预处理、切题、双档识别 & 基准集跑通并出指标 \\
+M4 & 归因、诊断、复习调度 & 归因带证据，看板出数 \\
+M5 & 三端适配、导出、离线 & 真机走查与离线验证 \\
+M6 & 测试补齐、压测、部署上线 & 测试全绿，公网可访问 \\
+\bottomrule
+\end{tabularx}
+\caption{里程碑与验收动作}
+\end{table}
+
+\subsection{开发预算}
+
+按"资源用量"而非金额描述成本结构，全部可在个人开发者预算内完成：
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{3.4cm}p{4.2cm}Y@{}}
+\toprule
+项目 & 用量估算 & 说明 \\
+\midrule
+云服务器 & 2 核 4 GB 单台 & 承载后端、AI、数据库与队列 \\
+对象存储 & 单卷 1--3 MB & 按 TTL 清理，演示环境可控 \\
+OCR / VLM 调用 & 按页计费，可离线替代 & 快档纯本地，云端仅精档兜底 \\
+域名与证书 & 1 域名 + 免费证书 & Let's Encrypt 自动续期 \\
+开发工具 & 全部开源 & 无商业授权依赖 \\
+\bottomrule
+\end{tabularx}
+\caption{资源用量估算}
+\end{table}
+
+% ============================================================
+\section{可行性分析}
+
+\subsection{技术可行性分析}
+
+所需技术均有成熟开源实现：Spring Boot 与 FastAPI 提供稳定服务框架，RapidOCR/PP-OCR 覆盖印刷与手写识别，bge-small-zh 提供 CPU 可跑的 512 维嵌入，FSRS 有公开参数模型。项目已在 CPU-only 环境实测跑通全链路，指标见技术研究报告第 5 章。
+
+\subsection{资源可行性分析}
+
+三端代码、测试与脚本均在单一仓库内；知识包以 JSON 组织，可按学科增量扩充；部署可用 Docker Compose 或裸机 systemd，单台 2 核 4 GB 服务器即可承载演示与试用。
+
+\subsection{市场可行性分析}
+
+目标用户基数大且痛点高频（每学期十余套卷子）；现有产品在"结构化—可溯源—可复习"链路上各缺一段；作品可个人使用，也可私有化部署给课程组，具备向机构扩展的路径。
+
+% ============================================================
+\section{需求分析}
+
+\subsection{数据需求}
+
+\subsubsection{静态数据}
+
+学科配置（30 个学科包）、知识点（4592 条）、知识卡片与分片（约 4 万条）、先修依赖（约 6.5 千条）、考纲taxonomy。
+
+\subsubsection{动态数据}
+
+用户上传文件与页图、解析任务与状态、题目与选项、归因结论、掌握度快照、复习记录、笔记与双链、对话线程与消息。
+
+\subsubsection{数据词典}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{3.4cm}p{2.6cm}Y@{}}
+\toprule
+表 & 关键字段 & 说明 \\
+\midrule
+\texttt{sys\_user} & username, password, email & 账号，密码 BCrypt 存储 \\
+\texttt{parse\_task} & task\_no, status, stage, progress & 任务与八态状态机 \\
+\texttt{doc\_page} & page\_no, image\_path, layout & 页图与版面判定 \\
+\texttt{question} & stem, qid, bbox, answer & 题干、题号、页内坐标 \\
+\texttt{question\_analysis} & cause, evidence, confidence & 归因结论与证据 \\
+\texttt{question\_kp} & question\_id, kp\_code, score & 题—知识点映射 \\
+\texttt{mastery} & kp\_code, level, lower, upper & 掌握度与区间 \\
+\texttt{review\_item} & due\_at, stability, difficulty & FSRS 调度参数 \\
+\texttt{file\_record} & sha256, size, path & 文件去重与存储索引 \\
+\bottomrule
+\end{tabularx}
+\caption{核心数据词典（节选）}
+\end{table}
+
+\subsubsection{数据采集}
+
+全部数据由用户主动上传产生；笔记与试卷是否入库可由用户选择；演示数据在文档中显式标注为"种子数据"，不与真实用户数据混用。
+
+\subsection{功能需求}
+
+\subsubsection{功能模块}
+
+\begin{enumerate}
+\item 账号与鉴权：注册/登录、图形验证码、邮箱与短信验证码、JWT 会话；
+\item 上传与解析：文件上传（去重）、建任务、页范围、快/精档、状态轮询、失败重试；
+\item 结果与归因：题目列表、原卷定位、红笔判定、人工校对、变式题；
+\item 学情与画像：掌握度、趋势、预测、反事实沙盘、热力图；
+\item 复习与导出：复习队列、A4 错题卷 PDF、Anki \texttt{.apkg}、Obsidian 双链导出；
+\item 知识库与对话：知识点检索、笔记双链、知识星图、上下文追问。
+\end{enumerate}
+
+\subsection{性能需求}
+
+\subsubsection{时间特性}
+
+快档单页端到端 P50 3.81 s / P95 6.13 s；精档单页 10--11 s（复杂页可达 60--180 s）；列表与看板接口 P95 $\le 50$ ms；导出 PDF 与服务端渲染在 3 s 内完成。
+
+\subsubsection{适应性}
+
+支持 320--2560 px 宽度；断网时前端回退到离线缓存；后端无状态，可水平扩展；AI 服务可独立扩容并按队列消费。
+
+\subsection{界面需求}
+
+三端差异化：手机底部五槽导航 + 拍卷快门 + 抽屉归因；平板内置手写草稿板；桌面双栏看片台。统一设计 token（色板、圆角、字号阶梯），深色看板与浅色阅读区一致。
+
+\subsection{接口需求}
+
+\subsubsection{硬件接口}
+
+手机相机（PWA 调用系统相机/相册）、打印机（A4 错题卷）、可选手写笔（平板草稿板）。
+
+\subsubsection{软件接口}
+
+对前端暴露 REST（59 个路径，见 \texttt{docs/openapi.yaml}）；对 AI 服务暴露内部接口（提交任务、查询、回调）；对第三方暴露 OCR/VLM/LLM 与大模型 API。
+
+\subsection{其他需求}
+
+安全（JWT + 内部签名 + 越权隔离）、合规（匿名评审、隐私可删）、可维护（统一响应体、链路号、死信表）、可迁移（数据库 dump 与知识包独立）。
+
+% ============================================================
+\section{概要设计}
+
+\subsection{处理流程}
+
+上传 → 建任务（QUEUED）→ 版面判定 → 识别（OCR/VLM）→ 结构化落库 → 检索知识点 → 归因与校验 → 生成报告 → 回调更新状态 → 前端轮询展示。任一步失败进入重试，超过阈值置失败并保留原因。
+
+\subsection{总体结构设计}
+
+四层：接入层（Nginx/静态资源）、应用层（Java 业务）、智能层（Python AI 与队列）、数据层（MySQL、Redis、对象存储、知识包）。
+
+\subsection{功能设计}
+
+按"档案"为中心组织：任务产档案，档案含页、题、归因、掌握度、复习项；看板与导出都是档案的不同视图。
+
+\subsection{数据流转设计}
+
+文件进入存储后由任务引用；AI 侧只读取页图、写回结构化结果；统计与看板全部走数据库聚合，不重复调用模型。
+
+\subsection{用户界面设计}
+
+以"看板—历史—归因台—知识库—复习"五区为主干；移动端以拍卷为入口，桌面端以看片台为中心；所有 AI 结论旁边都有"依据"入口。
+
+\subsection{数据结构设计}
+
+题—页—任务三级归属，知识点映射独立成表以支持多对多；归因结论与证据分离，便于换模型不改结构；掌握度采用快照表，支持趋势与回放。
+
+\subsection{接口设计}
+
+\subsubsection{外部接口}
+
+统一响应体：
+
+\begin{verbatim}
+{"code": 0, "message": "ok", "data": {...}, "traceId": "tr-xxxxxxxx"}
+\end{verbatim}
+
+分页统一 \texttt{\{records, total, page, size\}}；时间统一 \texttt{yyyy-MM-dd HH:mm:ss}（Asia/Shanghai）。
+
+\subsubsection{内部接口}
+
+Java $\to$ Python 与回调均携带 \texttt{X-Timestamp}、\texttt{X-Trace-Id}、\texttt{X-Sign}，其中
+
+\begin{equation}
+\text{X-Sign} = \mathrm{HMAC\text{-}SHA256}\bigl(\text{timestamp} \,\|\, \text{“\textbackslash n”} \,\|\, \text{raw\_body},\; S_{\text{internal}}\bigr),
+\end{equation}
+
+服务端校验时间窗与签名，防重放、可追踪。
+
+\subsection{错误/异常处理设计}
+
+\subsubsection{错误/异常输出信息}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{2.4cm}p{4.0cm}Y@{}}
+\toprule
+code & 场景 & 前端表现 \\
+\midrule
+0 & 成功 & 正常渲染 \\
+400 & 参数校验失败 & 表单行内提示 \\
+401 & 未登录/令牌过期 & 跳转登录 \\
+403 & 无权限 & 提示无权限 \\
+404 & 资源不存在/越权 & 统一"不存在"，不泄露存在性 \\
+409 & 状态冲突（重复提交） & 提示当前状态 \\
+429 & 频率超限（验证码） & 倒计时提示 \\
+500 & 服务端异常 & 展示 traceId 便于定位 \\
+\bottomrule
+\end{tabularx}
+\caption{统一错误码}
+\end{table}
+
+\subsubsection{错误/异常处理对策}
+
+可重试错误（模型超时、队列拥堵）自动重试三次并指数退避；超过阈值写死信表并置任务失败；前端提供"重试/重新解析"入口；所有异常带 \texttt{traceId} 落日志。
+
+\subsection{系统配置策略}
+
+敏感配置全部走环境变量（根 \texttt{.env} 与 \texttt{ai-service/.env}，不入库）：数据库、Redis、JWT 密钥、内部签名密钥、邮件与短信、OCR/VLM/LLM 凭据。后端支持 \texttt{demo} 与默认（生产）两种 profile，前者用 H2 种子库便于演示。
+
+\subsection{系统部署方案}
+
+\begin{itemize}
+\item \textbf{单机容器化}：Docker Compose 编排四端，适合演示与私有化；
+\item \textbf{裸机服务化}：systemd 管三个服务（后端、AI、Celery worker），Nginx 负责 HTTPS 与反代，适合长期在线；
+\item \textbf{数据初始化}：建表脚本 + 种子数据 + 知识包导入，均可脚本化重放。
+\end{itemize}
+
+\subsection{跨端应用架构设计}
+
+同一 Vue 3 代码基，通过设备能力探测切换交互形态：手机走底部导航与全屏抽屉，平板启用草稿板与分栏，桌面启用看片台与快捷键；PWA 提供安装、离线缓存与更新提示。
+
+\subsection{其他相关技术与方案}
+
+对象存储分级（原图/矫正图/缩略图）、按 TTL 清理；多档图片尺寸按视口下发；A4 错题卷用服务端渲染并用中文字体保证不乱码；\texttt{.apkg} 直接生成标准 Anki SQLite 结构。
+
+% ============================================================
+\section{数据库设计}
+
+共 22 张业务表，按职责分四组：
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{3.2cm}p{8.6cm}Y@{}}
+\toprule
+分组 & 表 & 说明 \\
+\midrule
+账号与配置 & \texttt{sys\_user}、\texttt{subject\_config} & 用户、学科配置 \\
+任务与文档 & \texttt{file\_record}、\texttt{parse\_task}、\texttt{doc\_page}、\texttt{task\_dead\_letter} & 文件、任务、页、死信 \\
+题目与归因 & \texttt{question}、\texttt{question\_analysis}、\texttt{question\_kp}、\texttt{variant\_question}、\texttt{analysis\_result} & 题目、归因、映射、变式 \\
+学情与复习 & \texttt{mastery}、\texttt{mastery\_snapshot}、\texttt{review\_item}、\texttt{study\_plan\_checkin} & 掌握度、快照、复习、打卡 \\
+知识与笔记 & \texttt{knowledge\_point}、\texttt{kp\_chunk}、\texttt{kp\_dependency}、\texttt{user\_study\_note} & 知识点、分片、先修、笔记 \\
+对话 & \texttt{chat\_thread}、\texttt{chat\_message}、\texttt{socratic\_message} & 会话、消息、苏格拉底引导 \\
+\bottomrule
+\end{tabularx}
+\caption{22 张业务表分组}
+\end{table}
+
+设计要点：① 所有用户业务表带 \texttt{user\_id}，由全局拦截器强制隔离，任何查询自动追加归属条件；② 知识点与题目多对多独立成表，便于按知识点反查错题；③ 掌握度用快照表保留时间序列，支持趋势与预测回放；④ 任务状态机字段与前端八态一一对应，避免"状态在两边各定义一次"。
+
+% ============================================================
+\section{手机端侧部署设计}
+
+\subsection{手机环境需求}
+
+\begin{itemize}
+\item 系统：Android 10+ / iOS 15+；浏览器：Chrome 100+ / Safari 15+；
+\item 权限：相机（拍卷）、相册（上传）、通知（复习提醒，可关闭）；
+\item 网络：弱网可上传（失败重试与断点续传提示），断网可读（离线缓存）；
+\item 存储：应用壳与离线档案约 10--30 MB。
+\end{itemize}
+
+部署方式为 PWA：访问站点后"添加到主屏幕"，即以独立窗口启动；Service Worker 缓存应用壳与最近档案；有新版本时提示刷新。因 Service Worker 要求安全上下文，正式环境必须启用 HTTPS。
+
+% ============================================================
+\section{详细设计}
+
+\subsection{上传与解析模块}
+
+\subsubsection{功能描述}
+
+接收图片或 PDF，去重入库，创建任务并按档位调度解析，向前端暴露可轮询的状态。
+
+\subsubsection{性能描述}
+
+上传接口单文件上限 20 MB、单请求 25 MB；建任务接口 P95 $\le 50$ ms；单页快档解析 P95 6.13 s。
+
+\subsubsection{输入}
+
+文件（multipart）、学科编码、页范围（如 \texttt{1-10}）、档位（\texttt{fast} / \texttt{precise}）。
+
+\subsubsection{输出}
+
+任务对象（\texttt{id, taskNo, status, stage, progress}）、页图 URL、结构化题目列表。
+
+\subsubsection{程序逻辑}
+
+计算 SHA-256 去重 → 落存储 → 建任务（QUEUED）→ 签发内部请求 → AI 侧入队 → 消费时逐步回写阶段 → 完成回调置终态。失败按次数重试，超阈值入死信。
+
+\subsubsection{限制条件}
+
+单任务页数受页范围限制；精档在 CPU 环境耗时随页面复杂度线性上升；重复上传同一文件会命中去重，返回历史任务。
+
+\subsection{归因与证据校验模块}
+
+\subsubsection{功能描述}
+
+对每道错题判定错因、映射知识点，并为结论挂接可核对的证据卡片。
+
+\subsubsection{性能描述}
+
+单题归因（含检索）P50 21.78 ms / P95 29.16 ms；整卷归因与 OCR 串行时总耗时约 38 s（单页）。
+
+\subsubsection{输入}
+
+题目结构、作答内容、红笔判定、学科编码。
+
+\subsubsection{输出}
+
+错因分类、置信度、证据卡片 ID 与原文片段、低置信标记。
+
+\subsubsection{程序逻辑}
+
+双通道检索候选卡片 → 大模型生成结论 → 三层校验（引用存在、语义支撑下限、结构闭合）→ 通过则落库，否则重试一次，仍失败则拒答并标注待校对。
+
+\subsubsection{限制条件}
+
+学科知识包未覆盖的课程只能给出泛化结论并显式标注；证据不足时系统选择拒答而非编造。
+
+\subsection{复习调度与导出模块}
+
+\subsubsection{功能描述}
+
+按 FSRS 与先修优先级生成复习队列，并支持导出 A4 错题卷与 Anki 卡片包。
+
+\subsubsection{性能描述}
+
+队列查询 P95 $\le 50$ ms；PDF 生成 3 s 内；\texttt{.apkg} 生成 3 s 内。
+
+\subsubsection{输入}
+
+掌握度、复习记录、错题集合、导出参数（是否含答案、页边距）。
+
+\subsubsection{输出}
+
+待复习列表、PDF 文件、\texttt{.apkg} 文件、Obsidian 双链包。
+
+\subsubsection{程序逻辑}
+
+取到期项 → 按先修权重排序 → 渲染 A4 版式（含回链二维码与中文字体）→ 打包 Anki 数据库（标准表结构 + 媒体文件）。
+
+\subsubsection{限制条件}
+
+导出内容受当前用户数据范围限制；大量错题时按分页批次生成，避免内存峰值。
+
+\subsection{鉴权与隔离模块}
+
+\subsubsection{功能描述}
+
+账号注册登录、验证码（图形/邮箱/短信）、JWT 会话与全局数据隔离。
+
+\subsubsection{性能描述}
+
+登录接口 P95 $\le 100$ ms；JWT 校验不查库；验证码发送受 60 秒冷却与每日次数限制。
+
+\subsubsection{输入}
+
+用户名/邮箱/手机号、密码或验证码、图形码。
+
+\subsubsection{输出}
+
+JWT 令牌、用户信息；失败时统一错误码。
+
+\subsubsection{程序逻辑}
+
+密码 BCrypt 校验 → 签发 JWT（含用户 ID）→ 请求过滤器解析并注入上下文 → 数据访问层强制追加 \texttt{user\_id} 条件 → 越权统一返回 404。
+
+\subsubsection{限制条件}
+
+令牌有效期默认 72 小时；密钥缺失时服务拒绝启动（不允许可猜默认值）。
+
+\end{document}

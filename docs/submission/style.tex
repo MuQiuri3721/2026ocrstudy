@@ -1,0 +1,84 @@
+% 知阅启思 · 第二十届全国大学生软件创新大赛提交材料 公共样式
+% 用法：\documentclass[UTF8,a4paper,11pt]{ctexart}\input{style.tex}
+\usepackage{geometry}
+\geometry{left=2.4cm,right=2.4cm,top=2.6cm,bottom=2.4cm}
+\usepackage{array,booktabs,longtable,tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{amsmath}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{1.6em}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.6em}{2.4em}}
+\makeatother
+
+\definecolor{ink}{HTML}{1F2328}
+\definecolor{accent}{HTML}{B4231F}
+\definecolor{muted}{HTML}{6B7280}
+\definecolor{soft}{HTML}{F4F1EC}
+
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent}
+
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{ink}}{\thesubsubsection}{0.5em}{}
+\setlength{\parskip}{0.35em}
+\renewcommand{\arraystretch}{1.25}
+\setlist[itemize]{leftmargin=1.6em,itemsep=0.15em,topsep=0.2em}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=0.15em,topsep=0.2em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}\zhiyueDocType}
+\fancyfoot[C]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\captionsetup{font=small,labelfont=bf,labelsep=quad}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% 封面：\submissioncover{文档类型}{主标题}{副标题}
+\newcommand{\zhiyueDocType}{}
+\newcommand{\submissioncover}[3]{%
+  \renewcommand{\zhiyueDocType}{#1}%
+  \begin{titlepage}
+  \centering
+  \vspace*{2.2cm}
+  {\small\color{muted}第二十届全国大学生软件创新大赛\quad·\quad #1}\\[0.6em]
+  {\small\color{muted}赛题一：AI 赋能学习生产力——面向移动终端的场景创新}
+
+  \vspace{2.0cm}
+  {\Huge\bfseries 知阅启思}\\[0.5em]
+  {\LARGE #3}\\[0.9em]
+  {\color{accent}\rule{6.5cm}{1.2pt}}\\[1.0em]
+  {\large #2}
+
+  \vspace{2.4cm}
+  \begin{tabular}{rl}
+  \toprule
+  作品名称 & 知阅启思——多模态课程文档智能研学助手 \\
+  文档类型 & #1 \\
+  应用形态 & 移动优先三端自适应 PWA（手机 / 平板 / 桌面协同）\\
+  技术路线 & Java 业务后端 + Python AI 微服务 + 大模型 API \\
+  团队信息 & 匿名评审，按大赛要求隐去 \\
+  \bottomrule
+  \end{tabular}
+
+  \vfill
+  {\small\color{muted}本作品为原创，未参加过其他国家级比赛；文中数据均来自实际运行，可复现。}
+  \end{titlepage}
+}
+
+\newcommand{\tocpage}{%
+  {\small
+  \setlength{\parskip}{0pt}
+  \renewcommand{\contentsname}{目\quad 录}
+  \tableofcontents}
+  \newpage
+}

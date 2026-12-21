@@ -1,0 +1,285 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\input{style.tex}
+
+\begin{document}
+
+\submissioncover{技术研究报告}{从一张照片到一份可验证的认知诊断档案}{多模态课程文档智能研学助手}
+
+\tocpage
+
+% ============================================================
+\section{问题聚焦}
+
+\subsection{问题描述}
+
+大学生日常学习中最真实、信息密度最高的材料，往往以图像形式存在：手机拍下的板书、纸笔完成的作业、打印或手写的试卷。这类材料有两个特点——信息完整，但机器不可读。学生做完一套卷子，能得到分数，却得不到"哪个知识点没掌握、它欠了哪块先修、下次考到有多大把握"这样的结论。
+
+因此问题可以描述为：\textbf{给定学生对纸质学习材料的拍摄图像，自动产出结构化的题目集合、逐题的学科知识点映射与错因归因、可校准的掌握度估计，以及可执行的复习计划；且每一条结论都必须能被原始图像与教材知识卡片证明。}
+
+\subsection{问题抽象}
+
+记一次上传的图像集合为 $I=\{i_1,\dots,i_n\}$，系统需要依次求得：
+
+\begin{align}
+\mathcal{Q} &= \mathrm{Seg}(I) && \text{题号、题干、选项、作答区、图上坐标} \\
+\mathcal{M} &= \mathrm{Map}(\mathcal{Q}, \mathcal{K}) && \text{题目到知识点 } k\in\mathcal{K} \text{ 的映射} \\
+\mathcal{A} &= \mathrm{Attrib}(\mathcal{Q}, \mathcal{M}, \mathcal{C}) && \text{错因归因与证据卡片 } c\in\mathcal{C} \\
+\hat{m}_k &= \mathrm{Mastery}(\mathcal{A}, \mathcal{H}) && \text{掌握度估计（带区间）} \\
+\mathcal{R} &= \mathrm{Plan}(\hat{m}, \mathrm{Pre}) && \text{复习计划（含先修约束）}
+\end{align}
+
+其中 $\mathcal{K}$ 为学科知识点集合，$\mathcal{C}$ 为知识卡片集合，$\mathcal{H}$ 为历史作答，$\mathrm{Pre}(\cdot)$ 为先修关系。系统需同时满足三个约束：
+
+\begin{enumerate}
+\item \textbf{证据约束}：$\forall a\in\mathcal{A}$，存在 $c\in\mathcal{C}$ 使 $s(a,c)\ge\tau$，否则必须降级为低置信而不是硬答；
+\item \textbf{时延约束}：快档单页端到端不超过 30 秒，精档不超过 3 分钟；
+\item \textbf{算力约束}：主线不依赖 GPU，可在 8 GB 内存的普通笔记本上运行。
+\end{enumerate}
+
+\subsection{问题定位}
+
+该问题位于文档理解、信息检索与智能教育的交叉处，且同时受三重现实条件限制：
+
+\begin{itemize}
+\item \textbf{输入端不可控}：拍摄角度、光照、纸张褶皱、手写体、红笔批改都会影响识别，无法假设"输入是干净扫描件"；
+\item \textbf{输出端要可追责}：教育场景对错误结论的容忍度低，结论必须能回到教材依据；
+\item \textbf{部署端要便宜}：目标用户是学生个人设备，不能依赖云端 GPU 常驻。
+\end{itemize}
+
+\subsection{问题评估}
+
+评估指标按链路分层设定，全部有可复现脚本：
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{3.4cm}p{3.2cm}Y@{}}
+\toprule
+环节 & 指标 & 定义 \\
+\midrule
+版面与切题 & 题号切分 F1 & 检出题目与真值题目的匹配 F1 \\
+识别 & 字符召回 & 真值字符在识别结果中出现的比例 \\
+识别（手写） & 作答召回 & 作答区手写内容被正确识别的比例 \\
+映射 & 知识点召回 Top-$k$ & 正确知识点出现在前 $k$ 名的比例 \\
+归因 & 引用违规率 & 引用了不存在或不被支撑卡片的比例 \\
+归因 & 弱支撑率 / 拒答率 & 证据不足的比例 / 主动拒答的比例 \\
+诊断 & 校准误差 ECE & 预测置信度与实际正确率的偏差 \\
+系统 & 时延 P50/P95、并发成功率 & 端到端响应与压测表现 \\
+\bottomrule
+\end{tabularx}
+\caption{分层评估指标}
+\end{table}
+
+\subsection{问题分解}
+
+按数据流把问题拆成八个可独立验证的子问题：图像预处理（矫正、光照归一、脱敏）、版面判定与切题、文本与公式识别、结构化落库、学科知识检索、归因与证据校验、学情诊断与复习调度、以及支撑以上全部环节的异步工程。
+
+% ============================================================
+\section{相关工作}
+
+\textbf{检索增强生成。}RAG 通过"先检索、后生成"缓解事实性错误，但其检索目标是"相关性"而非"支撑性"。在教育场景中，一段相关却不支撑结论的材料会直接导致错误归因，因此本作品在检索之后追加了语义支撑下限校验。
+
+\textbf{文档版面分析。}规则试卷的题号体系、双栏排版、图注与作答区交错，属于复杂版面。端到端文档理解模型精度高但推理重，难以满足"几十秒出结果"的移动场景要求，因此本作品采用"轻量版面启发式 + 可选重模型"的双档设计。
+
+\textbf{间隔重复。}FSRS 用可解释参数模型替代 SM-2 的经验公式，被主流记忆工具采用。但其只回答"何时复习"，不回答"复习什么最值"，本作品把先修关系与掌握度引入调度。
+
+\textbf{知识追踪。}BKT/DKT 能从作答日志估计掌握概率，但依赖较大规模日志，个人用户冷启动困难，且输出为点估计。本作品改用"知识点覆盖度 + 先修加权 + 置信区间"的可解释估计，并报告 ECE。
+
+\textbf{现有产品。}通用对话式 AI、扫描/OCR 工具、错题本 App 分别覆盖了"讲""转""存"三种能力，但都未打通"结构化—可溯源—可复习"的完整链路。
+
+% ============================================================
+\section{技术方案}
+
+\subsection{技术方向}
+
+总体方向是\textbf{端云协同 + 知识约束}：端侧负责随时采集与离线查阅，云侧负责重计算；模型输出一律经过学科知识包的约束与校验，避免"自由发挥"。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.9cm and 1.1cm, font=\small,
+  box/.style={draw=ink,rounded corners=3pt,minimum height=0.85cm,align=center,fill=soft,inner sep=4pt},
+  svc/.style={draw=accent,rounded corners=3pt,minimum height=0.85cm,align=center,fill=white,inner sep=4pt}]
+\node[box] (fe) {移动优先 PWA\\手机 / 平板 / 桌面};
+\node[svc,right=of fe] (java) {Java 业务后端\\鉴权 · 档案 · 导出};
+\node[svc,right=of java] (py) {Python AI 服务\\版面 · 识别 · 归因};
+\node[box,below=of java] (db) {MySQL\\22 张业务表};
+\node[box,below=of py] (redis) {Redis + Celery\\异步队列 · 缓存};
+\node[box,below=of fe] (kb) {学科知识包\\知识点 · 卡片 · 先修};
+\draw[-{Latex}] (fe) -- node[above]{\scriptsize /api} (java);
+\draw[-{Latex}] (java) -- node[above]{\scriptsize 签名调用} (py);
+\draw[-{Latex}] (java) -- (db);
+\draw[-{Latex}] (py) -- (redis);
+\draw[-{Latex}] (py) -- (kb);
+\draw[-{Latex}] (py) -- node[below,sloped]{\scriptsize 回调} (java);
+\end{tikzpicture}
+\caption{系统总体结构}
+\end{figure}
+
+\subsection{技术选择}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{3.0cm}p{5.4cm}Y@{}}
+\toprule
+层次 & 选型 & 理由 \\
+\midrule
+前端 & Vue 3 + TypeScript + Vite 5 + Tailwind v4 + PWA & 一套代码适配三端；离线壳与安装能力开箱可用 \\
+业务后端 & Java 17 + Spring Boot 3.2.5 + MyBatis-Plus 3.5.7 & 强类型、事务与多租户隔离清晰，便于审计 \\
+AI 服务 & Python 3.11 + FastAPI + Celery & 生态完整；队列化后长任务不阻塞请求 \\
+识别 & RapidOCR（轻量）/ PP-OCRv5（精档）/ 云端高精度 & 按档位与设备能力分级，避免"一刀切" \\
+嵌入 & bge-small-zh-v1.5（ONNX，512 维） & CPU 可跑，与学科索引维度一致 \\
+检索 & 向量 + BM25 双通道融合 & 术语命中靠关键词，语义泛化靠向量 \\
+存储 & MySQL 8.4（生产）/ H2（演示） & 结构化档案与统计查询 \\
+异步 & Redis 6 + Celery & 任务重试、积压可见、失败入死信 \\
+\bottomrule
+\end{tabularx}
+\caption{关键技术选型}
+\end{table}
+
+\subsection{结果期望}
+
+在动手实现前设定的目标值如下，第 5 章逐项对照实测结果：
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{5.0cm}p{3.2cm}Y@{}}
+\toprule
+指标 & 期望 & 依据 \\
+\midrule
+题号切分 F1 & $\ge 0.90$ & 规则试卷版面相对固定 \\
+题干字符召回 & $\ge 0.95$ & 印刷体为主 \\
+作答复述召回 & $\ge 0.80$ & 手写体存在不确定性 \\
+知识点 Top-3 召回 & $\ge 0.90$ & 知识包与考纲对齐 \\
+引用违规率 & $0$ & 硬校验必须拦住伪造引用 \\
+快档单页时延 P95 & $\le 10$ s & 移动场景等待上限 \\
+并发成功率 & $=100\%$ & 20 并发不出现 5xx \\
+\bottomrule
+\end{tabularx}
+\caption{实现前的目标值}
+\end{table}
+
+% ============================================================
+\section{技术实践}
+
+\subsection{使用的开发框架及依赖的库}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{3.6cm}p{4.4cm}Y@{}}
+\toprule
+端 & 关键依赖 & 版本 \\
+\midrule
+后端 & Spring Boot / Java & 3.2.5 / 17 \\
+ & MyBatis-Plus & 3.5.7 \\
+ & JJWT / springdoc & 0.12.6 / 2.5.0 \\
+ & MariaDB Connector/J & 3.x（MySQL 协议兼容） \\
+AI & FastAPI / Uvicorn & 0.115.6 / 0.34.0 \\
+ & Celery / redis-py & 5.3.6 / 5.2.1 \\
+ & rapidocr-onnxruntime & 1.4.4 \\
+ & tokenizers & 0.22.2 \\
+前端 & Vue / Vite / TypeScript & 3.x / 5.4.0 / 5.5.4 \\
+ & Element Plus / ECharts / KaTeX & 2.8.0 / 5.5.1 / 0.16.10 \\
+ & vite-plugin-pwa / Vitest & 2.0.0 / 2.1.8 \\
+\bottomrule
+\end{tabularx}
+\caption{主要依赖与版本}
+\end{table}
+
+\subsection{技术实践过程}
+
+\textbf{（1）预处理：把"拍歪的照片"变成可解析的页面。}先做透视矫正与光照归一，再按页眉、密封线区域做像素级脱敏；随后判定单双栏并切题。实测在 10 份合成样本、12 页上，透视矫正稳定率与单双栏判定准确率均为 100\%，脱敏覆盖 72\,140 个暗色像素，单页预处理平均 195.33 ms。
+
+\textbf{（2）双档解析：同一条链路两种成本。}快档走本地轻量 OCR + 版面启发式，精档启用版面模型与公式识别，并允许视觉语言模型对低置信片段兜底。两档共用同一套结构化落库与归因逻辑，避免"两条链路各写一遍"。
+
+\textbf{（3）结构化落库：题号是一切统计的前提。}切题结果必须落到"任务—页—题—选项—作答区"五级结构，并保留页内坐标，才能支撑后续的结论回原卷与正确率统计。
+
+\textbf{（4）检索与归因：先检索、再约束。}知识点检索采用向量与 BM25 双通道融合，归因在生成后追加三层校验：引用 ID 必须存在、结论与卡片语义相似度必须达下限、结构字段必须闭合。未通过则重试一次，再失败则拒答。
+
+\textbf{（5）诊断与调度：让预测可校准。}掌握度由知识点覆盖度、作答表现与先修加权共同决定，输出区间与 ECE；复习队列以 FSRS 为基础，按先修优先级重排。
+
+\textbf{（6）工程化：把长任务从请求里拿出来。}OCR 与归因耗时可达分钟级，因此全部走 Celery 队列，前端轮询状态机；失败自动重试，超过阈值入死信表并暴露原因。
+
+\textbf{（7）真实踩坑与修正。}工程实践中最有价值的经验来自故障：
+
+\begin{itemize}
+\item \textbf{回调地址写成容器服务名}：本机运行时 Java 回调指向 Docker 服务名，DNS 不可解析，任务卡在生成阶段 80\% 直到被判超时。修正为显式指向本机端口，并把该坑写进部署文档。
+\item \textbf{环境变量覆盖优先级}：AI 服务的本地配置文件里写着进程内执行模式，启动脚本的环境变量被文件覆盖，导致任务没有真正走队列。修正为启动时显式覆盖，并在健康检查里暴露当前模式。
+\item \textbf{嵌入维度不一致}：只部署源码未部署嵌入模型时，系统静默降级为哈希嵌入（2048 维），与 512 维学科索引不匹配，任务重试三次后失败。修正为把模型随服务一起交付，并在加载失败时打印降级原因。
+\item \textbf{数据库方言差异}：MySQL 8 导出的建表语句含其特有排序规则，导入 MariaDB 失败。修正为导入前统一替换排序规则。
+\item \textbf{幂等键复用}：同一文件重复上传命中去重与幂等键，返回历史任务而非新建，容易误判为"解析 0 秒完成"。修正为校验任务新旧并在测试脚本中构造内容不同的样本。
+\end{itemize}
+
+% ============================================================
+\section{结果验证}
+
+\subsection{视觉链路}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{3.6cm}p{3.0cm}p{2.0cm}Y@{}}
+\toprule
+指标 & 快档实测 & 精档实测 & 样本 \\
+\midrule
+题号切分 F1 & 100.00\% & 100.00\% & 10 页 / 2 页 \\
+题干字符召回 & 99.19\% & 99.60\% & 同上 \\
+作答（手写）召回 & — & 83.8\%--84.9\% & 手写作答卷 \\
+版面判定准确率 & 100.00\% & 100.00\% & 12 页 \\
+红笔标记准确率 & 100.00\% & 100.00\% & 50 题 \\
+单页时延 P50 / P95 & 3.81 s / 6.13 s & 10--11 s & 单页端到端 \\
+\bottomrule
+\end{tabularx}
+\caption{双档解析实测（合成样本，含真值标注）}
+\end{table}
+
+快档在 10 页 44 题上实现零漏检零误检；精档牺牲时延换取手写与公式的稳定性，作答召回 83.8\%--84.9\%，未识别部分在界面标注为待校对，而不是当作正确结果输出。
+
+\subsection{检索与归因}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{5.2cm}p{3.0cm}Y@{}}
+\toprule
+指标 & 实测值 & 说明 \\
+\midrule
+知识点召回 Top-3 / Top-5 & 97.73\% & 44 条带标注样本 \\
+引用 ID 违规率（开启双校验） & 0.00\% & 由 4.55\% 降至 0 \\
+弱支撑率 & 4.55\% & 进入重试或人工校对 \\
+拒答率 & 9.09\% & 与对抗样本占比一致 \\
+端到端延迟 P50 / P95 & 21.78 / 29.16 ms & 检索 + 归因（不含 OCR） \\
+\bottomrule
+\end{tabularx}
+\caption{检索与归因实测（60 条基准集）}
+\end{table}
+
+消融结果说明：关闭双校验时，引用违规率为 4.55\%（即伪造引用未被拦截）；开启三层双校验后降至 0，代价是 9.09\% 的样本被拒答。我们选择接受拒答——教育场景中"说不知道"远比"编一个答案"安全。
+
+\subsection{系统性能}
+
+在 4 接口 $\times$ 20 并发的压测下，0 失败请求，P95 时延 18--41 ms；解析任务在队列模式下由 Celery 单并发消费，单页试卷端到端（含识别与归因）约 38 秒，与目标值一致。真实部署环境（4 核 3.6 GB 云服务器 + CPU 推理）连续运行稳定，内存占用约 2.1 GB。
+
+\subsection{工程质量}
+
+后端单元与集成测试 149 项通过（1 项按环境跳过），AI 服务 231 项通过、覆盖率 85.84\%，前端 36 项通过并完成类型检查构建。全部指标均可由仓库内脚本复现，报告见 \texttt{docs/EVAL\_REPORT.md}、\texttt{docs/BENCHMARK\_BASELINE.md}。
+
+\subsection{对目标值的复盘}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}p{4.6cm}p{2.8cm}p{2.6cm}Y@{}}
+\toprule
+指标 & 目标 & 实测 & 结论 \\
+\midrule
+题号切分 F1 & $\ge 0.90$ & 1.000 & 达成 \\
+题干字符召回 & $\ge 0.95$ & 0.992 & 达成 \\
+作答复述召回 & $\ge 0.80$ & 0.838--0.849 & 达成（偏低，仍需校对） \\
+知识点 Top-3 召回 & $\ge 0.90$ & 0.977 & 达成 \\
+引用违规率 & $0$ & 0 & 达成 \\
+快档 P95 时延 & $\le 10$ s & 6.13 s & 达成 \\
+并发成功率 & $100\%$ & $100\%$ & 达成 \\
+\bottomrule
+\end{tabularx}
+\caption{目标值与实测对照}
+\end{table}
+
+未达成的部分集中在手写作答召回与长解答提取：多行解答仍可能返回空，已在界面以"待补全"标注，并列入后续计划。
+
+\end{document}

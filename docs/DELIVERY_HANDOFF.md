@@ -1,15 +1,15 @@
 # 知阅启思 · 交付说明与后续事项
 
-> 更新于 2026-12-21。本文提供环境与历史部署说明。正式提交材料统一见 [提交指南](SUBMISSION_GUIDE.md)；本轮缺陷、修复后的最新验证及是否部署以 [项目复查记录](PROJECT_FIX_VERIFICATION_20261222.md) 为准。
+> 更新于 2026-12-22。本文提供环境与历史部署说明。正式提交材料统一见 [提交指南](SUBMISSION_GUIDE.md)；本轮缺陷、修复后的最新验证及上线状态以 [项目复查记录](PROJECT_FIX_VERIFICATION_20261222.md) 为准。
 > 历史过程见 `docs/HANDOFF_AI_WORKLOG.md`；给下一个 AI 的提示词见 `docs/HANDOFF_PROMPT.md`。
 
-> 2026-12-22修复草稿未最终验收：前端60项与构建通过；后端162项中161通过、1项短信探针跳过，0失败，覆盖率门禁通过，package 在干净 worktree 构建成功；AI仅定向25项通过，未跑全量。浏览器仅校对草稿保留一项复测，新修复未据此宣称上线。
+> 2026-12-22 修复版已部署公网：前端60项与构建通过；后端162项中161通过、1项短信探针跳过，0失败，覆盖率门禁通过，package 在干净 worktree 构建成功；AI全量259项通过、覆盖率86.88%。线上登录、9类页面与任务1030真实手写样卷上传解析实测通过。真实手机收码、复杂手写/多设备与独立用户试用仍待项目方补充。
 
 ## 1. 环境与已发布版本的历史状态
 
 - **2026-12-21 三轮 QA 与随后部署**：原始测试过程见 [QA_THREE_ROUNDS_20261221.md](QA_THREE_ROUNDS_20261221.md)，当时“本地待部署”的判断是历史时点。随后已将 `3d9514a` 的 JAR、前端构建和 AI 源码同步至服务器，备份在 `/opt/zhiyue/backups/pre-3d9514a-20261221203245/`；三个项目服务 `active`，公网首页与健康接口 200，首页哈希与本机构建一致。旧隔离账号 `qa_high_01` 在生产库不存在（登录 401）；新建专用 `qa_isolated_20261221` 后，本轮以合成样卷完成一次线上上传、Celery 解析、人工校对、重新归因、复习评分和 Markdown/PDF/Anki 文件下载；单次成功不等于真实手写和多设备验收。当日新核验事实底稿见 [FUNCTION_VERIFICATION_20261221.pdf](FUNCTION_VERIFICATION_20261221.pdf)（[LaTeX 源](FUNCTION_VERIFICATION_20261221.tex)）。已修分页截断、实时页图演示回退、真实输入假成功、队列终态、OCR 自动 mock、语音假监听、轻提示选择、VLM 嵌套文本、导出 null 分数/模型审计/扫码地址、PDF 中文字体和旧脚本预缓存；旧卷缺图与复杂手写识别限制未因部署自动消失。
 
-- 仓库：`https://github.com/MuQiuri3721/2026ocrstudy`（`main`，最新提交见 `git log -1`）。本文覆盖到 2026-12-21 的公网部署（`https://zhiyue.dreamlast.cn`）与阿里云短信接入。
+- 仓库：`https://github.com/MuQiuri3721/2026ocrstudy`（`main`，最新提交见 `git log -1`）。本文覆盖到 2026-12-22 的公网部署（`https://zhiyue.dreamlast.cn`）与阿里云短信接入。
 - 三端均可运行：后端 8080（**默认 profile → MySQL `zhiyue_qisi`**，2026-12-21 由 H2 迁移）、AI 服务 8000（`INLINE_EXEC_MODE=true`，`JAVA_CALLBACK_URL` 指向本机 8080）、前端 5173。
 - 修复前历史自检基线（2026-12-21）：后端 153 项中 152 通过、1 跳过；AI 250 项通过（覆盖率 86.86%）；前端 47 项通过；合计 **449 通过、1 跳过**。先前 149/231/36 的计数保留为历史基线，不与本轮混算。另以专用账号做了公网跨账号只读校验：演示账号读取 QA 任务详情和原图、QA 账号读取另一账号任务，三次均返回 404。桌面看板与归因页已实际登录截图；390×844 视口下看板和任务页均无页面级横向溢出。上述均为有限样本，不代表全设备/全学科覆盖。
 - **真实账号全流程验收已通过**（非注入会话，浏览器真实输入账号密码 + 逐页操作）：登录 → 看板 → 历史 → 归因台 → 报告 → 知识库 → 复习 → 画像 → 上传解析 → AI 对话 → 导出 → 退出，明细见 §3.11。
@@ -502,6 +502,14 @@ function resetCanvasScroll() {
 5. **验证**（全部在公网 `https://zhiyue.dreamlast.cn` 上做，非内网）：`/api/health` 200；`demo/demo1234` 与 `muqiuri/12345678`（userId=11）登录 200；浏览器真实登录 → 看板 42.0% 学情、18 题待复习、11 个接口全 200、控制台 0 错误；任务列表/复习/学科/页面原卷图均 200；**新上传 1 页数学卷 → Celery 队列 → OCR 出 3 题（38s，PARTIAL 属正常待复核）**；`/api/auth/code/email` 返回 `code 0`（QQ SMTP 已连通）。
 6. **域名与 HTTPS（追加）**：先在 80 上用 `server_name 124.223.107.214` 上线，后发现这会抢走 learnlab 的 IP 直连默认站，遂改为子域名方案 —— 用户加 `zhiyue.dreamlast.cn` 的 A 记录 → `certbot --webroot` 签发 ECDSA 证书（有效期至 2027-03-21，自动续期）→ 443 主站 + 80 强制跳转，IP 直连完整归还 learnlab。回归：`https://dreamlast.cn` 200、`http://<IP>` 仍显示 LearnLab。
 7. **运维**：三个 systemd 单元 `zhiyue-backend / zhiyue-ai / zhiyue-ai-worker` 均 `enable`；日志在 `/opt/zhiyue/logs/`；内存占用 ~2.1 GB / 3.6 GB，43 GB 磁盘可用。
+
+## 3.14 2026-12-22 增量修复上线
+
+- 2026-12-22 00:58（服务器本地时间）替换 `/opt/zhiyue/backend/app.jar`、`/opt/zhiyue/frontend/dist` 与 `/opt/zhiyue/ai-service` 的三个源码文件，并重启 `zhiyue-backend`、`zhiyue-ai`、`zhiyue-ai-worker`。没有数据库迁移变更。
+- 部署前备份在 `/opt/zhiyue/backups/pre-4a8dfa0-20261222005648/`：旧后端 JAR、旧前端 dist、旧 AI app 目录与 MariaDB 快照（13,144,533 bytes）。回滚时恢复对应产物并重启三个服务；数据库快照按需导入。
+- 核对：新 JAR SHA-256 为 `462238a57ecfd8e6d3adbcb26807e993adbef582b5b45eb40018ec43f4b1ad61`；新前端 `index.html` 的 SHA-256 为 `436bf3e2c898caf4016226fd68eef76e51053b021d21cc2136a1f95554dde9bf`；AI 新增 `app/core/task_state.py`。三服务 active，公网 `/api/health` 为 200，AI `/health` 为 UP。
+- 线上实测（2026-12-22）：`muqiuri` 登录后看板、历史、复习、知识库、画像、上传、对话与任务1024工作台等9页，0控制台/API错误；专用 QA 账号上传内置真实手写样卷，任务1030经 Celery→OCR→AI 归因/回调，最终 SUCCEEDED（2题、1错，约47秒），原图2/2加载。页面切换时浏览器取消旧预取请求（`net::ERR_ABORTED`）属正常，不是HTTP错误。
+- 本地：本机旧8080审计实例仍运行修复前 JAR，且占用 `backend/target`，为避免丢失其 H2 内存审计数据未重启；云端已运行本轮新代码，本机源码、前端构建和验证 JAR 已更新。详细结果与风险边界见复查记录。
 
 ## 4. 识别能力与指标（2026-12-16 实测）
 

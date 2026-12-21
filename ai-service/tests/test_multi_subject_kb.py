@@ -33,6 +33,21 @@ def load_registry() -> dict:
     return json.loads((SUBJECTS_ROOT / "registry.json").read_text(encoding="utf-8"))
 
 
+def test_every_registered_subject_has_a_working_isolated_index():
+    from app.rag.retriever import MultiSubjectRetriever
+
+    retriever = MultiSubjectRetriever(subjects_root=SUBJECTS_ROOT, embedder=get_embedder())
+    for entry in load_registry()["subjects"]:
+        code = entry["code"]
+        taxonomy = json.loads((SUBJECTS_ROOT / code / "taxonomy.json").read_text(encoding="utf-8"))
+        query = taxonomy["points"][0]["name"]
+        hits = retriever.search(code, query, top_k=3)
+        codes = {chunk.chunk_code for chunk in load_chunks(SUBJECTS_ROOT / code / "chunks.json")}
+        assert hits, code
+        assert all(hit.chunk_code in codes for hit in hits), code
+        assert len(retriever.cached_subjects()) <= 3
+
+
 def test_registry_contains_seven_complete_packs():
     registry = load_registry()
     entries = {entry["code"]: entry for entry in registry["subjects"]}

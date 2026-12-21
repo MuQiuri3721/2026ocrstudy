@@ -74,15 +74,22 @@ def _emit(payload: dict):
     return emit
 
 
+def _final_status(result: dict) -> str:
+    status = result.get("status")
+    if status in {"SUCCEEDED", "PARTIAL", "FAILED"}:
+        return status
+    return "SUCCEEDED" if result.get("refused", 0) == 0 else "PARTIAL"
+
+
 @celery_app.task(name="tasks.run_vision", bind=True, max_retries=3)
 def run_vision(self, payload: dict) -> dict:
     """视觉 + 生成完整流水线（mode=full）。"""
     task_no = payload["taskNo"]
-    _reset_status(task_no)
     try:
+        _reset_status(task_no)
         result = get_default_pipeline().run(payload, _emit(payload))
-        final = "SUCCEEDED" if result.get("refused", 0) == 0 else "PARTIAL"
-        progress = 100 if final == "SUCCEEDED" else 90
+        final = _final_status(result)
+        progress = {"SUCCEEDED": 100, "PARTIAL": 90, "FAILED": 0}[final]
         _write_status(task_no, status=final, stage=final, progress=progress, errorMsg=None,
                       layout=result.get("layout"), questions=result.get("questions"),
                       result=result.get("result"))
@@ -103,14 +110,15 @@ def run_vision(self, payload: dict) -> dict:
 def run_agent(self, payload: dict) -> dict:
     """仅重跑检索与生成（mode=agent_only）。"""
     task_no = payload["taskNo"]
-    _reset_status(task_no)
     try:
+        _reset_status(task_no)
         result = get_default_pipeline().run(payload, _emit(payload))
-        final = "SUCCEEDED" if result.get("refused", 0) == 0 else "PARTIAL"
-        _write_status(task_no, status=final, stage=final, progress=100, errorMsg=None,
+        final = _final_status(result)
+        progress = {"SUCCEEDED": 100, "PARTIAL": 90, "FAILED": 0}[final]
+        _write_status(task_no, status=final, stage=final, progress=progress, errorMsg=None,
                       layout=result.get("layout"), questions=result.get("questions"),
                       result=result.get("result"))
-        _notify(payload, final, final, 100, result=result.get("result"))
+        _notify(payload, final, final, progress, result=result.get("result"))
         logger.info("agent pipeline done: %s status=%s", task_no, final)
         return {"taskNo": task_no, "status": final, "refused": result.get("refused", 0)}
     except Exception as exc:  # pragma: no cover

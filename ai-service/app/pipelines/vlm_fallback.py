@@ -120,6 +120,21 @@ def _repair_latex_control_chars(text: str) -> str:
     return _TAB_LATEX_RE.sub("\\t", repaired)
 
 
+def _question_text(value: object, depth: int = 0) -> str:
+    if isinstance(value, str):
+        return value.strip()
+    if depth >= 8:
+        return ""
+    if isinstance(value, dict):
+        for key in ("text", "stem", "content", "question", "answer"):
+            text = _question_text(value.get(key), depth + 1)
+            if text:
+                return text
+    if isinstance(value, list):
+        return "\n".join(text for item in value if (text := _question_text(item, depth + 1)))
+    return ""
+
+
 def parse_question_parts(content: str | None) -> dict[str, str]:
     """解析单题精读的 JSON 输出；模型偶尔不按 JSON 返回时，整体当题干、作答留空。"""
     if not content:
@@ -142,8 +157,8 @@ def parse_question_parts(content: str | None) -> dict[str, str]:
             except Exception:  # noqa: BLE001 - 优先按 LaTeX 单反斜杠修复后解析，失败再回退原始 JSON
                 data = None
         if isinstance(data, dict):
-            stem = _repair_latex_control_chars(str(data.get("stem") or "").strip())
-            answer = _repair_latex_control_chars(str(data.get("answer") or "").strip())
+            stem = _repair_latex_control_chars(_question_text(data.get("stem") or data.get("question")))
+            answer = _repair_latex_control_chars(_question_text(data.get("answer")))
             return {
                 "stem": OpenAIVisionVlmClient._normalize_latex(stem) if stem else "",
                 "answer": OpenAIVisionVlmClient._normalize_latex(answer) if answer else "",

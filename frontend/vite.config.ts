@@ -10,6 +10,7 @@ import { fileURLToPath, URL } from 'node:url'
 // 目的：vite preview 不热更新，标签页很容易长期停留在旧构建上而无人察觉
 //       （旧构建 = 旧动效 + 旧优化，体感就是「滚动卡、切页卡」）。
 const buildId = new Date().toISOString().replace(/[-:.]/g, '').slice(0, 15) + '-' + Math.random().toString(36).slice(2, 8)
+const currentBuildFiles = new Set<string>()
 
 function buildStampPlugin(): Plugin {
   return {
@@ -18,7 +19,9 @@ function buildStampPlugin(): Plugin {
     transformIndexHtml(html) {
       return html.replace('</head>', `  <meta name="zhiyue-build-id" content="${buildId}" />\n</head>`)
     },
-    generateBundle() {
+    generateBundle(_options, bundle) {
+      currentBuildFiles.clear()
+      Object.keys(bundle).forEach((file) => currentBuildFiles.add(file))
       this.emitFile({
         type: 'asset',
         fileName: 'build-info.json',
@@ -63,6 +66,14 @@ export default defineConfig({
       workbox: {
         navigateFallback: '/index.html',
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
+        // 某些同步目录会保留旧哈希产物；只预缓存本次 Rollup 生成的脚本与样式，
+        // 避免每次发布把历次构建都下载到用户设备。公共样卷与字体仍照常缓存。
+        manifestTransforms: [async (entries) => ({
+          manifest: entries.filter((entry) =>
+            !/^assets\/.*\.(?:js|css)$/.test(entry.url) || currentBuildFiles.has(entry.url)
+          ),
+          warnings: []
+        })],
         runtimeCaching: [
           {
             urlPattern: /^\/api\/.*/i,

@@ -202,13 +202,15 @@ def test_explicit_umi_ocr_has_no_fallback():
         adapter.parse("whatever.png")
 
 
-def test_build_configured_adapter_falls_back_to_rapid_then_mock(monkeypatch):
+def test_build_configured_adapter_falls_back_to_rapid_then_reports_missing_engine(monkeypatch):
     monkeypatch.setattr(ocr_adapter, "is_paddleocr_available", lambda: False)
     monkeypatch.setattr(ocr_adapter, "is_rapidocr_available", lambda: True)
     assert isinstance(build_configured_adapter("paddleocr"), RapidOcrAdapter)
 
     monkeypatch.setattr(ocr_adapter, "is_rapidocr_available", lambda: False)
-    assert isinstance(build_configured_adapter("paddleocr"), MockDemoAdapter)
+    with pytest.raises(RuntimeError, match="OCR"):
+        build_configured_adapter("paddleocr")
+    assert isinstance(build_configured_adapter("mock_demo"), MockDemoAdapter)
 
 
 def test_health_ready_reports_ocr_availability():

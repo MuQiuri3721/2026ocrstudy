@@ -15,6 +15,8 @@ spring:
       data-locations: file:../deploy/seed_demo.sql,file:../deploy/seed_knowledge_full.sql
 
 app:
+  frontend:
+    base-url: ${PUBLIC_BASE_URL:http://127.0.0.1:5173}
   # jwt / ai.sign-secret 不在此处覆盖：统一从环境变量（根 .env）读取，
   # 否则固定密钥可被用来离线伪造任意用户的 token。
   storage:

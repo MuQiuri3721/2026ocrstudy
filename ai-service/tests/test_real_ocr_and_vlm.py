@@ -247,14 +247,17 @@ def test_build_configured_adapter_auto_routing():
     mock_a = build_configured_adapter("mock_demo")
     assert mock_a.name == "mock_demo"
 
-    auto_a = build_configured_adapter("auto")
     if is_paddleocr_available():
         expected = "paddleocr"
     elif is_rapidocr_available():
         expected = "rapidocr"
     else:
-        expected = "mock_demo"
-    assert auto_a.name == expected
+        expected = None
+    if expected:
+        assert build_configured_adapter("auto").name == expected
+    else:
+        with pytest.raises(RuntimeError, match="OCR"):
+            build_configured_adapter("auto")
 
     baidu_a = build_configured_adapter("auto", baidu_api_key="k", baidu_secret_key="s")
     assert baidu_a.name == "baidu_paper"

@@ -689,7 +689,7 @@ def _local_adapter(
             lang, device, version, det_model, rec_model, enable_mkldnn))
     if is_rapidocr_available():
         return RapidOcrAdapter()
-    return MockDemoAdapter()
+    raise RuntimeError("没有可用的真实 OCR 引擎，请安装 PaddleOCR 或 RapidOCR；演示请显式设置 mock_demo")
 
 
 def get_adapter(name: str, request: Callable[[str], dict] | None = None) -> PaperParserAdapter:
@@ -725,7 +725,7 @@ def _umi_ocr_reachable(base_url: str, timeout: float = 2.0) -> bool:
 
 
 def build_configured_adapter(
-    provider: str = "mock_demo",
+    provider: str = "auto",
     *,
     baidu_api_key: str = "",
     baidu_secret_key: str = "",
@@ -738,10 +738,12 @@ def build_configured_adapter(
     paddleocr_rec_model: str = "PP-OCRv5_mobile_rec",
     paddleocr_enable_mkldnn: bool = False,
 ) -> PaperParserAdapter:
-    """按运行期环境变量构建真实 OCR 适配器，缺少密钥或依赖时优雅回退。"""
-    name = (provider or "mock_demo").strip().lower()
+    """真实 OCR 仅在真实引擎间回退；演示数据必须显式选择。"""
+    name = (provider or "auto").strip().lower()
     if name == "mock":
         name = "mock_demo"
+    if name not in PROVIDERS:
+        raise ValueError(f"unknown OCR provider: {name}")
 
     def local() -> PaperParserAdapter:
         return _local_adapter(
@@ -749,9 +751,16 @@ def build_configured_adapter(
             paddleocr_det_model, paddleocr_rec_model, paddleocr_enable_mkldnn,
         )
 
+    def optional_local() -> PaperParserAdapter | None:
+        try:
+            return local()
+        except RuntimeError:
+            # 云端仍可独立使用；本地引擎缺失时云端故障应显式报错。
+            return None
+
     auto_mode = name == "auto"
     if auto_mode:
-        # 真正的降级链：百度云 → Umi-OCR → 本地 PaddleOCR → RapidOCR → mock。
+        # 真实引擎降级链：百度云 → Umi-OCR → 本地 PaddleOCR → RapidOCR。
         # 每一级都要先确认「真的可用」再选中——配置存在不等于服务在跑：
         # 仓库根 .env 的 UMI_OCR_BASE_URL 指向 Docker 内的 umi-ocr 主机名，
         # 本机直跑时该主机名无法解析，若照配置直接选中会让整单解析任务 FAILED。
@@ -782,14 +791,14 @@ def build_configured_adapter(
     if name in {"baidu_paper", "baidu_general"}:
         if baidu_api_key and baidu_secret_key:
             requester = make_baidu_requester(name, baidu_api_key, baidu_secret_key, timeout=timeout)
-            return HttpAdapter(name, requester, fallback=local() if auto_mode else None)
+            return HttpAdapter(name, requester, fallback=optional_local() if auto_mode else None)
         logger.warning("%s 未配置 BAIDU_OCR_API_KEY / SECRET_KEY，回退本地可用引擎", name)
         return local()
 
     if name == "umi_ocr":
         if umi_base_url:
             requester = make_umi_ocr_requester(umi_base_url, timeout=timeout)
-            return HttpAdapter(name, requester, fallback=local() if auto_mode else None)
+            return HttpAdapter(name, requester, fallback=optional_local() if auto_mode else None)
         logger.warning("umi_ocr 未配置 UMI_OCR_BASE_URL，回退本地可用引擎")
         return local()
 

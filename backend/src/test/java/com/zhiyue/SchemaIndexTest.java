@@ -14,7 +14,11 @@ import static org.assertj.core.api.Assertions.assertThat;
  * 租户拦截器会给 16 张业务表追加 user_id = ?，若没有二级索引，每次查询都是全表扫描。
  * 这个用例守住「索引不能被后续改表误删」这条底线。
  */
-@SpringBootTest
+@SpringBootTest(properties = {
+        "spring.datasource.url=jdbc:h2:mem:schema_index;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1",
+        "app.storage.root=${java.io.tmpdir}/zhiyue-schema-index-uploads",
+        "app.task-guard.enabled=false"
+})
 @ActiveProfiles("demo")
 class SchemaIndexTest {
 

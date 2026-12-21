@@ -9,6 +9,24 @@ import {
 } from '@/api/liveAdapters'
 
 describe('liveAdapters', () => {
+  it('shows an unknown model honestly and preserves real audit metadata', () => {
+    expect(adaptLiveAnalysis({}, 1).model).toBe('未记录')
+    const analysis = adaptLiveAnalysis({ model: 'qwen-plus', promptVer: 'v2', vlmTriggerRate: 0.5 }, 1)
+    expect(analysis.model).toBe('qwen-plus')
+    expect(analysis.vlmTriggerRate).toBe(0.5)
+  })
+
+  it('does not fabricate a demo page for a live task that has no parsed pages', () => {
+    expect(adaptLiveTask({ id: 8, status: 'QUEUED' }).pages).toEqual([])
+    expect(adaptLiveTask({ id: 9, pages: [] }).pages).toEqual([])
+  })
+
+  it('does not replace missing live image paths with an unrelated demo paper', () => {
+    const page = adaptLiveTask({ id: 9, pages: [{ id: 1, pageNo: 1 }] }).pages?.[0]
+    expect(page?.rawImageUrl).toBe('')
+    expect(page?.processedImageUrl).toBe('')
+  })
+
   it('adaptLiveTask maps T013 fields and guards broken relative image paths', () => {
     const task = adaptLiveTask({
       id: 7,

@@ -556,7 +556,12 @@ class OfflinePipeline:
                 if pdf_pages:
                     return [(p.page_no, p.image) for p in pdf_pages]
             except Exception as exc:
-                logger.warning("PDF 解析失败，回退空白占位页: %s", exc)
+                if getattr(self.adapter, "name", "") != "mock_demo":
+                    raise ValueError("PDF 解析失败，请检查文件是否损坏或页码范围是否有效") from exc
+                logger.warning("演示 PDF 解析失败，使用演示占位页: %s", exc)
+            else:
+                if getattr(self.adapter, "name", "") != "mock_demo":
+                    raise ValueError("PDF 页码范围内没有可解析页面")
         return [(1, self._load_image(file_path))]
 
     def _save_processed_copy(self, file_path: str, page_no: int, processed: np.ndarray) -> str | None:
@@ -617,13 +622,15 @@ class OfflinePipeline:
         candidate = Path(file_path) if file_path else None
         if candidate and not candidate.is_absolute():
             candidate = self.data_dir / file_path
-        if candidate and candidate.exists():
+        if candidate and candidate.is_file():
             data = np.fromfile(str(candidate), dtype=np.uint8)
             image = cv2.imdecode(data, cv2.IMREAD_COLOR)
             if image is not None:
                 return image
-        # 占位白图容易让上游误以为"识别没结果"，这里必须留下线索
-        logger.warning("原图不存在或无法解码，回退空白占位页: %s", candidate)
+        # 只有显式演示管线允许空白页；真实任务必须失败并提示用户，不能伪装识别成功。
+        if getattr(self.adapter, "name", "") != "mock_demo":
+            raise ValueError("上传原图不存在或无法解码，请检查文件与存储配置")
+        logger.warning("演示原图不存在或无法解码，使用演示占位页: %s", candidate)
         return np.full((1400, 1000, 3), 255, dtype=np.uint8)
 
 

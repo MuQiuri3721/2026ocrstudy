@@ -67,6 +67,29 @@ class MarkdownExportTest {
     }
 
     @Test
+    void ungradedQuestionExportsWithoutNullScore() {
+        long taskId = jdbcTemplate.queryForObject("SELECT id FROM parse_task WHERE task_no='T-MD-1'", Long.class);
+        jdbcTemplate.update("UPDATE question SET mark_type='none', score=NULL WHERE task_id=?", taskId);
+        String markdown = resultService.exportMarkdown(taskId);
+        assertTrue(markdown.contains("- 批改：未批改（未评分）"));
+        org.junit.jupiter.api.Assertions.assertFalse(markdown.contains("null/"));
+    }
+
+    @Test
+    void analysisExposesPersistedModelAndVisionAudit() {
+        long taskId = jdbcTemplate.queryForObject("SELECT id FROM parse_task WHERE task_no='T-MD-1'", Long.class);
+        jdbcTemplate.update("DELETE FROM analysis_result WHERE task_id=?", taskId);
+        jdbcTemplate.update("""
+                INSERT INTO analysis_result(user_id,task_id,model,prompt_ver,vlm_trigger_rate)
+                VALUES (1,?,'qwen-plus','v2',0.5)
+                """, taskId);
+        var analysis = resultService.analysis(taskId);
+        org.junit.jupiter.api.Assertions.assertEquals("qwen-plus", analysis.get("model"));
+        org.junit.jupiter.api.Assertions.assertEquals("v2", analysis.get("promptVer"));
+        org.junit.jupiter.api.Assertions.assertEquals(0.5, ((Number) analysis.get("vlmTriggerRate")).doubleValue());
+    }
+
+    @Test
     void emptyTaskExportsWithoutNullPointer() {
         jdbcTemplate.update("""
                 INSERT INTO parse_task

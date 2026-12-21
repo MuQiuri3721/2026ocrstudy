@@ -1,31 +1,17 @@
 <script setup lang="ts">
-import { onBeforeUnmount, ref } from 'vue'
+import { onBeforeUnmount, onDeactivated } from 'vue'
 import { Mic, MicOff } from 'lucide-vue-next'
 import { toast } from 'vue-sonner'
+import { useVoiceRecognition } from '@/composables/useVoiceRecognition'
 
 const emit = defineEmits<{
   (e: 'transcript', text: string): void
 }>()
 
-const listening = ref(false)
-const level = ref(0.25)
-let simTimer: number | null = null
-let recognition: any = null
-
-function stopVoice() {
-  listening.value = false
-  if (simTimer) {
-    window.clearInterval(simTimer)
-    simTimer = null
-  }
-  try {
-    recognition?.stop()
-  } catch {
-    // ignore
-  }
-  recognition = null
-  level.value = 0.2
-}
+const { supported, listening, start, stop: stopVoice } = useVoiceRecognition(
+  (text) => emit('transcript', text),
+  (message) => toast.error(message)
+)
 
 function toggleVoice() {
   if (listening.value) {
@@ -33,41 +19,11 @@ function toggleVoice() {
     return
   }
 
-  listening.value = true
-  simTimer = window.setInterval(() => {
-    level.value = 0.28 + Math.random() * 0.72
-  }, 140)
-
-  const SpeechRecognitionCtor =
-    (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition
-
-  if (SpeechRecognitionCtor) {
-    try {
-      recognition = new SpeechRecognitionCtor()
-      recognition.lang = 'zh-CN'
-      recognition.interimResults = false
-      recognition.maxAlternatives = 1
-      recognition.onresult = (e: any) => {
-        const text = e?.results?.[0]?.[0]?.transcript || ''
-        if (text) emit('transcript', text)
-        stopVoice()
-      }
-      recognition.onerror = () => {
-        toast.info('未检测到麦克风权限，已保持流光待机演示')
-      }
-      recognition.onend = () => {
-        if (listening.value) stopVoice()
-      }
-      recognition.start()
-      return
-    } catch {
-      // fallback to visual demo mode
-    }
-  }
-  toast.info('已开启语音流光监听（当前浏览器无原生语音识别，再点一次结束）')
+  start()
 }
 
 onBeforeUnmount(stopVoice)
+onDeactivated(stopVoice)
 </script>
 
 <template>
@@ -76,7 +32,8 @@ onBeforeUnmount(stopVoice)
       type="button"
       class="voice-btn"
       :class="{ 'is-listening': listening }"
-      :title="listening ? '点击停止语音提问' : '语音提问（流光收音）'"
+      :disabled="!supported"
+      :title="!supported ? '当前浏览器不支持语音识别，请使用文字输入' : listening ? '点击停止语音提问' : '语音提问'"
       @click="toggleVoice"
     >
       <MicOff v-if="listening" :size="14" />
@@ -88,7 +45,7 @@ onBeforeUnmount(stopVoice)
       <div
         v-if="listening"
         class="voice-glow-edge"
-        :style="{ '--v-level': level }"
+        :style="{ '--v-level': 0.5 }"
         aria-hidden="true"
       />
     </Transition>

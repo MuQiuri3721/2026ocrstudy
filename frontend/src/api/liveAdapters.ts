@@ -16,7 +16,6 @@ import type {
   TaskStatus,
   VariantQuestionItem
 } from '@/types/domain'
-import { getDemoPaperSvgs } from '@/data/demoPaperSvg'
 import { DEFAULT_SUBJECT_PACKS } from '@/stores/subject'
 
 const SUBJECT_NAME_MAP: Record<string, string> = Object.fromEntries(
@@ -75,9 +74,9 @@ function normalizeBbox(raw: unknown, pageSize?: { w?: number; h?: number }): Que
   return { x: 0.12, y: 0.16, w: 0.38, h: 0.12 }
 }
 
-function resolvePageImageUrl(raw: unknown, fallback: string): string {
+function resolvePageImageUrl(raw: unknown): string {
   const s = typeof raw === 'string' ? raw.trim() : ''
-  if (!s) return fallback
+  if (!s) return ''
   if (s.startsWith('http://') || s.startsWith('https://') || s.startsWith('data:') || s.startsWith('/api/')) {
     return s
   }
@@ -133,15 +132,12 @@ function isFetchableServerImagePath(raw: unknown): string | undefined {
 }
 
 export function adaptLiveTask(raw: AnyRec, fallbackName?: string): ParseTaskItem {
-  const subjectCode = String(raw.subject || 'math_high')
-  const fallbackPaper = getDemoPaperSvgs(subjectCode)
   const pagesRaw = Array.isArray(raw.pages) ? (raw.pages as AnyRec[]) : []
-  const pages = pagesRaw.length
-    ? pagesRaw.map((p, idx) => ({
+  const pages = pagesRaw.map((p, idx) => ({
         id: Number(p.id ?? idx + 1),
         pageNo: Number(p.pageNo ?? idx + 1),
-        rawImageUrl: resolvePageImageUrl(p.rawImageUrl || p.rawImagePath, fallbackPaper.raw),
-        processedImageUrl: resolvePageImageUrl(p.processedImageUrl || p.processedImagePath, fallbackPaper.processed),
+        rawImageUrl: resolvePageImageUrl(p.rawImageUrl || p.rawImagePath),
+        processedImageUrl: resolvePageImageUrl(p.processedImageUrl || p.processedImagePath),
         serverRawPath: isFetchableServerImagePath(p.rawImagePath),
         serverProcessedPath: isFetchableServerImagePath(p.processedImagePath),
         layoutType: (p.layoutType === 'single_column' ? 'single_column' : 'double_column') as 'single_column' | 'double_column',
@@ -149,18 +145,6 @@ export function adaptLiveTask(raw: AnyRec, fallbackName?: string): ParseTaskItem
         height: Number(p.height ?? p.processedHeight ?? 1280),
         avgConfidence: Number(p.avgConfidence ?? 0.92)
       }))
-    : [
-        {
-          id: Number(raw.id ?? 1) * 10 + 1,
-          pageNo: 1,
-          rawImageUrl: fallbackPaper.raw,
-          processedImageUrl: fallbackPaper.processed,
-          layoutType: 'double_column' as const,
-          width: 960,
-          height: 1280,
-          avgConfidence: 0.91
-        }
-      ]
 
   return {
     id: Number(raw.id ?? 0),
@@ -315,7 +299,7 @@ export function adaptLiveAnalysis(raw: AnyRec, taskId: number): TaskAnalysisBund
     vlmTriggerRate: Number(raw.vlmTriggerRate ?? 0),
     citationViolationRate: Number(raw.citationViolationRate ?? 0),
     refusalRate: Number(raw.refusalRate ?? 0),
-    model: String(raw.model || 'DeepSeek Guard v1'),
+    model: String(raw.model || '未记录'),
     promptVer: String(raw.promptVer || 'v1'),
     questionAnalyses
   }

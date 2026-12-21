@@ -22,6 +22,7 @@ import org.apache.pdfbox.pdmodel.font.Standard14Fonts;
 import org.apache.pdfbox.pdmodel.graphics.image.LosslessFactory;
 import org.apache.pdfbox.pdmodel.graphics.image.PDImageXObject;
 import org.springframework.stereotype.Service;
+import org.springframework.beans.factory.annotation.Value;
 
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
@@ -42,7 +43,7 @@ import java.util.Map;
 @Service
 public class PracticeSheetService {
 
-    public static final String FRONTEND_BASE_URL = "http://127.0.0.1:5173";
+    private final String frontendBaseUrl;
 
     private static final String[] CJK_FONT_CANDIDATES = {
             "C:/Windows/Fonts/simhei.ttf",
@@ -50,16 +51,17 @@ public class PracticeSheetService {
             "C:/Windows/Fonts/simsun.ttc",
             "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
             "/usr/share/fonts/opentype/noto/NotoSansCJKsc-Regular.otf",
-            "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
-            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+            "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc"
     };
 
     private final StudyExportQueryService queryService;
     private final ObjectMapper objectMapper;
 
-    public PracticeSheetService(StudyExportQueryService queryService, ObjectMapper objectMapper) {
+    public PracticeSheetService(StudyExportQueryService queryService, ObjectMapper objectMapper,
+                                @Value("${app.frontend.base-url:https://zhiyue.dreamlast.cn}") String frontendBaseUrl) {
         this.queryService = queryService;
         this.objectMapper = objectMapper;
+        this.frontendBaseUrl = frontendBaseUrl.replaceAll("/+$", "");
     }
 
     public record SheetItem(
@@ -215,7 +217,7 @@ public class PracticeSheetService {
         result.put("subjectName", subjectName);
         result.put("generatedAt", LocalDate.now().toString());
         result.put("qrTargetUrl", taskId == null
-                ? FRONTEND_BASE_URL + "/review" : FRONTEND_BASE_URL + "/task/" + taskId);
+                ? frontendBaseUrl + "/review" : frontendBaseUrl + "/task/" + taskId);
         result.put("totalQuestions", items.size());
         result.put("estimatedMinutes", Math.max(10, items.size() * 4));
         result.put("sections", sections);
@@ -230,7 +232,7 @@ public class PracticeSheetService {
             PdfWriter writer = new PdfWriter(document, font);
             String subjectName = context.subjectName(context.effectiveSubject());
             String targetUrl = taskId == null
-                    ? FRONTEND_BASE_URL + "/review" : FRONTEND_BASE_URL + "/task/" + taskId;
+                    ? frontendBaseUrl + "/review" : frontendBaseUrl + "/task/" + taskId;
 
             writer.startPage();
             writer.qr(targetUrl, 84);
@@ -290,18 +292,29 @@ public class PracticeSheetService {
     }
 
     private FontChoice loadFont(PDDocument document) {
+        try (InputStream input = getClass().getResourceAsStream("/fonts/ZhiYueCJK-Regular.ttf")) {
+            if (input != null) {
+                PDFont font = PDType0Font.load(document, input, true);
+                font.getStringWidth("知阅启思");
+                return new FontChoice(font, true);
+            }
+        } catch (IOException | IllegalArgumentException ignored) {
+            // 字体包缺失或损坏时尝试实际包含中文字形的系统字体。
+        }
         for (String path : CJK_FONT_CANDIDATES) {
             File file = new File(path);
             if (!file.isFile()) {
                 continue;
             }
             try (InputStream input = new FileInputStream(file)) {
-                return new FontChoice(PDType0Font.load(document, input, true), true);
+                PDFont font = PDType0Font.load(document, input, true);
+                font.getStringWidth("知阅启思");
+                return new FontChoice(font, true);
             } catch (Exception ignored) {
                 // 尝试下一个候选字体
             }
         }
-        return new FontChoice(new PDType1Font(Standard14Fonts.FontName.HELVETICA), false);
+        throw new IllegalStateException("缺少可用中文字体，无法生成中文复习卷；请检查内置 fonts 资源");
     }
 
     private String explanationOf(QuestionAnalysis analysis) {
@@ -356,9 +369,9 @@ public class PracticeSheetService {
         return value == null || value.isBlank() ? fallback : value;
     }
 
-    private static String itemUrl(Long taskId, String suffix) {
-        return taskId == null ? FRONTEND_BASE_URL + "/review"
-                : FRONTEND_BASE_URL + "/task/" + taskId + suffix;
+    private String itemUrl(Long taskId, String suffix) {
+        return taskId == null ? frontendBaseUrl + "/review"
+                : frontendBaseUrl + "/task/" + taskId + suffix;
     }
 
     private static String slug(String subject) {

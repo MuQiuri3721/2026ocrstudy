@@ -93,6 +93,9 @@ public class ResultService {
         result.put("taskNo", task.getTaskNo());
         result.put("status", task.getStatus());
         result.put("summary", summary == null ? null : summary.getSummary());
+        result.put("model", summary == null ? null : summary.getModel());
+        result.put("promptVer", summary == null ? null : summary.getPromptVer());
+        result.put("vlmTriggerRate", summary == null ? null : summary.getVlmTriggerRate());
         // 库里存的是 kpCode 数组，直接回传前端只能显示「核心知识点（KP）」，这里补齐名称/章节/掌握度
         result.put("weakPoints", summary == null ? List.of() : buildWeakPoints(task, summary.getWeakPoints()));
         result.put("citationViolationRate", summary == null ? null : summary.getCitationViolationRate());
@@ -225,9 +228,18 @@ public class ResultService {
                 .append("## 一、题目与批改\n\n");
 
         for (Question question : questions) {
+            String markLabel = switch (question.getMarkType() == null ? "none" : question.getMarkType()) {
+                case "correct" -> "正确";
+                case "wrong" -> "错误";
+                case "half" -> "部分正确";
+                default -> "未批改";
+            };
+            String scoreLabel = question.getScore() == null ? "未评分"
+                    : question.getScore().stripTrailingZeros().toPlainString() + "/"
+                    + (question.getFullScore() == null ? "未记录" : question.getFullScore().stripTrailingZeros().toPlainString());
             markdown.append("### ").append(question.getQid()).append(" ").append(question.getStem()).append("\n\n")
-                    .append("- 批改：").append(question.getMarkType())
-                    .append("（").append(question.getScore()).append("/").append(question.getFullScore()).append("）\n")
+                    .append("- 批改：").append(markLabel)
+                    .append("（").append(scoreLabel).append("）\n")
                     .append("- 知识点：").append(kpByQuestion.getOrDefault(question.getId(), "待映射")).append("\n");
             QuestionAnalysis analysis = analysisByQuestion.get(question.getId());
             // 归因/引用/先修根因只属于错题：正确或未批改的题没有错因可归，打出来就是自相矛盾

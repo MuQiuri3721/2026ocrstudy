@@ -42,7 +42,7 @@ class Settings(BaseSettings):
     embedding_model_path: str = ""
     embedding_tokenizer_path: str = ""
 
-    ocr_provider: str = "mock_demo"
+    ocr_provider: str = "auto"
     baidu_ocr_api_key: str = ""
     baidu_ocr_secret_key: str = ""
     umi_ocr_base_url: str = ""

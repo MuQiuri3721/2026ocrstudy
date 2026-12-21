@@ -39,6 +39,10 @@ const threads = ref<ChatThread[]>([])
 const activeId = ref('')
 const mode = ref<ChatMode>('socratic')
 const effort = ref<EffortLevel>('socratic')
+watch(mode, (value) => {
+  if (value === 'direct') effort.value = 'deep'
+  else if (effort.value === 'deep') effort.value = 'socratic'
+})
 const draft = ref('')
 const thinking = ref(false)
 
@@ -264,7 +268,8 @@ async function removeThread(id: string) {
 
 function setMode(next: ChatMode) {
   mode.value = next
-  effort.value = next === 'direct' ? 'deep' : 'socratic'
+  if (next === 'direct') effort.value = 'deep'
+  else if (effort.value === 'deep') effort.value = 'socratic'
   const thread = activeThread.value
   if (thread) {
     thread.mode = next

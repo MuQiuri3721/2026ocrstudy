@@ -38,7 +38,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@SpringBootTest
+@SpringBootTest(properties = "app.frontend.base-url=https://study.example.test/")
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
 class StudyExportControllerTest {
@@ -121,6 +121,16 @@ class StudyExportControllerTest {
     }
 
     @Test
+    void exportedQrLinksUseConfiguredPublicSite() throws Exception {
+        mockMvc.perform(get("/api/export/practice-sheet/preview")
+                        .param("taskId", "1")
+                        .header("Authorization", authorization))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.qrTargetUrl").value("https://study.example.test/task/1"))
+                .andExpect(jsonPath("$.data.sections[0].items[0].qrUrl", containsString("https://study.example.test/task/1?")));
+    }
+
+    @Test
     void previewReturnsStructuredSheetAndQrLink() throws Exception {
         mockMvc.perform(get("/api/export/practice-sheet/preview")
                         .param("subject", "math_high")
@@ -181,6 +191,21 @@ class StudyExportControllerTest {
             }
         } finally {
             Files.deleteIfExists(database);
+        }
+    }
+
+    @Test
+    void pdfContainsReadableChineseUsingBundledFont() throws Exception {
+        try (PDDocument document = Loader.loadPDF(downloadPdf(true))) {
+            String text = new org.apache.pdfbox.text.PDFTextStripper().getText(document);
+            assertTrue(text.contains("知阅启思"), "PDF 中文标题必须可读取，不能变成问号");
+            assertTrue(text.contains("单调"), "PDF 中文题干必须保留");
+            boolean bundled = false;
+            var resources = document.getPage(0).getResources();
+            for (var name : resources.getFontNames()) {
+                if (resources.getFont(name).getName().contains("ZhiYueCJK")) bundled = true;
+            }
+            assertTrue(bundled, "PDF 应使用随 JAR 交付的字体，而非依赖开发机系统字体");
         }
     }
 

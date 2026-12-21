@@ -383,15 +383,27 @@ export const api = {
       }
       return structuredClone(list)
     }
-    const params: Record<string, string> = {}
+    const params: Record<string, string | number> = { page: 1, size: 50 }
     if (status && status !== 'ALL') params.status = status
     if (cleanSubject) params.subject = cleanSubject
-    const data = unwrap(
-      await http.get<ApiResponse<Record<string, unknown>[] | { records: Record<string, unknown>[] }>>('/tasks', {
-        params: Object.keys(params).length ? params : undefined
-      })
-    )
-    const list = Array.isArray(data) ? data : data.records || []
+    // 后端默认只返回 10 条；台账的搜索与统计需要完整记录，逐页取完再呈现。
+    const list: Record<string, unknown>[] = []
+    for (;;) {
+      const data = unwrap(
+        await http.get<ApiResponse<Record<string, unknown>[] | { records: Record<string, unknown>[]; total?: number }>>(
+          '/tasks', { params: { ...params } }
+        )
+      )
+      if (Array.isArray(data)) {
+        list.push(...data)
+        break
+      }
+      const records = data.records || []
+      list.push(...records)
+      if (data.total == null || list.length >= Number(data.total)) break
+      if (!records.length) throw new Error('历史试卷列表已变化，请重新加载')
+      params.page = Number(params.page) + 1
+    }
     return list.map((item) => adaptLiveTask(item))
   },
 

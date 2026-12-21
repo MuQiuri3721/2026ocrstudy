@@ -162,6 +162,13 @@
                   <outputDirectory>${project.build.directory}/jacoco</outputDirectory>
                   <destFileName>jacoco-agent.jar</destFileName>
                 </artifactItem>
+                <artifactItem>
+                  <groupId>net.bytebuddy</groupId>
+                  <artifactId>byte-buddy-agent</artifactId>
+                  <version>${byte-buddy.version}</version>
+                  <outputDirectory>${project.build.directory}/jacoco</outputDirectory>
+                  <destFileName>byte-buddy-agent.jar</destFileName>
+                </artifactItem>
               </artifactItems>
             </configuration>
           </execution>
@@ -171,7 +178,8 @@
         <artifactId>maven-surefire-plugin</artifactId>
         <configuration>
           <!-- 使用相对路径，规避 Windows 中文/空格路径经 cmd 传递 javaagent 时的编码损坏 -->
-          <argLine>-javaagent:target/jacoco/jacoco-agent.jar=destfile=target/jacoco.exec</argLine>
+          <!-- 启动时加载 Mockito 所需 agent，避免受限 Windows 环境动态 attach 卡住。 -->
+          <argLine>-javaagent:target/jacoco/byte-buddy-agent.jar -javaagent:target/jacoco/jacoco-agent.jar=destfile=target/jacoco.exec</argLine>
         </configuration>
       </plugin>
       <plugin>

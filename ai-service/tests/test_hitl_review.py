@@ -274,6 +274,24 @@ def test_precise_read_questions_splits_printed_stem_and_handwritten_answer():
     assert out[0]["answer"] == "f'(x)=2x-4，x<2 递减"
 
 
+def test_parse_question_parts_handles_nested_model_response_without_showing_python_dict():
+    import json
+    from app.pipelines.vlm_fallback import parse_question_parts
+
+    raw = json.dumps({"stem": {"question": {"text": "已知函数 f(x)=x^2，求单调区间。"}, "option": []},
+                      "answer": {"text": "在正半轴递增。"}}, ensure_ascii=False)
+    parsed = parse_question_parts(raw)
+    assert parsed["stem"] == "已知函数 f(x)=x^2，求单调区间。"
+    assert parsed["answer"] == "在正半轴递增。"
+    assert "'question'" not in parsed["stem"]
+
+
+def test_parse_question_parts_does_not_turn_unrecognized_objects_into_question_text():
+    from app.pipelines.vlm_fallback import parse_question_parts
+
+    assert parse_question_parts('{"stem":{"unexpected":42},"answer":null}') == {"stem": "", "answer": ""}
+
+
 def test_parse_question_parts_repairs_unescaped_latex_in_json():
     from app.pipelines.vlm_fallback import parse_question_parts
 

@@ -109,10 +109,10 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-ocr-paddle.txt
 
 # 方式 2A：单进程 Inline 模式（零 Redis，推荐本地真卷实测）
-# 在 ai-service/.env 中配置 OCR_PROVIDER=auto（推荐：按「百度云 → Umi-OCR → PaddleOCR → RapidOCR → mock」自动回退；
+# 在 ai-service/.env 中配置 OCR_PROVIDER=auto（推荐：按「百度云 → Umi-OCR → PaddleOCR → RapidOCR」自动回退；
 # 本机装有 PaddleOCR 时解析为 Paddle，Docker 镜像内自动落 RapidOCR），也可显式指定单个引擎
 # 本地联调：让 AI 服务能找到 Java 落盘的上传文件
-# demo(H2) 后端用 backend/data/demo；常规后端用 backend/data（否则 AI 会回退空白页，任务成功但 0 题）
+# demo(H2) 后端用 backend/data/demo；常规后端用 backend/data（路径不一致会明确报错，避免空白页假成功）
 $env:DATA_DIR='..\backend\data\demo'
 # 并按需填入 VLM_API_KEY / LLM_API_KEY（推荐阿里云百炼 1 个 Key 同时跑 qwen-vl-ocr + qwen-plus）
 $env:INLINE_EXEC_MODE='true'
@@ -141,7 +141,7 @@ $env:REDIS_HOST='localhost'
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --port 8000
 ```
 
-> OCR 引擎选择：`paddleocr`（PP-OCRv5，默认 mobile 双模型 + 关闭 oneDNN，中文复杂版式 / 竖排 / 手写更强）、`rapidocr`（PP-OCRv4 ONNX，轻量默认）、`baidu_paper` / `baidu_general`（云端高精度）、`umi_ocr`（本机服务）、`mock_demo`（无依赖演示）。`auto` 按「百度云 → Umi-OCR → PaddleOCR → RapidOCR → mock」顺序回退。PaddleOCR-VL 与 PP-StructureV3 建议独立部署推理服务后经 VLM/HTTP 适配层接入，不与进程内 PP-OCRv5 文本管线混跑。
+> OCR 引擎选择：`paddleocr`（PP-OCRv5，默认 mobile 双模型 + 关闭 oneDNN，中文复杂版式 / 竖排 / 手写更强）、`rapidocr`（PP-OCRv4 ONNX，轻量默认）、`baidu_paper` / `baidu_general`（云端高精度）、`umi_ocr`（本机服务）、`mock_demo`（须显式选择的无依赖演示）。默认 `auto` 只在真实引擎间回退；缺少引擎或配置拼写错误会明确报错，不会生成演示答案。PaddleOCR-VL 与 PP-StructureV3 建议独立部署推理服务后经 VLM/HTTP 适配层接入，不与进程内 PP-OCRv5 文本管线混跑。
 
 另开终端启动 Celery Worker（Windows 须使用 `--pool=solo`）：
 

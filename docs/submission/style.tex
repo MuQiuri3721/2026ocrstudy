@@ -1,8 +1,8 @@
 % 知阅启思 · 第二十届全国大学生软件创新大赛提交材料 公共样式
 % 用法：\documentclass[UTF8,a4paper,11pt]{ctexart}\input{style.tex}
 \usepackage{geometry}
-\geometry{left=2.4cm,right=2.4cm,top=2.6cm,bottom=2.4cm}
-\usepackage{array,booktabs,longtable,tabularx}
+\geometry{left=2.5cm,right=2.5cm,top=2.7cm,bottom=2.4cm}
+\usepackage{array,booktabs,longtable,tabularx,multirow}
 \usepackage{enumitem}
 \usepackage{xcolor}
 \usepackage{float}
@@ -12,73 +12,108 @@
 \usepackage{fancyhdr}
 \usepackage{hyperref}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
 \usepackage{amsmath}
-\makeatletter
-\renewcommand*\l@section{\@dottedtocline{1}{0em}{1.6em}}
-\renewcommand*\l@subsection{\@dottedtocline{2}{1.6em}{2.4em}}
-\makeatother
+\usepackage{indentfirst}
 
-\definecolor{ink}{HTML}{1F2328}
-\definecolor{accent}{HTML}{B4231F}
+% ---------------- 字体与行距（Windows 下 ctex 默认宋体正文、黑体标题） ----------------
+\linespread{1.32}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.18em}
+
+% ---------------- 配色 ----------------
+\definecolor{ink}{HTML}{1B1F24}
+\definecolor{accent}{HTML}{8C1D18}
 \definecolor{muted}{HTML}{6B7280}
-\definecolor{soft}{HTML}{F4F1EC}
+\definecolor{line}{HTML}{D8D2C8}
+\definecolor{soft}{HTML}{F6F3EE}
 
-\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,
+  bookmarksnumbered=true,pdftitle={知阅启思},pdfauthor={知阅启思团队}}
 
-\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{0.8em}{}
-\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{0.6em}{}
-\titleformat{\subsubsection}{\normalsize\bfseries\color{ink}}{\thesubsubsection}{0.5em}{}
-\setlength{\parskip}{0.35em}
-\renewcommand{\arraystretch}{1.25}
-\setlist[itemize]{leftmargin=1.6em,itemsep=0.15em,topsep=0.2em}
-\setlist[enumerate]{leftmargin=1.8em,itemsep=0.15em,topsep=0.2em}
+% ---------------- 章节样式 ----------------
+\titleformat{\section}
+  {\Large\bfseries\color{ink}}{{\color{accent}\thesection}}{0.7em}{}
+  [\vspace{-0.75em}{\color{line}\rule{\textwidth}{0.6pt}}]
+\titlespacing*{\section}{0pt}{1.2em}{0.8em}
+\titleformat{\subsection}
+  {\large\bfseries\color{ink}}{{\color{accent}\thesubsection}}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{0.9em}{0.5em}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{ink}}{{\color{accent}\thesubsubsection}}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{0.7em}{0.4em}
 
+% ---------------- 目录 ----------------
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{1.9em}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.9em}{2.6em}}
+\makeatother
+\setcounter{tocdepth}{2}
+
+% ---------------- 页眉页脚 ----------------
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\color{muted}\zhiyueDocType}
-\fancyfoot[C]{\small\color{muted}\thepage}
-\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\footnotesize\color{muted}\zhiyueDocType}
+\fancyhead[R]{\footnotesize\color{muted}知阅启思}
+\fancyfoot[C]{\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\footnotesize\color{muted}\thepage}\renewcommand{\headrulewidth}{0pt}}
 
-\captionsetup{font=small,labelfont=bf,labelsep=quad}
+% ---------------- 表格与图 ----------------
+\captionsetup{font=small,labelfont=bf,labelsep=quad,skip=6pt}
+\renewcommand{\arraystretch}{1.28}
+\setlength{\heavyrulewidth}{0.9pt}
+\setlength{\lightrulewidth}{0.4pt}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlist[itemize]{leftmargin=1.9em,itemsep=0.12em,topsep=0.2em}
+\setlist[enumerate]{leftmargin=2.1em,itemsep=0.12em,topsep=0.2em}
 
-% 封面：\submissioncover{文档类型}{主标题}{副标题}
+% ---------------- 封面 ----------------
 \newcommand{\zhiyueDocType}{}
 \newcommand{\submissioncover}[3]{%
   \renewcommand{\zhiyueDocType}{#1}%
   \begin{titlepage}
+  \thispagestyle{empty}
   \centering
-  \vspace*{2.2cm}
-  {\small\color{muted}第二十届全国大学生软件创新大赛\quad·\quad #1}\\[0.6em]
-  {\small\color{muted}赛题一：AI 赋能学习生产力——面向移动终端的场景创新}
+  \vspace*{1.2cm}
+  {\color{accent}\rule{\textwidth}{1.4pt}}\\[0.35em]
+  {\color{line}\rule{\textwidth}{0.4pt}}
 
-  \vspace{2.0cm}
-  {\Huge\bfseries 知阅启思}\\[0.5em]
-  {\LARGE #3}\\[0.9em]
-  {\color{accent}\rule{6.5cm}{1.2pt}}\\[1.0em]
-  {\large #2}
+  \vspace{1.4cm}
+  {\small\color{ink}第二十届全国大学生软件创新大赛}\\[0.35em]
+  {\small\color{muted}赛题一\quad AI 赋能学习生产力——面向移动终端的场景创新}
 
-  \vspace{2.4cm}
-  \begin{tabular}{rl}
+  \vspace{1.6cm}
+  {\fontsize{34}{40}\selectfont\bfseries 知阅启思}\\[0.55em]
+  {\LARGE #3}
+
+  \vspace{0.9cm}
+  {\color{accent}\rule{5.2cm}{0.8pt}}\\[0.8em]
+  {\normalsize\color{ink}#2}
+
+  \vspace{1.9cm}
+  {\small
+  \begin{tabular}{@{}l@{\hspace{1.8em}}l@{}}
   \toprule
-  作品名称 & 知阅启思——多模态课程文档智能研学助手 \\
-  文档类型 & #1 \\
-  应用形态 & 移动优先三端自适应 PWA（手机 / 平板 / 桌面协同）\\
-  技术路线 & Java 业务后端 + Python AI 微服务 + 大模型 API \\
-  团队信息 & 匿名评审，按大赛要求隐去 \\
+  \makebox[2.4cm][l]{\color{muted}文档类型} & #1 \\[4pt]
+  \makebox[2.4cm][l]{\color{muted}作品名称} & 知阅启思——多模态课程文档智能研学助手 \\[4pt]
+  \makebox[2.4cm][l]{\color{muted}应用形态} & 移动优先三端自适应 PWA（手机 / 平板 / 桌面） \\[4pt]
+  \makebox[2.4cm][l]{\color{muted}技术路线} & Java 业务后端 + Python AI 微服务 + 大模型 API \\[4pt]
+  \makebox[2.4cm][l]{\color{muted}团队信息} & 依大赛匿名评审要求隐去 \\
   \bottomrule
-  \end{tabular}
+  \end{tabular}}
 
   \vfill
-  {\small\color{muted}本作品为原创，未参加过其他国家级比赛；文中数据均来自实际运行，可复现。}
+  {\footnotesize\color{muted}本作品为原创，未参加过其他国家级比赛。文中指标均来自仓库内可复现实测，样本与脚本随源码提交。}\\[0.3em]
+  {\color{line}\rule{\textwidth}{0.4pt}}
   \end{titlepage}
 }
 
 \newcommand{\tocpage}{%
-  {\small
-  \setlength{\parskip}{0pt}
-  \renewcommand{\contentsname}{目\quad 录}
-  \tableofcontents}
+  \newpage
+  \thispagestyle{plain}
+  {\renewcommand{\contentsname}{目\qquad 录}
+   \tableofcontents}
   \newpage
 }

@@ -5,8 +5,10 @@ setlocal
 cd /d "%~dp0"
 for %%F in (01-project-plan 02-design-innovation 03-technical-research 04-development-doc 05-test-doc 06-ai-interaction-record) do (
   echo [build] %%F
-  xelatex -interaction=nonstopmode %%F.tex > nul
-  xelatex -interaction=nonstopmode %%F.tex > nul
+  xelatex -halt-on-error -interaction=nonstopmode %%F.tex > nul
+  if errorlevel 1 exit /b 1
+  xelatex -halt-on-error -interaction=nonstopmode %%F.tex > nul
+  if errorlevel 1 exit /b 1
 )
 echo done.
 endlocal

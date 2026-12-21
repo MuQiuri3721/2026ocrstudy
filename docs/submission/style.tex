@@ -15,11 +15,15 @@
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
 \usepackage{amsmath}
 \usepackage{indentfirst}
+\usepackage{needspace,etoolbox}
 
 % ---------------- 字体与行距（Windows 下 ctex 默认宋体正文、黑体标题） ----------------
 \linespread{1.32}
 \setlength{\parindent}{2em}
 \setlength{\parskip}{0.18em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
 
 % ---------------- 配色 ----------------
 \definecolor{ink}{HTML}{1B1F24}
@@ -33,15 +37,19 @@
 
 % ---------------- 章节样式 ----------------
 \titleformat{\section}
-  {\Large\bfseries\color{ink}}{{\color{accent}\thesection}}{0.7em}{}
+  {\Large\heiti\color{ink}}{{\color{accent}\thesection}}{0.7em}{}
   [\vspace{-0.75em}{\color{line}\rule{\textwidth}{0.6pt}}]
-\titlespacing*{\section}{0pt}{1.2em}{0.8em}
+\titlespacing{\section}{0pt}{1.2em}{0.8em}
 \titleformat{\subsection}
-  {\large\bfseries\color{ink}}{{\color{accent}\thesubsection}}{0.6em}{}
-\titlespacing*{\subsection}{0pt}{0.9em}{0.5em}
+  {\large\heiti\color{ink}}{{\color{accent}\thesubsection}}{0.6em}{}
+\titlespacing{\subsection}{0pt}{0.9em}{0.5em}
 \titleformat{\subsubsection}
-  {\normalsize\bfseries\color{ink}}{{\color{accent}\thesubsubsection}}{0.5em}{}
-\titlespacing*{\subsubsection}{0pt}{0.7em}{0.4em}
+  {\normalsize\heiti\color{ink}}{{\color{accent}\thesubsubsection}}{0.5em}{}
+\titlespacing{\subsubsection}{0pt}{0.7em}{0.4em}
+% 标题及分隔线与后续正文同页，避免页末孤立标题。
+\pretocmd{\section}{\Needspace{5\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{4\baselineskip}}{}{}
+\pretocmd{\subsubsection}{\Needspace{3\baselineskip}}{}{}
 
 % ---------------- 目录 ----------------
 \makeatletter
@@ -65,6 +73,8 @@
 \renewcommand{\arraystretch}{1.28}
 \setlength{\heavyrulewidth}{0.9pt}
 \setlength{\lightrulewidth}{0.4pt}
+\setlength{\headheight}{22pt}
+\setlength{\emergencystretch}{2em}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \setlist[itemize]{leftmargin=1.9em,itemsep=0.12em,topsep=0.2em}
 \setlist[enumerate]{leftmargin=2.1em,itemsep=0.12em,topsep=0.2em}
@@ -85,8 +95,8 @@
   {\small\color{muted}赛题一\quad AI 赋能学习生产力——面向移动终端的场景创新}
 
   \vspace{1.6cm}
-  {\fontsize{34}{40}\selectfont\bfseries 知阅启思}\\[0.55em]
-  {\LARGE #3}
+  {\fontsize{34}{40}\selectfont\heiti 知阅启思}\\[0.55em]
+  {\LARGE\heiti #3}
 
   \vspace{0.9cm}
   {\color{accent}\rule{5.2cm}{0.8pt}}\\[0.8em]
@@ -105,7 +115,7 @@
   \end{tabular}}
 
   \vfill
-  {\footnotesize\color{muted}本作品为原创，未参加过其他国家级比赛。文中指标均来自仓库内可复现实测，样本与脚本随源码提交。}\\[0.3em]
+  {\footnotesize\color{muted}多模态课程文档智能研学助手\quad ·\quad 项目提交材料}\\[0.3em]
   {\color{line}\rule{\textwidth}{0.4pt}}
   \end{titlepage}
 }

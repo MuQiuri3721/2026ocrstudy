@@ -12,9 +12,9 @@
 
 \subsection{项目背景}
 
-立项时的动机很朴素：我们自己每周都在做纸质卷，做完只知道分数，不知道哪块没掌握。市面上的工具要么只能认字，要么要求手工录入，没有一个能把拍下来的卷子直接变成可统计、可复习的东西。
+项目面向纸质作业和试卷的整理需求。保存照片以后，仍需拆分题目、核对作答、关联知识点，并把结果接入复习。本项目围绕这条处理流程组织开发。
 
-现有工具大致分三类，短板各不相同。通用对话式 AI 看不到卷面，结论没有依据；扫描 OCR 输出的是无结构文本；错题本应用依赖手工录入，几乎没有诊断能力。三者的缺口刚好错开，这也是我们认为值得做的地方。
+系统将文档识别、检索归因与学习记录放在同一流程中，并保留原卷坐标、证据卡片和人工校对入口。开发文档说明这些模块如何协作，具体效果以各专项报告为准。
 
 \subsection{项目定位}
 
@@ -23,7 +23,7 @@
 \begin{enumerate}
 \item 课后即时复盘：拍下当天作业或小测，当天拿到错题归因与薄弱知识点清单；
 \item 周期真题复盘：以整卷为单位导入，观察掌握度随时间的曲线；
-\item 移动场景续学：通勤、排队时用手机按复习队列刷错题卡，断网也能看；
+\item 移动场景续学：用手机按复习队列查看错题卡；业务数据当前仍依赖网络；
 \item 知识沉淀：手写笔记拍照入库，自动与知识点建立双链，形成个人知识网络。
 \end{enumerate}
 
@@ -38,7 +38,7 @@
 \subsection{项目目标}
 
 \begin{itemize}
-\item 一张试卷照片在 30 秒内产出结构化题目、知识点映射与错因归因；
+\item 以单页完整流程 30 秒为优化目标；当前公网队列一次实测约 38 秒，尚未达成；
 \item 每条归因结论都能回到“知识点编号 + 卡片原文 + 原卷坐标”；
 \item 掌握度输出带区间的估计并报告校准误差；
 \item 同一套代码在手机、平板、桌面三端提供差异化交互；
@@ -55,7 +55,7 @@
 \subsection{最终呈现形式}
 
 \begin{itemize}
-\item Web/PWA 应用：可安装到手机桌面，支持离线打开历史档案；
+\item Web/PWA 应用：可安装到手机桌面，静态应用外壳可缓存；历史档案仍需联网读取；
 \item 在线演示环境：HTTPS 域名部署，可供评审直接访问；
 \item 可交付源码：仓库含三端代码、测试、脚本与部署编排文件。
 \end{itemize}
@@ -71,7 +71,7 @@
 上传解析 & 拍照/相册上传、页范围选择、快档与精档 & 结构化题目、页图、状态进度 \\
 归因诊断 & 错因分类、知识点映射、证据卡片 & 归因结论 + 原卷坐标 + 卡片引用 \\
 学情看板 & 掌握度、热力图、预测、反事实沙盘 & 区间估计、ECE、补漏优先级 \\
-复习调度 & FSRS 队列、A4 错题卷、Anki 导出 & 可打印试卷、\texttt{.apkg} 卡片包 \\
+复习调度 & FSRS 队列、A4 错题卷、Anki 导出 & 可打印试卷、\allowbreak\texttt{.apkg} 卡片包 \\
 知识库 & 双链笔记、知识星图、先修链 & 知识点网络与检索 \\
 AI 对话 & 上下文追问、三档变式 & 苏格拉底式引导与变式题 \\
 \bottomrule
@@ -99,11 +99,13 @@ AI 服务 & Python 3.11、venv & 2 核 / 1.5 GB，CPU 推理，可选 GPU \\
 
 \subsection{验收标准}
 
+自动化数量采用 2026-12-21 归档基线，功能与性能按各专项测试范围验收。
+
 \begin{enumerate}
-\item 三端自动化测试全绿：后端 149 项、AI 231 项（覆盖率 85.84\%）、前端 36 项，前端构建含类型检查；
+\item 自动化回归：后端 149 项总数（148 通过、1 跳过）、AI 231 项（覆盖率 85.84\%）、前端 36 项，前端构建含类型检查；
 \item 核心链路端到端可跑：上传 → 解析 → 归因 → 看板 → 复习 → 导出；
 \item 接口契约一致：统一响应体 \texttt{\{code, message, data, traceId\}}，错误码可读；
-\item 性能达标：快档单页 P95 $\le 10$ s，4 接口 $\times$ 20 并发 0 失败；
+\item 视觉基准性能：快档单页 P95 $\le 10$ s，4 接口 $\times$ 20 并发 0 失败；
 \item 越权不可达：跨用户访问任务/页图/导出返回 404 而非 403 泄露存在性。
 \end{enumerate}
 
@@ -139,7 +141,7 @@ M1 & 需求收敛、知识包结构、接口契约 & 契约评审通过，用例
 M2 & 后端骨架、鉴权、任务状态机 & 上传即建任务，状态可查 \\
 M3 & 视觉链路：预处理、切题、双档识别 & 基准集跑通并出指标 \\
 M4 & 归因、诊断、复习调度 & 归因带证据，看板出数 \\
-M5 & 三端适配、导出、离线 & 真机走查与离线验证 \\
+M5 & 三端适配、导出、PWA & 多端走查、安装与静态缓存检查 \\
 M6 & 测试补齐、压测、部署上线 & 测试全绿，公网可访问 \\
 \bottomrule
 \end{tabularx}
@@ -160,7 +162,7 @@ M6 & 测试补齐、压测、部署上线 & 测试全绿，公网可访问 \\
 对象存储 & 单卷 1--3 MB & 按 TTL 清理，演示环境可控 \\
 OCR / VLM 调用 & 按页计费，可离线替代 & 快档纯本地，云端仅精档兜底 \\
 域名与证书 & 1 域名 + 免费证书 & Let's Encrypt 自动续期 \\
-开发工具 & 全部开源 & 无商业授权依赖 \\
+开发工具与依赖 & 开源框架及 AI 辅助工具 & 分别核对软件、模型与语料授权 \\
 \bottomrule
 \end{tabularx}
 \caption{资源用量估算}
@@ -188,7 +190,7 @@ OCR / VLM 调用 & 按页计费，可离线替代 & 快档纯本地，云端仅�
 
 \subsubsection{静态数据}
 
-学科配置（30 个学科包）、知识点（4592 条）、知识卡片与分片（约 4 万条）、先修依赖（约 6.5 千条）、考纲taxonomy。
+学科配置（30 个学科包）、知识点（4556 条）、知识卡片（40448 条）、先修依赖（6531 条）、考纲分类。以上为发布包 registry 统计；运行库还包含演示与迁移补充记录，分别统计。
 
 \subsubsection{动态数据}
 
@@ -198,19 +200,19 @@ OCR / VLM 调用 & 按页计费，可离线替代 & 快档纯本地，云端仅�
 
 \begin{table}[H]
 \centering\small
-\begin{tabularx}{\textwidth}{@{}p{3.4cm}p{2.6cm}Y@{}}
+\begin{tabularx}{\textwidth}{@{}p{3.2cm}Yp{3.6cm}@{}}
 \toprule
 表 & 关键字段 & 说明 \\
 \midrule
 \texttt{sys\_user} & username, password, email & 账号，密码 BCrypt 存储 \\
 \texttt{parse\_task} & task\_no, status, stage, progress & 任务与八态状态机 \\
-\texttt{doc\_page} & page\_no, image\_path, layout & 页图与版面判定 \\
-\texttt{question} & stem, qid, bbox, answer & 题干、题号、页内坐标 \\
-\texttt{question\_analysis} & cause, evidence, confidence & 归因结论与证据 \\
-\texttt{question\_kp} & question\_id, kp\_code, score & 题—知识点映射 \\
-\texttt{mastery} & kp\_code, level, lower, upper & 掌握度与区间 \\
+\texttt{doc\_page} & page\_no, raw\_image\_path, layout\_type & 页图与版面判定 \\
+\texttt{question} & stem, qid, bbox, answer\_text & 题干、题号、页内坐标 \\
+\texttt{question\_analysis} & error\_type, claims\_json, citations\_json & 归因结论与证据 \\
+\texttt{question\_kp} & question\_id, kp\_code, confidence & 题—知识点映射 \\
+\texttt{mastery} & kp\_code, score, evidence & 掌握度及证据量；区间由服务计算 \\
 \texttt{review\_item} & due\_at, stability, difficulty & FSRS 调度参数 \\
-\texttt{file\_record} & sha256, size, path & 文件去重与存储索引 \\
+\texttt{file\_record} & sha256, size, storage\_path & 文件去重与存储索引 \\
 \bottomrule
 \end{tabularx}
 \caption{核心数据词典（节选）}
@@ -218,7 +220,7 @@ OCR / VLM 调用 & 按页计费，可离线替代 & 快档纯本地，云端仅�
 
 \subsubsection{数据采集}
 
-全部数据由用户主动上传产生；笔记与试卷是否入库可由用户选择；演示数据在文档中显式标注为“种子数据”，不与真实用户数据混用。
+业务资料由用户上传或在学习过程中生成；系统知识包独立维护。演示数据标为种子数据，用户记录按归属隔离。
 
 \subsection{功能需求}
 
@@ -237,11 +239,11 @@ OCR / VLM 调用 & 按页计费，可离线替代 & 快档纯本地，云端仅�
 
 \subsubsection{时间特性}
 
-快档单页端到端 P50 3.81 s / P95 6.13 s；精档单页 10--11 s（复杂页可达 60--180 s）；列表与看板接口 P95 $\le 50$ ms；导出 PDF 与服务端渲染在 3 s 内完成。
+本地视觉基准快档 P50 / P95 为 3.81 / 6.13 秒，精档已有样本 P50 约 10--11 秒；这些值不含在线 LLM 归因。完整任务公网单页记录约 38 秒，复杂精档记录约 148 秒。列表与看板接口以 P95 不超过 50 ms 为设计目标，导出以 3 秒为优化目标，按验收环境持续复测。
 
 \subsubsection{适应性}
 
-支持 320--2560 px 宽度；断网时前端回退到离线缓存；后端无状态，可水平扩展；AI 服务可独立扩容并按队列消费。
+支持 320--2560 px 宽度；断网时静态外壳可由缓存打开，业务请求仍需联网；后端无状态，可水平扩展；AI 服务可独立扩容并按队列消费。
 
 \subsection{界面需求}
 
@@ -295,14 +297,20 @@ OCR / VLM 调用 & 按页计费，可离线替代 & 快档纯本地，云端仅�
 统一响应体：
 
 \begin{verbatim}
-{“code”: 0, “message”: “ok”, “data”: {...}, “traceId”: “tr-xxxxxxxx”}
+{
+  "code": 0,
+  "message": "ok",
+  "data": {...},
+  "traceId": "tr-xxxxxxxx"
+}
 \end{verbatim}
 
-分页统一 \texttt{\{records, total, page, size\}}；时间统一 \texttt{yyyy-MM-dd HH:mm:ss}（Asia/Shanghai）。
+分页字段为 \texttt{records}、\allowbreak\texttt{total}、\allowbreak\texttt{page}、\allowbreak\texttt{size}。\par
+时间使用 \texttt{yyyy-MM-dd HH:mm:ss}，时区为 Asia/Shanghai。
 
 \subsubsection{内部接口}
 
-Java $\to$ Python 与回调均携带 \texttt{X-Timestamp}、\texttt{X-Trace-Id}、\texttt{X-Sign}，其中
+Java $\to$ Python 与回调均携带 \texttt{X-Timestamp}、\allowbreak\texttt{X-Trace-Id}、\allowbreak\texttt{X-Sign}，其中
 
 \begin{equation}
 \text{X-Sign} = \mathrm{HMAC\text{-}SHA256}\bigl(\text{timestamp} \,\|\, \text{“\textbackslash n”} \,\|\, \text{raw\_body},\; S_{\text{internal}}\bigr),
@@ -360,26 +368,26 @@ code & 场景 & 前端表现 \\
 % ============================================================
 \section{数据库设计}
 
-共 22 张业务表，按职责分四组：
+共 22 张业务表，按职责分六组：
 
 \begin{table}[H]
 \centering\small
-\begin{tabularx}{\textwidth}{@{}p{3.2cm}p{8.6cm}Y@{}}
+\begin{tabularx}{\textwidth}{@{}p{2.5cm}Yp{2.7cm}@{}}
 \toprule
 分组 & 表 & 说明 \\
 \midrule
-账号与配置 & \texttt{sys\_user}、\texttt{subject\_config} & 用户、学科配置 \\
-任务与文档 & \texttt{file\_record}、\texttt{parse\_task}、\texttt{doc\_page}、\texttt{task\_dead\_letter} & 文件、任务、页、死信 \\
-题目与归因 & \texttt{question}、\texttt{question\_analysis}、\texttt{question\_kp}、\texttt{variant\_question}、\texttt{analysis\_result} & 题目、归因、映射、变式 \\
-学情与复习 & \texttt{mastery}、\texttt{mastery\_snapshot}、\texttt{review\_item}、\texttt{study\_plan\_checkin} & 掌握度、快照、复习、打卡 \\
-知识与笔记 & \texttt{knowledge\_point}、\texttt{kp\_chunk}、\texttt{kp\_dependency}、\texttt{user\_study\_note} & 知识点、分片、先修、笔记 \\
-对话 & \texttt{chat\_thread}、\texttt{chat\_message}、\texttt{socratic\_message} & 会话、消息、苏格拉底引导 \\
+账号与配置 & \texttt{sys\_user}、\allowbreak\texttt{subject\_config} & 用户、学科配置 \\
+任务与文档 & \texttt{file\_record}、\allowbreak\texttt{parse\_task}、\allowbreak\texttt{doc\_page}、\allowbreak\texttt{task\_dead\_letter} & 文件、任务、页、死信 \\
+题目与归因 & \texttt{question}、\allowbreak\texttt{question\_analysis}、\allowbreak\texttt{question\_kp}、\allowbreak\texttt{variant\_question}、\allowbreak\texttt{analysis\_result} & 题目、归因、映射、变式 \\
+学情与复习 & \texttt{mastery}、\allowbreak\texttt{mastery\_snapshot}、\allowbreak\texttt{review\_item}、\allowbreak\texttt{study\_plan\_checkin} & 掌握度、快照、复习、打卡 \\
+知识与笔记 & \texttt{knowledge\_point}、\allowbreak\texttt{kp\_chunk}、\allowbreak\texttt{kp\_dependency}、\allowbreak\texttt{user\_study\_note} & 知识点、分片、先修、笔记 \\
+对话 & \texttt{chat\_thread}、\allowbreak\texttt{chat\_message}、\allowbreak\texttt{socratic\_message} & 会话、消息、苏格拉底引导 \\
 \bottomrule
 \end{tabularx}
 \caption{22 张业务表分组}
 \end{table}
 
-设计要点：① 所有用户业务表带 \texttt{user\_id}，由全局拦截器强制隔离，任何查询自动追加归属条件；② 知识点与题目多对多独立成表，便于按知识点反查错题；③ 掌握度用快照表保留时间序列，支持趋势与预测回放；④ 任务状态机字段与前端八态一一对应，避免“状态在两边各定义一次”。
+用户业务表通过 \texttt{user\_id} 标记归属，查询由租户拦截器追加隔离条件。题目与知识点的多对多关系独立成表，支持按考点反查错题；掌握度快照保留时间序列，用于趋势展示。任务状态与前端八态对应，阶段和进度另设字段，便于追踪长任务。
 
 % ============================================================
 \section{手机端侧部署设计}
@@ -389,11 +397,11 @@ code & 场景 & 前端表现 \\
 \begin{itemize}
 \item 系统：Android 10+ / iOS 15+；浏览器：Chrome 100+ / Safari 15+；
 \item 权限：相机（拍卷）、相册（上传）、通知（复习提醒，可关闭）；
-\item 网络：弱网可上传（失败重试与断点续传提示），断网可读（离线缓存）；
-\item 存储：应用壳与离线档案约 10--30 MB。
+\item 网络：弱网下可在失败后重试；业务档案查询与复习需要联网；
+\item 存储：缓存静态应用资源；实际占用随构建版本变化，尚未单独测量离线存储规模。
 \end{itemize}
 
-部署方式为 PWA：访问站点后“添加到主屏幕”，即以独立窗口启动；Service Worker 缓存应用壳与最近档案；有新版本时提示刷新。因 Service Worker 要求安全上下文，正式环境必须启用 HTTPS。
+部署方式为 PWA：访问站点后“添加到主屏幕”，即以独立窗口启动；Service Worker 缓存静态应用壳，业务 API 使用 NetworkOnly；有新版本时提示刷新。因 Service Worker 要求安全上下文，正式环境必须启用 HTTPS。
 
 % ============================================================
 \section{详细设计}
@@ -406,7 +414,7 @@ code & 场景 & 前端表现 \\
 
 \subsubsection{性能描述}
 
-上传接口单文件上限 20 MB、单请求 25 MB；建任务接口 P95 $\le 50$ ms；单页快档解析 P95 6.13 s。
+上传接口单文件上限 20 MB、单请求 25 MB；建任务接口 P95 $\le 50$ ms；本地视觉基准快档 P95 6.13 s，不含在线归因与队列等待。
 
 \subsubsection{输入}
 
@@ -432,7 +440,7 @@ code & 场景 & 前端表现 \\
 
 \subsubsection{性能描述}
 
-单题归因（含检索）P50 21.78 ms / P95 29.16 ms；整卷归因与 OCR 串行时总耗时约 38 s（单页）。
+可控场景替身下，检索与校验 P50 / P95 为 21.78 / 29.16 ms，不含在线模型网络调用。公网队列完整单页任务的一次记录约 38 秒，后续补多次完整流程统计。
 
 \subsubsection{输入}
 
@@ -458,7 +466,7 @@ code & 场景 & 前端表现 \\
 
 \subsubsection{性能描述}
 
-队列查询 P95 $\le 50$ ms；PDF 生成 3 s 内；\texttt{.apkg} 生成 3 s 内。
+设计目标为队列查询 P95 不超过 50 ms、单次 PDF 或 Anki 导出尽量控制在 3 秒。验收已覆盖产物结构与内容；后续补充不同题量的导出耗时统计。
 
 \subsubsection{输入}
 
@@ -466,7 +474,7 @@ code & 场景 & 前端表现 \\
 
 \subsubsection{输出}
 
-待复习列表、PDF 文件、\texttt{.apkg} 文件、Obsidian 双链包。
+待复习列表、PDF 文件、\allowbreak\texttt{.apkg} 文件、Obsidian 双链包。
 
 \subsubsection{程序逻辑}
 

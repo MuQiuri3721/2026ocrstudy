@@ -92,6 +92,16 @@ class CallbackIdempotencyTest {
                 .andExpect(status().isUnauthorized());
     }
 
+    @Test
+    void callbacksFromOldOrUnrequestedAttemptAreIgnored() throws Exception {
+        jdbcTemplate.update("UPDATE parse_task SET retry_count=1 WHERE task_no='T-CB-1'");
+        assertEquals(false, sendCallback(callbackBody("SUCCEEDED", "SUCCEEDED", 100, 0)).path("applied").asBoolean());
+        assertEquals(false, sendCallback(callbackBody("SUCCEEDED", "SUCCEEDED", 100, 2)).path("applied").asBoolean());
+        assertEquals("QUEUED", currentStatus());
+        assertEquals(true, sendCallback(callbackBody("PARSING", "PARSING", 20, 1)).path("applied").asBoolean());
+        assertEquals("PARSING", currentStatus());
+    }
+
     private JsonNode sendCallback(String body) throws Exception {
         String timestamp = String.valueOf(Instant.now().getEpochSecond());
         MvcResult result = mockMvc.perform(post("/internal/callback")

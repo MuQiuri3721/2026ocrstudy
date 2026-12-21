@@ -8,6 +8,7 @@ from fastapi.responses import JSONResponse
 
 from app.core.callback import post_callback
 from app.core.config import settings
+from app.core.task_state import SupersededTask, TERMINAL, write_task_status
 from app.core.logging import set_trace_id
 from app.core.security import verify
 from app.llm.chat import generate_chat_reply
@@ -28,20 +29,32 @@ VALID_MODES = {"full", "agent_only"}
 _INLINE_STATUS: dict[str, dict] = {}
 # 内联模式没有 Redis，状态只能放进程内存；长跑进程要限制条目数，否则任务越做越多会一直涨
 _INLINE_STATUS_LIMIT = 256
+_INLINE_STATUS_LOCK = threading.RLock()
 
 
-def _remember_status(task_no: str, payload: dict) -> None:
-    _INLINE_STATUS[task_no] = payload
-    while len(_INLINE_STATUS) > _INLINE_STATUS_LIMIT:
-        _INLINE_STATUS.pop(next(iter(_INLINE_STATUS)), None)
+def _remember_status(task_no: str, payload: dict, *, register: bool = False) -> bool:
+    with _INLINE_STATUS_LOCK:
+        current = _INLINE_STATUS.get(task_no)
+        retry = int(payload.get("retryCount", 0))
+        if current is not None:
+            current_retry = int(current.get("retryCount", 0))
+            if current_retry > retry or (register and current_retry == retry):
+                return False
+        _INLINE_STATUS[task_no] = {**payload, "retryCount": retry}
+        while len(_INLINE_STATUS) > _INLINE_STATUS_LIMIT:
+            _INLINE_STATUS.pop(next(iter(_INLINE_STATUS)), None)
+        return True
 
 
 def _run_inline(payload: dict, trace_id: str) -> None:
     """无 Redis 模式：后台线程跑离线编排，并用 HMAC 回调 Java。"""
     task_no = payload["taskNo"]
+    retry = int(payload.get("retryCount", 0))
 
     def emit(stage: str, progress: int) -> None:
-        _remember_status(task_no, {"taskNo": task_no, "status": stage, "stage": stage, "progress": progress})
+        if not _remember_status(task_no, {"taskNo": task_no, "status": stage, "stage": stage,
+                                           "progress": progress, "retryCount": retry}):
+            raise SupersededTask(task_no)
         post_callback(
             {"taskNo": task_no, "status": stage, "stage": stage, "progress": progress,
              "retryCount": payload.get("retryCount", 0), "errorMsg": None},
@@ -55,19 +68,23 @@ def _run_inline(payload: dict, trace_id: str) -> None:
             final = explicit_status
         else:
             final = "SUCCEEDED" if result.get("refused", 0) == 0 else "PARTIAL"
-        _remember_status(task_no, {"taskNo": task_no, "status": final, "stage": final,
-                                   "progress": 100, "result": result.get("result")})
+        if not _remember_status(task_no, {"taskNo": task_no, "status": final, "stage": final,
+                                          "progress": 100, "result": result.get("result"), "retryCount": retry}):
+            return
         post_callback(
             {"taskNo": task_no, "status": final, "stage": final, "progress": 100,
              "retryCount": payload.get("retryCount", 0), "errorMsg": None,
              "result": result.get("result")},
             trace_id=trace_id,
         )
+    except SupersededTask:
+        return
     except Exception as exc:
         logger.exception("inline pipeline failed: %s", task_no)
         reason = str(exc)[:480]
-        _remember_status(task_no, {"taskNo": task_no, "status": "FAILED", "stage": "FAILED",
-                                   "progress": 0, "errorMsg": reason})
+        if not _remember_status(task_no, {"taskNo": task_no, "status": "FAILED", "stage": "FAILED",
+                                          "progress": 0, "errorMsg": reason, "retryCount": retry}):
+            return
         post_callback(
             {"taskNo": task_no, "status": "FAILED", "stage": "FAILED", "progress": 0,
              "retryCount": payload.get("retryCount", 0), "errorMsg": reason},
@@ -110,42 +127,31 @@ async def submit_task(
     if mode not in VALID_MODES:
         raise HTTPException(status_code=400, detail=f"mode must be one of {sorted(VALID_MODES)}")
 
+    retry = payload.get("retryCount", 0)
+    if isinstance(retry, bool) or not isinstance(retry, int) or retry < 0:
+        raise HTTPException(status_code=400, detail="retryCount must be a non-negative integer")
+    payload["retryCount"] = retry
+    queued = {"taskNo": task_no, "status": "QUEUED", "stage": "QUEUED", "progress": 0,
+              "retryCount": retry, "mode": mode, "traceId": x_trace_id}
     if settings.inline_exec_mode:
-        _remember_status(task_no, {"taskNo": task_no, "status": "QUEUED", "stage": "QUEUED", "progress": 0})
-        threading.Thread(target=_run_inline, args=(payload, x_trace_id), daemon=True).start()
-        logger.info("inline task accepted: %s mode=%s trace=%s", task_no, mode, x_trace_id)
+        if _remember_status(task_no, queued, register=True):
+            threading.Thread(target=_run_inline, args=(payload, x_trace_id), daemon=True).start()
         return JSONResponse(status_code=202,
                             content={"taskNo": task_no, "status": "QUEUED", "mode": mode, "inline": True})
 
-    # 先入队再写状态：入队失败时不会留下假的 QUEUED
-    try:
-        if mode == "agent_only":
-            run_agent.apply_async(args=[payload], queue="agent")
-        else:
-            run_vision.apply_async(args=[payload], queue="vision")
-    except Exception as exc:
-        logger.exception("enqueue failed: %s", task_no)
-        raise HTTPException(status_code=503, detail=f"queue unavailable: {exc}") from exc
-
-    # 仅在 key 不存在时写入 QUEUED，避免覆盖 Worker 极速抢跑写入的 PARSING
-    status_key = f"task:{task_no}:status"
+    # 先原子注册执行轮次，再入队；新轮次清掉旧结果，旧 worker 后续写入会被 CAS 拒绝。
     r = _redis()
-    if not r.get(status_key):
-        r.set(
-            status_key,
-            json.dumps(
-                {
-                    "taskNo": task_no,
-                    "status": "QUEUED",
-                    "stage": "QUEUED",
-                    "progress": 0,
-                    "mode": mode,
-                    "traceId": x_trace_id,
-                },
-                ensure_ascii=False,
-            ),
-            ex=7 * 24 * 3600,
-        )
+    if write_task_status(r, task_no, retry, queued, mode="register"):
+        try:
+            if mode == "agent_only":
+                run_agent.apply_async(args=[payload], queue="agent")
+            else:
+                run_vision.apply_async(args=[payload], queue="vision")
+        except Exception as exc:
+            write_task_status(r, task_no, retry,
+                              {"status": "FAILED", "stage": "FAILED", "errorMsg": "queue unavailable"})
+            logger.exception("enqueue failed: %s", task_no)
+            raise HTTPException(status_code=503, detail="queue unavailable") from exc
 
     logger.info("task accepted: %s mode=%s trace=%s", task_no, mode, x_trace_id)
     return JSONResponse(status_code=202, content={"taskNo": task_no, "status": "QUEUED", "mode": mode})

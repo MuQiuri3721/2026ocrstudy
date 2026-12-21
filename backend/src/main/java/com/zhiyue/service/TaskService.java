@@ -55,7 +55,7 @@ public class TaskService {
     private final AiClient aiClient;
     private final JdbcTemplate jdbcTemplate;
     private final SubjectService subjectService;
-    private final CallbackPersistenceService callbackPersistenceService;
+    private final TaskResultService resultService;
     private final ObjectMapper objectMapper;
     /** 分段锁：同一幂等键的并发创建串行化，避免双击产生重复任务 */
     private final Object[] createLocks = new Object[64];
@@ -67,7 +67,7 @@ public class TaskService {
                        AiClient aiClient,
                        JdbcTemplate jdbcTemplate,
                        SubjectService subjectService,
-                       CallbackPersistenceService callbackPersistenceService,
+                       TaskResultService resultService,
                        ObjectMapper objectMapper) {
         this.taskMapper = taskMapper;
         this.docPageMapper = docPageMapper;
@@ -76,7 +76,7 @@ public class TaskService {
         this.aiClient = aiClient;
         this.jdbcTemplate = jdbcTemplate;
         this.subjectService = subjectService;
-        this.callbackPersistenceService = callbackPersistenceService;
+        this.resultService = resultService;
         this.objectMapper = objectMapper;
         for (int i = 0; i < createLocks.length; i++) {
             createLocks[i] = new Object();
@@ -261,67 +261,39 @@ public class TaskService {
         if (remote == null || remote.get("status") == null) {
             return;
         }
+        int expectedRetry = task.getRetryCount() == null ? 0 : task.getRetryCount();
+        int remoteRetry = remote.get("retryCount") instanceof Number number ? number.intValue() : 0;
+        if (remoteRetry != expectedRetry) {
+            return;
+        }
         String remoteStatus = String.valueOf(remote.get("status"));
         if (!TaskStatusMachine.ALL.contains(remoteStatus)) {
             return;
         }
-        int progress = remote.get("progress") instanceof Number number
-                ? number.intValue() : task.getProgress();
-        String stage = remote.get("stage") == null
-                ? task.getStage() : String.valueOf(remote.get("stage"));
-        String error = remote.get("errorMsg") == null
-                ? null : String.valueOf(remote.get("errorMsg"));
-        // 成功终态不保留历史错误信息：上一轮 FAILED 的 errorMsg 会残留在 AI 侧任务状态里
-        // （_write_status 是增量更新），对账时若原样写回，已成功的任务仍会显示上一次失败的错误。
-        if (TaskStatusMachine.SUCCEEDED.equals(remoteStatus)
-                || TaskStatusMachine.PARTIAL.equals(remoteStatus)) {
-            error = null;
-        }
-        if (remoteStatus.equals(task.getStatus()) && progress == task.getProgress()) {
+        Object result = remote.get("result");
+        if ((TaskStatusMachine.SUCCEEDED.equals(remoteStatus) || TaskStatusMachine.PARTIAL.equals(remoteStatus))
+                && result == null) {
             return;
         }
-        boolean terminal = TERMINAL.contains(remoteStatus);
-        if (terminal) {
-            Object result = remote.get("result");
-            if (result != null) {
-                try {
-                    JsonNode node = objectMapper.valueToTree(result);
-                    callbackPersistenceService.persist(task.getId(), task.getUserId(), node);
-                } catch (Exception ex) {
-                    log.warn("reconcile persist failed task={} status={}", task.getTaskNo(), remoteStatus, ex);
-                    return;
+        int progress = remote.get("progress") instanceof Number number ? number.intValue() : task.getProgress();
+        String stage = remote.get("stage") == null ? remoteStatus : String.valueOf(remote.get("stage"));
+        String error = remote.get("errorMsg") == null ? null : String.valueOf(remote.get("errorMsg"));
+        try {
+            Map<String, Object> applied = resultService.apply(task.getTaskNo(), expectedRetry, remoteStatus, stage,
+                    progress, error, result == null ? null : objectMapper.valueToTree(result), task.getTraceId());
+            if (Boolean.TRUE.equals(applied.get("applied"))) {
+                task.setStatus(remoteStatus);
+                task.setStage(stage);
+                task.setProgress(Math.max(0, Math.min(100, progress)));
+                task.setErrorMsg(TaskStatusMachine.FAILED.equals(remoteStatus) ? error : null);
+                task.setUpdatedAt(LocalDateTime.now());
+                if (TERMINAL.contains(remoteStatus)) {
+                    task.setFinishedAt(LocalDateTime.now());
                 }
-            } else if (!TaskStatusMachine.FAILED.equals(remoteStatus)) {
-                // 没有结果载荷时不能宣称 SUCCEEDED/PARTIAL，交给超时守护兜底
-                return;
             }
+        } catch (Exception ex) {
+            log.warn("reconcile failed task={} retry={}", task.getTaskNo(), expectedRetry, ex);
         }
-        LocalDateTime now = LocalDateTime.now();
-        String expectedStatus = task.getStatus();
-        LambdaUpdateWrapper<ParseTask> update = new LambdaUpdateWrapper<ParseTask>()
-                .eq(ParseTask::getId, task.getId())
-                // 状态前置条件：并发回调可能已经把任务推进到终态，这里不能把 SUCCEEDED 打回 PARSING
-                .eq(ParseTask::getStatus, expectedStatus)
-                .set(ParseTask::getStatus, remoteStatus)
-                .set(ParseTask::getStage, stage)
-                .set(ParseTask::getProgress, progress)
-                .set(ParseTask::getErrorMsg, error)
-                .set(ParseTask::getUpdatedAt, now);
-        if (terminal) {
-            update.set(ParseTask::getFinishedAt, now);
-            task.setFinishedAt(now);
-        }
-        int affected = taskMapper.update(null, update);
-        if (affected == 0) {
-            log.info("reconcile skipped: task {} status changed concurrently (expected {})",
-                    task.getTaskNo(), expectedStatus);
-            return;
-        }
-        task.setStatus(remoteStatus);
-        task.setStage(stage);
-        task.setProgress(progress);
-        task.setErrorMsg(error);
-        log.info("reconciled task {} -> {}", task.getTaskNo(), remoteStatus);
     }
 
     public TaskResponse retry(Long id) {
@@ -371,10 +343,11 @@ public class TaskService {
             // 这里绕过状态机断言：RETRIEVING -> SUCCEEDED 不是合法迁移，但回滚必须允许。
             LambdaUpdateWrapper<ParseTask> restore = new LambdaUpdateWrapper<ParseTask>()
                     .eq(ParseTask::getId, task.getId())
+                    .eq(ParseTask::getRetryCount, retryCount + 1)
+                    .eq(ParseTask::getStatus, TaskStatusMachine.RETRIEVING)
                     .set(ParseTask::getStatus, status)
                     .set(ParseTask::getStage, status)
-                    .set(ParseTask::getProgress, previousProgress)
-                    .set(ParseTask::getRetryCount, retryCount);
+                    .set(ParseTask::getProgress, previousProgress);
             taskMapper.update(null, restore);
             task.setStatus(status);
             task.setStage(status);
@@ -500,6 +473,8 @@ public class TaskService {
         TaskStatusMachine.assertTransit(task.getStatus(), to);
         LambdaUpdateWrapper<ParseTask> update = new LambdaUpdateWrapper<ParseTask>()
                 .eq(ParseTask::getId, task.getId())
+                .eq(ParseTask::getStatus, task.getStatus())
+                .eq(ParseTask::getRetryCount, task.getRetryCount() == null ? 0 : task.getRetryCount())
                 .set(ParseTask::getStatus, to)
                 .set(ParseTask::getStage, stage)
                 .set(ParseTask::getProgress, progress)
@@ -507,7 +482,9 @@ public class TaskService {
         if (clearError) {
             update.set(ParseTask::getErrorMsg, null).set(ParseTask::getFinishedAt, null);
         }
-        taskMapper.update(null, update);
+        if (taskMapper.update(null, update) == 0) {
+            throw new BizException(409, "任务状态已变化，请刷新后重试");
+        }
         task.setStatus(to);
         task.setStage(stage);
         task.setProgress(progress);
@@ -522,6 +499,8 @@ public class TaskService {
         String msg = message != null && message.length() > 480 ? message.substring(0, 480) : message;
         LambdaUpdateWrapper<ParseTask> update = new LambdaUpdateWrapper<ParseTask>()
                 .eq(ParseTask::getId, task.getId())
+                .eq(ParseTask::getRetryCount, task.getRetryCount())
+                .eq(ParseTask::getStatus, task.getStatus())
                 .set(ParseTask::getStatus, TaskStatusMachine.FAILED)
                 .set(ParseTask::getStage, TaskStatusMachine.FAILED)
                 .set(ParseTask::getErrorMsg, msg)

@@ -17,6 +17,7 @@ import {
 import type { EChartsType } from '@/utils/echarts'
 import { CHART_INK, autoResize, initChart } from '@/utils/chart'
 import { api } from '@/api/client'
+import { createScopedRequest } from '@/utils/scopedRequest'
 import { formatDayLabel } from '@/utils/displayLabels'
 import StudyHeatmapCard from '@/components/StudyHeatmapCard.vue'
 import GlassTabs from '@/components/motion/GlassTabs.vue'
@@ -103,22 +104,29 @@ function renderRadar() {
 
 const { error: loadError, capture: captureLoadError, clear: clearLoadError } = useLoadError('加载个人认知画像失败')
 
-async function loadAll() {
-  loading.value = true
-  clearLoadError()
-  try {
-    const p = await api.getLearnerProfile(subjectStore.activeSubject)
-    profile.value = p
-    checkedDays.value = p.planCheckins || {}
-    streakDays.value = p.streakDays ?? Object.values(checkedDays.value).filter(Boolean).length
-    await nextTick()
-    renderRadar()
-  } catch (err) {
-    captureLoadError(err, '加载个人认知画像失败')
-    toast.error(err instanceof Error ? err.message : '加载个人认知画像失败')
-  } finally {
-    loading.value = false
-  }
+const profileRequest = createScopedRequest(() => subjectStore.activeSubject)
+
+function loadAll() {
+  return profileRequest.run(async (subject, isCurrent) => {
+    loading.value = true
+    profile.value = null
+    clearLoadError()
+    try {
+      const p = await api.getLearnerProfile(subject)
+      if (!isCurrent()) return
+      profile.value = p
+      checkedDays.value = p.planCheckins || {}
+      streakDays.value = p.streakDays ?? Object.values(checkedDays.value).filter(Boolean).length
+      await nextTick()
+      if (isCurrent()) renderRadar()
+    } catch (err) {
+      if (!isCurrent()) return
+      captureLoadError(err, '加载个人认知画像失败')
+      toast.error(err instanceof Error ? err.message : '加载个人认知画像失败')
+    } finally {
+      if (isCurrent()) loading.value = false
+    }
+  })
 }
 
 let stopObserve: (() => void) | null = null
@@ -147,6 +155,7 @@ onActivated(() => {
 })
 
 onBeforeUnmount(() => {
+  profileRequest.invalidate()
   window.removeEventListener('resize', handleResize)
   stopObserve?.()
   radarChart?.dispose()

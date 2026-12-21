@@ -26,12 +26,23 @@ public class CallbackPersistenceService {
 
     @Transactional
     public Map<String, Object> persist(long taskId, long userId, JsonNode result) {
+        Map<Long, String> previousMarks = new LinkedHashMap<>();
+        for (Map<String, Object> row : jdbcTemplate.queryForList(
+                "SELECT id, mark_type FROM question WHERE user_id=? AND task_id=?", userId, taskId)) {
+            previousMarks.put(((Number) row.get("id")).longValue(), String.valueOf(row.get("mark_type")));
+        }
         Map<Integer, Long> pageIds = persistPages(taskId, userId, result.path("pages"));
         Map<String, Long> questionIds = persistQuestions(taskId, userId, result.path("questions"), pageIds);
+        // 回调载荷是一整轮快照。先清除旧派生结果，空数组也表示本轮已无该项。
+        jdbcTemplate.update("DELETE FROM question_analysis WHERE user_id=? AND task_id=?", userId, taskId);
+        jdbcTemplate.update("DELETE FROM variant_question WHERE user_id=? AND task_id=?", userId, taskId);
+        for (Long questionId : questionIds.values()) {
+            jdbcTemplate.update("DELETE FROM question_kp WHERE user_id=? AND question_id=?", userId, questionId);
+        }
         int kpLinks = persistQuestionKps(userId, result.path("questions"), questionIds);
         int analyses = persistAnalyses(taskId, userId, result.path("analyses"), questionIds);
         int variants = persistVariants(taskId, userId, result.path("variants"), questionIds);
-        int enqueued = enqueueWrongQuestions(userId, result.path("questions"), questionIds);
+        int enqueued = synchronizeReviews(taskId, userId, previousMarks);
         int masteryUpdates = persistMasteryUpdates(taskId, userId, result.path("questions"), questionIds);
         persistSummary(taskId, userId, result);
 
@@ -233,19 +244,6 @@ public class CallbackPersistenceService {
     }
 
     private int persistVariants(long taskId, long userId, JsonNode variants, Map<String, Long> questionIds) {
-        // 重新归因/重试会再回调整卷变式：先按题清空旧变式，否则按 stem 去重会让变式列表越滚越多，
-        // 且上一轮的旧变式会一直留在报告里。
-        java.util.Set<Long> refreshed = new java.util.LinkedHashSet<>();
-        for (JsonNode variant : variants) {
-            Long questionId = questionIds.get(text(variant, "qid"));
-            if (questionId != null) {
-                refreshed.add(questionId);
-            }
-        }
-        for (Long questionId : refreshed) {
-            jdbcTemplate.update("DELETE FROM variant_question WHERE user_id=? AND task_id=? AND question_id=?",
-                    userId, taskId, questionId);
-        }
         int inserted = 0;
         for (JsonNode variant : variants) {
             Long questionId = questionIds.get(text(variant, "qid"));
@@ -273,16 +271,18 @@ public class CallbackPersistenceService {
         return inserted;
     }
 
-    private int enqueueWrongQuestions(long userId, JsonNode questions, Map<String, Long> questionIds) {
+    private int synchronizeReviews(long taskId, long userId, Map<Long, String> previousMarks) {
         int inserted = 0;
         LocalDateTime now = LocalDateTime.now();
-        for (JsonNode question : questions) {
-            String markType = text(question, "markType");
-            if (!"wrong".equals(markType) && !"half".equals(markType)) {
-                continue;
-            }
-            Long questionId = questionIds.get(text(question, "qid"));
-            if (questionId == null) {
+        for (Map<String, Object> question : jdbcTemplate.queryForList(
+                "SELECT id, mark_type FROM question WHERE user_id=? AND task_id=?", userId, taskId)) {
+            long questionId = ((Number) question.get("id")).longValue();
+            String mark = String.valueOf(question.get("mark_type"));
+            if (!"wrong".equals(mark) && !"half".equals(mark)) {
+                String previous = previousMarks.get(questionId);
+                if ("wrong".equals(previous) || "half".equals(previous)) {
+                    jdbcTemplate.update("DELETE FROM review_item WHERE user_id=? AND question_id=?", userId, questionId);
+                }
                 continue;
             }
             Integer count = jdbcTemplate.queryForObject(

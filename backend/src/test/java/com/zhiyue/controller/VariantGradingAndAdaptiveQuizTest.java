@@ -207,6 +207,12 @@ class VariantGradingAndAdaptiveQuizTest {
                 .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
         JsonNode items = objectMapper.readTree(response).path("data").path("items");
         assertTrue(items.size() == 3);
+        JsonNode original = items.get(2);
+        assertEquals("question", original.path("itemType").asText());
+        assertTrue(original.path("referenceAnswer").isNull());
+        assertEquals(false, original.path("referenceAnswerAvailable").asBoolean());
+        assertEquals("(-∞,3)", original.path("studentAnswer").asText());
+        assertTrue(items.get(0).path("referenceAnswerAvailable").asBoolean());
 
         String otherToken = jwtService.issue(2L, "bob");
         mockMvc.perform(post("/api/quiz/adaptive/generate")

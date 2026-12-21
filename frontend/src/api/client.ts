@@ -87,6 +87,10 @@ export const http = axios.create({
   timeout: 15000
 })
 
+// The Java AI client waits up to 65s; leave room for dispatch and persistence.
+export const AI_REQUEST_TIMEOUT_MS = 90000
+export const NOTE_OCR_TIMEOUT_MS = 150000
+
 http.interceptors.request.use((config) => {
   const token = localStorage.getItem('zhiyue_token')
   if (token && token !== 'demo-jwt-zhiyue-2026') {
@@ -275,7 +279,7 @@ export const api = {
       await http.post<ApiResponse<NoteOcrResult>>('/notes/ocr', fd, {
         headers: { 'Content-Type': 'multipart/form-data' },
         // 分块 + 重试可能超过默认 15s
-        timeout: 120000
+        timeout: NOTE_OCR_TIMEOUT_MS
       })
     )
   },
@@ -283,7 +287,18 @@ export const api = {
   /** 把识别结果存入知识库（我的复盘批注 / Obsidian 导出都能看到）。 */
   async saveNote(payload: { fileId?: number; title: string; markdown: string }): Promise<{ id: number; title: string }> {
     if (isDemo()) {
-      return { id: Date.now() % 100000, title: payload.title || '手写笔记' }
+      const content = payload.markdown.trim()
+      if (!content) throw new Error('笔记内容不能为空')
+      const notes = readDemoUserNotes()
+      const id = Math.max(Date.now(), ...notes.map((note) => note.id + 1))
+      const title = payload.title.trim() || '手写笔记'
+      const safeTitle = title.replace(/[\\/:*?"<>|\r\n]/g, '-').slice(0, 80)
+      notes.unshift({
+        id, title, content, noteKey: `05-手写笔记/${id}-${safeTitle}.md`,
+        source: 'handwritten_ocr', updatedAt: new Date().toISOString()
+      })
+      writeDemoUserNotes(notes)
+      return { id, title }
     }
     return unwrap(await http.post<ApiResponse<{ id: number; title: string }>>('/notes', payload))
   },
@@ -369,7 +384,7 @@ export const api = {
         subject: payload.subject || 'math_high',
         pageRange: normalizedRange || '1-10',
         parseMode: payload.parseMode === 'precise' ? 'precise' : 'fast'
-      })
+      }, { timeout: AI_REQUEST_TIMEOUT_MS })
     )
     return adaptLiveTask(raw, payload.fileName)
   },
@@ -449,7 +464,7 @@ export const api = {
       }, 1800)
       return structuredClone(found)
     }
-    return unwrap(await http.post<ApiResponse<ParseTaskItem>>(`/tasks/${taskId}/retry`))
+    return unwrap(await http.post<ApiResponse<ParseTaskItem>>(`/tasks/${taskId}/retry`, undefined, { timeout: AI_REQUEST_TIMEOUT_MS }))
   },
 
   async reanalyzeTask(taskId: number): Promise<ParseTaskItem> {
@@ -466,7 +481,7 @@ export const api = {
       }, 1600)
       return structuredClone(found)
     }
-    return unwrap(await http.post<ApiResponse<ParseTaskItem>>(`/tasks/${taskId}/reanalyze`))
+    return unwrap(await http.post<ApiResponse<ParseTaskItem>>(`/tasks/${taskId}/reanalyze`, undefined, { timeout: AI_REQUEST_TIMEOUT_MS }))
   },
 
   async deleteTask(taskId: number): Promise<void> {
@@ -752,7 +767,8 @@ export const api = {
     }
     return unwrap(
       await http.get<ApiResponse<LearnerProfileOverview>>('/profile/overview', {
-        params: cleanSubject ? { subject: cleanSubject } : undefined
+        params: cleanSubject ? { subject: cleanSubject } : undefined,
+        timeout: AI_REQUEST_TIMEOUT_MS
       })
     )
   },
@@ -807,6 +823,16 @@ export const api = {
             )
           }
         }
+        for (const note of savedNotes) {
+          if (!note.noteKey.startsWith('05-手写笔记/') || preview.files.some((file) => file.path === note.noteKey)) continue
+          const wikilinks = Array.from(note.content.matchAll(/\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g), (match) => match[1])
+          preview.files.push({
+            path: note.noteKey, folder: '05-手写笔记', title: note.title,
+            tags: ['zhiyue/note'], wikilinks, content: note.content
+          })
+        }
+        preview.totalFiles = preview.files.length
+        preview.totalWikilinks = preview.files.reduce((total, file) => total + file.wikilinks.length, 0)
       }
       return preview
     }
@@ -1058,7 +1084,7 @@ export const api = {
       await http.post<ApiResponse<SocraticHintResponse>>(`/questions/${questionId}/socratic`, {
         step,
         userThought: userThought || ''
-      })
+      }, { timeout: AI_REQUEST_TIMEOUT_MS })
     )
   },
 
@@ -1131,7 +1157,7 @@ export const api = {
       }
     }
     return unwrap(
-      await http.post<ApiResponse<VariantPracticeResponse>>(`/variants/${variantId}/practice`, reqBody)
+      await http.post<ApiResponse<VariantPracticeResponse>>(`/variants/${variantId}/practice`, reqBody, { timeout: AI_REQUEST_TIMEOUT_MS })
     )
   },
 
@@ -1251,7 +1277,7 @@ export const api = {
       await new Promise((resolve) => setTimeout(resolve, 420))
       return buildDemoChatReply(payload.mode, question)
     }
-    return unwrap(await http.post<ApiResponse<ChatReply>>('/chat', payload))
+    return unwrap(await http.post<ApiResponse<ChatReply>>('/chat', payload, { timeout: AI_REQUEST_TIMEOUT_MS }))
   },
 
   async listChatThreads(): Promise<ServerChatThread[]> {
@@ -1339,7 +1365,8 @@ function buildDemoChatReply(mode: ChatMode, question: string): ChatReply {
 
 function readDemoUserNotes(): UserStudyNoteItem[] {
   try {
-    return JSON.parse(localStorage.getItem('zhiyue_demo_user_notes') || '[]')
+    const parsed = JSON.parse(localStorage.getItem('zhiyue_demo_user_notes') || '[]')
+    return Array.isArray(parsed) ? parsed : []
   } catch {
     return []
   }
@@ -1349,7 +1376,7 @@ function writeDemoUserNotes(list: UserStudyNoteItem[]) {
   try {
     localStorage.setItem('zhiyue_demo_user_notes', JSON.stringify(list))
   } catch {
-    // ignore quota
+    throw new Error('浏览器无法保存笔记，请检查存储空间或复制 Markdown 后重试')
   }
 }
 

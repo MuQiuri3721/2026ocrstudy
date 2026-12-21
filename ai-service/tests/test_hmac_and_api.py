@@ -9,20 +9,12 @@ from app.api.main import app
 from app.core.security import sign
 
 
-class FakeRedis:
-    def __init__(self):
-        self.store = {}
-
-    def set(self, key, value, ex=None):
-        self.store[key] = value
-
-    def get(self, key):
-        return self.store.get(key)
+from conftest import MemoryRedis
 
 
 @pytest.fixture()
 def client(monkeypatch):
-    fake = FakeRedis()
+    fake = MemoryRedis()
     monkeypatch.setattr(internal, "_redis", lambda: fake)
     yield TestClient(app), fake
 
@@ -123,6 +115,7 @@ def test_inline_mode_runs_pipeline_and_callbacks(monkeypatch):
 
     callbacks: list[tuple[dict, str]] = []
     monkeypatch.setattr(internal.settings, "inline_exec_mode", True)
+    internal._INLINE_STATUS.clear()
     monkeypatch.setattr(internal, "post_callback",
                         lambda payload, trace_id=None: callbacks.append((payload, trace_id)))
 

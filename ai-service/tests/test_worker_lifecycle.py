@@ -6,16 +6,14 @@ import pytest
 from celery.exceptions import Retry
 
 from app.workers import tasks
+from conftest import MemoryRedis
 
 
 @pytest.fixture
 def runtime(monkeypatch):
-    store = {}
+    client = MemoryRedis()
+    store = client.store
     callbacks = []
-    client = SimpleNamespace(
-        get=lambda key: store.get(key),
-        set=lambda key, value, **kwargs: store.__setitem__(key, value),
-    )
     monkeypatch.setattr(tasks, "_redis", lambda: client)
     monkeypatch.setattr(tasks, "post_callback", lambda body, **kw: callbacks.append(body))
     return store, callbacks
@@ -39,7 +37,7 @@ def test_worker_preserves_pipeline_terminal_status(runtime, monkeypatch, task, s
 
 @pytest.mark.parametrize("task", [tasks.run_vision, tasks.run_agent])
 def test_worker_retries_transient_status_store_failure(monkeypatch, task):
-    monkeypatch.setattr(tasks, "_reset_status", lambda _: (_ for _ in ()).throw(ConnectionError("redis down")))
+    monkeypatch.setattr(tasks, "_reset_status", lambda *args: (_ for _ in ()).throw(ConnectionError("redis down")))
     retries = []
 
     def retry(**kwargs):
@@ -59,7 +57,7 @@ def test_worker_retries_transient_status_store_failure(monkeypatch, task):
 @pytest.mark.parametrize("task", [tasks.run_vision, tasks.run_agent])
 def test_worker_reports_terminal_failure_and_clears_old_error_on_retry(runtime, monkeypatch, task):
     store, callbacks = runtime
-    store["task:qa-failure:status"] = json.dumps({"status": "FAILED", "errorMsg": "old failure"})
+    store["task:qa-failure:status"] = json.dumps({"status": "GENERATING", "errorMsg": "old failure"})
 
     def fail(payload, emit):
         assert json.loads(store["task:qa-failure:status"])["errorMsg"] is None

@@ -25,6 +25,7 @@ import {
 import type { EChartsType } from '@/utils/echarts'
 import { initChart } from '@/utils/chart'
 import { api } from '@/api/client'
+import { createScopedRequest } from '@/utils/scopedRequest'
 import { useSubjectStore } from '@/stores/subject'
 import { triggerBlobDownload } from '@/utils/obsidianVault'
 import { formatCategoryLabel, formatKnowledgeTag, formatKnowledgeTitle, formatVaultFolder } from '@/utils/displayLabels'
@@ -711,17 +712,24 @@ function switchTab(tab: 'tree' | 'graph' | 'sync') {
 }
 
 /** 星图数据偶发拉取失败时不能静默留空，切到该 tab 自动补拉一次 */
-async function loadGraph() {
-  graphLoading.value = true
-  try {
-    vaultGraph.value = await api.getObsidianGraph(subjectStore.activeSubject)
-    graphError.value = ''
-  } catch (err) {
-    vaultGraph.value = null
-    graphError.value = err instanceof Error ? err.message : '知识星图加载失败'
-  } finally {
-    graphLoading.value = false
-  }
+const graphRequest = createScopedRequest(() => subjectStore.activeSubject)
+
+function loadGraph() {
+  return graphRequest.run(async (subject, isCurrent) => {
+    graphLoading.value = true
+    try {
+      const next = await api.getObsidianGraph(subject)
+      if (!isCurrent()) return
+      vaultGraph.value = next
+      graphError.value = ''
+    } catch (err) {
+      if (!isCurrent()) return
+      vaultGraph.value = null
+      graphError.value = err instanceof Error ? err.message : '知识星图加载失败'
+    } finally {
+      if (isCurrent()) graphLoading.value = false
+    }
+  })
 }
 
 async function ensureGraph() {
@@ -752,14 +760,17 @@ watch(graphViewMode, async (mode) => {
   }
 })
 
-async function loadAll() {
-  loading.value = true
-  try {
-    const sub = subjectStore.activeSubject
+const vaultRequest = createScopedRequest(() => subjectStore.activeSubject)
+
+function loadAll() {
+  return vaultRequest.run(async (sub, isCurrent) => {
+    loading.value = true
+    try {
     const [v, notes] = await Promise.all([
       api.getObsidianPreview(sub),
       api.listUserNotes().catch(() => [])
     ])
+    if (!isCurrent()) return
     vault.value = v
     userNotes.value = notes
     vaultError.value = ''
@@ -768,14 +779,16 @@ async function loadAll() {
     applyRouteFile()
     await loadGraph()
     await nextTick()
-    if (studioTab.value === 'graph' && graphViewMode.value === 'force') renderGraph()
+    if (isCurrent() && studioTab.value === 'graph' && graphViewMode.value === 'force') renderGraph()
   } catch (err) {
+    if (!isCurrent()) return
     /* 拿不到 vault 时整页只剩知识包，看起来就像「知识库不显示」，这里留一个可重试的失败态 */
     vaultError.value = err instanceof Error ? err.message : '加载双链知识库失败'
     toast.error(vaultError.value)
   } finally {
-    loading.value = false
+    if (isCurrent()) loading.value = false
   }
+  })
 }
 
 /** 手写笔记抽屉关闭后重新拉一次，保证刚存入的笔记立刻出现在列表里 */
@@ -898,6 +911,10 @@ watch(
   () => {
     if (route.name !== 'knowledge') return
     selectedPath.value = ''
+    vault.value = null
+    vaultGraph.value = null
+    mobileActiveFile.value = null
+    mobileSheetOpen.value = false
     loadAll()
   }
 )
@@ -941,6 +958,8 @@ onDeactivated(() => {
 })
 
 onBeforeUnmount(() => {
+  vaultRequest.invalidate()
+  graphRequest.invalidate()
   releaseViewport()
   viewActive.value = false
   resizeObserver?.disconnect()

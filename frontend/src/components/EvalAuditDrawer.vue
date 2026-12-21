@@ -20,7 +20,7 @@ const kbMetrics: MetricCard[] = [
   { label: '全学段示范知识点', value: '4,556', detail: '30 个学科分片包（小学/初中/高中/大学 408 与工科基础）', tone: 'indigo' },
   { label: '四类分片知识卡片', value: '40,448', detail: '30 包合计 · 含原创 Apache-2.0 计算机 408 等 6,531 条先修边', tone: 'indigo' },
   { label: '分片 FAISS P95', value: '≤ 1.5 ms', detail: '30 包 IndexFlatIP，LRU ≤ 3 懒加载', tone: 'jade' },
-  { label: '三端自动化回归全绿', value: '390 项', detail: '后端 144 + AI 214 + 前端 Vitest 32', tone: 'jade' }
+  { label: '当前自动化回归', value: '以验收报告为准', detail: '测试数量与结果随代码变化，请查阅当次项目审计与验收记录', tone: 'indigo' }
 ]
 
 const evalRows = [
@@ -50,10 +50,10 @@ const securityRows = [
     <div class="audit-drawer">
       <header class="audit-header">
         <div>
-          <div class="audit-eyebrow">工程与评测审计 · 实测基准</div>
-          <h2 class="audit-title">工程实测指标与防幻觉消融审计</h2>
+          <div class="audit-eyebrow">工程与评测审计 · 历史基准</div>
+          <h2 class="audit-title">历史评测指标与引用校验记录</h2>
           <p class="audit-sub">
-            以下数值全部源自项目仓内实跑评测脚本与三端自动化回归测试，无估算或人工捏造数据。
+            以下保留既有离线基准与历史回归记录，不能替代当前版本验收，也不代表真实手写卷或全学段用户效果。当前问题与测试结果请查阅项目审计报告。
           </p>
         </div>
         <button type="button" class="audit-close" @click="emit('update:modelValue', false)">关闭</button>
@@ -63,7 +63,7 @@ const securityRows = [
       <section class="audit-section">
         <div class="section-head">
           <Sparkles :size="15" />
-          <span>一、本地知识图谱与工程验证基线</span>
+          <span>一、知识包规模与历史工程基线</span>
         </div>
         <div class="metric-grid">
           <div v-for="m in kbMetrics" :key="m.label" class="metric-box">
@@ -78,7 +78,7 @@ const securityRows = [
       <section class="audit-section">
         <div class="section-head">
           <ShieldCheck :size="15" />
-          <span>二、三层防幻觉引用校验消融对照（60 题基准）</span>
+          <span>二、历史引用校验消融对照（离线 60 题基准）</span>
         </div>
         <div class="ablation-card">
           <div class="ablation-row">
@@ -100,7 +100,7 @@ const securityRows = [
             </div>
           </div>
           <p class="ablation-note">
-            当任意归因结论的引用编号不在本次召回候选集内，或与卡片原文语义相似度低于 0.45 时，引擎自动触发带约束重试一次；仍未达标则显式拒答（拒答率 9.09%，与对抗样本占比一致），确保零无据捏造。
+            该历史实验检查候选引用编号闭合与语义支撑度，记录的拒答率为 9.09%。样本内零越界引用不能证明真实任务没有事实错误；复杂手写与识别冲突仍需人工校对。
           </p>
         </div>
       </section>
@@ -140,7 +140,7 @@ const securityRows = [
       <section class="audit-section">
         <div class="section-head">
           <FileCheck2 :size="15" />
-          <span>四、安全越权渗透、并发竞态与合规审计</span>
+          <span>四、历史安全隔离与鲁棒性回归记录</span>
         </div>
         <div class="sec-list">
           <div v-for="s in securityRows" :key="s.item" class="sec-item">
@@ -154,7 +154,9 @@ const securityRows = [
       </section>
 
       <footer class="audit-footer">
-        溯源文档：<code>docs/EVAL_REPORT.md</code> · <code>docs/E2E_CROSS_SERVICE_REPORT.md</code> ·
+        当前验收：<code>docs/PROJECT_FIX_VERIFICATION_20261222.md</code>。
+        修复前审计：<code>docs/PROJECT_AUDIT_20261221.md</code>。
+        历史溯源：<code>docs/EVAL_REPORT.md</code> · <code>docs/E2E_CROSS_SERVICE_REPORT.md</code> ·
         <code>docs/E2E_CELERY_MODE_REPORT.md</code> · <code>docs/TECHNICAL_DEFENSE_QA.md</code> ·
         <code>docs/RELEASE_CHECKLIST.md</code>
       </footer>

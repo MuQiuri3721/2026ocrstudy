@@ -22,6 +22,7 @@ import LoadErrorState from '@/components/LoadErrorState.vue'
 import { useLoadError } from '@/composables/useLoadError'
 import type { ReviewItem } from '@/types/domain'
 import { useSubjectStore } from '@/stores/subject'
+import { createScopedRequest } from '@/utils/scopedRequest'
 import MathText from '@/components/MathText.vue'
 import CitationDrawer from '@/components/CitationDrawer.vue'
 import CardSwapDeck from '@/components/motion/CardSwapDeck.vue'
@@ -105,29 +106,28 @@ function jumpToCard(id: number) {
   showAnswer.value = false
 }
 
-let queueRequest: Promise<void> | null = null
+const queueRequest = createScopedRequest(() => subjectStore.activeSubject)
 
 /* 队列拉不到时牌堆是空的 —— 那是「服务挂了」，不是「今天没到复习时间」 */
 const { error: loadError, capture: captureLoadError, clear: clearLoadError } = useLoadError('加载今日复习队列失败')
 
 function loadQueue(): Promise<void> {
-  if (queueRequest) return queueRequest
-  queueRequest = (async () => {
+  return queueRequest.run(async (subject, isCurrent) => {
     loading.value = true
     clearLoadError()
     try {
-      queue.value = await api.getTodayReviews(subjectStore.activeSubject)
+      const next = await api.getTodayReviews(subject)
+      if (!isCurrent()) return
+      queue.value = next
       showAnswer.value = false
     } catch (err) {
+      if (!isCurrent()) return
       captureLoadError(err, '加载今日复习队列失败')
       toast.error(err instanceof Error ? err.message : '加载今日复习队列失败')
     } finally {
-      loading.value = false
+      if (isCurrent()) loading.value = false
     }
-  })().finally(() => {
-    queueRequest = null
   })
-  return queueRequest
 }
 
 watch(
@@ -144,10 +144,13 @@ watch(
 )
 
 async function submitRating(score: 1 | 2 | 3 | 4) {
-  if (!currentItem.value) return
+  const item = currentItem.value
+  const subject = subjectStore.activeSubject
+  if (!item || ratingBusy.value) return
   ratingBusy.value = true
   try {
-    const res = await api.rateReview(currentItem.value.id, score)
+    const res = await api.rateReview(item.id, score)
+    if (subjectStore.activeSubject !== subject) return
     if (score !== 1) {
       completedCount.value += 1
       streak.value += 1
@@ -158,10 +161,11 @@ async function submitRating(score: 1 | 2 | 3 | 4) {
     }
     lastResultMsg.value =
       score === 1
-        ? `已将「${currentItem.value.qid}」移回本轮队尾再练（Stability → ${res.newStability}）`
+        ? `已将「${item.qid}」移回本轮队尾再练（Stability → ${res.newStability}）`
         : `FSRS 已更新：稳定性 S = ${res.newStability}，下次复习安排在 ${res.nextIntervalDays} 天后（${res.nextDueAt}）`
     toast.success(lastResultMsg.value)
-    queue.value = await api.getTodayReviews(subjectStore.activeSubject)
+    queueRequest.invalidate()
+    await loadQueue()
     if (queue.value.length === 0) {
       clearGlowOpen.value = true
     }
@@ -216,6 +220,7 @@ onDeactivated(() => {
 })
 
 onBeforeUnmount(() => {
+  queueRequest.invalidate()
   releaseViewport()
   window.removeEventListener('keydown', handleKeyNav)
 })

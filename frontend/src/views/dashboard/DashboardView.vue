@@ -6,6 +6,7 @@ import { toast } from 'vue-sonner'
 import echarts, { type EChartsType } from '@/utils/echarts'
 import { ArrowRight, Box, Clock3, FileText, FileUp, GitBranch, LayoutGrid, Maximize2, Share2, X } from 'lucide-vue-next'
 import { api } from '@/api/client'
+import { createScopedRequest } from '@/utils/scopedRequest'
 import LoadErrorState from '@/components/LoadErrorState.vue'
 import { useLoadError } from '@/composables/useLoadError'
 import { shareStudySummary, triggerHaptic } from '@/utils/deviceCapabilities'
@@ -135,20 +136,17 @@ const intervalStyle = (item: KpPredictionItem) => ({
   width: `${Math.max(1, Math.min(100, (item.upper - item.lower) * 100))}%`
 })
 
-let predictionRequest: Promise<void> | null = null
+const predictionRequest = createScopedRequest(() => subjectStore.activeSubject)
 
 function loadPrediction(): Promise<void> {
-  if (predictionRequest) return predictionRequest
-  predictionRequest = (async () => {
+  return predictionRequest.run(async (subject, isCurrent) => {
     try {
-      prediction.value = await api.getPrediction(subjectStore.activeSubject)
+      const next = await api.getPrediction(subject)
+      if (isCurrent()) prediction.value = next
     } catch {
-      prediction.value = null
+      if (isCurrent()) prediction.value = null
     }
-  })().finally(() => {
-    predictionRequest = null
   })
-  return predictionRequest
 }
 
 async function selectPrediction(item: KpPredictionItem) {
@@ -830,25 +828,24 @@ function triggerCalibrationSweep() {
   })
 }
 
-let dashboardRequest: Promise<void> | null = null
+const dashboardRequest = createScopedRequest(() => subjectStore.activeSubject)
 
 /* 看板接口挂了时概览/趋势/热力图全空，若不区分就会被读成「今天还没学习」 */
 const { error: loadError, capture: captureLoadError, clear: clearLoadError } = useLoadError('加载学情看板失败')
 
 function loadDashboard(): Promise<void> {
-  if (dashboardRequest) return dashboardRequest
-  dashboardRequest = (async () => {
+  return dashboardRequest.run(async (sub, isCurrent) => {
     loading.value = true
     profile.value = null
     focusedChapter.value = null
     clearLoadError()
     try {
-      const sub = subjectStore.activeSubject
       const [ov, tr, hm] = await Promise.all([
         api.getMasteryOverview(sub),
         api.getMasteryTrend(sub),
         api.getStudyHeatmap(7).catch(() => null)
       ])
+      if (!isCurrent()) return
       overview.value = ov
       trend.value = tr
       todayEvents.value = pickTodayCell(hm?.cells)
@@ -864,21 +861,21 @@ function loadDashboard(): Promise<void> {
       void api
         .getLearnerProfile(sub)
         .then((prof) => {
-          if (subjectStore.activeSubject === sub) profile.value = prof
+          if (isCurrent()) profile.value = prof
         })
         .catch(() => null)
     } catch (err) {
+      if (!isCurrent()) return
       captureLoadError(err, '加载学情看板失败')
       toast.error(err instanceof Error ? err.message : '加载学情看板失败')
     } finally {
-      loading.value = false
-      await nextTick()
-      renderCharts()
+      if (isCurrent()) {
+        loading.value = false
+        await nextTick()
+        if (isCurrent()) renderCharts()
+      }
     }
-  })().finally(() => {
-    dashboardRequest = null
   })
-  return dashboardRequest
 }
 
 const viewActive = ref(true)
@@ -887,6 +884,9 @@ let dirtyOnActivate = false
 watch(
   () => subjectStore.activeSubject,
   () => {
+    overview.value = null
+    trend.value = []
+    prediction.value = null
     whatIf.value = null
     whatIfCode.value = ''
     inspectedKp.value = null
@@ -938,6 +938,8 @@ onDeactivated(() => {
 })
 
 onBeforeUnmount(() => {
+  dashboardRequest.invalidate()
+  predictionRequest.invalidate()
   releaseViewport()
   viewActive.value = false
   if (calibTimer) window.clearTimeout(calibTimer)

@@ -12,6 +12,7 @@ import { triggerMarkdownDownload } from '@/utils/markdownExport'
 import ExamComparisonCard from '@/components/ExamComparisonCard.vue'
 import StackedMetadataTags, { type MetadataTagItem } from '@/components/motion/StackedMetadataTags.vue'
 import { useSubjectStore } from '@/stores/subject'
+import { createScopedRequest } from '@/utils/scopedRequest'
 
 const router = useRouter()
 const subjectStore = useSubjectStore()
@@ -69,25 +70,23 @@ function rowTags(t: ParseTaskItem): MetadataTagItem[] {
 
 let retryTimer: number | null = null
 
-let tasksRequest: Promise<void> | null = null
+const tasksRequest = createScopedRequest(() => subjectStore.activeSubject)
 
 function loadTasks(): Promise<void> {
-  if (tasksRequest) return tasksRequest
-  tasksRequest = (async () => {
+  return tasksRequest.run(async (subject, isCurrent) => {
     loading.value = true
     clearLoadError()
     try {
-      tasks.value = await api.listTasks(undefined, subjectStore.activeSubject)
+      const next = await api.listTasks(undefined, subject)
+      if (isCurrent()) tasks.value = next
     } catch (err) {
+      if (!isCurrent()) return
       captureLoadError(err, '加载历史试卷失败')
       toast.error(err instanceof Error ? err.message : '加载历史试卷失败')
     } finally {
-      loading.value = false
+      if (isCurrent()) loading.value = false
     }
-  })().finally(() => {
-    tasksRequest = null
   })
-  return tasksRequest
 }
 
 async function handleRetry(t: ParseTaskItem) {
@@ -138,6 +137,7 @@ async function handleDelete(t: ParseTaskItem) {
 let historyActive = true
 
 watch(() => subjectStore.activeSubject, () => {
+  tasks.value = []
   if (historyActive) void loadTasks()
 })
 
@@ -160,6 +160,7 @@ onDeactivated(() => {
 })
 
 onBeforeUnmount(() => {
+  tasksRequest.invalidate()
   historyActive = false
   if (retryTimer) {
     window.clearTimeout(retryTimer)

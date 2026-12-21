@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { toast } from 'vue-sonner'
 import { Check, ChevronDown, ChevronUp, RefreshCw, RotateCcw, Sparkles } from 'lucide-vue-next'
 import { api } from '@/api/client'
 import { releaseViewport, useViewport } from '@/composables/useViewport'
+import { useQuestionCorrectionDraft } from '@/composables/useQuestionCorrectionDraft'
 import type { MarkType, QuestionItem } from '@/types/domain'
 import MathText from './MathText.vue'
 
@@ -60,17 +61,7 @@ const MATH_SNIPPETS: MathSnippet[] = [
   { label: '⇒', snippet: String.raw`$\Rightarrow$`, title: '推出' }
 ]
 
-const form = reactive<{
-  stem: string
-  answerText: string
-  markType: MarkType
-  score: number | null
-}>({
-  stem: '',
-  answerText: '',
-  markType: 'wrong',
-  score: 0
-})
+const form = useQuestionCorrectionDraft(() => props.question, () => props.modelValue)
 
 const hasVlmCandidate = computed(() =>
   Boolean(props.question?.vlmCandidateStem || props.question?.vlmCandidateAnswer)
@@ -139,15 +130,7 @@ async function renderCropPreview() {
 
 watch(
   [() => props.question, () => props.modelValue, () => props.pageImageUrl, showCrop],
-  ([q, visible]) => {
-    if (q && visible) {
-      form.stem = q.stem
-      form.answerText = q.answerText
-      form.markType = q.markType
-      form.score = q.score
-    }
-    void renderCropPreview()
-  },
+  () => { void renderCropPreview() },
   { immediate: true }
 )
 

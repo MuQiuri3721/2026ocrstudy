@@ -109,6 +109,7 @@ class CallbackResultPersistenceTest {
         // 模拟人工校对后重新归因（retryCount=1）：回调不得覆盖人工已校对的题干与批改
         jdbcTemplate.update(
                 "UPDATE question SET stem='人工校对后题干', is_reviewed=1, needs_review=0 WHERE qid='Q1'");
+        jdbcTemplate.update("UPDATE parse_task SET retry_count=1, status='RETRIEVING' WHERE task_no='T-CB-RESULT'");
         JsonNode reanalyzed = sendCallback(callbackBody("SUCCEEDED", 1, "变式：求 f(x)=x^2-4x 的单调区间。"));
         assertTrue(reanalyzed.path("applied").asBoolean());
         String preservedStem = jdbcTemplate.queryForObject(
@@ -118,6 +119,28 @@ class CallbackResultPersistenceTest {
         assertEquals(1, count("variant_question"));
         assertEquals("变式：求 f(x)=x^2-4x 的单调区间。", jdbcTemplate.queryForObject(
                 "SELECT stem FROM variant_question", String.class));
+    }
+
+    @Test
+    void reanalysisReplacesRemovedDerivedDataAndWrongReview() throws Exception {
+        sendCallback(callbackBody("SUCCEEDED", 0));
+        jdbcTemplate.update("UPDATE parse_task SET retry_count=1, status='RETRIEVING' WHERE task_no='T-CB-RESULT'");
+        com.fasterxml.jackson.databind.node.ObjectNode next = (com.fasterxml.jackson.databind.node.ObjectNode)
+                objectMapper.readTree(callbackBody("SUCCEEDED", 1));
+        com.fasterxml.jackson.databind.node.ObjectNode result = (com.fasterxml.jackson.databind.node.ObjectNode) next.path("result");
+        com.fasterxml.jackson.databind.node.ObjectNode q1 = (com.fasterxml.jackson.databind.node.ObjectNode) result.path("questions").get(0);
+        q1.put("markType", "correct");
+        q1.set("kpCodes", objectMapper.valueToTree(List.of("KP-REPLACED")));
+        result.set("analyses", objectMapper.createArrayNode());
+        result.set("variants", objectMapper.createArrayNode());
+        sendCallback(objectMapper.writeValueAsString(next));
+        assertEquals(0, count("question_analysis"));
+        assertEquals(0, count("variant_question"));
+        assertEquals(0, jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM question_kp WHERE kp_code='HS-M-FUNC-001'", Integer.class));
+        assertEquals(1, jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM question_kp WHERE kp_code='KP-REPLACED'", Integer.class));
+        assertEquals(1, count("review_item")); // Q2 仍为半对；Q1 已纠正，不再排入错题队列。
     }
 
     private void assertCounts(int pages, int questions, int kpLinks, int analyses, int variants, int reviews) {

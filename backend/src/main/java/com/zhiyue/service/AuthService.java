@@ -105,6 +105,15 @@ public class AuthService {
     }
 
     public AuthResponse register(RegisterRequest request) {
+        // 手机号格式保留给手机号登录，阻止新账号制造跨字段歧义。
+        if (request.username().matches("^1[3-9]\\d{9}$")) {
+            throw new BizException(400, "用户名不能使用手机号格式，请填写其他用户名");
+        }
+        Long conflictingPhone = userMapper.selectCount(new LambdaQueryWrapper<SysUser>()
+                .eq(SysUser::getUsername, request.phone()).or().eq(SysUser::getPhone, request.username()));
+        if (conflictingPhone != null && conflictingPhone > 0) {
+            throw new BizException(409, "用户名或手机号与已有账号标识冲突");
+        }
         verifySmsCode(request.phone(), request.smsCode());
 
         Long exists = userMapper.selectCount(new LambdaQueryWrapper<SysUser>()
@@ -144,11 +153,16 @@ public class AuthService {
         if (failCount(failKey) >= LOGIN_MAX_FAILS) {
             throw new BizException(429, "密码错误次数过多，请 15 分钟后再试");
         }
-        SysUser user = userMapper.selectOne(new LambdaQueryWrapper<SysUser>()
-                .eq(SysUser::getUsername, account)
-                .or()
-                .eq(SysUser::getPhone, account));
-        if (user == null || !passwordEncoder.matches(request.password(), user.getPassword())) {
+        // 历史数据可能存在用户名与另一账号手机号相同；按密码唯一匹配，不能 selectOne 抛 500，
+        // 更不能任取一条记录登录到错误的账号。
+        java.util.List<SysUser> matching = userMapper.selectList(new LambdaQueryWrapper<SysUser>()
+                        .eq(SysUser::getUsername, account).or().eq(SysUser::getPhone, account))
+                .stream().filter(candidate -> passwordEncoder.matches(request.password(), candidate.getPassword())).toList();
+        if (matching.size() > 1) {
+            throw new BizException(409, "账号标识存在冲突，请使用其他用户名或手机号登录");
+        }
+        SysUser user = matching.isEmpty() ? null : matching.get(0);
+        if (user == null) {
             long fails = codeStore.increment(failKey, LOGIN_FAIL_WINDOW);
             if (fails >= LOGIN_MAX_FAILS) {
                 throw new BizException(429, "密码错误次数过多，请 15 分钟后再试");

@@ -116,9 +116,10 @@ public class QuizController {
                 Map<String, Object> item = baseItem("question", kpCode,
                         kp != null && kp.getName() != null ? kp.getName() : kpName,
                         question.getDifficulty() == null ? 1.0 : question.getDifficulty().doubleValue(),
-                        question.getStem(), question.getAnswerText(), "原卷错题 · 建议先独立重做再对照解析",
+                        question.getStem(), null, "原卷未提供标准答案，请人工复核",
                         leverageScore, reason);
                 item.put("questionId", question.getId());
+                item.put("studentAnswer", question.getAnswerText());
                 items.add(item);
                 focusKps.add(kpCode);
             }
@@ -144,6 +145,7 @@ public class QuizController {
         item.put("difficulty", difficulty);
         item.put("stem", stem);
         item.put("referenceAnswer", answer);
+        item.put("referenceAnswerAvailable", answer != null && !answer.isBlank());
         item.put("explanation", explanation);
         item.put("leverageScore", leverageScore);
         item.put("leverageReason", reason);

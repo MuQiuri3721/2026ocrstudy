@@ -6,6 +6,7 @@ import { api } from '@/api/client'
 import { useAuthStore } from '@/stores/auth'
 import MathText from '@/components/MathText.vue'
 import { triggerBlobDownload } from '@/utils/obsidianVault'
+import { createScopedRequest } from '@/utils/scopedRequest'
 import type { PracticeSheetPreview } from '@/types/domain'
 
 const props = defineProps<{
@@ -25,15 +26,21 @@ const downloadingAnki = ref(false)
 const includeAnswers = ref(true)
 const sheet = ref<PracticeSheetPreview | null>(null)
 
-async function loadPreview() {
-  loading.value = true
-  try {
-    sheet.value = await api.getPracticeSheetPreview(props.subject, props.taskId)
-  } catch (err) {
-    toast.error(err instanceof Error ? err.message : '加载纸质复习卷预览失败')
-  } finally {
-    loading.value = false
-  }
+const previewRequest = createScopedRequest(() => `${props.modelValue}:${props.subject}:${props.taskId || ''}`)
+
+function loadPreview() {
+  return previewRequest.run(async (_scope, isCurrent) => {
+    loading.value = true
+    sheet.value = null
+    try {
+      const next = await api.getPracticeSheetPreview(props.subject, props.taskId)
+      if (isCurrent()) sheet.value = next
+    } catch (err) {
+      if (isCurrent()) toast.error(err instanceof Error ? err.message : '加载纸质复习卷预览失败')
+    } finally {
+      if (isCurrent()) loading.value = false
+    }
+  })
 }
 
 async function handleDownloadPdf() {
@@ -81,9 +88,10 @@ function handleBrowserPrint() {
 }
 
 watch(
-  () => props.modelValue,
-  (open) => {
+  [() => props.modelValue, () => props.subject, () => props.taskId],
+  ([open]) => {
     if (open) void loadPreview()
+    else previewRequest.invalidate()
   }
 )
 </script>

@@ -528,7 +528,9 @@ export interface AdaptiveQuizItem {
   kpName: string
   difficulty: number
   stem: string
-  referenceAnswer: string
+  referenceAnswer: string | null
+  referenceAnswerAvailable?: boolean
+  studentAnswer?: string | null
   explanation: string
   leverageScore: number
   leverageReason: string

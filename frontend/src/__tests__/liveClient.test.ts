@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { api, http } from '@/api/client'
+import { AI_REQUEST_TIMEOUT_MS, NOTE_OCR_TIMEOUT_MS, api, http } from '@/api/client'
 
 vi.mock('@/stores/auth', () => ({ useAuthStore: () => ({ demoMode: false }) }))
 vi.mock('vue-sonner', () => ({ toast: { error: vi.fn(), success: vi.fn(), info: vi.fn() } }))
@@ -32,5 +32,21 @@ describe('live task archive', () => {
   it('accepts an empty archive without inventing tasks', async () => {
     vi.spyOn(http, 'get').mockResolvedValue({ data: { code: 0, data: { records: [], total: 0 } } })
     expect(await api.listTasks()).toEqual([])
+  })
+})
+
+describe('AI request budgets', () => {
+  it('gives AI operations a longer budget while retaining the normal API timeout', async () => {
+    const post = vi.spyOn(http, 'post').mockResolvedValue({ data: { code: 0, data: {} } })
+    const get = vi.spyOn(http, 'get').mockResolvedValue({ data: { code: 0, data: {} } })
+    await api.chat({ mode: 'direct', messages: [{ role: 'user', content: '题目' }] })
+    await api.requestSocraticHint(1, 1, '')
+    await api.practiceVariant(1, { userAnswer: '2' })
+    await api.getLearnerProfile('math_high')
+    expect(post.mock.calls.slice(0, 3).map((call) => call[2]?.timeout)).toEqual(Array(3).fill(AI_REQUEST_TIMEOUT_MS))
+    expect(get).toHaveBeenCalledWith('/profile/overview', { params: { subject: 'math_high' }, timeout: AI_REQUEST_TIMEOUT_MS })
+    expect(AI_REQUEST_TIMEOUT_MS).toBeGreaterThan(65000)
+    expect(NOTE_OCR_TIMEOUT_MS).toBeGreaterThan(120000)
+    expect(http.defaults.timeout).toBe(15000)
   })
 })

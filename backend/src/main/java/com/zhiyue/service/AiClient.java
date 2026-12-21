@@ -34,7 +34,7 @@ public class AiClient {
         // 使用 HTTP/1.1 简单工厂，避免 JDK HttpClient 对明文地址发起 h2c 升级导致 FastAPI 丢弃请求体
         SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
         factory.setConnectTimeout(5000);
-        factory.setReadTimeout(20000);
+        factory.setReadTimeout(65000);
         this.client = RestClient.builder().baseUrl(baseUrl).requestFactory(factory).build();
 
         SimpleClientHttpRequestFactory longFactory = new SimpleClientHttpRequestFactory();

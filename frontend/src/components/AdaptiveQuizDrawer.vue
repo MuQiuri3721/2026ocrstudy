@@ -4,6 +4,8 @@ import { toast } from 'vue-sonner'
 import { CheckCircle2, Clock3, Send, Sparkles, Target, Trophy, XCircle } from 'lucide-vue-next'
 import { api } from '@/api/client'
 import MathText from '@/components/MathText.vue'
+import { canAutomaticallyGrade, buildManualPracticeNote } from '@/utils/manualPractice'
+import { createScopedRequest } from '@/utils/scopedRequest'
 import type { AdaptiveQuizResponse, VariantPracticeResponse } from '@/types/domain'
 
 const props = defineProps<{
@@ -23,98 +25,76 @@ const currentIdx = ref(0)
 const answers = ref<Record<number, string>>({})
 const grades = ref<Record<number, VariantPracticeResponse>>({})
 const showRef = ref<Record<number, boolean>>({})
+const manualSubmissions = ref<Record<number, string>>({})
 
 const currentItem = computed(() => quiz.value?.items[currentIdx.value] || null)
 const gradedCount = computed(() => Object.keys(grades.value).length)
+const answeredCount = computed(() => gradedCount.value + Object.keys(manualSubmissions.value).length)
+const automaticGrading = computed(() => Boolean(currentItem.value && canAutomaticallyGrade(currentItem.value)))
+const quizRequest = createScopedRequest(() => `${props.modelValue}:${props.subject}`)
 const avgScore = computed(() => {
   const list = Object.values(grades.value)
   if (!list.length) return 0
   return Math.round(list.reduce((s, g) => s + (g.score ?? (g.result === 'correct' ? 95 : 35)), 0) / list.length)
 })
 
-async function generate() {
-  loading.value = true
-  currentIdx.value = 0
-  answers.value = {}
-  grades.value = {}
-  showRef.value = {}
-  try {
-    quiz.value = await api.generateAdaptiveQuiz(props.subject, 5)
-  } catch (err) {
-    toast.error(err instanceof Error ? err.message : '生成靶向微测验失败')
-  } finally {
-    loading.value = false
-  }
+function generate() {
+  return quizRequest.run(async (_scope, isCurrent) => {
+    loading.value = true
+    quiz.value = null
+    currentIdx.value = 0
+    answers.value = {}
+    grades.value = {}
+    showRef.value = {}
+    manualSubmissions.value = {}
+    try {
+      const next = await api.generateAdaptiveQuiz(props.subject, 5)
+      if (isCurrent()) quiz.value = next
+    } catch (err) {
+      if (isCurrent()) toast.error(err instanceof Error ? err.message : '生成靶向微测验失败')
+    } finally {
+      if (isCurrent()) loading.value = false
+    }
+  })
 }
 
 async function submitCurrentAnswer() {
   const item = currentItem.value
-  if (!item) return
-  const text = (answers.value[currentIdx.value] || '').trim()
+  if (!item || grading.value) return
+  const index = currentIdx.value
+  const currentQuiz = quiz.value
+  const text = (answers.value[index] || '').trim()
   if (!text) {
-    toast.warning('请先输入你的解题步骤或核心答案，再提交 AI 批改')
+    toast.warning('请先输入你的解题步骤或核心答案')
     return
   }
   grading.value = true
   try {
-    let res: VariantPracticeResponse
-    if (item.itemType === 'variant' && item.variantId) {
-      res = await api.practiceVariant(item.variantId, { userAnswer: text })
+    if (canAutomaticallyGrade(item) && item.variantId) {
+      const res = await api.practiceVariant(item.variantId, { userAnswer: text })
+      if (quiz.value !== currentQuiz) return
+      grades.value = { ...grades.value, [index]: res }
+      toast.success(res.message)
     } else {
-      // 原卷错题回练：基于关键概念与数值匹配评估，并在未达标时自动压入 FSRS 复习队列
-      const ans = text.toLowerCase()
-      const refText = `${item.referenceAnswer || ''} ${item.explanation || ''} ${item.kpName || ''}`.toLowerCase()
-      const tokens = Array.from(new Set(refText.match(/[a-z0-9\u4e00-\u9fa5]{2,}/g) || [])).slice(0, 12)
-      const hits = tokens.filter((tk) => ans.includes(tk)).length
-      const ratio = tokens.length ? Math.min(1, hits / Math.max(2, Math.min(4, tokens.length))) : 0.6
-      const score = Math.round(Math.max(20, Math.min(96, ans.length < 4 ? 28 : 40 + ratio * 56)))
-      const verdict: 'correct' | 'partial' | 'wrong' = score >= 80 ? 'correct' : score >= 50 ? 'partial' : 'wrong'
-      let autoEnqueued = false
-      if (verdict !== 'correct' && item.questionId) {
-        try {
-          const enq = await api.enqueueReviewByQuestionId(item.questionId)
-          autoEnqueued = enq.added
-        } catch {
-          autoEnqueued = false
-        }
-      }
-      res = {
-        variantId: item.questionId,
-        kpCode: item.kpCode,
-        result: verdict,
-        score,
-        verdict,
-        isCorrect: verdict === 'correct',
-        errorStep: verdict === 'correct' ? '' : '原卷薄弱环节仍需补齐关键推导步骤与边界验证',
-        feedback:
-          verdict === 'correct'
-            ? `原卷错题复做达标（${score}/100），核心概念命中完整。`
-            : `原卷错题复做得分 ${score}/100，请对照解析核对「${item.kpName}」关键前提与结论。`,
-        improvementTip: '建议复做完再点「加入/保持 FSRS 复习」巩固记忆曲线。',
-        autoEnqueuedReview: autoEnqueued,
-        masteryBefore: null,
-        masteryAfter: Number((score / 100).toFixed(3)),
-        message:
-          verdict === 'correct'
-            ? `原卷错题复做 ${score} 分（达标）`
-            : `原卷错题复做 ${score} 分，已${autoEnqueued ? '自动加入' : '保持在'} FSRS 复习队列`
-      }
+      await api.saveNote(buildManualPracticeNote(item, text))
+      if (quiz.value !== currentQuiz) return
+      manualSubmissions.value = { ...manualSubmissions.value, [index]: text }
+      toast.success('作答已存入知识库，待人工复核')
     }
-    grades.value = { ...grades.value, [currentIdx.value]: res }
-    showRef.value = { ...showRef.value, [currentIdx.value]: true }
-    toast.success(res.message)
+    showRef.value = { ...showRef.value, [index]: true }
     emit('completed')
   } catch (err) {
-    toast.error(err instanceof Error ? err.message : 'AI 批改提交失败')
+    toast.error(err instanceof Error ? err.message : '提交失败，作答仍保留在输入框中')
   } finally {
     grading.value = false
   }
 }
 
 watch(
-  () => props.modelValue,
-  (open) => {
-    if (open) generate()
+  [() => props.modelValue, () => props.subject],
+  ([open]) => {
+    if (open) void generate()
+    else quizRequest.invalidate()
   }
 )
 </script>
@@ -134,7 +114,7 @@ watch(
           </div>
           <h2 class="quiz-title">个性化自适应微测验</h2>
           <p class="quiz-sub">
-            按先修图杠杆指数自动组卷 · 输入真实解题过程触发 AI 逐行批改 · 实时回写掌握度曲线并将错题自动入 FSRS。
+            变式题支持 AI 批改与掌握度回写；原卷题保留作答并交由人工复核。
           </p>
         </div>
         <button type="button" class="close-btn" @click="emit('update:modelValue', false)">关闭</button>
@@ -144,8 +124,8 @@ watch(
         <div class="quiz-meta-bar num-tabular">
           <span>AI 靶向微测</span>
           <span><Clock3 :size="12" />预计 {{ quiz.estimatedMinutes }} 分钟</span>
-          <span>进度 {{ gradedCount }} / {{ quiz.totalCount }} 题</span>
-          <span v-if="gradedCount > 0" class="avg-score"><Trophy :size="12" />均分 {{ avgScore }}</span>
+          <span>已提交 {{ answeredCount }} / {{ quiz.totalCount }} 题</span>
+          <span v-if="gradedCount > 0" class="avg-score"><Trophy :size="12" />变式均分 {{ avgScore }}</span>
         </div>
 
         <div class="quiz-nav">
@@ -161,6 +141,7 @@ watch(
               wrong: grades[idx]?.verdict === 'wrong'
             }"
             @click="currentIdx = idx"
+            :disabled="grading"
           >
             第 {{ idx + 1 }} 题
           </button>
@@ -178,6 +159,9 @@ watch(
           </div>
 
           <div class="answer-area">
+            <p v-if="!automaticGrading" class="quiz-sub">
+              本题缺少可验证的标准答案，请对照教师答案或课程资料人工复核。保存作答不会自动评分或更改掌握度。
+            </p>
             <label class="answer-label">写出你的核心解题思路 / 关键步骤 / 结论：</label>
             <textarea
               v-model="answers[currentIdx]"
@@ -193,10 +177,14 @@ watch(
               >
                 {{ showRef[currentIdx] ? '隐藏参考答案' : '查看参考解析' }}
               </button>
-              <el-button type="primary" size="small" :loading="grading" @click="submitCurrentAnswer">
-                <Send :size="13" style="margin-right: 5px" />提交 AI 批改并回写掌握度
+              <el-button type="primary" size="small" :loading="grading" :disabled="grading" @click="submitCurrentAnswer">
+                <Send :size="13" style="margin-right: 5px" />{{ automaticGrading ? '提交 AI 批改并回写掌握度' : '保存作答，待人工复核' }}
               </el-button>
             </div>
+          </div>
+
+          <div v-if="manualSubmissions[currentIdx]" class="ref-box" role="status">
+            作答已存入知识库，待人工复核。未自动评分，也未更新掌握度。
           </div>
 
           <!-- AI 批改反馈卡 -->
@@ -230,8 +218,9 @@ watch(
           </div>
 
           <div v-if="showRef[currentIdx]" class="ref-box">
-            <div><strong>参考答案：</strong><MathText :content="currentItem.referenceAnswer" /></div>
-            <div style="margin-top: 6px"><strong>权威解析：</strong><MathText :content="currentItem.explanation" /></div>
+            <div v-if="automaticGrading && currentItem.referenceAnswer"><strong>参考答案：</strong><MathText :content="currentItem.referenceAnswer" /></div>
+            <div v-else>本题未提供标准答案，请人工复核。</div>
+            <div style="margin-top: 6px"><strong>解析说明：</strong><MathText :content="currentItem.explanation" /></div>
           </div>
         </div>
       </template>

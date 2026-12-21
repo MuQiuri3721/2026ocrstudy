@@ -1,6 +1,6 @@
 % 2026-12-22 修复草稿的实际验证状态。不可与12/21全量历史基线混算。
-\newcommand{\CurrentRegression}{12月22日修复草稿验证：前端60项与构建通过；后端160通过、1失败、1跳过，打包未成功；AI定向25项通过、未跑全量；浏览器仅复测校对草稿保留。修复尚未最终验收，不宣称已部署；详情见 \path{docs/PROJECT_FIX_VERIFICATION_20261222.md}。}
-\newcommand{\CurrentRegressionShort}{前端60通过；后端160通过、1失败、1跳过；AI定向25通过。修复未最终验收}
+\newcommand{\CurrentRegression}{12月22日修复草稿验证：前端60项与构建通过；后端162项中161通过、1项短信探针跳过，覆盖率门禁通过，打包成功；AI定向25项通过、未跑全量；浏览器仅复测校对草稿保留。修复尚未最终验收，不宣称已部署；详情见 \path{docs/PROJECT_FIX_VERIFICATION_20261222.md}。}
+\newcommand{\CurrentRegressionShort}{前端60通过；后端161通过、1跳过；AI定向25通过。修复未最终验收}
 \newcommand{\CurrentFrontendResult}{前端本轮15文件60项通过，类型检查和生产构建通过；浏览器仅复测校对草稿在原图收起、展开后保持，未重跑整站流程。}
 \newcommand{\CurrentAiResult}{AI本轮仅执行定向25项，均通过，其中包括新增9个参数化场景；未重新执行完整套件。12月21日250项通过、86.86\%覆盖率是旧基线，不代表当前完整套件已经通过。}
-\newcommand{\CurrentBackendResult}{后端本轮162项中160通过、1失败、1项短信探针跳过，\texttt{mvn package} 未成功。失败为 \texttt{ConcurrentRegistrationTest} 的注册409响应；新增账号冲突测试的共享H2残留数据影响需要隔离后复测，当前不宣称已解决。}
+\newcommand{\CurrentBackendResult}{后端本轮162项中161通过、1项短信探针跳过，0失败；\texttt{mvn package} 在干净工作目录构建成功，覆盖率门禁通过。共享H2夹具清理已补充，并发注册回归通过。}

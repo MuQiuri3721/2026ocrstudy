@@ -1,13 +1,15 @@
 # 知阅启思 · 交付说明与后续事项
 
-> 更新于 2026-12-17。本文是「当前真实状态」的单一入口：怎么起、现在能做什么、指标多少、还剩什么。
+> 更新于 2026-12-21。本文是「当前真实状态」的单一入口：怎么起、现在能做什么、指标多少、还剩什么。
 > 历史过程见 `docs/HANDOFF_AI_WORKLOG.md`；给下一个 AI 的提示词见 `docs/HANDOFF_PROMPT.md`。
 
 ## 1. 当前状态
 
-- 仓库：`https://github.com/MuQiuri3721/2026ocrstudy`（`main`），本文对应提交见 `git log -1`。
+- 仓库：`https://github.com/MuQiuri3721/2026ocrstudy`（`main`），本文对应提交 `7e2bf86`（合并远程三批功能：多端 PWA 外壳、看板/画像/复习/历史/归因台重做、笔记图谱与 P1/P2 验收修复）。
 - 三端均可运行：后端 8080（demo profile，H2 文件库）、AI 服务 8000（`INLINE_EXEC_MODE=true`）、前端 5173。
-- 自检基线（2026-12-17 复测）：后端 148 通过（1 跳过）、AI 230 通过（覆盖率 86.49%）、前端 32 通过 + `npm run build` 通过、接口冒烟 15 项全通。
+- 自检基线（2026-12-21 复测）：后端 149 通过（1 跳过）、AI 231 通过（覆盖率 85.84%）、前端 36 通过 + `npm run build`（含 vue-tsc，PWA 产物）通过。
+- **真实账号全流程验收已通过**（非注入会话，浏览器真实输入账号密码 + 逐页操作）：登录 → 看板 → 历史 → 归因台 → 报告 → 知识库 → 复习 → 画像 → 上传解析 → AI 对话 → 导出 → 退出，明细见 §3.11。
+- 数据底座：H2 文件库 `backend/data/demo/h2/zhiyue.mv.db`（`public` 22 张表：3 用户 / 18 任务 / 51 题 / 4592 知识点 / 6559 先修边），账号 `sa`、密码为空；生产 MySQL 配置见 §2 的数据库说明。
 
 ## 2. 本机启动
 
@@ -21,6 +23,7 @@ java -jar target\zhiyue-backend-0.1.0.jar --spring.profiles.active=demo --server
 $env:INLINE_EXEC_MODE='true'
 $env:DATA_DIR='<repo>\zhiyue-qisi\backend\data\demo'
 $env:INTERNAL_SIGN_SECRET='<与根 .env 一致>'
+$env:JAVA_CALLBACK_URL='http://127.0.0.1:8080/internal/callback'
 $env:PYTHONIOENCODING='utf-8'
 & '.\.venv\Scripts\python.exe' -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 
@@ -30,6 +33,9 @@ npm run dev -- --port 5173
 
 - 演示账号：`muqiuri / 12345678`（学情数据最全）、`demo / demo1234`（种子 4 任务）、`qa_high_01 / demo1234`（空态）。
 - 数据库：`backend/data/demo/h2/zhiyue`（文件型 H2，删除该目录即重置；种子在 `deploy/seed_*.sql`）。
+  - **H2 账号 `sa`、密码为空**；`public` schema 22 张表（16 张业务表 + `analysis_result` / `doc_page` / `file_record` / `task_dead_letter` 等）。
+  - **生产 MySQL**：库 `zhiyue_qisi`，账号密码通过 `.env` 的 `MYSQL_USER` / `MYSQL_PASSWORD` / `MYSQL_ROOT_PASSWORD` 注入（`docker-compose*.yml` 里带的是仅限本机演示的弱默认值，**生产必须覆盖**）。本机 3306 上的 MySQL 8.4 未接入项目，22 表 DDL 尚未在本机实跑。
+- **本地非 Docker 运行必须设置 `JAVA_CALLBACK_URL=http://127.0.0.1:8080/internal/callback`**：根 `.env` 里是 `http://backend:8080/...`（Docker 服务名），本机 DNS 解析不了，AI 回调失败会让任务卡在 `GENERATING 80%`（10 分钟后由 TaskGuard 置 FAILED 并自动重试）。
 - 密钥：根 `zhiyue-qisi/.env`（JWT、内部签名、短信）与 `ai-service/.env`（OCR/VLM/LLM）。**不入库**。
 
 ## 3. 最近一轮改动（按提交）
@@ -44,6 +50,9 @@ npm run dev -- --port 5173
 | `383269c` | 默认解析档位改为 precise（未传 parseMode 时精档；显式 fast 仍可降档） |
 | `ea38d5c` | 红笔检测加饱和度/亮度门槛（肤色/红章/暗桌面不再误判）；启动预热 OCR，实拍单页 138.6s → 22.3s |
 | `73d851a` | 上传页默认精档，双档文案对齐实际能力，新增「手写笔记请用知识库导入」提示 |
+| `06a1570` | 修复看板加载收缩、滚动死区、触屏滑动失效（`scrollbar-gutter: stable`、三处 `touch-action: pan-y`、ResizeObserver 循环归零 68→0） |
+| `08fc5f4` | 修复滚动链断裂导致的偶发滚不动（内部滚动容器到边界后剩余滚动转给主画布；弹层按可见性判断；滚轮兜底提升到 document） |
+| `7e2bf86` | 合并远程三批功能（多端 PWA 外壳、页面重做、笔记图谱与 P1/P2 验收修复）；重装依赖、重建 dist、重打后端 jar 并复测 |
 
 ## 3.1 2026-12-17 全量实跑复核与修复
 
@@ -410,6 +419,33 @@ function resetCanvasScroll() {
 
 回归：`vitest 32/32`、`vue-tsc + vite build` 通过、最终验收 13/13、三端健康。截图见 `.screenshots/multi-end-20261217/{error-task,error-history,error-dashboard,cmd-palette-keyboard}.png`。
 
+## 3.11 2026-12-21 真实账号全流程验收（muqiuri，真实登录）
+
+方法：Playwright 驱动本机 Chrome（1440×900），**清空 localStorage 后在登录页真实输入 `muqiuri / 12345678` 并点击登录**，不走 demo mock、不注入 token；全程对真实后端（demo profile + H2）操作并断言。
+
+| 步骤 | 结果 |
+|---|---|
+| 登录页错误账号 | 表单下方提示「用户名或密码错误」，停留 `/login` |
+| 真实登录 | 跳 `/dashboard`，写入真实 JWT（`demo=false`，userId=2） |
+| 学情看板 | 真实数据无错误态；章节分布 / 跨次演进 / 成长与对比 三个 tab 全通 |
+| 历史台账 | 10 条真实任务（验收开始时）；筛选可用；点「详情」进入 `/task/1012` |
+| 归因台 | 4 个 tab 可切；「加入 FSRS 复习」真实写库并提示当前待复习数 |
+| 打印级报告 | 3 个分页、约 3700 字正常渲染 |
+| 双链知识库 | 三个 tab 全通；真实文件树 91 个节点、打开文件正文 1484 字 |
+| FSRS 复习 | 真实待复习队列；空格翻面（`reveal-zone` 消失、评分键出现） |
+| 个人画像 | 5 个 tab 全通（含 7 日轨道、活跃度、能力矩阵、高杠杆靶点、错因 DNA） |
+| 上传解析 | 合成 3 题试卷 PNG → 任务 `1018`：**127 秒 SUCCEEDED，3 题 / 1 页 / 0 错题**，无失败请求 |
+| AI 学科对话 | 发送「请用一句话解释函数的单调性」，4–8 秒返回正文（首次含引用卡片），无错误 |
+| 导出 | 练习卷 PDF 70 KB（497 ms）、Anki 20.6 KB（2.2 s）、Obsidian 预览/图谱热态 0.15–0.20 s |
+| 退出登录 | token 清空、回 `/login`；可再次登录 |
+
+### 3.11.1 过程中发现并修复的环境问题
+
+- **症状**：任务创建后长期停在 `GENERATING 80%`。
+- **根因**：根 `.env` 的 `JAVA_CALLBACK_URL=http://backend:8080/internal/callback` 是 Docker 服务名，本机直接跑 AI 服务时 `getaddrinfo failed`，完成回调发不出去。
+- **修复**：启动 AI 服务时显式覆盖 `JAVA_CALLBACK_URL=http://127.0.0.1:8080/internal/callback`（已写入 §2 启动命令）。修复后新任务 1018 全链路 127 秒完成。
+- **兜底验证**：卡住的任务 `1017` 在 10 分钟后被 `TaskGuard` 置为 FAILED（「任务超时，可重新发起」），2 分钟后自动重试成功（PARTIAL，1 题），说明超时看护与自动重试链路有效。
+
 ## 4. 识别能力与指标（2026-12-16 实测）
 
 | 场景 | 档位 | 题号 F1 | 红笔 | 字符召回 | 作答召回 | 延迟 |
@@ -455,9 +491,10 @@ $env:LLM_DISABLED='1'; $env:MINERU_ENABLED='0'
 - **VLM 预算**：精档逐题外呼，`precise_vlm_max_questions` 默认 30 题/卷，防止整卷费用失控。
 - **LLM 超时**：单题分析 30s 超时 × 最多 2 次尝试；真实大卷（2 题、1300 字手写）单卷可能 4 分钟以上，属预期而非卡死。
 - **Vite**：只绑 `::1`，用 `http://localhost:5173`，不要用 `127.0.0.1`。
+- **AI 回调地址**：根 `.env` 的 `JAVA_CALLBACK_URL` 是 Docker 网络名 `backend`；本机直接跑 AI 服务必须覆盖为 `http://127.0.0.1:8080/internal/callback`，否则日志出现 `callback attempt ... getaddrinfo failed`，任务卡在 `GENERATING 80%`。
 - **内部签名**：Java ↔ Python 必须 `X-Timestamp` + `X-Sign = HMAC-SHA256(timestamp + "\n" + body)`，两侧密钥同源根 `.env`。
 
 ## 8. 演示数据说明
 
-- 当前库内 10 条任务：`1001–1005` 种子（多学科）、`1006` P01 真卷、`1007` P02 双栏、`1009` P03 透视倾斜、`1011` 手写作答卷（精档）、`1012` 实拍解答题卷（PARTIAL，1 题归因证据不足）。
+- 当前库内 18 条有效任务（`muqiuri` 名下 13 条）：`1001–1005` 种子（多学科）、`1006` P01 真卷、`1007` P02 双栏、`1009` P03 透视倾斜、`1011` 手写作答卷（精档）、`1012` 实拍解答题卷（PARTIAL，1 题归因证据不足）；另有真实流程验收产生的 `1017`（合成卷，回调故障后由 TaskGuard 置失败并自动重试 → PARTIAL，1 题）与 `1018`（合成 3 题卷，SUCCEEDED，127 秒）。
 - 重置演示环境：停后端 → 删除 `backend/data/demo/h2/` → 重启，种子自动重建（上传文件仍在 `backend/data/demo/uploads`，可一并清空）。

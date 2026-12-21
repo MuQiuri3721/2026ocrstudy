@@ -115,6 +115,9 @@ $env:DATA_DIR='..\backend\data\demo'
 # 并按需填入 VLM_API_KEY / LLM_API_KEY（推荐阿里云百炼 1 个 Key 同时跑 qwen-vl-ocr + qwen-plus）
 $env:INLINE_EXEC_MODE='true'
 $env:OCR_PROVIDER='auto'
+# 本机直接跑（非 Docker）必须覆盖回调地址：根 .env 里是 Docker 服务名 backend，
+# 本机 DNS 解析不了，AI 完成回调发不出去，任务会卡在 GENERATING 80%
+$env:JAVA_CALLBACK_URL='http://127.0.0.1:8080/internal/callback'
 # PaddleOCR 可选参数：PADDLEOCR_LANG=ch、PADDLEOCR_DEVICE=cpu、PADDLEOCR_VERSION=PP-OCRv5
 # 默认自动发现仓库内置的 bge-small-zh-v1.5 ONNX（512 维，CLS pooling）
 # 也可用环境变量覆盖模型路径；文件缺失或加载失败时降级为 2048 维确定性哈希向量

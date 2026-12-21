@@ -5,12 +5,12 @@
 
 ## 1. 当前状态
 
-- 仓库：`https://github.com/MuQiuri3721/2026ocrstudy`（`main`），本文对应提交 `7e2bf86`（合并远程三批功能：多端 PWA 外壳、看板/画像/复习/历史/归因台重做、笔记图谱与 P1/P2 验收修复）。
+- 仓库：`https://github.com/MuQiuri3721/2026ocrstudy`（`main`，最新提交见 `git log -1`）。本文覆盖到 2026-12-21 的公网部署（`https://zhiyue.dreamlast.cn`）与阿里云短信接入。
 - 三端均可运行：后端 8080（**默认 profile → MySQL `zhiyue_qisi`**，2026-12-21 由 H2 迁移）、AI 服务 8000（`INLINE_EXEC_MODE=true`，`JAVA_CALLBACK_URL` 指向本机 8080）、前端 5173。
 - 自检基线（2026-12-21 复测）：后端 149 通过（1 跳过）、AI 231 通过（覆盖率 85.84%）、前端 36 通过 + `npm run build`（含 vue-tsc，PWA 产物）通过。
 - **真实账号全流程验收已通过**（非注入会话，浏览器真实输入账号密码 + 逐页操作）：登录 → 看板 → 历史 → 归因台 → 报告 → 知识库 → 复习 → 画像 → 上传解析 → AI 对话 → 导出 → 退出，明细见 §3.11。
 - 数据底座：**MySQL 8.4 `zhiyue_qisi`**（22 表；`muqiuri` 迁移后 id=11，13 条有效任务 / 41 题 / 9 条待复习 / 4592 知识点），迁移与验证明细见 §3.12。原 H2 演示库 `backend/data/demo/h2` 保留为备份，加 `--spring.profiles.active=demo` 可切回。
-- **公网已部署并跑通**（2026-12-21）：<http://124.223.107.214/> ，后端 8080 / AI 8001（Redis+Celery 队列模式）/ MariaDB 10.11 / Nginx 80 反代，真实上传解析、看板、登录、页面图与邮件验证码均已在服务器上实测通过，详见 §2.1 与 §3.13。
+- **公网已部署并跑通**（2026-12-21）：<https://zhiyue.dreamlast.cn/>（Let's Encrypt 证书，HTTP 301 跳 HTTPS），后端 8080 / AI 8001（Redis+Celery 队列模式）/ MariaDB 10.11 / Nginx 443 反代，真实上传解析、看板、登录、页面图、邮件验证码均已在服务器上实测通过，详见 §2.1 与 §3.13。
 
 ## 2. 本机启动
 
@@ -41,11 +41,12 @@ npm run dev -- --port 5173
 - **本地非 Docker 运行必须设置 `JAVA_CALLBACK_URL=http://127.0.0.1:8080/internal/callback`**：根 `.env` 里是 `http://backend:8080/...`（Docker 服务名），本机 DNS 解析不了，AI 回调失败会让任务卡在 `GENERATING 80%`（10 分钟后由 TaskGuard 置 FAILED 并自动重试）。
 - 密钥：根 `zhiyue-qisi/.env`（JWT、内部签名、短信、MySQL）与 `ai-service/.env`（OCR/VLM/LLM）。**不入库**。
 
-### 2.1 服务器部署（124.223.107.214，公网访问）
+### 2.1 服务器部署（https://zhiyue.dreamlast.cn，公网访问）
 
-- 入口：<http://124.223.107.214/>（Nginx 80，`server_name 124.223.107.214` 精确匹配，`dreamlast.cn` 仍走原有 learnlab 站点，互不影响）。
+- 入口：**<https://zhiyue.dreamlast.cn>**（Nginx 443 + Let's Encrypt，HTTP 80 一律 301 跳 HTTPS，仅保留 `/.well-known/acme-challenge/` 供续期）。
+- **不占用 learnlab 的任何入口**：`dreamlast.cn` / `www.dreamlast.cn`（80/443）与 `http://<IP>` 直连（default_server）全部仍指向 `/opt/learnlab/frontend/dist`；本项目的 server 块只匹配 `zhiyue.dreamlast.cn` 这一个域名。
 - 目录：`/opt/zhiyue/{backend/app.jar, frontend/dist, data/{uploads,knowledge}, ai-service, logs, .venv}`；配置 `/opt/zhiyue/.env`（后端）与 `/opt/zhiyue/ai-service/.env`（AI）。
-- 端口：后端 8080、AI 8001（仅监听 127.0.0.1）、MariaDB 3306、Redis 6379（带 `requirepass`）。
+- 端口：后端 8080、AI 8001（仅监听 127.0.0.1）、MariaDB 3306、Redis 6379（带 `requirepass`，仅监听 127.0.0.1）；公网只放通 80/443/22，**8080 / 8001 / 8090 从外网不可达**（8090 仅作服务器内网调试入口）。
 - 三个 systemd 单元（已 `enable`，开机自启）：
   ```bash
   systemctl status zhiyue-backend zhiyue-ai zhiyue-ai-worker
@@ -54,8 +55,9 @@ npm run dev -- --port 5173
   tail -f /opt/zhiyue/logs/{backend,ai,worker}.log
   ```
 - 库/账号：MariaDB 10.11，库 `zhiyue_qisi`（utf8mb4），应用账号 `zhiyue@127.0.0.1`；dump 由本机 MySQL 8.4 导出，导入前已把 `utf8mb4_0900_ai_ci` 替换成 `utf8mb4_general_ci`（MariaDB 不认前者）。
-- 静态站点：`/etc/nginx/conf.d/zhiyue.conf`（`/api/` 反代 8080、`/internal/` 对外 404、SPA history 回退、`sw.js` 不缓存）。
-- 注意：服务器安全组只放通 80/443/22，`8090` 端口本机可通但公网不通，演示统一用 80。
+- 静态站点：`/etc/nginx/conf.d/zhiyue.conf`（三个 server：80 跳转、443 主站、8090 调试）+ `/etc/nginx/snippets/zhiyue-site.conf`（`/api/` 反代 8080、`/internal/` 对外 404、SPA history 回退、`sw.js` 不缓存、`manifest.webmanifest` 指定 `application/manifest+json`）。
+- 证书：`certbot certonly --webroot -w /opt/zhiyue/frontend/dist -d zhiyue.dreamlast.cn --key-type ecdsa`，证书在 `/etc/letsencrypt/live/zhiyue.dreamlast.cn/`，由 certbot 定时任务自动续期（与 learnlab 的 `dreamlast.cn` 各自独立）。
+- 短信：`SMS_PROVIDER=aliyun` + `ALIYUN_SMS_API=dypns`（SendSmsVerifyCode），AK/SK 只写 `.env`，不入库。
 
 
 ## 3. 最近一轮改动（按提交）
@@ -490,11 +492,12 @@ function resetCanvasScroll() {
 2. **产物上传**（服务器无 maven、GitHub 不可达，故全部用本机构建产物）：后端 jar、`frontend/dist`、`mysqldump` 全量、`data/knowledge`（212 MB，含 13 学科分片）、`ai-service` 源码 + `models/bge-small-zh-v1.5`（92 MB ONNX 嵌入模型）、`uploads`（25 MB 历史原卷）。
 3. **AI 依赖**：`python3.11 -m venv` + 清华源 `pip install -r requirements.txt`；额外补 `tokenizers==0.22.2`（与本地一致；新版 1.0.0 未验证）与 `mesa-libGL/glib2/libgomp`（OpenCV/ONNX 运行时）。
 4. **踩到的三个坑**：
-   - `mysql_0900_ai_ci`：MySQL 8 的 collation MariaDB 不认 → dump 导入前统一替换为 `utf8mb4_general_ci`。
+   - `utf8mb4_0900_ai_ci`：MySQL 8 的 collation MariaDB 不认 → dump 导入前统一替换为 `utf8mb4_general_ci`。
    - **向量维度不一致**：只传源码不传模型时，`get_embedder()` 降级成 `HashingEmbedder(2048)`，与 512 维索引对不上，任务 3 次重试后 FAILED。补上 ONNX 模型后正常。
    - 知识库放在**仓库根** `data/knowledge`（不是 `backend/data/demo`），必须落到 `/opt/zhiyue/data/knowledge`，否则 `registry.json` 缺失会退化到不存在的 `chunks.json`，pipeline 直接抛 `FileNotFoundError`。
-5. **验证**（全部在公网 `http://124.223.107.214` 上做，非内网）：`/api/health` 200；`demo/demo1234` 登录 200；浏览器真实登录 → 看板 42.0% 学情、18 题待复习、11 个接口全 200、控制台 0 错误；任务列表/复习/学科/页面原卷图均 200；**新上传 1 页数学卷 → Celery 队列 → OCR 出 3 题（38s，PARTIAL 属正常待复核）**；`/api/auth/code/email` 返回 `code 0`（QQ SMTP 已连通）。
-6. **运维**：三个 systemd 单元 `zhiyue-backend / zhiyue-ai / zhiyue-ai-worker` 均 `enable`；日志在 `/opt/zhiyue/logs/`；内存占用 ~2.1 GB / 3.6 GB，43 GB 磁盘可用。
+5. **验证**（全部在公网 `https://zhiyue.dreamlast.cn` 上做，非内网）：`/api/health` 200；`demo/demo1234` 与 `muqiuri/12345678`（userId=11）登录 200；浏览器真实登录 → 看板 42.0% 学情、18 题待复习、11 个接口全 200、控制台 0 错误；任务列表/复习/学科/页面原卷图均 200；**新上传 1 页数学卷 → Celery 队列 → OCR 出 3 题（38s，PARTIAL 属正常待复核）**；`/api/auth/code/email` 返回 `code 0`（QQ SMTP 已连通）。
+6. **域名与 HTTPS（追加）**：先在 80 上用 `server_name 124.223.107.214` 上线，后发现这会抢走 learnlab 的 IP 直连默认站，遂改为子域名方案 —— 用户加 `zhiyue.dreamlast.cn` 的 A 记录 → `certbot --webroot` 签发 ECDSA 证书（有效期至 2027-03-21，自动续期）→ 443 主站 + 80 强制跳转，IP 直连完整归还 learnlab。回归：`https://dreamlast.cn` 200、`http://<IP>` 仍显示 LearnLab。
+7. **运维**：三个 systemd 单元 `zhiyue-backend / zhiyue-ai / zhiyue-ai-worker` 均 `enable`；日志在 `/opt/zhiyue/logs/`；内存占用 ~2.1 GB / 3.6 GB，43 GB 磁盘可用。
 
 ## 4. 识别能力与指标（2026-12-16 实测）
 
@@ -522,12 +525,19 @@ $env:LLM_DISABLED='1'; $env:MINERU_ENABLED='0'
 & '.\.venv\Scripts\python.exe' '..\tools\benchmark_vision.py' --mode precise --manifest '..\data\samples\papers\answered\manifest.json'
 ```
 
+线上自检（公网，2026-12-21 部署后可用）：
+
+```bash
+curl -s https://zhiyue.dreamlast.cn/api/health
+ssh root@124.223.107.214 "systemctl is-active zhiyue-backend zhiyue-ai zhiyue-ai-worker; tail -5 /opt/zhiyue/logs/backend.log"
+```
+
 ## 6. 后续事项（交接清单，按业务价值排序）
 
 1. **长解答仍会漏**：一题一次裁切 + 单次 JSON，4~5 行的多行解答会返回空（评测里 Q4 即此例）。方案：把作答区再切一块单独读，或让模型分段输出后拼接。
 2. **bbox 偏松**：平均 IoU fast 0.06–0.23、precise 0.28–0.52，不影响题号匹配但前端高亮框偏大。方案：按文字行聚合收紧、或对精档返回的题干做行级回填。
 3. **Redis + Celery 队列模式已实跑**（2026-12-21）：本机与公网服务器各跑通一轮端到端（`INLINE_EXEC_MODE=false`，`received → succeeded`；worker 停掉时任务积压 QUEUED，恢复后 42 s 内完成）。仍建议上线前把 `app/workers/tasks.py` 的失败分支补到 60% 覆盖率以上。
-4. **短信未真发**：`SmsProbeTest` 长期 skip，阿里云短信只验证了签名与请求构造。赛前需用真实手机号跑一次。
+4. **短信已接阿里云 dypns，但还差一枚真实手机号验收**：`SMS_PROVIDER=aliyun` + `ALIYUN_SMS_API=dypns`（`SendSmsVerifyCode`，签名「恒创联众」、模板 `100001`），本机与服务器 `.env` 均已配好；用非法号码 `10000000000` 做链路探测返回 `{"Code":"UNKNOWN","Success":false}`（未报 AK 无效或签名错误，但号码非法时也是这个表现），**不足以判定可用**。验收路径：登录页「获取验证码」→ 图形码 → 收码 → 登录。`SmsProbeTest` 仍 skip。
 5. **笔记 / 试卷尚未自动分流**：目前靠上传页提示 + 知识库「导入笔记」入口；若要自动判断，需要页面类型分类器（新功能）。
 6. **多实例缓存**：多卷对比缓存是 JVM 内 Map，多实例部署需换 Redis。
 7. **匿名评审自检**：提交材料不得出现学校、姓名、指导教师；对外文档、代码注释、示例数据都要过一遍。

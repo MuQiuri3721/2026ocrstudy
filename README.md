@@ -89,6 +89,8 @@ npm run dev
 
 访问 `http://localhost:5173`，支持**离线演示模式**与**实时后端 API（`/api`）**一键切换；实时演示账号：`demo` / `demo1234`。
 
+> 已部署的公网演示环境：**<https://zhiyue.dreamlast.cn>**（HTTPS + PWA 可安装，`muqiuri / 12345678`、`demo / demo1234` 均可登录）。服务器部署与运维细节见 [docs/DELIVERY_HANDOFF.md](docs/DELIVERY_HANDOFF.md) §2.1。
+
 ### 2. AI 服务本地启动（支持离线 PaddleOCR / RapidOCR 真识卷 + 一键接真实 VLM/LLM）
 
 ```powershell

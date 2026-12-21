@@ -3,6 +3,7 @@ package com.zhiyue.service;
 import com.zhiyue.common.BizException;
 import com.zhiyue.dto.LoginRequest;
 import com.zhiyue.dto.RegisterRequest;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,6 +29,12 @@ class AccountIdentifierCollisionTest {
                 passwords.encode("alice-password"));
         jdbc.update("INSERT INTO sys_user(username,password,phone,status) VALUES ('13800138000',?,'13900139000',1)",
                 passwords.encode("bob-password"));
+    }
+
+    @AfterEach
+    void cleanup() {
+        // Shared in-memory H2: do not leak these fixtures into registration tests.
+        jdbc.update("DELETE FROM sys_user WHERE username IN ('alice', '13800138000')");
     }
 
     @Test

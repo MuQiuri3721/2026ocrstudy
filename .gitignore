@@ -50,10 +50,10 @@ frontend/vite.err
 data/.cache/
 
 # LaTeX 编译中间文件
-docs/plan/*.aux
-docs/plan/*.log
-docs/plan/*.out
-docs/plan/*.toc
+docs/**/*.aux
+docs/**/*.log
+docs/**/*.out
+docs/**/*.toc
 
 # 本地运行缓存
 .cache/

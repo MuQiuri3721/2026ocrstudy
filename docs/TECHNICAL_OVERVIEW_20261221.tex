@@ -1,0 +1,52 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=22mm]{geometry}
+\usepackage{booktabs,tabularx,graphicx,hyperref,tikz,amsmath,fancyhdr}
+\usetikzlibrary{positioning,arrows.meta}
+\input{submission/verification-data.tex}
+\setlength{\emergencystretch}{3em}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\linespread{1.18}\setlength{\parindent}{2em}\setlength{\parskip}{0.08em}
+\setlength{\headheight}{15pt}\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 知阅启思·技术说明}\fancyfoot[C]{\thepage}
+\hypersetup{hidelinks}
+\title{技术架构与验证边界说明}\author{知阅启思项目组}\date{2026年12月21日}
+\begin{document}\maketitle
+\begin{abstract}
+知阅启思针对大学生日常纸质试卷、手写笔记与课程文档，将移动端采集、题目结构化、证据约束的知识点归因和复习反馈串成一条可检查的学习链。本说明从接口边界与数据流解释现有实现，区分离线演示、单元回归、历史评测和公网可用性。功能与准确率的实测范围以相应的原始报告为准。
+\end{abstract}
+\section{问题与使用过程}
+大学生在课后拍下卷面，却仍要手动把题号、作答、批注与知识点联系起来。单独的 OCR 可以识别文字，却无法保证下游归因和复习依据正确。产品围绕一段持续任务设计：用户在手机拍摄或上传，查看任务解析进度；对于识别不确定的题，在原卷坐标处核对并修正；知识点与引用卡片帮助检查结论，最后把错题放入复习队列。系统保留拒答与人工校对入口，避免把低置信输出呈现为已经确认的答案。
+
+本项目的核心问题不是将所有图像“一键识别正确”，而是在输入质量变化、模型不确定和设备切换时仍能让用户识别错误、修正内容和继续任务。部署形态为移动优先 PWA；移动浏览器采集和交互，计算在服务端完成，离线演示只能展示流程，不等同于生产模型识别。
+\section{组件与数据流}
+图~\ref{fig:architecture} 展示现有三端的分工，箭头表示真实调用方向而非所有中间层的物理网络连接。Java 负责账号鉴权、任务状态、持久化及用户文件导出；Python 负责视觉处理和检索归因；Redis 用于队列。数据库中的用户记录由 Java 侧管理，学科分片索引用于 Python 检索。
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small, node distance=12mm and 12mm, box/.style={draw,rounded corners=2pt,align=center,minimum height=10mm,text width=36mm}, arr/.style={-{Latex[length=2mm]},thick}]
+\node[box] (web) {手机／平板／桌面\\Vue 3 + TypeScript};
+\node[box,right=of web] (java) {Spring Boot\\认证·状态·导出};
+\node[box,right=of java] (ai) {FastAPI\\受理与对账};
+\node[box,below=of java] (db) {MariaDB\\用户与学习档案};
+\node[box,below=of ai] (worker) {Redis + Celery\\视觉／归因队列};
+\node[box,below=of worker] (kb) {学科知识分片\\卡片·先修·FAISS};
+\draw[arr] (web) -- node[above]{\scriptsize /api} (java);
+\draw[arr] (java) -- node[above]{\scriptsize HMAC/HTTP} (ai);
+\draw[arr] (java) -- (db);
+\draw[arr] (ai) -- (worker);
+\draw[arr] (worker) -- (kb);
+\draw[arr] (worker.west) -| node[pos=.3,below]{\scriptsize 回调} (java.south east);
+\end{tikzpicture}
+\caption{任务链路与职责划分；根据当前工程结构重绘，非性能测试结果}\label{fig:architecture}\end{figure}
+
+\subsection{异步任务与错误边界}
+前端上传文件后由 Java 创建任务；Java 向 FastAPI 的内部接口发送签名请求，Python 将视觉与归因任务交给 Celery。Worker 处理时写入进度，并通过签名回调交还结果。Java 保存题目、引用和任务终态；回调异常时再通过状态接口对账。状态包括创建、排队、解析、检索、生成、成功、失败和部分成功。\texttt{PARTIAL} 不是成功的同义词：题目可供校对，但部分归因或证据并未通过检查。
+
+出现缺失原图、损坏 PDF、无法读取的 OCR 依赖时，生产链路应明确失败；\texttt{mock\_demo} 仅用于主动选择的演示模式。若检索不可用，不能把“未召回证据”变成不受约束的自由生成。在线上发布新版本前，必须核对后端 JAR、前端静态产物与 AI 源码三端配套；本说明不宣称一次单元测试就覆盖队列与公网全部场景。
+\section{可核查的归因和复习}
+知识包按学科保存知识点、原文卡片与先修边；\path{data/knowledge/subjects/registry.json} 中 30 个分片的 \texttt{kpCount}、\texttt{chunkCount}、\texttt{edgeCount} 相加分别为 4556、40448 和 6531。部分既有文档的先修边总数写成 6462，属于历史口径差异；正式材料采用注册表合计并明确统计依据。检索端只加载所需分片，最多保留三个常用分片。模型讲解首先基于检索结果生成候选结论，再检验引用 ID 是否属于本次召回集合，并检查结论与引文的语义支持程度。证据不足时重试或拒答。引用闭合实验只能说明引用检查规则在该样本中的表现，不能替代学科专家判定讲解的正确性。
+
+掌握度及复习日程来自结构化作答与确定性计算，不由模型自由打分。学生校对某道题后可触发免 OCR 的重新归因；历史作答、先修图和 FSRS 排程用于后续复习。现有实验图 \path{docs/experiments/R03_univ_gaoshu_boxes.png} 展示了题框定位，但原图含学校标识，故此处不直接用于可公开传播的提交材料；演示截图需先完成隐私与素材授权核查。
+\section{测试结论与比赛评分对应}
+官方评分中的创新性对应原卷坐标回跳、人工校对和可溯源卡片；应用价值仍需独立用户试用证明，不能由接口可用性推断市场接受度。软件技术对应 Java/Python 签名边界、Celery 队列和学科分片检索，本机单测不能代替高并发性能验证。\CurrentRegression{} 历史发布版核验中，旧隔离账号不存在而返回 401。另建专用测试账号后，同一版本的合成样卷上传、队列处理、题目校对、重新归因、复习评分与文件导出已通过一轮实测；此结果只说明该样卷流程可用，不代表所有输入及设备均通过。数据来源不混用：本轮自动化见《功能核验与提交材料事实底稿》；早期视觉样本见 \texttt{BENCHMARK\_BASELINE.md} 和 \texttt{BENCHMARK\_CAPTURE.md}。
+
+当前清晰合成卷基线为 10 页、44 道题；程序退化采样为 36 变体，题号 F1 由清晰样本的 100\% 下降到退化样本的 91.16\%。这两个数的条件不同，且都不等于真实手机拍摄总体准确率。后续仍需在真实手机拍摄与多字迹样本上复测精档，记录失败样本和用户修正过程；本轮单份合成样卷的线上成功不覆盖上述条件。
+\noindent\textbf{证据索引：}官方赛题与评分见 \path{docs/planning/swcontest20/} 的附件1、附件8；本轮测试见 \path{docs/FUNCTION_VERIFICATION_20261221.tex}；视觉样本见 \path{docs/BENCHMARK_BASELINE.md} 与 \path{docs/BENCHMARK_CAPTURE.md}；接口和部署分别见 \path{docs/openapi.yaml}、\path{docs/DELIVERY_HANDOFF.md}。
+\end{document}

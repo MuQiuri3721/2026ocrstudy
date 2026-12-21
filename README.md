@@ -2,7 +2,7 @@
 
 面向初中 / 高中 / 大学纸质试卷与课程文档的智能研学系统：拍照上传 → 透视矫正与页眉 PII 脱敏 → 分级 OCR / VLM 识别 → 双栏切分与红笔批改结构化 → 多学科知识点映射与 3 层先修链回溯 → 三层防幻觉引用双校验归因 → 学情诊断看板 → FSRS 间隔复习排程 → 打印级 PDF 与 Obsidian Markdown 导出；并支持**手写笔记整页识别 → 逐段校对 → 一键存入双链知识库**。
 
-当前版本：`v1.0.0`（软件创新大赛完整交付版）。后端（SpringBoot 3.2）、AI 服务（FastAPI + Celery）、前端（Vue 3 + TypeScript 学术墨韵纸面工作台）、**小学 / 初中 / 高中 / 大学 30 个学科分片包（4,556 知识点 / 40,448 卡片 / 6,462 先修边，其中 13,014 道真实题解与 4,534 条课标原文来自开源课程图谱适配）**、快 / 精双档解析与 60 题评测基准均已全链路打通并通过自动化回归验收；检索层按学科 LRU ≤ 3 懒加载分片索引，K-12 全 11 科已完成内容构建，2026-12 新增模拟电子、数字电子、大学物理、程序设计 4 个大学工科包与高等数学、线性代数 2 个大学理科包。
+当前版本：`v1.0.0`。后端（SpringBoot 3.2）、AI 服务（FastAPI + Celery）、前端（Vue 3 + TypeScript）、**小学 / 初中 / 高中 / 大学 30 个学科分片包（注册表合计 4,556 知识点 / 40,448 卡片 / 6,531 先修边；其他历史统计口径见评测报告）**已构成可运行平台。参赛场景优先验证大学生的纸质试卷与课程笔记整理；其中大学侧演示聚焦高数、线代、大物、数电、模电、408 与程序设计。其余学段的知识包是可扩展底座，不等于全部已经完成真实用户试用。快 / 精双档解析仍有复杂手写串段、拒答与人工校对边界；实验指标须按样本类型解读。
 
 ---
 
@@ -18,7 +18,7 @@ zhiyue-qisi/
 └─ docs/                OpenAPI 3.0 契约、评测报告、3 分钟演示脚本、代码卫生审计、开源协议归档与规划文档（docs/planning）
 ```
 
-> 项目计划书与答辩材料统一放在 [`docs/planning/`](docs/planning)：含 `04-项目计划书`、`05-开发计划书`、`06-技术栈与架构说明`、`07-技术实现风险清单`、`知阅启思-项目制作计划书`（Markdown + Word）、答辩 PPT 与逐页演练稿（Markdown + Word）。
+> 正式提交材料统一从 [docs/SUBMISSION_GUIDE.md](docs/SUBMISSION_GUIDE.md) 进入，六份正文与 PDF 位于 [`docs/submission/`](docs/submission/)。本轮缺陷、修复、最新自动化与浏览器验证、部署状态见 [项目复查记录](docs/PROJECT_FIX_VERIFICATION_20261222.md)。`docs/plan/` 与 `docs/planning/` 中注明历史的方案仅供追溯；当前制作计划书便捷副本的源关系见提交指南；既有PPT和逐页演练稿均为历史参考，不属于本轮文档交付。
 
 ---
 
@@ -254,14 +254,14 @@ docker compose -f docker-compose.lite.yml config --quiet
 
 详见 [docs/EVAL_REPORT.md](docs/EVAL_REPORT.md)、[docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) 与 [docs/CODE_HYGIENE.md](docs/CODE_HYGIENE.md)：
 
-- **多学科知识图谱与检索**：已落地 **30 个学科包（小学 / 初中 / 高中 / 大学，含 408 与 2026-12 新增的模拟电子、数字电子、大学物理、程序设计、高等数学、线性代数）**，合计 **4,556 知识点 / 40,448 张知识卡片 / 6,462 条先修边**；卡片层除定义、掌握标准、定位、方法与误区外，还包含 **13,014 道真实题解** 与 **4,534 条课标原文**（由 `fetch_cn_taxonomy.py` + `enrich_knowledge_chunks.py` 对齐 cn-math-taxonomy 开源课程图谱，CC BY-NC 4.0）；向量层默认使用仓库内置 **bge-small-zh-v1.5 ONNX（512 维，CLS pooling + 查询指令）**，30 包 FAISS `IndexFlatIP` 重建后单科编码+检索 `P95 7.09–11.49 ms`（新增包实测 9.44–12.37 ms），按学科 LRU ≤ 3 懒加载；索引文件合计 79.00 MB、最大三片合计 19.63 MB，附加 FAISS 后释放 NumPy 向量副本，满足 8 GB Lite；检索层叠加向量化 BM25 混合重排，混合检索 `P95 11.57–18.70 ms`（含在线编码）、自查询 `Recall@5 100%`，融合分不低于原余弦分，0.20 召回阈值语义不变。
+- **多学科知识图谱与检索**：已落地 **30 个学科包（小学 / 初中 / 高中 / 大学，含 408 与 2026-12 新增的模拟电子、数字电子、大学物理、程序设计、高等数学、线性代数）**，合计 **4,556 知识点 / 40,448 张知识卡片 / 6,531 条先修边**；卡片层除定义、掌握标准、定位、方法与误区外，还包含 **13,014 道真实题解** 与 **4,534 条课标原文**（由 `fetch_cn_taxonomy.py` + `enrich_knowledge_chunks.py` 对齐 cn-math-taxonomy 开源课程图谱，CC BY-NC 4.0）；向量层默认使用仓库内置 **bge-small-zh-v1.5 ONNX（512 维，CLS pooling + 查询指令）**，30 包 FAISS `IndexFlatIP` 重建后单科编码+检索 `P95 7.09–11.49 ms`（新增包实测 9.44–12.37 ms），按学科 LRU ≤ 3 懒加载；索引文件合计 79.00 MB、最大三片合计 19.63 MB，附加 FAISS 后释放 NumPy 向量副本，满足 8 GB Lite；检索层叠加向量化 BM25 混合重排，混合检索 `P95 11.57–18.70 ms`（含在线编码）、自查询 `Recall@5 100%`，融合分不低于原余弦分，0.20 召回阈值语义不变。
 - **60 题评测基准**：双栏切分准确率 `100.0%`，红笔批改召回 `100.0%`，知识点 Top-3 `97.73%` / Top-5 `97.73%`，端到端（含 ONNX 编码与三层校验）`P95 29.2 ms`。
 - **多学科语义改写评测**：千问生成 90 条不含知识点原词的同义提问，覆盖 9 个学科，混合检索 `Recall@5 78.89%`、稳态 `P95 13.08 ms`，报告见 [docs/SEMANTIC_EVAL_REPORT.md](docs/SEMANTIC_EVAL_REPORT.md)。
 - **防幻觉消融实验**：启用三层引用校验（检索阈值 + ID 闭合 + 语义支撑度校验，超限拒答）后，越界引用率由 Baseline `4.55%` 降至 `0.00%`。
 - **多学科跨进程闭环**：`physics_high` 与 `cs_408` 真实拉起 Java + Python，16/16 步 PASS；题目知识点与引用 chunk_code 全部归属对应学科分片，Markdown 导出 5,060 / 4,673 字节。
 - **安全与性能压测**：MyBatis-Plus 16 表 `user_id` 白名单隔离跨用户越权全部返回 `404`；伪装 `.exe` 改后缀 `.jpg` 文件 100% 拦截；5 线程并发创建严格幂等；并发读接口实测 `P50 11 ms` / `P95 19–24 ms`。
 - **最终全链路验收**：`scripts/final_acceptance.py` 真实拉起 Java demo + FastAPI，**28/28 项 PASS**（2026-12-15 重跑：30 学科配置、全量卡片回跳、知识点与先修图、画像、打卡、星图、Vault 同步、批注回流、多轮苏格拉底、学科对话双模式与引用闭合、真批改、自适应组卷、完整试卷流水线、Anki `.apkg` 77 notes / 77 cards、PDF 复习卷 48,035 bytes、5 份试卷成长对比、90 天热力图 26 events），报告见 [docs/FINAL_ACCEPTANCE_REPORT.md](docs/FINAL_ACCEPTANCE_REPORT.md)；浏览器真实登录 E2E（demo 账号 + H2/8080 + Vite/5173）实测通过：多学科知识包、`/task/4` 引用抽屉回跳知识卡、`/profile` 五维画像与 Obsidian 均正常。
-- **测试基线（2026-12-17 实测）**：后端 148 项（1 跳过）、AI 服务 230 项、前端 32 项，合计 **410 项全绿**；覆盖率门禁 Java JaCoCo **LINE 83.01% / BRANCH 38.44%**、AI pytest-cov **86.78%** 全部达标；代码卫生审计 **296 个文件**，待办标记、修复标记、硬编码密钥均为 0。
+- **当前回归与修复（尚未最终验收）**：前端60项及生产构建通过；后端162项中160通过、1失败、1短信探针跳过，package未成功；AI仅定向25项通过，未跑全量；浏览器仅复测校对草稿保留。详情见 [12/22修复验收记录](docs/PROJECT_FIX_VERIFICATION_20261222.md)。2026-12-21 修复前历史基线为前端47、AI250、后端152项通过，另1项短信探针跳过（合计449通过、1跳过）；它不代表本轮新修复已通过或已上线。公网演示账号的 10 类只读接口返回 200；原隔离账号在生产库中不存在（登录 401），另建专用 QA 账号后以合成样卷完成一次线上上传、队列解析、校对、重新归因、复习评分和三类导出，不能据此推断真实手写和全部设备均通过。证据与剩余验收见 [docs/FUNCTION_VERIFICATION_20261221.pdf](docs/FUNCTION_VERIFICATION_20261221.pdf)（[LaTeX 源](docs/FUNCTION_VERIFICATION_20261221.tex)）。12/17等历史结果仅保留为当次证据，不与当前回归混算；新修复是否部署以复查记录为准。
 - **Docker 整栈（24 包时点实测）**：12/12 HTTP 验收 PASS（24 科、卡片回跳、五维画像、`qwen-plus` 学科对话、Anki/PDF/热力图/成长对比，以及 MySQL + Redis + Celery + 真实模型的完整试卷流水线，终态 PARTIAL + 4 题 4 引用，1 条拒答属三层引用校验预期）。此后 registry 已扩展至 28 包（4,500 知识点 / 40,066 卡片 / 6,466 先修边，`deploy/seed_demo.sql` 与 `seed_knowledge_full.sql` 已同步），新增 4 包索引已在宿主机重建并通过检索冒烟，Docker 全栈复验待重跑。Windows 的 `7998–8097` 被 Hyper-V 保留，`HTTP_PORT=8088` 会绑定失败，实测改用 `18089` 通过。
 - **真实公开试卷评测**：`data/samples/real/` 收入 3 份公开高考数学真题 PDF（CC BY 4.0，含署名说明），经 Docker 全栈跑通上传 → 脱敏 → OCR → 归因 → 引用落库，3 份全部 `SUCCEEDED`、每份 2 题 2 条带引用归因，耗时 27.4–45.6s，报告见 [docs/REAL_PAPER_EVAL.md](docs/REAL_PAPER_EVAL.md)。
 
@@ -284,7 +284,7 @@ docker compose -f docker-compose.lite.yml config --quiet
 ### 2026-12 交付增强（Wave 8）
 
 - **短信双因子注册**：手机号 + 短信验证码是必填通道，邮箱可选；发送短信前强制校验图形码，60 秒冷却 + 每日 5 条上限；短信发送支持 `log` / `aliyun`（RPC 签名直连）/ `webhook` 三种实现，测试覆盖注册全流程与频率限制。
-- **快 / 精双档解析（默认精档）**：`POST /api/tasks` 支持 `parseMode=fast|precise`，**缺省即 precise**，显式传 `fast` 才降档。快档＝OpenCV 预处理 + OCR + 启发式切题（约 3s/页，印刷体空白卷适用）；精档＝OCR + 逐题 VLM 精读，一次外呼同时返回「印刷题干 + 手写作答」（约 10s/页，预算 30 题/卷）。MinerU 可选但默认关闭，任一步失败不拖垮整单，详见 [docs/PRECISE_PARSE_MINERU.md](docs/PRECISE_PARSE_MINERU.md) 与 [docs/DELIVERY_HANDOFF.md](docs/DELIVERY_HANDOFF.md)。
+- **快 / 精双档解析（默认精档）**：`POST /api/tasks` 支持 `parseMode=fast|precise`，**缺省即 precise**，显式传 `fast` 才降档。快档＝OpenCV 预处理 + OCR + 启发式切题；精档＝OCR + 逐题 VLM 精读，一次外呼提取「印刷题干 + 手写作答」。历史合成卷快档视觉 P50/P95 为3.81/6.13秒，不含在线归因；精档视觉样例约10–11秒/页，完整流程受队列、题量、模型及重试影响，不作为统一耗时承诺。MinerU 可选但默认关闭，任一步失败不拖垮整单，详见 [docs/PRECISE_PARSE_MINERU.md](docs/PRECISE_PARSE_MINERU.md) 与 [docs/DELIVERY_HANDOFF.md](docs/DELIVERY_HANDOFF.md)。
 - **手写友好**：精档把手写作答单独还原（answered 评测集召回 0.84，快档 0.68）；红笔检测增加饱和度/亮度门槛，肤色手指、红色印章、暗色桌面不再被误判成批改痕迹；服务启动自动预热 OCR，手机实拍单页约 22s。
 - **可校准预测与 What-if 沙盘**：`GET /api/mastery/prediction` 返回每个知识点的下次答对概率、把握度区间与回测校准误差 ECE；`GET /api/mastery/what-if/{code}` 按先修缺口与传导系数折算补齐后的提升空间，并逐项列出贡献。
 - **移动端工作台适配**：窄屏下侧栏折叠、任务详情与上传流程重排，保留真实登录与离线演示两种入口。

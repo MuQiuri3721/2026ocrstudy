@@ -1,5 +1,7 @@
 \documentclass[UTF8,a4paper,11pt]{ctexart}
 \input{style.tex}
+\linespread{1.26}
+\setlength{\parskip}{0.14em}
 
 \begin{document}
 
@@ -33,7 +35,26 @@
 
 \subsection{项目方案}
 
-采用“移动优先 PWA + Java 业务后端 + Python AI 服务”的三段式结构：端侧负责采集与呈现，Java 侧负责鉴权、档案、统计与导出，Python 侧负责版面、识别、检索与归因；两侧通过带签名的内部接口与异步回调通信。
+采用“移动优先 PWA + Java 业务后端 + Python AI 服务”的三段式结构：端侧负责采集与呈现，Java 侧负责鉴权、档案、统计与导出，Python 侧负责版面、识别、检索与归因；两侧通过带签名的内部接口与异步回调通信。图~\ref{fig:deployment-boundary} 按本次公网部署的真实职责画出边界，队列与数据库均不对浏览器直连。
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small,>=Latex,
+ block/.style={draw=black,align=center,text width=3.0cm,minimum height=1.15cm,inner sep=3pt},
+ node distance=9mm and 18mm]
+\node[block] (client) {手机/平板/桌面\\PWA 页面};
+\node[block,right=of client] (java) {Spring Boot\\业务 API 与档案};
+\node[block,right=of java] (py) {FastAPI + Celery\\视觉识别与检索};
+\node[block,below=of java] (db) {MariaDB\\用户数据与归因};
+\node[block,below=of py] (queue) {Redis\\异步队列};
+\draw[->] (client) -- node[above,fill=white,inner sep=1pt]{\scriptsize HTTPS} (java);
+\draw[->] (java) -- node[above,fill=white,inner sep=1pt]{\scriptsize HMAC} (py);
+\draw[->] (py.south) -- (queue.north);
+\draw[->] (java.south) -- (db.north);
+\draw[->] (py.north west) .. controls +(0,9mm) and +(0,9mm) .. node[above,fill=white,inner sep=1pt]{\scriptsize 回调} (java.north east);
+\end{tikzpicture}
+\caption{三端职责和线上数据边界；根据服务配置与接口契约绘制，不表示公网开放数据库或队列}
+\label{fig:deployment-boundary}
+\end{figure}
 
 \subsection{项目目标}
 
@@ -99,10 +120,10 @@ AI 服务 & Python 3.11、venv & 2 核 / 1.5 GB，CPU 推理，可选 GPU \\
 
 \subsection{验收标准}
 
-自动化数量采用 2026-12-21 归档基线，功能与性能按各专项测试范围验收。
+自动化结果以 2026-12-21 本轮重跑的测试为准，功能与性能按各专项测试的样本和环境分别验收。公网已有只读巡检；旧隔离账号在生产库不存在；另建专用 QA 账号并用 1 份合成样卷完成了上传、队列处理、人工校对、重新归因、复习评分与三种文件导出的本轮核验。
 
 \begin{enumerate}
-\item 自动化回归：后端 149 项总数（148 通过、1 跳过）、AI 231 项（覆盖率 85.84\%）、前端 36 项，前端构建含类型检查；
+\item 自动化回归：\CurrentRegression{} 前端生产构建含类型检查；历史单份合成样卷的公网写入验收单独列示，不混入自动化数量；
 \item 核心链路端到端可跑：上传 → 解析 → 归因 → 看板 → 复习 → 导出；
 \item 接口契约一致：统一响应体 \texttt{\{code, message, data, traceId\}}，错误码可读；
 \item 视觉基准性能：快档单页 P95 $\le 10$ s，4 接口 $\times$ 20 并发 0 失败；
@@ -159,7 +180,7 @@ M6 & 测试补齐、压测、部署上线 & 测试全绿，公网可访问 \\
 项目 & 用量估算 & 说明 \\
 \midrule
 云服务器 & 2 核 4 GB 单台 & 承载后端、AI、数据库与队列 \\
-对象存储 & 单卷 1--3 MB & 按 TTL 清理，演示环境可控 \\
+文件存储 & 单卷 1--3 MB（估算） & 按实际文件监测用量，TTL 自动清理尚为规划 \\
 OCR / VLM 调用 & 按页计费，可离线替代 & 快档纯本地，云端仅精档兜底 \\
 域名与证书 & 1 域名 + 免费证书 & Let's Encrypt 自动续期 \\
 开发工具与依赖 & 开源框架及 AI 辅助工具 & 分别核对软件、模型与语料授权 \\
@@ -243,7 +264,7 @@ OCR / VLM 调用 & 按页计费，可离线替代 & 快档纯本地，云端仅�
 
 \subsubsection{适应性}
 
-支持 320--2560 px 宽度；断网时静态外壳可由缓存打开，业务请求仍需联网；后端无状态，可水平扩展；AI 服务可独立扩容并按队列消费。
+设计适配范围为 320--2560 px；已检查的具体视口及设备限制以验收报告为准；断网时静态外壳可由缓存打开，业务请求仍需联网；后端无状态，可水平扩展；AI 服务可独立扩容并按队列消费。
 
 \subsection{界面需求}
 
@@ -284,7 +305,7 @@ OCR / VLM 调用 & 按页计费，可离线替代 & 快档纯本地，云端仅�
 
 \subsection{用户界面设计}
 
-以“看板—历史—归因台—知识库—复习”五区为主干；移动端以拍卷为入口，桌面端以看片台为中心；所有 AI 结论旁边都有“依据”入口。
+以“看板—历史—归因台—知识库—复习”五区为主干；移动端以拍卷为入口，桌面端以看片台为中心；有知识卡片支持的归因提供“依据”入口；无证据或低置信时应明确提示，而非生成虚假引用。
 
 \subsection{数据结构设计}
 
@@ -363,7 +384,7 @@ code & 场景 & 前端表现 \\
 
 \subsection{其他相关技术与方案}
 
-对象存储分级（原图/矫正图/缩略图）、按 TTL 清理；多档图片尺寸按视口下发；A4 错题卷用服务端渲染并用中文字体保证不乱码；\texttt{.apkg} 直接生成标准 Anki SQLite 结构。
+现有文件接口提供原图与处理图，A4 错题卷由服务端渲染并嵌入中文字体；对象存储分级、TTL 自动清理与按视口下发多尺寸图片属于后续优化，未作为本轮已交付能力；\texttt{.apkg} 直接生成标准 Anki SQLite 结构。
 
 % ============================================================
 \section{数据库设计}
@@ -396,7 +417,7 @@ code & 场景 & 前端表现 \\
 
 \begin{itemize}
 \item 系统：Android 10+ / iOS 15+；浏览器：Chrome 100+ / Safari 15+；
-\item 权限：相机（拍卷）、相册（上传）、通知（复习提醒，可关闭）；
+\item 权限：相机（拍卷）、相册（上传），由浏览器和操作系统实际授权；通知式复习提醒属于规划功能，本轮未实现通知权限申请和推送；
 \item 网络：弱网下可在失败后重试；业务档案查询与复习需要联网；
 \item 存储：缓存静态应用资源；实际占用随构建版本变化，尚未单独测量离线存储规模。
 \end{itemize}
@@ -414,7 +435,7 @@ code & 场景 & 前端表现 \\
 
 \subsubsection{性能描述}
 
-上传接口单文件上限 20 MB、单请求 25 MB；建任务接口 P95 $\le 50$ ms；本地视觉基准快档 P95 6.13 s，不含在线归因与队列等待。
+上传接口单文件上限 20 MB、单请求 25 MB；建任务接口以 P95 $\le 50$ ms 为设计目标，未将此目标写成本轮实测值；本地视觉基准快档 P95 6.13 s，不含在线归因与队列等待。
 
 \subsubsection{输入}
 
@@ -492,7 +513,7 @@ code & 场景 & 前端表现 \\
 
 \subsubsection{性能描述}
 
-登录接口 P95 $\le 100$ ms；JWT 校验不查库；验证码发送受 60 秒冷却与每日次数限制。
+登录接口以 P95 $\le 100$ ms 为设计目标，实际结果按测试环境记录；JWT 校验不查库；验证码发送受 60 秒冷却与每日次数限制。
 
 \subsubsection{输入}
 

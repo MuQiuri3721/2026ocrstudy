@@ -1,5 +1,8 @@
 # 知阅启思 评测报告
 
+> 历史证据声明（2026-12-21）：保留正文原执行日期、环境、样本与结果；本文不是当前版本的验收结论或提交主稿。当前材料见 [提交指南](SUBMISSION_GUIDE.md)，修复与最新回归见 [本轮复查记录](PROJECT_FIX_VERIFICATION_20261222.md)。
+
+
 > 生成时间：2026-12-10T23:49:49
 > 基准集：`data/samples/eval_benchmark_60.json`（60 条）
 > 复现命令：`python ai-service/scripts/run_eval.py --output docs/EVAL_REPORT.md`（生成第一~三章；第四~六章由各专项脚本追加）

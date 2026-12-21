@@ -1,5 +1,8 @@
 \documentclass[UTF8,a4paper,11pt]{ctexart}
 \input{style.tex}
+% 图表较密，本报告轻微收紧正文行距，保留章节与图注的安全留白。
+\linespread{1.32}
+\setlength{\parskip}{0.18em}
 
 \begin{document}
 
@@ -230,7 +233,13 @@ AI & FastAPI / Uvicorn & 0.115.6 / 0.34.0 \\
 \caption{双档解析实测（合成样本，含真值标注）}
 \end{table}
 
-快档在 10 页 44 题的脚本匹配口径下没有漏检或多检；脚本按 IoU 优先、顺序兜底匹配；定位框平均 IoU 约 0.06--0.23，后续按文字行聚合收紧高亮框。精档牺牲时延换取手写与公式的稳定性，作答召回 83.8\%--84.9\%，未识别部分在界面标注为待校对，而不是当作正确结果输出。
+快档在 10 页 44 题的脚本匹配口径下没有漏检或多检；脚本按 IoU 优先、顺序兜底匹配；定位框平均 IoU 约 0.06--0.23，后续按文字行聚合收紧高亮框。图~\ref{fig:synthetic-questions} 是本轮线上隔离账号所用合成样卷的四道题，裁切排除了模拟姓名、学号和班级区，仅用于展示样本的题型与可复查性；本轮解析返回 4 题不代表手写试卷的检出率。精档在其历史标注样本中作答召回 83.8\%--84.9\%，未识别部分应标为待校对。
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.90\textwidth,keepaspectratio]{figures/synthetic-questions-crop.png}
+\caption{本轮线上 QA 所用合成试卷的题目裁切图；源图 \texttt{data/samples/papers/P01\_single\_clear.png}，不含身份栏，非真实手机拍摄}
+\label{fig:synthetic-questions}
+\end{figure}
 
 \subsection{检索与归因}
 
@@ -260,7 +269,7 @@ AI & FastAPI / Uvicorn & 0.115.6 / 0.34.0 \\
 
 \subsection{工程质量}
 
-按 2026-12-21 交接记录，AI 服务 231 项通过、覆盖率 85.84\%，前端 36 项通过并完成构建。后端现存 Surefire 报告为 149 项总数，其中 148 项通过、1 项跳过，无失败或错误。以上为该日期的归档基线。
+\CurrentRegression{} 自动化结果属于本机测试；旧隔离账号在生产库不存在（登录返回 401），另建专用 QA 账号后以 1 份合成样卷完成上传、队列解析、校对、免 OCR 重算、复习评分和文件导出；真实手写/精档/多设备仍未覆盖。命令、执行边界与只读接口清单见 \texttt{docs/FUNCTION\_VERIFICATION\_20261221.tex}。
 
 \subsection{对目标值的复盘}
 

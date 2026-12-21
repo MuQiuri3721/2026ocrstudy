@@ -1,5 +1,8 @@
 \documentclass[UTF8,a4paper,11pt]{ctexart}
 \input{style.tex}
+% 测试表格较多：仅本篇收紧行距与段距，避免末页只剩兼容性小节。
+\linespread{1.15}
+\setlength{\parskip}{0.10em}
 
 \begin{document}
 
@@ -14,7 +17,7 @@
 
 本文汇总 2026-12-10 至 2026-12-21 的专项测试与验收记录。单元回归、视觉基准、跨服务流程和部署走查分别列示环境与结果，短信收码等后续事项集中列在相应用例中。
 
-后端数量以现存 Surefire XML 汇总为准；AI 的 231 项、85.84\% 覆盖率及前端 36 项沿用 2026-12-21 交接基线。每次发版复测后同步更新基线。
+\CurrentRegression{} 以下历史专项用例保留各自样本与计时范围，不把它们重新计入当前回归数量。公网演示账号的 10 类只读接口返回 HTTP 200；原隔离账号在生产库中不存在，登录返回 401；新建专用 QA 账号后以 1 份合成样卷完成了快档上传、解析、校对、重新归因、复习评分及文件导出。此历史发布版链路结果与本机自动化分开统计，真实手写/精档仍未由此证明。
 
 \subsection{测试策略与目标}
 
@@ -82,11 +85,11 @@
 mvn -B "-Djacoco.skip=true" test
 \end{verbatim}
 
-现存 Surefire 报告：149 项总数，148 项通过、1 项跳过，无失败或错误（跳过项为需要真实短信网关的探测用例）。
+\CurrentBackendResult{} 需要外部条件的短信探针单列，不能计作通过。
 
 \subsubsection{测试结果综合分析及建议}
 
-已执行的 148 项全部通过，覆盖了统一响应体、错误码映射与全局用户隔离拦截器。下一步补充知识包缺失时的降级用例，检查部署遗漏后的行为。
+自动化覆盖统一响应体、错误码映射与全局用户隔离拦截器等；知识包的索引加载用例在独立 H2 库下执行，不依赖本机残留演示库。发布版曾用独立 QA 账号完成一份合成样卷的线上写入；本轮新修复的部署与公网验收另按复查记录列示。
 
 \subsubsection{测试经验总结}
 
@@ -102,11 +105,11 @@ mvn -B "-Djacoco.skip=true" test
 .venv/Scripts/python.exe -m pytest -q
 \end{verbatim}
 
-结果：231 项通过，语句覆盖率 85.84\%。
+\CurrentAiResult{} 依赖警告单独记录，不将警告当作测试失败。
 
 \subsubsection{测试结果综合分析及建议}
 
-检索与校验已有回归覆盖；worker 的重试与死信分支覆盖率约三成。后续将停止、积压、恢复的操作固化为集成用例，观察状态和消费日志。
+检索与校验已有回归覆盖，本轮 worker 模块代码行覆盖率为 97\%（按本次 pytest-cov 报告）；队列停止、积压与恢复属于另一类跨进程试验，不以单元覆盖率替代。
 
 \subsubsection{测试经验总结}
 
@@ -119,13 +122,13 @@ mvn -B "-Djacoco.skip=true" test
 覆盖状态管理、接口层错误处理、关键组件渲染与交互。
 
 \begin{verbatim}
-npm run test    # 36 项通过
+npm run test    # 数量以本轮复查记录为准
 npm run build   # 含 vue-tsc 类型检查
 \end{verbatim}
 
 \subsubsection{测试结果综合分析及建议}
 
-归档记录中 36 项测试、类型检查与构建通过。接口返回 500 时，下一轮重点检查错误提示、重试入口和原页面状态。
+\CurrentFrontendResult{} 生产构建与浏览器复测分别列示，不与单元测试混为一个用例。前端浏览器真实使用仍需要与后台接口联调验证。
 
 \subsubsection{测试经验总结}
 
@@ -252,6 +255,25 @@ Obsidian 导出 & 双链与目录结构 & ZIP 包，\texttt{[[Wikilink]]} 正确
 % ============================================================
 \section{系统测试}
 
+图~\ref{fig:test-gate} 将本轮测试按证据强度组织。通过自动化回归只能证明测试夹具覆盖的行为；生产环境的写入结果还需查看任务终态、持久化和实际文件内容。
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small,>=Latex,
+ gate/.style={draw=black,align=center,text width=3cm,minimum height=1.25cm,inner sep=3pt},
+ node distance=8mm]
+\node[gate] (unit) {自动化回归\\本轮复查记录};
+\node[gate,right=of unit] (read) {生产只读巡检\\10 类接口 HTTP 200};
+\node[gate,right=of read] (write) {专用账号写入\\任务 1029、4 题、导出};
+\draw[->] (unit) -- (read);
+\draw[->] (read) -- (write);
+\end{tikzpicture}
+\caption{三层测试证据；自动化为当前回归，线上只读与写入为12月21日已发布版本记录}
+\label{fig:test-gate}
+\end{figure}
+
+\subsection{12月21日发布版只读巡检与隔离写入}
+
+2026-12-21 在公网环境以共享演示账号只读方式访问当前用户、学科配置、任务分页、掌握度、今日复习、画像、热力图、对话会话、笔记与 Obsidian 预览，共 10 类接口均返回 HTTP 200；这不是内容正确率或完整业务成功率。原隔离账号 \texttt{qa\_high\_01} 在生产库不存在，登录返回 401；新建专用测试账号后用一张公开合成卷验证：上传文件 ID 66、任务 ID 1029，终态 \texttt{SUCCEEDED}、4 题；更正第 202 题题干并免 OCR 重算后保持可查询；复习条目 32 入队并评分 3；下载原图/处理图、Markdown、2 页中文 PDF 和 Anki ZIP（含 \texttt{collection.anki2}）。未在共享账号写入数据。原始命令与限制见 \texttt{docs/FUNCTION\_VERIFICATION\_20261221.tex}。
+
 \subsection{模型性能测试}
 
 \subsubsection{测试用例与结果分析}
@@ -341,32 +363,8 @@ AI 服务不可达 & 停 AI 服务后建任务 & 任务失败并保留原因，�
 
 越权测试要写成矩阵（资源 $\times$ 动作），逐个接口点测会漏。
 
-\subsection{备份与恢复测试}
+\subsection{备份恢复与兼容性测试}
 
-\subsubsection{测试用例与结果分析}
-
-对生产库做全量导出并在空库重放：恢复后 22 张表、43 个任务、11 个用户、题目与归因关系完整；抽查任务详情、页图与导出均正常。
-
-\subsubsection{测试结果综合分析及建议}
-
-恢复步骤整理为脚本，发版前保留一次空库重放与关系核对记录。
-
-\subsubsection{测试经验总结}
-
-备份演练包含空库重放，以及恢复后任务、页图和导出的逐项检查。
-
-\subsection{兼容性与离线测试}
-
-\subsubsection{测试用例与结果分析}
-
-已巡检桌面 1024--1920 px、手机 390 px 与平板 768 px 视口，并检查 PWA 安装与 Service Worker 激活。静态外壳可缓存，历史档案与复习需联网。
-
-\subsubsection{测试结果综合分析及建议}
-
-公网部署启用 HTTPS；后续补充档案持久化和断网复习用例。
-
-\subsubsection{测试经验总结}
-
-真机走查重点检查滚动容器、触控和安全区。
+既有部署记录包含生产库全量导出后在空库重放，检查 22 张表、43 个任务与 11 个用户，并抽查任务详情、页图和导出；这是历史演练，不是本轮重新执行的结果。兼容性记录覆盖桌面 1024--1920 px、手机 390 px 与平板 768 px 的视口模拟；静态 PWA 外壳可缓存，档案查询和复习仍需联网。下轮发布检查需保留备份恢复证据，增加离线重连与手机真机截图；视口模拟不等于 iOS / Android 真机验收。
 
 \end{document}

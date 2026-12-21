@@ -1,5 +1,8 @@
 # 知阅启思 · 最终全链路验收报告
 
+> 历史证据声明（2026-12-21）：保留正文原执行日期、环境、样本与结果；本文不是当前版本的验收结论或提交主稿。当前材料见 [提交指南](SUBMISSION_GUIDE.md)，修复与最新回归见 [本轮复查记录](PROJECT_FIX_VERIFICATION_20261222.md)。
+
+
 - 执行时间：2026-12-15T03:53:46
 - 结论：PASS
 - 环境：SpringBoot `demo`（H2）+ FastAPI `INLINE_EXEC_MODE`

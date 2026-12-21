@@ -1,0 +1,61 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=22mm]{geometry}
+\usepackage{booktabs,tabularx,graphicx,hyperref,xcolor}
+\usepackage{fancyhdr}
+\input{submission/verification-data.tex}
+\setlength{\emergencystretch}{3em}
+\linespread{1.18}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.05em}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 知阅启思·功能核验}\fancyfoot[C]{\thepage}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\hypersetup{hidelinks}
+\title{功能核验与提交材料事实底稿}
+\author{知阅启思项目组}
+\date{2026年12月21日}
+\begin{document}
+\maketitle
+\begin{abstract}
+本文保留已发布版本 \texttt{3d9514a} 在2026年12月21日的历史核验：自动化回归、公网只读巡检与线上隔离账号写入验收；不将其作为随后代码修复已经部署的证明。前端 47 项、AI 服务 250 项、后端 152 项通过，后端另有 1 项外部探针跳过；演示账号的 10 类只读业务接口返回 HTTP 200。发现既有隔离账号不存在后，在生产项目库单独创建 QA 账号，使用固定的公开合成样卷验证上传、解析、校对、免 OCR 重算、复习评分和三类导出；不修改共享演示账号数据。文中数字仅代表该轮具体样本与测试环境，不等于无条件的识别效果承诺。
+\end{abstract}
+\noindent\textbf{后续修复口径：}\CurrentRegression\par
+\section{官方规则与口径}
+《附件1—赛题详情》赛题一要求聚焦大学生真实学习过程、移动终端现场采集及对识别错误的检查与修正。作品通用要求还包括完整闭环、数据诚实、AI 贡献清晰、真实验证和用户可控。《附件8—阶段评分标准》明确创新性、应用价值、软件技术和软件工程质量的评分维度。正式提交材料仍须逐项核对六份官方 Word 模板；数模论文的表达方法可借鉴，但其章节骨架不能代替赛事模板。
+\section{验证分层}
+图~\ref{fig:levels} 区分本机、线上只读与线上写入三个验证层级。原有隔离账号 \texttt{qa\_high\_01} 在生产库中不存在，返回 401；新建专用 QA 账号后登录 200，写入链路得以验收。两次账号状态属于同一次排查的不同阶段。
+\begin{figure}[htbp]\centering
+\begin{tabular}{|p{0.26\textwidth}|p{0.26\textwidth}|p{0.26\textwidth}|}
+\hline
+本机回归\\ 代码路径与边界 & 公网只读\\ HTTP 与授权可达 & 隔离写入\\ 完整业务状态变化\\
+\hline
+前端 47、AI 250、后端 152+1 跳过 & 演示账号登录 200，10 类接口均 200 & 既有账号 401；新建 QA 账号 200，样卷链路完成\\
+\hline
+\end{tabular}
+\caption{三层验证口径（本轮实测与未完成项明确分离；作者根据测试记录绘制）}\label{fig:levels}
+\end{figure}
+\section{本轮实际执行结果}
+\begin{table}[htbp]\centering\small
+\caption{2026年12月21日发布版本的历史测试结果与限定范围}\label{tab:results}
+\begin{tabularx}{\textwidth}{@{}p{27mm}p{47mm}Y@{}}\toprule
+验证面 & 实测结果 & 限定范围\\\midrule
+前端单元测试 & 11 文件、47 项通过 & 不代表手机实机触控通过\\
+AI 服务单元测试 & 250 项通过；覆盖率 86.86\%，达到 85\% 门禁；12 条依赖警告 & 使用测试夹具，不代表全部 30 个学科已在线上逐一调用真实模型\\
+后端测试 & 40 套、153 项；152 通过、1 跳过、0 失败、0 错误 & 跳过的探针不得计为验证通过\\
+公网登录 & \texttt{demo} 200；旧隔离账号 401；新专用账号 200 & 旧账号在生产库不存在；随机密码不进文档\\
+公网只读 & 10 类业务接口均返回 200 & 未逐项断言字段业务含义\\
+线上写入 & 样卷任务 1029，终态成功，识别 4 题；校对与免 OCR 重算后结果持久化 & 只操作专用 QA 账号，单个样卷不代表真实手写总体效果\\
+复习及导出 & 复习入队、评分 200；Markdown、2 页 PDF 与 Anki ZIP 下载可解析 & 未做 Anki 客户端导入及设备端复习核验\\\bottomrule
+\end{tabularx}
+\end{table}
+
+本机测试命令为 \texttt{npm --prefix frontend test}、\path{mvn -q -f backend/pom.xml test}、在 \texttt{ai-service} 下运行 \path{.venv/Scripts/python.exe -m pytest -q --disable-warnings}。后端计数读取 \path{backend/target/surefire-reports/TEST-*.xml} 共 40 个测试套件。
+
+公网只读接口依次为：当前用户、学科、任务分页、掌握度概览、今日复习、画像、学习热力图、对话会话、笔记、Obsidian 预览。测试仅检查状态码与响应可读；不能把 HTTP 200 写成卷面识别准确率。
+
+\subsection{线上隔离账号实测}
+测试专用账号 \texttt{qa\_isolated\_20261221} 创建后，在公网站点登录返回 200（用户 ID 12）。使用仓库合成样卷 \path{data/samples/papers/P01_single_clear.png} 上传得到文件 ID 66，建立快档任务 ID 1029。轮询观测 \texttt{QUEUED}、\texttt{RETRIEVING}、\texttt{SUCCEEDED}，最终获得 4 道题；按题 ID 202 修改一条题干，再触发免 OCR 重新归因，终态仍为 \texttt{SUCCEEDED}，重新查询题目可见 QA 校对前缀。该过程确证本次样卷的写入、状态与校对持久化，不用于估计真实纸卷准确率。
+
+同一账号把该题加入复习队列（复习条目 ID 32），评分 3 后状态变为 \texttt{REVIEW}；再次读取今日到期列表为 0 条，说明评分影响了到期列表。下载的原图和处理图均为 PNG，Markdown 字节流有效；A4 复习 PDF 可解析为 2 页且包含中文文字层，Anki 文件为 ZIP，内有 \texttt{collection.anki2} 与 \texttt{media}。已检查文件结构，未声称实际导入 Anki 客户端。同一账号还调用掌握度概览、画像、学习热力图、Obsidian 图谱与自适应组卷接口，返回 200；新建一条学科对话会话，向真实对话接口发一轮问题，历史返回 2 条消息；创建一篇标记 QA 的笔记并在列表中重新读到。该结果证明这些接口的基本读写与持久化，不证明回复内容的教育学正确性或星图的主观可读性。
+\noindent\textbf{样本边界与后续验收。}清晰合成卷基线为 10 页、44 题，题号 F1 为 100\%；36 个程序退化变体 F1 为 91.16\%（来源：\texttt{BENCHMARK\_BASELINE.md}、\texttt{BENCHMARK\_CAPTURE.md}）。两者均非真实手机拍摄总体效果，本轮线上也只测一份合成卷。浏览器真实账号登录后，桌面看板与归因页均可加载并截图；390$\times$844 视口下看板与任务页的文档宽度均为 390 px，归因页可打开知识卡片，控制台未观察到异常。另在桌面 1280 px 与手机 390 px 分别访问历史、复习、画像、知识库、对话和上传六条路由，页面宽度均等于对应视口，未观察到浏览器错误；这些是同一浏览器的视口模拟，不代表全设备兼容。用演示账号读本轮 QA 任务及原图、用 QA 账号读另一账号任务，三次均返回 404；这只是三个资源读请求的交叉验证。仍需验真实拍照、多字迹、精档、Anki 客户端导入、30 学科在线模型调用及独立用户试用；短信收码、麦克风和用户反馈没有本轮证据。老卷缺图、手写串段与精档拒答仍是边界，QA 任务保留追溯。
+\end{document}

@@ -37,8 +37,8 @@ export const useAuthStore = defineStore('auth', () => {
       {
         userId: 1001,
         username: 'demo_student',
-        email: 'chenmingyuan@njtech.edu.cn',
-        nickname: '陈明远 · 高三(7)班'
+        email: 'demo@zhiyue.local',
+        nickname: '示例同学 · 课程复盘'
       },
       true
     )

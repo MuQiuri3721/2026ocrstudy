@@ -219,7 +219,7 @@ export const api = {
 
   async login(username: string, password: string): Promise<AuthResponse> {
     if (isDemo()) {
-      return { token: 'demo-jwt-zhiyue-2026', userId: 1001, username, nickname: '陈明远 · 高三(7)班' }
+      return { token: 'demo-jwt-zhiyue-2026', userId: 1001, username, nickname: '示例同学 · 课程复盘' }
     }
     return unwrap(await http.post<ApiResponse<AuthResponse>>('/auth/login', { username, password }))
   },
@@ -229,8 +229,8 @@ export const api = {
       return {
         userId: 1001,
         username: 'demo_student',
-        email: 'chenmingyuan@njtech.edu.cn',
-        nickname: '陈明远 · 高三(7)班'
+        email: 'demo@zhiyue.local',
+        nickname: '示例同学 · 课程复盘'
       }
     }
     return unwrap(await http.get<ApiResponse<UserProfile>>('/auth/me'))

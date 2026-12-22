@@ -243,7 +243,7 @@ export function adaptLiveAnalysis(raw: AnyRec, taskId: number): TaskAnalysisBund
     const rootCauseChain: PrerequisiteNode[] = rootRaw.map((n, i) => ({
       code: String(n.code || `KP-${i + 1}`),
       name: String(n.name || n.code || '先修知识点'),
-      chapter: String(n.chapter || n.module || '高中数学'),
+      chapter: String(n.chapter || n.module || '对应学科章节'),
       depth: Number(n.depth ?? i),
       mastery: Number(n.mastery ?? 0.5),
       examWeight: Number(n.examWeight ?? 1.0),
@@ -289,7 +289,7 @@ export function adaptLiveAnalysis(raw: AnyRec, taskId: number): TaskAnalysisBund
     weakPoints: weakRaw.map((w) => ({
       kpCode: String(w.kpCode ?? w.code ?? 'KP'),
       kpName: String(w.kpName ?? w.name ?? w.kpCode ?? '核心知识点'),
-      chapter: String(w.chapter || '高中数学'),
+      chapter: String(w.chapter || '对应学科章节'),
       mastery: Number(w.mastery ?? 0.5),
       examWeight: Number(w.examWeight ?? 1.0),
       priorityScore: Number(w.priorityScore ?? w.priority ?? 0.5),
@@ -326,11 +326,11 @@ export function adaptLiveChunk(raw: AnyRec): KnowledgeChunkDetail {
     chunkCode: String(raw.chunkCode || ''),
     kpCode,
     kpName: String(raw.kpName || KNOWN_KP_NAMES[kpCode] || kpCode || '知识卡片'),
-    chapter: String(raw.chapter || '高中数学'),
+    chapter: String(raw.chapter || '对应学科章节'),
     chunkType: (String(raw.chunkType || 'definition') as KnowledgeChunkDetail['chunkType']),
     content: String(raw.content || ''),
-    source: String(raw.source || '普通高中数学课程标准'),
-    curriculumRef: String(raw.curriculumRef || '课标核心知识点要求')
+    source: String(raw.source || '对应学科课程大纲'),
+    curriculumRef: String(raw.curriculumRef || '核心知识点大纲要求')
   }
 }
 
@@ -365,7 +365,7 @@ export function adaptLiveGraph(raw: AnyRec, targetCode: string): PrerequisiteGra
     return {
       code,
       name: String(n.name || code),
-      chapter: String(n.chapter || n.module || '高中数学'),
+      chapter: String(n.chapter || n.module || '对应学科章节'),
       depth,
       mastery: Number(n.mastery ?? (code === targetCode ? 0.42 : 0.65)),
       examWeight: Number(n.examWeight ?? 1.0),
@@ -433,7 +433,7 @@ export function adaptLiveMasteryOverview(raw: AnyRec): MasteryOverview {
       return {
         kpCode: String(w.kpCode || ''),
         kpName: String(w.name || w.kpName || KNOWN_KP_NAMES[String(w.kpCode || '')] || w.kpCode || ''),
-        chapter: String(w.chapter || '高中数学'),
+        chapter: String(w.chapter || '对应学科章节'),
         mastery: m,
         examWeight: explicitWeight ?? inferredWeight,
         evidenceStatus: (w.evidenceStatus === 'insufficient' ? 'insufficient' : 'sufficient') as 'sufficient' | 'insufficient'

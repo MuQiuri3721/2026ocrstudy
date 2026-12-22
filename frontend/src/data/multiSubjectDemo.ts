@@ -13,8 +13,52 @@ import { getDemoPaperSvgs } from './demoPaperSvg'
 const PHYSICS_PAPER = getDemoPaperSvgs('physics_high')
 const CS408_PAPER = getDemoPaperSvgs('cs_408')
 
-/** 跨学科示范知识卡片（高中物理 + 大学/考研计算机 408） */
+/** 跨学科示范知识卡片（大学高等数学 + 高中物理 + 大学/考研计算机 408） */
 export const EXTRA_DEMO_CHUNKS: Record<string, KnowledgeChunkDetail> = {
+  'COLLEGE_MATH-0205': {
+    chunkCode: 'COLLEGE_MATH-0205',
+    kpCode: 'COLLEGE_MATH-DBL-031',
+    kpName: '二重积分的计算与交换积分次序',
+    chapter: '重积分及其应用',
+    chunkType: 'definition',
+    content:
+      '二重积分可化为累次积分：先对 $y$ 后对 $x$（$X$ 型区域）或先对 $x$ 后对 $y$（$Y$ 型区域）。交换积分次序时须严格由原上下限反解区域边界，确定外层常数的精确下限与上限，切忌遗漏外层积分上限。',
+    source: '大学高等数学自建知识包 · 多元微积分 · 二重积分（依据公开教学大纲）',
+    curriculumRef: '高数考点 DBL-031：能绘制积分区域草图并准确交换累次积分次序'
+  },
+  'COLLEGE_MATH-0207': {
+    chunkCode: 'COLLEGE_MATH-0207',
+    kpCode: 'COLLEGE_MATH-DBL-031',
+    kpName: '二重积分的计算与交换积分次序',
+    chapter: '重积分及其应用',
+    chunkType: 'method',
+    content:
+      '两块拼合的 $X$ 型积分 $\\int_{-2}^0 dx\\int_0^{(2+x)/2} + \\int_0^2 dx\\int_0^{(2-x)/2}$ 对应底边 $[-2,2]$、高为 $1$ 的三角形区域；转为 $Y$ 型时须先定外层 $y \\in [0,1]$，再由直线方程反解左边界 $x=2(y-1)$ 与右边界 $x=2(1-y)$。',
+    source: '大学高等数学自建知识包 · 多元微积分 · 积分区域转换方法',
+    curriculumRef: '高数考点 DBL-031：掌握分片积分区域合并为单一累次积分的方法'
+  },
+  'COLLEGE_MATH-0208': {
+    chunkCode: 'COLLEGE_MATH-0208',
+    kpCode: 'COLLEGE_MATH-DBL-031',
+    kpName: '二重积分的计算与交换积分次序',
+    chapter: '重积分及其应用',
+    chunkType: 'pitfall',
+    content:
+      '交换积分次序高频丢分点：① 仅画出草图标出顶点 $y=1$，写答案时漏标外层积分上限 $1$；② 未按“下小上大、左小右大”核验边界方向导致积分变号。',
+    source: '大学高等数学自建知识包 · 多元微积分 · 易错根因卡',
+    curriculumRef: '高数考点 DBL-031：提交前逐项核查内外层积分上下限完整性'
+  },
+  'COLLEGE_MATH-0191': {
+    chunkCode: 'COLLEGE_MATH-0191',
+    kpCode: 'COLLEGE_MATH-MUL-029',
+    kpName: '偏导数与全微分',
+    chapter: '多元函数微分法',
+    chunkType: 'definition',
+    content:
+      '设 $z = f(x,y)$，对 $x$ 求偏导 $\\frac{\\partial z}{\\partial x}$ 时将 $y$ 视为常数；复合函数 $z=\\arctan\\frac{y}{x}$ 应用链式法则得 $\\frac{\\partial z}{\\partial x} = \\frac{1}{1+(y/x)^2}\\cdot\\left(-\\frac{y}{x^2}\\right) = \\frac{-y}{x^2+y^2}$。',
+    source: '大学高等数学自建知识包 · 多元微分 · 偏导数与链式法则',
+    curriculumRef: '高数考点 MUL-029：熟练求解二元复合函数偏导数与方向导数'
+  },
   'CHK-PHY-01': {
     chunkCode: 'CHK-PHY-01',
     kpCode: 'PHY-MAG-04',
@@ -62,6 +106,40 @@ export const EXTRA_DEMO_CHUNKS: Record<string, KnowledgeChunkDetail> = {
 }
 
 export const EXTRA_DEMO_TASKS: ParseTaskItem[] = [
+  {
+    id: 106,
+    taskNo: 'TSK-20261222-0106',
+    traceId: 'tr-20261222-cm902a',
+    fileId: 506,
+    fileName: '《高等数学 a-2》期中考试 A 卷（实拍扫描）.png',
+    subject: 'college_math',
+    subjectName: '高等数学',
+    pageRange: '1-1',
+    status: 'SUCCEEDED',
+    stage: 'COMPLETED',
+    progress: 100,
+    retryCount: 0,
+    createdAt: '2026-12-22 14:18:09',
+    finishedAt: '2026-12-22 14:18:24',
+    questionCount: 5,
+    wrongCount: 2,
+    avgMastery: 0.71,
+    pages: [
+      {
+        id: 1061,
+        pageNo: 1,
+        rawImageUrl: '/samples/college-math-real.png',
+        processedImageUrl: '/samples/college-math-real-processed.png',
+        layoutType: 'single_column',
+        width: 500,
+        height: 691,
+        avgConfidence: 0.942,
+        piiMasks: [
+          { x: 0.18, y: 0.04, w: 0.40, h: 0.08, label: '阅卷人/复查人栏（无隐私）' }
+        ]
+      }
+    ]
+  },
   {
     id: 104,
     taskNo: 'TSK-20261210-0104',
@@ -127,6 +205,122 @@ export const EXTRA_DEMO_TASKS: ParseTaskItem[] = [
 ]
 
 export const EXTRA_DEMO_QUESTIONS: Record<number, QuestionItem[]> = {
+  106: [
+    {
+      id: 6001,
+      taskId: 106,
+      pageId: 1061,
+      pageNo: 1,
+      qid: '1',
+      bbox: { x: 0.01, y: 0.232, w: 0.86, h: 0.084 },
+      stem: '设 $\\vec{a}=(2,1,-1)$，$\\vec{b}=(1,-1,2)$，求向量积 $\\vec{a}\\times\\vec{b}$。',
+      originalStem: '1. 设 a=(2,1,-1), b=(1,-1,2), 则 a×b = ____',
+      answerText: '$\\begin{vmatrix}\\vec{i}&\\vec{j}&\\vec{k}\\\\2&1&-1\\\\1&-1&2\\end{vmatrix} = (1, -5, -3)$（手写第二分量存在涂改痕迹）',
+      originalAnswer: '(1, -5, -3)',
+      markType: 'correct',
+      score: 4,
+      fullScore: 4,
+      difficulty: 0.85,
+      ocrConfidence: 0.86,
+      needsReview: true,
+      isReviewed: false,
+      reviewedAt: null,
+      reviewReason: 'low_confidence',
+      vlmEditRatio: 0.34,
+      vlmCandidateStem: '设 $\\vec{a}=(2,1,-1)$，$\\vec{b}=(1,-1,2)$，求向量积 $\\vec{a}\\times\\vec{b}$。',
+      vlmCandidateAnswer: '$(1, -5, -3)$（已复核涂改处确为 $-5$）',
+      source: 'vlm_fallback',
+      knowledgePoints: [{ kpCode: 'COLLEGE_MATH-VEC-027', kpName: '空间向量数量积与向量积', chapter: '空间解析几何', confidence: 0.94 }]
+    },
+    {
+      id: 6002,
+      taskId: 106,
+      pageId: 1061,
+      pageNo: 1,
+      qid: '3',
+      bbox: { x: 0.01, y: 0.362, w: 0.72, h: 0.056 },
+      stem: '设二元函数 $z = \\arctan\\frac{y}{x}$，求偏导数 $\\frac{\\partial z}{\\partial x}$。',
+      originalStem: '3. 设二元函数 z = arctan(y/x), 则 ∂z/∂x = ____',
+      answerText: '$\\frac{\\partial z}{\\partial x} = \\frac{-y}{x^2+y^2}$',
+      originalAnswer: '-y / (x^2 + y^2)',
+      markType: 'correct',
+      score: 4,
+      fullScore: 4,
+      difficulty: 0.9,
+      ocrConfidence: 0.95,
+      needsReview: false,
+      isReviewed: true,
+      reviewedAt: '2026-12-22 14:20:00',
+      source: 'ocr_paper_api',
+      knowledgePoints: [{ kpCode: 'COLLEGE_MATH-MUL-029', kpName: '偏导数与全微分', chapter: '多元函数微分法', confidence: 0.97 }]
+    },
+    {
+      id: 6003,
+      taskId: 106,
+      pageId: 1061,
+      pageNo: 1,
+      qid: '4',
+      bbox: { x: 0.01, y: 0.415, w: 0.93, h: 0.056 },
+      stem: '求二元函数 $u = x^2 - xy + y^2$ 在点 $P(1,-1)$ 处沿方向 $\\vec{e}_l = \\frac{1}{\\sqrt{5}}(2,1)$ 的方向导数。',
+      originalStem: '4. 二元函数 u=x^2-xy+y^2 在点 P(1,-1) 处沿方向 e_l=(1/sqrt(5))(2,1) 的方向导数为 ____',
+      answerText: '$\\frac{3}{\\sqrt{5}}$',
+      originalAnswer: '3/sqrt(5)',
+      markType: 'correct',
+      score: 4,
+      fullScore: 4,
+      difficulty: 1.0,
+      ocrConfidence: 0.94,
+      needsReview: false,
+      isReviewed: true,
+      reviewedAt: '2026-12-22 14:20:30',
+      source: 'ocr_paper_api',
+      knowledgePoints: [{ kpCode: 'COLLEGE_MATH-MUL-029', kpName: '偏导数与全微分', chapter: '多元函数微分法', confidence: 0.95 }]
+    },
+    {
+      id: 6004,
+      taskId: 106,
+      pageId: 1061,
+      pageNo: 1,
+      qid: '6',
+      bbox: { x: 0.01, y: 0.512, w: 0.95, h: 0.078 },
+      stem: '交换积分次序：$I = \\int_{-2}^{0} dx \\int_{0}^{\\frac{2+x}{2}} f(x,y)\\,dy + \\int_{0}^{2} dx \\int_{0}^{\\frac{2-x}{2}} f(x,y)\\,dy$。',
+      originalStem: '6. 交换积分次序 I = ∫(-2..0)dx∫(0..(2+x)/2)f(x,y)dy + ∫(0..2)dx∫(0..(2-x)/2)f(x,y)dy',
+      answerText: '$\\int_{0}^{\\;\\;} dy \\int_{2(y-1)}^{2(1-y)} f(x,y)\\,dx$（草图已标顶点 $y=1$，但外层积分号上方遗漏上限 $1$）',
+      originalAnswer: '∫_0 dy ∫_{2(y-1)}^{2(1-y)} f(x,y)dx',
+      markType: 'half',
+      score: 2,
+      fullScore: 4,
+      difficulty: 1.25,
+      ocrConfidence: 0.93,
+      needsReview: false,
+      isReviewed: true,
+      reviewedAt: '2026-12-22 14:21:12',
+      source: 'ocr_paper_api',
+      knowledgePoints: [{ kpCode: 'COLLEGE_MATH-DBL-031', kpName: '二重积分的计算与交换积分次序', chapter: '重积分及其应用', confidence: 0.97 }]
+    },
+    {
+      id: 6005,
+      taskId: 106,
+      pageId: 1061,
+      pageNo: 1,
+      qid: '二.1',
+      bbox: { x: 0.01, y: 0.692, w: 0.78, h: 0.275 },
+      stem: '已知两点 $M_1(2,2,\\sqrt{2})$ 和 $M_2(1,3,0)$，求向量 $\\overrightarrow{M_1M_2}$ 的模、方向余弦和方向角。',
+      originalStem: '二、1. 已知两点 M1(2,2,√2) 和 M2(1,3,0), 求向量 M1M2 的模、方向余弦和方向角。',
+      answerText: '$\\overrightarrow{M_1M_2}=(-1,1,-\\sqrt{2})$，$|\\overrightarrow{M_1M_2}|=2$，$\\cos\\alpha=-\\frac{1}{2},\\cos\\beta=\\frac{1}{2},\\cos\\gamma=-\\frac{\\sqrt{2}}{2}$，$\\alpha=\\frac{2}{3}\\pi,\\beta=\\frac{\\pi}{3},\\gamma=\\frac{3}{4}\\pi$',
+      originalAnswer: 'M1M2=(-1,1,-√2), |M1M2|=2, α=2π/3, β=π/3, γ=3π/4',
+      markType: 'correct',
+      score: 8,
+      fullScore: 8,
+      difficulty: 0.95,
+      ocrConfidence: 0.95,
+      needsReview: false,
+      isReviewed: true,
+      reviewedAt: '2026-12-22 14:21:50',
+      source: 'ocr_paper_api',
+      knowledgePoints: [{ kpCode: 'COLLEGE_MATH-VEC-027', kpName: '空间向量数量积与向量积', chapter: '空间解析几何', confidence: 0.94 }]
+    }
+  ],
   104: [
     {
       id: 4001,
@@ -270,6 +464,72 @@ export const EXTRA_DEMO_QUESTIONS: Record<number, QuestionItem[]> = {
 }
 
 export const EXTRA_DEMO_ANALYSIS: Record<number, TaskAnalysisBundle> = {
+  106: {
+    taskId: 106,
+    summary:
+      '本卷为《高等数学 a-2》期中实拍试卷，覆盖空间向量、多元偏导与方向导数、二重积分次序交换。整体概念清晰，主要扣分点在第 6 题交换积分次序时草图正确但外层积分号遗漏上限 1，第 1 题手写涂改区已触发低置信待复核提示。',
+    weakPoints: [
+      {
+        kpCode: 'COLLEGE_MATH-DBL-031',
+        kpName: '二重积分的计算与交换积分次序',
+        chapter: '重积分及其应用',
+        mastery: 0.52,
+        examWeight: 1.45,
+        priorityScore: 0.7,
+        wrongCount: 1,
+        rootCauseName: '积分区域边界反解与上下限核验'
+      },
+      {
+        kpCode: 'COLLEGE_MATH-MUL-029',
+        kpName: '偏导数与全微分',
+        chapter: '多元函数微分法',
+        mastery: 0.78,
+        examWeight: 1.3,
+        priorityScore: 0.29,
+        wrongCount: 0,
+        rootCauseName: '一元复合函数求导法则'
+      }
+    ],
+    vlmTriggerRate: 0.2,
+    citationViolationRate: 0,
+    refusalRate: 0,
+    model: 'DeepSeek-V3 · College-Math Shard',
+    promptVer: 'v2-college-math',
+    questionAnalyses: [
+      {
+        questionId: 6004,
+        qid: '6',
+        errorType: '审题偏差',
+        minSupportSim: 0.912,
+        isRefused: false,
+        diagnosticAdvice:
+          '你已正确绘出底边 $[-2,2]$、高为 $1$ 的三角形积分域并反解出内层边界 $x\\in[2(y-1),2(1-y)]$，但外层积分号 $\\int_0$ 遗漏了上限 $1$，完整结果应为 $\\int_0^1 dy\\int_{2(y-1)}^{2(1-y)} f(x,y)\\,dx$。',
+        claims: [
+          {
+            claimId: 'cm-c1',
+            text: '原两块 $X$ 型区域合并为 $0\\le y\\le 1$、$2(y-1)\\le x\\le 2(1-y)$ 的单一 $Y$ 型三角形域，内层上下限反解准确。',
+            chunkCodes: ['COLLEGE_MATH-0205', 'COLLEGE_MATH-0207'],
+            supportSim: 0.924
+          },
+          {
+            claimId: 'cm-c2',
+            text: '手写作答中草图纵轴已标出交点 $y=1$，但誊写外层积分 $\\int_0\\,dy$ 时漏写上限 $1$，属于典型的“草图正确、上下限漏抄”失分，提交前须逐项核对内外层四处边界。',
+            chunkCodes: ['COLLEGE_MATH-0208'],
+            supportSim: 0.912
+          }
+        ],
+        rootCauseChain: [
+          { code: 'COLLEGE_MATH-DBL-031', name: '二重积分与交换积分次序', chapter: '重积分及其应用', depth: 0, mastery: 0.52, examWeight: 1.45, isTarget: true },
+          { code: 'COLLEGE_MATH-DEF-024', name: '定积分平面区域表示', chapter: '定积分应用', depth: 1, mastery: 0.68, examWeight: 1.2 },
+          { code: 'COLLEGE_MATH-MUL-029', name: '二元边界曲线反函数求解', chapter: '多元函数基础', depth: 2, mastery: 0.78, examWeight: 1.1, isRootCause: true }
+        ],
+        rootCauseEdges: [
+          { from: 'COLLEGE_MATH-MUL-029', to: 'COLLEGE_MATH-DEF-024', edgeType: 'hard' },
+          { from: 'COLLEGE_MATH-DEF-024', to: 'COLLEGE_MATH-DBL-031', edgeType: 'hard' }
+        ]
+      }
+    ]
+  },
   104: {
     taskId: 104,
     summary:
@@ -433,6 +693,30 @@ export const EXTRA_DEMO_ANALYSIS: Record<number, TaskAnalysisBundle> = {
 }
 
 export const EXTRA_DEMO_VARIANTS: Record<number, VariantQuestionItem[]> = {
+  106: [
+    {
+      id: 9601,
+      questionId: 6004,
+      qid: '6',
+      kpCode: 'COLLEGE_MATH-DBL-031',
+      kpName: '二重积分的计算与交换积分次序',
+      difficulty: 0.85,
+      stem: '交换累次积分次序：$I = \\int_0^1 dx \\int_{x^2}^{x} f(x,y)\\,dy$。',
+      answer: '$I = \\int_0^1 dy \\int_{y}^{\\sqrt{y}} f(x,y)\\,dx$',
+      explanation: '区域由 $y=x$ 与 $y=x^2$ 围成，交点 $(0,0)$、$(1,1)$，故外层 $y\\in[0,1]$，内层 $x\\in[y,\\sqrt{y}]$。'
+    },
+    {
+      id: 9602,
+      questionId: 6004,
+      qid: '6',
+      kpCode: 'COLLEGE_MATH-DBL-031',
+      kpName: '二重积分的计算与交换积分次序',
+      difficulty: 1.15,
+      stem: '交换积分次序并合并：$I = \\int_0^1 dy \\int_0^y f(x,y)\\,dx + \\int_1^2 dy \\int_0^{2-y} f(x,y)\\,dx$。',
+      answer: '$I = \\int_0^1 dx \\int_x^{2-x} f(x,y)\\,dy$',
+      explanation: '画图可知两块拼成顶点 $(0,0),(1,1),(0,2)$ 的三角形，对 $x\\in[0,1]$ 下边界 $y=x$、上边界 $y=2-x$。'
+    }
+  ],
   104: [
     {
       id: 9401,
@@ -462,6 +746,18 @@ export const EXTRA_DEMO_VARIANTS: Record<number, VariantQuestionItem[]> = {
 }
 
 export const EXTRA_DEMO_PREREQ_GRAPHS: Record<string, PrerequisiteGraph> = {
+  'COLLEGE_MATH-DBL-031': {
+    targetCode: 'COLLEGE_MATH-DBL-031',
+    nodes: [
+      { code: 'COLLEGE_MATH-DBL-031', name: '二重积分与交换积分次序', chapter: '重积分及其应用', depth: 0, mastery: 0.52, examWeight: 1.45, isTarget: true },
+      { code: 'COLLEGE_MATH-DEF-024', name: '定积分平面区域表示', chapter: '定积分应用', depth: 1, mastery: 0.68, examWeight: 1.2 },
+      { code: 'COLLEGE_MATH-MUL-029', name: '二元边界曲线反函数求解', chapter: '多元函数基础', depth: 2, mastery: 0.78, examWeight: 1.1, isRootCause: true }
+    ],
+    edges: [
+      { from: 'COLLEGE_MATH-MUL-029', to: 'COLLEGE_MATH-DEF-024', edgeType: 'hard' },
+      { from: 'COLLEGE_MATH-DEF-024', to: 'COLLEGE_MATH-DBL-031', edgeType: 'hard' }
+    ]
+  },
   'PHY-MAG-04': {
     targetCode: 'PHY-MAG-04',
     nodes: [
@@ -537,6 +833,25 @@ export const EXTRA_DEMO_REVIEWS: ReviewItem[] = [
 
 /** 按学科筛选生成离线演示学情看板 */
 export const SUBJECT_DEMO_OVERVIEWS: Record<string, MasteryOverview> = {
+  college_math: {
+    overallMastery: 0.71,
+    analyzedTasks: 1,
+    totalQuestions: 5,
+    reviewedRate: 0.8,
+    dueReviewCount: 1,
+    chapterDistribution: [
+      { chapter: '重积分及其应用', mastery: 0.52, questionCount: 1 },
+      { chapter: '多元函数微分法', mastery: 0.78, questionCount: 2 },
+      { chapter: '空间解析几何', mastery: 0.86, questionCount: 2 }
+    ],
+    errorTypeDistribution: [
+      { type: '审题偏差', count: 1 }
+    ],
+    weakTopList: [
+      { kpCode: 'COLLEGE_MATH-DBL-031', kpName: '二重积分的计算与交换积分次序', chapter: '重积分及其应用', mastery: 0.52, examWeight: 1.45, evidenceStatus: 'sufficient' },
+      { kpCode: 'COLLEGE_MATH-MUL-029', kpName: '偏导数与全微分', chapter: '多元函数微分法', mastery: 0.78, examWeight: 1.3, evidenceStatus: 'sufficient' }
+    ]
+  },
   physics_high: {
     overallMastery: 0.64,
     analyzedTasks: 1,

@@ -105,11 +105,55 @@ const sharksOptions = computed<AsciiSharksOptions>(() => ({
   fishCount: 28
 }))
 
-const starters = [
-  '帮我拆解「带电粒子在匀强磁场中的圆周运动」这类题',
-  '用苏格拉底方式问我：动量守恒的适用条件',
-  '我今晚只有 20 分钟，怎么复习效率最高？'
-]
+const SUBJECT_STARTERS: Record<string, string[]> = {
+  college_math: [
+    '帮我拆解「闭区间连续函数最值与驻点、端点核验」的常见漏步',
+    '用苏格拉底方式问我：洛必达法则与泰勒展开求极限怎么选？',
+    '我今晚只有 20 分钟，高数期中复习怎么安排效率最高？'
+  ],
+  linear_algebra: [
+    '帮我梳理「矩阵秩、线性相关性与齐次方程组解空间维数」之间的等价关系',
+    '用苏格拉底方式问我：如何判断一个实矩阵能否正交对角化？',
+    '矩阵求逆和初等行变换总算错符号，怎么建立验算习惯？'
+  ],
+  cs_408: [
+    '帮我拆解「二级页表 + TLB 缺失时的主存访问次数」计算路径',
+    '用苏格拉底方式问我：TCP 拥塞控制里慢开始与快恢复的切换条件',
+    '408 四科联动，先补操作系统还是计算机组成原理？'
+  ],
+  college_physics: [
+    '帮我拆解「刚体定轴转动动能定理与角动量守恒」的列式边界',
+    '用苏格拉底方式问我：法拉第电磁感应定律中动生与感生电动势的区别',
+    '大学物理公式多，怎样按先修关系建立错题复盘清单？'
+  ],
+  analog_circuit: [
+    '帮我区分理想运放「同相比例」与「反相比例」放大电路的闭环增益推导',
+    '用苏格拉底方式问我：如何判断放大电路中的电压/电流、串联/并联负反馈？',
+    '画小信号等效电路时容易漏画哪些支路？'
+  ],
+  digital_circuit: [
+    '帮我拆解「卡诺图化简含无关项逻辑函数」的画圈避坑点',
+    '用苏格拉底方式问我：同步时序电路状态转换表和驱动方程怎么写？',
+    'JK 触发器与 D 触发器的特性方程怎么快速互推？'
+  ],
+  programming: [
+    '帮我拆解 C 语言里「数组指针 int (*p)[4] 与指针数组 int *p[4]」的内存差异',
+    '用苏格拉底方式问我：为什么函数返回局部数组地址会触发未定义行为？',
+    '递归和链表题总出现段错误，怎么系统定位边界条件？'
+  ]
+}
+
+const starters = computed(() => {
+  const active = subjectStore.activeSubject
+  if (active && SUBJECT_STARTERS[active]) {
+    return SUBJECT_STARTERS[active]
+  }
+  return [
+    '帮我拆解「闭区间最值与导数极值点」为什么容易漏掉端点比较',
+    '用苏格拉底方式问我：二级页表在 TLB 缺失时为什么需要访问 3 次主存？',
+    '我今晚只有 20 分钟，按 FSRS 到期队列和先修薄弱点该怎么复习？'
+  ]
+})
 
 function mapServerThread(item: ServerChatThread): ChatThread {
   return {
@@ -218,6 +262,10 @@ async function newThread() {
     } catch (err) {
       toast.error(err instanceof Error ? err.message : '创建对话失败')
     }
+    return
+  }
+  if (activeThread.value && activeThread.value.messages.length === 0) {
+    nextTick(() => inputRef.value?.focus())
     return
   }
   const thread: ChatThread = {
@@ -382,7 +430,7 @@ async function send() {
     toast.error(err instanceof Error ? err.message : '对话失败，请稍后重试')
     thread.messages.push({
       role: 'assistant',
-      content: '这次请求没有成功（可能是 AI 服务或网络抖动），你可以再发一次，或先切到「直接讲解」试试。',
+      content: '这次请求没有成功（可能是 AI 服务或网络抖动），你可以再发一次，或先切到「深度拆解」试试。',
       mode: thread.mode,
       createdAt: Date.now()
     })
@@ -487,7 +535,7 @@ function formatModelBadge(model?: string): string {
             @click="selectThread(t.id)"
           >
             <span class="thread-title">{{ t.title }}</span>
-            <span class="thread-mode">{{ t.mode === 'socratic' ? '苏格拉底' : '直接讲解' }}</span>
+            <span class="thread-mode">{{ t.mode === 'socratic' ? '苏格拉底' : '深度拆解' }}</span>
             <span class="thread-del" title="删除对话" @click.stop="removeThread(t.id)">
               <Trash2 :size="12" />
             </span>
@@ -511,7 +559,7 @@ function formatModelBadge(model?: string): string {
                 </div>
               </div>
               <p class="empty-sub">
-                默认「苏格拉底引导」：先问你一个关键问题，逼你自己迈出第一步；想要完整思路就切「直接讲解」。
+                默认「苏格拉底引导」：先问你一个关键问题，引导自己迈出第一步；想要完整思路可切到「深度拆解」。
               </p>
               <div class="starter-list">
                 <button v-for="s in starters" :key="s" type="button" class="starter" @click="useStarter(s)">
@@ -526,7 +574,7 @@ function formatModelBadge(model?: string): string {
               <div class="msg-head">
                 <span class="msg-role">{{ m.role === 'user' ? '我' : 'AI 导师' }}</span>
                 <span v-if="m.role === 'assistant' && m.mode" class="msg-mode">
-                  {{ m.mode === 'socratic' ? '苏格拉底引导' : '直接讲解' }}
+                  {{ m.mode === 'socratic' ? '苏格拉底引导' : '深度拆解' }}
                 </span>
                 <span
                   v-if="m.role === 'assistant' && m.tier"

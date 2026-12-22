@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, reactive, ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
-import { ArrowRight, RefreshCw } from 'lucide-vue-next'
+import { ArrowLeft, ArrowRight, RefreshCw } from 'lucide-vue-next'
 import { api } from '@/api/client'
 import { useAuthStore } from '@/stores/auth'
 import { useMagnetic, useTilt } from '@/composables/useMotion'
@@ -10,8 +10,17 @@ import FlutedGlassBg from '@/components/motion/FlutedGlassBg.vue'
 import Sparkles from '@/components/inspira/ui/sparkles/Sparkles.vue'
 import OtpVerificationInput from '@/components/motion/OtpVerificationInput.vue'
 
+const route = useRoute()
 const router = useRouter()
 const auth = useAuthStore()
+
+function getPostAuthTarget(): string {
+  const raw = typeof route.query.redirect === 'string' ? route.query.redirect.trim() : ''
+  if (raw.startsWith('/') && !raw.startsWith('//') && !raw.startsWith('/login')) {
+    return raw
+  }
+  return '/dashboard'
+}
 
 const mode = ref<'login' | 'register'>('login')
 const sessionExpired = ref(false)
@@ -114,7 +123,7 @@ async function handleLogin() {
       false
     )
     toast.success(`欢迎回来，${res.nickname || res.username}`)
-    router.push('/dashboard')
+    router.push(getPostAuthTarget())
   } catch (err) {
     loginError.value = err instanceof Error ? err.message : '登录失败，请检查账号密码'
     toast.error(loginError.value)
@@ -154,7 +163,7 @@ async function handleRegister() {
       false
     )
     toast.success('注册并登录成功')
-    router.push('/dashboard')
+    router.push(getPostAuthTarget())
   } catch (err) {
     toast.error(err instanceof Error ? err.message : '注册失败')
   } finally {
@@ -164,8 +173,8 @@ async function handleRegister() {
 
 function enterDemo() {
   auth.enterDemoMode()
-  toast.success('已进入离线完整演示模式（含数学 / 物理 / 计算机 408 多学科真题档案）')
-  router.push('/dashboard')
+  toast.success('已进入离线完整演示模式（含多学科真题档案与先修图谱）')
+  router.push(getPostAuthTarget())
 }
 
 const cardRef = ref<HTMLElement | null>(null)
@@ -202,10 +211,16 @@ onBeforeUnmount(() => {
         :speed="1.3"
       />
       <div class="showcase-inner">
-        <div class="brand-lockup">
-          <span class="brand-mark seal">知<span class="seal-ripple" aria-hidden="true" /></span>
-          <span class="brand-name">知阅启思</span>
-          <span class="brand-tag">纸本 · 双链 · 可溯源</span>
+        <div class="brand-row">
+          <router-link to="/" class="brand-lockup">
+            <span class="brand-mark seal">知<span class="seal-ripple" aria-hidden="true" /></span>
+            <span class="brand-name">知阅启思</span>
+            <span class="brand-tag">纸本 · 双链 · 可溯源</span>
+          </router-link>
+          <router-link to="/" class="back-home-link">
+            <ArrowLeft :size="14" />
+            <span>返回首页</span>
+          </router-link>
         </div>
 
         <h1 class="hero-headline">
@@ -250,6 +265,12 @@ onBeforeUnmount(() => {
 
     <section class="auth-panel">
       <div ref="cardRef" class="auth-card paper-card tilt" data-spotlight>
+        <div class="auth-mobile-back">
+          <router-link to="/" class="back-home-link">
+            <ArrowLeft :size="14" />
+            <span>返回产品首页</span>
+          </router-link>
+        </div>
         <div class="auth-head">
           <h2>{{ mode === 'login' ? '登录研学工作台' : '创建个人隔离账号' }}</h2>
           <p>{{ mode === 'login' ? '输入账号进入个人错题与学情档案' : '手机号 + 短信验证码完成注册，邮箱可选' }}</p>
@@ -375,11 +396,48 @@ onBeforeUnmount(() => {
   max-width: 500px;
 }
 
+.brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
 .brand-lockup {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 24px;
+  text-decoration: none;
+}
+
+.back-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  text-decoration: none;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-hairline);
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.back-home-link:hover {
+  color: var(--accent-indigo);
+  border-color: var(--accent-indigo-border);
+}
+
+.auth-mobile-back {
+  display: none;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 960px) {
+  .auth-mobile-back {
+    display: flex;
+  }
 }
 
 .brand-mark {

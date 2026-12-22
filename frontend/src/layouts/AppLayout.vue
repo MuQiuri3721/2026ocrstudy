@@ -8,6 +8,7 @@ import {
   Brain,
   Clock3,
   FileUp,
+  Home,
   Layers,
   LogOut,
   MessageSquare,
@@ -305,7 +306,14 @@ const currentTitle = computed(() => {
   return '知阅启思'
 })
 
-const quickPacks = computed(() => subjectStore.packs.slice(0, 4))
+const quickPacks = computed(() => {
+  const base = subjectStore.packs.slice(0, 4)
+  const active = subjectStore.activePack
+  if (active && !base.some((p) => p.code === active.code)) {
+    return [active, ...base.slice(0, 3)]
+  }
+  return base
+})
 const currentPath = computed(() => route.path)
 const navListRef = ref<HTMLElement | null>(null)
 const hoverPill = ref({ y: 0, h: 32, visible: false })
@@ -364,7 +372,8 @@ function toggleMode() {
 
 function handleLogout() {
   auth.logout()
-  router.push('/login')
+  toast.info('已退出登录')
+  router.push('/')
 }
 
 async function syncSubjects() {
@@ -542,9 +551,13 @@ watch(() => auth.demoMode, syncSubjects)
       <div class="side-foot">
         <template v-if="!collapsed">
           <div class="foot-actions">
+            <button type="button" class="foot-mini-btn" title="返回产品首页" @click="router.push('/')">
+              <Home :size="13" />
+              <span>首页</span>
+            </button>
             <button type="button" class="foot-mini-btn" @click="auditOpen = true">
               <ShieldCheck :size="13" />
-              <span>评测审计</span>
+              <span>审计</span>
             </button>
             <button
               type="button"
@@ -554,7 +567,7 @@ watch(() => auth.demoMode, syncSubjects)
             >
               <Wifi v-if="!auth.demoMode" :size="13" />
               <WifiOff v-else :size="13" />
-              <span>{{ auth.demoMode ? '离线演示' : '实时后端' }}</span>
+              <span>{{ auth.demoMode ? '演示' : '实时' }}</span>
             </button>
           </div>
           <div class="user-row">
@@ -569,6 +582,9 @@ watch(() => auth.demoMode, syncSubjects)
           </div>
         </template>
         <template v-else>
+          <button type="button" class="rail-btn" title="返回产品首页" aria-label="返回产品首页" @click="router.push('/')">
+            <Home :size="16" />
+          </button>
           <button type="button" class="rail-btn" title="评测与防幻觉审计" aria-label="评测与防幻觉审计" @click="auditOpen = true">
             <ShieldCheck :size="16" />
           </button>
@@ -616,9 +632,7 @@ watch(() => auth.demoMode, syncSubjects)
         >
           <span class="render-hint__dot" />
           <span class="render-hint__text">
-            当前浏览器为<strong>{{ renderBackendLabel('software') }}</strong>，大面积渐变与粒子动画会退化为 CPU 光栅化，帧率约 30 FPS。
-            常见成因：本机双显卡浏览器跑在核显上、或通过远程桌面 / 虚拟显示器使用而拿不到 GPU。
-            建议：浏览器设置里确认「使用图形加速功能」为开，显卡控制面板把浏览器指定到独立显卡；远程场景请提高远程软件的画质与帧率。
+            当前为<strong>{{ renderBackendLabel('software') }}</strong>，建议在浏览器设置开启图形加速以获得更流畅动画。
           </span>
           <button type="button" class="render-hint__close" aria-label="关闭提示" @click="dismissRenderHint">
             知道了
@@ -1097,19 +1111,20 @@ watch(() => auth.demoMode, syncSubjects)
 
 .foot-actions {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
 }
 
 .foot-mini-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  padding: 5px 6px;
+  gap: 4px;
+  padding: 5px 4px;
   border-radius: 6px;
   border: 1px solid rgba(41, 61, 84, 0.65);
   background: rgba(16, 26, 38, 0.6);
+  white-space: nowrap;
   color: var(--ink-muted);
   font-size: 11px;
   font-family: var(--font-sans);
@@ -1449,26 +1464,19 @@ watch(() => auth.demoMode, syncSubjects)
   font-size: 12px;
 }
 
-/* 渲染后端提示条：仅软件渲染时出现；绝对定位，不占布局、不推动既有内容 */
+/* 渲染后端提示条：仅软件渲染时在画布顶部流内单行呈现，绝不悬浮遮挡图表与发送按钮 */
 .render-hint {
-  position: absolute;
-  bottom: 14px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 60;
   display: flex;
   align-items: center;
-  gap: 10px;
-  width: max-content;
-  max-width: min(760px, calc(100% - 24px));
-  padding: 9px 12px;
+  gap: 8px;
+  margin: 10px 22px 0;
+  padding: 6px 12px;
   border: 1px solid var(--amber-border);
-  border-radius: 10px;
-  background: rgba(28, 22, 10, 0.94);
+  border-radius: 6px;
+  background: rgba(245, 183, 49, 0.08);
+  font-size: 11.5px;
+  line-height: 1.45;
   color: var(--ink-secondary);
-  font-size: 12px;
-  line-height: 1.55;
-  box-shadow: 0 10px 30px rgba(3, 8, 16, 0.5);
 }
 
 .render-hint__dot {

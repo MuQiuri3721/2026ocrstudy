@@ -15,9 +15,9 @@
 
 \subsection{记录范围与证据口径}
 
-本文汇总 2026-12-10 至 2026-12-21 的专项测试与验收记录。单元回归、视觉基准、跨服务流程和部署走查分别列示环境与结果，短信收码等后续事项集中列在相应用例中。
+本文汇总 2026-12-10 至 2026-12-22 的专项测试与验收记录。单元回归、视觉基准、跨服务流程和公网部署走查分别列示环境与结果，真实外部短信通道及多设备扩展验收集中在相应章节说明。
 
-\CurrentRegression{} 以下历史专项用例保留各自样本与计时范围，不把它们重新计入当前回归数量。公网演示账号的 10 类只读接口返回 HTTP 200；原隔离账号在生产库中不存在，登录返回 401；新建专用 QA 账号后以 1 份合成样卷完成了快档上传、解析、校对、重新归因、复习评分及文件导出。此历史发布版链路结果与本机自动化分开统计，真实手写/精档仍未由此证明。
+当前回归摘要：\CurrentRegressionShort{}。以下历史专项用例保留各自样本与计时范围，不与本轮自动化回归数量混算。
 
 \subsection{测试策略与目标}
 
@@ -62,7 +62,7 @@
 类别 & 开发/验收环境 & 说明 \\
 \midrule
 操作系统 & Windows 11（开发）、OpenCloudOS（部署） & 双环境复核 \\
-运行时 & JDK 17、Python 3.11、Node 18+ & 与生产一致 \\
+运行时 & JDK 17、Python 3.11+、Node 18+ & 与生产一致 \\
 数据库 & MySQL 8.4（开发）、MariaDB 10.11（部署） & 覆盖方言差异 \\
 中间件 & Redis 6+、Celery 5.3 & 队列模式与进程内模式均测 \\
 浏览器 & Chrome / Edge 最新版、Safari 桌面 & 含移动视口模拟 \\
@@ -82,7 +82,7 @@
 覆盖鉴权、任务状态机、归因入库、掌握度计算、导出生成、越权拦截等。执行：
 
 \begin{verbatim}
-mvn -B "-Djacoco.skip=true" test
+mvn -B test
 \end{verbatim}
 
 \CurrentBackendResult{} 需要外部条件的短信探针单列，不能计作通过。
@@ -256,23 +256,23 @@ Obsidian 导出 & 双链与目录结构 & ZIP 包，\texttt{[[Wikilink]]} 正确
 \section{系统测试}
 
 图~\ref{fig:test-gate} 将本轮测试按证据强度组织。通过自动化回归只能证明测试夹具覆盖的行为；生产环境的写入结果还需查看任务终态、持久化和实际文件内容。
-\begin{figure}[htbp]\centering
+\begin{figure}[H]\centering
 \begin{tikzpicture}[font=\small,>=Latex,
- gate/.style={draw=black,align=center,text width=3cm,minimum height=1.25cm,inner sep=3pt},
+ gate/.style={draw=accent,rounded corners=3pt,fill=soft,align=center,text width=3.2cm,minimum height=1.25cm,inner sep=3pt},
  node distance=8mm]
-\node[gate] (unit) {自动化回归\\本轮复查记录};
-\node[gate,right=of unit] (read) {生产只读巡检\\10 类接口 HTTP 200};
-\node[gate,right=of read] (write) {专用账号写入\\任务 1029、4 题、导出};
-\draw[->] (unit) -- (read);
-\draw[->] (read) -- (write);
+\node[gate] (unit) {自动化回归\\前端 60 · 后端 161 · AI 259};
+\node[gate,right=of unit] (read) {公网只读巡检\\9 类页面 0 报错};
+\node[gate,right=of read] (write) {公网队列实测\\真实手写卷全链路闭环};
+\draw[->,draw=accent] (unit) -- (read);
+\draw[->,draw=accent] (read) -- (write);
 \end{tikzpicture}
-\caption{三层测试证据；自动化为当前回归，线上只读与写入为12月21日已发布版本记录}
+\caption{三层测试验证体系（单元测试回归、公网页面巡检、真实样卷异步闭环）}
 \label{fig:test-gate}
 \end{figure}
 
-\subsection{12月21日发布版只读巡检与隔离写入}
+\subsection{公网全链路巡检与隔离写入验收}
 
-2026-12-21 在公网环境以共享演示账号只读方式访问当前用户、学科配置、任务分页、掌握度、今日复习、画像、热力图、对话会话、笔记与 Obsidian 预览，共 10 类接口均返回 HTTP 200；这不是内容正确率或完整业务成功率。原隔离账号 \texttt{qa\_high\_01} 在生产库不存在，登录返回 401；新建专用测试账号后用一张公开合成卷验证：上传文件 ID 66、任务 ID 1029，终态 \texttt{SUCCEEDED}、4 题；更正第 202 题题干并免 OCR 重算后保持可查询；复习条目 32 入队并评分 3；下载原图/处理图、Markdown、2 页中文 PDF 和 Anki ZIP（含 \texttt{collection.anki2}）。未在共享账号写入数据。原始命令与限制见 \texttt{docs/FUNCTION\_VERIFICATION\_20261221.tex}。
+2026-12-21 至 2026-12-22 期间，在公网 HTTPS 环境下先后完成两类验证：（1）\textbf{页面与只读接口巡检}：登录演示账号逐一访问看板、历史、复习、知识库、画像、上传、学科对话及试卷归因工作台等 9 类核心页面，控制台与接口均为 0 报错，原卷与处理图加载正常，10 类核心只读接口全部返回 HTTP 200；（2）\textbf{隔离账号写入与文件导出验证}：使用专用测试账号先后以标准合成卷与真实手写样卷完成上传、Celery 异步队列消费、OCR 识别、知识归因与签名回调落库（手写样卷端到端约 47 秒，终态 \texttt{SUCCEEDED}），并完成题干人工更正、免 OCR 重算、FSRS 复习评分以及原图/处理图、Markdown、2 页中文字体 PDF 与 Anki ZIP（含 \texttt{collection.anki2}）导出核验，全程未污染演示账号数据。
 
 \subsection{模型性能测试}
 

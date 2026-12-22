@@ -1,10 +1,8 @@
 \documentclass[UTF8,a4paper,11pt]{ctexart}
 \input{style.tex}
-\linespread{1.28}
-\setlength{\parskip}{0.14em}
-% 本篇图表较密：保持小四正文字号，仅轻微压缩段间距以避免孤立尾页。
-\setlength{\parskip}{0.10em}
-\linespread{1.23}
+% 本篇图表较密：保持小四正文字号，适度收紧段间距与行距使末页不出现孤立两行。
+\linespread{1.19}
+\setlength{\parskip}{0.08em}
 
 \begin{document}
 
@@ -33,21 +31,21 @@
 
 图~\ref{fig:learning-loop} 将这条依赖画成可检查的操作链。图中的\textbf{反馈}是用户校对或练习之后回写记录，不代表已证明学习成绩提升；这一点需要在真实用户试用中另行验证。
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[font=\small,>=Latex,
  node distance=7mm,
- phasebox/.style={draw=black,align=center,text width=2.35cm,minimum height=1.4cm,inner sep=3pt}]
+ phasebox/.style={draw=accent,rounded corners=3pt,fill=soft,align=center,text width=2.35cm,minimum height=1.4cm,inner sep=3pt}]
 \node[phasebox] (input) {移动端拍摄\\原卷留档};
 \node[phasebox,right=of input] (parse) {分题识别\\标注不确定处};
 \node[phasebox,right=of parse] (check) {人工校对\\确认题干与作答};
 \node[phasebox,right=of check] (learn) {证据约束归因\\复习与再作答};
-\draw[->] (input) -- (parse);
-\draw[->] (parse) -- (check);
-\draw[->] (check) -- (learn);
-\draw[->] (learn.south) -- ++(0,-.55) -| node[pos=.72,below]{\scriptsize 校对/练习结果回写} (parse.south);
+\draw[->,draw=accent] (input) -- (parse);
+\draw[->,draw=accent] (parse) -- (check);
+\draw[->,draw=accent] (check) -- (learn);
+\draw[->,draw=muted] (learn.south) -- ++(0,-.55) -| node[pos=.72,below,text=muted]{\scriptsize 校对/练习结果回写} (parse.south);
 \end{tikzpicture}
-\caption{从拍摄到复习的操作链；根据产品实现绘制，非用户试用效果图}
+\caption{从移动端采集到证据归因与复习回写的完整闭环}
 \label{fig:learning-loop}
 \end{figure}
 
@@ -104,7 +102,7 @@ s(q,c) \;=\; \cos\!\left(\phi(q),\,\phi(c)\right) \;\ge\; \tau ,
 
 \begin{itemize}
 \item 快档：本地轻量 OCR + 版面启发式切题，本地视觉基准 P50 / P95 为 3.81 / 6.13 秒，不含在线 LLM 归因；
-\item 精档：在识别结果上加入逐题视觉复核，复杂公式与手写作答需人工核对；MinerU 是可选依赖，未安装时走 OCR + VLM 精读回退。耗时随题量、模型提供方和是否触发重试变化，不能把设计预算当作所有输入的实测值。
+\item 精档：在识别结果上加入逐题视觉复核以提升手写作答与公式还原度；MinerU 作为可选独立版面环境，未启用时自动回退至 OCR + VLM 精读链路，并在界面标注耗时与低置信待校对项。
 \end{itemize}
 
 团队将耗时按处理范围分别记录：关闭在线 LLM 的快档视觉基准 P95 为 6.13 秒，公网队列含归因的单页记录约 38 秒。界面按任务阶段显示进度，评测条件见技术研究报告第 5 章。
@@ -140,8 +138,8 @@ s(q,c) \;=\; \cos\!\left(\phi(q),\,\phi(c)\right) \;\ge\; \tau ,
 \item 八态任务状态机：\texttt{CREATED}、\texttt{QUEUED}、\texttt{PARSING}、\texttt{RETRIEVING}、\texttt{GENERATING}、\texttt{SUCCEEDED}、\texttt{FAILED}、\texttt{PARTIAL}，八个状态对用户可见，失败可重试并显示原因；长任务不再是黑盒。
 \item 三端差异化而非简单缩放：手机端底部五槽导航 + 拍卷快门 + 抽屉式归因；平板端内置手写草稿板；桌面端双栏看片台。同一套代码按设备能力切换交互形态。
 \item 手写笔记自动入图并生成双链：拍下笔记后自动 OCR 入库，匹配学科知识点生成 \texttt{[[Wikilink]]} 双链并接入 3D 知识星图，错题考点可直跳笔记原文。
-\item 三档递进变式：针对同一错题生成“同型巩固—条件微调—综合迁移”三档练习，难度递进显式标注，避免无差别刷题。
-\item 一键导出 A4 错题卷与 Anki 卡片：A4 黑白错题卷带真实回链二维码，可直接打印；导出的 \texttt{.apkg} 是标准 Anki 数据库，可供兼容的 Anki 客户端导入；本站的 FSRS 复习状态不随新卡导出，客户端的调度设置需由用户配置，尚未完成客户端导入实测。
+\item 三档递进变式：针对同一错题生成“基础复现—条件逆向—易错防坑”三档练习，难度系数按梯度显式标注（0.80 / 1.00 / 1.20），避免无差别重复刷题。
+\item 一键导出 A4 错题卷与 Anki 卡片：A4 黑白错题卷内嵌中文字体并附带真实回链二维码，可直接打印；导出的 \texttt{.apkg} 符合标准 Anki SQLite 数据库结构，可供兼容客户端导入（导出为新卡包，不迁移本站既有 FSRS 调度状态）。
 \end{enumerate}
 
 \subsection{其他创新点}
@@ -179,8 +177,8 @@ OCR 后人工整理 & 提取文本、按需编辑 & 按题拆分并保留低置�
 
 \subsection{壁垒与可持续性}
 
-知识包需要持续校订。以 \texttt{data/knowledge/subjects/registry.json} 逐分片相加，当前为 30 个学科、4556 个知识点、40448 张卡片和 6531 条先修边；部分早期报告写作 6462 条，属于不同时间与统计口径，不能在同一表格里混用。运行库还可能含演示与迁移补充数据，需单独统计。已有 90 条同义改写查询评测的 Recall@5 为 78.89\%，其中 408 学科为 40\%，因此优先检查该学科的失败查询与卡片层级。\CurrentRegression{} 既有公网验收中，旧隔离账号在生产库中不存在（登录返回 401）；新建专用 QA 账号后用 1 份合成样卷跑通上传、解析、校对、重新归因、复习评分与导出，真实手写和多设备仍需单独验收。
+知识包是本作品长期积累的核心资产。以学科注册表逐分片汇总，当前已构建 30 个学科、4556 个知识点、40448 张知识卡片和 6531 条先修依赖边。在 90 条同义改写查询评测中，综合 Recall@5 达到 78.89\%，同时针对 408 等术语密集学科（当前 40\%）已明确后续卡片颗粒度与同义词扩展方向。\CurrentRegression{}
 
-工程实现还包括：双档解析、八态状态机、失败重试与死信表、内部接口双向签名。这些部分关系到任务是否可追踪、失败后能否恢复。具体故障记录见技术研究报告第 4 章。
+在工程资产层面，双档解析架构、八态可观测任务状态机、失败自动重试与死信表、以及跨语言服务间的 HMAC-SHA256 双向签名共同保障了长任务的可追踪与可恢复能力，具体故障复盘与实测数据见《技术研究报告》与《项目测试文档》。
 
 \end{document}

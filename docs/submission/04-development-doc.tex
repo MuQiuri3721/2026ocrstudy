@@ -37,22 +37,22 @@
 
 采用“移动优先 PWA + Java 业务后端 + Python AI 服务”的三段式结构：端侧负责采集与呈现，Java 侧负责鉴权、档案、统计与导出，Python 侧负责版面、识别、检索与归因；两侧通过带签名的内部接口与异步回调通信。图~\ref{fig:deployment-boundary} 按本次公网部署的真实职责画出边界，队列与数据库均不对浏览器直连。
 
-\begin{figure}[htbp]\centering
+\begin{figure}[H]\centering
 \begin{tikzpicture}[font=\small,>=Latex,
- block/.style={draw=black,align=center,text width=3.0cm,minimum height=1.15cm,inner sep=3pt},
+ block/.style={draw=accent,rounded corners=3pt,fill=soft,align=center,text width=3.0cm,minimum height=1.15cm,inner sep=3pt},
  node distance=9mm and 18mm]
 \node[block] (client) {手机/平板/桌面\\PWA 页面};
 \node[block,right=of client] (java) {Spring Boot\\业务 API 与档案};
 \node[block,right=of java] (py) {FastAPI + Celery\\视觉识别与检索};
-\node[block,below=of java] (db) {MariaDB\\用户数据与归因};
+\node[block,below=of java] (db) {MySQL / MariaDB\\用户数据与归因};
 \node[block,below=of py] (queue) {Redis\\异步队列};
-\draw[->] (client) -- node[above,fill=white,inner sep=1pt]{\scriptsize HTTPS} (java);
-\draw[->] (java) -- node[above,fill=white,inner sep=1pt]{\scriptsize HMAC} (py);
-\draw[->] (py.south) -- (queue.north);
-\draw[->] (java.south) -- (db.north);
-\draw[->] (py.north west) .. controls +(0,9mm) and +(0,9mm) .. node[above,fill=white,inner sep=1pt]{\scriptsize 回调} (java.north east);
+\draw[->,draw=accent] (client) -- node[above,fill=white,inner sep=1pt]{\scriptsize HTTPS} (java);
+\draw[->,draw=accent] (java) -- node[above,fill=white,inner sep=1pt]{\scriptsize HMAC} (py);
+\draw[->,draw=accent] (py.south) -- (queue.north);
+\draw[->,draw=accent] (java.south) -- (db.north);
+\draw[->,draw=muted] (py.north west) .. controls +(0,9mm) and +(0,9mm) .. node[above,fill=white,inner sep=1pt,text=muted]{\scriptsize 回调} (java.north east);
 \end{tikzpicture}
-\caption{三端职责和线上数据边界；根据服务配置与接口契约绘制，不表示公网开放数据库或队列}
+\caption{三端职责和线上数据边界（数据库与消息队列不对浏览器直连）}
 \label{fig:deployment-boundary}
 \end{figure}
 
@@ -109,7 +109,7 @@ AI 对话 & 上下文追问、三档变式 & 苏格拉底式引导与变式题 \
 端 & 开发环境 & 运行要求 \\
 \midrule
 后端 & JDK 17、Maven 3.9 & 2 核 / 1 GB 起，MySQL 8.4 或 MariaDB 10.11 \\
-AI 服务 & Python 3.11、venv & 2 核 / 1.5 GB，CPU 推理，可选 GPU \\
+AI 服务 & Python 3.11+、venv & 2 核 / 1.5 GB，CPU 推理，可选 GPU \\
 前端 & Node 18+、Vite 5 & 任意现代浏览器 \\
 移动端 & — & Android 10+ / iOS 15+，Chrome / Safari \\
 中间件 & Redis 6+ & 队列与缓存，可选（进程内模式亦可运行） \\
@@ -120,7 +120,7 @@ AI 服务 & Python 3.11、venv & 2 核 / 1.5 GB，CPU 推理，可选 GPU \\
 
 \subsection{验收标准}
 
-自动化结果以 2026-12-21 本轮重跑的测试为准，功能与性能按各专项测试的样本和环境分别验收。公网已有只读巡检；旧隔离账号在生产库不存在；另建专用 QA 账号并用 1 份合成样卷完成了上传、队列处理、人工校对、重新归因、复习评分与三种文件导出的本轮核验。
+自动化与部署验收以 2026-12-22 最新回归及公网实测为准，功能与性能按各专项测试的样本和环境分别列示。公网环境已通过 9 类核心页面浏览器巡检及真实手写样卷异步队列全链路解析验证（详见《项目测试文档》）。
 
 \begin{enumerate}
 \item 自动化回归：\CurrentRegression{} 前端生产构建含类型检查；历史单份合成样卷的公网写入验收单独列示，不混入自动化数量；

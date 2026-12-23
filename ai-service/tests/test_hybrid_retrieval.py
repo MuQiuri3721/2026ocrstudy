@@ -143,3 +143,28 @@ def test_lru_caches_hybrid_shards_and_bm25(tmp_path):
 
     retriever.search("cs_408", "页表", top_k=1, hybrid=True)
     assert retriever.load_count == 3
+
+
+def test_cs408_synonym_expansion_boosts_paraphrased_bm25(tmp_path):
+    from app.rag.synonyms import expand_query
+
+    expanded = expand_query("系统发生抖动怎么处理", subject="cs_408")
+    assert "页面置换" in expanded and "工作集" in expanded
+
+    _write_shard(
+        tmp_path,
+        "cs_408",
+        _rows(
+            "cs_408",
+            [
+                "TCP 三次握手与连接建立",
+                "页面置换算法与工作集缺页率控制",
+                "二叉树前序遍历非递归实现",
+            ],
+            [[0.5, 0.5], [0.5, 0.5], [0.5, 0.5]],
+        ),
+    )
+    retriever = MultiSubjectRetriever(subjects_root=tmp_path, embedder=FixedQueryEmbedder())
+    results = retriever.search("cs_408", "系统发生抖动怎么处理", top_k=1, hybrid=True)
+    assert results
+    assert results[0].chunk_code == "cs_408-1"

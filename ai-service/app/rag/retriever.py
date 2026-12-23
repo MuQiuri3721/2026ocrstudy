@@ -13,6 +13,7 @@ from app.core.config import settings
 from app.rag.bm25 import BM25Index
 from app.rag.embedder import Embedder, get_embedder
 from app.rag.index_reader import ChunkIndex, RetrievedChunk, load_chunks
+from app.rag.synonyms import expand_query
 
 HYBRID_ALPHA = 0.7
 """向量余弦权重；BM25 归一化后占 0.3，且融合分不低于余弦分以保持 0.20 召回阈值语义。"""
@@ -113,15 +114,16 @@ class MultiSubjectRetriever:
         shard = self._get_shard(subject)
         if not hybrid:
             return shard.index.search(query, top_k=top_k)
-        return self._hybrid_search(shard, query, top_k=top_k)
+        return self._hybrid_search(shard, query, top_k=top_k, subject=subject)
 
-    def _hybrid_search(self, shard: _Shard, query: str, top_k: int) -> list[RetrievedChunk]:
+    def _hybrid_search(self, shard: _Shard, query: str, top_k: int,
+                       subject: str | None = None) -> list[RetrievedChunk]:
         """向量余弦 + 归一化 BM25 融合；融合分取 max(余弦, 0.7·余弦 + 0.3·BM25)，不破坏 0.20 阈值。"""
         count = len(shard.index)
         if count == 0:
             return []
         cosine = shard.index.score_all(query)
-        bm25 = self._bm25_for(shard).scores(query)
+        bm25 = self._bm25_for(shard).scores(expand_query(query, subject=subject))
         max_bm25 = float(bm25.max()) if bm25.size else 0.0
         if max_bm25 > 0:
             normalized = bm25 / max_bm25

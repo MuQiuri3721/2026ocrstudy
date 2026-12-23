@@ -3,14 +3,12 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import {
   ArrowRight,
-  BookOpen,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
   Compass,
   Cpu,
   ExternalLink,
-  FileSearch,
   GitBranch,
   Layers,
   LogIn,
@@ -54,6 +52,7 @@ const countTests = useCountUp(() => (statsVisible.value ? 482 : 0), 820)
 type PaperMode = 'fast' | 'precise'
 interface PaperQuestionHotspot {
   id: string
+  qidParam: string
   qidLabel: string
   shortTitle: string
   status: 'half' | 'review' | 'correct'
@@ -76,6 +75,7 @@ interface PaperQuestionHotspot {
 const paperHotspots: PaperQuestionHotspot[] = [
   {
     id: 'q6',
+    qidParam: '6',
     qidLabel: '第 6 题',
     shortTitle: '交换积分次序',
     status: 'half',
@@ -104,6 +104,7 @@ const paperHotspots: PaperQuestionHotspot[] = [
   },
   {
     id: 'q1',
+    qidParam: '1',
     qidLabel: '第 1 题',
     shortTitle: '空间向量叉积',
     status: 'review',
@@ -130,6 +131,7 @@ const paperHotspots: PaperQuestionHotspot[] = [
   },
   {
     id: 'q3',
+    qidParam: '3',
     qidLabel: '第 3 题',
     shortTitle: '复合二元偏导',
     status: 'correct',
@@ -400,7 +402,7 @@ function enterWorkspace() {
 
 function enterDemoMode(targetPath = '/dashboard') {
   auth.enterDemoMode()
-  if (targetPath === '/task/106') {
+  if (targetPath.startsWith('/task/106')) {
     subjectStore.setActiveSubject('college_math')
   }
   router.push(targetPath)
@@ -744,7 +746,7 @@ function jumpSection(id: string) {
                   type="button"
                   class="lp-link-btn"
                   data-spark="vermilion"
-                  @click="enterDemoMode('/task/106')"
+                  @click="enterDemoMode(`/task/106?q=${currentHotspot.qidParam}`)"
                 >
                   <span>在归因台打开此卷</span>
                   <ExternalLink :size="13" />
@@ -2558,8 +2560,15 @@ function jumpSection(id: string) {
   }
 
   .lp-hero__metrics {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding-top: 16px;
+  }
+  .lp-metric-cell strong {
+    font-size: 13.5px;
+  }
+  .lp-metric-cell span {
+    font-size: 11px;
   }
 
   .lp-stepper__track {

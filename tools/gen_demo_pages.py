@@ -66,7 +66,7 @@ def font(size, bold=False):
 def draw_header(d: ImageDraw.ImageDraw, subject: str, title: str):
     f_small = font(19)
     f_title = font(30, bold=True)
-    d.text((80, 44), "姓名：陈明远      学号：20250318      班级：高三(7)班", font=f_small, fill="#333333")
+    d.text((80, 44), "姓名：示例同学      学号：20250318      班级：课程示例班", font=f_small, fill="#333333")
     d.text((700, 44), f"科目：{subject}", font=f_small, fill="#333333")
     d.line([(80, 84), (920, 84)], fill="#888888", width=1)
     tw = d.textlength(title, font=f_title)

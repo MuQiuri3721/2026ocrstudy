@@ -30,11 +30,11 @@ export const DEMO_PAPER_RAW_SVG = toSvgDataUrl(`
     <!-- 左侧密封线（含考生隐私信息） -->
     <line x1="94" y1="30" x2="94" y2="1245" stroke="#5A5346" stroke-width="1.4" stroke-dasharray="8 6"/>
     <text x="58" y="340" font-family="SimSun, serif" font-size="16" fill="#3B352A" transform="rotate(-90, 58, 340)">密　封　线　内　不　要　答　题</text>
-    <text x="64" y="690" font-family="Microsoft YaHei, sans-serif" font-size="14" fill="#2A2620" transform="rotate(-90, 64, 690)">班级：高三(7)班　姓名：陈明远　准考证号：20260718042</text>
+    <text x="64" y="690" font-family="Microsoft YaHei, sans-serif" font-size="14" fill="#2A2620" transform="rotate(-90, 64, 690)">班级：课程示例班　姓名：示例同学　准考证号：20260718042</text>
 
     <!-- 页眉标题与个人隐私信息 -->
     <text x="515" y="76" text-anchor="middle" font-family="SimSun, serif" font-size="24" font-weight="bold" fill="#22201C">2026 届高三数学阶段性诊断测试（一）</text>
-    <text x="128" y="114" font-family="Microsoft YaHei, sans-serif" font-size="14" fill="#3A352C">姓名：陈明远　　学号：20250318　　考场：第04考场　　满分：150分</text>
+    <text x="128" y="114" font-family="Microsoft YaHei, sans-serif" font-size="14" fill="#3A352C">姓名：示例同学　　学号：20250318　　考场：第04考场　　满分：150分</text>
     <line x1="118" y1="130" x2="906" y2="130" stroke="#3B352A" stroke-width="1.8"/>
 
     <!-- 红色公章（测试红笔检测印章过滤） -->

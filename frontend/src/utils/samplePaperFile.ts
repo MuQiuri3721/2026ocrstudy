@@ -24,7 +24,7 @@ const TEMPLATES: Record<string, SampleTemplate> = {
   math_high: {
     fileName: '2026届高三数学阶段性诊断测试（一）.png',
     headerTitle: '2026届高三数学阶段性诊断测试（一）',
-    studentLine: '姓名：陈明远    考号：20260718    班级：高三(7)班',
+    studentLine: '姓名：示例同学    考号：20260718    班级：课程示例班',
     leftLines: [
       '1. 已知函数 f(x) = x ln x - ax，讨论单调性。',
       '解：f\'(x) = ln x + 1 - a，令 f\'(x) = 0...',
@@ -58,7 +58,7 @@ const TEMPLATES: Record<string, SampleTemplate> = {
   physics_high: {
     fileName: '2026届高三物理力学与电磁学诊断卷.png',
     headerTitle: '2026届高三物理 · 力学与电磁学诊断测试',
-    studentLine: '姓名：陈明远    考号：20260718    班级：高三(7)班',
+    studentLine: '姓名：示例同学    考号：20260718    班级：课程示例班',
     leftLines: [
       '1. 带电粒子以 v 与 2v 垂直射入匀强磁场 B。',
       '解：R = mv/(qB)，误判周期 T 与速度成反比。',
@@ -75,7 +75,7 @@ const TEMPLATES: Record<string, SampleTemplate> = {
   chemistry_high: {
     fileName: '高三化学反应原理与电化学阶段测.png',
     headerTitle: '高中化学 · 反应原理与电化学阶段测试',
-    studentLine: '姓名：陈明远    考号：20260718    班级：高三(7)班',
+    studentLine: '姓名：示例同学    考号：20260718    班级：课程示例班',
     leftLines: [
       '1. 已知可逆反应 N2 + 3H2 <=> 2NH3，判断平衡移动。',
       '解：增大压强平衡向气体分子数减小方向移动。',
@@ -92,7 +92,7 @@ const TEMPLATES: Record<string, SampleTemplate> = {
   english_high: {
     fileName: '高中英语语法填空与阅读理解诊断卷.png',
     headerTitle: '高中英语 · 非谓语动词与长难句诊断卷',
-    studentLine: 'Name: Chen Mingyuan    ID: 20260718    Class: 7',
+    studentLine: 'Name: Sample Student    ID: 20260718    Class: A',
     leftLines: [
       '1. _____ (see) from the top, the city looks bright.',
       'Ans: Seeing (misused active participle -> Seen)',
@@ -109,7 +109,7 @@ const TEMPLATES: Record<string, SampleTemplate> = {
   chinese_high: {
     fileName: '高中语文文言文与现代文论证测试.png',
     headerTitle: '高中语文 · 文言虚词与论述类文本测验',
-    studentLine: '姓名：陈明远    考号：20260718    班级：高三(7)班',
+    studentLine: '姓名：示例同学    考号：20260718    班级：课程示例班',
     leftLines: [
       '1. 辨析“之”“其”在文言句中的代词与助词用法。',
       '答：混淆主谓之间取消句子独立性的“之”。',
@@ -126,7 +126,7 @@ const TEMPLATES: Record<string, SampleTemplate> = {
   cs_408: {
     fileName: '计算机专业基础408操作系统与数据结构模拟卷.png',
     headerTitle: '计算机专业基础 408 · 操作系统与数据结构模拟卷',
-    studentLine: '姓名：陈明远    准考证号：2026040812    专业：计算机技术',
+    studentLine: '姓名：示例同学    准考证号：2026040812    专业：计算机技术',
     leftLines: [
       '1. TLB 耗时 10ns，主存 100ns，命中率 90%，求 EAT。',
       '解：误算为 110ns，正确为 0.9*110+0.1*210=120ns。',

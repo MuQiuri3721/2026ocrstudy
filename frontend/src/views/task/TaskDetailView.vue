@@ -437,7 +437,7 @@ async function loadAll() {
     const byQuery = wantedQ
       ? qs.find((q) => String(q.id) === wantedQ || q.qid === wantedQ)
       : undefined
-    const firstWrong = qs.find((q) => q.markType === 'wrong')
+    const firstWrong = qs.find((q) => q.markType === 'wrong') ?? qs.find((q) => q.markType === 'half')
     selectedQuestionId.value = byQuery?.id ?? firstWrong?.id ?? qs[0]?.id ?? null
     if (byQuery) {
       await nextTick()

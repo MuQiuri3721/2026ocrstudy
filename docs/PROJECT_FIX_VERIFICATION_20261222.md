@@ -68,3 +68,10 @@
 ## 本地与云端运行状态
 
 云端 `zhiyue-backend`、`zhiyue-ai`、`zhiyue-ai-worker` 于本轮切换后均为 active，公网已运行本轮新代码。本机保留此前为检查启动的5173与8080实例及既有Office应用，未擅自关闭或重启：5173继续服务本机前端源码，8080是修复前的H2内存审计实例。若需把本地8080也切换到本轮版本，应先确认；重启会丢失该实例的内存审计数据。
+
+## 2026-12-23 增量修订与全栈优化记录
+
+- **前端体验与归因聚焦**：`TaskDetailView.vue` 在无 `wrong` 错题时回落聚焦 `half` 半对题（如 `/task/106` 默认落点第 6 题 2/4 分）；`HomeView.vue` 真实高数样卷交互灯箱“在归因台打开此卷”按钮支持携带 `?q=` 深链直达对应题号，移除未使用图标导入，并将 520px 以下移动端首屏指标卡改为 3 列紧凑横排；ECharts 已确认使用 `echarts/core` 按需加载（无需额外改写）。
+- **脱敏与示例一致性**：清理 `demoPaperSvg.ts`、`samplePaperFile.ts`、`tools/gen_demo_pages.py` 与线上 `demo` 账号残留占位信息，统一替换为“示例同学 / 课程示例班”。
+- **AI 检索增强**：新增 `ai-service/app/rag/synonyms.py` 覆盖 CS 408 与理工科高频同义词/概念关联扩展，接入 `MultiSubjectRetriever._hybrid_search` 的 BM25 稀疏通道（保持向量余弦下界与 ONNX 推理延迟不变），并补充单元测试。
+- **线上部署与缓存策略**：`/etc/nginx/snippets/zhiyue-site.conf` 对 `/build-info.json` 与 `/index.html` 显式配置 `no-store, no-cache, must-revalidate`；前端测试 `61/61` 通过（与 V2.0 门面及全栈优化后同步）。

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { buildDemoMathPaperFile } from '@/utils/samplePaperFile'
 import { getDemoPaperSvgs } from '@/data/demoPaperSvg'
-import { DEFAULT_SUBJECT_PACKS } from '@/stores/subject'
+import { DEFAULT_SUBJECT_PACKS, normalizeStageLabel } from '@/stores/subject'
 import {
   DEMO_ANALYSIS,
   DEMO_CHUNKS,
@@ -120,5 +120,23 @@ describe('demoData referential integrity', () => {
     const phySvg = decodeURIComponent(getDemoPaperSvgs('physics_high').processed)
     expect(phySvg).toContain('物理')
     expect(phySvg).not.toContain('高三数学')
+  })
+
+  it('aligns 34 subject packs (11 university) and stage normalization for HomeView tabs', () => {
+    expect(DEFAULT_SUBJECT_PACKS).toHaveLength(34)
+    const uniPacks = DEFAULT_SUBJECT_PACKS.filter((p) => p.stage === '大学 / 考研')
+    expect(uniPacks).toHaveLength(11)
+    const uniCodes = new Set(uniPacks.map((p) => p.code))
+    for (const code of ['database_systems', 'discrete_math', 'probability_stats', 'software_engineering']) {
+      expect(uniCodes.has(code)).toBe(true)
+    }
+    expect(normalizeStageLabel('university')).toBe('大学 / 考研')
+    expect(normalizeStageLabel('大学 / 考研')).toBe('大学 / 考研')
+    expect(normalizeStageLabel('high')).toBe('高中')
+    expect(normalizeStageLabel('高中')).toBe('高中')
+    expect(normalizeStageLabel('middle')).toBe('初中')
+    expect(normalizeStageLabel('初中')).toBe('初中')
+    expect(normalizeStageLabel('primary')).toBe('小学')
+    expect(normalizeStageLabel('小学')).toBe('小学')
   })
 })

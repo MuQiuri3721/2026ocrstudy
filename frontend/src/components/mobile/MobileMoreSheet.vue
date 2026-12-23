@@ -2,6 +2,9 @@
 import { useRouter } from 'vue-router'
 import { BookMarked, Brain, ChevronRight, Layers, LogOut, MessageSquare, ShieldCheck, Wifi, WifiOff } from 'lucide-vue-next'
 import MobileBottomSheet from './MobileBottomSheet.vue'
+import { useSubjectStore } from '@/stores/subject'
+
+const subjectStore = useSubjectStore()
 
 defineProps<{
   open: boolean
@@ -60,7 +63,7 @@ function go(path: string) {
     <div class="sheet-group">
       <button type="button" class="sheet-row" @click="emit('update:open', false); emit('openCatalog')">
         <Layers :size="18" class="sheet-icon" />
-        <span class="sheet-label">切换学科知识包（30 学科）</span>
+        <span class="sheet-label">切换学科知识包（{{ subjectStore.packs.length }} 学科）</span>
         <ChevronRight :size="16" class="sheet-arrow" />
       </button>
       <button type="button" class="sheet-row" @click="emit('update:open', false); emit('openAudit')">

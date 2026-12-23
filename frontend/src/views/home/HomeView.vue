@@ -22,7 +22,7 @@ import {
 } from 'lucide-vue-next'
 import { api } from '@/api/client'
 import { useAuthStore } from '@/stores/auth'
-import { useSubjectStore, DEFAULT_SUBJECT_PACKS } from '@/stores/subject'
+import { useSubjectStore, DEFAULT_SUBJECT_PACKS, normalizeStageLabel } from '@/stores/subject'
 import { useCountUp } from '@/composables/useMotion'
 import MathText from '@/components/MathText.vue'
 
@@ -47,7 +47,7 @@ const totalCardCount = computed(() =>
 const statsVisible = ref(false)
 const countSubjects = useCountUp(() => (statsVisible.value ? totalSubjectCount.value : 0), 700)
 const countKps = useCountUp(() => (statsVisible.value ? totalKpCount.value : 0), 820)
-const countTests = useCountUp(() => (statsVisible.value ? 481 : 0), 760)
+const countTests = useCountUp(() => (statsVisible.value ? 484 : 0), 760)
 
 /* ---------- 首屏真实高数实拍卷交互灯箱 ---------- */
 type PaperMode = 'fast' | 'precise'
@@ -206,15 +206,21 @@ function onCurtainPointerUp() {
 
 /* ---------- 学科底座交互 ---------- */
 type StageTab = 'university' | 'high' | 'middle' | 'primary' | 'all'
+const STAGE_LABEL_MAP: Record<Exclude<StageTab, 'all'>, string> = {
+  university: '大学 / 考研',
+  high: '高中',
+  middle: '初中',
+  primary: '小学'
+}
 const activeStage = ref<StageTab>('university')
 
 const stageTabs = computed<Array<{ id: StageTab; label: string; count: number }>>(() => {
   const list = packsList.value
   return [
-    { id: 'university', label: '大学自建原创', count: list.filter((p) => p.stage === 'university').length },
-    { id: 'high', label: '高中分片', count: list.filter((p) => p.stage === 'high').length },
-    { id: 'middle', label: '初中分片', count: list.filter((p) => p.stage === 'middle').length },
-    { id: 'primary', label: '小学分片', count: list.filter((p) => p.stage === 'primary').length },
+    { id: 'university', label: '大学自建原创', count: list.filter((p) => normalizeStageLabel(p.stage) === STAGE_LABEL_MAP.university).length },
+    { id: 'high', label: '高中分片', count: list.filter((p) => normalizeStageLabel(p.stage) === STAGE_LABEL_MAP.high).length },
+    { id: 'middle', label: '初中分片', count: list.filter((p) => normalizeStageLabel(p.stage) === STAGE_LABEL_MAP.middle).length },
+    { id: 'primary', label: '小学分片', count: list.filter((p) => normalizeStageLabel(p.stage) === STAGE_LABEL_MAP.primary).length },
     { id: 'all', label: '全部学科', count: list.length }
   ]
 })
@@ -222,7 +228,8 @@ const stageTabs = computed<Array<{ id: StageTab; label: string; count: number }>
 const filteredSubjects = computed(() => {
   const list = packsList.value
   if (activeStage.value === 'all') return list
-  return list.filter((p) => p.stage === activeStage.value)
+  const targetStage = STAGE_LABEL_MAP[activeStage.value]
+  return list.filter((p) => normalizeStageLabel(p.stage) === targetStage)
 })
 
 const stageSummary = computed(() => {
@@ -700,8 +707,8 @@ onBeforeUnmount(() => {
           <article v-for="pack in filteredSubjects" :key="pack.code" class="subject-card">
             <div class="sub-head">
               <strong>{{ pack.name }}</strong>
-              <span v-if="pack.code === 'cs_408' || pack.stage === 'university'" class="sub-badge">
-                {{ pack.stage === 'university' ? '大学 / 自建' : '核心分片' }}
+              <span v-if="pack.code === 'cs_408' || normalizeStageLabel(pack.stage) === '大学 / 考研'" class="sub-badge">
+                {{ normalizeStageLabel(pack.stage) === '大学 / 考研' ? '大学 / 自建' : '核心分片' }}
               </span>
             </div>
             <div class="sub-stats num-tabular">

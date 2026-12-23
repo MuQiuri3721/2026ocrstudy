@@ -379,7 +379,8 @@ export function adaptLiveGraph(raw: AnyRec, targetCode: string): PrerequisiteGra
       name: String(n.name || code),
       chapter: String(n.chapter || n.module || '对应学科章节'),
       depth,
-      mastery: n.mastery != null ? Number(n.mastery) : 0,
+      mastery: n.mastery != null ? Number(n.mastery) : 0.5,
+      untested: n.mastery == null,
       examWeight: Number(n.examWeight ?? 1.0),
       isTarget: code === targetCode,
       isRootCause: depth === maxDepth && maxDepth > 0

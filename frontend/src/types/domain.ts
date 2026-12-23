@@ -147,6 +147,7 @@ export interface PrerequisiteNode {
   examWeight: number
   isRootCause?: boolean
   isTarget?: boolean
+  untested?: boolean
 }
 
 export interface PrerequisiteEdge {

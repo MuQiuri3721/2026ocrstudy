@@ -335,6 +335,7 @@ public class InteractiveStudyController {
         String errorStep = "";
         String feedback = "";
         String improvementTip = "";
+        String model = "self_report";
         if (aiMode) {
             Map<String, Object> grade = gradeAnswer(variant, userAnswer);
             score = Math.max(0, Math.min(100, intValue(grade.get("score"), 0)));
@@ -345,6 +346,8 @@ public class InteractiveStudyController {
             errorStep = stringValue(grade.get("errorStep"));
             feedback = stringValue(grade.get("feedback"));
             improvementTip = stringValue(grade.get("improvementTip"));
+            String gm = stringValue(grade.get("model"));
+            model = gm.isEmpty() ? "ai_grader" : gm;
         } else {
             verdict = body == null ? "" : stringValue(body.get("result")).trim().toLowerCase();
             if (!"correct".equals(verdict) && !"wrong".equals(verdict)) {
@@ -376,6 +379,7 @@ public class InteractiveStudyController {
         resp.put("errorStep", errorStep);
         resp.put("feedback", feedback);
         resp.put("improvementTip", improvementTip);
+        resp.put("model", model);
         resp.put("masteryBefore", mastery.before());
         resp.put("masteryAfter", mastery.after());
         resp.put("autoEnqueuedReview", autoEnqueued);

@@ -146,13 +146,16 @@ function masteryColor(score: number): string {
                 <div
                   class="meter-fill"
                   :style="{
-                    width: `${Math.max(8, Math.round(data.mastery * 100))}%`,
-                    backgroundColor: masteryColor(data.mastery)
+                    width: `${data.untested ? 50 : Math.max(8, Math.round(data.mastery * 100))}%`,
+                    backgroundColor: data.untested ? '#647D96' : masteryColor(data.mastery)
                   }"
                 />
               </div>
-              <span class="meter-val num-tabular" :style="{ color: masteryColor(data.mastery) }">
-                {{ Math.round(data.mastery * 100) }}%
+              <span
+                class="meter-val num-tabular"
+                :style="{ color: data.untested ? '#93ACC6' : masteryColor(data.mastery) }"
+              >
+                {{ data.untested ? '待测' : `${Math.round(data.mastery * 100)}%` }}
               </span>
             </div>
             <button

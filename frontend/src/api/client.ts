@@ -77,11 +77,6 @@ import {
   adaptLiveVariant
 } from './liveAdapters'
 
-/** 演示模式占位图形码；真实模式由后端 easy-captcha 生成 */
-const DEMO_CAPTCHA_IMAGE = `data:image/svg+xml,${encodeURIComponent(
-  "<svg xmlns='http://www.w3.org/2000/svg' width='130' height='48'><rect width='130' height='48' fill='#f3f2ec'/><text x='16' y='33' font-family='monospace' font-size='22' fill='#1f1f1f'>DEMO</text></svg>"
-)}`
-
 export const http = axios.create({
   baseURL: '/api',
   timeout: 15000
@@ -107,7 +102,11 @@ http.interceptors.response.use(
   (error) => {
     const status = Number(error?.response?.status ?? 0)
     const url = String(error?.config?.url ?? '')
-    const isAuthEntry = url.includes('/auth/login') || url.includes('/auth/register')
+    const isAuthEntry =
+      url.includes('/auth/login') ||
+      url.includes('/auth/register') ||
+      url.includes('/auth/captcha') ||
+      url.includes('/auth/code/')
     // 把后端统一响应体里的中文提示搬到 error.message，
     // 否则调用方只会弹 axios 的「Request failed with status code 401」。
     const serverMessage = error?.response?.data?.message
@@ -189,19 +188,15 @@ export const api = {
 
   // ---------------- F1 认证鉴权 ----------------
   async getCaptcha(): Promise<CaptchaResponse> {
-    if (isDemo()) {
-      return { captchaId: 'demo-cap-001', image: DEMO_CAPTCHA_IMAGE }
-    }
+    // 认证与注册入口始终直连后端，避免离线演示模式切换注册时拿到假图形码
     return unwrap(await http.post<ApiResponse<CaptchaResponse>>('/auth/captcha'))
   },
 
   async sendEmailCode(email: string): Promise<void> {
-    if (isDemo()) return
     unwrap(await http.post<ApiResponse<void>>('/auth/code/email', { email }))
   },
 
   async sendSmsCode(phone: string, captchaId: string, captchaCode: string): Promise<void> {
-    if (isDemo()) return
     unwrap(await http.post<ApiResponse<void>>('/auth/code/sms', { phone, captchaId, captchaCode }))
   },
 
@@ -212,16 +207,10 @@ export const api = {
     phone: string
     smsCode: string
   }): Promise<AuthResponse> {
-    if (isDemo()) {
-      return { token: 'demo-jwt-zhiyue-2026', userId: 1001, username: payload.username, nickname: payload.username }
-    }
     return unwrap(await http.post<ApiResponse<AuthResponse>>('/auth/register', payload))
   },
 
   async login(username: string, password: string): Promise<AuthResponse> {
-    if (isDemo()) {
-      return { token: 'demo-jwt-zhiyue-2026', userId: 1001, username, nickname: '示例同学 · 课程复盘' }
-    }
     return unwrap(await http.post<ApiResponse<AuthResponse>>('/auth/login', { username, password }))
   },
 

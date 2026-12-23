@@ -111,7 +111,6 @@ async function handleLogin() {
   submitting.value = true
   loginError.value = ''
   try {
-    auth.logout()
     const res = await api.login(loginForm.username.trim(), loginForm.password)
     auth.setSession(
       res.token,
@@ -153,7 +152,6 @@ async function handleRegister() {
   }
   submitting.value = true
   try {
-    auth.logout()
     const res = await api.register({
       username: regForm.username.trim(),
       password: regForm.password,

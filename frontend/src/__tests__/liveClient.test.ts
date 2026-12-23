@@ -1,10 +1,14 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { AI_REQUEST_TIMEOUT_MS, NOTE_OCR_TIMEOUT_MS, api, http } from '@/api/client'
 
-vi.mock('@/stores/auth', () => ({ useAuthStore: () => ({ demoMode: false }) }))
+let mockDemoMode = false
+vi.mock('@/stores/auth', () => ({ useAuthStore: () => ({ demoMode: mockDemoMode }) }))
 vi.mock('vue-sonner', () => ({ toast: { error: vi.fn(), success: vi.fn(), info: vi.fn() } }))
 
-afterEach(() => vi.restoreAllMocks())
+afterEach(() => {
+  mockDemoMode = false
+  vi.restoreAllMocks()
+})
 
 describe('live task archive', () => {
   it('loads every backend page so older tasks remain searchable', async () => {
@@ -48,5 +52,36 @@ describe('AI request budgets', () => {
     expect(AI_REQUEST_TIMEOUT_MS).toBeGreaterThan(65000)
     expect(NOTE_OCR_TIMEOUT_MS).toBeGreaterThan(120000)
     expect(http.defaults.timeout).toBe(15000)
+  })
+})
+
+describe('auth endpoints in demo mode', () => {
+  it('always hits real backend for captcha, sms, login, and register even when demoMode is active', async () => {
+    mockDemoMode = true
+    const post = vi.spyOn(http, 'post')
+      .mockResolvedValueOnce({ data: { code: 0, data: { captchaId: 'cap-real-1', image: 'data:image/png;base64,abc' } } })
+      .mockResolvedValueOnce({ data: { code: 0, data: null } })
+      .mockResolvedValueOnce({ data: { code: 0, data: { token: 'jwt-real', userId: 42, username: 'alice' } } })
+      .mockResolvedValueOnce({ data: { code: 0, data: { token: 'jwt-reg', userId: 43, username: 'bob' } } })
+
+    const cap = await api.getCaptcha()
+    expect(cap.captchaId).toBe('cap-real-1')
+    await api.sendSmsCode('13800138000', 'cap-real-1', 'ABCD')
+    const loginRes = await api.login('alice', 'secret123')
+    expect(loginRes.token).toBe('jwt-real')
+    const regRes = await api.register({
+      username: 'bob',
+      password: 'password123',
+      phone: '13800138000',
+      smsCode: '123456'
+    })
+    expect(regRes.token).toBe('jwt-reg')
+
+    expect(post.mock.calls.map((c) => c[0])).toEqual([
+      '/auth/captcha',
+      '/auth/code/sms',
+      '/auth/login',
+      '/auth/register'
+    ])
   })
 })

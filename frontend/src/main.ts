@@ -63,16 +63,23 @@ for (const plugin of [
 app.use(autoAnimatePlugin)
 
 // 渲染后端自检：软件渲染时给出根因提示（只加标记与控制台警告，不改任何既有显示）
+import { toast } from 'vue-sonner'
 import { reportRenderBackend } from './utils/renderBackend'
 reportRenderBackend()
 app.mount('#app')
 
 if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
   const hadController = Boolean(navigator.serviceWorker.controller)
-  let reloading = false
+  let prompted = false
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (!hadController || reloading) return
-    reloading = true
-    window.location.reload()
+    if (!hadController || prompted) return
+    prompted = true
+    toast.info('检测到新版本已就绪，为保护当前编辑内容未自动刷新', {
+      duration: 12000,
+      action: {
+        label: '立即刷新',
+        onClick: () => window.location.reload()
+      }
+    })
   })
 }

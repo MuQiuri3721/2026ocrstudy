@@ -13,8 +13,8 @@ const emit = defineEmits<{
 }>()
 
 const levels: Array<{ id: EffortLevel; label: string; tip: string }> = [
-  { id: 'light', label: '轻提示', tip: '点拨关键一步' },
-  { id: 'socratic', label: '苏格拉底引导', tip: '循序反问推演' },
+  { id: 'light', label: '快速点拨', tip: '点拨关键一步' },
+  { id: 'socratic', label: '启发引导', tip: '循序反问推演' },
   { id: 'deep', label: '深度拆解', tip: '完整规范解答' }
 ]
 

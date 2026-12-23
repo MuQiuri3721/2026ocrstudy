@@ -104,9 +104,8 @@ onMounted(async () => {
         <h1 class="sheet-title">{{ task.fileName }}</h1>
         <div class="sheet-meta num-tabular">
           <span>任务编号：{{ task.taskNo }}</span>
-          <span>链路追踪：{{ task.traceId }}</span>
           <span>生成日期：{{ task.finishedAt || task.createdAt }}</span>
-          <span>模型引擎：{{ analysis.model }}</span>
+          <span>诊断依据：学科知识库双校验</span>
         </div>
       </header>
 

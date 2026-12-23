@@ -532,6 +532,12 @@ onBeforeUnmount(() => {
   mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
 }
 
+@media (max-width: 768px) {
+  .pf-atmo {
+    display: none;
+  }
+}
+
 .pf-mast,
 .pf-spread,
 .pf-campaign,

@@ -12,7 +12,18 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SUBJECTS_ROOT = PROJECT_ROOT / "data" / "knowledge" / "subjects"
 
-ENGINEERING = ("digital_circuit", "analog_circuit", "college_physics", "programming", "college_math", "linear_algebra")
+ENGINEERING = (
+    "digital_circuit",
+    "analog_circuit",
+    "college_physics",
+    "programming",
+    "college_math",
+    "linear_algebra",
+    "probability_stats",
+    "discrete_math",
+    "database_systems",
+    "software_engineering",
+)
 
 FORMULA_MARKS = ("=", "≈", "⊕", "≥", "≤")
 

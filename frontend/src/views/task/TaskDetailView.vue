@@ -321,6 +321,13 @@ async function handleRetryFailedTask() {
   }
 }
 
+function variantTierLabel(difficulty?: number): string {
+  const d = typeof difficulty === 'number' ? difficulty : 1.0
+  if (d < 0.9) return '基础复现'
+  if (d <= 1.05) return '条件逆向'
+  return '易错防坑'
+}
+
 async function resolveFallbackTaskId(): Promise<number | null> {
   try {
     const scoped = await api.listTasks(undefined, subjectStore.activeSubject)
@@ -372,17 +379,25 @@ async function loadAll() {
       return
     }
 
+    if (task.value && task.value.id !== resolvedId) {
+      task.value = null
+      questions.value = []
+      analysis.value = null
+      variants.value = []
+      selectedQuestionId.value = null
+    }
+
     let t: ParseTaskItem
     try {
       t = await api.getTask(resolvedId)
     } catch (firstErr) {
-      // 切换离线/实时模式或访问已删任务时自动跳转到当前用户最新可用任务
-      const fallbackId = await resolveFallbackTaskId()
-      if (fallbackId && fallbackId !== resolvedId) {
-        await router.replace(`/task/${fallbackId}`)
-        return
-      }
-      throw firstErr
+      task.value = null
+      questions.value = []
+      analysis.value = null
+      variants.value = []
+      selectedQuestionId.value = null
+      captureLoadError(firstErr, '任务不存在或无权访问')
+      return
     }
 
     if (hydrateOwnerTaskId !== resolvedId) {
@@ -985,7 +1000,10 @@ useSwipe(mobileSwipeEl, {
             <div v-if="selectedVariants.length" v-auto-animate class="variants-list">
               <div v-for="v in selectedVariants" :key="v.id" class="variant-card">
                 <div class="variant-head">
-                  <span class="pill-badge pill-badge--indigo">{{ v.kpName }}</span>
+                  <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap">
+                    <span class="pill-badge pill-badge--indigo">{{ v.kpName }}</span>
+                    <span class="pill-badge pill-badge--jade">{{ variantTierLabel(v.difficulty) }}</span>
+                  </div>
                   <span class="num-tabular diff-tag">难度系数 {{ v.difficulty.toFixed(2) }}</span>
                 </div>
                 <MathText :content="v.stem" block />
@@ -1326,6 +1344,7 @@ useSwipe(mobileSwipeEl, {
             <div v-for="v in selectedVariants" :key="v.id" class="variant-card">
               <div class="variant-head">
                 <span class="pill-badge pill-badge--indigo">{{ v.kpName }}</span>
+                <span class="pill-badge pill-badge--jade">{{ variantTierLabel(v.difficulty) }}</span>
               </div>
               <MathText :content="v.stem" block />
               <button type="button" class="reveal-btn" @click="revealedVariants[v.id] = !revealedVariants[v.id]">

@@ -2,7 +2,7 @@
   "version": "multi-subject-v1",
   "mode": "all_k12",
   "source": "e:\\kaifa\\软件创新大赛\\.cache\\cn-math",
-  "totalKnowledgePoints": 4556,
+  "totalKnowledgePoints": 4649,
   "subjects": [
     {
       "code": "analog_circuit",
@@ -225,6 +225,26 @@
       "faissReady": true
     },
     {
+      "code": "database_systems",
+      "name": "数据库系统原理",
+      "stage": "大学",
+      "category": "University",
+      "hasMathFormula": true,
+      "description": "数据库系统原理（大学核心）：关系代数、SQL 与窗口函数、函数依赖与范式（1NF–BCNF）、B+ 树索引、事务 ACID、并发控制（2PL/MVCC）与崩溃恢复。",
+      "sourceLicense": "自建原创（依据公开教学大纲与经典教材章节体系整理，未摘录原文）",
+      "kpCount": 17,
+      "edgeCount": 17,
+      "taxonomyPath": "subjects/database_systems/taxonomy.json",
+      "chunksPath": "subjects/database_systems/chunks.json",
+      "indexPath": "subjects/database_systems/index/faiss.index",
+      "chunkCount": 102,
+      "vectorDim": 512,
+      "p50Ms": 0.8171,
+      "p95Ms": 6.3726,
+      "indexBytes": 208941,
+      "faissReady": true
+    },
+    {
       "code": "digital_circuit",
       "name": "数字电子技术",
       "stage": "大学",
@@ -242,6 +262,26 @@
       "p50Ms": 13.594,
       "p95Ms": 18.0806,
       "indexBytes": 579629,
+      "faissReady": true
+    },
+    {
+      "code": "discrete_math",
+      "name": "离散数学",
+      "stage": "大学",
+      "category": "University",
+      "hasMathFormula": true,
+      "description": "离散数学（大学计算机核心）：数理逻辑、集合与二元关系、函数与基数、图论、代数系统与组合计数完整先修图谱。",
+      "sourceLicense": "自建原创（依据公开教学大纲与经典教材章节体系整理，未摘录原文）",
+      "kpCount": 27,
+      "edgeCount": 30,
+      "taxonomyPath": "subjects/discrete_math/taxonomy.json",
+      "chunksPath": "subjects/discrete_math/chunks.json",
+      "indexPath": "subjects/discrete_math/index/faiss.index",
+      "chunkCount": 175,
+      "vectorDim": 512,
+      "p50Ms": 0.7519,
+      "p95Ms": 5.9551,
+      "indexBytes": 358445,
       "faissReady": true
     },
     {
@@ -565,6 +605,26 @@
       "faissReady": true
     },
     {
+      "code": "probability_stats",
+      "name": "概率论与数理统计",
+      "stage": "大学",
+      "category": "University",
+      "hasMathFormula": true,
+      "description": "概率论与数理统计（大学）：随机事件、常见分布、数字特征、极限定理、参数估计与假设检验（t/χ²/F 检验）完整先修链。",
+      "sourceLicense": "自建原创（依据公开教学大纲与经典教材章节体系整理，未摘录原文）",
+      "kpCount": 32,
+      "edgeCount": 39,
+      "taxonomyPath": "subjects/probability_stats/taxonomy.json",
+      "chunksPath": "subjects/probability_stats/chunks.json",
+      "indexPath": "subjects/probability_stats/index/faiss.index",
+      "chunkCount": 220,
+      "vectorDim": 512,
+      "p50Ms": 0.7624,
+      "p95Ms": 6.618,
+      "indexBytes": 450605,
+      "faissReady": true
+    },
+    {
       "code": "programming",
       "name": "程序设计基础（C 语言）",
       "stage": "大学",
@@ -602,6 +662,26 @@
       "p50Ms": 5.6319,
       "p95Ms": 7.5313,
       "indexBytes": 4829229,
+      "faissReady": true
+    },
+    {
+      "code": "software_engineering",
+      "name": "软件工程",
+      "stage": "大学",
+      "category": "University",
+      "hasMathFormula": false,
+      "description": "软件工程（大学核心）：过程模型与敏捷、需求工程、UML 建模、软件体系结构、设计模式、软件测试（白盒/黑盒）、重构与 DevOps 完整知识链。",
+      "sourceLicense": "自建原创（依据公开教学大纲与经典教材章节体系整理，未摘录原文）",
+      "kpCount": 17,
+      "edgeCount": 17,
+      "taxonomyPath": "subjects/software_engineering/taxonomy.json",
+      "chunksPath": "subjects/software_engineering/chunks.json",
+      "indexPath": "subjects/software_engineering/index/faiss.index",
+      "chunkCount": 103,
+      "vectorDim": 512,
+      "p50Ms": 0.8363,
+      "p95Ms": 7.187,
+      "indexBytes": 210989,
       "faissReady": true
     }
   ]

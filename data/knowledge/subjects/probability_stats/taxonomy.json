@@ -1,0 +1,784 @@
+{
+  "subject": "probability_stats",
+  "version": "engineering-authored-v1",
+  "source": "public-syllabus",
+  "sourceLicense": "自建原创（依据公开教学大纲与经典教材章节体系整理，未摘录原文）",
+  "stage": "大学",
+  "category": "University",
+  "points": [
+    {
+      "code": "PROBABILITY_STATS-EVT-001",
+      "name": "样本空间与随机事件运算",
+      "module": "随机事件与概率",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "随机事件与概率",
+      "curriculum_ref": "probability_stats:EVT",
+      "exam_weight": 1.3,
+      "prerequisites": [],
+      "description": "样本空间 Ω 是全部可能结果的集合，随机事件是 Ω 的子集；事件间满足并、交、差、对立及德摩根律 (A∪B)' = A'∩B'、互不相容 A∩B = ∅。",
+      "mastery_criteria": [
+        "能用集合运算表示「至少发生一个」「恰发生一个」等复合事件。",
+        "能区分互斥（互不相容）与对立事件的包含关系。",
+        "能熟练运用德摩根律化简复杂事件表达式。"
+      ],
+      "diagnostic_question": {
+        "question": "用事件 A、B、C 表示「A、B、C 中至多发生一个」？",
+        "answer": "至多发生一个等价于任意两个不同时发生，即 (AB)'∩(AC)'∩(BC)'，也可写成 A'B'C'∪AB'C'∪A'BC'∪A'B'C。"
+      },
+      "root_reason": "常见错误是将「互斥」与「独立」混为一谈，或混淆「至多一个」与「至少一个」。"
+    },
+    {
+      "code": "PROBABILITY_STATS-EVT-002",
+      "name": "古典概型与几何概型",
+      "module": "随机事件与概率",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "随机事件与概率",
+      "curriculum_ref": "probability_stats:EVT",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROBABILITY_STATS-EVT-001"
+      ],
+      "description": "古典概型要求样本空间有限且等可能，P(A) = |A|/|Ω|；几何概型要求区域有界且均匀分布，P(A) = μ(A)/μ(Ω)（长度、面积或体积之比）。",
+      "mastery_criteria": [
+        "能辨别排列与组合场景并正确计算样本点总数。",
+        "能通过画二维可行域用面积比求解会面问题等几何概率。",
+        "能检验是否满足等可能性前提。"
+      ],
+      "diagnostic_question": {
+        "question": "袋中有 3 红 2 白共 5 球，不放回任取 2 球，恰为 1 红 1 白的概率是多少？",
+        "answer": "P = C(3,1)C(2,1) / C(5,2) = 6 / 10 = 0.6。"
+      },
+      "root_reason": "常见错误是在分子按有序排列计数而分母按无序组合计数，导致口径不一致。"
+    },
+    {
+      "code": "PROBABILITY_STATS-EVT-003",
+      "name": "概率加法公式与容斥原理",
+      "module": "随机事件与概率",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "随机事件与概率",
+      "curriculum_ref": "probability_stats:EVT",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROBABILITY_STATS-EVT-001"
+      ],
+      "description": "对任意事件 A、B 有 P(A∪B) = P(A) + P(B) - P(AB)；三事件满足 P(A∪B∪C) = P(A)+P(B)+P(C)-P(AB)-P(AC)-P(BC)+P(ABC)，差事件满足 P(A-B) = P(A) - P(AB)。",
+      "mastery_criteria": [
+        "能直接套用二事件和三事件加法公式求并事件概率。",
+        "能利用 P(A-B) = P(A) - P(AB) 求解非包含关系的差概率。",
+        "能借助文氏图检查各项正负号是否漏项。"
+      ],
+      "diagnostic_question": {
+        "question": "已知 P(A)=0.5，P(B)=0.4，P(AB)=0.2，求 P(A∪B) 与 P(A-B)。",
+        "answer": "P(A∪B) = 0.5+0.4-0.2 = 0.7；P(A-B) = P(A)-P(AB) = 0.5-0.2 = 0.3。"
+      },
+      "root_reason": "常见错误是直接把 P(A-B) 算成 P(A)-P(B)，忽略 B 未必包含于 A。"
+    },
+    {
+      "code": "PROBABILITY_STATS-EVT-004",
+      "name": "条件概率与乘法公式",
+      "module": "随机事件与概率",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "随机事件与概率",
+      "curriculum_ref": "probability_stats:EVT",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "PROBABILITY_STATS-EVT-003"
+      ],
+      "description": "在 P(A) > 0 条件下，条件概率定义为 P(B|A) = P(AB) / P(A)；乘法公式 P(ABC) = P(A)P(B|A)P(C|AB) 将联合概率拆成逐步条件概率之积。",
+      "mastery_criteria": [
+        "能从定义出发计算给定条件下的事件概率。",
+        "能用乘法公式处理不放回抽样等序贯试验。",
+        "能区分 P(B|A) 与 P(AB) 的样本空间差异。"
+      ],
+      "diagnostic_question": {
+        "question": "已知 P(A)=0.6，P(AB)=0.24，求 P(B|A)。",
+        "answer": "P(B|A) = P(AB)/P(A) = 0.24/0.6 = 0.4。"
+      },
+      "root_reason": "常见错误是把条件概率 P(B|A) 当成联合概率 P(AB) 或写反分子分母。"
+    },
+    {
+      "code": "PROBABILITY_STATS-EVT-005",
+      "name": "全概率公式与贝叶斯公式",
+      "module": "随机事件与概率",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "随机事件与概率",
+      "curriculum_ref": "probability_stats:EVT",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROBABILITY_STATS-EVT-004"
+      ],
+      "description": "若 B_1,…,B_n 构成样本空间划分，则全概率公式 P(A) = Σ P(B_i)P(A|B_i)；贝叶斯公式 P(B_k|A) = P(B_k)P(A|B_k) / Σ P(B_i)P(A|B_i) 用于由结果反推原因的后验概率。",
+      "mastery_criteria": [
+        "能构造完备事件组（划分）并列出先验概率与条件概率。",
+        "能用全概率公式由因推果，用贝叶斯公式由果溯因。",
+        "能用树状图快速核对路径乘积与分母之和。"
+      ],
+      "diagnostic_question": {
+        "question": "甲乙两厂产品各占 60% 和 40%，次品率分别为 2% 和 5%，任取一件为次品，求其来自甲厂的概率。",
+        "answer": "P(次) = 0.6×0.02 + 0.4×0.05 = 0.032；P(甲|次) = 0.012 / 0.032 = 0.375。"
+      },
+      "root_reason": "常见错误是混淆 P(次|甲) 与 P(甲|次)，直接拿次品率当作后验概率。"
+    },
+    {
+      "code": "PROBABILITY_STATS-EVT-006",
+      "name": "事件独立性与伯努利概型",
+      "module": "随机事件与概率",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "随机事件与概率",
+      "curriculum_ref": "probability_stats:EVT",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROBABILITY_STATS-EVT-004"
+      ],
+      "description": "若 P(AB) = P(A)P(B)，则称 A 与 B 相互独立；n 重独立重复试验（伯努利概型）中事件 A 恰发生 k 次的概率为 P_n(k) = C(n,k) p^k (1-p)^{n-k}。",
+      "mastery_criteria": [
+        "能用 P(AB) = P(A)P(B) 检验两事件独立性，并区分两两独立与相互独立。",
+        "能利用独立性简化串并联系统可靠性计算。",
+        "能识别 n 重伯努利试验并套用二项概率公式。"
+      ],
+      "diagnostic_question": {
+        "question": "某系统由两个独立元件并联，单个正常工作概率均为 0.8，求系统正常工作的概率。",
+        "answer": "并联至少一个正常：P = 1 - (1-0.8)^2 = 1 - 0.04 = 0.96。"
+      },
+      "root_reason": "常见错误是把三事件两两独立误认为三事件相互独立（漏验 P(ABC)=P(A)P(B)P(C)）。"
+    },
+    {
+      "code": "PROBABILITY_STATS-RV1-007",
+      "name": "分布函数及其性质",
+      "module": "一维随机变量",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "一维随机变量",
+      "curriculum_ref": "probability_stats:RV1",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "PROBABILITY_STATS-EVT-001"
+      ],
+      "description": "随机变量 X 的分布函数 F(x) = P(X ≤ x) 满足单调不减、右连续、F(-∞)=0、F(+∞)=1；区间概率 P(a < X ≤ b) = F(b) - F(a)，单点概率 P(X=a) = F(a) - F(a-0)。",
+      "mastery_criteria": [
+        "能检验给定函数是否可作为合法分布函数。",
+        "能由分布律或概率密度积分求分布函数并写清分段区间。",
+        "能区分含端点与不含端点的区间概率计算。"
+      ],
+      "diagnostic_question": {
+        "question": "已知连续型随机变量 X 的分布函数 F(x)，求 P(a ≤ X ≤ b) 与 P(X > a)。",
+        "answer": "连续型单点概率为 0，故 P(a ≤ X ≤ b) = F(b)-F(a)，P(X > a) = 1 - F(a)。"
+      },
+      "root_reason": "常见错误是对离散型分布函数忽略左极限跳跃值，错把 P(X=a) 算为 0。"
+    },
+    {
+      "code": "PROBABILITY_STATS-RV1-008",
+      "name": "常见离散型分布（二项与泊松）",
+      "module": "一维随机变量",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "一维随机变量",
+      "curriculum_ref": "probability_stats:RV1",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROBABILITY_STATS-EVT-006",
+        "PROBABILITY_STATS-RV1-007"
+      ],
+      "description": "二项分布 X~B(n,p) 满足 P(X=k)=C(n,k)p^k(1-p)^{n-k}；泊松分布 X~P(λ) 满足 P(X=k)=λ^k e^{-λ}/k!；几何分布刻画首次成功前的试验次数，具备无记忆性。",
+      "mastery_criteria": [
+        "能根据试验背景判断应建二项、泊松还是几何分布模型。",
+        "能利用泊松定理（n 大 p 小时 λ=np）近似计算二项概率。",
+        "能写出各离散分布的归一化条件 Σ p_k = 1。"
+      ],
+      "diagnostic_question": {
+        "question": "若 X ~ P(2)，求 P(X ≥ 1)。",
+        "answer": "P(X ≥ 1) = 1 - P(X=0) = 1 - e^{-2}。"
+      },
+      "root_reason": "常见错误是忘记 k=0 项导致概率之和不为 1，或错把泊松参数 λ 当成方差之外的量。"
+    },
+    {
+      "code": "PROBABILITY_STATS-RV1-009",
+      "name": "概率密度函数与常见连续分布",
+      "module": "一维随机变量",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "一维随机变量",
+      "curriculum_ref": "probability_stats:RV1",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROBABILITY_STATS-RV1-007"
+      ],
+      "description": "连续型随机变量满足 f(x) ≥ 0 且 ∫_{-∞}^{+∞} f(x)dx = 1，F(x) = ∫_{-∞}^x f(t)dt；常见有均匀分布 U(a,b) 与指数分布 E(λ)（f(x)=λe^{-λx}, x>0，具无记忆性）。",
+      "mastery_criteria": [
+        "能利用 ∫ f(x)dx = 1 确定未知常数 c。",
+        "能熟练写出均匀分布与指数分布的密度函数与分布函数。",
+        "能运用指数分布无记忆性 P(X > s+t | X > s) = P(X > t) 简化计算。"
+      ],
+      "diagnostic_question": {
+        "question": "设 X 的密度函数 f(x) = c x (0 ≤ x ≤ 2)，其余为 0，求常数 c。",
+        "answer": "由 ∫_0^2 c x dx = 2c = 1，得 c = 1/2。"
+      },
+      "root_reason": "常见错误是积分上下限未按分段有效区间截断，或在指数分布中混淆参数 λ 与均值 1/λ。"
+    },
+    {
+      "code": "PROBABILITY_STATS-RV1-010",
+      "name": "正态分布与标准化计算",
+      "module": "一维随机变量",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "一维随机变量",
+      "curriculum_ref": "probability_stats:RV1",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "PROBABILITY_STATS-RV1-009"
+      ],
+      "description": "正态分布 X ~ N(μ, σ^2) 密度关于 x = μ 对称；经标准化 Z = (X-μ)/σ ~ N(0,1)，任意区间概率满足 P(a < X ≤ b) = Φ((b-μ)/σ) - Φ((a-μ)/σ)，且 Φ(-z) = 1 - Φ(z)。",
+      "mastery_criteria": [
+        "能完成一般正态到标准正态的线性标准化变换。",
+        "能查标准正态分布表并结合 3σ 准则估算概率。",
+        "能由给定置信概率反查分位数 z_{α/2}。"
+      ],
+      "diagnostic_question": {
+        "question": "设 X ~ N(10, 4)，用 Φ 表示 P(8 < X ≤ 14)。",
+        "answer": "σ = 2，P(8 < X ≤ 14) = Φ((14-10)/2) - Φ((8-10)/2) = Φ(2) - Φ(-1) = Φ(2) + Φ(1) - 1。"
+      },
+      "root_reason": "常见错误是把 N(μ, σ^2) 中的第二参数 σ^2 直接当成标准差 σ 代入分母。"
+    },
+    {
+      "code": "PROBABILITY_STATS-RV1-011",
+      "name": "一维随机变量函数的分布",
+      "module": "一维随机变量",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "一维随机变量",
+      "curriculum_ref": "probability_stats:RV1",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROBABILITY_STATS-RV1-009"
+      ],
+      "description": "求 Y = g(X) 的分布首选分布函数法：F_Y(y) = P(g(X) ≤ y)，再对 y 求导得密度 f_Y(y)；若 g 严格单调可微，可用公式 f_Y(y) = f_X(h(y)) |h'(y)|。",
+      "mastery_criteria": [
+        "能用分布函数法处理非单调函数（如 Y = X^2）。",
+        "能准确写出 Y 的取值范围（支撑集）并校验边界。",
+        "能记住正态变量的线性变换仍服从正态分布。"
+      ],
+      "diagnostic_question": {
+        "question": "设 X ~ U(0, 1)，求 Y = 2X + 1 的分布。",
+        "answer": "Y 的取值范围为 (1, 3)，由线性变换得 Y ~ U(1, 3)，密度 f_Y(y) = 1/2 (1 < y < 3)。"
+      },
+      "root_reason": "常见错误是套用单调公式时漏加导数绝对值 |h'(y)|，或忘记转换新变量的取值区间。"
+    },
+    {
+      "code": "PROBABILITY_STATS-RV2-012",
+      "name": "二维随机变量联合分布与边缘分布",
+      "module": "多维随机变量",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "多维随机变量",
+      "curriculum_ref": "probability_stats:RV2",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROBABILITY_STATS-RV1-009"
+      ],
+      "description": "二维连续型 (X,Y) 的联合密度 f(x,y) ≥ 0 且 ∬ f(x,y)dxdy = 1；边缘密度通过把另一变量积掉得到：f_X(x) = ∫_{-∞}^{+∞} f(x,y)dy，f_Y(y) = ∫_{-∞}^{+∞} f(x,y)dx。",
+      "mastery_criteria": [
+        "能由联合分布律（表）求行和与列和得到边缘分布律。",
+        "能根据二维积分区域的边界准确确定求边缘密度的积分上下限。",
+        "能通过二维区域二重积分计算 P((X,Y) ∈ D)。"
+      ],
+      "diagnostic_question": {
+        "question": "若 (X,Y) 在区域 0 < y < x < 1 上服从均匀分布，求联合密度 f(x,y) 与边缘密度 f_X(x)。",
+        "answer": "区域面积为 1/2，故 f(x,y)=2；f_X(x) = ∫_0^x 2 dy = 2x (0 < x < 1)。"
+      },
+      "root_reason": "常见错误是求边缘密度时对变量 x、y 的积分上下限画错区域边界。"
+    },
+    {
+      "code": "PROBABILITY_STATS-RV2-013",
+      "name": "条件分布与二维随机变量独立性",
+      "module": "多维随机变量",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "多维随机变量",
+      "curriculum_ref": "probability_stats:RV2",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "PROBABILITY_STATS-RV2-012"
+      ],
+      "description": "条件密度定义为 f_{X|Y}(x|y) = f(x,y) / f_Y(y)（f_Y(y) > 0）；X 与 Y 相互独立的充要条件是联合密度等于边缘密度之积 f(x,y) = f_X(x)f_Y(y)（几乎处处成立）。",
+      "mastery_criteria": [
+        "能求离散型与连续型的条件分布并写清给定条件取值范围。",
+        "能快速判断非矩形支撑域上的连续变量必然不独立。",
+        "能用独立性简化二维联合概率计算。"
+      ],
+      "diagnostic_question": {
+        "question": "若 (X,Y) 在三角形区域 0 < y < x < 1 上均匀分布，X 与 Y 是否独立？",
+        "answer": "不独立。支撑域不是矩形，边缘乘积 f_X(x)f_Y(y) 与联合密度 f(x,y) 不相等。"
+      },
+      "root_reason": "常见错误是只看表达式能否因式分解而忽略定义域是否为矩形。"
+    },
+    {
+      "code": "PROBABILITY_STATS-RV2-014",
+      "name": "二维随机变量函数的分布（卷积与极值）",
+      "module": "多维随机变量",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "多维随机变量",
+      "curriculum_ref": "probability_stats:RV2",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROBABILITY_STATS-RV1-010",
+        "PROBABILITY_STATS-RV2-013"
+      ],
+      "description": "独立变量之和 Z = X + Y 的密度由卷积公式 f_Z(z) = ∫_{-∞}^{+∞} f_X(x)f_Y(z-x)dx 给出；最大值 M = max(X,Y) 满足 F_M(z)=F_X(z)F_Y(z)，最小值 N = min(X,Y) 满足 1-F_N(z)=(1-F_X(z))(1-F_Y(z))。",
+      "mastery_criteria": [
+        "能用卷积公式推导并确定积分变量的有效区间。",
+        "能直接运用正态分布与泊松分布的可加性求独立和分布。",
+        "能用独立性求多个随机变量最大值与最小值的分布函数。"
+      ],
+      "diagnostic_question": {
+        "question": "若 X ~ N(1, 2) 与 Y ~ N(3, 4) 相互独立，求 Z = 2X - Y 的分布。",
+        "answer": "独立正态线性组合仍正态：E(Z)=2×1-3=-1，D(Z)=4×2+4=12，故 Z ~ N(-1, 12)。"
+      },
+      "root_reason": "常见错误是算 Z = X - Y 的方差时误把 D(X-Y) 写成 D(X)-D(Y) 而非 D(X)+D(Y)。"
+    },
+    {
+      "code": "PROBABILITY_STATS-MOM-015",
+      "name": "数学期望及其性质",
+      "module": "数字特征与极限定理",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "数字特征与极限定理",
+      "curriculum_ref": "probability_stats:MOM",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROBABILITY_STATS-RV1-008",
+        "PROBABILITY_STATS-RV1-009"
+      ],
+      "description": "离散型 E(X) = Σ x_k p_k，连续型 E(X) = ∫ x f(x)dx；期望满足线性性 E(aX+bY) = aE(X)+bE(Y)（无需独立），独立时 E(XY) = E(X)E(Y)；函数期望 E[g(X)] = ∫ g(x)f(x)dx。",
+      "mastery_criteria": [
+        "能熟记二项 np、泊松 λ、均匀 (a+b)/2、指数 1/λ、正态 μ 的期望。",
+        "能用线性性将复杂随机变量拆为示性函数之和求期望。",
+        "能用 E[g(X)] 公式直接求函数期望而无需先求分布。"
+      ],
+      "diagnostic_question": {
+        "question": "将 10 封信随机装入 10 个信封，求恰装对信封数的数学期望。",
+        "answer": "设 X_i 为第 i 封装对的示性变量，E(X_i)=1/10，由线性性 E(Σ X_i) = 10 × (1/10) = 1。"
+      },
+      "root_reason": "常见错误是误以为 E(X+Y)=E(X)+E(Y) 需要 X 与 Y 独立，或错把 E(1/X) 当成 1/E(X)。"
+    },
+    {
+      "code": "PROBABILITY_STATS-MOM-016",
+      "name": "方差、标准差与切比雪夫不等式",
+      "module": "数字特征与极限定理",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "数字特征与极限定理",
+      "curriculum_ref": "probability_stats:MOM",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "PROBABILITY_STATS-MOM-015"
+      ],
+      "description": "方差 D(X) = E[(X-E(X))^2] = E(X^2) - [E(X)]^2，满足 D(aX+b) = a^2 D(X)；独立时 D(X±Y) = D(X)+D(Y)。切比雪夫不等式：P(|X-μ| ≥ ε) ≤ σ^2 / ε^2。",
+      "mastery_criteria": [
+        "能熟练运用计算公式 D(X) = E(X^2) - [E(X)]^2 与常用分布方差。",
+        "能应用 D(aX+bY) = a^2D(X) + b^2D(Y) + 2abCov(X,Y) 计算组合方差。",
+        "能在分布未知仅知期望和方差时用切比雪夫不等式估算概率界。"
+      ],
+      "diagnostic_question": {
+        "question": "已知 E(X)=10，D(X)=4，用切比雪夫不等式估计 P(6 < X < 14) 的下界。",
+        "answer": "P(|X-10| < 4) ≥ 1 - 4 / 4^2 = 1 - 1/4 = 0.75。"
+      },
+      "root_reason": "常见错误是忘记系数平方，把 D(2X+1) 错算成 2D(X)+1。"
+    },
+    {
+      "code": "PROBABILITY_STATS-MOM-017",
+      "name": "协方差与相关系数",
+      "module": "数字特征与极限定理",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "数字特征与极限定理",
+      "curriculum_ref": "probability_stats:MOM",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROBABILITY_STATS-MOM-016"
+      ],
+      "description": "协方差 Cov(X,Y) = E(XY) - E(X)E(Y)，相关系数 ρ_{XY} = Cov(X,Y) / √(D(X)D(Y)) ∈ [-1, 1]；独立必不相关（ρ=0），但一般分布不相关未必独立（二维正态除外）。",
+      "mastery_criteria": [
+        "能利用双线性性质展开 Cov(aX+bY, cX+dY)。",
+        "能解释 |ρ|=1 对应线性相关，ρ=0 仅代表无线性相关。",
+        "能举出不相关但不独立的反例（如 X 对称、Y=X^2）。"
+      ],
+      "diagnostic_question": {
+        "question": "已知 D(X)=4，D(Y)=9，ρ_{XY}=0.5，求 D(X - Y)。",
+        "answer": "Cov(X,Y) = 0.5×2×3 = 3；D(X-Y) = D(X)+D(Y)-2Cov(X,Y) = 4+9-6 = 7。"
+      },
+      "root_reason": "常见错误是认为「相关系数为 0 就一定相互独立」，忽略非线性依赖。"
+    },
+    {
+      "code": "PROBABILITY_STATS-MOM-018",
+      "name": "大数定律与中心极限定理",
+      "module": "数字特征与极限定理",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "数字特征与极限定理",
+      "curriculum_ref": "probability_stats:MOM",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROBABILITY_STATS-RV1-010",
+        "PROBABILITY_STATS-MOM-016"
+      ],
+      "description": "大数定律说明独立同分布样本均值 X̄ 依概率收敛于总体均值 μ；列维-林德伯格中心极限定理指出 (Σ X_i - nμ)/(√n σ) 近似服从 N(0,1)，棣莫弗-拉普拉斯定理是二项分布特例。",
+      "mastery_criteria": [
+        "能区分大数定律（收敛于常数）与中心极限定理（收敛于正态分布）。",
+        "能用中心极限定理将大量独立同分布变量之和的概率化为 Φ 值计算。",
+        "能对二项分布大样本采用正态近似并视需要做连续性修正。"
+      ],
+      "diagnostic_question": {
+        "question": "100 个独立同分布零件重量均值为 50g、标准差 5g，求总重超过 5100g 的近似概率。",
+        "answer": "总重 S ~ N(5000, 100×25) 即 σ_S=50，P(S > 5100) ≈ 1 - Φ((5100-5000)/50) = 1 - Φ(2) ≈ 0.0228。"
+      },
+      "root_reason": "常见错误是在中心极限定理中漏掉 √n 或把标准差 σ 错当方差 σ^2 乘以 n。"
+    },
+    {
+      "code": "PROBABILITY_STATS-EST-019",
+      "name": "总体、样本与统计量",
+      "module": "抽样分布与参数估计",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "抽样分布与参数估计",
+      "curriculum_ref": "probability_stats:EST",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "PROBABILITY_STATS-MOM-015",
+        "PROBABILITY_STATS-MOM-016"
+      ],
+      "description": "简单随机样本 X_1,…,X_n 独立同分布于总体 X；样本均值 X̄ = (1/n)Σ X_i，样本方差 S^2 = [1/(n-1)]Σ(X_i-X̄)^2（分母 n-1 保证无偏性）。",
+      "mastery_criteria": [
+        "能区分总体参数（未知常数）与统计量（不含未知参数的样本函数）。",
+        "能熟记 E(X̄)=μ、D(X̄)=σ^2/n、E(S^2)=σ^2。",
+        "能用展开式 Σ(X_i-X̄)^2 = Σ X_i^2 - n X̄^2 加速计算。"
+      ],
+      "diagnostic_question": {
+        "question": "样本观测值为 2, 4, 6，求样本均值 X̄ 与无偏样本方差 S^2。",
+        "answer": "X̄ = 4；S^2 = [(2-4)^2+(4-4)^2+(6-4)^2] / (3-1) = 8 / 2 = 4。"
+      },
+      "root_reason": "常见错误是计算样本方差 S^2 时除以 n 而不是自由度 n-1。"
+    },
+    {
+      "code": "PROBABILITY_STATS-EST-020",
+      "name": "三大抽样分布（χ²、t、F 分布）",
+      "module": "抽样分布与参数估计",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "抽样分布与参数估计",
+      "curriculum_ref": "probability_stats:EST",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROBABILITY_STATS-EST-019"
+      ],
+      "description": "标准正态平方和 Σ_{i=1}^n Z_i^2 ~ χ^2(n)（E=n, D=2n）；若 Z~N(0,1)、Y~χ^2(n) 独立，则 Z/√(Y/n) ~ t(n)；若 U~χ^2(n_1)、V~χ^2(n_2) 独立，则 (U/n_1)/(V/n_2) ~ F(n_1,n_2)。",
+      "mastery_criteria": [
+        "能由定义识别正态样本构造的 χ²、t、F 统计量及其自由度。",
+        "能应用 t 分布对称性 t_{1-α}(n) = -t_α(n) 与 F 分布倒数性质 F_{1-α}(n_1,n_2) = 1/F_α(n_2,n_1)。",
+        "能区分上侧分位数与双侧分位数记号。"
+      ],
+      "diagnostic_question": {
+        "question": "设 X_1,…,X_9 独立同分布于 N(0, 4)，则 (1/4) Σ X_i^2 服从什么分布？",
+        "answer": "每个 X_i/2 ~ N(0,1)，平方和 Σ (X_i/2)^2 = (1/4)Σ X_i^2 ~ χ^2(9)。"
+      },
+      "root_reason": "常见错误是忘记除以总体方差 σ^2 就直接写服从 χ² 分布，或自由度漏减 1。"
+    },
+    {
+      "code": "PROBABILITY_STATS-EST-021",
+      "name": "正态总体的抽样分布定理",
+      "module": "抽样分布与参数估计",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "抽样分布与参数估计",
+      "curriculum_ref": "probability_stats:EST",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROBABILITY_STATS-EST-020"
+      ],
+      "description": "设 X_1,…,X_n 取自 N(μ, σ^2)：① X̄ 与 S^2 相互独立；② (X̄-μ)/(σ/√n) ~ N(0,1)；③ (n-1)S^2/σ^2 ~ χ^2(n-1)；④ (X̄-μ)/(S/√n) ~ t(n-1)。",
+      "mastery_criteria": [
+        "能根据总体方差 σ^2 是否已知准确选用 Z 统计量或 t 统计量。",
+        "能写出双正态总体样本均值差与样本方差比的抽样分布及合并方差 S_w^2。",
+        "能记住 (n-1)S^2/σ^2 的自由度为 n-1 而非 n。"
+      ],
+      "diagnostic_question": {
+        "question": "从 N(μ, σ^2) 抽样 n=16，方差未知时，(X̄-μ)/(S/4) 服从什么分布？",
+        "answer": "服从自由度为 n-1 = 15 的 t 分布，即 t(15)。"
+      },
+      "root_reason": "常见错误是方差未知时误用自由度 n 的 t 分布，或误用正态分位数替代 t 分位数。"
+    },
+    {
+      "code": "PROBABILITY_STATS-EST-022",
+      "name": "矩估计法",
+      "module": "抽样分布与参数估计",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "抽样分布与参数估计",
+      "curriculum_ref": "probability_stats:EST",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "PROBABILITY_STATS-EST-019"
+      ],
+      "description": "矩估计用样本 k 阶原点矩 A_k = (1/n)Σ X_i^k 替换总体 k 阶原点矩 μ_k(θ)，解方程组 μ_k(θ) = A_k 得未知参数的矩估计量 θ̂。",
+      "mastery_criteria": [
+        "能列出总体一阶、二阶原点矩与未知参数的表达式。",
+        "能联立一阶、二阶矩方程求解双参数分布（如均匀分布、正态分布）的矩估计。",
+        "能说明矩估计不唯一但计算简便的特点。"
+      ],
+      "diagnostic_question": {
+        "question": "设总体 X ~ E(λ)，抽得样本 X_1,…,X_n，求参数 λ 的矩估计量。",
+        "answer": "总体一阶矩 E(X) = 1/λ，令 1/λ = X̄，解得 λ̂ = 1 / X̄。"
+      },
+      "root_reason": "常见错误是把中心矩方程写成原点矩方程，或在指数分布中混淆 λ 与 1/λ。"
+    },
+    {
+      "code": "PROBABILITY_STATS-EST-023",
+      "name": "极大似然估计法（MLE）",
+      "module": "抽样分布与参数估计",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "抽样分布与参数估计",
+      "curriculum_ref": "probability_stats:EST",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROBABILITY_STATS-EST-019"
+      ],
+      "description": "似然函数 L(θ) = Π f(x_i; θ) 衡量样本出现的可能性；取对数 ln L(θ) 并对 θ 求导令为 0 解驻点，得极大似然估计量 θ̂；若参数决定定义域边界，需直接看单调性取极值。",
+      "mastery_criteria": [
+        "能正确写出离散型与连续型的似然函数及对数似然函数。",
+        "能通过求导（或偏导方程组）求出驻点并检验极大值。",
+        "能处理 U(0, θ) 等边界依赖参数的非求导情形（θ̂ = max X_i）。"
+      ],
+      "diagnostic_question": {
+        "question": "设总体 X ~ P(λ)，求样本 X_1,…,X_n 下 λ 的极大似然估计量。",
+        "answer": "ln L(λ) = (Σ x_i) ln λ - nλ - Σ ln(x_i!)，求导 (Σ x_i)/λ - n = 0，得 λ̂ = X̄。"
+      },
+      "root_reason": "常见错误是对均匀分布 U(0, θ) 盲目求导导致无解，忽略了示性条件 θ ≥ max(x_i)。"
+    },
+    {
+      "code": "PROBABILITY_STATS-EST-024",
+      "name": "估计量的评选标准（无偏、有效、相合）",
+      "module": "抽样分布与参数估计",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "抽样分布与参数估计",
+      "curriculum_ref": "probability_stats:EST",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROBABILITY_STATS-MOM-016",
+        "PROBABILITY_STATS-EST-022"
+      ],
+      "description": "无偏性要求 E(θ̂) = θ；有效性比较同为无偏估计的方差，方差小者更有效；相合性（一致性）要求 n→∞ 时 θ̂ 依概率收敛于 θ（充分条件：无偏且 D(θ̂)→0）。",
+      "mastery_criteria": [
+        "能通过求期望验证某估计量是否无偏并修正有偏系数。",
+        "能计算两个无偏估计量的方差以比较有效性。",
+        "能用切比雪夫不等式证明满足方差趋于 0 的无偏估计具相合性。"
+      ],
+      "diagnostic_question": {
+        "question": "已知 X_1, X_2 独立同分布于均值 μ、方差 σ^2，比较 θ̂_1 = 0.5X_1+0.5X_2 与 θ̂_2 = 0.2X_1+0.8X_2 的有效性。",
+        "answer": "两者均无偏；D(θ̂_1)=0.5σ^2 < D(θ̂_2)=0.68σ^2，故 θ̂_1 更有效。"
+      },
+      "root_reason": "常见错误是只比较方差大小而未先验证两个估计量是否都满足无偏性。"
+    },
+    {
+      "code": "PROBABILITY_STATS-EST-025",
+      "name": "单正态总体均值的置信区间",
+      "module": "抽样分布与参数估计",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "抽样分布与参数估计",
+      "curriculum_ref": "probability_stats:EST",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "PROBABILITY_STATS-EST-021"
+      ],
+      "description": "置信水平 1-α 下：方差 σ^2 已知时，μ 的置信区间为 X̄ ± z_{α/2}·σ/√n；方差未知时改用 t 分布，置信区间为 X̄ ± t_{α/2}(n-1)·S/√n。",
+      "mastery_criteria": [
+        "能按 σ^2 是否已知准确选择枢轴量（Z 或 t）。",
+        "能解释置信区间长度与样本量 n、置信水平 1-α 的单调关系。",
+        "能正确解读置信度含义（重复抽样下区间覆盖真值的比例，而非真值本身随机）。"
+      ],
+      "diagnostic_question": {
+        "question": "从正态总体抽样 n=25，测得 X̄=100，S=10，t_{0.025}(24)=2.064，求 μ 的 95% 置信区间。",
+        "answer": "100 ± 2.064 × (10 / 5) = 100 ± 4.128，即 [95.872, 104.128]。"
+      },
+      "root_reason": "常见错误是在查 t 表时用 α=0.05 而非双侧 α/2=0.025，或漏除以 √n。"
+    },
+    {
+      "code": "PROBABILITY_STATS-EST-026",
+      "name": "正态总体方差与双总体均值差的置信区间",
+      "module": "抽样分布与参数估计",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "抽样分布与参数估计",
+      "curriculum_ref": "probability_stats:EST",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROBABILITY_STATS-EST-025"
+      ],
+      "description": "单正态方差 σ^2 的置信区间由 (n-1)S^2/σ^2 ~ χ^2(n-1) 推出：[(n-1)S^2/χ^2_{α/2}(n-1), (n-1)S^2/χ^2_{1-α/2}(n-1)]；双总体等方差未知时用合并样本方差 S_w^2 构造 t 区间。",
+      "mastery_criteria": [
+        "能利用 χ² 枢轴量反转不等式得到 σ^2 的上下限（注意左右分位数互换）。",
+        "能写出合并样本方差 S_w^2 = [(n_1-1)S_1^2 + (n_2-1)S_2^2] / (n_1+n_2-2)。",
+        "能区分双总体均值差在方差已知、未知相等、成对样本三种场景的区间公式。"
+      ],
+      "diagnostic_question": {
+        "question": "为什么方差置信区间的下限分母放 χ^2_{α/2} 而上限分母放 χ^2_{1-α/2}？",
+        "answer": "因为 χ^2_{1-α/2} < (n-1)S^2/σ^2 < χ^2_{α/2} 取倒数后不等号反向，较大分位数对应较小下限。"
+      },
+      "root_reason": "常见错误是取倒数时忘记反转不等号，导致算出的下限大于上限。"
+    },
+    {
+      "code": "PROBABILITY_STATS-HYP-027",
+      "name": "假设检验的基本思想与两类错误",
+      "module": "假设检验与方差分析",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "假设检验与方差分析",
+      "curriculum_ref": "probability_stats:HYP",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROBABILITY_STATS-EST-021"
+      ],
+      "description": "假设检验基于小概率事件原理：先立原假设 H_0 与备择假设 H_1，在显著性水平 α 下构造检验统计量与拒绝域；弃真错误为第 I 类错误（概率 ≤ α），取伪错误为第 II 类错误（概率 β）。",
+      "mastery_criteria": [
+        "能根据题意「有无显著变化 / 是否显著提高 / 是否偏大」正确设立双侧或单侧备择假设 H_1。",
+        "能区分第 I 类错误（拒真）与第 II 类错误（纳伪）及其在固定 n 时的此消彼长关系。",
+        "能用 p 值与显著性水平 α 比较快速作出统计决策（p ≤ α 拒绝 H_0）。"
+      ],
+      "diagnostic_question": {
+        "question": "质检中欲验证新工艺是否「显著提高」产品得率，应如何设立 H_0 与 H_1？",
+        "answer": "右侧检验：H_0: μ ≤ μ_0（或 μ_1 ≤ μ_2），H_1: μ > μ_0（或 μ_1 > μ_2）。"
+      },
+      "root_reason": "常见错误是把想证明的结论放在 H_0 中，导致拒绝域方向写反。"
+    },
+    {
+      "code": "PROBABILITY_STATS-HYP-028",
+      "name": "单正态总体均值的 Z 检验与 t 检验",
+      "module": "假设检验与方差分析",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "假设检验与方差分析",
+      "curriculum_ref": "probability_stats:HYP",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "PROBABILITY_STATS-HYP-027"
+      ],
+      "description": "方差已知用 Z = (X̄-μ_0)/(σ/√n) 检验；方差未知用 t = (X̄-μ_0)/(S/√n) ~ t(n-1) 检验；双侧拒绝域 |t| ≥ t_{α/2}(n-1)，右侧拒绝域 t ≥ t_α(n-1)，左侧拒绝域 t ≤ -t_α(n-1)。",
+      "mastery_criteria": [
+        "能按方差是否已知、单侧或双侧写出对应检验统计量与拒绝域。",
+        "能规范写出假设检验五步法：立假设 → 选统计量 → 定拒绝域 → 算观测值 → 下结论。",
+        "能结合实际问题解释「拒绝 H_0」与「不拒绝 H_0」的业务含义。"
+      ],
+      "diagnostic_question": {
+        "question": "某零件标准长度 50mm，抽检 16 件得 X̄=50.8、S=1.2，t_{0.025}(15)=2.131，在 α=0.05 下检验均值有无显著变化。",
+        "answer": "t = (50.8-50)/(1.2/4) = 2.667 > 2.131，拒绝 H_0，认为长度有显著变化。"
+      },
+      "root_reason": "常见错误是单侧检验查了 α/2 分位数，或双侧检验误查 α 分位数。"
+    },
+    {
+      "code": "PROBABILITY_STATS-HYP-029",
+      "name": "两正态总体均值差与成对样本 t 检验",
+      "module": "假设检验与方差分析",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "假设检验与方差分析",
+      "curriculum_ref": "probability_stats:HYP",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROBABILITY_STATS-EST-026",
+        "PROBABILITY_STATS-HYP-028"
+      ],
+      "description": "两独立正态总体等方差未知时，构造 t = (X̄-Ȳ) / [S_w √(1/n_1 + 1/n_2)] ~ t(n_1+n_2-2)，其中 S_w^2 = [(n_1-1)S_1^2+(n_2-1)S_2^2]/(n_1+n_2-2)；同一批对象处理前后数据须作差 d_i = x_i - y_i 走成对 t 检验。",
+      "mastery_criteria": [
+        "能辨别独立两样本（自由度 n_1+n_2-2）与配对两样本（自由度 n-1）的适用场景。",
+        "能准确计算合并方差 S_w^2 及检验统计量 t 值。",
+        "能比较 |t| 或 t 与临界值给出明确统计结论。"
+      ],
+      "diagnostic_question": {
+        "question": "独立样本甲(n_1=17, X̄=23.8, S_1^2=3.49) 与乙(n_2=14, Ȳ=22.3, S_2^2=7.50) 方差相等，求合并方差 S_w^2 及自由度。",
+        "answer": "自由度 df = 17+14-2 = 29；S_w^2 = (16×3.49 + 13×7.50) / 29 = 153.34 / 29 ≈ 5.2876。"
+      },
+      "root_reason": "常见错误是将两样本方差直接平均 (S_1^2+S_2^2)/2 而未按自由度加权，或把自由度算成 n_1+n_2-1。"
+    },
+    {
+      "code": "PROBABILITY_STATS-HYP-030",
+      "name": "正态总体方差的 χ² 检验与两总体方差 F 检验",
+      "module": "假设检验与方差分析",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "假设检验与方差分析",
+      "curriculum_ref": "probability_stats:HYP",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROBABILITY_STATS-HYP-027"
+      ],
+      "description": "单正态方差检验用 χ^2 = (n-1)S^2/σ_0^2 ~ χ^2(n-1)（右侧拒绝域 χ^2 ≥ χ^2_α(n-1)）；两正态总体方差相等检验用 F = S_1^2/S_2^2 ~ F(n_1-1, n_2-1)。",
+      "mastery_criteria": [
+        "能根据「标准差是否显著偏大」设立右侧检验 H_1: σ^2 > σ_0^2 并计算 χ² 观测值。",
+        "能用 F 检验作为两样本等方差 t 检验的方差齐性前提检查。",
+        "注意输入若为标准差 s 与 σ_0，代入统计量前必须先平方为 s^2 与 σ_0^2。"
+      ],
+      "diagnostic_question": {
+        "question": "某导线要求标准差 σ_0 ≤ 0.005Ω，抽 9 根测得 s=0.007Ω，χ^2_{0.05}(8)=15.507，判断标准差是否显著偏大。",
+        "answer": "χ^2 = 8 × 0.007^2 / 0.005^2 = 8 × 1.96 = 15.68 > 15.507，拒绝 H_0，认为标准差显著偏大。"
+      },
+      "root_reason": "常见错误是直接用标准差之比 s/σ_0 而忘记平方，或把 χ^2 自由度错取为 n。"
+    },
+    {
+      "code": "PROBABILITY_STATS-HYP-031",
+      "name": "拟合优度与列联表独立性 χ² 检验",
+      "module": "假设检验与方差分析",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "假设检验与方差分析",
+      "curriculum_ref": "probability_stats:HYP",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "PROBABILITY_STATS-HYP-030"
+      ],
+      "description": "皮尔逊 χ² 统计量 χ^2 = Σ (O_i - E_i)^2 / E_i 衡量观测频数 O_i 与理论频数 E_i 的偏离；拟合优度自由度 df = k - r - 1（r 为估计参数个数），r×c 列联表独立性检验自由度 df = (r-1)(c-1)。",
+      "mastery_criteria": [
+        "能计算理论频数 E_i 并合并期望频数过小（<5）的分组。",
+        "能准确写出分布拟合优度检验与列联表独立性检验的自由度。",
+        "能解释 χ² 拟合检验永远是右侧检验的原因。"
+      ],
+      "diagnostic_question": {
+        "question": "2×3 列联表做独立性 χ² 检验时，自由度是多少？",
+        "answer": "df = (2-1)×(3-1) = 2。"
+      },
+      "root_reason": "常见错误是在拟合优度检验中忘记减去所估计的未知参数个数 r。"
+    },
+    {
+      "code": "PROBABILITY_STATS-HYP-032",
+      "name": "一元线性回归与最小二乘法",
+      "module": "假设检验与方差分析",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "假设检验与方差分析",
+      "curriculum_ref": "probability_stats:HYP",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "PROBABILITY_STATS-MOM-017",
+        "PROBABILITY_STATS-HYP-027"
+      ],
+      "description": "一元回归模型 Y = a + b x + ε（ε ~ N(0, σ^2)）；最小二乘法使残差平方和最小，解得 b̂ = L_{xy} / L_{xx}、â = ȳ - b̂ x̄，并用 R^2 = SSR/SST 与 F/t 检验评估线性关系显著性。",
+      "mastery_criteria": [
+        "能由样本数据计算 L_{xx}、L_{xy} 与回归方程 ŷ = â + b̂ x。",
+        "能分解总变差 SST = SSR + SSE 并解释决定系数 R^2 的含义。",
+        "能对回归斜率 b=0 进行 t 检验或 F 检验。"
+      ],
+      "diagnostic_question": {
+        "question": "已知 x̄=3，ȳ=7，L_{xx}=10，L_{xy}=25，求一元线性回归方程。",
+        "answer": "b̂ = 25/10 = 2.5，â = 7 - 2.5×3 = -0.5，回归方程为 ŷ = -0.5 + 2.5x。"
+      },
+      "root_reason": "常见错误是把斜率公式分子分母写反（错写成 L_{xx}/L_{xy}）或忽略检验线性显著性直接预测。"
+    }
+  ]
+}

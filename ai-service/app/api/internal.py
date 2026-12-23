@@ -255,6 +255,10 @@ _CHAT_SUBJECT_HINTS: tuple[tuple[tuple[str, ...], str], ...] = (
     (("数电", "触发器", "卡诺图", "时序逻辑", "组合逻辑", "门电路"), "digital_circuit"),
     (("模电", "三极管", "运算放大器", "共射", "差分放大"), "analog_circuit"),
     (("线性代数", "矩阵", "特征值", "行列式", "向量组", "秩"), "linear_algebra"),
+    (("概率论", "数理统计", "t检验", "t 检验", "卡方检验", "χ2", "极大似然", "矩估计", "置信区间", "中心极限定理", "大数定律", "贝叶斯", "正态分布", "泊松分布", "假设检验", "方差分析", "最小二乘"), "probability_stats"),
+    (("离散数学", "谓词逻辑", "哈斯图", "偏序", "等价关系", "传递闭包", "warshall", "欧拉图", "哈密顿图", "拉格朗日定理", "布尔代数", "容斥原理", "鸽巢原理", "生成函数", "握手定理"), "discrete_math"),
+    (("数据库", "关系代数", "bcnf", "范式", "函数依赖", "事务", "acid", "mvcc", "两阶段封锁", "2pl", "脏读", "幻读", "不可重复读", "wal", "聚簇索引", "窗口函数", "sql"), "database_systems"),
+    (("软件工程", "uml", "用例图", "时序图", "类图", "敏捷", "scrum", "瀑布模型", "螺旋模型", "关键路径", "高内聚", "低耦合", "solid", "设计模式", "黑盒测试", "白盒测试", "等价类", "边界值", "圈复杂度", "重构", "ci/cd"), "software_engineering"),
     (("高数", "微积分", "无穷级数", "微分方程", "偏导数", "二重积分", "洛必达", "极限", "泰勒", "导数", "不定积分", "定积分", "中值定理", "罗尔", "拉格朗日"), "college_math"),
     (("c语言", "指针", "结构体", "malloc", "递归", "链表", "数组"), "programming"),
 )
@@ -271,7 +275,15 @@ def _infer_question_subject(question: str) -> str | None:
 def _discipline_family(subject_code: str) -> str:
     # 大学课程（高数/线代/大物）与高中课程分片独立，不合并为同一家族，
     # 否则在「高中数学」下问「洛必达法则」会静默跳过跨学科切换提示。
-    if subject_code in {"college_math", "linear_algebra", "college_physics"}:
+    if subject_code in {
+        "college_math",
+        "linear_algebra",
+        "college_physics",
+        "probability_stats",
+        "discrete_math",
+        "database_systems",
+        "software_engineering",
+    }:
         return subject_code
     if subject_code.startswith("physics"):
         return "physics"

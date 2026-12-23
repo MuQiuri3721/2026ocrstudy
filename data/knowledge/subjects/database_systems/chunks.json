@@ -1,0 +1,614 @@
+[
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0001",
+    "kp_code": "DATABASE_SYSTEMS-REL-001",
+    "type": "definition",
+    "content": "【定义】数据库三级模式与两级独立性：数据库系统分为外模式（视图）、模式（逻辑结构）与内模式（物理存储）；外模式/模式映像保证逻辑独立性，模式/内模式映像保证物理独立性。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0002",
+    "kp_code": "DATABASE_SYSTEMS-REL-001",
+    "type": "criteria",
+    "content": "【考核要点】数据库三级模式与两级独立性：能区分外模式、模式与内模式各自的数量与职责。；能准确对应「改存储索引不影响逻辑」属于物理独立性、「改表加列不影响视图」属于逻辑独立性。；能说明 DBMS、DBS 与 DB 三者包含关系。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0003",
+    "kp_code": "DATABASE_SYSTEMS-REL-001",
+    "type": "method",
+    "content": "【解题步骤】数据库三级模式与两级独立性：第1步 能区分外模式、模式与内模式各自的数量与职责。；第2步 能准确对应「改存储索引不影响逻辑」属于物理独立性、「改表加列不影响视图」属于逻辑独立性。；第3步 能说明 DBMS、DBS 与 DB 三者包含关系。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0004",
+    "kp_code": "DATABASE_SYSTEMS-REL-001",
+    "type": "example",
+    "content": "【例题】修改表的底层索引结构而无需改动应用程序代码，这体现了数据库的哪种独立性？\n【参考答案】物理数据独立性（由模式/内模式映像保障）。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0005",
+    "kp_code": "DATABASE_SYSTEMS-REL-001",
+    "type": "pitfall",
+    "content": "【易错根因】数据库三级模式与两级独立性：常见错误是将物理独立性与逻辑独立性对应的映像层次写反。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0006",
+    "kp_code": "DATABASE_SYSTEMS-REL-001",
+    "type": "context",
+    "content": "【知识定位】数据库三级模式与两级独立性属于「关系模型与关系代数」模块，是本课程的知识链起点。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0007",
+    "kp_code": "DATABASE_SYSTEMS-REL-002",
+    "type": "definition",
+    "content": "【定义】关系模型与三类完整性约束：关系是二维表（元组无序、属性原子）；三类完整性约束为实体完整性（主码非空且唯一）、参照完整性（外码取空值或等于被参照主码值）与用户定义完整性。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0008",
+    "kp_code": "DATABASE_SYSTEMS-REL-002",
+    "type": "criteria",
+    "content": "【考核要点】关系模型与三类完整性约束：能辨别超码、候选码、主码与外码的区别。；能判断插入、删除、更新操作是否违反实体完整性或参照完整性。；能说明外码级联删除（CASCADE）与置空（SET NULL）的语义差异。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0009",
+    "kp_code": "DATABASE_SYSTEMS-REL-002",
+    "type": "method",
+    "content": "【解题步骤】关系模型与三类完整性约束：第1步 能辨别超码、候选码、主码与外码的区别。；第2步 能判断插入、删除、更新操作是否违反实体完整性或参照完整性。；第3步 能说明外码级联删除（CASCADE）与置空（SET NULL）的语义差异。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0010",
+    "kp_code": "DATABASE_SYSTEMS-REL-002",
+    "type": "example",
+    "content": "【例题】关系 R 的主码由 (A, B) 联合组成，能否插入 A=1、B=NULL 的元组？\n【参考答案】不能。实体完整性要求主码的任何主属性均不能为空值（NULL）。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0011",
+    "kp_code": "DATABASE_SYSTEMS-REL-002",
+    "type": "pitfall",
+    "content": "【易错根因】关系模型与三类完整性约束：常见错误是误以为联合主码只要不全为空就合法，或误以为外码一定不能取 NULL。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0012",
+    "kp_code": "DATABASE_SYSTEMS-REL-002",
+    "type": "context",
+    "content": "【知识定位】关系模型与三类完整性约束属于「关系模型与关系代数」模块，学习前应先掌握：数据库三级模式与两级独立性。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0013",
+    "kp_code": "DATABASE_SYSTEMS-REL-003",
+    "type": "definition",
+    "content": "【定义】关系代数基本运算（选择、投影、连接、除法）：选择 σ 按行过滤、投影 π 按列裁剪并去重、自然连接 ⋈ 按同名属性等值连接并去重列；除法 R ÷ S 表达「全部/所有」语义（如选修了全部课程的学生）。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0014",
+    "kp_code": "DATABASE_SYSTEMS-REL-003",
+    "type": "criteria",
+    "content": "【考核要点】关系代数基本运算（选择、投影、连接、除法）：能用 σ、π、⋈ 写出多表条件查询的关系代数表达式。；能区分等值连接、自然连接与外连接的列数与悬空元组处理差异。；能将「至少选修全部某类课程」准确转化为除法运算 R ÷ S。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0015",
+    "kp_code": "DATABASE_SYSTEMS-REL-003",
+    "type": "method",
+    "content": "【解题步骤】关系代数基本运算（选择、投影、连接、除法）：第1步 能用 σ、π、⋈ 写出多表条件查询的关系代数表达式。；第2步 能区分等值连接、自然连接与外连接的列数与悬空元组处理差异。；第3步 能将「至少选修全部某类课程」准确转化为除法运算 R ÷ S。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0016",
+    "kp_code": "DATABASE_SYSTEMS-REL-003",
+    "type": "example",
+    "content": "【例题】写出查询「选修了所有学分为 4 的课程的学生学号」的关系代数思路。\n【参考答案】先求 S = π_{Cno}(σ_{Credit=4}(Course))，再做除法 π_{Sno,Cno}(SC) ÷ S。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0017",
+    "kp_code": "DATABASE_SYSTEMS-REL-003",
+    "type": "pitfall",
+    "content": "【易错根因】关系代数基本运算（选择、投影、连接、除法）：常见错误是用自然连接代替除法，导致查出的是「选修过任意一门」而非「全部」。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0018",
+    "kp_code": "DATABASE_SYSTEMS-REL-003",
+    "type": "context",
+    "content": "【知识定位】关系代数基本运算（选择、投影、连接、除法）属于「关系模型与关系代数」模块，学习前应先掌握：关系模型与三类完整性约束。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0019",
+    "kp_code": "DATABASE_SYSTEMS-SQL-004",
+    "type": "definition",
+    "content": "【定义】SQL 多表连接与聚合分组：SQL 查询逻辑执行顺序为 FROM/JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT；WHERE 过滤分组前行，HAVING 过滤分组后结果。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0020",
+    "kp_code": "DATABASE_SYSTEMS-SQL-004",
+    "type": "criteria",
+    "content": "【考核要点】SQL 多表连接与聚合分组：能区分 INNER JOIN、LEFT JOIN 与 FULL OUTER JOIN 的保留行规则。；能准确把握 WHERE（不可用聚合函数）与 HAVING（可用聚合函数）的职责分工。；能写出带 GROUP BY 与 COUNT/AVG/SUM 的统计查询，注意 COUNT(*) 与 COUNT(col) 对 NULL 的差异。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0021",
+    "kp_code": "DATABASE_SYSTEMS-SQL-004",
+    "type": "method",
+    "content": "【解题步骤】SQL 多表连接与聚合分组：第1步 能区分 INNER JOIN、LEFT JOIN 与 FULL OUTER JOIN 的保留行规则。；第2步 能准确把握 WHERE（不可用聚合函数）与 HAVING（可用聚合函数）的职责分工。；第3步 能写出带 GROUP BY 与 COUNT/AVG/SUM 的统计查询，注意 COUNT(*) 与 COUNT(col) 对 NULL 的差异。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0022",
+    "kp_code": "DATABASE_SYSTEMS-SQL-004",
+    "type": "example",
+    "content": "【例题】统计选课超过 3 门的学生学号，条件 COUNT(*) > 3 应写在 WHERE 还是 HAVING 中？\n【参考答案】必须写在 HAVING 中（先按 Sno 分组再过滤聚合结果），WHERE 阶段尚未完成分组。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0023",
+    "kp_code": "DATABASE_SYSTEMS-SQL-004",
+    "type": "pitfall",
+    "content": "【易错根因】SQL 多表连接与聚合分组：常见错误是在 WHERE 中直接写聚合函数，或在 LEFT JOIN 后把右表过滤条件误放 WHERE 导致退化为内连接。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0024",
+    "kp_code": "DATABASE_SYSTEMS-SQL-004",
+    "type": "context",
+    "content": "【知识定位】SQL 多表连接与聚合分组属于「SQL 查询与视图」模块，学习前应先掌握：关系代数基本运算（选择、投影、连接、除法）。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0025",
+    "kp_code": "DATABASE_SYSTEMS-SQL-005",
+    "type": "definition",
+    "content": "【定义】SQL 嵌套子查询与 EXISTS 语义：相关子查询依赖外层元组逐行求值；EXISTS 仅检测子查询结果集是否非空，常用双重 NOT EXISTS 表达「全部/不包含反例」的除法查询；注意 NOT IN 遇到子查询返回 NULL 时整条结果为空。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0026",
+    "kp_code": "DATABASE_SYSTEMS-SQL-005",
+    "type": "criteria",
+    "content": "【考核要点】SQL 嵌套子查询与 EXISTS 语义：能区分不相关子查询与相关子查询的执行方式。；能用双重 NOT EXISTS 实现关系代数中的除法语义。；能避免 NOT IN 遇 NULL 导致的静默空结果陷阱。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0027",
+    "kp_code": "DATABASE_SYSTEMS-SQL-005",
+    "type": "method",
+    "content": "【解题步骤】SQL 嵌套子查询与 EXISTS 语义：第1步 能区分不相关子查询与相关子查询的执行方式。；第2步 能用双重 NOT EXISTS 实现关系代数中的除法语义。；第3步 能避免 NOT IN 遇 NULL 导致的静默空结果陷阱。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0028",
+    "kp_code": "DATABASE_SYSTEMS-SQL-005",
+    "type": "example",
+    "content": "【例题】为什么当子查询结果包含 NULL 时，`WHERE id NOT IN (SELECT pid FROM t)` 可能一行也不返回？\n【参考答案】因为 SQL 采用三值逻辑，`id <> NULL` 结果为 UNKNOWN，导致整体 NOT IN 条件永不为 TRUE。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0029",
+    "kp_code": "DATABASE_SYSTEMS-SQL-005",
+    "type": "pitfall",
+    "content": "【易错根因】SQL 嵌套子查询与 EXISTS 语义：常见错误是忽略 SQL 三值逻辑（TRUE / FALSE / UNKNOWN），误把 `col = NULL` 当成 `col IS NULL`。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0030",
+    "kp_code": "DATABASE_SYSTEMS-SQL-005",
+    "type": "context",
+    "content": "【知识定位】SQL 嵌套子查询与 EXISTS 语义属于「SQL 查询与视图」模块，学习前应先掌握：SQL 多表连接与聚合分组。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0031",
+    "kp_code": "DATABASE_SYSTEMS-SQL-006",
+    "type": "definition",
+    "content": "【定义】SQL 视图与窗口函数：视图是存储的虚表（查询定义），简化查询并实现行/列级安全隔离（含聚合/GROUP BY 的视图通常不可直接更新）；窗口函数 `OVER (PARTITION BY ... ORDER BY ...)` 在不折叠明细行的前提下完成排名（ROW_NUMBER/RANK/DENSE_RANK）与滑动聚合。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0032",
+    "kp_code": "DATABASE_SYSTEMS-SQL-006",
+    "type": "criteria",
+    "content": "【考核要点】SQL 视图与窗口函数：能区分视图与物化视图在存储和更新上的差别。；能区分 ROW_NUMBER（1,2,3）、RANK（1,1,3）与 DENSE_RANK（1,1,2）的并列排名行为。；能用窗口函数写出「每门课成绩前 3 名」的 Top-N 查询。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0033",
+    "kp_code": "DATABASE_SYSTEMS-SQL-006",
+    "type": "method",
+    "content": "【解题步骤】SQL 视图与窗口函数：第1步 能区分视图与物化视图在存储和更新上的差别。；第2步 能区分 ROW_NUMBER（1,2,3）、RANK（1,1,3）与 DENSE_RANK（1,1,2）的并列排名行为。；第3步 能用窗口函数写出「每门课成绩前 3 名」的 Top-N 查询。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0034",
+    "kp_code": "DATABASE_SYSTEMS-SQL-006",
+    "type": "example",
+    "content": "【例题】某班有两名并列第 1（98 分）和一名 95 分，用 RANK() 与 DENSE_RANK() 给 95 分的排名分别是多少？\n【参考答案】RANK() 跳过第 2 名给出 3；DENSE_RANK() 连续编号给出 2。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0035",
+    "kp_code": "DATABASE_SYSTEMS-SQL-006",
+    "type": "pitfall",
+    "content": "【易错根因】SQL 视图与窗口函数：常见错误是在 WHERE 子句中直接引用窗口函数结果（应包一层子查询或 CTE 再过滤）。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0036",
+    "kp_code": "DATABASE_SYSTEMS-SQL-006",
+    "type": "context",
+    "content": "【知识定位】SQL 视图与窗口函数属于「SQL 查询与视图」模块，学习前应先掌握：SQL 多表连接与聚合分组。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0037",
+    "kp_code": "DATABASE_SYSTEMS-NRM-007",
+    "type": "definition",
+    "content": "【定义】ER 模型与关系模式转换：概念设计用 ER 图刻画实体、属性与联系（1:1、1:n、m:n）；逻辑转换时 1:n 联系将 1 方主码并入 n 方作外码，m:n 联系必须独立建关联表并以两端主码组合作为主码。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0038",
+    "kp_code": "DATABASE_SYSTEMS-NRM-007",
+    "type": "criteria",
+    "content": "【考核要点】ER 模型与关系模式转换：能从业务需求抽象实体、联系基数及联系属性并画 ER 图。；能将 1:1、1:n、m:n 与弱实体准确转换为关系模式并标明主外码。；能说明为何 m:n 联系不能直接合并到任意一端实体表。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0039",
+    "kp_code": "DATABASE_SYSTEMS-NRM-007",
+    "type": "method",
+    "content": "【解题步骤】ER 模型与关系模式转换：第1步 能从业务需求抽象实体、联系基数及联系属性并画 ER 图。；第2步 能将 1:1、1:n、m:n 与弱实体准确转换为关系模式并标明主外码。；第3步 能说明为何 m:n 联系不能直接合并到任意一端实体表。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0040",
+    "kp_code": "DATABASE_SYSTEMS-NRM-007",
+    "type": "example",
+    "content": "【例题】学生与课程之间为 m:n 选课联系且含「成绩」属性，应如何转化为关系表？\n【参考答案】保留学生表、课程表，新增选课表 SC(Sno, Cno, Grade)，主码为 (Sno, Cno)，Sno 与 Cno 分别为外码。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0041",
+    "kp_code": "DATABASE_SYSTEMS-NRM-007",
+    "type": "pitfall",
+    "content": "【易错根因】ER 模型与关系模式转换：常见错误是将 m:n 联系合并进学生表，引发多值属性违反 1NF。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0042",
+    "kp_code": "DATABASE_SYSTEMS-NRM-007",
+    "type": "context",
+    "content": "【知识定位】ER 模型与关系模式转换属于「关系规范化与设计」模块，学习前应先掌握：关系模型与三类完整性约束。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0043",
+    "kp_code": "DATABASE_SYSTEMS-NRM-008",
+    "type": "definition",
+    "content": "【定义】函数依赖与 Armstrong 公理系统：若元组在 X 上相等必在 Y 上相等，称 X 函数决定 Y（X→Y）；Armstrong 公理（自反、增广、传递）健全且完备，可推导合并、分解与伪传递律；属性集闭包 X^+ 用于高效判定任意依赖与求候选码。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0044",
+    "kp_code": "DATABASE_SYSTEMS-NRM-008",
+    "type": "criteria",
+    "content": "【考核要点】函数依赖与 Armstrong 公理系统：能手工计算属性集闭包 X^+ 并验证 X→Y 是否被 F 逻辑蕴含。；能用「左/右/双侧属性分类法」系统求出关系模式的全部候选码。；能计算最小函数依赖集（正则覆盖）：右边单属性、消冗余依赖、消左边冗余属性。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0045",
+    "kp_code": "DATABASE_SYSTEMS-NRM-008",
+    "type": "method",
+    "content": "【解题步骤】函数依赖与 Armstrong 公理系统：第1步 能手工计算属性集闭包 X^+ 并验证 X→Y 是否被 F 逻辑蕴含。；第2步 能用「左/右/双侧属性分类法」系统求出关系模式的全部候选码。；第3步 能计算最小函数依赖集（正则覆盖）：右边单属性、消冗余依赖、消左边冗余属性。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0046",
+    "kp_code": "DATABASE_SYSTEMS-NRM-008",
+    "type": "example",
+    "content": "【例题】关系 R(A,B,C,D) 满足 A→B、B→C、C→D，求 A^+ 及候选码。\n【参考答案】A^+ = {A,B,C,D}，且 A 不出现在任何右部，故唯一候选码为 A。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0047",
+    "kp_code": "DATABASE_SYSTEMS-NRM-008",
+    "type": "pitfall",
+    "content": "【易错根因】函数依赖与 Armstrong 公理系统：常见错误是找候选码时只找到一个就停止，漏掉其他等价候选码。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0048",
+    "kp_code": "DATABASE_SYSTEMS-NRM-008",
+    "type": "context",
+    "content": "【知识定位】函数依赖与 Armstrong 公理系统属于「关系规范化与设计」模块，学习前应先掌握：关系模型与三类完整性约束。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0049",
+    "kp_code": "DATABASE_SYSTEMS-NRM-009",
+    "type": "definition",
+    "content": "【定义】数据异常与 1NF、2NF、3NF 规范化：未规范化关系存在数据冗余、更新异常、插入异常与删除异常；1NF 要求属性原子不可再分；2NF 消除非主属性对码的部分函数依赖；3NF 消除非主属性对码的传递函数依赖。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0050",
+    "kp_code": "DATABASE_SYSTEMS-NRM-009",
+    "type": "criteria",
+    "content": "【考核要点】数据异常与 1NF、2NF、3NF 规范化：能定位给定关系模式中存在的部分依赖与传递依赖并判定最高范式。；能通过模式分解消除部分依赖与传递依赖达到 3NF。；能举实例说明插入异常、删除异常与更新异常的具体表现。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0051",
+    "kp_code": "DATABASE_SYSTEMS-NRM-009",
+    "type": "method",
+    "content": "【解题步骤】数据异常与 1NF、2NF、3NF 规范化：第1步 能定位给定关系模式中存在的部分依赖与传递依赖并判定最高范式。；第2步 能通过模式分解消除部分依赖与传递依赖达到 3NF。；第3步 能举实例说明插入异常、删除异常与更新异常的具体表现。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0052",
+    "kp_code": "DATABASE_SYSTEMS-NRM-009",
+    "type": "example",
+    "content": "【例题】关系 R(Sno, Cno, Sname, Grade) 候选码为 (Sno, Cno)，存在 Sno→Sname，它最高属于第几范式？\n【参考答案】最高 1NF。非主属性 Sname 仅部分依赖于联合码 (Sno, Cno)，不满足 2NF。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0053",
+    "kp_code": "DATABASE_SYSTEMS-NRM-009",
+    "type": "pitfall",
+    "content": "【易错根因】数据异常与 1NF、2NF、3NF 规范化：常见错误是只检查单个属性是否依赖主码，忽略「主属性」不受 2NF/3NF 限制这一定义细节。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0054",
+    "kp_code": "DATABASE_SYSTEMS-NRM-009",
+    "type": "context",
+    "content": "【知识定位】数据异常与 1NF、2NF、3NF 规范化属于「关系规范化与设计」模块，学习前应先掌握：函数依赖与 Armstrong 公理系统。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0055",
+    "kp_code": "DATABASE_SYSTEMS-NRM-010",
+    "type": "definition",
+    "content": "【定义】BCNF 与无损连接、保持函数依赖分解：BCNF 要求每个非平凡函数依赖 X→Y 的决定因素 X 都必须是超码（彻底消除主属性对非超码的依赖）；好的模式分解需兼顾无损连接性（Chase 算法或交集决定其一）与函数依赖保持性（3NF 总可兼得，BCNF 未必保持全部依赖）。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0056",
+    "kp_code": "DATABASE_SYSTEMS-NRM-010",
+    "type": "criteria",
+    "content": "【考核要点】BCNF 与无损连接、保持函数依赖分解：能判定关系是否满足 BCNF，并区分 3NF 与 BCNF 的差异场景。；能用二元分解判别法 (R_1∩R_2)→(R_1-R_2) 或 (R_1∩R_2)→(R_2-R_1) 检验无损连接。；能说明为何工程中常在 3NF/BCNF 与反规范化性能之间做权衡。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0057",
+    "kp_code": "DATABASE_SYSTEMS-NRM-010",
+    "type": "method",
+    "content": "【解题步骤】BCNF 与无损连接、保持函数依赖分解：第1步 能判定关系是否满足 BCNF，并区分 3NF 与 BCNF 的差异场景。；第2步 能用二元分解判别法 (R_1∩R_2)→(R_1-R_2) 或 (R_1∩R_2)→(R_2-R_1) 检验无损连接。；第3步 能说明为何工程中常在 3NF/BCNF 与反规范化性能之间做权衡。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0058",
+    "kp_code": "DATABASE_SYSTEMS-NRM-010",
+    "type": "example",
+    "content": "【例题】已知 R(A,B,C) 满足 AB→C、C→B，判断其最高范式。\n【参考答案】候选码为 AB 和 AC，所有属性都是主属性故满足 3NF；但 C→B 中 C 不是超码，不满足 BCNF。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0059",
+    "kp_code": "DATABASE_SYSTEMS-NRM-010",
+    "type": "pitfall",
+    "content": "【易错根因】BCNF 与无损连接、保持函数依赖分解：常见错误是以为满足 3NF 就自动满足 BCNF，忽略主属性之间的反向依赖。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0060",
+    "kp_code": "DATABASE_SYSTEMS-NRM-010",
+    "type": "context",
+    "content": "【知识定位】BCNF 与无损连接、保持函数依赖分解属于「关系规范化与设计」模块，学习前应先掌握：数据异常与 1NF、2NF、3NF 规范化。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0061",
+    "kp_code": "DATABASE_SYSTEMS-IDX-011",
+    "type": "definition",
+    "content": "【定义】B+ 树索引与聚簇索引：B+ 树是多路平衡查找树，所有数据指针（或聚簇行）存于有序双向链表叶节点，非叶节点仅存索引键，扇出极大（3–4 层可存千万行），同时支持点查与范围扫描；联合索引遵循最左前缀原则。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0062",
+    "kp_code": "DATABASE_SYSTEMS-IDX-011",
+    "type": "criteria",
+    "content": "【考核要点】B+ 树索引与聚簇索引：能对比 B+ 树与 B 树、哈希索引在范围查询与磁盘 I/O 上的优势。；能区分聚簇索引（InnoDB 主键树直接存行）与二级索引（需回表，除非覆盖索引）。；能运用最左前缀原则分析联合索引 (a,b,c) 在不同 WHERE 条件下的命中情况。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0063",
+    "kp_code": "DATABASE_SYSTEMS-IDX-011",
+    "type": "method",
+    "content": "【解题步骤】B+ 树索引与聚簇索引：第1步 能对比 B+ 树与 B 树、哈希索引在范围查询与磁盘 I/O 上的优势。；第2步 能区分聚簇索引（InnoDB 主键树直接存行）与二级索引（需回表，除非覆盖索引）。；第3步 能运用最左前缀原则分析联合索引 (a,b,c) 在不同 WHERE 条件下的命中情况。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0064",
+    "kp_code": "DATABASE_SYSTEMS-IDX-011",
+    "type": "example",
+    "content": "【例题】表建有联合索引 (a, b, c)，查询 `WHERE a = 1 AND c = 3` 能否完全利用该索引？\n【参考答案】只能利用最左列 a 进行索引过滤，跳过 b 导致 c 无法走索引区间查找（MySQL 可借助索引下推优化）。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0065",
+    "kp_code": "DATABASE_SYSTEMS-IDX-011",
+    "type": "pitfall",
+    "content": "【易错根因】B+ 树索引与聚簇索引：常见错误是在索引列上套函数或隐式类型转换（如 `YEAR(dt)=2026`），导致索引失效退化为全表扫描。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0066",
+    "kp_code": "DATABASE_SYSTEMS-IDX-011",
+    "type": "context",
+    "content": "【知识定位】B+ 树索引与聚簇索引属于「存储、索引与查询优化」模块，学习前应先掌握：SQL 多表连接与聚合分组。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0067",
+    "kp_code": "DATABASE_SYSTEMS-IDX-012",
+    "type": "definition",
+    "content": "【定义】关系查询优化与执行计划（EXPLAIN）：逻辑优化基于关系代数等价变换（核心启发式：尽早做选择与投影以缩小中间结果集）；物理优化由基于代价的优化器（CBO）结合统计信息选择扫描方式与连接算法（嵌套循环、排序归并、哈希连接）。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0068",
+    "kp_code": "DATABASE_SYSTEMS-IDX-012",
+    "type": "criteria",
+    "content": "【考核要点】关系查询优化与执行计划（EXPLAIN）：能将查询树通过「选择下推」「投影下推」改写为等价高效树。；能读懂 EXPLAIN 输出中的 type（const/ref/range/index/ALL）、key、rows 与 Extra（Using index / Using filesort）。；能对比嵌套循环连接与哈希连接的适用数据规模与内存条件。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0069",
+    "kp_code": "DATABASE_SYSTEMS-IDX-012",
+    "type": "method",
+    "content": "【解题步骤】关系查询优化与执行计划（EXPLAIN）：第1步 能将查询树通过「选择下推」「投影下推」改写为等价高效树。；第2步 能读懂 EXPLAIN 输出中的 type（const/ref/range/index/ALL）、key、rows 与 Extra（Using index / Using filesort）。；第3步 能对比嵌套循环连接与哈希连接的适用数据规模与内存条件。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0070",
+    "kp_code": "DATABASE_SYSTEMS-IDX-012",
+    "type": "example",
+    "content": "【例题】为什么关系代数优化中「选择下推」往往带来最大性能收益？\n【参考答案】把过滤条件推到连接之前，能大幅减少参与连接运算的元组数与磁盘 I/O。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0071",
+    "kp_code": "DATABASE_SYSTEMS-IDX-012",
+    "type": "pitfall",
+    "content": "【易错根因】关系查询优化与执行计划（EXPLAIN）：常见错误是只关注语法正确而忽略大表连接顺序与全表扫描（type=ALL）。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0072",
+    "kp_code": "DATABASE_SYSTEMS-IDX-012",
+    "type": "context",
+    "content": "【知识定位】关系查询优化与执行计划（EXPLAIN）属于「存储、索引与查询优化」模块，学习前应先掌握：关系代数基本运算（选择、投影、连接、除法）、B+ 树索引与聚簇索引。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0073",
+    "kp_code": "DATABASE_SYSTEMS-TXN-013",
+    "type": "definition",
+    "content": "【定义】事务与 ACID 特性：事务是数据库逻辑工作单元，满足 ACID：原子性（Atomicity，全做或全不做，靠 undo log）、一致性（Consistency）、隔离性（Isolation，靠锁/MVCC）、持久性（Durability，提交后不丢失，靠 redo log）。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0074",
+    "kp_code": "DATABASE_SYSTEMS-TXN-013",
+    "type": "criteria",
+    "content": "【考核要点】事务与 ACID 特性：能准确阐述 A、C、I、D 四个特性的含义及各自底层保障机制。；能说明事务状态转换（活动 → 部分提交 → 提交 / 失败 → 中止回滚）。；能辨析原子性与持久性在系统崩溃时的不同恢复目标。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0075",
+    "kp_code": "DATABASE_SYSTEMS-TXN-013",
+    "type": "method",
+    "content": "【解题步骤】事务与 ACID 特性：第1步 能准确阐述 A、C、I、D 四个特性的含义及各自底层保障机制。；第2步 能说明事务状态转换（活动 → 部分提交 → 提交 / 失败 → 中止回滚）。；第3步 能辨析原子性与持久性在系统崩溃时的不同恢复目标。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0076",
+    "kp_code": "DATABASE_SYSTEMS-TXN-013",
+    "type": "example",
+    "content": "【例题】数据库事务的原子性和持久性在 InnoDB 中分别主要由哪种日志保障？\n【参考答案】原子性由回滚日志（undo log）保障，持久性由重做日志（redo log）配合 WAL 保障。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0077",
+    "kp_code": "DATABASE_SYSTEMS-TXN-013",
+    "type": "pitfall",
+    "content": "【易错根因】事务与 ACID 特性：常见错误是将 undo log 与 redo log 的职责记反。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0078",
+    "kp_code": "DATABASE_SYSTEMS-TXN-013",
+    "type": "context",
+    "content": "【知识定位】事务与 ACID 特性属于「事务与并发控制」模块，学习前应先掌握：数据库三级模式与两级独立性。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0079",
+    "kp_code": "DATABASE_SYSTEMS-TXN-014",
+    "type": "definition",
+    "content": "【定义】并发异常与四种 SQL 隔离级别：并发事务可能产生脏读、不可重复读、幻读与丢失修改；SQL 标准定义四种隔离级别：读未提交（RU）、读已提交（RC，防脏读）、可重复读（RR，防不可重复读，InnoDB 配合间隙锁防幻读）、可串行化（Serializable）。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0080",
+    "kp_code": "DATABASE_SYSTEMS-TXN-014",
+    "type": "criteria",
+    "content": "【考核要点】并发异常与四种 SQL 隔离级别：能构造两事务交错时间线说明脏读、不可重复读与幻读的发生过程。；能默写四种隔离级别与三类并发异常的对应对照表。；能说明隔离级别越高并发吞吐越低的权衡。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0081",
+    "kp_code": "DATABASE_SYSTEMS-TXN-014",
+    "type": "method",
+    "content": "【解题步骤】并发异常与四种 SQL 隔离级别：第1步 能构造两事务交错时间线说明脏读、不可重复读与幻读的发生过程。；第2步 能默写四种隔离级别与三类并发异常的对应对照表。；第3步 能说明隔离级别越高并发吞吐越低的权衡。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0082",
+    "kp_code": "DATABASE_SYSTEMS-TXN-014",
+    "type": "example",
+    "content": "【例题】事务 T1 读取了事务 T2 修改但尚未提交的数据，随后 T2 回滚，这属于哪种并发异常？\n【参考答案】脏读（Dirty Read），将隔离级别提升至读已提交（RC）及以上即可避免。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0083",
+    "kp_code": "DATABASE_SYSTEMS-TXN-014",
+    "type": "pitfall",
+    "content": "【易错根因】并发异常与四种 SQL 隔离级别：常见错误是混淆「不可重复读」（同一行被 UPDATE 值变）与「幻读」（同条件范围查询多出/少了行）。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0084",
+    "kp_code": "DATABASE_SYSTEMS-TXN-014",
+    "type": "context",
+    "content": "【知识定位】并发异常与四种 SQL 隔离级别属于「事务与并发控制」模块，学习前应先掌握：事务与 ACID 特性。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0085",
+    "kp_code": "DATABASE_SYSTEMS-TXN-015",
+    "type": "definition",
+    "content": "【定义】冲突可串行化与两阶段封锁协议（2PL）：调度若与某串行调度冲突等价（读写/写读/写写冲突顺序一致）则称冲突可串行化，充要条件是优先图（前驱图）无环；两阶段封锁（2PL：扩展阶段只加锁、收缩阶段只放锁）保证冲突可串行化，严格 2PL 将排他锁保持到提交以防级联回滚。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0086",
+    "kp_code": "DATABASE_SYSTEMS-TXN-015",
+    "type": "criteria",
+    "content": "【考核要点】冲突可串行化与两阶段封锁协议（2PL）：能根据交错调度画出前驱图并判断该调度是否冲突可串行化。；能区分共享锁（S 锁）与排他锁（X 锁）的相容矩阵。；能说明 2PL 保证可串行化但不能避免死锁（需超时/等待图检测或预防）。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0087",
+    "kp_code": "DATABASE_SYSTEMS-TXN-015",
+    "type": "method",
+    "content": "【解题步骤】冲突可串行化与两阶段封锁协议（2PL）：第1步 能根据交错调度画出前驱图并判断该调度是否冲突可串行化。；第2步 能区分共享锁（S 锁）与排他锁（X 锁）的相容矩阵。；第3步 能说明 2PL 保证可串行化但不能避免死锁（需超时/等待图检测或预防）。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0088",
+    "kp_code": "DATABASE_SYSTEMS-TXN-015",
+    "type": "example",
+    "content": "【例题】画出调度 r1(A), w2(A), r2(B), w1(B) 的前驱图并判断其是否冲突可串行化。\n【参考答案】r1(A)→w2(A) 得 T1→T2；r2(B)→w1(B) 得 T2→T1，前驱图存在环，故不是冲突可串行化调度。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0089",
+    "kp_code": "DATABASE_SYSTEMS-TXN-015",
+    "type": "pitfall",
+    "content": "【易错根因】冲突可串行化与两阶段封锁协议（2PL）：常见错误是画前驱图时把「读-读」也当成冲突边，或漏掉不同数据项上的反向依赖。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0090",
+    "kp_code": "DATABASE_SYSTEMS-TXN-015",
+    "type": "context",
+    "content": "【知识定位】冲突可串行化与两阶段封锁协议（2PL）属于「事务与并发控制」模块，学习前应先掌握：并发异常与四种 SQL 隔离级别。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0091",
+    "kp_code": "DATABASE_SYSTEMS-TXN-016",
+    "type": "definition",
+    "content": "【定义】多版本并发控制（MVCC）与死锁处理：MVCC 通过隐藏版本号/事务 ID 与 undo log 版本链配合 ReadView 实现非阻塞快照读（读不阻塞写、写不阻塞读）；死锁处理分为预防（Wait-Die / Wound-Wait）与检测恢复（等待图判环并回滚代价最小事务）。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0092",
+    "kp_code": "DATABASE_SYSTEMS-TXN-016",
+    "type": "criteria",
+    "content": "【考核要点】多版本并发控制（MVCC）与死锁处理：能说明 RC（每次 SELECT 新建 ReadView）与 RR（事务首次 SELECT 复用 ReadView）在 MVCC 下的区别。；能区分快照读（普通 SELECT）与当前读（SELECT FOR UPDATE / UPDATE / DELETE）。；能用等待图检测并发锁死锁并说明解锁策略。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0093",
+    "kp_code": "DATABASE_SYSTEMS-TXN-016",
+    "type": "method",
+    "content": "【解题步骤】多版本并发控制（MVCC）与死锁处理：第1步 能说明 RC（每次 SELECT 新建 ReadView）与 RR（事务首次 SELECT 复用 ReadView）在 MVCC 下的区别。；第2步 能区分快照读（普通 SELECT）与当前读（SELECT FOR UPDATE / UPDATE / DELETE）。；第3步 能用等待图检测并发锁死锁并说明解锁策略。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0094",
+    "kp_code": "DATABASE_SYSTEMS-TXN-016",
+    "type": "example",
+    "content": "【例题】为什么 InnoDB 在可重复读（RR）下普通 SELECT 读不到其他已提交事务的新值？\n【参考答案】因为 RR 模式下整个事务复用首次快照读生成的 ReadView，后续提交的事务 ID 大于等于快照高水位，按可见性规则沿 undo 链回溯读取旧版本。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0095",
+    "kp_code": "DATABASE_SYSTEMS-TXN-016",
+    "type": "pitfall",
+    "content": "【易错根因】多版本并发控制（MVCC）与死锁处理：常见错误是误以为 MVCC 可以防止写-写冲突（写操作仍须通过当前读加行锁串行化）。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0096",
+    "kp_code": "DATABASE_SYSTEMS-TXN-016",
+    "type": "context",
+    "content": "【知识定位】多版本并发控制（MVCC）与死锁处理属于「事务与并发控制」模块，学习前应先掌握：冲突可串行化与两阶段封锁协议（2PL）。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0097",
+    "kp_code": "DATABASE_SYSTEMS-REC-017",
+    "type": "definition",
+    "content": "【定义】预写日志（WAL）与崩溃恢复（UNDO/REDO）：预写日志（WAL）规定修改数据页刷盘前必须先把对应日志落盘；崩溃恢复扫描日志执行分析、REDO（重做已提交事务保证持久性）与 UNDO（撤销未提交事务保证原子性），检查点（Checkpoint）用于截断日志扫描起点以加速恢复。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0098",
+    "kp_code": "DATABASE_SYSTEMS-REC-017",
+    "type": "criteria",
+    "content": "【考核要点】预写日志（WAL）与崩溃恢复（UNDO/REDO）：能写出给定故障时刻日志序列中哪些事务需 REDO、哪些需 UNDO。；能解释为什么必须先写日志再刷数据页（WAL 原则）。；能说明检查点机制如何缩短故障恢复时间。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0099",
+    "kp_code": "DATABASE_SYSTEMS-REC-017",
+    "type": "method",
+    "content": "【解题步骤】预写日志（WAL）与崩溃恢复（UNDO/REDO）：第1步 能写出给定故障时刻日志序列中哪些事务需 REDO、哪些需 UNDO。；第2步 能解释为什么必须先写日志再刷数据页（WAL 原则）。；第3步 能说明检查点机制如何缩短故障恢复时间。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0100",
+    "kp_code": "DATABASE_SYSTEMS-REC-017",
+    "type": "example",
+    "content": "【例题】系统崩溃时日志显示：T1 在检查点前提交，T2 在检查点后崩溃前提交，T3 在崩溃时尚未提交，恢复时分别如何处理？\n【参考答案】T1 无需处理（检查点已刷盘）；T2 执行 REDO；T3 执行 UNDO。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0101",
+    "kp_code": "DATABASE_SYSTEMS-REC-017",
+    "type": "pitfall",
+    "content": "【易错根因】预写日志（WAL）与崩溃恢复（UNDO/REDO）：常见错误是忘记对检查点之前开始、崩溃前仍未提交的事务执行 UNDO。"
+  },
+  {
+    "chunk_code": "DATABASE_SYSTEMS-0102",
+    "kp_code": "DATABASE_SYSTEMS-REC-017",
+    "type": "context",
+    "content": "【知识定位】预写日志（WAL）与崩溃恢复（UNDO/REDO）属于「日志与故障恢复」模块，学习前应先掌握：事务与 ACID 特性。"
+  }
+]

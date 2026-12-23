@@ -14,6 +14,10 @@ const { supported, listening, start, stop: stopVoice } = useVoiceRecognition(
 )
 
 function toggleVoice() {
+  if (!supported) {
+    toast.info('当前浏览器不支持语音识别，请直接打字提问')
+    return
+  }
   if (listening.value) {
     stopVoice()
     return
@@ -31,8 +35,7 @@ onDeactivated(stopVoice)
     <button
       type="button"
       class="voice-btn"
-      :class="{ 'is-listening': listening }"
-      :disabled="!supported"
+      :class="{ 'is-listening': listening, 'is-unsupported': !supported }"
       :title="!supported ? '当前浏览器不支持语音识别，请使用文字输入' : listening ? '点击停止语音提问' : '语音提问'"
       @click="toggleVoice"
     >

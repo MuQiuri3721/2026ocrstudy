@@ -70,7 +70,7 @@ useMagnetic(() => startBtnRef.value, 0.14)
 const isProcessing = computed(() =>
   Boolean(activeTask.value && !['SUCCEEDED', 'FAILED', 'PARTIAL'].includes(activeTask.value.status))
 )
-const decodedTitle = useScramble(() => '上传试卷与 8 态光学解析', 600)
+const decodedTitle = useScramble(() => '上传试卷与智能解析', 600)
 
 function onLightboxMove(e: PointerEvent) {
   const el = e.currentTarget as HTMLElement | null
@@ -309,7 +309,7 @@ async function startPipeline() {
     activeTask.value = task
     saveActiveUploadTaskId(task.id)
     submitGlowOpen.value = true
-    toast.success(`任务 ${task.taskNo} 已入队，实时轮询 8 态管线进度`)
+    toast.success(`任务 ${task.taskNo} 已入队，正在追踪解析流程（共 8 步）`)
     startPolling()
     if (isMobile.value) {
       await nextTick()
@@ -752,7 +752,21 @@ onBeforeUnmount(() => {
 
           <div v-if="activeTask" class="trace-strip num-tabular">
             <span>任务号：{{ activeTask.taskNo }}</span>
-            <span>追踪号：{{ activeTask.traceId }}</span>
+            <span>状态：{{ formatTaskStatus(activeTask.status) }}</span>
+          </div>
+
+          <div
+            v-if="activeTask && (activeTask.status === 'SUCCEEDED' || activeTask.status === 'PARTIAL')"
+            style="margin-top: 10px"
+          >
+            <el-button
+              type="success"
+              size="default"
+              style="width: 100%"
+              @click="router.push(`/task/${activeTask.id}`)"
+            >
+              进入归因工作台 <ArrowRight :size="15" style="margin-left: 6px" />
+            </el-button>
           </div>
 
           <div v-if="activeTask?.status === 'FAILED'" class="status-error-box">

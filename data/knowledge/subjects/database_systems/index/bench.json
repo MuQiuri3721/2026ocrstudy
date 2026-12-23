@@ -1,0 +1,10 @@
+{
+  "subject": "database_systems",
+  "chunks": 102,
+  "dim": 512,
+  "rounds": 200,
+  "p50Ms": 0.8171,
+  "p95Ms": 6.3726,
+  "indexBytes": 208941,
+  "faiss": true
+}

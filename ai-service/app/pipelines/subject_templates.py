@@ -74,6 +74,10 @@ SUBJECT_LABELS = {
     "college_physics": "大学物理",
     "college_math": "高等数学",
     "linear_algebra": "线性代数",
+    "probability_stats": "概率论与数理统计",
+    "discrete_math": "离散数学",
+    "database_systems": "数据库系统原理",
+    "software_engineering": "软件工程",
 }
 
 DEMO_BBOXES = (

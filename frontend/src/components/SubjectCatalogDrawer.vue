@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { Check, Layers, Sparkles } from 'lucide-vue-next'
+import { computed, ref } from 'vue'
+import { Check, Layers, Search, Sparkles } from 'lucide-vue-next'
 import { toast } from 'vue-sonner'
 import { formatCategoryLabel } from '@/utils/displayLabels'
 import { useSubjectStore } from '@/stores/subject'
@@ -14,10 +14,30 @@ const emit = defineEmits<{
 }>()
 
 const subjectStore = useSubjectStore()
+const searchQuery = ref('')
 
 const totalKps = computed(() => subjectStore.packs.reduce((s, p) => s + p.kpCount, 0))
 const totalCards = computed(() => subjectStore.packs.reduce((s, p) => s + p.chunkCount, 0))
 const totalEdges = computed(() => subjectStore.packs.reduce((s, p) => s + p.edgeCount, 0))
+const universityCount = computed(() => subjectStore.packs.filter((p) => p.stage === '大学 / 考研').length)
+
+const filteredGroupedPacks = computed(() => {
+  const q = searchQuery.value.trim().toLowerCase()
+  if (!q) return subjectStore.groupedPacks
+  return subjectStore.groupedPacks
+    .map(([stage, items]) => {
+      const matched = items.filter(
+        (p) =>
+          p.name.toLowerCase().includes(q) ||
+          p.code.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q) ||
+          stage.toLowerCase().includes(q)
+      )
+      return [stage, matched] as [string, typeof items]
+    })
+    .filter(([, items]) => items.length > 0)
+})
 
 function selectPack(code: string) {
   subjectStore.setActiveSubject(code)
@@ -36,10 +56,10 @@ function selectPack(code: string) {
     <div class="catalog-drawer">
       <header class="catalog-head">
         <div>
-          <div class="catalog-eyebrow">学科知识包 · 分片检索</div>
-          <h2 class="catalog-title">全学段 · 多学科知识包注册表</h2>
+          <div class="catalog-eyebrow">大学生核心课程优先 · 多学科知识库</div>
+          <h2 class="catalog-title">多学科知识包总览</h2>
           <p class="catalog-sub">
-            按学段与学科独立切分知识图谱，保持跨学科先修链路隔离，支持在初中、高中与大学课程间快速切换。
+            重点覆盖高数、线代、概率论、离散数学、数据库、软件工程、408、C 语言、大物、数电、模电等 {{ universityCount }} 门大学核心课程，同时兼容初高中先修回溯。
           </p>
         </div>
         <button type="button" class="close-btn" @click="emit('update:modelValue', false)">关闭</button>
@@ -47,7 +67,7 @@ function selectPack(code: string) {
 
       <div class="summary-strip num-tabular">
         <div class="sum-cell">
-          <span class="sum-label">已注册示范包</span>
+          <span class="sum-label">已入库学科</span>
           <strong class="sum-val">{{ subjectStore.packs.length }} 学科</strong>
         </div>
         <div class="sum-cell">
@@ -55,13 +75,23 @@ function selectPack(code: string) {
           <strong class="sum-val">{{ totalKps.toLocaleString() }}</strong>
         </div>
         <div class="sum-cell">
-          <span class="sum-label">分片知识卡片</span>
+          <span class="sum-label">知识卡片</span>
           <strong class="sum-val">{{ totalCards.toLocaleString() }}</strong>
         </div>
         <div class="sum-cell">
           <span class="sum-label">先修依赖边</span>
           <strong class="sum-val">{{ totalEdges.toLocaleString() }}</strong>
         </div>
+      </div>
+
+      <div class="search-row">
+        <Search :size="14" class="search-icon" />
+        <input
+          v-model="searchQuery"
+          type="search"
+          class="search-input"
+          placeholder="搜索学科（如：概率论、离散数学、数据库、软件工程、408、高数…）"
+        />
       </div>
 
       <div class="all-row">
@@ -77,10 +107,11 @@ function selectPack(code: string) {
         </button>
       </div>
 
-      <section v-for="[stage, items] in subjectStore.groupedPacks" :key="stage" class="stage-section">
+      <section v-for="[stage, items] in filteredGroupedPacks" :key="stage" class="stage-section">
         <div class="stage-title">
           <Sparkles :size="13" />
           <span>{{ stage }}</span>
+          <span v-if="stage === '大学 / 考研'" class="stage-pill">大学生核心 · {{ items.length }} 门</span>
         </div>
         <div class="pack-grid">
           <article
@@ -195,6 +226,46 @@ function selectPack(code: string) {
 
 .all-row {
   margin-bottom: 18px;
+}
+
+.search-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: 9px 12px 9px 34px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface-muted);
+  color: var(--ink-primary);
+  font-size: 12.5px;
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: var(--brand-indigo);
+}
+
+.stage-pill {
+  margin-left: 4px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.3);
 }
 
 .all-btn {

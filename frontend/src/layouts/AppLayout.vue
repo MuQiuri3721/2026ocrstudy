@@ -364,7 +364,7 @@ function toggleMode() {
 
 function handleLogout() {
   auth.logout()
-  router.push('/login')
+  void router.replace('/login')
 }
 
 async function syncSubjects() {

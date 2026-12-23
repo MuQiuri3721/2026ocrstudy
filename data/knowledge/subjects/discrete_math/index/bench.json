@@ -1,0 +1,10 @@
+{
+  "subject": "discrete_math",
+  "chunks": 175,
+  "dim": 512,
+  "rounds": 200,
+  "p50Ms": 0.7519,
+  "p95Ms": 5.9551,
+  "indexBytes": 358445,
+  "faiss": true
+}

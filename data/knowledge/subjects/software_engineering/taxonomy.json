@@ -1,0 +1,417 @@
+{
+  "subject": "software_engineering",
+  "version": "engineering-authored-v1",
+  "source": "public-syllabus",
+  "sourceLicense": "自建原创（依据公开教学大纲与经典教材章节体系整理，未摘录原文）",
+  "stage": "大学",
+  "category": "University",
+  "points": [
+    {
+      "code": "SOFTWARE_ENGINEERING-PRC-001",
+      "name": "软件危机与软件工程三要素",
+      "module": "过程模型与项目管理",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "过程模型与项目管理",
+      "curriculum_ref": "software_engineering:PRC",
+      "exam_weight": 1.3,
+      "prerequisites": [],
+      "description": "软件工程以系统化、规范化、可度量的方法应对软件危机（进度滞后、质量不可控、维护困难）；核心三要素为方法、工具与过程，强调全生命周期质量管理。",
+      "mastery_criteria": [
+        "能概括软件危机的典型表现及根本成因（软件复杂性与需求易变）。",
+        "能说明软件生命周期各阶段（可行性、需求、设计、编码、测试、运维）的产出物。",
+        "能理解缺陷修复成本随发现阶段后移呈指数级增长的规律。"
+      ],
+      "diagnostic_question": {
+        "question": "为什么需求阶段漏掉一个缺陷，到上线运维阶段才修复代价会高出数十倍？",
+        "answer": "后期缺陷已渗透到架构、代码、测试与用户数据中，返工链条长且影响线上业务连续性。"
+      },
+      "root_reason": "常见错误是把软件工程等同于「写代码」，忽视需求评审与设计文档的杠杆作用。"
+    },
+    {
+      "code": "SOFTWARE_ENGINEERING-PRC-002",
+      "name": "传统过程模型（瀑布、原型、螺旋）",
+      "module": "过程模型与项目管理",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "过程模型与项目管理",
+      "curriculum_ref": "software_engineering:PRC",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "SOFTWARE_ENGINEERING-PRC-001"
+      ],
+      "description": "瀑布模型阶段分明但难以应对中期需求变更；快速原型模型通过可运行雏形尽早对齐模糊需求；螺旋模型结合原型迭代与显式风险分析，适合大型高风险系统。",
+      "mastery_criteria": [
+        "能根据需求明确度、工期与风险高低选择最合适的过程模型。",
+        "能说明瀑布模型「文档驱动、阶段冻结」的优缺点。",
+        "能指出螺旋模型四个象限：目标设定、风险评估、开发验证、下轮规划。"
+      ],
+      "diagnostic_question": {
+        "question": "客户只知道大致痛点、需求极不明确且界面交互重要时，应优先选用哪种过程模型？",
+        "answer": "快速原型模型（或敏捷迭代），通过尽早交付交互原型收敛真实需求。"
+      },
+      "root_reason": "常见错误是把原型代码不经重构直接当成生产系统上线，埋下架构技术债。"
+    },
+    {
+      "code": "SOFTWARE_ENGINEERING-PRC-003",
+      "name": "敏捷开发与 Scrum 实践",
+      "module": "过程模型与项目管理",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "过程模型与项目管理",
+      "curriculum_ref": "software_engineering:PRC",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "SOFTWARE_ENGINEERING-PRC-002"
+      ],
+      "description": "敏捷宣言强调个体与互动、可工作软件、客户合作与响应变化；Scrum 通过产品待办列表（Backlog）、固定时长冲刺（Sprint）、每日站会、评审会与回顾会实现小步快跑与持续反馈。",
+      "mastery_criteria": [
+        "能区分产品负责人（PO）、Scrum Master 与开发团队的职责边界。",
+        "能说明 Sprint 评审会（审产品增量）与回顾会（改进团队流程）的区别。",
+        "能解释燃尽图（Burndown Chart）反映的进度偏差。"
+      ],
+      "diagnostic_question": {
+        "question": "Scrum 中冲刺评审会（Sprint Review）与冲刺回顾会（Sprint Retrospective）的核心区别是什么？",
+        "answer": "评审会面向干系人检验可交付软件增量，回顾会面向团队自身反思协作流程与改进项。"
+      },
+      "root_reason": "常见错误是将敏捷误解为「不写文档、不做设计、随便改需求」。"
+    },
+    {
+      "code": "SOFTWARE_ENGINEERING-PRC-004",
+      "name": "项目估算、进度网络与关键路径（CPM）",
+      "module": "过程模型与项目管理",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "过程模型与项目管理",
+      "curriculum_ref": "software_engineering:PRC",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "SOFTWARE_ENGINEERING-PRC-001"
+      ],
+      "description": "进度计划用甘特图与活动网络图（AOE/PERT）表示；关键路径是从起点到终点的最长路径，决定项目最短工期，路径上各活动总浮动时间（松弛时间）为 0。",
+      "mastery_criteria": [
+        "能计算每个活动的最早开始/结束时间、最晚开始/结束时间与总浮动时间。",
+        "能找出关键路径并指出压缩工期应优先投入资源的任务。",
+        "能用三点估算 E = (O + 4M + P) / 6 计算 PERT 期望工期。"
+      ],
+      "diagnostic_question": {
+        "question": "若某非关键活动浮动时间为 4 天，延期 3 天会影响项目总工期吗？",
+        "answer": "不会，因为延期未超过其 4 天的总浮动时间；但若延期 5 天则会使总工期延迟 1 天。"
+      },
+      "root_reason": "常见错误是以为关键路径是「最短路径」而非「最长路径」，导致工期计算完全错误。"
+    },
+    {
+      "code": "SOFTWARE_ENGINEERING-REQ-005",
+      "name": "需求分类（功能与非功能需求）与需求规约",
+      "module": "需求工程与 UML 建模",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "需求工程与 UML 建模",
+      "curriculum_ref": "software_engineering:REQ",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "SOFTWARE_ENGINEERING-PRC-001"
+      ],
+      "description": "需求工程包含获取、分析、规约（SRS）与验证；功能需求描述系统应做什么，非功能需求（FURPS+）约束性能、安全、可靠性、可用性与可维护性，高质量需求必须可测试、无歧义。",
+      "mastery_criteria": [
+        "能准确区分功能需求与非功能需求（如 P95 响应 ≤ 200ms、越权返回 404）。",
+        "能把模糊描述（「系统要很快、很安全」）改写为可量化验收指标。",
+        "能理解需求追踪矩阵（RTM）连接需求、设计与测试用例的作用。"
+      ],
+      "diagnostic_question": {
+        "question": "「系统应具备良好的响应速度」为何是不合格的需求描述？应如何改写？",
+        "answer": "不可度量、无法验收；应改写为如「20 并发下核心查询接口 P95 响应时间不超过 50 ms」。"
+      },
+      "root_reason": "常见错误是需求文档只写功能清单而忽略性能、安全、异常与并发等非功能约束。"
+    },
+    {
+      "code": "SOFTWARE_ENGINEERING-REQ-006",
+      "name": "UML 用例图与用例规约",
+      "module": "需求工程与 UML 建模",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "需求工程与 UML 建模",
+      "curriculum_ref": "software_engineering:REQ",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "SOFTWARE_ENGINEERING-REQ-005"
+      ],
+      "description": "用例图从外部参与者（Actor）视角描述系统功能边界；用例间三种关系：包含 `<<include>>`（必执行的公共子流程，主用例指向被包含用例）、扩展 `<<extend>>`（可选/异常分支，扩展用例指向基用例）与泛化。",
+      "mastery_criteria": [
+        "能正确识别系统外部参与者（含外部系统与定时器）并划分用例粒度。",
+        "能准确区分 `<<include>>` 与 `<<extend>>` 的箭头方向和触发语义。",
+        "能编写包含前置条件、主成功场景与扩展异常流的文本用例规约。"
+      ],
+      "diagnostic_question": {
+        "question": "「上传试卷」必做「用户身份鉴权」，可选触发「手动隐私脱敏」，它们与主用例分别是什么关系？",
+        "answer": "「上传试卷」`<<include>>`「身份鉴权」（主指子）；「手动隐私脱敏」`<<extend>>`「上传试卷」（子指主）。"
+      },
+      "root_reason": "常见错误是将 `<<extend>>` 的虚线箭头画反（画成基用例指向扩展用例）。"
+    },
+    {
+      "code": "SOFTWARE_ENGINEERING-REQ-007",
+      "name": "UML 类图与对象间关系",
+      "module": "需求工程与 UML 建模",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "需求工程与 UML 建模",
+      "curriculum_ref": "software_engineering:REQ",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "SOFTWARE_ENGINEERING-REQ-006"
+      ],
+      "description": "UML 类图描述静态结构，六种关系由弱到强为：依赖（虚线箭头）、关联（实线）、聚合（空心菱形，整体部分可独立存活）、组合（实心菱形，生命周期一致）、实现（虚线空心三角）与泛化/继承（实线空心三角）。",
+      "mastery_criteria": [
+        "能根据业务生命周期准确区分聚合（班级-学生）与组合（试卷-题目归属记录）。",
+        "能正确标注关联多重性（1、0..1、1..*、*）与导航方向。",
+        "能区分继承（is-a）与接口实现（realizes）的线型画法。"
+      ],
+      "diagnostic_question": {
+        "question": "订单（Order）与订单明细（OrderItem）一旦删除订单明细即不存在，应使用聚合还是组合？",
+        "answer": "组合（实心菱形指向 Order），因为部分与整体生命周期强绑定。"
+      },
+      "root_reason": "常见错误是把空心菱形（聚合）与实心菱形（组合）画反或把菱形画在部分端。"
+    },
+    {
+      "code": "SOFTWARE_ENGINEERING-REQ-008",
+      "name": "UML 交互图（时序图）与状态图",
+      "module": "需求工程与 UML 建模",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "需求工程与 UML 建模",
+      "curriculum_ref": "software_engineering:REQ",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "SOFTWARE_ENGINEERING-REQ-007"
+      ],
+      "description": "时序图按时间顺序展示对象间的同步/异步消息传递与生命线激活期；状态图刻画单个对象在事件驱动下的状态迁移（含守卫条件与动作），适合表达任务状态机等有状态流程。",
+      "mastery_criteria": [
+        "能用时序图清晰表达跨服务异步调用与回调流程。",
+        "能用状态图完整覆盖正常流转、失败态、重试态与终态（如 8 态任务状态机）。",
+        "能区分活动图（流程并行/泳道）与状态图（单对象状态变迁）的适用场景。"
+      ],
+      "diagnostic_question": {
+        "question": "要描述一个解析任务在 CREATED/QUEUED/PARSING/SUCCEEDED/FAILED 之间的合法流转，首选哪种 UML 图？",
+        "answer": "状态图（State Machine Diagram），可显式标明事件、守卫条件与非法跃迁约束。"
+      },
+      "root_reason": "常见错误是在状态图中把动作节点当成状态，或漏掉异常/超时分支导致死状态。"
+    },
+    {
+      "code": "SOFTWARE_ENGINEERING-ARC-009",
+      "name": "模块化设计原则（高内聚、低耦合）",
+      "module": "软件架构与设计模式",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "软件架构与设计模式",
+      "curriculum_ref": "software_engineering:ARC",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "SOFTWARE_ENGINEERING-REQ-007"
+      ],
+      "description": "模块独立性由内聚度（模块内部元素关联紧密度，功能内聚最高、偶然内聚最低）与耦合度（模块间依赖程度，数据耦合最松、内容耦合最紧）度量；信息隐藏通过稳定接口隔离易变实现。",
+      "mastery_criteria": [
+        "能判断给定代码的内聚级别（功能/顺序/通信/过程/时间/逻辑/偶然）与耦合级别。",
+        "能运用信息隐藏原则封装易变组件（如可插拔短信通道、OCR 适配器）。",
+        "能说明为何降低耦合能显著降低回归缺陷传播范围。"
+      ],
+      "diagnostic_question": {
+        "question": "把系统内所有「初始化操作」全塞进一个函数属于什么内聚？为何不推荐？",
+        "answer": "时间内聚（仅因执行时机相同而聚在一起），功能不单一、修改一处易牵连无关模块。"
+      },
+      "root_reason": "常见错误是将数据耦合与控制耦合混淆（传标志位控制对方内部逻辑分支属于控制耦合）。"
+    },
+    {
+      "code": "SOFTWARE_ENGINEERING-ARC-010",
+      "name": "面向对象 SOLID 设计原则",
+      "module": "软件架构与设计模式",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "软件架构与设计模式",
+      "curriculum_ref": "software_engineering:ARC",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "SOFTWARE_ENGINEERING-ARC-009"
+      ],
+      "description": "SOLID 包含单一职责（SRP）、开闭原则（OCP，对扩展开放对修改关闭）、里氏替换（LSP）、接口隔离（ISP）与依赖倒置（DIP，高层与低层均依赖抽象接口而非具体实现）。",
+      "mastery_criteria": [
+        "能识别代码违背哪条 SOLID 原则并给出重构方案。",
+        "能用依赖倒置与开闭原则解释策略模式和适配器模式的价值。",
+        "能说明里氏替换原则要求子类不能强化前置条件或弱化后置条件。"
+      ],
+      "diagnostic_question": {
+        "question": "新增一种短信通道（如从阿里云扩展到 Webhook）时无需修改原有业务调度类，体现了哪两条原则？",
+        "answer": "开闭原则（OCP）与依赖倒置原则（DIP，业务层依赖统一 SmsSender 接口）。"
+      },
+      "root_reason": "常见错误是过度拆分导致类爆炸，或只用继承复用代码而违背里氏替换原则。"
+    },
+    {
+      "code": "SOFTWARE_ENGINEERING-ARC-011",
+      "name": "软件体系结构风格（分层、微服务、事件驱动）",
+      "module": "软件架构与设计模式",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "软件架构与设计模式",
+      "curriculum_ref": "software_engineering:ARC",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "SOFTWARE_ENGINEERING-ARC-009"
+      ],
+      "description": "分层架构职责清晰便于维护；微服务架构按业务边界拆分为独立部署服务（如 Java 业务后端 + Python AI 微服务），换取独立扩展与技术异构能力，同时引入分布式事务、网络超时与链路追踪挑战；事件/队列架构削峰填谷解耦长任务。",
+      "mastery_criteria": [
+        "能对比单体、分层与微服务架构的适用规模与运维复杂度。",
+        "能结合具体业务说明引入异步消息队列（Redis+Celery）解决长耗时任务阻塞的架构动因。",
+        "能指出微服务间鉴权（HMAC 签名）、超时重试与死信队列的必要性。"
+      ],
+      "diagnostic_question": {
+        "question": "为什么 AI 文档解析微服务不宜与轻量的 Web 业务后端合并为同步单体？",
+        "answer": "解析耗时达数十秒且资源消耗高，同步合并会耗尽 Web 线程池拖垮普通请求；拆分+异步队列可实现独立伸缩与故障隔离。"
+      },
+      "root_reason": "常见错误是为追求时髦盲目拆分过多微服务，导致运维与跨服务调试成本失控。"
+    },
+    {
+      "code": "SOFTWARE_ENGINEERING-ARC-012",
+      "name": "常用设计模式（工厂、策略、适配器、观察者、代理）",
+      "module": "软件架构与设计模式",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "软件架构与设计模式",
+      "curriculum_ref": "software_engineering:ARC",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "SOFTWARE_ENGINEERING-ARC-010"
+      ],
+      "description": "创建型（工厂方法、单例）解耦对象构造；结构型（适配器统一异构接口、代理控制访问与缓存、装饰器动态增强）；行为型（策略封装可替换算法、观察者实现一对多事件通知、模板方法固定骨架）。",
+      "mastery_criteria": [
+        "能根据业务变化点准确选型对应设计模式，避免生搬硬套。",
+        "能区分适配器模式（转换已有不兼容接口）与策略模式（同一接口多算法切换）。",
+        "能结合真实工程举例（如多 OCR 引擎适配器、多状态机策略）。"
+      ],
+      "diagnostic_question": {
+        "question": "系统同时对接本地 RapidOCR、百度 OCR 与 MinerU，对外暴露统一 `parse()` 接口，这应用了什么模式？",
+        "answer": "适配器模式（Adapter）结合策略/工厂模式，屏蔽底层各引擎差异。"
+      },
+      "root_reason": "常见错误是混淆代理模式（控制访问，接口相同）与适配器模式（转换不兼容接口）。"
+    },
+    {
+      "code": "SOFTWARE_ENGINEERING-TST-013",
+      "name": "黑盒测试方法（等价类、边界值、判定表）",
+      "module": "软件测试与质量保证",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "软件测试与质量保证",
+      "curriculum_ref": "software_engineering:TST",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "SOFTWARE_ENGINEERING-REQ-005"
+      ],
+      "description": "黑盒测试仅依据需求规约设计用例：等价类划分把输入分为有效与无效等价类；边界值分析聚焦临界点（min-1, min, min+1, max-1, max, max+1）；判定表适合多条件组合逻辑。",
+      "mastery_criteria": [
+        "能针对输入范围（如页码 1–50 页）列出有效/无效等价类与边界测试用例（0, 1, 2, 49, 50, 51, abc）。",
+        "能用判定表整理复杂多条件业务规则并化简合并无关条件。",
+        "能说明黑盒测试擅长发现功能遗漏、接口错误与边界异常。"
+      ],
+      "diagnostic_question": {
+        "question": "对允许输入 1–50 页的页码框做边界值分析，至少应覆盖哪些典型整数？",
+        "answer": "上点 1、50，离点 0、2、49、51，以及非法非数字和倒序范围（如 5-2）。"
+      },
+      "root_reason": "常见错误是只测有效等价类而漏测无效等价类与离点边界。"
+    },
+    {
+      "code": "SOFTWARE_ENGINEERING-TST-014",
+      "name": "白盒测试方法（逻辑覆盖与基本路径测试）",
+      "module": "软件测试与质量保证",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "软件测试与质量保证",
+      "curriculum_ref": "software_engineering:TST",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "SOFTWARE_ENGINEERING-TST-013"
+      ],
+      "description": "白盒测试基于程序内部控制流：覆盖强度依次为语句覆盖 < 判定（分支）覆盖 < 条件覆盖/判定-条件覆盖 < 条件组合覆盖 < 路径覆盖；圈复杂度 V(G) = E - N + 2 = P + 1 给出独立路径上界。",
+      "mastery_criteria": [
+        "能画出代码控制流图（CFG）并计算圈复杂度 V(G)。",
+        "能设计满足判定覆盖或条件组合覆盖的最少测试用例集。",
+        "能理解高语句覆盖率不等于无逻辑缺陷（需配合边界值与断言质量）。"
+      ],
+      "diagnostic_question": {
+        "question": "一段含 3 个独立 `if` 分支（无复合条件）的顺序代码，其圈复杂度 V(G) 是多少？",
+        "answer": "V(G) = 判定节点数 + 1 = 3 + 1 = 4，至少需要 4 条独立路径实现基本路径覆盖。"
+      },
+      "root_reason": "常见错误是误以为 100% 语句覆盖就能保证发现所有分支逻辑错误（例如单分支 `if` 漏测假分支）。"
+    },
+    {
+      "code": "SOFTWARE_ENGINEERING-TST-015",
+      "name": "测试金字塔（单元、集成、系统与回归测试）",
+      "module": "软件测试与质量保证",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "软件测试与质量保证",
+      "curriculum_ref": "software_engineering:TST",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "SOFTWARE_ENGINEERING-TST-014"
+      ],
+      "description": "测试分单元测试（隔离函数/类，配合 Mock/Stub 跑得最快）、集成测试（模块/服务协作与接口契约）、系统测试（端到端业务、性能、安全、容错）与回归测试（修复缺陷后防破坏旧功能）。",
+      "mastery_criteria": [
+        "能区分测试替身 Stub（提供预设返回值）与 Mock（验证交互行为）。",
+        "能说明为何单元测试应占金字塔底层最大比例、端到端测试聚焦核心主链路。",
+        "能在每次修 Bug 后编写针对性回归测试防止问题复发。"
+      ],
+      "diagnostic_question": {
+        "question": "为什么后端并发或数据隔离测试应避免共享未清理的内存库夹具？",
+        "answer": "共享脏数据会造成用例间顺序耦合和偶发假失败，破坏单元测试的独立性与可重复性。"
+      },
+      "root_reason": "常见错误是把接口返回 HTTP 200 当作端到端测试通过，而未校验落库数据与文件内容。"
+    },
+    {
+      "code": "SOFTWARE_ENGINEERING-OPS-016",
+      "name": "代码重构、技术债与软件维护",
+      "module": "演化维护与 DevOps",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "演化维护与 DevOps",
+      "curriculum_ref": "software_engineering:OPS",
+      "exam_weight": 1.3,
+      "prerequisites": [
+        "SOFTWARE_ENGINEERING-ARC-010",
+        "SOFTWARE_ENGINEERING-TST-015"
+      ],
+      "description": "重构是在不改变外部可观测行为的前提下改善内部结构（消除重复代码、过长函数、神秘数值），依赖自动化测试保驾护航；软件维护分纠错性、适应性、完善性与预防性四类，占全生命周期大部分成本。",
+      "mastery_criteria": [
+        "能识别常见代码坏味道并应用「提炼函数」「以多态取代条件」等重构手法。",
+        "能区分四类软件维护的具体场景。",
+        "能理解技术债的权衡：短期赶工可借债，但必须及时偿还避免演变为不可维护。"
+      ],
+      "diagnostic_question": {
+        "question": "为了适配新版本数据库驱动或操作系统升级所做的修改，属于哪一类软件维护？",
+        "answer": "适应性维护（Adaptive Maintenance）。"
+      },
+      "root_reason": "常见错误是在没有测试保护的情况下大刀阔斧重构核心模块，引入难以察觉的行为回归。"
+    },
+    {
+      "code": "SOFTWARE_ENGINEERING-OPS-017",
+      "name": "版本控制、持续集成与容器化交付（CI/CD）",
+      "module": "演化维护与 DevOps",
+      "stage": "大学",
+      "grade": null,
+      "chapter": "演化维护与 DevOps",
+      "curriculum_ref": "software_engineering:OPS",
+      "exam_weight": 1.1,
+      "prerequisites": [
+        "SOFTWARE_ENGINEERING-TST-015"
+      ],
+      "description": "配置管理通过 Git 分支策略、提交历史与变更评审保证代码可追溯；CI 在每次提交自动跑静态检查、单测与覆盖率门禁，CD 借助容器镜像/编排脚本实现开发、测试与生产环境一致与可回滚发布。",
+      "mastery_criteria": [
+        "能说明 Git 分支协作、禁止密钥入库与小步原子提交的工程意义。",
+        "能设计包含 lint、类型检查、单元测试、覆盖率门禁与打包的 CI 流水线。",
+        "能说明发布前备份与灰度/回滚预案对线上服务稳定性的价值。"
+      ],
+      "diagnostic_question": {
+        "question": "为什么生产部署强调「构建物与配置分离（密钥走环境变量）」？",
+        "answer": "同一构建包可在开发/测试/生产复用，既避免敏感凭据泄露到代码仓库，也确保环境行为一致。"
+      },
+      "root_reason": "常见错误是在生产服务器上直接手工改代码而不提交仓库，导致环境漂移与无法回滚。"
+    }
+  ]
+}

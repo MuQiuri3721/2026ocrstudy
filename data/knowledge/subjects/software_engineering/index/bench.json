@@ -1,0 +1,10 @@
+{
+  "subject": "software_engineering",
+  "chunks": 103,
+  "dim": 512,
+  "rounds": 200,
+  "p50Ms": 0.8363,
+  "p95Ms": 7.187,
+  "indexBytes": 210989,
+  "faiss": true
+}

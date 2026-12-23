@@ -988,7 +988,7 @@ onBeforeUnmount(() => {
                 :class="{ active: stageMode === 'deck' }"
                 @click="stageMode = 'deck'"
               >
-                <Box :size="12" />3D 剧场
+                <Box :size="12" />3D 总览
               </button>
             </div>
 

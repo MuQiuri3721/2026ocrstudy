@@ -177,8 +177,6 @@ def convert_words() -> None:
         def diagram(match):
             folder = ROOT / '.cache/word-diagrams' / f.stem
             folder.mkdir(parents=True, exist_ok=True)
-            index = len(list(folder.glob('diagram-*.tex'))) + 1
-            tex = folder / f'diagram-{index}.tex'
             preamble = r'''\documentclass[UTF8,a4paper,11pt]{ctexart}
 \usepackage{geometry}
 \geometry{left=1cm,right=1cm,top=1cm,bottom=1cm}
@@ -193,16 +191,32 @@ def convert_words() -> None:
 \begin{document}
 \begin{center}
 '''
-            tex.write_text(preamble + match.group() + r'\end{center}\end{document}', encoding='utf-8')
+            full_tex = preamble + match.group() + r'\end{center}\end{document}'
+            for existing_tex in sorted(folder.glob('diagram-*.tex')):
+                existing_png = existing_tex.with_suffix('.png')
+                if existing_png.exists() and existing_png.stat().st_size > 1000:
+                    try:
+                        if existing_tex.read_text(encoding='utf-8') == full_tex:
+                            return r'\includegraphics[width=\textwidth]{' + existing_png.as_posix() + '}'
+                    except Exception:
+                        pass
+            index = len(list(folder.glob('diagram-*.tex'))) + 1
+            tex = folder / f'diagram-{index}.tex'
+            tex.write_text(full_tex, encoding='utf-8')
+            ps_cmd = (
+                f"xelatex --disable-installer --no-pdf -halt-on-error -interaction=nonstopmode '{tex.name}'; "
+                f"if ($LASTEXITCODE -ne 0) {{ exit $LASTEXITCODE }}; "
+                f"xdvipdfmx -o '{tex.with_suffix('.pdf').name}' '{tex.with_suffix('.xdv').name}'"
+            )
             result = subprocess.run(
-                ['xelatex', '-halt-on-error', '-interaction=nonstopmode', tex.name],
+                ['powershell', '-NoProfile', '-Command', ps_cmd],
                 cwd=folder,
                 env=env,
                 timeout=60,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.STDOUT,
             )
-            if result.returncode:
+            if not tex.with_suffix('.pdf').exists():
                 raise RuntimeError(result.stdout.decode('utf-8', errors='replace')[-2500:])
             png = tex.with_suffix('.png')
             render_pdf_page_to_png(tex.with_suffix('.pdf'), png, scale=2.2)

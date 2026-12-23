@@ -405,11 +405,14 @@ try {{
   if ($word) {{ $word.Quit() }}
 }}
 """
-    res = subprocess.run(["powershell", "-NoProfile", "-Command", ps_script], capture_output=True, text=True)
-    if res.returncode == 0:
-        print("Word TOC refreshed via COM.")
-    else:
-        print("Word COM TOC refresh skipped/warn:", res.stderr[:200])
+    try:
+        res = subprocess.run(["powershell", "-NoProfile", "-Command", ps_script], capture_output=True, text=True, timeout=20)
+        if res.returncode == 0:
+            print("Word TOC refreshed via COM.")
+        else:
+            print("Word COM TOC refresh skipped/warn:", res.stderr[:200])
+    except subprocess.TimeoutExpired:
+        print("Word COM TOC refresh timed out after 20s; keeping generated DOCX.")
 
     shutil.copy2(OUT_DOCX, ROOT_COPY_DOCX)
     print(f"Built DOCX cleanly: {OUT_DOCX} ({OUT_DOCX.stat().st_size} bytes)")

@@ -6,7 +6,11 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
-import fitz  # PyMuPDF
+try:
+    import fitz  # PyMuPDF
+except ImportError:
+    fitz = None
+    from pypdf import PdfReader, PdfWriter
 
 ROOT = Path(__file__).resolve().parents[1]
 PRELIM_DIR = ROOT / "docs" / "preliminary"
@@ -38,7 +42,9 @@ PREAMBLE = r"""\documentclass[UTF8,a4paper,zihao=-4,fontset=windows]{ctexart}
 \usepackage{titletoc}
 \usepackage{xcolor}
 \usepackage{needspace}
-\usepackage{placeins}
+\makeatletter
+\IfFileExists{placeins.sty}{\usepackage{placeins}}{\newcommand{\FloatBarrier}{\par\ifx\@deferlist\@empty\else\clearpage\fi}}
+\makeatother
 \usepackage[hidelinks,bookmarks=true,bookmarksnumbered=false]{hyperref}
 
 % 克制黑白学术印刷基调 + 极克制主色线
@@ -449,10 +455,17 @@ def build():
     tex_file = CACHE_DIR / "main.tex"
     tex_file.write_text(full_tex, encoding="utf-8")
 
-    # Run xelatex twice so TOC page numbers populate accurately
+    # Run xelatex twice (--no-pdf) then xdvipdfmx so TOC page numbers populate accurately
+    # and MiKTeX avoids concurrent xelatex.log lock contention on Windows.
+    xelatex_cmd = ["xelatex", "--no-pdf", "-interaction=nonstopmode", "-halt-on-error"]
+    ver = subprocess.run(["xelatex", "--version"], capture_output=True, text=True)
+    if "miktex" in (ver.stdout + ver.stderr).lower():
+        xelatex_cmd.insert(1, "--disable-installer")
+    xelatex_cmd.append("main.tex")
+
     for run_no in (1, 2):
         res = subprocess.run(
-            ["xelatex", "-interaction=nonstopmode", "-halt-on-error", "main.tex"],
+            xelatex_cmd,
             cwd=str(CACHE_DIR),
             capture_output=True,
             text=True,
@@ -466,21 +479,54 @@ def build():
             sys.exit(1)
 
     raw_pdf = CACHE_DIR / "main.pdf"
+    if raw_pdf.exists():
+        raw_pdf.unlink()
+    xdv_res = subprocess.run(
+        ["xdvipdfmx", "-o", "main.pdf", "main.xdv"],
+        cwd=str(CACHE_DIR),
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    if xdv_res.returncode != 0 or not raw_pdf.exists():
+        print("xdvipdfmx failed:")
+        print(xdv_res.stdout[-1500:])
+        print(xdv_res.stderr[-1500:])
+        sys.exit(1)
+
     tmp_pdf = CACHE_DIR / "clean.pdf"
 
-    # Strip toolchain metadata & compress cleanly with PyMuPDF
-    doc = fitz.open(str(raw_pdf))
-    doc.set_metadata({
-        "title": "知阅启思——多模态课程文档智能研学平台 项目计划书",
-        "subject": "第二十届全国大学生软件创新大赛 区域赛初赛",
-        "author": "",
-        "creator": "Microsoft Word",
-        "producer": "Microsoft Print to PDF",
-        "keywords": "知阅启思, AI赋能学习生产力, 多模态文档解析, 知识归因",
-    })
-    page_count = len(doc)
-    doc.save(str(tmp_pdf), garbage=3, deflate=True)
-    doc.close()
+    # Strip toolchain metadata & compress cleanly with PyMuPDF (or pypdf fallback)
+    if fitz is not None:
+        doc = fitz.open(str(raw_pdf))
+        doc.set_metadata({
+            "title": "知阅启思——多模态课程文档智能研学平台 项目计划书",
+            "subject": "第二十届全国大学生软件创新大赛 区域赛初赛",
+            "author": "",
+            "creator": "Microsoft Word",
+            "producer": "Microsoft Print to PDF",
+            "keywords": "知阅启思, AI赋能学习生产力, 多模态文档解析, 知识归因",
+        })
+        page_count = len(doc)
+        doc.save(str(tmp_pdf), garbage=3, deflate=True)
+        doc.close()
+    else:
+        reader = PdfReader(str(raw_pdf))
+        writer = PdfWriter()
+        for page in reader.pages:
+            writer.add_page(page)
+        writer.add_metadata({
+            "/Title": "知阅启思——多模态课程文档智能研学平台 项目计划书",
+            "/Subject": "第二十届全国大学生软件创新大赛 区域赛初赛",
+            "/Author": "",
+            "/Creator": "Microsoft Word",
+            "/Producer": "Microsoft Print to PDF",
+            "/Keywords": "知阅启思, AI赋能学习生产力, 多模态文档解析, 知识归因",
+        })
+        page_count = len(reader.pages)
+        with open(tmp_pdf, "wb") as fh:
+            writer.write(fh)
 
     shutil.copy2(tmp_pdf, OUT_PDF)
     shutil.copy2(tmp_pdf, ROOT_COPY_PDF)

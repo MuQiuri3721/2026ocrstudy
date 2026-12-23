@@ -26,8 +26,8 @@
 | 5 | 项目测试文档 | [05-test-doc.pdf](submission/05-test-doc.pdf) | [Word](submission/05-test-doc.docx) | [LaTeX](submission/05-test-doc.tex) |
 | 6 | AI 辅助编程交互记录 | [06-ai-interaction-record.pdf](submission/06-ai-interaction-record.pdf) | [Word](submission/06-ai-interaction-record.docx) | [LaTeX](submission/06-ai-interaction-record.tex) |
 
-- **知识包统计口径**：按 `data/knowledge/subjects/registry.json` 的 30 个学科分片相加，合计 **4,556 知识点、40,448 张卡片、6,531 条先修依赖边**。
-- **共享回归数据**：六份材料的基线测试与线上验证数据维护在 [verification-data.tex](submission/verification-data.tex)；本轮新增产品首页与用户视角 12 项缺陷修复后，前端最新回归为 **15 文件 61/61 通过**、Playwright 双端 0 报错/0 溢出，后端 161 通过 / 1 跳过 / 0 失败，AI 259 通过 / 86.88% 覆盖率，公网 9 类页面及真实手写样卷异步队列全链路通过。
+- **知识包统计口径**：按 `data/knowledge/subjects/registry.json` 的 34 个学科分片（含 11 门大学理工/计算机原创核心课 + 23 门 K-12 扩展分片）相加，合计 **4,649 知识点、41,048 张卡片、6,634 条先修依赖边**。
+- **共享回归数据**：六份材料的基线测试与线上验证数据维护在 [verification-data.tex](submission/verification-data.tex)；本轮新增 4 门大学核心专业课（概率论与数理统计、离散数学、数据库系统原理、软件工程）、产品首页与第二轮线上验收缺陷修复后，前端最新回归为 **15 文件 61/61 通过**、Playwright 双端 0 报错/0 溢出，后端 161 通过 / 1 跳过 / 0 失败，AI 259 通过 / 86.97% 覆盖率，公网 34 学科接口及 4 门新增大学课程自动路由检索全链路通过。
 - **过程证据索引**：[current-session-excerpts.md](submission/evidence/current-session-excerpts.md)（已匿名脱敏，不含账号、密钥及内部备份路径）。
 - **PDF 与 Word 构建**：进入 `docs/submission` 运行 `build.bat`（或 `bash build.sh`）编译全部 6 份 PDF（需 `xelatex`）；在仓库根目录运行 `tools/sync_office.py --words` 同步生成同名 `.docx` 及便捷副本。
 - **提交前提示**：六份正式提交材料已完成匿名审查（无学校、姓名、指导教师、个人账号及预算信息）。后续可按需补充真实手机号短信收码、多机型真机采集、Anki 客户端导入及独立用户长期试用记录。

@@ -162,7 +162,7 @@ def make_fig1_arch():
 
     # Layer 5: Storage
     draw_box(ax, 0.30, 0.28, 2.25, 0.78, "MySQL / MariaDB", "22 张业务表 · 档案/复习", fc=WHITE, ec=INK, title_size=7.0, sub_size=5.7)
-    draw_box(ax, 2.80, 0.28, 2.34, 0.78, "30 学科分片知识包", "4,556 考点 · 40,448 卡片", fc=TEAL_SOFT, ec=TEAL, title_color=TEAL, title_size=7.0, sub_size=5.7)
+    draw_box(ax, 2.80, 0.28, 2.34, 0.78, "34 学科分片知识包", "4,649 考点 · 41,048 卡片", fc=TEAL_SOFT, ec=TEAL, title_color=TEAL, title_size=7.0, sub_size=5.7)
     draw_box(ax, 5.36, 0.28, 2.26, 0.78, "FAISS 索引与文件卷", "LRU ≤3 分片 · 原图/处理图", fc=WHITE, ec=INK, title_size=7.0, sub_size=5.7)
 
     # External VLM / LLM (dashed external boundary)
@@ -312,29 +312,34 @@ def make_fig3_benchmark():
     ax_a.grid(axis="x", linestyle="--", linewidth=0.5, color=GRID, zorder=1)
     add_panel_letter(ax_a, "a", x=-0.38, y=1.03)
 
-    # --- Panel b (Top Right: 7 University Shards Size vs P50 Retrieval Latency) ---
+    # --- Panel b (Top Right: 11 University Shards Size vs P50 Retrieval Latency) ---
     ax_b = fig.add_subplot(gs[0, 1])
     # Exact verified numbers from Table 5 (data/knowledge/subjects/registry.json)
+    # Use data-space xytext to guarantee zero overlap across all 11 university shards
     univ_data = [
-        ("高数", 225, 1.36, 36, (10, -2), False, "left"),
-        ("线代", 157, 1.28, 29, (-6, 11), False, "left"),
-        ("408", 576, 5.80, 114, (0, 14), False, "center"),
-        ("大物", 310, 13.41, 38, (14, -18), True, "left"),
-        ("数电", 283, 13.59, 62, (-22, 18), True, "center"),
-        ("模电", 289, 15.24, 51, (16, 7), True, "left"),
-        ("C语言", 230, 13.44, 46, (-14, -18), True, "center"),
+        ("数电", 283, 13.59, 62, (105, 18.7), True, "left"),
+        ("模电", 289, 15.24, 51, (405, 17.6), True, "left"),
+        ("C语言", 230, 13.44, 46, (84, 15.6), True, "left"),
+        ("大物", 310, 13.41, 38, (415, 13.5), True, "left"),
+        ("数据库", 102, 0.82, 17, (86, 9.2), True, "left"),
+        ("软工", 103, 0.84, 17, (86, 5.8), True, "left"),
+        ("线代", 157, 1.28, 29, (225, 8.8), True, "left"),
+        ("离散", 175, 0.75, 30, (285, 5.8), True, "left"),
+        ("高数", 225, 1.36, 36, (382, 9.0), True, "left"),
+        ("概率论", 220, 0.76, 39, (382, 2.1), True, "left"),
+        ("408", 576, 5.80, 114, (576, 9.5), False, "center"),
     ]
     cards = np.array([d[1] for d in univ_data])
     lat = np.array([d[2] for d in univ_data])
     edges = np.array([d[3] for d in univ_data])
 
     ax_b.scatter(cards, lat, s=edges * 0.90 + 18, c=TEAL, edgecolors=INK, linewidth=0.75, alpha=0.88, zorder=4)
-    for name, c, l, e, (dx, dy), use_line, align in univ_data:
-        kw = dict(arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.55, shrinkA=0, shrinkB=4)) if use_line else {}
+    for name, c, l, e, (tx, ty), use_line, align in univ_data:
+        kw = dict(arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.55, shrinkA=1, shrinkB=4)) if use_line else {}
         ax_b.annotate(
             f"{name} ({l:.1f})",
-            xy=(c, l), xytext=(dx, dy), textcoords="offset points",
-            fontsize=5.6, color=INK, ha=align, zorder=5, **kw,
+            xy=(c, l), xytext=(tx, ty), textcoords="data",
+            fontsize=5.4, color=INK, ha=align, va="center", zorder=5, **kw,
         )
     ax_b.axhline(20.0, color=SLATE, linestyle=":", linewidth=0.85, zorder=2)
     ax_b.text(632, 20.5, "20 ms 交互上界", ha="right", va="bottom", fontsize=5.6, color=SLATE)
@@ -343,7 +348,7 @@ def make_fig3_benchmark():
     ax_b.tick_params(labelsize=6.5)
     ax_b.set_xlabel("知识卡片数（张，点径=先修边）", fontsize=6.8, color=INK, labelpad=3)
     ax_b.set_ylabel("检索 P50（ms）", fontsize=6.8, color=INK, labelpad=3)
-    ax_b.set_title("7 门自建大学分片规模与时延", fontsize=7.5, fontweight="bold", color=INK, pad=6)
+    ax_b.set_title("11 门自建大学分片规模与时延", fontsize=7.5, fontweight="bold", color=INK, pad=6)
     ax_b.grid(True, linestyle="--", linewidth=0.45, color=GRID, zorder=1)
     add_panel_letter(ax_b, "b", x=-0.22, y=1.06)
 
@@ -395,6 +400,9 @@ def make_fig3_benchmark():
 #   Uses NEW darkroom homepage + REAL scanned 《高等数学 a-2》 paper in TaskDetailView!
 # =============================================================================
 def make_fig4_ui_showcase():
+    if not SHOT_DIR.exists():
+        print(f"Skipping fig4_ui_showcase regeneration (source shots dir absent; keeping committed {FIG_DIR / 'fig4_ui_showcase.png'}).")
+        return
     panels = [
         ("01_home_1280x800.png", "a", "深海蓝灰光学暗室首页与实拍卷交互灯箱"),
         ("clean_task_detail.png", "b", "实拍《高等数学 a-2》归因台：卷帘、公式与引用闭合"),
@@ -463,7 +471,7 @@ def make_fig4_ui_showcase():
 def make_fig5_roadmap():
     fig, ax = plt.subplots(figsize=(W_IN, 2.95))
     tasks = [
-        ("M1 需求架构与 30 学科知识底座", 0.0, 1.6, TEAL, TEAL, "", WHITE, "已完成"),
+        ("M1 需求架构与 34 学科知识底座", 0.0, 1.6, TEAL, TEAL, "", WHITE, "已完成"),
         ("M2 核心闭环开发、全栈回归与公网部署", 1.2, 1.55, TEAL, TEAL, "", WHITE, "已完成"),
         ("M3 区域初赛计划书定稿与官网提交", 2.4, 1.1, NAVY, NAVY, "", WHITE, "当前阶段"),
         ("M4 复杂手写补测、Android 真机与开放能力", 3.5, 1.4, "#E2E8F0", SLATE, "///", INK, "拟执行"),
@@ -482,7 +490,7 @@ def make_fig5_roadmap():
                 zorder=4)
 
     ax.axvline(2.72, color=NAVY, linestyle="--", linewidth=1.0, zorder=2)
-    ax.text(2.62, -0.68, "2026.12.22 当前节点", ha="right", va="bottom", fontsize=6.7, color=NAVY, fontweight="bold")
+    ax.text(2.62, -0.68, "2026.12.23 当前节点", ha="right", va="bottom", fontsize=6.7, color=NAVY, fontweight="bold")
     ax.axvline(3.50, color=CRIMSON, linestyle=":", linewidth=1.15, zorder=2)
     ax.text(3.60, -0.68, "2027.01.15 初赛截止", ha="left", va="bottom", fontsize=6.7, color=CRIMSON, fontweight="bold")
 

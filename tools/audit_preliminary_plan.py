@@ -6,7 +6,12 @@ import re
 import statistics
 import sys
 from pathlib import Path
-import fitz
+try:
+    import fitz
+except ImportError:
+    fitz = None
+    from pypdf import PdfReader
+    import pypdfium2 as pdfium
 
 ROOT = Path(__file__).resolve().parents[1]
 PRELIM_DIR = ROOT / "docs" / "preliminary"
@@ -25,12 +30,19 @@ def sha256(p: Path) -> str:
 
 def run_audit():
     md = MD_PATH.read_text(encoding="utf-8")
-    doc = fitz.open(str(PDF_PATH))
-    page_texts = [page.get_text("text") for page in doc]
+    if fitz is not None:
+        doc = fitz.open(str(PDF_PATH))
+        page_texts = [page.get_text("text") for page in doc]
+        page_count = len(doc)
+    else:
+        reader = PdfReader(str(PDF_PATH))
+        page_texts = [(page.extract_text() or "") for page in reader.pages]
+        page_count = len(reader.pages)
+        doc = None
     full_pdf_text = "\n".join(page_texts)
 
     report = {
-        "pages": len(doc),
+        "pages": page_count,
         "pdf_bytes": PDF_PATH.stat().st_size,
         "docx_bytes": DOCX_PATH.stat().st_size,
         "gate1_facts": {},
@@ -43,8 +55,8 @@ def run_audit():
 
     # ==================== GATE 1: FACTS ====================
     required_facts = [
-        "30 个学科", "4,556", "40,448", "6,531",
-        "61/61", "161/162", "259/259", "86.88%",
+        "34 个学科", "4,649", "41,048", "6,634",
+        "61/61", "161/162", "259/259", "86.97%",
         "3.81", "6.13", "1.000", "4.55%", "0.00%", "9.09%",
         "78.89%", "97.73%", "195.33", "53,764", "11,927", "7,445",
         "2027 年 1 月 15 日", "2 核 4 GB",
@@ -111,7 +123,7 @@ def run_audit():
         "fingerprint_hits": fingerprint_hits,
         "bad_heading_brackets": bad_heading_brackets,
         "prose_bold_count": len(bold_matches),
-        "prose_bold_per_page": round(len(bold_matches) / max(1, len(doc)), 2),
+        "prose_bold_per_page": round(len(bold_matches) / max(1, page_count), 2),
         "sentence_count": len(lens),
         "sentence_len_mean": round(statistics.mean(lens), 1) if lens else 0,
         "sentence_len_std": std_len,
@@ -133,57 +145,80 @@ def run_audit():
     for old in RENDER_DIR.glob("page-*.png"):
         old.unlink()
 
-    for idx, page in enumerate(doc):
-        pno = idx + 1
-        # Render 110 DPI PNG for Visual Judge
-        pix = page.get_pixmap(dpi=110)
-        png_path = RENDER_DIR / f"page-{pno:02d}.png"
-        pix.save(str(png_path))
-        report["rendered_pages"].append(str(png_path))
+    if fitz is not None:
+        for idx, page in enumerate(doc):
+            pno = idx + 1
+            # Render 110 DPI PNG for Visual Judge
+            pix = page.get_pixmap(dpi=110)
+            png_path = RENDER_DIR / f"page-{pno:02d}.png"
+            pix.save(str(png_path))
+            report["rendered_pages"].append(str(png_path))
 
-        d = page.get_text("dict")
-        bottom_tokens = []
-        line_boxes = []
-        for b in d["blocks"]:
-            if b.get("type") != 0:
-                continue
-            for line in b["lines"]:
-                line_txt = "".join(sp["text"] for sp in line["spans"])
+            d = page.get_text("dict")
+            bottom_tokens = []
+            line_boxes = []
+            for b in d["blocks"]:
+                if b.get("type") != 0:
+                    continue
+                for line in b["lines"]:
+                    line_txt = "".join(sp["text"] for sp in line["spans"])
+                    if "\ufffd" in line_txt or "□" in line_txt:
+                        tofu_hits.append({"page": pno, "text": line_txt[:80]})
+                    if residual_re.search(line_txt):
+                        residual_hits.append({"page": pno, "text": line_txt[:80]})
+                    x0, y0, x1, y1 = line["bbox"]
+                    if line_txt.strip() and y0 > 80 and y1 < 760:
+                        line_boxes.append((x0, y0, x1, y1, line_txt.strip()))
+                    # A4 width = 595.28pt, right margin 2.5cm = 70.87pt -> right text edge 524.4pt; allow xeCJK right-edge punctuation tolerance (<=534.0pt)
+                    if x1 > 534.0:
+                        overflow_spans.append({"page": pno, "x1": round(x1, 1), "text": line_txt[:60]})
+                    if y0 > 760 and re.fullmatch(r"(\d+|[IVXLCDM]+)", line_txt.strip()):
+                        bottom_tokens.append(line_txt.strip())
+
+            # Detect horizontal text collisions on the same baseline (e.g. table column overflow into neighbor cell)
+            # Skip single/two-char math limits (e.g. \sum_{m=1}^{M} where sigma & upper/lower limits share bbox)
+            line_boxes.sort(key=lambda t: (round(t[1] / 3), t[0]))
+            for i in range(len(line_boxes)):
+                ax0, ay0, ax1, ay1, atxt = line_boxes[i]
+                if len(atxt) <= 2:
+                    continue
+                for j in range(i + 1, len(line_boxes)):
+                    bx0, by0, bx1, by1, btxt = line_boxes[j]
+                    if by0 - ay0 > 4.0:
+                        break
+                    if len(btxt) <= 2:
+                        continue
+                    if min(ay1, by1) - max(ay0, by0) > 4.0 and ax1 > bx0 + 1.5 and bx0 > ax0 + 2.0:
+                        cell_collisions.append({
+                            "page": pno,
+                            "overlap_pt": round(ax1 - bx0, 1),
+                            "left": atxt[-24:],
+                            "right": btxt[:24],
+                        })
+
+            page_numbers.append({"pdf_page": pno, "footer_token": bottom_tokens[0] if bottom_tokens else None})
+        meta = doc.metadata or {}
+    else:
+        pdf_view = pdfium.PdfDocument(str(PDF_PATH))
+        for idx in range(page_count):
+            pno = idx + 1
+            pil = pdf_view[idx].render(scale=110 / 72).to_pil()
+            png_path = RENDER_DIR / f"page-{pno:02d}.png"
+            pil.save(str(png_path))
+            report["rendered_pages"].append(str(png_path))
+
+            txt = page_texts[idx]
+            lines = [ln.strip() for ln in txt.splitlines() if ln.strip()]
+            for line_txt in lines:
                 if "\ufffd" in line_txt or "□" in line_txt:
                     tofu_hits.append({"page": pno, "text": line_txt[:80]})
                 if residual_re.search(line_txt):
                     residual_hits.append({"page": pno, "text": line_txt[:80]})
-                x0, y0, x1, y1 = line["bbox"]
-                if line_txt.strip() and y0 > 80 and y1 < 760:
-                    line_boxes.append((x0, y0, x1, y1, line_txt.strip()))
-                # A4 width = 595.28pt, right margin 2.5cm = 70.87pt -> right text edge 524.4pt; allow xeCJK right-edge punctuation tolerance (<=534.0pt)
-                if x1 > 534.0:
-                    overflow_spans.append({"page": pno, "x1": round(x1, 1), "text": line_txt[:60]})
-                if y0 > 760 and re.fullmatch(r"(\d+|[IVXLCDM]+)", line_txt.strip()):
-                    bottom_tokens.append(line_txt.strip())
-
-        # Detect horizontal text collisions on the same baseline (e.g. table column overflow into neighbor cell)
-        # Skip single/two-char math limits (e.g. \sum_{m=1}^{M} where sigma & upper/lower limits share bbox)
-        line_boxes.sort(key=lambda t: (round(t[1] / 3), t[0]))
-        for i in range(len(line_boxes)):
-            ax0, ay0, ax1, ay1, atxt = line_boxes[i]
-            if len(atxt) <= 2:
-                continue
-            for j in range(i + 1, len(line_boxes)):
-                bx0, by0, bx1, by1, btxt = line_boxes[j]
-                if by0 - ay0 > 4.0:
-                    break
-                if len(btxt) <= 2:
-                    continue
-                if min(ay1, by1) - max(ay0, by0) > 4.0 and ax1 > bx0 + 1.5 and bx0 > ax0 + 2.0:
-                    cell_collisions.append({
-                        "page": pno,
-                        "overlap_pt": round(ax1 - bx0, 1),
-                        "left": atxt[-24:],
-                        "right": btxt[:24],
-                    })
-
-        page_numbers.append({"pdf_page": pno, "footer_token": bottom_tokens[0] if bottom_tokens else None})
+            last_tok = lines[-1] if lines and re.fullmatch(r"(\d+|[IVXLCDM]+)", lines[-1]) else None
+            page_numbers.append({"pdf_page": pno, "footer_token": last_tok})
+        pdf_view.close()
+        raw_meta = reader.metadata or {}
+        meta = {str(k).lstrip("/").lower(): str(v) for k, v in raw_meta.items()}
 
     cover_has_no_num = page_numbers[0]["footer_token"] is None
     toc_has_roman_i = len(page_numbers) > 1 and page_numbers[1]["footer_token"] == "I"
@@ -204,7 +239,6 @@ def run_audit():
         if actual_pdf_idx >= len(page_texts) or probe not in page_texts[actual_pdf_idx]:
             toc_mismatches.append({"title": title.strip(), "toc_page": toc_pno})
 
-    meta = doc.metadata or {}
     meta_str = json.dumps(meta, ensure_ascii=False)
     meta_clean = not any(k in meta_str.lower() for k in ("xetex", "xelatex", "texlive", "miktex", "latex"))
 

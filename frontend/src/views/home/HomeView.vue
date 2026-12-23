@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import {
   ArrowRight,
   BookOpen,
-  CheckCircle2,
   ChevronDown,
   ChevronUp,
-  Compass,
   ExternalLink,
   FileText,
   GitBranch,
@@ -30,13 +30,119 @@ import { useAuthStore } from '@/stores/auth'
 import { useSubjectStore, DEFAULT_SUBJECT_PACKS, normalizeStageLabel } from '@/stores/subject'
 import { useCountUp } from '@/composables/useMotion'
 import MathText from '@/components/MathText.vue'
+import FsrsRetentionChart from '@/components/motion/FsrsRetentionChart.vue'
+
+gsap.registerPlugin(ScrollTrigger)
 
 const router = useRouter()
 const auth = useAuthStore()
 const subjectStore = useSubjectStore()
 
+const homeRootRef = ref<HTMLElement | null>(null)
 const isAuthenticated = computed(() => auth.isAuthenticated)
 const mobileMenuOpen = ref(false)
+
+let gsapCtx: gsap.Context | null = null
+let introCurtainTween: gsap.core.Tween | null = null
+let ringSweepTween: gsap.core.Tween | null = null
+let folioAutoTimer: number | null = null
+let prefersReducedMotion = false
+
+/* ---------- 流动遥测标尺带 ---------- */
+const marqueeItems = [
+  'OpenCV 透视矫正',
+  '页眉隐私脱敏',
+  '双栏智能切题',
+  '双候选低置信拦截',
+  '知识库 ID 闭合校验',
+  '三层先修根因链',
+  'FSRS 遗忘曲线排期',
+  'Obsidian 双链归档'
+]
+
+/* ---------- 多学科真卷标本浏览器（懒加载） ---------- */
+interface ExamSpecimen {
+  code: string
+  name: string
+  image: string
+  subtitle: string
+  detail: string
+  badge: string
+}
+const specimenCatalog: ExamSpecimen[] = [
+  {
+    code: 'college_math',
+    name: '高等数学',
+    image: '/samples/college-math-real.png',
+    subtitle: '期中真题 · 交换积分次序与偏导',
+    detail: 'OCR 93.4% · 红笔批注与双栏公式切题',
+    badge: '大学实拍'
+  },
+  {
+    code: 'digital_circuit',
+    name: '数字电子技术',
+    image: '/samples/digital-circuit-graded.png',
+    subtitle: '卡诺图化简与时序逻辑电路卷',
+    detail: '红笔批改判分 · 逻辑表达式与状态机溯源',
+    badge: '批改真卷'
+  },
+  {
+    code: 'programming',
+    name: '程序设计基础 (C 语言)',
+    image: '/samples/programming-graded.png',
+    subtitle: '指针、结构体与递归追踪真题卷',
+    detail: '代码手写区识别 · 边界条件错因定位',
+    badge: '批改真卷'
+  },
+  {
+    code: 'physics_high',
+    name: '高中物理',
+    image: '/samples/physics-graded.png',
+    subtitle: '电磁场圆周运动与功能定理诊断卷',
+    detail: '受力分析与矢量公式双校验归因',
+    badge: '诊断样卷'
+  },
+  {
+    code: 'math_high',
+    name: '高中数学',
+    image: '/samples/math-high-real.png',
+    subtitle: '导数极值与圆锥曲线手写实拍卷',
+    detail: '手写步骤切分 · 三层先修薄弱链追踪',
+    badge: '手写实拍'
+  }
+]
+const activeSpecimenCode = ref('college_math')
+const specimenFlashKey = ref(0)
+const activeSpecimen = computed(
+  () => specimenCatalog.find((s) => s.code === activeSpecimenCode.value) ?? specimenCatalog[0]
+)
+
+function selectSpecimen(code: string) {
+  if (activeSpecimenCode.value === code) return
+  activeSpecimenCode.value = code
+  specimenFlashKey.value += 1
+}
+
+/* ---------- 03 重点大卡微 3D 光学倾角 ---------- */
+function onCardTiltMove(e: PointerEvent) {
+  if (prefersReducedMotion || window.innerWidth < 1024) return
+  const el = e.currentTarget as HTMLElement | null
+  if (!el) return
+  const rect = el.getBoundingClientRect()
+  const px = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5
+  const py = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5
+  el.style.setProperty('--mx', `${(e.clientX - rect.left).toFixed(1)}px`)
+  el.style.setProperty('--my', `${(e.clientY - rect.top).toFixed(1)}px`)
+  el.style.setProperty('--ry', `${(px * 4.8).toFixed(2)}deg`)
+  el.style.setProperty('--rx', `${(-py * 4.2).toFixed(2)}deg`)
+}
+
+function onCardTiltLeave(e: PointerEvent) {
+  const el = e.currentTarget as HTMLElement | null
+  if (!el) return
+  el.style.setProperty('--rx', '0deg')
+  el.style.setProperty('--ry', '0deg')
+}
 
 const packsList = computed(() =>
   subjectStore.packs.length ? subjectStore.packs : DEFAULT_SUBJECT_PACKS
@@ -53,6 +159,16 @@ const statsVisible = ref(false)
 const countSubjects = useCountUp(() => (statsVisible.value ? totalSubjectCount.value : 0), 700)
 const countKps = useCountUp(() => (statsVisible.value ? totalKpCount.value : 0), 820)
 const countCards = useCountUp(() => (statsVisible.value ? totalCardCount.value : 0), 820)
+
+/* ---------- 鼠标光场跟随 ---------- */
+function onSpotlightMove(e: PointerEvent) {
+  if (prefersReducedMotion) return
+  const el = e.currentTarget as HTMLElement | null
+  if (!el) return
+  const rect = el.getBoundingClientRect()
+  el.style.setProperty('--mx', `${(e.clientX - rect.left).toFixed(1)}px`)
+  el.style.setProperty('--my', `${(e.clientY - rect.top).toFixed(1)}px`)
+}
 
 /* ---------- 首屏真实高数实拍卷交互灯箱 ---------- */
 type PaperMode = 'fast' | 'precise'
@@ -175,6 +291,13 @@ const currentHotspot = computed(
   () => paperHotspots.find((h) => h.id === activeHotspotId.value) ?? paperHotspots[0]
 )
 
+function cancelIntroCurtain() {
+  if (introCurtainTween) {
+    introCurtainTween.kill()
+    introCurtainTween = null
+  }
+}
+
 function selectHotspot(id: string) {
   if (activeHotspotId.value === id) return
   activeHotspotId.value = id
@@ -182,6 +305,7 @@ function selectHotspot(id: string) {
 }
 
 function setCurtainPreset(val: number) {
+  cancelIntroCurtain()
   curtainPos.value = val
 }
 
@@ -195,6 +319,7 @@ function updateCurtainFromClientX(clientX: number) {
 }
 
 function onCurtainPointerDown(e: PointerEvent) {
+  cancelIntroCurtain()
   isDraggingCurtain.value = true
   ;(e.currentTarget as HTMLElement | null)?.setPointerCapture?.(e.pointerId)
   updateCurtainFromClientX(e.clientX)
@@ -209,7 +334,7 @@ function onCurtainPointerUp() {
   isDraggingCurtain.value = false
 }
 
-/* ---------- 学科底座交互 ---------- */
+/* ---------- 学科底座交互（精选 + 索引矩阵） ---------- */
 type StageTab = 'university' | 'high' | 'middle' | 'primary' | 'all'
 const STAGE_LABEL_MAP: Record<Exclude<StageTab, 'all'>, string> = {
   university: '大学 / 考研',
@@ -237,6 +362,12 @@ const filteredSubjects = computed(() => {
   return list.filter((p) => normalizeStageLabel(p.stage) === targetStage)
 })
 
+const featuredSubjects = computed(() => filteredSubjects.value.slice(0, 2))
+const indexSubjects = computed(() => filteredSubjects.value.slice(2))
+const maxStageChunks = computed(() =>
+  Math.max(1, ...filteredSubjects.value.map((p) => p.chunkCount || 1))
+)
+
 const stageSummary = computed(() => {
   const list = filteredSubjects.value
   const kps = list.reduce((s, p) => s + (p.kpCount || 0), 0)
@@ -245,7 +376,26 @@ const stageSummary = computed(() => {
   return { count: list.length, kps, chunks, edges }
 })
 
-/* ---------- 01 案头工作台实景（左目录轨 + 右实景卡） ---------- */
+watch(activeStage, async () => {
+  await nextTick()
+  if (prefersReducedMotion || !homeRootRef.value) return
+  gsap.fromTo(
+    homeRootRef.value.querySelectorAll('.subject-featured-card, .subject-index-item'),
+    { y: 12, opacity: 0 },
+    {
+      y: 0,
+      opacity: 1,
+      duration: 0.34,
+      stagger: 0.024,
+      ease: 'power2.out',
+      clearProps: 'transform,opacity',
+      overwrite: true
+    }
+  )
+  ScrollTrigger.refresh()
+})
+
+/* ---------- 01 案头工作台实景 ---------- */
 type WorkbenchKey = 'proof' | 'prereq' | 'socratic' | 'fsrs'
 const workbenchTabs: Array<{
   key: WorkbenchKey
@@ -279,12 +429,97 @@ const workbenchTabs: Array<{
     key: 'fsrs',
     roman: 'IV',
     title: 'FSRS 复习与外部归档',
-    subtitle: '间隔记忆队列 + 纸质变式卷 / Anki / Obsidian',
+    subtitle: '间隔记忆曲线 + 纸质变式卷 / Anki / Obsidian',
     icon: Layers
   }
 ]
 
 const workbenchTab = ref<WorkbenchKey>('proof')
+const folioPaused = ref(false)
+const folioCycleKey = ref(0)
+const WORKBENCH_ORDER: WorkbenchKey[] = ['proof', 'prereq', 'socratic', 'fsrs']
+
+function restartFolioTimer() {
+  if (folioAutoTimer) {
+    window.clearInterval(folioAutoTimer)
+    folioAutoTimer = null
+  }
+  if (prefersReducedMotion) return
+  folioAutoTimer = window.setInterval(() => {
+    if (folioPaused.value || document.hidden) return
+    const nextIdx = (WORKBENCH_ORDER.indexOf(workbenchTab.value) + 1) % WORKBENCH_ORDER.length
+    workbenchTab.value = WORKBENCH_ORDER[nextIdx]
+    folioCycleKey.value += 1
+  }, 6500)
+}
+
+function selectWorkbenchTab(key: WorkbenchKey) {
+  workbenchTab.value = key
+  folioCycleKey.value += 1
+  restartFolioTimer()
+}
+
+const dossierCardRef = ref<HTMLElement | null>(null)
+const animatedRingDeg = ref(332)
+
+function selectTrustSample(key: TrustSampleKey) {
+  if (trustSample.value === key) return
+  trustSample.value = key
+  const targetDeg = trustSamples[key].ringDeg
+  ringSweepTween?.kill()
+  if (prefersReducedMotion) {
+    animatedRingDeg.value = targetDeg
+    return
+  }
+  const ringProxy = { deg: animatedRingDeg.value }
+  ringSweepTween = gsap.to(ringProxy, {
+    deg: targetDeg,
+    duration: 0.58,
+    ease: 'power3.out',
+    onUpdate: () => {
+      animatedRingDeg.value = Math.round(ringProxy.deg)
+    },
+    onComplete: () => {
+      ringSweepTween = null
+    }
+  })
+  nextTick(() => {
+    const card = dossierCardRef.value
+    if (!card) return
+    const flash = card.querySelector('.dossier-scan-flash')
+    if (flash) {
+      gsap.fromTo(
+        flash,
+        { top: '-12%', autoAlpha: 0 },
+        {
+          top: '104%',
+          autoAlpha: 0.85,
+          duration: 0.55,
+          ease: 'power2.inOut',
+          onComplete: () => {
+            gsap.set(flash, { autoAlpha: 0 })
+          }
+        }
+      )
+    }
+    const items = card.querySelectorAll('.dossier-steps li')
+    if (items.length) {
+      gsap.fromTo(
+        items,
+        { x: -10, opacity: 0.2 },
+        {
+          x: 0,
+          opacity: 1,
+          duration: 0.3,
+          stagger: 0.055,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          overwrite: true
+        }
+      )
+    }
+  })
+}
 const selectedCandidate = ref<'A' | 'B'>('A')
 const candidateAdopted = ref(false)
 
@@ -321,16 +556,24 @@ const selectedPrereqIdx = ref(2)
 type SocraticTier = 'light' | 'socratic' | 'deep'
 const socraticTier = ref<SocraticTier>('socratic')
 const socraticCitationOpen = ref(true)
-const socraticReplies: Record<SocraticTier, { label: string; reply: string }> = {
+const socraticTierOrder: SocraticTier[] = ['light', 'socratic', 'deep']
+const socraticProgressPct = computed(() => {
+  const idx = socraticTierOrder.indexOf(socraticTier.value)
+  return idx === 0 ? 18 : idx === 1 ? 52 : 100
+})
+const socraticReplies: Record<SocraticTier, { step: string; label: string; reply: string }> = {
   light: {
+    step: '01',
     label: '轻提示',
     reply: '观察你画出的三角形草图：顶点纵坐标已经标出 $y=1$，再检查外层 $\\int_0^{\\;\\;} dy$ 的上限是否补全？'
   },
   socratic: {
+    step: '02',
     label: '启发反问',
     reply: '两条内层边界 $x=2(y-1)$ 与 $x=2(1-y)$ 在哪一个 $y$ 值处交汇闭合？把这个交点纵坐标写进外层积分上限再验算一次。'
   },
   deep: {
+    step: '03',
     label: '深度拆解',
     reply: '先合并两块 X 型域得三角形区域 $0\\le y\\le 1,\\; 2(y-1)\\le x\\le 2(1-y)$，因此交换次序后完整表达式为 $\\int_0^1 dy\\int_{2(y-1)}^{2(1-y)} f(x,y)\\,dx$。'
   }
@@ -342,7 +585,7 @@ const fsrsQueuePreview = [
   { subject: '线性代数', topic: '实对称矩阵正交对角化', interval: '5 天后复习 · 已掌握', stability: '88%' }
 ]
 
-/* ---------- 02 可信归因防线与朱批核验单 ---------- */
+/* ---------- 02 可信归因防线与光学切角核验单 ---------- */
 const trustPrinciples = [
   {
     code: 'A',
@@ -373,6 +616,9 @@ const trustSamples: Record<
   {
     badge: string
     statusClass: 'is-pass' | 'is-reject'
+    ringValue: string
+    ringLabel: string
+    ringDeg: number
     title: string
     meta: string
     conclusion: string
@@ -382,6 +628,9 @@ const trustSamples: Record<
   verified: {
     badge: '引用 100% 闭合 · 准予落盘',
     statusClass: 'is-pass',
+    ringValue: '92.4%',
+    ringLabel: '语义支撑',
+    ringDeg: 332,
     title: '《高等数学 a-2》第 6 题 · 交换积分次序',
     meta: '学科分片：college_math · 命中卡片 [COLLEGE_MATH-0208] · sim 0.924',
     conclusion: '判定为「表达遗漏（外层积分上限漏抄 1）」，已写入错题档案并沿 3 层先修链更新掌握度。',
@@ -396,6 +645,9 @@ const trustSamples: Record<
   rejected: {
     badge: '低支撑拦截 · 触发主动拒答',
     statusClass: 'is-reject',
+    ringValue: '拦截',
+    ringLabel: '拒答保护',
+    ringDeg: 118,
     title: '手写模糊残卷 · 递推数列求通项',
     meta: '学科分片：math_high · 局部涂改遮挡系数 · 语义支撑不足',
     conclusion: '系统拒绝凭空猜测通项公式，已标黄保留原图切片并提示“请框选或补全系数后重算”。',
@@ -436,16 +688,19 @@ const rhythmSteps = [
 const scenarioCards = [
   {
     tag: '考前冲刺',
+    tone: 'cyan',
     title: '期中 / 期末 / 考研真题整卷复盘',
     desc: '一次上传整套试卷，自动聚合整卷高频失分板块与先修断层，考前直接导出可打印的错题变式 PDF。'
   },
   {
     tag: '理工硬核课程',
+    tone: 'jade',
     title: '高数、概率论、408 公式推导溯源',
     desc: '告别只看标准答案却不知哪步卡壳的痛点，点开每条结论后的引用角标即可核对课标定义与易错卡。'
   },
   {
     tag: '长期沉淀',
+    tone: 'crimson',
     title: 'FSRS 间隔复习 + 双链笔记归档',
     desc: '不用手动抄录错题本，每道错题按遗忘曲线自动排期，也可导出 .apkg 或双向同步至个人 Obsidian 库。'
   }
@@ -519,25 +774,231 @@ function onWindowPointerUp() {
   isDraggingCurtain.value = false
 }
 
+function initMotion() {
+  const root = homeRootRef.value
+  if (!root) return
+  prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
+  if (prefersReducedMotion) return
+
+  gsapCtx = gsap.context(() => {
+    // 顶部滚动细丝进度条
+    gsap.to('.nav-scroll-progress', {
+      scaleX: 1,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: root,
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: 0.15
+      }
+    })
+
+    // 首屏开场编舞（~1.05s 利落完成，包含光学扫描线 + 卷帘自动演示）
+    const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } })
+    heroTl
+      .from('.hero-eyebrow', { y: 12, autoAlpha: 0, duration: 0.42, clearProps: 'transform' })
+      .from(
+        '.hero-line-inner',
+        {
+          yPercent: 108,
+          rotateZ: 0.7,
+          duration: 0.74,
+          stagger: 0.1,
+          ease: 'power4.out',
+          clearProps: 'transform'
+        },
+        0.06
+      )
+      .from(
+        '.hero-desc, .hero-cta-row, .hero-metrics .metric-item',
+        {
+          y: 16,
+          autoAlpha: 0,
+          duration: 0.56,
+          stagger: 0.07,
+          clearProps: 'transform'
+        },
+        0.24
+      )
+      .from(
+        '.lightbox-card',
+        {
+          y: 22,
+          scale: 0.985,
+          autoAlpha: 0,
+          duration: 0.72,
+          clearProps: 'transform'
+        },
+        0.16
+      )
+      .fromTo(
+        '.hero-scan-beam',
+        { top: '-2%', autoAlpha: 0 },
+        {
+          top: '100%',
+          autoAlpha: 0.92,
+          duration: 1.05,
+          ease: 'power2.inOut',
+          onComplete: () => {
+            gsap.to('.hero-scan-beam', { autoAlpha: 0, duration: 0.25 })
+          }
+        },
+        0.38
+      )
+      .from(
+        '.bbox-overlay',
+        {
+          scale: 0.93,
+          autoAlpha: 0,
+          duration: 0.38,
+          stagger: 0.08,
+          clearProps: 'transform'
+        },
+        0.62
+      )
+
+    // 实时卷帘开场轻扫：80 → 54（用户一拖动或点击预设立即中断）
+    const curtainProxy = { pos: 80 }
+    curtainPos.value = 80
+    introCurtainTween = gsap.to(curtainProxy, {
+      pos: 54,
+      duration: 1.05,
+      delay: 0.38,
+      ease: 'power2.inOut',
+      onUpdate: () => {
+        curtainPos.value = Math.round(curtainProxy.pos)
+      },
+      onComplete: () => {
+        introCurtainTween = null
+      }
+    })
+
+    // 桌面端首屏滚离视差（Scroll Scrub，顶部 scrollY=0 时保持完全清晰 1.0）
+    const mm = gsap.matchMedia()
+    mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
+      gsap.fromTo(
+        '.hero-copy',
+        { y: 0, opacity: 1 },
+        {
+          y: -34,
+          opacity: 0.52,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.hero-section',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.45
+          }
+        }
+      )
+      gsap.fromTo(
+        '.lightbox-card',
+        { y: 0 },
+        {
+          y: 26,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.hero-section',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.45
+          }
+        }
+      )
+    })
+
+    // 分节滚动显现（once: true，绝不反向隐藏内容）
+    root.querySelectorAll('.js-reveal-section').forEach((section) => {
+      const targets = section.querySelectorAll('.js-reveal-item')
+      if (!targets.length) return
+      gsap.from(targets, {
+        y: 22,
+        autoAlpha: 0,
+        duration: 0.62,
+        stagger: 0.08,
+        ease: 'power3.out',
+        clearProps: 'transform',
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 86%',
+          once: true
+        }
+      })
+    })
+
+    // 04 节纵轨光学发光进度线（跟随滚动）
+    gsap.fromTo(
+      '.rhythm-progress-line',
+      { scaleY: 0 },
+      {
+        scaleY: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.rhythm-rail',
+          start: 'top 74%',
+          end: 'bottom 66%',
+          scrub: 0.3
+        }
+      }
+    )
+
+    // 收尾聚光舞台微扩展
+    gsap.from('.closing-spotlight', {
+      scale: 0.9,
+      autoAlpha: 0.35,
+      duration: 0.85,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: '.closing-band',
+        start: 'top 88%',
+        once: true
+      }
+    })
+  }, root)
+}
+
 onMounted(async () => {
   statsVisible.value = true
   window.addEventListener('pointerup', onWindowPointerUp)
+  await nextTick()
+  initMotion()
+  restartFolioTimer()
   try {
     const list = await api.listSubjects()
-    if (list.length) subjectStore.setPacks(list)
+    if (list.length) {
+      subjectStore.setPacks(list)
+      await nextTick()
+      ScrollTrigger.refresh()
+    }
   } catch {
     // fallback to DEFAULT_SUBJECT_PACKS
   }
 })
 
 onBeforeUnmount(() => {
+  cancelIntroCurtain()
+  ringSweepTween?.kill()
+  ringSweepTween = null
+  if (folioAutoTimer) {
+    window.clearInterval(folioAutoTimer)
+    folioAutoTimer = null
+  }
+  gsapCtx?.revert()
+  gsapCtx = null
   window.removeEventListener('pointerup', onWindowPointerUp)
 })
 </script>
 
 <template>
-  <div class="archival-home archival-surface">
-    <!-- 顶栏：宣纸半透明磨砂 + 朱砂方印 + 单主 CTA -->
+  <div ref="homeRootRef" class="archival-home archival-surface">
+    <!-- 全页光学大气层：聚光锥 + 径向蒙版刻度点阵 + SVG 胶片微粒 -->
+    <div class="home-atmo" aria-hidden="true">
+      <div class="home-atmo__glow" />
+      <div class="home-atmo__grid" />
+      <div class="home-atmo__grain" />
+    </div>
+
+    <!-- 顶栏：玻璃细线 + 底部滚动进度丝 -->
     <header class="site-nav">
       <div class="nav-shell">
         <router-link to="/" class="nav-brand">
@@ -590,39 +1051,52 @@ onBeforeUnmount(() => {
           </button>
         </div>
       </div>
+
+      <div class="nav-scroll-progress" aria-hidden="true" />
     </header>
 
-    <!-- 首屏：非对称编辑式布局 + 真实高数卷光学灯箱 -->
-    <section class="hero-section">
+    <!-- 首屏：衬线大标题遮罩开场 + 真实高数卷光学扫描灯箱 -->
+    <section class="hero-section spotlight-surface" @pointermove="onSpotlightMove">
       <div class="hero-grid">
         <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true" />
+            <span>端云多模态研学工作台 · 实时光学矫正与双校验归因</span>
+          </div>
+
           <h1 class="hero-title">
-            把拍下的试卷，<br />变成可溯源的认知档案
+            <span class="hero-line-mask">
+              <span class="hero-line-inner hero-line-lead">把拍下的试卷，</span>
+            </span>
+            <span class="hero-line-mask">
+              <span class="hero-line-inner hero-line-main">
+                变成<span class="hero-accent-ink">可溯源的认知档案</span>
+              </span>
+            </span>
           </h1>
 
           <p class="hero-desc">
             面向大学生课程试卷与手写笔记的端云研学工作台：拍下纸质试卷后自动完成光学矫正、页眉脱敏与双栏切题，经学科知识卡片双校验定位错因并沿三层先修链溯源，人工校对后直连 FSRS 间隔复习。
           </p>
 
-          <!-- 唯一实心主 CTA + 纸面描边次按钮 -->
           <div class="hero-cta-row">
             <button
               type="button"
               class="btn-prussian-lg"
               @click="enterDemoMode('/task/106?q=6')"
             >
+              <span class="btn-sheen" aria-hidden="true" />
               <span>一键离线体验工作台</span>
-              <ArrowRight :size="16" />
+              <ArrowRight :size="16" class="btn-arrow" />
             </button>
             <button type="button" class="btn-paper-lg" @click="goAuth('login')">
               <span>账号登录 / 注册</span>
             </button>
           </div>
 
-          <!-- 3 列数字指标栏 -->
           <div class="hero-metrics num-tabular">
             <div class="metric-item">
-              <strong>{{ countSubjects }} 科 / {{ countKps.toLocaleString() }}</strong>
+              <strong>{{ countSubjects }}<em>科</em><i class="metric-slash">/</i>{{ countKps.toLocaleString() }}</strong>
               <span>学科分片与知识点</span>
             </div>
             <div class="metric-item">
@@ -630,14 +1104,16 @@ onBeforeUnmount(() => {
               <span>可溯源知识卡片</span>
             </div>
             <div class="metric-item">
-              <strong>3 层 / FSRS</strong>
+              <strong>3<em>层</em><i class="metric-slash">/</i>FSRS</strong>
               <span>先修根因与间隔复习</span>
             </div>
           </div>
         </div>
 
-        <!-- 右侧：真实高数实拍卷交互灯箱 -->
+        <!-- 右侧：真实高数实拍卷切角暗房灯箱 -->
         <div class="lightbox-card">
+          <span class="optical-crosshair is-tl" aria-hidden="true">+</span>
+          <span class="optical-crosshair is-bl" aria-hidden="true">+</span>
           <div class="lightbox-topbar">
             <div class="hotspot-tabs" role="tablist" aria-label="高数实拍样卷题号切换">
               <button
@@ -675,7 +1151,7 @@ onBeforeUnmount(() => {
           </div>
 
           <div class="lightbox-body">
-            <!-- 左：实拍扫描卷帘对比画框 -->
+            <!-- 左：实拍扫描卷帘对比画框 + 开场激光扫描线 -->
             <div class="paper-stage">
               <div class="paper-stage-head">
                 <span class="paper-label">《高等数学 a-2》实拍扫描</span>
@@ -718,7 +1194,8 @@ onBeforeUnmount(() => {
                   />
                 </div>
 
-                <!-- 题号定位框 -->
+                <div class="hero-scan-beam" aria-hidden="true" />
+
                 <button
                   v-for="spot in paperHotspots"
                   :key="spot.id"
@@ -738,7 +1215,6 @@ onBeforeUnmount(() => {
                   <span class="bbox-tag">{{ spot.qidLabel }}</span>
                 </button>
 
-                <!-- 卷帘分隔线 -->
                 <div class="curtain-handle" :style="{ left: `${curtainPos}%` }">
                   <span class="curtain-knob">
                     <SlidersHorizontal :size="12" />
@@ -754,7 +1230,7 @@ onBeforeUnmount(() => {
               </div>
             </div>
 
-            <!-- 右：朱批归因诊断卡 -->
+            <!-- 右：去外盒的朱批暗房诊断区 -->
             <div class="diagnosis-pane">
               <div class="diag-head">
                 <span class="diag-status" :class="`is-${currentHotspot.status}`">
@@ -779,7 +1255,6 @@ onBeforeUnmount(() => {
                 <MathText :content="currentHotspot.advice" />
               </div>
 
-              <!-- 可折叠课标原文 -->
               <div class="citation-block">
                 <button
                   type="button"
@@ -798,7 +1273,6 @@ onBeforeUnmount(() => {
                 </p>
               </div>
 
-              <!-- 三层先修根因条 -->
               <div class="prereq-box">
                 <div class="prereq-title">
                   <GitBranch :size="13" />
@@ -840,15 +1314,36 @@ onBeforeUnmount(() => {
       </div>
     </section>
 
-    <!-- 节 1：案头工作台实景（左卷宗目录轨 + 右交互实景） -->
-    <section id="workbench" class="editorial-section">
+    <!-- 首屏衔接：光学能力流动标尺带 -->
+    <div class="telemetry-marquee" aria-label="核心处理链路">
+      <div class="marquee-track">
+        <div v-for="copy in 2" :key="copy" class="marquee-group" :aria-hidden="copy === 2">
+          <span v-for="label in marqueeItems" :key="`${copy}-${label}`" class="marquee-item">
+            <i class="marquee-cross" aria-hidden="true">+</i>
+            <span>{{ label }}</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 节 1：案头工作台实景（细线目录轨 + 可交互图形件舞台） -->
+    <section id="workbench" class="editorial-section js-reveal-section">
       <div class="section-shell">
-        <div class="section-head">
-          <h2>01 案头工作台实景</h2>
-          <p>点击左侧卷宗目录，直接查看校对、溯源、启发对话与间隔复习在工作台里的真实交互。</p>
+        <div class="section-head js-reveal-item">
+          <div class="chapter-heading">
+            <span class="chapter-no num-tabular">01</span>
+            <h2 class="editorial-h2">案头工作台实景</h2>
+          </div>
+          <p>点击左侧目录切片，体验真实手写裁剪校对、先修拓扑回溯、阶梯苏格拉底启发与实时 FSRS 留存曲线。</p>
         </div>
 
-        <div class="folio-stage">
+        <div
+          class="folio-stage js-reveal-item"
+          @pointerenter="folioPaused = true"
+          @pointerleave="folioPaused = false"
+          @focusin="folioPaused = true"
+          @focusout="folioPaused = false"
+        >
           <div class="folio-rail" role="tablist" aria-label="工作台能力切片">
             <button
               v-for="tab in workbenchTabs"
@@ -858,7 +1353,7 @@ onBeforeUnmount(() => {
               :aria-selected="workbenchTab === tab.key"
               class="folio-tab"
               :class="{ active: workbenchTab === tab.key }"
-              @click="workbenchTab = tab.key"
+              @click="selectWorkbenchTab(tab.key)"
             >
               <span class="folio-roman num-tabular">{{ tab.roman }}</span>
               <div class="folio-tab-copy">
@@ -866,234 +1361,316 @@ onBeforeUnmount(() => {
                 <span>{{ tab.subtitle }}</span>
               </div>
               <component :is="tab.icon" :size="16" class="folio-tab-icon" />
+              <span
+                v-if="workbenchTab === tab.key"
+                :key="folioCycleKey"
+                class="folio-auto-bar"
+                :class="{ paused: folioPaused }"
+                aria-hidden="true"
+              />
             </button>
           </div>
 
-          <div class="folio-panel">
-            <!-- I. 双候选人工校对 -->
-            <div v-if="workbenchTab === 'proof'" class="folio-view">
-              <div class="folio-view-head">
-                <div>
-                  <span class="folio-badge is-warn">低置信手写涂改 · 已拦截</span>
-                  <h3>第 1 题空间向量积：双候选公式核对</h3>
-                </div>
-                <button type="button" class="open-task-link" @click="enterDemoMode('/task/106?q=1')">
-                  <span>打开试卷归因台</span>
-                  <ExternalLink :size="13" />
-                </button>
-              </div>
-              <p class="folio-lead">
-                第二分量存在红笔涂改叠笔，系统主动冻结下游归因并给出两个高概率候选公式，确认后免重复 OCR 直接重算。
-              </p>
-
-              <div class="cand-grid">
-                <button
-                  type="button"
-                  class="cand-card"
-                  :class="{ selected: selectedCandidate === 'A' }"
-                  @click="chooseCandidate('A')"
-                >
-                  <div class="cand-top">
-                    <strong>候选 A · 视觉精档推荐</strong>
-                    <span>置信 86.1%</span>
-                  </div>
-                  <div class="cand-math">
-                    <MathText content="$\vec{a}\times\vec{b} = (1, -5, -3)$" />
-                  </div>
-                </button>
-                <button
-                  type="button"
-                  class="cand-card"
-                  :class="{ selected: selectedCandidate === 'B' }"
-                  @click="chooseCandidate('B')"
-                >
-                  <div class="cand-top">
-                    <strong>候选 B · 原始连笔识别</strong>
-                    <span>置信 61.4%</span>
-                  </div>
-                  <div class="cand-math">
-                    <MathText content="$\vec{a}\times\vec{b} = (1, -3, -3)$" />
-                  </div>
-                </button>
-              </div>
-
-              <div class="folio-action-row">
-                <button type="button" class="btn-prussian-sm" @click="candidateAdopted = true">
-                  <span>{{ candidateAdopted ? `已采纳候选 ${selectedCandidate} 并触发免 OCR 重算` : `采纳候选 ${selectedCandidate} 并重算归因` }}</span>
-                </button>
-                <span class="folio-hint">人工校对记录会同步写回档案，不覆盖原始扫描图。</span>
-              </div>
-            </div>
-
-            <!-- II. 三层先修根因链 -->
-            <div v-else-if="workbenchTab === 'prereq'" class="folio-view">
-              <div class="folio-view-head">
-                <div>
-                  <span class="folio-badge">3 层先修图谱回溯</span>
-                  <h3>不只指出这题错了，还沿先修链找到卡壳的前置概念</h3>
-                </div>
-                <button type="button" class="open-task-link" @click="enterDemoMode('/knowledge')">
-                  <span>浏览双链知识库</span>
-                  <ExternalLink :size="13" />
-                </button>
-              </div>
-
-              <div class="prereq-chain-interactive">
-                <button
-                  v-for="(node, idx) in prereqNodes"
-                  :key="node.name"
-                  type="button"
-                  class="chain-node"
-                  :class="{ active: selectedPrereqIdx === idx, weak: node.weak }"
-                  @click="selectedPrereqIdx = idx"
-                >
-                  <span class="chain-layer">{{ node.layer }}</span>
-                  <strong>{{ node.name }}</strong>
-                  <div class="chain-bar">
-                    <div class="chain-fill" :class="{ weak: node.weak }" :style="{ width: `${node.mastery}%` }" />
-                  </div>
-                  <span class="chain-pct num-tabular">掌握度 {{ node.mastery }}%</span>
-                </button>
-              </div>
-
-              <div class="chain-note-box">
-                <strong>{{ prereqNodes[selectedPrereqIdx].name }}：</strong>
-                <span>{{ prereqNodes[selectedPrereqIdx].note }}</span>
-              </div>
-            </div>
-
-            <!-- III. 苏格拉底三阶启发 -->
-            <div v-else-if="workbenchTab === 'socratic'" class="folio-view">
-              <div class="folio-view-head">
-                <div>
-                  <span class="folio-badge">苏格拉底 3 阶对话</span>
-                  <h3>按需要选择提示深度，不直接扔出冰冷答案</h3>
-                </div>
-                <button type="button" class="open-task-link" @click="enterDemoMode('/chat')">
-                  <span>体验 AI 学科对话</span>
-                  <ExternalLink :size="13" />
-                </button>
-              </div>
-
-              <div class="tier-switch" role="group" aria-label="辅导深度切换">
-                <button
-                  v-for="tier in (['light', 'socratic', 'deep'] as const)"
-                  :key="tier"
-                  type="button"
-                  :class="{ active: socraticTier === tier }"
-                  @click="socraticTier = tier"
-                >
-                  {{ socraticReplies[tier].label }}
-                </button>
-              </div>
-
-              <div class="socratic-bubble">
-                <div class="socratic-role">知阅启思导师 · {{ socraticReplies[socraticTier].label }}</div>
-                <div class="socratic-body">
-                  <MathText :content="socraticReplies[socraticTier].reply" />
-                </div>
-              </div>
-
-              <div class="citation-block">
-                <button
-                  type="button"
-                  class="citation-toggle"
-                  @click="socraticCitationOpen = !socraticCitationOpen"
-                >
-                  <span><strong class="num-tabular">[COLLEGE_MATH-0208]</strong> 高等数学自建知识包 · 二重积分易错卡</span>
-                  <ChevronUp v-if="socraticCitationOpen" :size="14" />
-                  <ChevronDown v-else :size="14" />
-                </button>
-                <p v-if="socraticCitationOpen" class="citation-body">
-                  交换积分次序高频丢分点：草图已标出顶点 y=1，誊写外层积分时遗漏上限 1，须逐项核验内外层四处边界。
-                </p>
-              </div>
-            </div>
-
-            <!-- IV. FSRS 复习与外部归档 -->
-            <div v-else class="folio-view">
-              <div class="folio-view-head">
-                <div>
-                  <span class="folio-badge">FSRS 间隔记忆 + 多格式归档</span>
-                  <h3>错题自动排期复习，一键生成纸质错题卷与笔记包</h3>
-                </div>
-                <button type="button" class="open-task-link" @click="enterDemoMode('/review')">
-                  <span>进入今日复习</span>
-                  <ExternalLink :size="13" />
-                </button>
-              </div>
-
-              <div class="fsrs-list">
-                <div v-for="item in fsrsQueuePreview" :key="item.topic" class="fsrs-row">
+          <div class="folio-panel spotlight-surface" @pointermove="onSpotlightMove">
+            <span class="optical-crosshair is-tl" aria-hidden="true">+</span>
+            <Transition name="folio-fade" mode="out-in">
+              <!-- I. 双候选人工校对（附真实高数卷第 1 题手写裁剪图） -->
+              <div v-if="workbenchTab === 'proof'" key="proof" class="folio-view">
+                <div class="folio-view-head">
                   <div>
-                    <span class="fsrs-sub">{{ item.subject }}</span>
-                    <strong>{{ item.topic }}</strong>
+                    <span class="folio-badge is-warn">低置信手写涂改 · 已拦截</span>
+                    <h3>第 1 题空间向量积：双候选公式核对</h3>
                   </div>
-                  <div class="fsrs-right num-tabular">
-                    <span>{{ item.interval }}</span>
-                    <strong>稳定度 {{ item.stability }}</strong>
+                  <button type="button" class="open-task-link" @click="enterDemoMode('/task/106?q=1')">
+                    <span>打开试卷归因台</span>
+                    <ExternalLink :size="13" />
+                  </button>
+                </div>
+
+                <!-- 真实原卷手写红笔第 1 题裁剪样本（独立深色底栏，零文字打架） -->
+                <div class="proof-crop-frame">
+                  <div class="proof-crop-stage">
+                    <img
+                      src="/samples/college-math-real.png"
+                      alt="高等数学实拍卷第 1 题手写涂改区域局部裁剪"
+                      class="proof-crop-img"
+                      draggable="false"
+                    />
+                    <div class="proof-reticle" aria-hidden="true">
+                      <span class="proof-reticle__tag num-tabular">涂改低置信区 · 86.1%</span>
+                    </div>
                   </div>
+                  <div class="proof-crop-bar">
+                    <span class="proof-crop-dot" aria-hidden="true" />
+                    <span>实拍切片 · 红笔第二分量叠笔触发双候选拦截</span>
+                  </div>
+                </div>
+
+                <div class="cand-grid">
+                  <button
+                    type="button"
+                    class="cand-card"
+                    :class="{ selected: selectedCandidate === 'A' }"
+                    @click="chooseCandidate('A')"
+                  >
+                    <div class="cand-top">
+                      <strong>候选 A · 视觉精档推荐</strong>
+                      <span>置信 86.1%</span>
+                    </div>
+                    <div class="cand-math">
+                      <MathText content="$\vec{a}\times\vec{b} = (1, -5, -3)$" />
+                    </div>
+                  </button>
+                  <button
+                    type="button"
+                    class="cand-card"
+                    :class="{ selected: selectedCandidate === 'B' }"
+                    @click="chooseCandidate('B')"
+                  >
+                    <div class="cand-top">
+                      <strong>候选 B · 原始连笔识别</strong>
+                      <span>置信 61.4%</span>
+                    </div>
+                    <div class="cand-math">
+                      <MathText content="$\vec{a}\times\vec{b} = (1, -3, -3)$" />
+                    </div>
+                  </button>
+                </div>
+
+                <div class="folio-action-row">
+                  <button type="button" class="btn-prussian-sm" @click="candidateAdopted = true">
+                    <span>{{ candidateAdopted ? `已采纳候选 ${selectedCandidate} 并触发免 OCR 重算` : `采纳候选 ${selectedCandidate} 并重算归因` }}</span>
+                  </button>
+                  <span class="folio-hint">人工校对记录会同步写回档案，不覆盖原始扫描图。</span>
                 </div>
               </div>
 
-              <div class="export-pills">
-                <span><FileText :size="13" /> 纸质变式错题卷 PDF</span>
-                <span><Layers :size="13" /> Anki .apkg 牌组导出</span>
-                <span><BookOpen :size="13" /> Obsidian 双链增量同步</span>
+              <!-- II. 三层先修根因链（SVG 动态流向拓扑图） -->
+              <div v-else-if="workbenchTab === 'prereq'" key="prereq" class="folio-view">
+                <div class="folio-view-head">
+                  <div>
+                    <span class="folio-badge">3 层先修图谱回溯</span>
+                    <h3>不只指出这题错了，还沿先修链找到卡壳的前置概念</h3>
+                  </div>
+                  <button type="button" class="open-task-link" @click="enterDemoMode('/knowledge')">
+                    <span>浏览双链知识库</span>
+                    <ExternalLink :size="13" />
+                  </button>
+                </div>
+
+                <div class="topo-stage">
+                  <div class="topo-track" aria-hidden="true">
+                    <svg class="topo-links" viewBox="0 0 600 44" preserveAspectRatio="none">
+                      <defs>
+                        <linearGradient id="topoGrad1" gradientUnits="userSpaceOnUse" x1="100" y1="22" x2="300" y2="22">
+                          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35" />
+                          <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.95" />
+                        </linearGradient>
+                        <linearGradient id="topoGrad2" gradientUnits="userSpaceOnUse" x1="300" y1="22" x2="500" y2="22">
+                          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.85" />
+                          <stop offset="100%" stop-color="#f43f5e" stop-opacity="0.95" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M 100 22 Q 200 7, 300 22" stroke="url(#topoGrad1)" stroke-width="2" fill="none" vector-effect="non-scaling-stroke" class="topo-flow-path" />
+                      <path d="M 300 22 Q 400 37, 500 22" stroke="url(#topoGrad2)" stroke-width="2" fill="none" vector-effect="non-scaling-stroke" class="topo-flow-path" />
+                    </svg>
+                    <span class="topo-node-dot is-cyan" style="left: 16.666%" />
+                    <span class="topo-node-dot is-cyan" style="left: 50%" />
+                    <span class="topo-node-dot is-crimson" style="left: 83.333%" />
+                  </div>
+
+                  <div class="prereq-chain-interactive">
+                    <button
+                      v-for="(node, idx) in prereqNodes"
+                      :key="node.name"
+                      type="button"
+                      class="chain-node"
+                      :class="{ active: selectedPrereqIdx === idx, weak: node.weak }"
+                      @click="selectedPrereqIdx = idx"
+                    >
+                      <span class="chain-layer">{{ node.layer }}</span>
+                      <strong>{{ node.name }}</strong>
+                      <div class="chain-bar">
+                        <div class="chain-fill" :class="{ weak: node.weak }" :style="{ width: `${node.mastery}%` }" />
+                      </div>
+                      <span class="chain-pct num-tabular">掌握度 {{ node.mastery }}%</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="chain-note-box">
+                  <strong>{{ prereqNodes[selectedPrereqIdx].name }}：</strong>
+                  <span>{{ prereqNodes[selectedPrereqIdx].note }}</span>
+                </div>
               </div>
-            </div>
+
+              <!-- III. 苏格拉底三阶启发（阶梯轨道 + 对话气泡） -->
+              <div v-else-if="workbenchTab === 'socratic'" key="socratic" class="folio-view">
+                <div class="folio-view-head">
+                  <div>
+                    <span class="folio-badge">苏格拉底 3 阶对话</span>
+                    <h3>按需要选择提示深度，不直接扔出冰冷答案</h3>
+                  </div>
+                  <button type="button" class="open-task-link" @click="enterDemoMode('/chat')">
+                    <span>体验 AI 学科对话</span>
+                    <ExternalLink :size="13" />
+                  </button>
+                </div>
+
+                <div class="socratic-stepper" role="group" aria-label="辅导深度切换">
+                  <div class="stepper-rail" aria-hidden="true">
+                    <span class="stepper-fill" :style="{ width: `${socraticProgressPct}%` }" />
+                  </div>
+                  <button
+                    v-for="tier in socraticTierOrder"
+                    :key="tier"
+                    type="button"
+                    class="stepper-node"
+                    :class="{ active: socraticTier === tier }"
+                    @click="socraticTier = tier"
+                  >
+                    <span class="stepper-idx num-tabular">{{ socraticReplies[tier].step }}</span>
+                    <span>{{ socraticReplies[tier].label }}</span>
+                  </button>
+                </div>
+
+                <div class="socratic-bubble">
+                  <div class="socratic-role">知阅启思导师 · 第 {{ socraticReplies[socraticTier].step }} 阶「{{ socraticReplies[socraticTier].label }}」</div>
+                  <div class="socratic-body">
+                    <MathText :content="socraticReplies[socraticTier].reply" />
+                  </div>
+                </div>
+
+                <div class="citation-block">
+                  <button
+                    type="button"
+                    class="citation-toggle"
+                    @click="socraticCitationOpen = !socraticCitationOpen"
+                  >
+                    <span><strong class="num-tabular">[COLLEGE_MATH-0208]</strong> 高等数学自建知识包 · 二重积分易错卡</span>
+                    <ChevronUp v-if="socraticCitationOpen" :size="14" />
+                    <ChevronDown v-else :size="14" />
+                  </button>
+                  <p v-if="socraticCitationOpen" class="citation-body">
+                    交换积分次序高频丢分点：草图已标出顶点 y=1，誊写外层积分时遗漏上限 1，须逐项核验内外层四处边界。
+                  </p>
+                </div>
+              </div>
+
+              <!-- IV. FSRS 复习（真实可交互 14 日记忆留存曲线） -->
+              <div v-else key="fsrs" class="folio-view">
+                <div class="folio-view-head">
+                  <div>
+                    <span class="folio-badge">FSRS 间隔记忆 + 多格式归档</span>
+                    <h3>错题自动排期复习，一键生成纸质错题卷与笔记包</h3>
+                  </div>
+                  <button type="button" class="open-task-link" @click="enterDemoMode('/review')">
+                    <span>进入今日复习</span>
+                    <ExternalLink :size="13" />
+                  </button>
+                </div>
+
+                <div class="home-fsrs-chart">
+                  <FsrsRetentionChart
+                    :stability="1.6"
+                    :boosted-stability="4.2"
+                    card-key="home-fsrs-preview"
+                  />
+                </div>
+
+                <div class="fsrs-list">
+                  <div v-for="item in fsrsQueuePreview" :key="item.topic" class="fsrs-row">
+                    <div>
+                      <span class="fsrs-sub">{{ item.subject }}</span>
+                      <strong>{{ item.topic }}</strong>
+                    </div>
+                    <div class="fsrs-right num-tabular">
+                      <span>{{ item.interval }}</span>
+                      <strong>稳定度 {{ item.stability }}</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="export-pills">
+                  <span><FileText :size="13" /> 纸质变式错题卷 PDF</span>
+                  <span><Layers :size="13" /> Anki .apkg 牌组导出</span>
+                  <span><BookOpen :size="13" /> Obsidian 双链增量同步</span>
+                </div>
+              </div>
+            </Transition>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 节 2：可信归因防线（左四原则 + 右可切换朱批核验单） -->
-    <section id="trust" class="editorial-section is-alt">
+    <!-- 节 2：可信归因防线（开放 2×2 大字原则 + 切角光学环核验单） -->
+    <section id="trust" class="editorial-section is-alt js-reveal-section">
       <div class="section-shell">
         <div class="trust-layout">
-          <div class="trust-left">
+          <div class="trust-left js-reveal-item">
             <div class="section-head">
-              <h2>02 可信归因的四道确定性防线</h2>
+              <div class="chapter-heading">
+                <span class="chapter-no num-tabular">02</span>
+                <h2 class="editorial-h2">可信归因的四道确定性防线</h2>
+              </div>
               <p>面对试卷涂改与数学公式，不把模糊字符直接丢给大模型自由发挥，每一步均有前置检查与引用校验。</p>
             </div>
 
-            <div class="principle-list">
-              <article v-for="item in trustPrinciples" :key="item.code" class="principle-card">
+            <div class="principle-grid">
+              <article v-for="item in trustPrinciples" :key="item.code" class="principle-item">
                 <span class="principle-code num-tabular">{{ item.code }}</span>
-                <div>
-                  <h3>{{ item.title }}</h3>
-                  <p>{{ item.desc }}</p>
-                </div>
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.desc }}</p>
               </article>
             </div>
           </div>
 
-          <div class="trust-right">
-            <div class="dossier-card">
+          <div class="trust-right js-reveal-item">
+            <div
+              ref="dossierCardRef"
+              class="dossier-card spotlight-surface"
+              :class="trustSamples[trustSample].statusClass"
+              @pointermove="onSpotlightMove"
+            >
+              <div class="dossier-scan-flash" aria-hidden="true" />
               <div class="dossier-head">
-                <span class="dossier-kicker">归因核验单 · 切换查看两种处理路径</span>
+                <div class="dossier-ring-wrap">
+                  <div
+                    class="optical-ring"
+                    :class="trustSamples[trustSample].statusClass"
+                    :style="{ '--ring-deg': `${animatedRingDeg}deg` }"
+                  >
+                    <div class="optical-ring__inner num-tabular">
+                      <strong>{{ trustSamples[trustSample].ringValue }}</strong>
+                      <span>{{ trustSamples[trustSample].ringLabel }}</span>
+                    </div>
+                  </div>
+                  <div>
+                    <span class="dossier-kicker">归因核验单</span>
+                    <div class="dossier-status-text" :class="trustSamples[trustSample].statusClass">
+                      <ShieldCheck v-if="trustSample === 'verified'" :size="14" />
+                      <ShieldAlert v-else :size="14" />
+                      <span>{{ trustSamples[trustSample].badge }}</span>
+                    </div>
+                  </div>
+                </div>
+
                 <div class="dossier-switch" role="group" aria-label="核验样本切换">
                   <button
                     type="button"
                     :class="{ active: trustSample === 'verified' }"
-                    @click="trustSample = 'verified'"
+                    @click="selectTrustSample('verified')"
                   >
-                    高置信闭合样本
+                    高置信闭合
                   </button>
                   <button
                     type="button"
-                    :class="{ active: trustSample === 'rejected' }"
-                    @click="trustSample = 'rejected'"
+                    :class="{ active: trustSample === 'rejected', 'is-reject': trustSample === 'rejected' }"
+                    @click="selectTrustSample('rejected')"
                   >
-                    低支撑拒答样本
+                    低支撑拒答
                   </button>
                 </div>
-              </div>
-
-              <div class="dossier-status-bar" :class="trustSamples[trustSample].statusClass">
-                <ShieldCheck v-if="trustSample === 'verified'" :size="15" />
-                <ShieldAlert v-else :size="15" />
-                <span>{{ trustSamples[trustSample].badge }}</span>
               </div>
 
               <div class="dossier-subject">
@@ -1120,24 +1697,69 @@ onBeforeUnmount(() => {
       </div>
     </section>
 
-    <!-- 节 3：34 学科可插拔知识底座（卡片支持直达对应学科知识库） -->
-    <section id="subjects" class="editorial-section">
+    <!-- 节 3：34 学科可插拔知识底座（2 重点大卡 + 细线索引矩阵） -->
+    <section id="subjects" class="editorial-section js-reveal-section">
       <div class="section-shell">
-        <div class="section-head-split">
+        <div class="section-head-split js-reveal-item">
           <div>
-            <h2>03 {{ totalSubjectCount }} 学科可插拔知识底座</h2>
+            <div class="chapter-heading">
+              <span class="chapter-no num-tabular">03</span>
+              <h2 class="editorial-h2">{{ totalSubjectCount }} 学科可插拔知识底座</h2>
+            </div>
             <p>
-              内置 {{ totalKpCount.toLocaleString() }} 个知识点与 {{ totalCardCount.toLocaleString() }} 张四类知识卡片，按学科独立分片检索；点击任意学科卡片可直接进入对应知识库视图。
+              内置 {{ totalKpCount.toLocaleString() }} 个知识点与 {{ totalCardCount.toLocaleString() }} 张四类知识卡片，按学科独立分片检索；点击任意学科可直接进入知识库视图。
             </p>
           </div>
           <div class="stage-summary num-tabular">
-            <span>{{ stageSummary.count }} 科</span>
-            <span>{{ stageSummary.kps.toLocaleString() }} 知识点</span>
-            <span>{{ stageSummary.chunks.toLocaleString() }} 卡片</span>
+            <span><strong>{{ stageSummary.count }}</strong> 科</span>
+            <i />
+            <span><strong>{{ stageSummary.kps.toLocaleString() }}</strong> 知识点</span>
+            <i />
+            <span><strong>{{ stageSummary.chunks.toLocaleString() }}</strong> 卡片</span>
           </div>
         </div>
 
-        <div class="stage-tabs" role="tablist" aria-label="学段筛选">
+        <!-- 多学科真实批改样卷预览条（懒加载，点击才下载其余学科原图） -->
+        <div class="specimen-showcase js-reveal-item">
+          <div class="specimen-picker" role="tablist" aria-label="多学科真实样卷切换">
+            <span class="specimen-picker__label">真实批改样卷</span>
+            <button
+              v-for="sp in specimenCatalog"
+              :key="sp.code"
+              type="button"
+              role="tab"
+              :aria-selected="activeSpecimenCode === sp.code"
+              class="specimen-tab"
+              :class="{ active: activeSpecimenCode === sp.code }"
+              @click="selectSpecimen(sp.code)"
+            >
+              {{ sp.name }}
+            </button>
+          </div>
+          <div class="specimen-viewport">
+            <img
+              :key="activeSpecimen.code"
+              :src="activeSpecimen.image"
+              :alt="`${activeSpecimen.name}真实批改试卷样张`"
+              loading="lazy"
+              class="specimen-img"
+              draggable="false"
+            />
+            <div :key="specimenFlashKey" class="specimen-scan-line" aria-hidden="true" />
+          </div>
+          <div class="specimen-meta">
+            <span class="specimen-badge">{{ activeSpecimen.badge }}</span>
+            <strong>{{ activeSpecimen.name }}</strong>
+            <p class="specimen-sub">{{ activeSpecimen.subtitle }}</p>
+            <span class="specimen-detail">{{ activeSpecimen.detail }}</span>
+            <button type="button" class="open-task-link specimen-link" @click="openSubjectDemo(activeSpecimen.code)">
+              <span>打开该学科知识库</span>
+              <ArrowRight :size="13" />
+            </button>
+          </div>
+        </div>
+
+        <div class="stage-tabs js-reveal-item" role="tablist" aria-label="学段筛选">
           <button
             v-for="tab in stageTabs"
             :key="tab.id"
@@ -1152,44 +1774,77 @@ onBeforeUnmount(() => {
           </button>
         </div>
 
-        <div class="subject-grid">
+        <!-- 重点双列切角展板（微 3D 光学倾角） -->
+        <div v-if="featuredSubjects.length" class="subject-featured-grid">
           <button
-            v-for="pack in filteredSubjects"
+            v-for="pack in featuredSubjects"
             :key="pack.code"
             type="button"
-            class="subject-card is-clickable"
+            class="subject-featured-card spotlight-surface"
+            @pointermove="onCardTiltMove"
+            @pointerleave="onCardTiltLeave"
             @click="openSubjectDemo(pack.code)"
           >
             <div class="sub-head">
               <strong>{{ pack.name }}</strong>
-              <span v-if="pack.code === 'cs_408' || normalizeStageLabel(pack.stage) === '大学 / 考研'" class="sub-badge">
-                {{ normalizeStageLabel(pack.stage) === '大学 / 考研' ? '大学 / 自建' : '核心分片' }}
+              <span class="sub-badge">
+                {{ normalizeStageLabel(pack.stage) === '大学 / 考研' ? '大学 · 重点分片' : '核心分片' }}
               </span>
             </div>
-            <p class="sub-desc">{{ pack.description }}</p>
+            <p class="sub-featured-desc">{{ pack.description }}</p>
+            <div class="sub-density-bar" aria-hidden="true">
+              <span :style="{ width: `${Math.max(18, Math.round(((pack.chunkCount || 0) / maxStageChunks) * 100))}%` }" />
+            </div>
             <div class="sub-foot">
               <div class="sub-stats num-tabular">
                 <span>{{ pack.kpCount }} 知识点</span>
                 <span>{{ pack.chunkCount }} 卡片</span>
                 <span>{{ pack.edgeCount }} 先修边</span>
               </div>
+              <span class="sub-enter">进入知识库 <ArrowRight :size="13" class="sub-arrow" /></span>
+            </div>
+          </button>
+        </div>
+
+        <!-- 其余学科：去盒子细线索引矩阵 -->
+        <div v-if="indexSubjects.length" class="subject-grid">
+          <button
+            v-for="pack in indexSubjects"
+            :key="pack.code"
+            type="button"
+            class="subject-index-item"
+            @click="openSubjectDemo(pack.code)"
+          >
+            <div class="sub-head">
+              <strong>{{ pack.name }}</strong>
               <ArrowRight :size="13" class="sub-arrow" />
+            </div>
+            <p class="sub-desc">{{ pack.description }}</p>
+            <div class="sub-stats num-tabular">
+              <span>{{ pack.kpCount }} 知识点</span>
+              <span>{{ pack.chunkCount }} 卡片</span>
             </div>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- 节 4：研学节奏与高频场景（左竖向细线时间轴 + 右三大场景卡） -->
-    <section id="rhythm" class="editorial-section is-alt">
+    <!-- 节 4：研学节奏与高频场景（滚动发光纵轨 + 切角场景板） -->
+    <section id="rhythm" class="editorial-section is-alt js-reveal-section">
       <div class="section-shell">
-        <div class="section-head">
-          <h2>04 从随手拍卷到考前复盘的研学节奏</h2>
+        <div class="section-head js-reveal-item">
+          <div class="chapter-heading">
+            <span class="chapter-no num-tabular">04</span>
+            <h2 class="editorial-h2">从随手拍卷到考前复盘的研学节奏</h2>
+          </div>
           <p>把原本散落在手机相册、聊天记录和草稿纸里的错题，整理成一条连续可追溯的学习档案。</p>
         </div>
 
-        <div class="rhythm-grid">
+        <div class="rhythm-grid js-reveal-item">
           <ol class="rhythm-rail">
+            <div class="rhythm-progress-track" aria-hidden="true">
+              <span class="rhythm-progress-line" />
+            </div>
             <li v-for="step in rhythmSteps" :key="step.no" class="rhythm-item">
               <span class="rhythm-no num-tabular">{{ step.no }}</span>
               <div class="rhythm-copy">
@@ -1200,7 +1855,12 @@ onBeforeUnmount(() => {
           </ol>
 
           <div class="scenario-stack">
-            <article v-for="card in scenarioCards" :key="card.title" class="scenario-card">
+            <article
+              v-for="card in scenarioCards"
+              :key="card.title"
+              class="scenario-card"
+              :class="`is-${card.tone}`"
+            >
               <span class="scenario-tag">{{ card.tag }}</span>
               <h3>{{ card.title }}</h3>
               <p>{{ card.desc }}</p>
@@ -1219,12 +1879,15 @@ onBeforeUnmount(() => {
       </div>
     </section>
 
-    <!-- 节 5：常见问题（非对称 2 列布局） -->
-    <section id="faq" class="editorial-section">
+    <!-- 节 5：常见问题（极简细线手风琴） -->
+    <section id="faq" class="editorial-section js-reveal-section">
       <div class="section-shell">
-        <div class="faq-layout">
+        <div class="faq-layout js-reveal-item">
           <aside class="faq-aside">
-            <h2>05 常见问题解答</h2>
+            <div class="chapter-heading">
+              <span class="chapter-no num-tabular">05</span>
+              <h2 class="editorial-h2">常见问题</h2>
+            </div>
             <p>围绕学科覆盖、手写公式校对、防幻觉引用与免登录体验的常见疑问。</p>
             <div class="faq-quick-box">
               <div class="faq-quick-title">
@@ -1264,23 +1927,22 @@ onBeforeUnmount(() => {
       </div>
     </section>
 
-    <!-- 收尾邀约带 -->
-    <section class="closing-band">
-      <div class="section-shell">
-        <div class="closing-card">
-          <div>
-            <h2>把下一张做错的试卷，整理成可溯源的认知档案</h2>
-            <p>立即免配置开启离线工作台，或注册个人账号启用云端逐题精读与间隔复习档案。</p>
-          </div>
-          <div class="closing-actions">
-            <button type="button" class="btn-prussian-lg" @click="enterDemoMode('/task/106?q=6')">
-              <span>一键离线体验工作台</span>
-              <ArrowRight :size="16" />
-            </button>
-            <button type="button" class="btn-paper-lg" @click="goAuth('register')">
-              <span>免费注册个人账号</span>
-            </button>
-          </div>
+    <!-- 收尾舞台：全宽聚光地平线 + 居中衬线大标题 -->
+    <section class="closing-band spotlight-surface" @pointermove="onSpotlightMove">
+      <div class="closing-spotlight" aria-hidden="true" />
+      <div class="closing-stage">
+        <span class="closing-eyebrow">开启研学档案</span>
+        <h2>把下一张做错的试卷，<br />整理成可溯源的认知档案</h2>
+        <p>立即免配置开启离线工作台，或注册个人账号启用云端逐题精读与间隔复习档案。</p>
+        <div class="closing-actions">
+          <button type="button" class="btn-prussian-lg" @click="enterDemoMode('/task/106?q=6')">
+            <span class="btn-sheen" aria-hidden="true" />
+            <span>一键离线体验工作台</span>
+            <ArrowRight :size="16" class="btn-arrow" />
+          </button>
+          <button type="button" class="btn-paper-lg" @click="goAuth('register')">
+            <span>免费注册个人账号</span>
+          </button>
         </div>
       </div>
     </section>
@@ -1321,10 +1983,19 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .archival-home {
+  --home-display: "Noto Serif SC", "Source Han Serif SC", "STZhongsong", "Songti SC", "STSong", Georgia, serif;
+  position: relative;
+  isolation: isolate;
   min-height: 100vh;
-  background: var(--ed-bg);
+  overflow-x: clip;
+  background: #0d1522;
   color: var(--ed-ink);
   font-family: var(--font-sans);
+}
+
+.archival-home > :not(.home-atmo) {
+  position: relative;
+  z-index: 1;
 }
 
 .archival-home button:focus-visible,
@@ -1333,18 +2004,89 @@ onBeforeUnmount(() => {
   outline-offset: 2px;
 }
 
+/* ---------- 全页光学大气层：聚光锥 + 蒙版点阵 + 胶片微粒 ---------- */
+.home-atmo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.home-atmo__glow {
+  position: absolute;
+  inset: 0;
+  height: 1180px;
+  background:
+    radial-gradient(62% 52% at 24% 8%, rgba(56, 189, 248, 0.16) 0%, rgba(14, 165, 233, 0.06) 40%, transparent 74%),
+    radial-gradient(46% 42% at 78% 12%, rgba(45, 212, 191, 0.1) 0%, transparent 68%),
+    radial-gradient(38% 36% at 50% 42%, rgba(244, 63, 94, 0.05) 0%, transparent 70%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%);
+}
+
+.home-atmo__grid {
+  position: absolute;
+  inset: 0;
+  height: 920px;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.24) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(72% 62% at 30% 18%, #000 0%, rgba(0, 0, 0, 0.35) 58%, transparent 100%);
+  mask-image: radial-gradient(72% 62% at 30% 18%, #000 0%, rgba(0, 0, 0, 0.35) 58%, transparent 100%);
+}
+
+.home-atmo__grain {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: 0.036;
+}
+
+.spotlight-surface {
+  position: relative;
+}
+
+.spotlight-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 20%), rgba(56, 189, 248, 0.085), transparent 68%);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.spotlight-surface:hover::before {
+  opacity: 1;
+}
+
 /* ---------- 顶栏 ---------- */
 .site-nav {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: var(--ed-bg-blur);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--ed-line);
+  background: rgba(11, 18, 30, 0.78);
+  backdrop-filter: blur(16px) saturate(140%);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.nav-scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #38bdf8 0%, #2dd4bf 100%);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
+  pointer-events: none;
 }
 
 .nav-shell {
-  max-width: 1260px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 12px 24px;
   display: flex;
@@ -1365,15 +2107,16 @@ onBeforeUnmount(() => {
   width: 32px;
   height: 32px;
   border-radius: 7px;
-  background: var(--ed-prussian);
-  color: var(--ed-on-accent);
-  font-family: var(--font-sans);
+  background: linear-gradient(135deg, #2f94ea, #0ea5e9);
+  color: #f8fbff;
+  font-family: var(--home-display);
   font-weight: 700;
   font-size: 16px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
 }
 
 .nav-brand-copy {
@@ -1383,10 +2126,10 @@ onBeforeUnmount(() => {
 }
 
 .nav-brand-copy strong {
-  font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 700;
-  color: var(--ed-ink);
+  letter-spacing: 0.02em;
+  color: #f1f5f9;
 }
 
 .nav-brand-copy span {
@@ -1397,7 +2140,7 @@ onBeforeUnmount(() => {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 26px;
 }
 
 .nav-links button {
@@ -1409,24 +2152,24 @@ onBeforeUnmount(() => {
   color: var(--ed-ink-2);
   cursor: pointer;
   white-space: nowrap;
-  transition: color 0.15s ease;
+  transition: color 0.16s ease;
 }
 
 .nav-links button:hover {
-  color: var(--ed-prussian-text);
+  color: #7dd3fc;
 }
 
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .nav-btn-ghost {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
+  gap: 7px;
+  padding: 7px 12px;
   border-radius: 6px;
   border: 1px solid transparent;
   background: transparent;
@@ -1439,19 +2182,19 @@ onBeforeUnmount(() => {
 }
 
 .nav-btn-ghost:hover {
-  background: var(--ed-alt);
-  color: var(--ed-ink);
+  background: rgba(148, 163, 184, 0.1);
+  color: #f1f5f9;
 }
 
 .nav-btn-outline {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
+  gap: 7px;
+  padding: 7px 15px;
   border-radius: 6px;
-  border: 1px solid var(--ed-prussian-border);
-  background: var(--ed-paper);
-  color: var(--ed-prussian-text);
+  border: 1px solid rgba(56, 189, 248, 0.36);
+  background: rgba(14, 165, 233, 0.08);
+  color: #bae6fd;
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
@@ -1460,8 +2203,8 @@ onBeforeUnmount(() => {
 }
 
 .nav-btn-outline:hover {
-  border-color: var(--ed-prussian);
-  background: var(--ed-alt);
+  border-color: rgba(56, 189, 248, 0.7);
+  background: rgba(14, 165, 233, 0.18);
 }
 
 .mobile-toggle {
@@ -1469,7 +2212,7 @@ onBeforeUnmount(() => {
   padding: 8px;
   border-radius: 6px;
   border: 1px solid var(--ed-line-strong);
-  background: var(--ed-paper);
+  background: rgba(15, 24, 38, 0.8);
   color: var(--ed-ink);
   cursor: pointer;
 }
@@ -1480,68 +2223,245 @@ onBeforeUnmount(() => {
 
 /* ---------- 首屏 ---------- */
 .hero-section {
-  max-width: 1260px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 36px 24px 56px;
+  padding: 46px 24px 68px;
 }
 
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
-  gap: 32px;
-  align-items: start;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 9px;
+  margin-bottom: 20px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  font-size: 12px;
+  font-weight: 500;
+  color: #bae6fd;
+  letter-spacing: 0.02em;
+}
+
+.eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.65);
+  animation: pulseDot 2.2s ease-out infinite;
+}
+
+@keyframes pulseDot {
+  0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.65); }
+  70% { box-shadow: 0 0 0 8px rgba(56, 189, 248, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
 }
 
 .hero-title {
-  margin: 0 0 16px;
-  font-family: var(--font-sans);
-  font-size: clamp(30px, 3.2vw, 42px);
+  margin: 0 0 22px;
+  font-family: var(--home-display);
+  font-size: clamp(36px, 4vw, 54px);
   font-weight: 700;
-  line-height: 1.24;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-  color: var(--ed-ink);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  color: #f8fbff;
+}
+
+.hero-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 4px;
+}
+
+.hero-line-inner {
+  display: inline-block;
+  will-change: transform;
+}
+
+.hero-line-lead {
+  font-weight: 400;
+  font-size: 0.86em;
+  color: rgba(226, 232, 240, 0.72);
+  letter-spacing: 0.01em;
+}
+
+.hero-line-main {
+  font-weight: 700;
+  color: #f8fbff;
+}
+
+.optical-crosshair {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1;
+  color: rgba(125, 211, 252, 0.42);
+  pointer-events: none;
+  z-index: 3;
+  user-select: none;
+}
+
+.optical-crosshair.is-tl {
+  top: 7px;
+  left: 9px;
+}
+
+.optical-crosshair.is-bl {
+  bottom: 7px;
+  left: 9px;
+}
+
+/* ---------- 首屏衔接流动遥测标尺带 ---------- */
+.telemetry-marquee {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(9, 15, 26, 0.62);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 38s linear infinite;
+}
+
+.telemetry-marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 26px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: #8fb0cc;
+  white-space: nowrap;
+}
+
+.marquee-cross {
+  font-style: normal;
+  color: rgba(56, 189, 248, 0.55);
+  font-size: 11px;
+}
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.hero-accent-ink {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(108deg, #e0f2fe 0%, #7dd3fc 38%, #5eead4 72%, #bae6fd 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: inkSheen 7s ease-in-out infinite;
+}
+
+.hero-accent-ink::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.8), rgba(45, 212, 191, 0.7), transparent);
+  opacity: 0.75;
+}
+
+@keyframes inkSheen {
+  0%, 100% { background-position: 0% center; }
+  50% { background-position: 100% center; }
 }
 
 .hero-desc {
-  margin: 0 0 24px;
+  margin: 0 0 28px;
   font-size: 14.5px;
-  line-height: 1.75;
-  color: var(--ed-ink-2);
-  max-width: 480px;
+  line-height: 1.78;
+  color: #a8bdd4;
+  max-width: 492px;
 }
 
 .hero-cta-row {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 28px;
+  margin-bottom: 34px;
 }
 
 .btn-prussian-lg {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 44px;
-  padding: 0 20px;
-  border: none;
+  height: 46px;
+  padding: 0 22px;
+  border: 1px solid rgba(125, 211, 252, 0.35);
   border-radius: 6px;
-  background: var(--ed-prussian);
-  color: var(--ed-on-accent);
+  background: linear-gradient(135deg, #2589e6 0%, #0ea5e9 100%);
+  color: #f8fbff;
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.16s ease, transform 0.12s ease;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 10px 28px rgba(14, 165, 233, 0.3);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
 }
 
 .btn-prussian-lg:hover {
-  background: var(--ed-prussian-hover);
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 14px 34px rgba(14, 165, 233, 0.42);
 }
 
-.btn-prussian-lg:active {
-  transform: scale(0.985);
+.btn-prussian-lg:hover .btn-arrow {
+  transform: translateX(3px);
+}
+
+.btn-arrow {
+  transition: transform 0.18s ease;
+}
+
+.btn-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.26) 50%, transparent 80%);
+  transform: translateX(-110%);
+  transition: transform 0.65s ease;
+  pointer-events: none;
+}
+
+.btn-prussian-lg:hover .btn-sheen {
+  transform: translateX(110%);
 }
 
 .btn-paper-lg {
@@ -1549,31 +2469,35 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 44px;
-  padding: 0 20px;
+  height: 46px;
+  padding: 0 22px;
   border-radius: 6px;
-  border: 1px solid var(--ed-line-strong);
-  background: var(--ed-paper);
-  color: var(--ed-ink);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 38, 0.55);
+  color: #e2e8f0;
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
 }
 
 .btn-paper-lg:hover {
-  border-color: var(--ed-prussian);
-  background: var(--ed-alt);
+  border-color: rgba(56, 189, 248, 0.55);
+  background: rgba(56, 189, 248, 0.08);
 }
 
 .btn-prussian-sm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   height: 36px;
   padding: 0 16px;
-  border: none;
-  border-radius: 6px;
-  background: var(--ed-prussian);
-  color: var(--ed-on-accent);
+  border: 1px solid rgba(125, 211, 252, 0.28);
+  border-radius: 5px;
+  background: linear-gradient(135deg, #2589e6, #0ea5e9);
+  color: #f8fbff;
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
@@ -1583,32 +2507,68 @@ onBeforeUnmount(() => {
 .hero-metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  padding-top: 20px;
-  border-top: 1px solid var(--ed-line);
+  padding-top: 22px;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.metric-item {
+  padding-right: 16px;
+  border-right: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.metric-item + .metric-item {
+  padding-left: 16px;
+}
+
+.metric-item:last-child {
+  border-right: none;
+  padding-right: 0;
 }
 
 .metric-item strong {
   display: block;
   font-family: var(--font-mono);
-  font-size: 16px;
+  font-size: clamp(20px, 2.05vw, 27px);
   font-weight: 700;
-  color: var(--ed-ink);
+  letter-spacing: -0.02em;
+  color: #f8fbff;
+  line-height: 1.1;
+}
+
+.metric-item em {
+  font-style: normal;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: #93acc6;
+  margin-left: 2px;
+}
+
+.metric-slash {
+  font-style: normal;
+  color: rgba(148, 163, 184, 0.4);
+  margin: 0 5px;
+  font-weight: 400;
 }
 
 .metric-item span {
   display: block;
-  margin-top: 4px;
+  margin-top: 6px;
   font-size: 12px;
-  color: var(--ed-ink-4);
+  color: #7d96b0;
 }
 
-/* ---------- 光学纸墨灯箱 ---------- */
+/* ---------- 光学切角灯箱 ---------- */
 .lightbox-card {
-  background: var(--ed-paper);
-  border: 1px solid var(--ed-line-strong);
-  border-radius: 10px;
-  box-shadow: var(--ed-shadow-card);
+  position: relative;
+  background:
+    radial-gradient(90% 55% at 50% 0%, rgba(56, 189, 248, 0.085) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(20, 31, 49, 0.94) 0%, rgba(12, 20, 34, 0.97) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(226, 232, 240, 0.12),
+    0 28px 70px rgba(2, 8, 23, 0.6);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
   overflow: hidden;
 }
 
@@ -1617,9 +2577,9 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 12px 16px;
-  background: var(--ed-alt-soft);
-  border-bottom: 1px solid var(--ed-line);
+  padding: 12px 18px;
+  background: rgba(9, 15, 26, 0.56);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
 }
 
 .hotspot-tabs {
@@ -1631,11 +2591,11 @@ onBeforeUnmount(() => {
 .hotspot-tab {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 4px 12px;
-  border-radius: 6px;
-  border: 1px solid var(--ed-line);
-  background: var(--ed-paper-soft);
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 4px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(15, 23, 38, 0.5);
   color: var(--ed-ink-2);
   font-size: 12px;
   font-weight: 600;
@@ -1645,10 +2605,9 @@ onBeforeUnmount(() => {
 }
 
 .hotspot-tab.active {
-  background: var(--ed-paper);
-  border-color: var(--ed-prussian);
-  color: var(--ed-prussian-text);
-  box-shadow: var(--ed-shadow-sm);
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.6);
+  color: #e0f2fe;
 }
 
 .hotspot-tab .tab-sub {
@@ -1657,8 +2616,8 @@ onBeforeUnmount(() => {
 }
 
 .status-dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
 }
 
@@ -1668,9 +2627,9 @@ onBeforeUnmount(() => {
 
 .mode-switch {
   display: inline-flex;
-  border: 1px solid var(--ed-line-strong);
-  border-radius: 6px;
-  background: var(--ed-input-bg);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 4px;
+  background: rgba(9, 15, 26, 0.6);
   overflow: hidden;
   flex-shrink: 0;
 }
@@ -1678,7 +2637,7 @@ onBeforeUnmount(() => {
 .mode-switch button {
   border: none;
   background: transparent;
-  padding: 4px 12px;
+  padding: 4px 11px;
   font-size: 12px;
   font-weight: 600;
   color: var(--ed-ink-4);
@@ -1686,15 +2645,15 @@ onBeforeUnmount(() => {
 }
 
 .mode-switch button.active {
-  background: var(--ed-prussian);
-  color: var(--ed-on-accent);
+  background: #0ea5e9;
+  color: #f8fbff;
 }
 
 .lightbox-body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 16px;
-  padding: 16px;
+  gap: 18px;
+  padding: 16px 18px 18px;
 }
 
 .paper-stage-head {
@@ -1717,28 +2676,29 @@ onBeforeUnmount(() => {
 }
 
 .curtain-presets button {
-  padding: 4px 8px;
+  padding: 3px 8px;
   border-radius: 4px;
-  border: 1px solid var(--ed-line);
-  background: var(--ed-input-bg);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(15, 23, 38, 0.55);
   color: var(--ed-ink-3);
   font-size: 11px;
   cursor: pointer;
 }
 
 .curtain-presets button.active {
-  border-color: var(--ed-prussian);
-  color: var(--ed-prussian-text);
-  background: var(--ed-alt);
+  border-color: rgba(56, 189, 248, 0.55);
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.1);
   font-weight: 600;
 }
 
 .paper-canvas {
   position: relative;
   border-radius: 6px;
-  border: 1px solid var(--ed-line-strong);
+  border: 1px solid rgba(148, 163, 184, 0.24);
   overflow: hidden;
   background: var(--ed-white);
+  box-shadow: 0 14px 36px rgba(2, 8, 23, 0.45);
   cursor: ew-resize;
   user-select: none;
   touch-action: none;
@@ -1756,13 +2716,33 @@ onBeforeUnmount(() => {
   pointer-events: none;
 }
 
+.hero-scan-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -2%;
+  height: 36px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(56, 189, 248, 0.12) 45%,
+    rgba(56, 189, 248, 0.88) 92%,
+    rgba(224, 242, 254, 0.95) 100%
+  );
+  box-shadow: 0 2px 16px rgba(56, 189, 248, 0.72);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 4;
+}
+
 .bbox-overlay {
   position: absolute;
-  border-radius: 4px;
+  border-radius: 3px;
   border: 1.5px solid var(--ed-prussian-border);
   background: var(--ed-prussian-wash);
   cursor: pointer;
   padding: 0;
+  z-index: 2;
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
@@ -1783,34 +2763,37 @@ onBeforeUnmount(() => {
 
 .bbox-overlay.active {
   border-width: 2px;
-  box-shadow: 0 0 0 2px var(--ed-paper-glass);
+  box-shadow: 0 0 0 2px rgba(12, 20, 34, 0.88);
 }
 
 .bbox-tag {
   position: absolute;
   top: -18px;
   left: 0;
-  padding: 0 8px;
+  padding: 0 7px;
   border-radius: 3px;
   background: var(--ed-ink);
   color: var(--ed-on-accent);
   font-size: 10px;
   font-weight: 600;
   line-height: 1.5;
+  white-space: nowrap;
 }
 
-.bbox-overlay.is-half .bbox-tag { background: var(--ed-vermilion); color: var(--ed-on-accent); }
-.bbox-overlay.is-review .bbox-tag { background: var(--ed-amber); color: var(--ed-bg); font-weight: 700; }
-.bbox-overlay.is-correct .bbox-tag { background: var(--ed-celadon); color: var(--ed-bg); font-weight: 700; }
+.bbox-overlay.is-half .bbox-tag { background: var(--ed-vermilion); color: #fff; }
+.bbox-overlay.is-review .bbox-tag { background: var(--ed-amber); color: #0e1722; font-weight: 700; }
+.bbox-overlay.is-correct .bbox-tag { background: var(--ed-celadon); color: #0e1722; font-weight: 700; }
 
 .curtain-handle {
   position: absolute;
   top: 0;
   bottom: 0;
   width: 2px;
-  background: var(--ed-prussian);
+  background: #38bdf8;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
   transform: translateX(-50%);
   pointer-events: none;
+  z-index: 3;
 }
 
 .curtain-knob {
@@ -1821,13 +2804,13 @@ onBeforeUnmount(() => {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: var(--ed-paper);
-  border: 1.5px solid var(--ed-prussian);
-  color: var(--ed-prussian-text);
+  background: #0f1b2d;
+  border: 1.5px solid #38bdf8;
+  color: #bae6fd;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: var(--ed-shadow-sm);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
 }
 
 .corner-badge {
@@ -1835,10 +2818,11 @@ onBeforeUnmount(() => {
   bottom: 8px;
   padding: 2px 8px;
   border-radius: 4px;
-  background: var(--ed-dark-badge);
-  color: var(--ed-on-accent);
+  background: rgba(10, 16, 28, 0.82);
+  color: #f1f5f9;
   font-size: 10.5px;
   pointer-events: none;
+  z-index: 3;
 }
 
 .corner-badge.is-left { left: 8px; }
@@ -1850,11 +2834,11 @@ onBeforeUnmount(() => {
   color: var(--ed-ink-4);
 }
 
-/* ---------- 右侧朱批归因卡 ---------- */
+/* ---------- 右侧去外盒诊断区 ---------- */
 .diagnosis-pane {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 11px;
 }
 
 .diag-head {
@@ -1866,8 +2850,8 @@ onBeforeUnmount(() => {
 }
 
 .diag-status {
-  padding: 4px 8px;
-  border-radius: 4px;
+  padding: 3px 9px;
+  border-radius: 3px;
   font-size: 11.5px;
   font-weight: 600;
 }
@@ -1901,10 +2885,9 @@ onBeforeUnmount(() => {
 }
 
 .diag-stem {
-  padding: 8px 12px;
-  border-radius: 6px;
-  background: var(--ed-input-bg);
-  border: 1px solid var(--ed-line);
+  padding: 9px 12px;
+  background: rgba(6, 11, 20, 0.56);
+  border-left: 2px solid rgba(148, 163, 184, 0.34);
   font-size: 12.5px;
   line-height: 1.6;
   color: var(--ed-ink);
@@ -1912,9 +2895,8 @@ onBeforeUnmount(() => {
 
 .diag-answer {
   padding: 8px 12px;
-  border-radius: 6px;
-  border-left: 3px solid var(--ed-prussian);
-  background: var(--ed-prussian-wash);
+  border-left: 2px solid #38bdf8;
+  background: rgba(56, 189, 248, 0.08);
   font-size: 12px;
   line-height: 1.55;
   color: var(--ed-ink-2);
@@ -1924,7 +2906,7 @@ onBeforeUnmount(() => {
   display: inline-block;
   margin-right: 8px;
   font-weight: 700;
-  color: var(--ed-prussian-text);
+  color: #7dd3fc;
 }
 
 .diag-advice {
@@ -1935,9 +2917,8 @@ onBeforeUnmount(() => {
 }
 
 .citation-block {
-  border-top: 1px solid var(--ed-celadon-border);
-  border-bottom: 1px solid var(--ed-celadon-border);
-  background: var(--ed-celadon-wash);
+  border-left: 2px solid rgba(45, 212, 191, 0.65);
+  background: rgba(45, 212, 191, 0.06);
   padding: 8px 12px;
 }
 
@@ -1951,13 +2932,13 @@ onBeforeUnmount(() => {
   background: transparent;
   padding: 0;
   font-size: 11.5px;
-  color: var(--ed-celadon);
+  color: #5eead4;
   text-align: left;
   cursor: pointer;
 }
 
 .citation-body {
-  margin: 8px 0 0;
+  margin: 7px 0 0;
   font-size: 12px;
   line-height: 1.55;
   color: var(--ed-ink-2);
@@ -1965,16 +2946,16 @@ onBeforeUnmount(() => {
 
 .prereq-box {
   padding-top: 8px;
-  border-top: 1px solid var(--ed-line);
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
 }
 
 .prereq-title {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   font-size: 11.5px;
   font-weight: 600;
   color: var(--ed-ink-3);
@@ -1996,25 +2977,25 @@ onBeforeUnmount(() => {
 }
 
 .prereq-name.weak {
-  color: var(--ed-vermilion-dark);
+  color: #fb7185;
   font-weight: 600;
 }
 
 .prereq-bar {
-  height: 5px;
+  height: 4px;
   border-radius: 99px;
-  background: var(--ed-line);
+  background: rgba(148, 163, 184, 0.18);
   overflow: hidden;
 }
 
 .prereq-fill {
   height: 100%;
   border-radius: 99px;
-  background: var(--ed-prussian);
+  background: #38bdf8;
 }
 
 .prereq-fill.weak {
-  background: var(--ed-vermilion);
+  background: #f43f5e;
 }
 
 .prereq-pct {
@@ -2027,7 +3008,7 @@ onBeforeUnmount(() => {
 .diag-foot {
   margin-top: auto;
   padding-top: 8px;
-  border-top: 1px solid var(--ed-line);
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2043,65 +3024,72 @@ onBeforeUnmount(() => {
 .open-task-link {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   border: none;
   background: transparent;
   padding: 0;
   font-size: 12px;
-  font-weight: 700;
-  color: var(--ed-prussian-text);
+  font-weight: 600;
+  color: #7dd3fc;
   white-space: nowrap;
   cursor: pointer;
+  transition: color 0.15s ease;
 }
 
 .open-task-link:hover {
-  color: var(--ed-vermilion-dark);
+  color: #f0f9ff;
 }
 
-/* ---------- 通用编辑式分节 ---------- */
+/* ---------- 通用编辑式分节 + 章节编号排版 ---------- */
 .editorial-section {
-  padding: 60px 24px;
-  border-top: 1px solid var(--ed-line);
+  padding: 84px 24px;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
 }
 
 .editorial-section.is-alt {
-  background: var(--ed-alt);
+  background: linear-gradient(180deg, rgba(16, 25, 40, 0.7) 0%, rgba(12, 19, 31, 0.45) 100%);
 }
 
 .section-shell {
-  max-width: 1260px;
+  max-width: 1280px;
   margin: 0 auto;
 }
 
-.section-kicker {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--ed-vermilion-dark);
-  margin-bottom: 8px;
+.chapter-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 10px;
 }
 
-.section-head h2,
-.section-head-split h2,
-.boundary-card h2 {
-  margin: 0 0 8px;
-  min-width: 0;
-  overflow-wrap: break-word;
-  font-family: var(--font-sans);
-  font-size: 26px;
+.chapter-no {
+  font-family: var(--font-mono);
+  font-size: clamp(24px, 2.4vw, 32px);
   font-weight: 700;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
-  color: var(--ed-ink);
+  line-height: 1;
+  color: rgba(56, 189, 248, 0.55);
+  letter-spacing: -0.03em;
+  padding-right: 12px;
+  border-right: 1px solid rgba(148, 163, 184, 0.24);
+}
+
+.editorial-h2 {
+  margin: 0;
+  font-family: var(--home-display);
+  font-size: clamp(24px, 2.6vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.24;
+  color: #f1f5f9;
 }
 
 .section-head p,
 .section-head-split p {
-  margin: 0 0 24px;
-  font-size: 14px;
-  color: var(--ed-ink-3);
-  max-width: 660px;
+  margin: 0 0 32px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #93acc6;
+  max-width: 680px;
 }
 
 .section-head-split {
@@ -2115,100 +3103,163 @@ onBeforeUnmount(() => {
 .stage-summary {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 24px;
-  padding: 8px 12px;
-  border-radius: 6px;
-  background: var(--ed-paper);
-  border: 1px solid var(--ed-line);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--ed-ink-2);
+  gap: 12px;
+  margin-bottom: 32px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  font-size: 12.5px;
+  color: #93acc6;
 }
 
-/* ---------- 01 案头工作台实景（左目录轨 + 右实景） ---------- */
+.stage-summary strong {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: #f1f5f9;
+  margin-right: 3px;
+}
+
+.stage-summary i {
+  width: 1px;
+  height: 12px;
+  background: rgba(148, 163, 184, 0.25);
+}
+
+/* ---------- 01 案头工作台实景 ---------- */
 .folio-stage {
   display: grid;
-  grid-template-columns: minmax(0, 0.38fr) minmax(0, 0.62fr);
-  gap: 20px;
+  grid-template-columns: minmax(0, 0.34fr) minmax(0, 0.66fr);
+  gap: 32px;
   align-items: stretch;
 }
 
 .folio-rail {
   display: flex;
   flex-direction: column;
-  gap: 10px;
 }
 
 .folio-tab {
+  position: relative;
   display: grid;
   grid-template-columns: 28px minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
-  padding: 14px 16px;
-  border-radius: 8px;
-  border: 1px solid var(--ed-line);
-  background: var(--ed-paper);
+  padding: 18px 14px 18px 16px;
+  border: none;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  border-left: 2px solid transparent;
+  background: transparent;
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.16s ease, background 0.16s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.folio-tab:first-child {
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
 }
 
 .folio-tab:hover {
-  border-color: var(--ed-prussian-border);
+  background: rgba(56, 189, 248, 0.045);
 }
 
 .folio-tab.active {
-  border-color: var(--ed-prussian);
-  background: var(--ed-prussian-wash);
+  border-left-color: #38bdf8;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.12) 0%, transparent 100%);
 }
 
 .folio-roman {
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
-  color: var(--ed-vermilion-dark);
+  color: rgba(148, 163, 184, 0.65);
+}
+
+.folio-tab.active .folio-roman {
+  color: #38bdf8;
 }
 
 .folio-tab-copy {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
   min-width: 0;
 }
 
 .folio-tab-copy strong {
-  font-size: 14px;
-  color: var(--ed-ink);
+  font-size: 14.5px;
+  color: #e2e8f0;
 }
 
 .folio-tab-copy span {
   font-size: 12px;
-  color: var(--ed-ink-3);
-  line-height: 1.45;
+  color: #87a0ba;
+  line-height: 1.48;
 }
 
 .folio-tab-icon {
-  color: var(--ed-ink-4);
+  color: rgba(148, 163, 184, 0.5);
 }
 
 .folio-tab.active .folio-tab-icon {
-  color: var(--ed-prussian-text);
+  color: #7dd3fc;
+}
+
+.folio-auto-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #38bdf8, #2dd4bf);
+  animation: folioProgress 6.5s linear forwards;
+  pointer-events: none;
+}
+
+.folio-auto-bar.paused {
+  animation-play-state: paused;
+}
+
+@keyframes folioProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 .folio-panel {
-  padding: 24px;
-  border-radius: 10px;
-  background: var(--ed-paper);
-  border: 1px solid var(--ed-line-strong);
+  position: relative;
+  padding: 28px 30px;
+  background:
+    radial-gradient(80% 50% at 50% 0%, rgba(56, 189, 248, 0.07) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(18, 28, 45, 0.92) 0%, rgba(11, 18, 30, 0.95) 100%);
+  border-top: 1px solid rgba(226, 232, 240, 0.14);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+  box-shadow: 0 24px 60px rgba(2, 8, 23, 0.5);
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+}
+
+.folio-fade-enter-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.folio-fade-leave-active {
+  transition: opacity 0.1s ease, transform 0.1s ease;
+}
+
+.folio-fade-enter-from {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.folio-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
 }
 
 .folio-view {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
   height: 100%;
 }
 
@@ -2222,20 +3273,20 @@ onBeforeUnmount(() => {
 
 .folio-view-head h3 {
   margin: 6px 0 0;
-  font-family: var(--font-sans);
-  font-size: 19px;
+  font-family: var(--home-display);
+  font-size: 20px;
   font-weight: 700;
-  color: var(--ed-ink);
+  color: #f1f5f9;
 }
 
 .folio-badge {
   display: inline-block;
-  padding: 2px 8px;
-  border-radius: 4px;
+  padding: 2px 9px;
+  border-radius: 3px;
   font-size: 11px;
   font-weight: 700;
-  background: var(--ed-prussian-wash);
-  color: var(--ed-prussian-text);
+  background: rgba(56, 189, 248, 0.14);
+  color: #7dd3fc;
 }
 
 .folio-badge.is-warn {
@@ -2243,11 +3294,76 @@ onBeforeUnmount(() => {
   color: var(--ed-vermilion-dark);
 }
 
-.folio-lead {
-  margin: 0;
-  font-size: 13.5px;
-  line-height: 1.65;
-  color: var(--ed-ink-3);
+/* Tab I 真实手写第 1 题局部裁剪图 + 独立底栏 */
+.proof-crop-frame {
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(8, 14, 24, 0.92);
+}
+
+.proof-crop-stage {
+  position: relative;
+  overflow: hidden;
+  background: #f8fafc;
+  height: 112px;
+}
+
+.proof-crop-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 27%;
+  filter: contrast(1.04) brightness(0.96);
+}
+
+.proof-reticle {
+  position: absolute;
+  left: 46%;
+  top: 22%;
+  width: 24%;
+  height: 54%;
+  border: 1.5px solid #f59e0b;
+  background: rgba(245, 158, 11, 0.14);
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.16);
+  animation: reticlePulse 2.4s ease-in-out infinite;
+}
+
+@keyframes reticlePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45); }
+  50% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
+}
+
+.proof-reticle__tag {
+  position: absolute;
+  top: -21px;
+  left: -1px;
+  padding: 2px 7px;
+  border-radius: 2px;
+  background: #f59e0b;
+  color: #0e1722;
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.proof-crop-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(8, 14, 24, 0.94);
+  font-size: 11.5px;
+  color: #b7c9dc;
+}
+
+.proof-crop-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f59e0b;
+  flex-shrink: 0;
 }
 
 .cand-grid {
@@ -2258,16 +3374,18 @@ onBeforeUnmount(() => {
 
 .cand-card {
   padding: 14px 16px;
-  border-radius: 8px;
-  border: 1px solid var(--ed-line-strong);
-  background: var(--ed-alt-soft);
+  background: rgba(7, 13, 23, 0.56);
+  border: none;
+  border-left: 2px solid rgba(148, 163, 184, 0.25);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
   text-align: left;
   cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
 }
 
 .cand-card.selected {
-  border-color: var(--ed-prussian);
-  background: var(--ed-prussian-wash);
+  border-left-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.11);
 }
 
 .cand-top {
@@ -2278,25 +3396,15 @@ onBeforeUnmount(() => {
   margin-bottom: 8px;
 }
 
-.cand-top strong {
-  color: var(--ed-ink);
-}
-
-.cand-top span {
-  font-family: var(--font-mono);
-  color: var(--ed-ink-4);
-}
-
-.cand-math {
-  font-size: 14px;
-  color: var(--ed-ink);
-}
+.cand-top strong { color: #f1f5f9; }
+.cand-top span { font-family: var(--font-mono); color: var(--ed-ink-4); }
+.cand-math { font-size: 14px; color: #e2e8f0; }
 
 .folio-action-row {
   margin-top: auto;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   flex-wrap: wrap;
 }
 
@@ -2305,32 +3413,96 @@ onBeforeUnmount(() => {
   color: var(--ed-ink-4);
 }
 
-.prereq-chain-interactive {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.chain-node {
-  padding: 12px 14px;
-  border-radius: 8px;
-  border: 1px solid var(--ed-line);
-  background: var(--ed-alt-soft);
-  text-align: left;
+/* Tab II 动态 SVG 拓扑图 */
+.topo-stage {
   display: flex;
   flex-direction: column;
   gap: 6px;
+}
+
+.topo-track {
+  position: relative;
+  width: 100%;
+  height: 44px;
+}
+
+.topo-links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.topo-node-dot {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.topo-node-dot.is-cyan {
+  background: #38bdf8;
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.18), 0 0 12px rgba(56, 189, 248, 0.7);
+}
+
+.topo-node-dot.is-crimson {
+  width: 12px;
+  height: 12px;
+  background: #f43f5e;
+  box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.2), 0 0 14px rgba(244, 63, 94, 0.75);
+  animation: dotPulseRing 1.9s ease-out infinite;
+}
+
+@keyframes dotPulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.65), 0 0 14px rgba(244, 63, 94, 0.75); }
+  75% { box-shadow: 0 0 0 10px rgba(244, 63, 94, 0), 0 0 14px rgba(244, 63, 94, 0.55); }
+  100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0), 0 0 14px rgba(244, 63, 94, 0.75); }
+}
+
+.topo-flow-path {
+  stroke-dasharray: 6 6;
+  animation: dashFlow 1.4s linear infinite;
+}
+
+@keyframes dashFlow {
+  to { stroke-dashoffset: -24; }
+}
+
+.prereq-chain-interactive {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.chain-node {
+  padding: 14px 15px;
+  border: none;
+  border-top: 2px solid rgba(148, 163, 184, 0.22);
+  background: rgba(7, 13, 23, 0.55);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
   cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
 }
 
 .chain-node.active {
-  border-color: var(--ed-prussian);
-  background: var(--ed-prussian-wash);
+  border-top-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.1);
+}
+
+.chain-node.weak {
+  border-top-color: rgba(244, 63, 94, 0.6);
 }
 
 .chain-node.weak.active {
-  border-color: var(--ed-vermilion);
-  background: var(--ed-vermilion-wash);
+  border-top-color: #f43f5e;
+  background: rgba(244, 63, 94, 0.11);
 }
 
 .chain-layer {
@@ -2340,90 +3512,121 @@ onBeforeUnmount(() => {
 }
 
 .chain-node strong {
-  font-size: 13px;
-  color: var(--ed-ink);
+  font-size: 13.5px;
+  color: #f1f5f9;
   line-height: 1.4;
 }
 
 .chain-bar {
-  height: 5px;
+  height: 4px;
   border-radius: 99px;
-  background: var(--ed-line);
+  background: rgba(148, 163, 184, 0.18);
   overflow: hidden;
 }
 
 .chain-fill {
   height: 100%;
-  background: var(--ed-prussian);
+  background: #38bdf8;
 }
 
 .chain-fill.weak {
-  background: var(--ed-vermilion);
+  background: #f43f5e;
 }
 
 .chain-pct {
   font-family: var(--font-mono);
   font-size: 11.5px;
-  color: var(--ed-ink-3);
+  color: #93acc6;
 }
 
 .chain-note-box {
-  padding: 12px 14px;
-  border-radius: 6px;
-  background: var(--ed-alt);
-  border-left: 3px solid var(--ed-prussian);
+  padding: 12px 15px;
+  background: rgba(7, 13, 23, 0.56);
+  border-left: 2px solid #38bdf8;
   font-size: 13px;
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--ed-ink-2);
 }
 
-.tier-switch {
+/* Tab III 苏格拉底阶梯轨道 */
+.socratic-stepper {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 14px;
+}
+
+.stepper-rail {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(148, 163, 184, 0.18);
+}
+
+.stepper-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8, #2dd4bf);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stepper-node {
   display: inline-flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.tier-switch button {
-  padding: 6px 12px;
-  border-radius: 6px;
-  border: 1px solid var(--ed-line-strong);
-  background: var(--ed-alt-soft);
-  color: var(--ed-ink-2);
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border: none;
+  background: rgba(7, 13, 23, 0.42);
+  color: var(--ed-ink-3);
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
 }
 
-.tier-switch button.active {
-  background: var(--ed-prussian);
-  border-color: var(--ed-prussian);
-  color: var(--ed-on-accent);
+.stepper-node.active {
+  background: rgba(56, 189, 248, 0.14);
+  color: #e0f2fe;
+}
+
+.stepper-idx {
+  font-size: 11px;
+  color: #7dd3fc;
 }
 
 .socratic-bubble {
-  padding: 14px 16px;
-  border-radius: 8px;
-  border: 1px solid var(--ed-line);
-  background: var(--ed-alt-soft);
+  padding: 16px 18px;
+  background: rgba(7, 13, 23, 0.58);
+  border-left: 2px solid #38bdf8;
 }
 
 .socratic-role {
   font-size: 11.5px;
   font-weight: 700;
-  color: var(--ed-prussian-text);
+  color: #7dd3fc;
   margin-bottom: 6px;
 }
 
 .socratic-body {
   font-size: 13.5px;
-  line-height: 1.7;
-  color: var(--ed-ink);
+  line-height: 1.72;
+  color: #e2e8f0;
+}
+
+/* Tab IV FSRS 图表 */
+.home-fsrs-chart {
+  padding: 8px 10px 4px;
+  background: rgba(6, 11, 20, 0.56);
+  border-left: 2px solid rgba(45, 212, 191, 0.65);
 }
 
 .fsrs-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
 }
 
 .fsrs-row {
@@ -2431,46 +3634,44 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 10px 14px;
-  border-radius: 8px;
-  border: 1px solid var(--ed-line);
-  background: var(--ed-alt-soft);
+  padding: 10px 4px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.fsrs-row:last-child {
+  border-bottom: none;
 }
 
 .fsrs-sub {
   display: inline-block;
   margin-right: 8px;
-  padding: 2px 6px;
-  border-radius: 4px;
-  background: var(--ed-prussian-wash);
-  color: var(--ed-prussian-text);
   font-size: 11px;
   font-weight: 700;
+  color: #7dd3fc;
 }
 
 .fsrs-row strong {
-  font-size: 13.5px;
-  color: var(--ed-ink);
+  font-size: 13px;
+  color: #f1f5f9;
 }
 
 .fsrs-right {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 2px;
+  align-items: center;
+  gap: 12px;
   font-size: 11.5px;
   color: var(--ed-ink-4);
 }
 
 .fsrs-right strong {
   font-size: 12px;
-  color: var(--ed-ink-2);
+  color: #5eead4;
 }
 
 .export-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
   margin-top: auto;
 }
 
@@ -2478,103 +3679,187 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 10px;
-  border-radius: 6px;
-  background: var(--ed-alt);
-  border: 1px solid var(--ed-line);
+  padding: 5px 10px;
+  background: rgba(148, 163, 184, 0.08);
   font-size: 12px;
-  color: var(--ed-ink-2);
+  color: #cbd5e1;
 }
 
-/* ---------- 02 可信归因防线与朱批核验单 ---------- */
+/* ---------- 02 可信归因防线与光学环核验单 ---------- */
 .trust-layout {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: 24px;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  gap: 40px;
   align-items: start;
 }
 
-.principle-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.principle-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 28px;
 }
 
-.principle-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 14px 16px;
-  border-radius: 8px;
-  background: var(--ed-paper);
-  border: 1px solid var(--ed-line);
+.principle-item {
+  padding-top: 16px;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
 }
 
 .principle-code {
-  width: 24px;
-  height: 24px;
-  border-radius: 5px;
-  background: var(--ed-vermilion-wash);
-  color: var(--ed-vermilion-dark);
+  display: block;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 26px;
   font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  margin-top: 2px;
+  line-height: 1;
+  color: rgba(244, 63, 94, 0.6);
+  margin-bottom: 10px;
 }
 
-.principle-card h3 {
-  margin: 0 0 4px;
-  font-size: 14.5px;
+.principle-item h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
   font-weight: 700;
-  color: var(--ed-ink);
+  color: #f1f5f9;
 }
 
-.principle-card p {
+.principle-item p {
   margin: 0;
   font-size: 13px;
-  line-height: 1.6;
-  color: var(--ed-ink-3);
+  line-height: 1.65;
+  color: #93acc6;
 }
 
 .dossier-card {
-  padding: 20px 22px;
-  border-radius: 10px;
-  background: var(--ed-paper);
-  border: 1px solid var(--ed-line-strong);
+  position: relative;
+  overflow: hidden;
+  padding: 24px 26px;
+  background:
+    radial-gradient(85% 50% at 10% 0%, rgba(45, 212, 191, 0.09) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(16, 26, 42, 0.95) 0%, rgba(10, 17, 29, 0.97) 100%);
+  border-top: 2px solid #2dd4bf;
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+  box-shadow: 0 26px 64px rgba(2, 8, 23, 0.55);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 18px;
+  transition: border-color 0.25s ease;
+}
+
+.dossier-scan-flash {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -12%;
+  height: 28px;
+  background: linear-gradient(to bottom, transparent, rgba(45, 212, 191, 0.5), transparent);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 3;
+}
+
+.dossier-card.is-reject .dossier-scan-flash {
+  background: linear-gradient(to bottom, transparent, rgba(244, 63, 94, 0.55), transparent);
+}
+
+.dossier-card.is-reject {
+  background:
+    radial-gradient(85% 50% at 10% 0%, rgba(244, 63, 94, 0.11) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(22, 20, 34, 0.95) 0%, rgba(12, 14, 26, 0.97) 100%);
+  border-top-color: #f43f5e;
 }
 
 .dossier-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
-.dossier-kicker {
-  font-size: 12px;
+.dossier-ring-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.optical-ring {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.optical-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 3px;
+  background: conic-gradient(from -90deg, #2dd4bf var(--ring-deg), rgba(148, 163, 184, 0.16) 0);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: background 0.35s ease;
+}
+
+.optical-ring.is-reject::before {
+  background: conic-gradient(from -90deg, #f43f5e var(--ring-deg), rgba(148, 163, 184, 0.16) 0);
+}
+
+.optical-ring__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+}
+
+.optical-ring__inner strong {
+  font-size: 13.5px;
   font-weight: 700;
-  color: var(--ed-ink-3);
+  color: #f1f5f9;
+}
+
+.optical-ring__inner span {
+  font-size: 9.5px;
+  color: var(--ed-ink-4);
+  margin-top: 2px;
+}
+
+.dossier-kicker {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ed-ink-4);
+  margin-bottom: 4px;
+}
+
+.dossier-status-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #5eead4;
+}
+
+.dossier-status-text.is-reject {
+  color: #fb7185;
 }
 
 .dossier-switch {
   display: inline-flex;
-  border: 1px solid var(--ed-line-strong);
-  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 4px;
   overflow: hidden;
 }
 
 .dossier-switch button {
   padding: 5px 10px;
   border: none;
-  background: var(--ed-alt-soft);
+  background: rgba(9, 15, 26, 0.6);
   color: var(--ed-ink-3);
   font-size: 12px;
   font-weight: 600;
@@ -2582,39 +3867,26 @@ onBeforeUnmount(() => {
 }
 
 .dossier-switch button.active {
-  background: var(--ed-prussian);
-  color: var(--ed-on-accent);
+  background: #0d9488;
+  color: #f0fdfa;
 }
 
-.dossier-status-bar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
-  border-radius: 6px;
-  font-size: 12.5px;
-  font-weight: 700;
-}
-
-.dossier-status-bar.is-pass {
-  background: var(--ed-prussian-wash);
-  color: var(--ed-prussian-text);
-}
-
-.dossier-status-bar.is-reject {
-  background: var(--ed-vermilion-wash);
-  color: var(--ed-vermilion-dark);
+.dossier-switch button.active.is-reject {
+  background: #e11d48;
+  color: #fff1f2;
 }
 
 .dossier-subject {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
 }
 
 .dossier-subject strong {
-  font-size: 14.5px;
-  color: var(--ed-ink);
+  font-size: 15px;
+  color: #f1f5f9;
 }
 
 .dossier-subject span {
@@ -2624,31 +3896,46 @@ onBeforeUnmount(() => {
 }
 
 .dossier-steps {
+  position: relative;
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 0 0 0 18px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
+}
+
+.dossier-steps::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 7px;
+  bottom: 7px;
+  width: 1px;
+  background: rgba(148, 163, 184, 0.22);
 }
 
 .dossier-steps li {
+  position: relative;
   display: flex;
   align-items: flex-start;
   gap: 10px;
 }
 
 .step-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 99px;
-  margin-top: 6px;
-  flex-shrink: 0;
-  background: var(--ed-celadon);
+  position: absolute;
+  left: -18px;
+  top: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2dd4bf;
+  box-shadow: 0 0 8px rgba(45, 212, 191, 0.6);
 }
 
 .step-dot.guard {
-  background: var(--ed-vermilion);
+  background: #f43f5e;
+  box-shadow: 0 0 8px rgba(244, 63, 94, 0.65);
 }
 
 .step-copy {
@@ -2658,81 +3945,273 @@ onBeforeUnmount(() => {
   font-size: 12.5px;
 }
 
-.step-copy strong {
-  color: var(--ed-ink);
-}
-
-.step-copy span {
-  color: var(--ed-ink-3);
-}
+.step-copy strong { color: #e2e8f0; }
+.step-copy span { color: #8da5bf; }
 
 .dossier-conclusion {
   margin: 0;
   padding-top: 12px;
-  border-top: 1px dashed var(--ed-line-strong);
+  border-top: 1px dashed rgba(148, 163, 184, 0.22);
   font-size: 13px;
   line-height: 1.65;
   color: var(--ed-ink-2);
 }
 
-/* ---------- 03 学科卡片 ---------- */
+/* ---------- 03 学科底座（2 重点大卡 + 细线索引矩阵） ---------- */
 .stage-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 20px;
+  gap: 6px 20px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
 }
 
 .stage-tabs button {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
-  border-radius: 6px;
-  border: 1px solid var(--ed-line-strong);
-  background: var(--ed-paper);
-  color: var(--ed-ink-2);
-  font-size: 13px;
+  gap: 7px;
+  padding: 10px 2px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: transparent;
+  color: var(--ed-ink-3);
+  font-size: 13.5px;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.stage-tabs button:hover {
+  color: #e2e8f0;
 }
 
 .stage-tabs button.active {
-  background: var(--ed-prussian);
-  border-color: var(--ed-prussian);
-  color: var(--ed-on-accent);
+  color: #7dd3fc;
+  border-bottom-color: #38bdf8;
 }
 
 .stage-tabs button small {
-  opacity: 0.8;
+  font-size: 11.5px;
+  opacity: 0.72;
+}
+
+.subject-featured-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+/* 多学科真实批改样卷浏览器 */
+.specimen-showcase {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1.35fr) minmax(0, 0.95fr);
+  gap: 20px;
+  align-items: stretch;
+  margin-bottom: 30px;
+  padding: 18px 20px;
+  background:
+    radial-gradient(70% 80% at 50% 0%, rgba(56, 189, 248, 0.07) 0%, transparent 70%),
+    rgba(13, 21, 35, 0.85);
+  border-top: 1px solid rgba(56, 189, 248, 0.28);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+}
+
+.specimen-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.specimen-picker__label {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ed-ink-4);
+  margin-bottom: 4px;
+}
+
+.specimen-tab {
+  padding: 7px 10px;
+  border: none;
+  border-left: 2px solid transparent;
+  background: transparent;
+  text-align: left;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #93acc6;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.specimen-tab:hover {
+  color: #e2e8f0;
+  background: rgba(56, 189, 248, 0.05);
+}
+
+.specimen-tab.active {
+  border-left-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.11);
+  color: #e0f2fe;
+  font-weight: 600;
+}
+
+.specimen-viewport {
+  position: relative;
+  height: 178px;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: #f8fafc;
+}
+
+.specimen-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: opacity 0.22s ease;
+}
+
+.specimen-scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -16%;
+  height: 28px;
+  background: linear-gradient(to bottom, transparent, rgba(56, 189, 248, 0.72), transparent);
+  animation: specimenSweep 0.68s ease-in-out forwards;
+  pointer-events: none;
+}
+
+@keyframes specimenSweep {
+  0% { top: -16%; opacity: 0; }
+  25% { opacity: 0.9; }
+  100% { top: 108%; opacity: 0; }
+}
+
+.specimen-meta {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.specimen-badge {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: rgba(45, 212, 191, 0.14);
+  color: #5eead4;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.specimen-meta strong {
+  font-family: var(--home-display);
+  font-size: 19px;
+  color: #f1f5f9;
+}
+
+.specimen-sub {
+  margin: 0;
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+.specimen-detail {
+  font-size: 12px;
+  color: #87a0ba;
+}
+
+.specimen-link {
+  margin-top: 4px;
+}
+
+.subject-featured-card {
+  position: relative;
+  overflow: hidden;
+  padding: 22px 24px;
+  background:
+    radial-gradient(80% 70% at 0% 0%, rgba(56, 189, 248, 0.09) 0%, transparent 65%),
+    rgba(16, 26, 42, 0.85);
+  border: none;
+  border-top: 1px solid rgba(56, 189, 248, 0.36);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  cursor: pointer;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.18s ease-out, background-color 0.18s ease;
+}
+
+.subject-featured-card:hover {
+  background:
+    radial-gradient(80% 70% at 0% 0%, rgba(56, 189, 248, 0.15) 0%, transparent 65%),
+    rgba(20, 32, 52, 0.92);
+}
+
+.sub-featured-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #9bb3cb;
+}
+
+.sub-density-bar {
+  height: 3px;
+  background: rgba(148, 163, 184, 0.16);
+  overflow: hidden;
+}
+
+.sub-density-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8, #2dd4bf);
+}
+
+.sub-enter {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #7dd3fc;
 }
 
 .subject-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  gap: 0 22px;
 }
 
-.subject-card {
-  padding: 16px;
-  border-radius: 8px;
-  background: var(--ed-paper);
-  border: 1px solid var(--ed-line);
+.subject-index-item {
+  padding: 16px 0;
+  border: none;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  background: transparent;
   text-align: left;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-}
-
-.subject-card.is-clickable {
+  gap: 7px;
   cursor: pointer;
-  transition: transform 0.16s ease, border-color 0.16s ease;
+  transition: border-color 0.16s ease;
 }
 
-.subject-card.is-clickable:hover {
-  transform: translateY(-2px);
-  border-color: var(--ed-prussian);
+.subject-index-item:hover {
+  border-top-color: #38bdf8;
+}
+
+.subject-index-item:hover .sub-arrow {
+  transform: translateX(3px);
+  color: #7dd3fc;
 }
 
 .sub-head {
@@ -2743,13 +4222,13 @@ onBeforeUnmount(() => {
 }
 
 .sub-head strong {
-  font-size: 14px;
-  color: var(--ed-ink);
+  font-size: 14.5px;
+  color: #f1f5f9;
 }
 
 .sub-badge {
   padding: 2px 8px;
-  border-radius: 4px;
+  border-radius: 3px;
   background: var(--ed-vermilion-wash);
   color: var(--ed-vermilion-dark);
   font-size: 10.5px;
@@ -2760,8 +4239,8 @@ onBeforeUnmount(() => {
 .sub-desc {
   margin: 0;
   font-size: 12px;
-  line-height: 1.5;
-  color: var(--ed-ink-3);
+  line-height: 1.55;
+  color: #88a1bb;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -2782,105 +4261,129 @@ onBeforeUnmount(() => {
   gap: 10px;
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--ed-ink-4);
+  color: #718aa4;
 }
 
 .sub-arrow {
-  color: var(--ed-prussian-text);
+  color: rgba(148, 163, 184, 0.55);
   flex-shrink: 0;
-  opacity: 0.85;
+  transition: transform 0.16s ease, color 0.16s ease;
 }
 
-/* ---------- 04 研学节奏与高频场景 ---------- */
+/* ---------- 04 研学节奏（滚动发光纵轨 + 切角场景板） ---------- */
 .rhythm-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  gap: 28px;
+  gap: 40px;
   align-items: start;
 }
 
 .rhythm-rail {
+  position: relative;
   list-style: none;
   margin: 0;
-  padding: 0 0 0 18px;
-  border-left: 2px solid var(--ed-line-strong);
+  padding: 0 0 0 36px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 28px;
+}
+
+.rhythm-progress-track {
+  position: absolute;
+  left: 11px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: rgba(148, 163, 184, 0.16);
+}
+
+.rhythm-progress-line {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: top center;
+  transform: scaleY(1);
+  background: linear-gradient(180deg, #38bdf8 0%, #2dd4bf 100%);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.55);
 }
 
 .rhythm-item {
   position: relative;
-  padding-left: 16px;
 }
 
 .rhythm-no {
   position: absolute;
-  left: -31px;
+  left: -36px;
   top: 2px;
   width: 24px;
   height: 24px;
-  border-radius: 6px;
-  background: var(--ed-paper);
-  border: 1px solid var(--ed-prussian-border);
-  color: var(--ed-prussian-text);
+  border-radius: 50%;
+  background: #0d1626;
+  border: 1.5px solid #38bdf8;
+  color: #bae6fd;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.28);
 }
 
 .rhythm-copy h3 {
-  margin: 0 0 4px;
-  font-size: 15px;
+  margin: 0 0 5px;
+  font-size: 16px;
   font-weight: 700;
-  color: var(--ed-ink);
+  color: #f1f5f9;
 }
 
 .rhythm-copy p {
   margin: 0;
-  font-size: 13px;
-  line-height: 1.65;
-  color: var(--ed-ink-3);
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: #93acc6;
 }
 
 .scenario-stack {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .scenario-card {
-  padding: 18px 20px;
-  border-radius: 8px;
-  background: var(--ed-paper);
-  border: 1px solid var(--ed-line);
+  padding: 20px 22px;
+  background: rgba(16, 26, 42, 0.72);
+  border: none;
+  border-left: 2px solid #38bdf8;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
 }
+
+.scenario-card.is-jade { border-left-color: #2dd4bf; }
+.scenario-card.is-crimson { border-left-color: #f43f5e; }
 
 .scenario-tag {
   display: inline-block;
-  padding: 2px 8px;
-  border-radius: 4px;
-  background: var(--ed-vermilion-wash);
-  color: var(--ed-vermilion-dark);
   font-size: 11px;
   font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #7dd3fc;
   margin-bottom: 6px;
 }
 
+.scenario-card.is-jade .scenario-tag { color: #5eead4; }
+.scenario-card.is-crimson .scenario-tag { color: #fb7185; }
+
 .scenario-card h3 {
   margin: 0 0 6px;
-  font-size: 15.5px;
-  color: var(--ed-ink);
+  font-size: 16px;
+  color: #f1f5f9;
 }
 
 .scenario-card p {
   margin: 0;
   font-size: 13px;
-  line-height: 1.6;
-  color: var(--ed-ink-3);
+  line-height: 1.65;
+  color: #93acc6;
 }
 
 .device-strip {
@@ -2888,53 +4391,43 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 14px;
   padding: 14px 18px;
-  border-radius: 8px;
-  background: var(--ed-prussian-wash);
-  border: 1px solid var(--ed-prussian-border);
+  border-top: 1px solid rgba(56, 189, 248, 0.25);
+  background: rgba(56, 189, 248, 0.06);
 }
 
 .device-icons {
   display: inline-flex;
   gap: 10px;
-  color: var(--ed-prussian-text);
+  color: #7dd3fc;
   flex-shrink: 0;
 }
 
 .device-strip p {
   margin: 0;
   font-size: 12.5px;
-  color: var(--ed-ink-2);
+  color: #cbd5e1;
 }
 
-/* ---------- 05 常见问题（非对称 2 列布局） ---------- */
+/* ---------- 05 FAQ（极简细线手风琴） ---------- */
 .faq-layout {
   display: grid;
   grid-template-columns: minmax(0, 0.36fr) minmax(0, 0.64fr);
-  gap: 28px;
+  gap: 40px;
   align-items: start;
 }
 
-.faq-aside h2 {
-  margin: 0 0 8px;
-  font-family: var(--font-sans);
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  color: var(--ed-ink);
-}
-
 .faq-aside > p {
-  margin: 0 0 18px;
+  margin: 0 0 20px;
   font-size: 14px;
-  line-height: 1.65;
-  color: var(--ed-ink-3);
+  line-height: 1.7;
+  color: #93acc6;
 }
 
 .faq-quick-box {
-  padding: 18px;
-  border-radius: 8px;
-  background: var(--ed-alt);
-  border: 1px solid var(--ed-line-strong);
+  padding: 20px;
+  background: rgba(16, 26, 42, 0.72);
+  border-top: 1px solid rgba(56, 189, 248, 0.34);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -2946,31 +4439,31 @@ onBeforeUnmount(() => {
   gap: 6px;
   font-size: 13.5px;
   font-weight: 700;
-  color: var(--ed-prussian-text);
+  color: #7dd3fc;
 }
 
 .faq-quick-box p {
   margin: 0;
   font-size: 12.5px;
-  line-height: 1.6;
-  color: var(--ed-ink-3);
+  line-height: 1.65;
+  color: #93acc6;
 }
 
 .faq-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
 }
 
 .faq-item {
-  border-radius: 10px;
-  background: var(--ed-paper);
-  border: 1px solid var(--ed-line);
-  transition: border-color 160ms ease;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  border-left: 2px solid transparent;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
 }
 
 .faq-item.open {
-  border-color: var(--ed-prussian);
+  border-left-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.04);
 }
 
 .faq-question {
@@ -2979,86 +4472,107 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 16px 20px;
+  padding: 18px 18px 18px 16px;
   border: none;
   background: transparent;
   text-align: left;
   font-size: 15px;
   font-weight: 600;
-  color: var(--ed-ink);
+  color: #f1f5f9;
   cursor: pointer;
 }
 
 .faq-chevron {
   flex-shrink: 0;
   color: var(--ed-ink-3);
-  transition: transform 180ms ease;
+  transition: transform 0.2s ease, color 0.2s ease;
 }
 
 .faq-item.open .faq-chevron {
   transform: rotate(180deg);
-  color: var(--ed-prussian-text);
+  color: #38bdf8;
 }
 
 .faq-answer {
-  padding: 0 20px 16px;
+  padding: 0 20px 18px 16px;
 }
 
 .faq-answer p {
   margin: 0;
   font-size: 13.5px;
-  line-height: 1.7;
-  color: var(--ed-ink-2);
+  line-height: 1.75;
+  color: #a8bdd4;
 }
 
-/* ---------- 收尾邀约带与 3 列页脚 ---------- */
+/* ---------- 收尾聚光地平线舞台 ---------- */
 .closing-band {
-  padding: 40px 24px 56px;
-  border-top: 1px solid var(--ed-line);
-  background: var(--ed-alt);
+  position: relative;
+  overflow: hidden;
+  padding: 92px 24px 96px;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
 }
 
-.closing-card {
-  padding: 28px 32px;
-  border-radius: 10px;
-  background: var(--ed-paper);
-  border: 1px solid var(--ed-prussian-border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  flex-wrap: wrap;
+.closing-spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(62% 75% at 50% 100%, rgba(56, 189, 248, 0.2) 0%, rgba(45, 212, 191, 0.08) 42%, transparent 74%);
+  -webkit-mask-image: linear-gradient(to top, #000 0%, #000 60%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 0%, #000 60%, transparent 100%);
 }
 
-.closing-card h2 {
-  margin: 0 0 6px;
-  font-family: var(--font-sans);
-  font-size: 22px;
+.closing-stage {
+  position: relative;
+  z-index: 1;
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.closing-eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: #7dd3fc;
+  margin-bottom: 14px;
+}
+
+.closing-stage h2 {
+  margin: 0 0 16px;
+  font-family: var(--home-display);
+  font-size: clamp(28px, 3.3vw, 42px);
   font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--ed-ink);
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: #f8fbff;
 }
 
-.closing-card p {
-  margin: 0;
-  font-size: 13.5px;
-  color: var(--ed-ink-3);
+.closing-stage p {
+  margin: 0 auto 28px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #a8bdd4;
+  max-width: 560px;
 }
 
 .closing-actions {
   display: flex;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 12px;
 }
 
+/* ---------- 页脚 ---------- */
 .site-footer {
-  border-top: 1px solid var(--ed-line);
-  background: var(--ed-bg);
-  padding: 28px 24px;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+  background: #09101b;
+  padding: 34px 24px;
 }
 
 .footer-shell {
-  max-width: 1260px;
+  max-width: 1280px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
@@ -3074,7 +4588,7 @@ onBeforeUnmount(() => {
 }
 
 .footer-col strong {
-  color: var(--ed-ink);
+  color: #e2e8f0;
   font-size: 13px;
 }
 
@@ -3082,7 +4596,7 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--ed-ink);
+  color: #f1f5f9;
   font-weight: 700;
   font-size: 14px;
 }
@@ -3110,7 +4624,7 @@ onBeforeUnmount(() => {
 }
 
 .footer-links button:hover {
-  color: var(--ed-prussian-text);
+  color: #7dd3fc;
 }
 
 .footer-tags {
@@ -3121,13 +4635,13 @@ onBeforeUnmount(() => {
 
 .footer-tags span {
   padding: 3px 8px;
-  border-radius: 4px;
-  background: var(--ed-alt);
-  border: 1px solid var(--ed-line);
+  border-radius: 3px;
+  background: rgba(148, 163, 184, 0.08);
   font-size: 11.5px;
-  color: var(--ed-ink-3);
+  color: #93acc6;
 }
 
+/* ---------- 响应式 ---------- */
 @media (max-width: 1080px) {
   .hero-grid,
   .folio-stage,
@@ -3136,6 +4650,7 @@ onBeforeUnmount(() => {
   .faq-layout {
     grid-template-columns: minmax(0, 1fr);
   }
+  .subject-featured-grid,
   .subject-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -3157,8 +4672,8 @@ onBeforeUnmount(() => {
     flex-direction: column;
     gap: 8px;
     padding: 12px 20px 16px;
-    border-top: 1px solid var(--ed-line);
-    background: var(--ed-paper);
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    background: #0d1522;
   }
   .mobile-drawer > button {
     text-align: left;
@@ -3167,7 +4682,7 @@ onBeforeUnmount(() => {
     background: transparent;
     font-size: 14px;
     font-weight: 600;
-    color: var(--ed-ink);
+    color: #f1f5f9;
   }
   .mobile-drawer-actions {
     display: flex;
@@ -3179,42 +4694,99 @@ onBeforeUnmount(() => {
   }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 640px) {
   .hero-section {
-    padding: 24px 16px 40px;
+    padding: 28px 16px 44px;
   }
   .editorial-section {
-    padding: 40px 16px;
+    padding: 52px 16px;
+  }
+  .hero-title {
+    font-size: 32px;
   }
   .hero-metrics {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
+    gap: 0;
     padding-top: 16px;
   }
+  .metric-item {
+    padding-right: 10px;
+  }
+  .metric-item + .metric-item {
+    padding-left: 10px;
+  }
   .metric-item strong {
-    font-size: 13.5px;
+    font-size: 17px;
   }
   .metric-item span {
-    font-size: 11px;
+    font-size: 10.5px;
   }
   .hotspot-tab .tab-sub {
     display: none;
   }
+  .folio-panel {
+    padding: 20px 16px;
+  }
   .cand-grid,
   .prereq-chain-interactive,
+  .principle-grid,
+  .subject-featured-grid,
   .subject-grid,
   .footer-shell {
     grid-template-columns: minmax(0, 1fr);
   }
-  .closing-card {
-    padding: 20px;
+  .specimen-showcase {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .specimen-picker {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .specimen-picker__label {
+    width: 100%;
+  }
+  .specimen-tab {
+    border-left: none;
+    border-bottom: 2px solid transparent;
+    padding: 5px 8px;
+  }
+  .specimen-tab.active {
+    border-bottom-color: #38bdf8;
+  }
+  .specimen-viewport {
+    height: 150px;
+  }
+  .socratic-stepper {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .closing-band {
+    padding: 64px 16px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .eyebrow-dot,
+  .hero-accent-ink,
+  .proof-reticle,
+  .topo-flow-path,
+  .topo-node-dot.is-crimson,
+  .marquee-track,
+  .folio-auto-bar,
+  .specimen-scan-line {
+    animation: none;
+  }
+  .folio-auto-bar {
+    transform: scaleX(1);
+  }
+  .subject-featured-card {
+    transform: none;
+  }
   .folio-tab,
-  .subject-card,
-  .btn-prussian-lg {
+  .btn-prussian-lg,
+  .btn-sheen,
+  .btn-arrow {
     transition: none;
   }
 }

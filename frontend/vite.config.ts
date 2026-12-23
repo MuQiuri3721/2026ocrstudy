@@ -50,8 +50,8 @@ export default defineConfig({
         name: '知阅启思',
         short_name: '知阅启思',
         description: '多模态课程文档智能研学助手',
-        theme_color: '#F8F5EE',
-        background_color: '#F8F5EE',
+        theme_color: '#141E2B',
+        background_color: '#141E2B',
         display: 'standalone',
         start_url: '/',
         icons: [

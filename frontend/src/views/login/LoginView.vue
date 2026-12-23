@@ -537,10 +537,10 @@ onBeforeUnmount(() => {
 .folio-seal {
   width: 32px;
   height: 32px;
-  border-radius: 6px;
-  background: var(--ed-vermilion);
-  color: var(--ed-paper);
-  font-family: var(--font-display-serif);
+  border-radius: 7px;
+  background: var(--ed-prussian);
+  color: var(--ed-on-accent);
+  font-family: var(--font-sans);
   font-weight: 700;
   font-size: 16px;
   display: inline-flex;
@@ -555,7 +555,7 @@ onBeforeUnmount(() => {
 }
 
 .folio-brand-text strong {
-  font-family: var(--font-display-serif);
+  font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 700;
   color: var(--ed-ink);
@@ -581,17 +581,18 @@ onBeforeUnmount(() => {
 }
 
 .folio-back:hover {
-  color: var(--ed-prussian);
+  color: var(--ed-prussian-text);
   border-color: var(--ed-prussian-border);
   background: var(--ed-paper);
 }
 
 .folio-title {
   margin: 0 0 12px;
-  font-family: var(--font-display-serif);
+  font-family: var(--font-sans);
   font-size: 26px;
   font-weight: 700;
-  line-height: 1.36;
+  letter-spacing: -0.015em;
+  line-height: 1.32;
   text-wrap: balance;
   color: var(--ed-ink);
 }
@@ -671,7 +672,7 @@ onBeforeUnmount(() => {
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 600;
-  color: var(--ed-vermilion);
+  color: var(--ed-vermilion-dark);
   padding-top: 2px;
 }
 
@@ -717,7 +718,7 @@ onBeforeUnmount(() => {
 
 .card-head h2 {
   margin: 0;
-  font-family: var(--font-display-serif);
+  font-family: var(--font-sans);
   font-size: 21px;
   font-weight: 700;
   text-wrap: balance;
@@ -750,7 +751,7 @@ onBeforeUnmount(() => {
 }
 
 .auth-tabs button.active {
-  color: var(--ed-prussian);
+  color: var(--ed-prussian-text);
 }
 
 .auth-tabs button.active::after {
@@ -820,7 +821,7 @@ onBeforeUnmount(() => {
   border-radius: 6px;
   border: 1px solid var(--ed-line-strong);
   background: var(--ed-input-bg);
-  color: var(--ed-prussian);
+  color: var(--ed-prussian-text);
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
@@ -846,7 +847,7 @@ onBeforeUnmount(() => {
   border: none;
   border-radius: 6px;
   background: var(--ed-prussian);
-  color: var(--ed-paper);
+  color: var(--ed-on-accent);
   font-size: 14px;
   font-weight: 600;
   display: inline-flex;
@@ -917,7 +918,7 @@ onBeforeUnmount(() => {
   display: block;
   font-size: 13px;
   font-weight: 600;
-  color: var(--ed-prussian);
+  color: var(--ed-prussian-text);
 }
 
 .btn-demo-archival small {

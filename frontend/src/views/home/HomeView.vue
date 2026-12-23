@@ -1071,7 +1071,7 @@ onBeforeUnmount(() => {
           <div class="trust-right">
             <div class="dossier-card">
               <div class="dossier-head">
-                <span class="dossier-kicker">朱批核验单 · 切换查看两种处理路径</span>
+                <span class="dossier-kicker">归因核验单 · 切换查看两种处理路径</span>
                 <div class="dossier-switch" role="group" aria-label="核验样本切换">
                   <button
                     type="button"
@@ -1364,10 +1364,10 @@ onBeforeUnmount(() => {
 .nav-seal {
   width: 32px;
   height: 32px;
-  border-radius: 6px;
-  background: var(--ed-vermilion);
-  color: var(--ed-paper);
-  font-family: var(--font-display-serif);
+  border-radius: 7px;
+  background: var(--ed-prussian);
+  color: var(--ed-on-accent);
+  font-family: var(--font-sans);
   font-weight: 700;
   font-size: 16px;
   display: inline-flex;
@@ -1383,7 +1383,7 @@ onBeforeUnmount(() => {
 }
 
 .nav-brand-copy strong {
-  font-family: var(--font-display-serif);
+  font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 700;
   color: var(--ed-ink);
@@ -1413,7 +1413,7 @@ onBeforeUnmount(() => {
 }
 
 .nav-links button:hover {
-  color: var(--ed-prussian);
+  color: var(--ed-prussian-text);
 }
 
 .nav-actions {
@@ -1451,7 +1451,7 @@ onBeforeUnmount(() => {
   border-radius: 6px;
   border: 1px solid var(--ed-prussian-border);
   background: var(--ed-paper);
-  color: var(--ed-prussian);
+  color: var(--ed-prussian-text);
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
@@ -1494,10 +1494,11 @@ onBeforeUnmount(() => {
 
 .hero-title {
   margin: 0 0 16px;
-  font-family: var(--font-display-serif);
+  font-family: var(--font-sans);
   font-size: clamp(30px, 3.2vw, 42px);
   font-weight: 700;
   line-height: 1.24;
+  letter-spacing: -0.02em;
   text-wrap: balance;
   color: var(--ed-ink);
 }
@@ -1527,7 +1528,7 @@ onBeforeUnmount(() => {
   border: none;
   border-radius: 6px;
   background: var(--ed-prussian);
-  color: var(--ed-paper);
+  color: var(--ed-on-accent);
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
@@ -1572,7 +1573,7 @@ onBeforeUnmount(() => {
   border: none;
   border-radius: 6px;
   background: var(--ed-prussian);
-  color: var(--ed-paper);
+  color: var(--ed-on-accent);
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
@@ -1646,7 +1647,7 @@ onBeforeUnmount(() => {
 .hotspot-tab.active {
   background: var(--ed-paper);
   border-color: var(--ed-prussian);
-  color: var(--ed-prussian);
+  color: var(--ed-prussian-text);
   box-shadow: var(--ed-shadow-sm);
 }
 
@@ -1686,7 +1687,7 @@ onBeforeUnmount(() => {
 
 .mode-switch button.active {
   background: var(--ed-prussian);
-  color: var(--ed-paper);
+  color: var(--ed-on-accent);
 }
 
 .lightbox-body {
@@ -1727,7 +1728,7 @@ onBeforeUnmount(() => {
 
 .curtain-presets button.active {
   border-color: var(--ed-prussian);
-  color: var(--ed-prussian);
+  color: var(--ed-prussian-text);
   background: var(--ed-alt);
   font-weight: 600;
 }
@@ -1792,15 +1793,15 @@ onBeforeUnmount(() => {
   padding: 0 8px;
   border-radius: 3px;
   background: var(--ed-ink);
-  color: var(--ed-paper);
+  color: var(--ed-on-accent);
   font-size: 10px;
   font-weight: 600;
   line-height: 1.5;
 }
 
-.bbox-overlay.is-half .bbox-tag { background: var(--ed-vermilion); }
-.bbox-overlay.is-review .bbox-tag { background: var(--ed-amber); }
-.bbox-overlay.is-correct .bbox-tag { background: var(--ed-celadon); }
+.bbox-overlay.is-half .bbox-tag { background: var(--ed-vermilion); color: var(--ed-on-accent); }
+.bbox-overlay.is-review .bbox-tag { background: var(--ed-amber); color: var(--ed-bg); font-weight: 700; }
+.bbox-overlay.is-correct .bbox-tag { background: var(--ed-celadon); color: var(--ed-bg); font-weight: 700; }
 
 .curtain-handle {
   position: absolute;
@@ -1822,7 +1823,7 @@ onBeforeUnmount(() => {
   border-radius: 50%;
   background: var(--ed-paper);
   border: 1.5px solid var(--ed-prussian);
-  color: var(--ed-prussian);
+  color: var(--ed-prussian-text);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1835,7 +1836,7 @@ onBeforeUnmount(() => {
   padding: 2px 8px;
   border-radius: 4px;
   background: var(--ed-dark-badge);
-  color: var(--ed-paper);
+  color: var(--ed-on-accent);
   font-size: 10.5px;
   pointer-events: none;
 }
@@ -1923,7 +1924,7 @@ onBeforeUnmount(() => {
   display: inline-block;
   margin-right: 8px;
   font-weight: 700;
-  color: var(--ed-prussian);
+  color: var(--ed-prussian-text);
 }
 
 .diag-advice {
@@ -1995,7 +1996,7 @@ onBeforeUnmount(() => {
 }
 
 .prereq-name.weak {
-  color: var(--ed-vermilion);
+  color: var(--ed-vermilion-dark);
   font-weight: 600;
 }
 
@@ -2048,13 +2049,13 @@ onBeforeUnmount(() => {
   padding: 0;
   font-size: 12px;
   font-weight: 700;
-  color: var(--ed-prussian);
+  color: var(--ed-prussian-text);
   white-space: nowrap;
   cursor: pointer;
 }
 
 .open-task-link:hover {
-  color: var(--ed-vermilion);
+  color: var(--ed-vermilion-dark);
 }
 
 /* ---------- 通用编辑式分节 ---------- */
@@ -2077,7 +2078,7 @@ onBeforeUnmount(() => {
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 600;
-  color: var(--ed-vermilion);
+  color: var(--ed-vermilion-dark);
   margin-bottom: 8px;
 }
 
@@ -2087,9 +2088,10 @@ onBeforeUnmount(() => {
   margin: 0 0 8px;
   min-width: 0;
   overflow-wrap: break-word;
-  font-family: var(--font-display-serif);
+  font-family: var(--font-sans);
   font-size: 26px;
   font-weight: 700;
+  letter-spacing: -0.015em;
   text-wrap: balance;
   color: var(--ed-ink);
 }
@@ -2162,10 +2164,10 @@ onBeforeUnmount(() => {
 }
 
 .folio-roman {
-  font-family: var(--font-display-serif);
+  font-family: var(--font-mono);
   font-size: 14px;
   font-weight: 700;
-  color: var(--ed-vermilion);
+  color: var(--ed-vermilion-dark);
 }
 
 .folio-tab-copy {
@@ -2191,7 +2193,7 @@ onBeforeUnmount(() => {
 }
 
 .folio-tab.active .folio-tab-icon {
-  color: var(--ed-prussian);
+  color: var(--ed-prussian-text);
 }
 
 .folio-panel {
@@ -2220,8 +2222,9 @@ onBeforeUnmount(() => {
 
 .folio-view-head h3 {
   margin: 6px 0 0;
-  font-family: var(--font-display-serif);
+  font-family: var(--font-sans);
   font-size: 19px;
+  font-weight: 700;
   color: var(--ed-ink);
 }
 
@@ -2232,12 +2235,12 @@ onBeforeUnmount(() => {
   font-size: 11px;
   font-weight: 700;
   background: var(--ed-prussian-wash);
-  color: var(--ed-prussian);
+  color: var(--ed-prussian-text);
 }
 
 .folio-badge.is-warn {
   background: var(--ed-vermilion-wash);
-  color: var(--ed-vermilion);
+  color: var(--ed-vermilion-dark);
 }
 
 .folio-lead {
@@ -2394,7 +2397,7 @@ onBeforeUnmount(() => {
 .tier-switch button.active {
   background: var(--ed-prussian);
   border-color: var(--ed-prussian);
-  color: var(--ed-paper);
+  color: var(--ed-on-accent);
 }
 
 .socratic-bubble {
@@ -2407,7 +2410,7 @@ onBeforeUnmount(() => {
 .socratic-role {
   font-size: 11.5px;
   font-weight: 700;
-  color: var(--ed-prussian);
+  color: var(--ed-prussian-text);
   margin-bottom: 6px;
 }
 
@@ -2440,7 +2443,7 @@ onBeforeUnmount(() => {
   padding: 2px 6px;
   border-radius: 4px;
   background: var(--ed-prussian-wash);
-  color: var(--ed-prussian);
+  color: var(--ed-prussian-text);
   font-size: 11px;
   font-weight: 700;
 }
@@ -2512,7 +2515,7 @@ onBeforeUnmount(() => {
   height: 24px;
   border-radius: 5px;
   background: var(--ed-vermilion-wash);
-  color: var(--ed-vermilion);
+  color: var(--ed-vermilion-dark);
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 700;
@@ -2580,7 +2583,7 @@ onBeforeUnmount(() => {
 
 .dossier-switch button.active {
   background: var(--ed-prussian);
-  color: var(--ed-paper);
+  color: var(--ed-on-accent);
 }
 
 .dossier-status-bar {
@@ -2595,12 +2598,12 @@ onBeforeUnmount(() => {
 
 .dossier-status-bar.is-pass {
   background: var(--ed-prussian-wash);
-  color: var(--ed-prussian);
+  color: var(--ed-prussian-text);
 }
 
 .dossier-status-bar.is-reject {
   background: var(--ed-vermilion-wash);
-  color: var(--ed-vermilion);
+  color: var(--ed-vermilion-dark);
 }
 
 .dossier-subject {
@@ -2698,7 +2701,7 @@ onBeforeUnmount(() => {
 .stage-tabs button.active {
   background: var(--ed-prussian);
   border-color: var(--ed-prussian);
-  color: var(--ed-paper);
+  color: var(--ed-on-accent);
 }
 
 .stage-tabs button small {
@@ -2748,7 +2751,7 @@ onBeforeUnmount(() => {
   padding: 2px 8px;
   border-radius: 4px;
   background: var(--ed-vermilion-wash);
-  color: var(--ed-vermilion);
+  color: var(--ed-vermilion-dark);
   font-size: 10.5px;
   font-weight: 600;
   flex-shrink: 0;
@@ -2783,9 +2786,9 @@ onBeforeUnmount(() => {
 }
 
 .sub-arrow {
-  color: var(--ed-prussian);
+  color: var(--ed-prussian-text);
   flex-shrink: 0;
-  opacity: 0.7;
+  opacity: 0.85;
 }
 
 /* ---------- 04 研学节奏与高频场景 ---------- */
@@ -2820,7 +2823,7 @@ onBeforeUnmount(() => {
   border-radius: 6px;
   background: var(--ed-paper);
   border: 1px solid var(--ed-prussian-border);
-  color: var(--ed-prussian);
+  color: var(--ed-prussian-text);
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
@@ -2861,7 +2864,7 @@ onBeforeUnmount(() => {
   padding: 2px 8px;
   border-radius: 4px;
   background: var(--ed-vermilion-wash);
-  color: var(--ed-vermilion);
+  color: var(--ed-vermilion-dark);
   font-size: 11px;
   font-weight: 700;
   margin-bottom: 6px;
@@ -2893,7 +2896,7 @@ onBeforeUnmount(() => {
 .device-icons {
   display: inline-flex;
   gap: 10px;
-  color: var(--ed-prussian);
+  color: var(--ed-prussian-text);
   flex-shrink: 0;
 }
 
@@ -2913,9 +2916,10 @@ onBeforeUnmount(() => {
 
 .faq-aside h2 {
   margin: 0 0 8px;
-  font-family: var(--font-display-serif);
+  font-family: var(--font-sans);
   font-size: 26px;
   font-weight: 700;
+  letter-spacing: -0.015em;
   color: var(--ed-ink);
 }
 
@@ -2942,7 +2946,7 @@ onBeforeUnmount(() => {
   gap: 6px;
   font-size: 13.5px;
   font-weight: 700;
-  color: var(--ed-prussian);
+  color: var(--ed-prussian-text);
 }
 
 .faq-quick-box p {
@@ -2993,7 +2997,7 @@ onBeforeUnmount(() => {
 
 .faq-item.open .faq-chevron {
   transform: rotate(180deg);
-  color: var(--ed-prussian);
+  color: var(--ed-prussian-text);
 }
 
 .faq-answer {
@@ -3028,8 +3032,10 @@ onBeforeUnmount(() => {
 
 .closing-card h2 {
   margin: 0 0 6px;
-  font-family: var(--font-display-serif);
+  font-family: var(--font-sans);
   font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   color: var(--ed-ink);
 }
 
@@ -3104,7 +3110,7 @@ onBeforeUnmount(() => {
 }
 
 .footer-links button:hover {
-  color: var(--ed-prussian);
+  color: var(--ed-prussian-text);
 }
 
 .footer-tags {

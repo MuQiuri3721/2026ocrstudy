@@ -117,48 +117,51 @@
 }
 
 /* ==========================================================================
-   研学书案 · 光学纸墨（Archival Paper & Vermilion Studio）入口页专用语义令牌
-   仅挂载于 HomeView / LoginView，不影响已登录后深海蓝工作台
+   入口页（HomeView / LoginView）与深海蓝灰工作台统一视觉令牌
+   同源取色自 :root（#141E2B 底色 / #1C2939 面板 / #293D54 细线 / #2F94EA 品牌蓝）
+   零霓虹外发光与 AI 渐变光斑，靠明度层级与 1px 细线建立精密克制质感
    ========================================================================== */
 .archival-surface {
-  --ed-bg: #F6F2E9;
-  --ed-bg-blur: rgba(246, 242, 233, 0.9);
-  --ed-paper: #FFFDF9;
-  --ed-paper-soft: rgba(255, 253, 249, 0.72);
-  --ed-paper-glass: rgba(255, 253, 249, 0.94);
-  --ed-alt: #EFE9DC;
-  --ed-alt-soft: #F4EFE4;
-  --ed-alt-hover: #EAE2D1;
-  --ed-input-bg: #FAF8F3;
+  --ed-bg: #141E2B;
+  --ed-bg-blur: rgba(20, 30, 43, 0.88);
+  --ed-paper: #1C2939;
+  --ed-paper-soft: rgba(28, 41, 57, 0.86);
+  --ed-paper-glass: rgba(24, 35, 50, 0.94);
+  --ed-alt: #182332;
+  --ed-alt-soft: #131D2A;
+  --ed-alt-hover: #233346;
+  --ed-input-bg: #131D2A;
   --ed-white: #FFFFFF;
+  --ed-on-accent: #F4F9FF;
 
-  --ed-ink: #141923;
-  --ed-ink-2: #334155;
-  --ed-ink-3: #475569;
-  --ed-ink-4: #64748B;
-  --ed-ink-placeholder: #94A3B8;
+  --ed-ink: #EDF5FE;
+  --ed-ink-2: #C5D7E8;
+  --ed-ink-3: #93ACC6;
+  --ed-ink-4: #7390AC;
+  --ed-ink-placeholder: #5E7A96;
 
-  --ed-prussian: #1A365D;
-  --ed-prussian-hover: #122744;
-  --ed-prussian-wash: rgba(26, 54, 93, 0.05);
-  --ed-prussian-border: rgba(26, 54, 93, 0.36);
+  --ed-prussian: #2F94EA;
+  --ed-prussian-hover: #47A9FA;
+  --ed-prussian-text: #60B5FA;
+  --ed-prussian-wash: rgba(47, 148, 234, 0.14);
+  --ed-prussian-border: rgba(56, 189, 248, 0.36);
 
-  --ed-vermilion: #C83E2B;
-  --ed-vermilion-dark: #B42318;
-  --ed-vermilion-wash: rgba(200, 62, 43, 0.09);
-  --ed-vermilion-border: rgba(200, 62, 43, 0.28);
+  --ed-vermilion: #F43F5E;
+  --ed-vermilion-dark: #FB7185;
+  --ed-vermilion-wash: rgba(244, 63, 94, 0.14);
+  --ed-vermilion-border: rgba(244, 63, 94, 0.38);
 
-  --ed-celadon: #1E7E6C;
-  --ed-celadon-wash: rgba(30, 126, 108, 0.08);
-  --ed-celadon-border: rgba(30, 126, 108, 0.32);
+  --ed-celadon: #2DD4BF;
+  --ed-celadon-wash: rgba(45, 212, 191, 0.14);
+  --ed-celadon-border: rgba(45, 212, 191, 0.36);
 
-  --ed-amber: #B45309;
-  --ed-amber-wash: rgba(217, 119, 6, 0.12);
-  --ed-amber-border: rgba(217, 119, 6, 0.32);
+  --ed-amber: #F5B731;
+  --ed-amber-wash: rgba(245, 183, 49, 0.14);
+  --ed-amber-border: rgba(245, 183, 49, 0.36);
 
-  --ed-line: rgba(20, 25, 35, 0.10);
-  --ed-line-strong: rgba(20, 25, 35, 0.18);
-  --ed-dark-badge: rgba(20, 25, 35, 0.78);
-  --ed-shadow-card: 0 18px 44px rgba(20, 25, 35, 0.08);
-  --ed-shadow-sm: 0 4px 12px rgba(20, 25, 35, 0.07);
+  --ed-line: #293D54;
+  --ed-line-strong: #395575;
+  --ed-dark-badge: rgba(14, 23, 34, 0.84);
+  --ed-shadow-card: 0 12px 32px rgba(4, 10, 18, 0.36);
+  --ed-shadow-sm: 0 4px 12px rgba(4, 10, 18, 0.28);
 }

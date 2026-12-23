@@ -47,7 +47,7 @@ const totalCardCount = computed(() =>
 const statsVisible = ref(false)
 const countSubjects = useCountUp(() => (statsVisible.value ? totalSubjectCount.value : 0), 700)
 const countKps = useCountUp(() => (statsVisible.value ? totalKpCount.value : 0), 820)
-const countTests = useCountUp(() => (statsVisible.value ? 484 : 0), 760)
+const countCards = useCountUp(() => (statsVisible.value ? totalCardCount.value : 0), 820)
 
 /* ---------- 首屏真实高数实拍卷交互灯箱 ---------- */
 type PaperMode = 'fast' | 'precise'
@@ -253,7 +253,7 @@ const pipelineSteps = [
     no: '02',
     title: '分片检索与引用双校验',
     summary: '按学科懒加载 FAISS + BM25 混合索引；ID 闭合校验与余弦下界门控强约束每条结论，低支撑自动拒答。',
-    metrics: ['60 题基准 97.73%', '引用越界 0.00%', '低支撑拒答保护'],
+    metrics: ['FAISS + BM25 混合检索', '引用越界 0.00%', '低支撑拒答保护'],
     icon: ShieldCheck
   },
   {
@@ -298,6 +298,40 @@ const comparisonRows = [
     zhiyue: '贝叶斯掌握度 + FSRS 间隔复习 + Obsidian 双链 / 纸质印刷卷'
   }
 ]
+
+interface FaqItem {
+  q: string
+  a: string
+}
+
+const faqItems: FaqItem[] = [
+  {
+    q: '支持哪些学科和拍照形式？',
+    a: '内置 34 个学科分片（覆盖高数、线代、概率论、离散数学、数据库、软件工程、408、C 语言、大物、数电、模电等 11 门大学核心课及初高中基础先修课），支持手机随拍、双栏长卷扫描与 PDF 上传。'
+  },
+  {
+    q: '手写涂改或公式识别不准怎么办？',
+    a: '系统会自动标出低置信字符并生成双候选 LaTeX 供一键核对，确认后免重复识别直接重算归因，不让识别误差传递到下游。'
+  },
+  {
+    q: '如何防止 AI 错因分析胡编或脱离课本？',
+    a: '每条诊断结论均经知识卡片检索、编号闭合与语义支撑双重校验，点击引用角标即可展开对应知识点原文核对，支撑不足时主动拒答。'
+  },
+  {
+    q: '错题和笔记可以导出或同步到外部工具吗？',
+    a: '支持自动加入 FSRS 每日间隔复习队列，也可一键生成可打印的错题变式 PDF、导出 .apkg 复习包，或增量同步到个人 Obsidian 双链知识库。'
+  },
+  {
+    q: '需要先注册账号才能体验吗？',
+    a: '不需要。点击首页「一键离线体验工作台」即可免登录体验完整研学流程；注册个人账号后可解锁云端多模态精读与独立隔离档案。'
+  }
+]
+
+const openFaqIndex = ref<number | null>(0)
+
+function toggleFaq(idx: number) {
+  openFaqIndex.value = openFaqIndex.value === idx ? null : idx
+}
 
 function scrollToSection(id: string) {
   mobileMenuOpen.value = false
@@ -359,7 +393,8 @@ onBeforeUnmount(() => {
           <button type="button" @click="scrollToSection('workflow')">工作闭环</button>
           <button type="button" @click="scrollToSection('subjects')">{{ totalSubjectCount }} 学科底座</button>
           <button type="button" @click="scrollToSection('comparison')">方案对比</button>
-          <button type="button" @click="scrollToSection('boundaries')">实测边界</button>
+          <button type="button" @click="scrollToSection('scenarios')">研学场景</button>
+          <button type="button" @click="scrollToSection('faq')">常见问题</button>
         </nav>
 
         <div class="nav-actions">
@@ -433,12 +468,12 @@ onBeforeUnmount(() => {
               <span>学科分片与知识点</span>
             </div>
             <div class="metric-item">
-              <strong>0.00%</strong>
-              <span>双校验引用越界率</span>
+              <strong>{{ countCards.toLocaleString() }}</strong>
+              <span>可溯源知识卡片</span>
             </div>
             <div class="metric-item">
-              <strong>{{ countTests }} 项</strong>
-              <span>全栈自动化回归</span>
+              <strong>3 层 / FSRS</strong>
+              <span>先修根因与间隔复习</span>
             </div>
           </div>
         </div>
@@ -725,8 +760,8 @@ onBeforeUnmount(() => {
     <section id="comparison" class="editorial-section">
       <div class="section-shell">
         <div class="section-head">
-          <h2>03 与通用大模型、传统搜题工具的工程差异</h2>
-          <p>聚焦真实做题与考前复盘场景下的四个关键卡点。</p>
+          <h2>03 为什么选择知阅启思</h2>
+          <p>从隐私脱敏、公式溯源到间隔复习，专注真实学习场景的四个核心差异。</p>
         </div>
 
         <div class="table-wrap">
@@ -752,24 +787,24 @@ onBeforeUnmount(() => {
       </div>
     </section>
 
-    <!-- 节 5：实测边界与多端适配 -->
-    <section id="boundaries" class="editorial-section is-alt">
+    <!-- 节 5：典型研学场景与多端适配 -->
+    <section id="scenarios" class="editorial-section is-alt">
       <div class="section-shell">
         <div class="boundary-grid">
           <div class="boundary-card">
-            <h2>04 实测口径与已知边界说明</h2>
+            <h2>04 适配大学生日常研学的典型场景</h2>
             <ul class="boundary-list">
               <li>
                 <CheckCircle2 :size="16" />
-                <span>60 题基准集知识点 Top-3 / Top-5 召回 97.73%，双校验后引用越界率 0.00%。</span>
+                <span><strong>考前真题整卷复盘：</strong>拍下期中、期末或考研真题卷，快速聚合整卷失分点与先修断层，一键生成可打印的错题变式卷。</span>
               </li>
               <li>
                 <CheckCircle2 :size="16" />
-                <span>真实手写重涂改与极低分辨率拍摄仍建议进入人工双候选校对后再重算归因。</span>
+                <span><strong>理工科公式推导溯源：</strong>面向高数、线代、概率论、408 等重公式课程，点开角标直达定义与易错知识卡，告别只看答案不理解推导。</span>
               </li>
               <li>
                 <Compass :size="16" />
-                <span>离线演示模式内置多学科完整闭环数据，无需注册即可在浏览器体验核心流程。</span>
+                <span><strong>长期知识沉淀与间隔复习：</strong>错题自动进入 FSRS 每日复习队列，并支持按双链结构同步至 Obsidian 或导出 Anki 复习包。</span>
               </li>
             </ul>
           </div>
@@ -782,7 +817,7 @@ onBeforeUnmount(() => {
             </div>
             <h3>桌面工作台、平板手写草稿与手机随拍</h3>
             <p>
-              登录真实账号后支持阿里云百炼视觉模型逐题精读、Redis + Celery 异步队列与个人隔离档案；也可直接免配置开启离线演示。
+              登录真实账号后支持阿里云百炼视觉模型逐题精读、云端异步批改队列与个人隔离档案；也可直接免配置开启离线演示。
             </p>
             <div class="device-actions">
               <button type="button" class="btn-prussian-lg" @click="enterDemoMode('/task/106?q=6')">
@@ -798,6 +833,38 @@ onBeforeUnmount(() => {
       </div>
     </section>
 
+    <!-- 节 6：常见问题 FAQ -->
+    <section id="faq" class="editorial-section">
+      <div class="section-shell">
+        <div class="section-head">
+          <h2>05 常见问题解答</h2>
+          <p>围绕学科覆盖、公式校对、防幻觉校验与多端体验的常见疑问。</p>
+        </div>
+
+        <div class="faq-list">
+          <article
+            v-for="(item, idx) in faqItems"
+            :key="item.q"
+            class="faq-item"
+            :class="{ open: openFaqIndex === idx }"
+          >
+            <button
+              type="button"
+              class="faq-question"
+              :aria-expanded="openFaqIndex === idx"
+              @click="toggleFaq(idx)"
+            >
+              <span>{{ item.q }}</span>
+              <ChevronDown :size="16" class="faq-chevron" />
+            </button>
+            <div v-if="openFaqIndex === idx" class="faq-answer">
+              <p>{{ item.a }}</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <footer class="site-footer">
       <div class="footer-shell">
         <div class="footer-brand">
@@ -805,9 +872,9 @@ onBeforeUnmount(() => {
           <span>知阅启思（纸本试卷认知诊断与双链复习工作台）</span>
         </div>
         <div class="footer-meta num-tabular">
-          <span>Spring Boot + Vue 3 + FastAPI + FAISS</span>
-          <span>多租户隔离</span>
-          <span>引用双校验</span>
+          <span>多学科知识库</span>
+          <span>三层先修溯源</span>
+          <span>FSRS 间隔复习</span>
         </div>
       </div>
     </footer>
@@ -1863,6 +1930,63 @@ onBeforeUnmount(() => {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+}
+
+/* ---------- 常见问题 FAQ ---------- */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 880px;
+}
+
+.faq-item {
+  border-radius: 10px;
+  background: var(--ed-paper);
+  border: 1px solid var(--ed-line);
+  transition: border-color 160ms ease;
+}
+
+.faq-item.open {
+  border-color: var(--ed-prussian);
+}
+
+.faq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ed-ink);
+  cursor: pointer;
+}
+
+.faq-chevron {
+  flex-shrink: 0;
+  color: var(--ed-ink-3);
+  transition: transform 180ms ease;
+}
+
+.faq-item.open .faq-chevron {
+  transform: rotate(180deg);
+  color: var(--ed-prussian);
+}
+
+.faq-answer {
+  padding: 0 20px 16px;
+}
+
+.faq-answer p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--ed-ink-2);
 }
 
 .site-footer {

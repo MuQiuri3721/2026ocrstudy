@@ -66,3 +66,13 @@ app.use(autoAnimatePlugin)
 import { reportRenderBackend } from './utils/renderBackend'
 reportRenderBackend()
 app.mount('#app')
+
+if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+  const hadController = Boolean(navigator.serviceWorker.controller)
+  let reloading = false
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || reloading) return
+    reloading = true
+    window.location.reload()
+  })
+}

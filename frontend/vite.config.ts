@@ -50,8 +50,8 @@ export default defineConfig({
         name: '知阅启思',
         short_name: '知阅启思',
         description: '多模态课程文档智能研学助手',
-        theme_color: '#121d2b',
-        background_color: '#0e1726',
+        theme_color: '#F8F5EE',
+        background_color: '#F8F5EE',
         display: 'standalone',
         start_url: '/',
         icons: [
@@ -64,6 +64,9 @@ export default defineConfig({
         ]
       },
       workbox: {
+        cleanupOutdatedCaches: true,
+        skipWaiting: true,
+        clientsClaim: true,
         navigateFallback: '/index.html',
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         // 某些同步目录会保留旧哈希产物；只预缓存本次 Rollup 生成的脚本与样式，

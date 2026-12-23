@@ -112,7 +112,7 @@ router.beforeEach((to) => {
       query: to.fullPath && to.fullPath !== '/' ? { redirect: to.fullPath } : undefined
     }
   }
-  if (to.path === '/login' && auth.isAuthenticated && to.query.force !== '1') {
+  if (to.path === '/login' && auth.isAuthenticated && !auth.demoMode && to.query.force !== '1') {
     return safeRedirectTarget(to.query.redirect)
   }
   return true

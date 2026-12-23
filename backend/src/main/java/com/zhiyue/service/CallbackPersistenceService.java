@@ -305,20 +305,31 @@ public class CallbackPersistenceService {
         String weakPoints = json(result, "weakPoints");
         String model = text(result, "model");
         String promptVer = text(result, "promptVer");
+        BigDecimal vlmTriggerRate = decimalOrNull(result, "vlmTriggerRate");
+        BigDecimal citationViolationRate = decimalOrNull(result, "citationViolationRate");
+        BigDecimal refusalRate = decimalOrNull(result, "refusalRate");
         Integer count = jdbcTemplate.queryForObject(
                 "SELECT COUNT(*) FROM analysis_result WHERE user_id=? AND task_id=?",
                 Integer.class, userId, taskId);
         if (count != null && count > 0) {
             jdbcTemplate.update("""
-                    UPDATE analysis_result SET summary=?, weak_points=?, model=?, prompt_ver=?
+                    UPDATE analysis_result
+                    SET summary=?, weak_points=?, model=?, prompt_ver=?,
+                        vlm_trigger_rate=COALESCE(?, vlm_trigger_rate),
+                        citation_violation_rate=COALESCE(?, citation_violation_rate),
+                        refusal_rate=COALESCE(?, refusal_rate)
                     WHERE user_id=? AND task_id=?
-                    """, summary, weakPoints, model, promptVer, userId, taskId);
+                    """, summary, weakPoints, model, promptVer,
+                    vlmTriggerRate, citationViolationRate, refusalRate, userId, taskId);
             return;
         }
         jdbcTemplate.update("""
-                INSERT INTO analysis_result (user_id, task_id, summary, weak_points, model, prompt_ver)
-                VALUES (?, ?, ?, ?, ?, ?)
-                """, userId, taskId, summary, weakPoints, model, promptVer);
+                INSERT INTO analysis_result
+                    (user_id, task_id, summary, weak_points, model, prompt_ver,
+                     vlm_trigger_rate, citation_violation_rate, refusal_rate)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """, userId, taskId, summary, weakPoints, model, promptVer,
+                vlmTriggerRate, citationViolationRate, refusalRate);
     }
 
     /** 试卷批改结果 -> 掌握度写回（与变式批改共用同一套贝叶斯/指数滑动口径） */
@@ -410,6 +421,10 @@ public class CallbackPersistenceService {
 
     private static Double doubleOrNull(JsonNode node, String field) {
         return node.hasNonNull(field) ? node.get(field).asDouble() : null;
+    }
+
+    private static BigDecimal decimalOrNull(JsonNode node, String field) {
+        return node.hasNonNull(field) ? BigDecimal.valueOf(node.get(field).asDouble()) : null;
     }
 
     private static String json(JsonNode node, String field) {

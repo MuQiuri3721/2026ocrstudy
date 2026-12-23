@@ -51,7 +51,7 @@ public class FsrsService {
     public List<ReviewItemView> today(String subject) {
         Long userId = UserContext.getUserId();
         String sql = """
-                SELECT r.id, r.question_id, q.qid, q.stem, q.answer_text, r.state, r.stability, r.difficulty,
+                SELECT r.id, r.question_id, q.task_id AS task_id, q.qid, q.stem, q.answer_text, r.state, r.stability, r.difficulty,
                        r.due_at, r.reps, r.lapses, qa.error_type, qa.claims_json, qa.citations_json,
                        t.subject AS subject,
                        COALESCE(f.original_name, t.task_no) AS task_title,
@@ -70,15 +70,17 @@ public class FsrsService {
                 WHERE r.user_id = ? AND r.due_at <= NOW()
                 """;
         List<Map<String, Object>> rows;
+        String orderBy = " ORDER BY CASE WHEN r.state = 'RELEARNING' THEN 1 ELSE 0 END, r.due_at ASC, r.id ASC";
         if (subject == null || subject.isBlank()) {
-            rows = jdbcTemplate.queryForList(sql + " ORDER BY r.due_at ASC", userId);
+            rows = jdbcTemplate.queryForList(sql + orderBy, userId);
         } else {
-            rows = jdbcTemplate.queryForList(sql + " AND t.subject = ? ORDER BY r.due_at ASC", userId, subject);
+            rows = jdbcTemplate.queryForList(sql + " AND t.subject = ?" + orderBy, userId, subject);
         }
 
         return rows.stream().map(row -> new ReviewItemView(
                 ((Number) row.get("id")).longValue(),
                 ((Number) row.get("question_id")).longValue(),
+                row.get("task_id") == null ? null : ((Number) row.get("task_id")).longValue(),
                 row.get("qid") == null ? null : asText(row.get("qid")),
                 row.get("stem") == null ? "" : asText(row.get("stem")),
                 row.get("answer_text") == null ? null : asText(row.get("answer_text")),
@@ -192,9 +194,9 @@ public class FsrsService {
         }
         stability = Math.min(MAX_STABILITY_DAYS, Math.max(MIN_STABILITY, stability));
         LocalDateTime now = LocalDateTime.now();
-        // 评分 1（忘记）移回本轮队尾再练：仍保持今日到期，但 dueAt 排在已有到期项之后
+        // 评分 1（忘记）仍保留今日到期，配合 today() 中的 RELEARNING 优先级排到队列尾部再练
         LocalDateTime dueAt = rating == 1
-                ? now.minusMinutes(1)
+                ? now
                 : now.plusDays(Math.max(1L, Math.round(stability)));
 
         item.setState(state);
@@ -234,13 +236,15 @@ public class FsrsService {
 
         String subject = null;
         String taskTitle = null;
-        if (!questions.isEmpty() && questions.get(0).get("task_id") instanceof Number taskId) {
+        Long taskId = null;
+        if (!questions.isEmpty() && questions.get(0).get("task_id") instanceof Number tid) {
+            taskId = tid.longValue();
             List<Map<String, Object>> tasks = jdbcTemplate.queryForList("""
                     SELECT t.subject, COALESCE(f.original_name, t.task_no) AS task_title
                     FROM parse_task t
                     LEFT JOIN file_record f ON f.id = t.file_id AND f.user_id = t.user_id
                     WHERE t.id = ? AND t.user_id = ?
-                    """, taskId.longValue(), item.getUserId());
+                    """, taskId, item.getUserId());
             if (!tasks.isEmpty()) {
                 subject = tasks.get(0).get("subject") == null ? null : asText(tasks.get(0).get("subject"));
                 taskTitle = tasks.get(0).get("task_title") == null ? null : asText(tasks.get(0).get("task_title"));
@@ -261,7 +265,7 @@ public class FsrsService {
             kpName = kps.get(0).get("kp_name") == null ? null : asText(kps.get(0).get("kp_name"));
         }
 
-        return new ReviewItemView(item.getId(), item.getQuestionId(), qid, stem, studentAnswer,
+        return new ReviewItemView(item.getId(), item.getQuestionId(), taskId, qid, stem, studentAnswer,
                 item.getState(),
                 item.getStability() == null ? null : item.getStability().doubleValue(),
                 item.getDifficulty() == null ? null : item.getDifficulty().doubleValue(),

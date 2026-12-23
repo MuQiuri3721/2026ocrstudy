@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.zxing.BarcodeFormat;
 import com.google.zxing.common.BitMatrix;
 import com.google.zxing.qrcode.QRCodeWriter;
+import com.zhiyue.common.JsonText;
 import com.zhiyue.entity.KnowledgePoint;
 import com.zhiyue.entity.ParseTask;
 import com.zhiyue.entity.Question;
@@ -211,7 +212,8 @@ public class PracticeSheetService {
 
         String subjectName = context.subjectName(subject);
         Map<String, Object> result = new LinkedHashMap<>();
-        result.put("sheetId", "SHEET-" + slug(subject) + "-" + (taskId == null ? "DEMO" : taskId));
+        result.put("sheetId", "SHEET-" + slug(subject) + "-"
+                + (taskId == null ? LocalDate.now().toString().replace("-", "") : taskId));
         result.put("title", "知阅启思 · " + subjectName + "错题纸质复习卷");
         result.put("subject", subject);
         result.put("subjectName", subjectName);
@@ -333,10 +335,13 @@ public class PracticeSheetService {
             text.append("错因：").append(analysis.getErrorType());
         }
         if (analysis.getRootCauseChain() != null && !analysis.getRootCauseChain().isBlank()) {
-            if (!text.isEmpty()) {
-                text.append("  ");
+            String formattedChain = JsonText.rootCause(analysis.getRootCauseChain());
+            if (!formattedChain.isBlank()) {
+                if (!text.isEmpty()) {
+                    text.append("  ");
+                }
+                text.append("先修链：").append(formattedChain);
             }
-            text.append("先修链：").append(analysis.getRootCauseChain());
         }
         return text.isEmpty() ? "结合知识卡与课堂笔记复盘本题。" : text.toString();
     }
@@ -357,8 +362,14 @@ public class PracticeSheetService {
     }
 
     private static String answerOf(Question question) {
-        return defaultIfBlank(question.getAnswerText(),
-                defaultIfBlank(question.getOriginalAnswer(), "见解析"));
+        String raw = defaultIfBlank(question.getAnswerText(), question.getOriginalAnswer());
+        if ("correct".equals(question.getMarkType()) && raw != null && !raw.isBlank()) {
+            return raw;
+        }
+        if (raw != null && !raw.isBlank()) {
+            return "原卷作答：" + raw + "（请对照下方归因要点订正）";
+        }
+        return "请结合下方双校验归因与知识卡片完成订正";
     }
 
     private static String safeStem(String stem) {

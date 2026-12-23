@@ -758,8 +758,8 @@ public class ObsidianVaultService {
                     List.of("zhiyue/kp", score < 0.65 ? "status/weak" : "status/mastered"), kpMd.toString()));
         }
 
-        // 04-个人画像
-        Map<String, Object> profile = profileService.overview(sub);
+        // 04-个人画像（导出无需同步阻塞等待 LLM 画像短评）
+        Map<String, Object> profile = profileService.overview(sub, false);
         out.add(buildProfileNote(sub, profile));
 
         // 00-MOC 总入口（放在列表最前面）
@@ -784,6 +784,7 @@ public class ObsidianVaultService {
                 .append("type: mistake-card\n")
                 .append("subject: ").append(task.getSubject()).append("\n")
                 .append("task_no: ").append(task.getTaskNo()).append("\n")
+                .append("question_id: ").append(q.getId()).append("\n")
                 .append("qid: Q").append(seq).append("\n")
                 .append("mark: ").append(q.getMarkType() == null ? "none" : q.getMarkType()).append("\n")
                 .append("error_type: ").append(errType).append("\n")

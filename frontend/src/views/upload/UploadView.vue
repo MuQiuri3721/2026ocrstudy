@@ -171,10 +171,14 @@ async function restoreActiveTaskIfAny() {
   }
 }
 
-const ALLOWED_EXT_RE = /\.(jpe?g|png|webp|bmp|pdf)$/i
+const ALLOWED_EXT_RE = /\.(jpe?g|png|pdf)$/i
 
 async function handleSelectedFile(raw: File) {
-  const isImageOrPdf = raw.type.startsWith('image/') || raw.type === 'application/pdf' || ALLOWED_EXT_RE.test(raw.name)
+  const isImageOrPdf =
+    raw.type === 'image/jpeg' ||
+    raw.type === 'image/png' ||
+    raw.type === 'application/pdf' ||
+    ALLOWED_EXT_RE.test(raw.name)
   if (!isImageOrPdf) {
     toast.warning('仅支持 JPG / PNG / PDF 格式文件')
     return

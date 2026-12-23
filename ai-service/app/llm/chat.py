@@ -157,6 +157,7 @@ def generate_chat_reply(
     llm: LlmClient,
     *,
     mode: str,
+    effort: str | None = None,
     messages: list[dict] | None,
     subject: str = "math_high",
     retrievals: list[RetrievedChunk] | None = None,
@@ -169,6 +170,9 @@ def generate_chat_reply(
     不能把它与「正常检索到 0 条、模型声明无引用依据」混为一谈。
     """
     normalized_mode = "socratic" if str(mode).lower() == "socratic" else "direct"
+    normalized_effort = effort if effort in {"light", "socratic", "deep"} else (
+        "socratic" if normalized_mode == "socratic" else "deep"
+    )
     history = _normalize_messages(messages)
     question = next((m["content"] for m in reversed(history) if m["role"] == "user"), "").strip()
     if not question:
@@ -179,6 +183,8 @@ def generate_chat_reply(
     tier = tier_payload(spec)
     default_limit = SOCRATIC_LIMIT if normalized_mode == "socratic" else spec.reply_limit
     limit = min(default_limit, spec.reply_limit)
+    if normalized_effort == "light":
+        limit = min(limit, 260)
 
     if retrieval_error:
         # 检索环节发生工程故障（分片缺失 / 索引未构建 / 向量维度不匹配 / 嵌入模型损坏）：
@@ -207,9 +213,18 @@ def generate_chat_reply(
         return result
 
     template = SOCRATIC_SYSTEM if normalized_mode == "socratic" else DIRECT_SYSTEM
+    effort_hint = (
+        "\n【回复深度：快速点拨】仅用 2-3 句点明核心关系与避坑点，最后附 1 个关键自检问题，不展开冗长推导。"
+        if normalized_effort == "light"
+        else (
+            "\n【回复深度：深度拆解】给出系统化公式推导、适用边界与知识卡编号溯源。"
+            if normalized_effort == "deep"
+            else ""
+        )
+    )
     system = template.format(subject=subject_label(subject), limit=limit, cards=_card_lines(chunks),
                              codes=_card_code_list(chunks),
-                             tier_label=spec.label, tier_rule=spec.rule, steps=max(spec.steps, 1))
+                             tier_label=spec.label, tier_rule=spec.rule, steps=max(spec.steps, 1)) + effort_hint
     payload_messages: list[dict[str, str]] = [{"role": "system", "content": system}]
     payload_messages += history[-MAX_HISTORY:]
     payload = {

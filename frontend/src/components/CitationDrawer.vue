@@ -16,6 +16,7 @@ const emit = defineEmits<{
 }>()
 
 const loading = ref(false)
+const errorMsg = ref('')
 const detail = ref<KnowledgeChunkDetail | null>(null)
 
 const typeMeta: Record<string, { label: string; cls: string }> = {
@@ -30,8 +31,12 @@ watch(
   async ([visible, code]) => {
     if (!visible || !code || typeof code !== 'string') return
     loading.value = true
+    errorMsg.value = ''
+    detail.value = null
     try {
       detail.value = await api.getChunkDetail(code)
+    } catch (err) {
+      errorMsg.value = err instanceof Error ? err.message : '知识卡片加载失败，请稍后重试'
     } finally {
       loading.value = false
     }
@@ -60,7 +65,16 @@ watch(
         <p v-if="detail" class="drawer-head__chapter">{{ detail.chapter }}</p>
       </div>
 
-      <div v-if="detail" class="drawer-body">
+      <div v-if="errorMsg" class="drawer-body">
+        <div class="verify-strip" style="border-color: var(--vermilion-border); background: var(--vermilion-soft);">
+          <div>
+            <div class="verify-strip__title" style="color: var(--vermilion);">卡片加载失败</div>
+            <div class="verify-strip__sub">{{ errorMsg }}</div>
+          </div>
+        </div>
+      </div>
+
+      <div v-else-if="detail" class="drawer-body">
         <div class="verify-strip">
           <ShieldCheck :size="16" class="verify-strip__icon" />
           <div>

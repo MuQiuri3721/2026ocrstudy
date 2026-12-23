@@ -640,6 +640,7 @@ export interface ExamComparisonResponse {
     focusRecommendation: string
   }
   coachReport?: GrowthCoachReport
+  coachPending?: boolean
 }
 
 /** Wave 7：90 天学习贡献热力图 */

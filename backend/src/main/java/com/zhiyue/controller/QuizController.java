@@ -59,7 +59,7 @@ public class QuizController {
 
         @SuppressWarnings("unchecked")
         List<Map<String, Object>> targets = (List<Map<String, Object>>) profileService
-                .overview(subject).getOrDefault("leverageTargets", List.of());
+                .overview(subject, false).getOrDefault("leverageTargets", List.of());
 
         List<Map<String, Object>> items = new ArrayList<>();
         Set<String> focusKps = new LinkedHashSet<>();

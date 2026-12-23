@@ -115,3 +115,50 @@
   --el-font-family: var(--font-sans);
   --el-box-shadow-light: var(--shadow-float);
 }
+
+/* ==========================================================================
+   研学书案 · 光学纸墨（Archival Paper & Vermilion Studio）入口页专用语义令牌
+   仅挂载于 HomeView / LoginView，不影响已登录后深海蓝工作台
+   ========================================================================== */
+.archival-surface {
+  --ed-bg: #F6F2E9;
+  --ed-bg-blur: rgba(246, 242, 233, 0.9);
+  --ed-paper: #FFFDF9;
+  --ed-paper-soft: rgba(255, 253, 249, 0.72);
+  --ed-paper-glass: rgba(255, 253, 249, 0.94);
+  --ed-alt: #EFE9DC;
+  --ed-alt-soft: #F4EFE4;
+  --ed-alt-hover: #EAE2D1;
+  --ed-input-bg: #FAF8F3;
+  --ed-white: #FFFFFF;
+
+  --ed-ink: #141923;
+  --ed-ink-2: #334155;
+  --ed-ink-3: #475569;
+  --ed-ink-4: #64748B;
+  --ed-ink-placeholder: #94A3B8;
+
+  --ed-prussian: #1A365D;
+  --ed-prussian-hover: #122744;
+  --ed-prussian-wash: rgba(26, 54, 93, 0.05);
+  --ed-prussian-border: rgba(26, 54, 93, 0.36);
+
+  --ed-vermilion: #C83E2B;
+  --ed-vermilion-dark: #B42318;
+  --ed-vermilion-wash: rgba(200, 62, 43, 0.09);
+  --ed-vermilion-border: rgba(200, 62, 43, 0.28);
+
+  --ed-celadon: #1E7E6C;
+  --ed-celadon-wash: rgba(30, 126, 108, 0.08);
+  --ed-celadon-border: rgba(30, 126, 108, 0.32);
+
+  --ed-amber: #B45309;
+  --ed-amber-wash: rgba(217, 119, 6, 0.12);
+  --ed-amber-border: rgba(217, 119, 6, 0.32);
+
+  --ed-line: rgba(20, 25, 35, 0.10);
+  --ed-line-strong: rgba(20, 25, 35, 0.18);
+  --ed-dark-badge: rgba(20, 25, 35, 0.78);
+  --ed-shadow-card: 0 18px 44px rgba(20, 25, 35, 0.08);
+  --ed-shadow-sm: 0 4px 12px rgba(20, 25, 35, 0.07);
+}

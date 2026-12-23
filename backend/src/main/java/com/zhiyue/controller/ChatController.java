@@ -74,8 +74,14 @@ public class ChatController {
             throw new BizException(400, "没有有效的对话内容");
         }
 
+        String rawEffort = Objects.toString(body.get("effort"), "").trim().toLowerCase();
+        String effort = ("light".equals(rawEffort) || "socratic".equals(rawEffort) || "deep".equals(rawEffort))
+                ? rawEffort
+                : ("socratic".equals(mode) ? "socratic" : "deep");
+
         Map<String, Object> payload = new HashMap<>();
         payload.put("mode", mode);
+        payload.put("effort", effort);
         payload.put("subject", subject);
         payload.put("messages", messages);
 

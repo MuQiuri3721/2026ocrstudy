@@ -405,8 +405,13 @@ class OfflinePipeline:
                 detections.get(question["qid"]) in (MARK_WRONG, MARK_HALF) or outcome.is_refused
             )
 
-        _fill_root_causes(analyses_out, root_cause_flags, mastery_observed,
-                          self._load_prerequisites(subject))
+        _fill_root_causes(
+            analyses_out,
+            root_cause_flags,
+            mastery_observed,
+            self._load_prerequisites(subject),
+            self._load_taxonomy_meta(subject),
+        )
 
         notify("GENERATING", 80)
         if len(questions_out) == 0:
@@ -416,6 +421,16 @@ class OfflinePipeline:
                 f"本次识别 {len(questions_out)} 道题，拒答 {refused} 道，"
                 f"覆盖知识点 {len(covered_kps)} 个。"
             )
+        q_total = len(questions_out)
+        vlm_checked = int(vlm_summary.get("checked", 0) or 0)
+        vlm_trigger_rate = round(min(1.0, vlm_checked / q_total), 4) if q_total > 0 else 0.0
+        citation_violations = sum(
+            1 for a in analyses_out if not a.get("isRefused") and not (a.get("citations") or [])
+        )
+        citation_violation_rate = (
+            round(citation_violations / len(analyses_out), 4) if analyses_out else 0.0
+        )
+        refusal_rate = round(refused / q_total, 4) if q_total > 0 else 0.0
         result_payload = {
             "subject": subject,
             "subjectLabel": subject_label(subject),
@@ -423,6 +438,9 @@ class OfflinePipeline:
             "parseMode": parse_mode,
             "preciseStats": precise_stats,
             "vlmStats": vlm_summary,
+            "vlmTriggerRate": vlm_trigger_rate,
+            "citationViolationRate": citation_violation_rate,
+            "refusalRate": refusal_rate,
             "pages": pages_out,
             "questions": questions_out,
             "analyses": analyses_out,
@@ -618,6 +636,29 @@ class OfflinePipeline:
             }
         return {}
 
+    def _load_taxonomy_meta(self, subject: str) -> dict[str, dict[str, str]]:
+        repo_data = Path(__file__).resolve().parents[3] / "data" / "knowledge"
+        candidates = [
+            self.data_dir / "knowledge" / "subjects" / subject / "taxonomy.json",
+            repo_data / "subjects" / subject / "taxonomy.json",
+        ]
+        if subject == DEFAULT_SUBJECT:
+            candidates.append(self.data_dir / "knowledge" / "math_taxonomy.json")
+            candidates.append(repo_data / "math_taxonomy.json")
+        for path in candidates:
+            if not path.exists():
+                continue
+            data = json.loads(path.read_text(encoding="utf-8"))
+            return {
+                point["code"]: {
+                    "name": str(point.get("name") or point["code"]),
+                    "chapter": str(point.get("chapter") or point.get("module") or "对应学科章节"),
+                }
+                for point in data.get("points", [])
+                if point.get("code")
+            }
+        return {}
+
     def _load_image(self, file_path: str) -> np.ndarray:
         candidate = Path(file_path) if file_path else None
         if candidate and not candidate.is_absolute():
@@ -653,18 +694,55 @@ def _fill_root_causes(
     flags: list[bool],
     observed: dict[str, float],
     prerequisites: dict[str, list[str]],
+    taxonomy_meta: dict[str, dict[str, str]] | None = None,
 ) -> None:
-    """对错题/半对题沿学科先修图 BFS 回溯疑似根因；未观测知识点用中性先验 0.5。"""
+    """对错题/半对题沿学科先修图 BFS 回溯疑似根因；输出含目标节点(depth=0)与真实名称的有序链。"""
     if not prerequisites:
         return
+    meta = taxonomy_meta or {}
     mastery = {code: 0.5 for code in prerequisites}
     mastery.update(observed)
     for entry, need in zip(analyses_out, flags):
-        if not need or not entry.get("kpCode"):
+        target_code = entry.get("kpCode")
+        if not need or not target_code:
             continue
-        entry["rootCauseChain"] = trace_root_causes(
-            entry["kpCode"], mastery, prerequisites, threshold=0.65, max_depth=3
+        raw_nodes = trace_root_causes(
+            target_code, mastery, prerequisites, threshold=0.65, max_depth=3
         )
+        if not raw_nodes:
+            entry["rootCauseChain"] = []
+            continue
+        # trace_root_causes 按深度降序排列；转为由目标(depth=0)到最深根因(depth=max)的有序结构化列表
+        ordered = sorted(raw_nodes, key=lambda n: (n.get("depth", 1), n.get("mastery", 0.5)))
+        max_depth = max((n.get("depth", 1) for n in ordered), default=1)
+        target_info = meta.get(target_code, {})
+        chain = [
+            {
+                "code": target_code,
+                "name": target_info.get("name", target_code),
+                "chapter": target_info.get("chapter", "对应学科章节"),
+                "depth": 0,
+                "mastery": round(float(mastery.get(target_code, 0.5)), 3),
+                "isTarget": True,
+                "isRootCause": False,
+            }
+        ]
+        for idx, node in enumerate(ordered):
+            code = str(node.get("code") or "")
+            info = meta.get(code, {})
+            d = int(node.get("depth", 1))
+            chain.append(
+                {
+                    "code": code,
+                    "name": info.get("name", code),
+                    "chapter": info.get("chapter", "对应学科章节"),
+                    "depth": d,
+                    "mastery": round(float(node.get("mastery", 0.5)), 3),
+                    "isTarget": False,
+                    "isRootCause": d == max_depth and idx == len(ordered) - 1,
+                }
+            )
+        entry["rootCauseChain"] = chain
 
 
 
@@ -868,9 +946,10 @@ def _build_default() -> OfflinePipeline:
         paddleocr_rec_model=settings.paddleocr_rec_model,
         paddleocr_enable_mkldnn=settings.paddleocr_enable_mkldnn,
     )
+    vlm_api_key = (settings.vlm_api_key or settings.llm_api_key or "").strip()
     vlm = OpenAIVisionVlmClient(
         base_url=settings.vlm_base_url,
-        api_key=settings.vlm_api_key,
+        api_key=vlm_api_key,
         model=settings.vlm_model,
         timeout=settings.vlm_timeout_sec,
         max_crops=settings.vlm_max_crops_per_task,

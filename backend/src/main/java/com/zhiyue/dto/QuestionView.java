@@ -5,6 +5,7 @@ import java.util.List;
 
 public record QuestionView(
         Long id,
+        Long taskId,
         String qid,
         String bbox,
         String bboxCoord,

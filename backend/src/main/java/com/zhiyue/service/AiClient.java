@@ -90,7 +90,8 @@ public class AiClient {
                     .body(new ByteArrayResource(body))
                     .retrieve()
                     .body(Map.class);
-        } catch (Exception ignored) {
+        } catch (Exception ex) {
+            log.warn("AI /internal/socratic 调用失败 trace={} detail={}", traceId, ex.toString());
             return null;
         }
     }
@@ -132,7 +133,8 @@ public class AiClient {
                     .body(new ByteArrayResource(body))
                     .retrieve()
                     .body(Map.class);
-        } catch (Exception ignored) {
+        } catch (Exception ex) {
+            log.warn("AI /internal/chat 调用失败 trace={} detail={}", traceId, ex.toString());
             return null;
         }
     }
@@ -152,7 +154,8 @@ public class AiClient {
                     .body(new ByteArrayResource(body))
                     .retrieve()
                     .body(Map.class);
-        } catch (Exception ignored) {
+        } catch (Exception ex) {
+            log.warn("AI /internal/profile-insight 调用失败 trace={} detail={}", traceId, ex.toString());
             return null;
         }
     }
@@ -172,7 +175,8 @@ public class AiClient {
                     .body(new ByteArrayResource(body))
                     .retrieve()
                     .body(Map.class);
-        } catch (Exception ignored) {
+        } catch (Exception ex) {
+            log.warn("AI /internal/growth-report 调用失败 trace={} detail={}", traceId, ex.toString());
             return null;
         }
     }
@@ -192,7 +196,8 @@ public class AiClient {
                     .body(new ByteArrayResource(body))
                     .retrieve()
                     .body(Map.class);
-        } catch (Exception ignored) {
+        } catch (Exception ex) {
+            log.warn("AI /internal/grade-variant 调用失败 trace={} detail={}", traceId, ex.toString());
             return null;
         }
     }
@@ -209,7 +214,8 @@ public class AiClient {
                     .header("X-Trace-Id", traceId == null ? "task-query" : traceId)
                     .retrieve()
                     .body(Map.class);
-        } catch (Exception ignored) {
+        } catch (Exception ex) {
+            log.warn("AI /internal/tasks/{} 查询失败 trace={} detail={}", taskNo, traceId, ex.toString());
             return null;
         }
     }

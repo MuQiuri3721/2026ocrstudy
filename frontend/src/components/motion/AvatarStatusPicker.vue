@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 
-type StudyStatus = 'sprint' | 'review' | 'offline'
+type StudyStatus = 'sprint' | 'review' | 'deep'
 
+const STORAGE_KEY = 'zhiyue_study_status_v1'
 const rootRef = ref<HTMLElement | null>(null)
 const open = ref(false)
 const status = ref<StudyStatus>('sprint')
@@ -10,7 +11,7 @@ const status = ref<StudyStatus>('sprint')
 const options: Array<{ id: StudyStatus; label: string; color: string }> = [
   { id: 'sprint', label: '专注冲刺', color: '#4BA3E3' },
   { id: 'review', label: '轻松复习', color: '#3DA599' },
-  { id: 'offline', label: '离线演示', color: '#D4A24C' }
+  { id: 'deep', label: '深度攻坚', color: '#D4A24C' }
 ]
 
 const current = () => options.find((o) => o.id === status.value) || options[0]
@@ -18,6 +19,11 @@ const current = () => options.find((o) => o.id === status.value) || options[0]
 function pick(id: StudyStatus) {
   status.value = id
   open.value = false
+  try {
+    localStorage.setItem(STORAGE_KEY, id)
+  } catch {
+    // ignore quota
+  }
 }
 
 function onDocClick(e: MouseEvent) {
@@ -31,6 +37,14 @@ function onKeydown(e: KeyboardEvent) {
 }
 
 onMounted(() => {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY) as StudyStatus | null
+    if (saved && options.some((o) => o.id === saved)) {
+      status.value = saved
+    }
+  } catch {
+    // ignore
+  }
   document.addEventListener('mousedown', onDocClick)
   window.addEventListener('keydown', onKeydown)
 })

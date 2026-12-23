@@ -398,11 +398,15 @@ async function send() {
   scrollToBottom()
 
   try {
+    const cleanMessages = thread.messages
+      .filter((m) => !(m as { isError?: boolean }).isError)
+      .map((m) => ({ role: m.role, content: m.content }))
     const reply = await api.chat({
       mode: thread.mode,
+      effort: effort.value,
       subject: subjectStore.activeSubject,
       threadId: thread.serverId,
-      messages: thread.messages.map((m) => ({ role: m.role, content: m.content }))
+      messages: cleanMessages
     })
     thread.messages.push({
       role: 'assistant',
@@ -432,8 +436,9 @@ async function send() {
       role: 'assistant',
       content: '这次请求没有成功（可能是 AI 服务或网络抖动），你可以再发一次，或先切到「深度拆解」试试。',
       mode: thread.mode,
+      isError: true,
       createdAt: Date.now()
-    })
+    } as typeof thread.messages[number])
   } finally {
     thinking.value = false
     thread.updatedAt = Date.now()

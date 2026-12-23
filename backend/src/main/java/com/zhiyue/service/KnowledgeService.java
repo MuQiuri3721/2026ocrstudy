@@ -6,11 +6,14 @@ import com.zhiyue.dto.KpGraph;
 import com.zhiyue.dto.KpNode;
 import com.zhiyue.entity.KnowledgePoint;
 import com.zhiyue.entity.KpDependency;
+import com.zhiyue.entity.Mastery;
 import com.zhiyue.mapper.KnowledgePointMapper;
 import com.zhiyue.mapper.KpDependencyMapper;
+import com.zhiyue.mapper.MasteryMapper;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -22,11 +25,14 @@ public class KnowledgeService {
 
     private final KnowledgePointMapper knowledgePointMapper;
     private final KpDependencyMapper dependencyMapper;
+    private final MasteryMapper masteryMapper;
 
     public KnowledgeService(KnowledgePointMapper knowledgePointMapper,
-                            KpDependencyMapper dependencyMapper) {
+                            KpDependencyMapper dependencyMapper,
+                            MasteryMapper masteryMapper) {
         this.knowledgePointMapper = knowledgePointMapper;
         this.dependencyMapper = dependencyMapper;
+        this.masteryMapper = masteryMapper;
     }
 
     public KpNode detail(String code) {
@@ -35,7 +41,10 @@ public class KnowledgeService {
         if (point == null) {
             throw new BizException(404, "知识点不存在");
         }
-        return toNode(point);
+        Mastery m = masteryMapper.selectOne(new LambdaQueryWrapper<Mastery>()
+                .eq(Mastery::getKpCode, code).last("LIMIT 1"));
+        Double score = m == null || m.getScore() == null ? null : m.getScore().doubleValue();
+        return toNode(point, score);
     }
 
     /** 沿 kp_dependency 向上 BFS，默认 3 层，返回节点与边供前端图谱渲染。 */
@@ -71,15 +80,22 @@ public class KnowledgeService {
 
         Map<String, KpNode> nodes = new LinkedHashMap<>();
         if (!visited.isEmpty()) {
+            Map<String, Double> masteryMap = new HashMap<>();
+            for (Mastery m : masteryMapper.selectList(new LambdaQueryWrapper<Mastery>()
+                    .in(Mastery::getKpCode, visited))) {
+                if (m.getScore() != null) {
+                    masteryMap.put(m.getKpCode(), m.getScore().doubleValue());
+                }
+            }
             knowledgePointMapper.selectList(new LambdaQueryWrapper<KnowledgePoint>()
                             .in(KnowledgePoint::getCode, visited))
-                    .forEach(point -> nodes.put(point.getCode(), toNode(point)));
+                    .forEach(point -> nodes.put(point.getCode(), toNode(point, masteryMap.get(point.getCode()))));
         }
         return new KpGraph(new ArrayList<>(nodes.values()), edges);
     }
 
-    private KpNode toNode(KnowledgePoint point) {
+    private KpNode toNode(KnowledgePoint point, Double mastery) {
         return new KpNode(point.getCode(), point.getName(), point.getChapter(),
-                point.getStage(), point.getExamWeight());
+                point.getStage(), point.getExamWeight(), mastery);
     }
 }

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { api } from '@/api/client'
 import type { ExamComparisonResponse } from '@/types/domain'
 import { useSubjectStore } from '@/stores/subject'
@@ -47,11 +47,39 @@ function delta(v: number | undefined | null): string {
   return `${sign}${pctVal.toFixed(1)}%`
 }
 
+let pollTimer: number | null = null
+let pollAttempts = 0
+
+function clearPoll() {
+  if (pollTimer !== null) {
+    window.clearTimeout(pollTimer)
+    pollTimer = null
+  }
+}
+
+async function refreshCoachOnly() {
+  try {
+    const next = await api.getExamComparison(subjectStore.activeSubject)
+    data.value = next
+    if (next?.coachPending && pollAttempts < 5) {
+      pollAttempts += 1
+      pollTimer = window.setTimeout(() => { void refreshCoachOnly() }, 2500)
+    }
+  } catch {
+    // 后台刷新失败保留当前数据
+  }
+}
+
 async function load() {
+  clearPoll()
+  pollAttempts = 0
   loading.value = true
   error.value = ''
   try {
     data.value = await api.getExamComparison(subjectStore.activeSubject)
+    if (data.value?.coachPending) {
+      pollTimer = window.setTimeout(() => { void refreshCoachOnly() }, 2500)
+    }
   } catch (e) {
     error.value = e instanceof Error ? e.message : '成长对比加载失败'
   } finally {
@@ -61,6 +89,7 @@ async function load() {
 
 onMounted(load)
 watch(() => subjectStore.activeSubject, load)
+onBeforeUnmount(clearPoll)
 </script>
 
 <template>

@@ -17,6 +17,7 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -115,7 +116,30 @@ public class MasteryService {
                     """, userId, subject);
         }
 
-        return new MasteryOverview(distribution, weak, errorTypes, dueReviewCount(userId, subject));
+        double scoreSum = 0.0;
+        Map<String, double[]> chapterAgg = new LinkedHashMap<>();
+        for (Mastery record : records) {
+            double score = record.getScore() == null ? 0 : record.getScore().doubleValue();
+            scoreSum += score;
+            KnowledgePoint kp = points.get(record.getKpCode());
+            String chapter = (kp != null && kp.getChapter() != null && !kp.getChapter().isBlank())
+                    ? kp.getChapter()
+                    : (kp != null && kp.getName() != null ? kp.getName() : record.getKpCode());
+            double[] agg = chapterAgg.computeIfAbsent(chapter, k -> new double[2]);
+            agg[0] += score;
+            agg[1] += 1;
+        }
+        double overallMastery = records.isEmpty() ? 0.0 : Math.round((scoreSum / records.size()) * 1000.0) / 1000.0;
+        List<MasteryOverview.ChapterMastery> chapterDistribution = chapterAgg.entrySet().stream()
+                .map(e -> new MasteryOverview.ChapterMastery(
+                        e.getKey(),
+                        Math.round((e.getValue()[0] / e.getValue()[1]) * 1000.0) / 1000.0,
+                        (int) e.getValue()[1]))
+                .sorted(Comparator.comparingDouble(MasteryOverview.ChapterMastery::avgMastery))
+                .toList();
+
+        return new MasteryOverview(distribution, weak, errorTypes, dueReviewCount(userId, subject),
+                overallMastery, chapterDistribution);
     }
 
     /** 到期复习条数与 /review/today 使用同一口径（due_at <= NOW()），保证看板与复习页数字一致。 */

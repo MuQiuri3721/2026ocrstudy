@@ -427,8 +427,18 @@ function extractAdvice(): string {
 async function handleEnqueueReview() {
   reviewBusy.value = true
   try {
+    const rawQuestionId = Number(rawMeta('question_id') || '0')
+    if (Number.isFinite(rawQuestionId) && rawQuestionId > 0) {
+      const res = await api.enqueueReviewByQuestionId(rawQuestionId)
+      toast.success(
+        res.added
+          ? `已加入 FSRS 今日复习（当前待复习 ${res.totalDue} 道）`
+          : '这道题已经在你的 FSRS 复习队列里了'
+      )
+      return
+    }
     const taskNo = rawMeta('task_no')
-    const qid = rawMeta('qid')
+    const qid = rawMeta('qid').replace(/^[Qq]\s*/, '')
     if (!taskNo || !qid) {
       toast.warning('这张卡片没有关联到具体题目，暂时无法加入复习')
       return
@@ -440,7 +450,7 @@ async function handleEnqueueReview() {
       return
     }
     const questions = await api.getTaskQuestions(task.id)
-    const question = questions.find((q) => String(q.qid) === String(qid))
+    const question = questions.find((q) => String(q.qid).replace(/^[Qq]\s*/, '') === String(qid))
     if (!question) {
       toast.warning('这张卡片对应的题目已被重新解析')
       return

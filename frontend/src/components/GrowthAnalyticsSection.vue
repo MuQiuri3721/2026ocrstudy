@@ -143,7 +143,36 @@ function renderCompareChart() {
   })
 }
 
+let coachPollTimer: number | null = null
+let coachPollCount = 0
+
+function clearCoachPoll() {
+  if (coachPollTimer !== null) {
+    window.clearTimeout(coachPollTimer)
+    coachPollTimer = null
+  }
+}
+
+async function pollCoachUpdate() {
+  try {
+    const next = await api.getExamComparison(props.subject)
+    if (next) {
+      comparison.value = next
+      await nextTick()
+      renderCompareChart()
+      if (next.coachPending && coachPollCount < 5) {
+        coachPollCount += 1
+        coachPollTimer = window.setTimeout(() => { void pollCoachUpdate() }, 2500)
+      }
+    }
+  } catch {
+    // ignore background coach poll errors
+  }
+}
+
 async function loadData() {
+  clearCoachPoll()
+  coachPollCount = 0
   loading.value = true
   try {
     const [cmp, hm] = await Promise.all([
@@ -154,6 +183,9 @@ async function loadData() {
     heatmap.value = hm
     await nextTick()
     renderCompareChart()
+    if (cmp?.coachPending) {
+      coachPollTimer = window.setTimeout(() => { void pollCoachUpdate() }, 2500)
+    }
   } finally {
     loading.value = false
   }
@@ -171,6 +203,7 @@ onMounted(() => {
   window.addEventListener('resize', handleResize)
 })
 onBeforeUnmount(() => {
+  clearCoachPoll()
   window.removeEventListener('resize', handleResize)
   stopObserve?.()
   chart?.dispose()

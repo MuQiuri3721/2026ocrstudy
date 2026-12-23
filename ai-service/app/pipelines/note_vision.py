@@ -176,6 +176,7 @@ def _merge(segments: list[str]) -> str:
 
 
 async def _call_model(client: httpx.AsyncClient, model: str, data_url: str, timeout: float) -> str:
+    resolved_key = (getattr(settings, "vlm_api_key", "") or getattr(settings, "llm_api_key", "") or "").strip()
     payload: dict = {
         "model": model,
         "temperature": 0.0,
@@ -195,7 +196,7 @@ async def _call_model(client: httpx.AsyncClient, model: str, data_url: str, time
     resp = await client.post(
         f"{settings.vlm_base_url.rstrip('/')}/chat/completions",
         json=payload,
-        headers={"Authorization": f"Bearer {settings.vlm_api_key}"},
+        headers={"Authorization": f"Bearer {resolved_key}"},
         timeout=timeout,
     )
     resp.raise_for_status()
@@ -230,7 +231,10 @@ async def _recognize_segment(
         halves = _split_page(image, 2)
         if len(halves) > 1:
             stats["segments"] += len(halves) - 1
-            pieces = [await _recognize_segment(client, half, depth + 1, stats, timeout) for half in halves]
+            pieces = [
+                await _recognize_segment(client, half, depth + 1, stats, timeout)
+                for half in halves
+            ]
             return "\n".join(piece for piece in pieces if piece)
 
     # 收窄到阈值以下仍失败：换模型兜底（纯文本，但不会丢段）

@@ -87,6 +87,10 @@ public class LearnerProfileService {
     }
 
     public Map<String, Object> overview(String subject) {
+        return overview(subject, true);
+    }
+
+    public Map<String, Object> overview(String subject, boolean includeAiInsight) {
         String sub = (subject == null || subject.isBlank() || "all".equalsIgnoreCase(subject)) ? null : subject.trim();
         Long userId = UserContext.getUserId();
 
@@ -174,20 +178,22 @@ public class LearnerProfileService {
         int reviewedCount = (int) questions.stream()
                 .filter(q -> Integer.valueOf(1).equals(q.getIsReviewed()))
                 .count();
-        double avgMastery = masteries.isEmpty() ? 0.5
-                : masteries.stream().mapToDouble(m -> m.getScore() == null ? 0.5 : m.getScore().doubleValue()).average().orElse(0.5);
+        boolean noData = tasks.isEmpty() && masteries.isEmpty() && reviews.isEmpty();
+        double avgMastery = noData ? 0.0
+                : (masteries.isEmpty() ? 0.0
+                        : masteries.stream().mapToDouble(m -> m.getScore() == null ? 0.0 : m.getScore().doubleValue()).average().orElse(0.0));
         LocalDateTime now = LocalDateTime.now();
         int dueReviews = (int) reviews.stream()
                 .filter(r -> r.getDueAt() == null || !r.getDueAt().isAfter(now))
                 .count();
-        double avgStability = reviews.isEmpty() ? 1.5
-                : reviews.stream().mapToDouble(r -> r.getStability() == null ? 1.0 : r.getStability().doubleValue()).average().orElse(1.5);
+        double avgStability = reviews.isEmpty() ? 0.0
+                : reviews.stream().mapToDouble(r -> r.getStability() == null ? 1.0 : r.getStability().doubleValue()).average().orElse(0.0);
 
-        // 3. 五维认知能力雷达（0-100，确定性公式）
+        // 3. 五维认知能力雷达（0-100，确定性公式；零记录时不虚构高分）
         int conceptErr = errCounts.getOrDefault("概念混淆", 0) + errCounts.getOrDefault("概念不清", 0);
         int calcErr = errCounts.getOrDefault("计算失误", 0) + errCounts.getOrDefault("步骤遗漏", 0);
-        double conceptScore = clampScore(avgMastery * 100.0 - (totalErrors > 0 ? (conceptErr * 28.0 / totalErrors) : 0) + 12);
-        double calcScore = clampScore(86.0 - (totalErrors > 0 ? (calcErr * 36.0 / totalErrors) : 0) - (questions.isEmpty() ? 0 : wrongOrHalf * 10.0 / questions.size()));
+        double conceptScore = noData ? 0.0 : clampScore(avgMastery * 100.0 - (totalErrors > 0 ? (conceptErr * 28.0 / totalErrors) : 0) + 12);
+        double calcScore = noData ? 0.0 : clampScore(86.0 - (totalErrors > 0 ? (calcErr * 36.0 / totalErrors) : 0) - (questions.isEmpty() ? 0 : wrongOrHalf * 10.0 / questions.size()));
 
         double positiveGain = 0;
         int gainSamples = 0;
@@ -197,7 +203,7 @@ public class LearnerProfileService {
                 gainSamples++;
             }
         }
-        double transferScore = clampScore(58.0 + avgMastery * 26.0 + (gainSamples > 0 ? positiveGain * 80.0 / gainSamples : 4.0));
+        double transferScore = noData ? 0.0 : clampScore(58.0 + avgMastery * 26.0 + (gainSamples > 0 ? positiveGain * 80.0 / gainSamples : 4.0));
 
         // 前置基础牢固度：检查作为先修节点的知识点掌握均分
         List<Double> prereqScores = new ArrayList<>();
@@ -209,10 +215,10 @@ public class LearnerProfileService {
         double foundationBase = prereqScores.isEmpty()
                 ? avgMastery
                 : prereqScores.stream().mapToDouble(Double::doubleValue).average().orElse(avgMastery);
-        double foundationScore = clampScore(foundationBase * 100.0 + 6.0);
+        double foundationScore = noData ? 0.0 : clampScore(foundationBase * 100.0 + 6.0);
 
-        double onTimeRatio = reviews.isEmpty() ? 0.72 : Math.max(0.25, 1.0 - (dueReviews * 0.45 / Math.max(1, reviews.size())));
-        double memoryScore = clampScore(Math.min(100.0, 42.0 + Math.log1p(avgStability) * 22.0) * 0.65 + onTimeRatio * 35.0);
+        double onTimeRatio = reviews.isEmpty() ? 0.0 : Math.max(0.25, 1.0 - (dueReviews * 0.45 / Math.max(1, reviews.size())));
+        double memoryScore = noData ? 0.0 : clampScore(Math.min(100.0, 42.0 + Math.log1p(avgStability) * 22.0) * 0.65 + onTimeRatio * 35.0);
 
         List<Map<String, Object>> dimensions = List.of(
                 dim("概念精准度", conceptScore, "基于知识点掌握度与概念混淆错题占比综合计算"),
@@ -275,36 +281,72 @@ public class LearnerProfileService {
         result.put("completedDays", planState.get("completedDays"));
         result.put("streakDays", planState.get("streakDays"));
         result.put("subjectMatrix", subjectMatrix);
-        result.put("insight", buildInsight(sub, dimensions, archetype, errorDna, leverageTargets));
+        if (includeAiInsight) {
+            result.put("insight", buildInsight(sub, dimensions, archetype, errorDna, leverageTargets));
+        } else {
+            result.put("insight", Map.of("summary", "", "model", "skipped"));
+        }
         return result;
     }
 
     public Map<String, Object> checkin(String subject, Integer planDay, Boolean checked, String note) {
-        String sub = (subject == null || subject.isBlank()) ? "math_high" : subject.trim();
+        String sub = (subject == null || subject.isBlank() || "all".equalsIgnoreCase(subject.trim()))
+                ? null : subject.trim();
         int day = Math.max(1, Math.min(7, planDay == null ? 1 : planDay));
         boolean flag = Boolean.TRUE.equals(checked);
         LocalDateTime now = LocalDateTime.now();
-        StudyPlanCheckin existing = checkinMapper.selectOne(new LambdaQueryWrapper<StudyPlanCheckin>()
-                .eq(StudyPlanCheckin::getSubject, sub)
-                .eq(StudyPlanCheckin::getPlanDay, day));
-        if (existing == null) {
-            StudyPlanCheckin row = new StudyPlanCheckin();
-            row.setUserId(UserContext.getUserId());
-            row.setSubject(sub);
-            row.setPlanDay(day);
-            row.setChecked(flag ? 1 : 0);
-            row.setNote(note);
-            row.setUpdatedAt(now);
-            checkinMapper.insert(row);
+        if (sub == null) {
+            if (!flag) {
+                for (StudyPlanCheckin row : checkinMapper.selectList(new LambdaQueryWrapper<StudyPlanCheckin>()
+                        .eq(StudyPlanCheckin::getPlanDay, day))) {
+                    row.setChecked(0);
+                    row.setNote(note);
+                    row.setUpdatedAt(now);
+                    checkinMapper.updateById(row);
+                }
+            } else {
+                StudyPlanCheckin existing = checkinMapper.selectOne(new LambdaQueryWrapper<StudyPlanCheckin>()
+                        .eq(StudyPlanCheckin::getSubject, "all")
+                        .eq(StudyPlanCheckin::getPlanDay, day));
+                if (existing == null) {
+                    StudyPlanCheckin row = new StudyPlanCheckin();
+                    row.setUserId(UserContext.getUserId());
+                    row.setSubject("all");
+                    row.setPlanDay(day);
+                    row.setChecked(1);
+                    row.setNote(note);
+                    row.setUpdatedAt(now);
+                    checkinMapper.insert(row);
+                } else {
+                    existing.setChecked(1);
+                    existing.setNote(note);
+                    existing.setUpdatedAt(now);
+                    checkinMapper.updateById(existing);
+                }
+            }
         } else {
-            existing.setChecked(flag ? 1 : 0);
-            existing.setNote(note);
-            existing.setUpdatedAt(now);
-            checkinMapper.updateById(existing);
+            StudyPlanCheckin existing = checkinMapper.selectOne(new LambdaQueryWrapper<StudyPlanCheckin>()
+                    .eq(StudyPlanCheckin::getSubject, sub)
+                    .eq(StudyPlanCheckin::getPlanDay, day));
+            if (existing == null) {
+                StudyPlanCheckin row = new StudyPlanCheckin();
+                row.setUserId(UserContext.getUserId());
+                row.setSubject(sub);
+                row.setPlanDay(day);
+                row.setChecked(flag ? 1 : 0);
+                row.setNote(note);
+                row.setUpdatedAt(now);
+                checkinMapper.insert(row);
+            } else {
+                existing.setChecked(flag ? 1 : 0);
+                existing.setNote(note);
+                existing.setUpdatedAt(now);
+                checkinMapper.updateById(existing);
+            }
         }
 
         Map<String, Object> state = buildPlanState(sub);
-        state.put("subject", sub);
+        state.put("subject", sub == null ? "all" : sub);
         state.put("planDay", day);
         state.put("checked", flag);
         state.put("note", note);

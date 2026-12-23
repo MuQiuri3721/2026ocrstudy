@@ -181,7 +181,8 @@ export const api = {
         })
       )
       return Array.isArray(raw) && raw.length ? raw : structuredClone(DEFAULT_SUBJECT_PACKS)
-    } catch {
+    } catch (err) {
+      console.warn('[listSubjects] 实时学科列表获取失败，回退内置配置', err)
       return structuredClone(DEFAULT_SUBJECT_PACKS)
     }
   },
@@ -464,7 +465,14 @@ export const api = {
       }, 1800)
       return structuredClone(found)
     }
-    return unwrap(await http.post<ApiResponse<ParseTaskItem>>(`/tasks/${taskId}/retry`, undefined, { timeout: AI_REQUEST_TIMEOUT_MS }))
+    const raw = unwrap(
+      await http.post<ApiResponse<Record<string, unknown>>>(
+        `/tasks/${taskId}/retry`,
+        undefined,
+        { timeout: AI_REQUEST_TIMEOUT_MS }
+      )
+    )
+    return adaptLiveTask(raw)
   },
 
   async reanalyzeTask(taskId: number): Promise<ParseTaskItem> {
@@ -481,7 +489,14 @@ export const api = {
       }, 1600)
       return structuredClone(found)
     }
-    return unwrap(await http.post<ApiResponse<ParseTaskItem>>(`/tasks/${taskId}/reanalyze`, undefined, { timeout: AI_REQUEST_TIMEOUT_MS }))
+    const raw = unwrap(
+      await http.post<ApiResponse<Record<string, unknown>>>(
+        `/tasks/${taskId}/reanalyze`,
+        undefined,
+        { timeout: AI_REQUEST_TIMEOUT_MS }
+      )
+    )
+    return adaptLiveTask(raw)
   },
 
   async deleteTask(taskId: number): Promise<void> {
@@ -523,7 +538,7 @@ export const api = {
       throw new Error('题目不存在')
     }
     const raw = unwrap(await http.patch<ApiResponse<Record<string, unknown>>>(`/questions/${questionId}`, payload))
-    return adaptLiveQuestion(raw, 0, 0)
+    return adaptLiveQuestion(raw, Number(raw?.taskId ?? 0), 0)
   },
 
   async getTaskAnalysis(taskId: number): Promise<TaskAnalysisBundle> {
@@ -744,7 +759,7 @@ export const api = {
     const newDifficulty = Number(updated?.difficulty ?? 5)
     const nextDueAt = updated?.dueAt ? String(updated.dueAt).replace('T', ' ').slice(0, 16) : ''
     return {
-      nextIntervalDays: Math.max(1, Math.round(newStability)),
+      nextIntervalDays: rating === 1 ? 0 : Math.max(1, Math.round(newStability)),
       nextDueAt,
       newStability,
       newDifficulty
@@ -839,7 +854,12 @@ export const api = {
     const params: Record<string, unknown> = {}
     if (cleanSubject) params.subject = cleanSubject
     if (taskId) params.taskId = taskId
-    return unwrap(await http.get<ApiResponse<ObsidianVaultPreview>>('/export/obsidian/preview', { params }))
+    return unwrap(
+      await http.get<ApiResponse<ObsidianVaultPreview>>('/export/obsidian/preview', {
+        params,
+        timeout: AI_REQUEST_TIMEOUT_MS
+      })
+    )
   },
 
   async getObsidianGraph(subject?: string): Promise<ObsidianGraphResponse> {
@@ -850,7 +870,8 @@ export const api = {
     }
     return unwrap(
       await http.get<ApiResponse<ObsidianGraphResponse>>('/export/obsidian/graph', {
-        params: cleanSubject ? { subject: cleanSubject } : undefined
+        params: cleanSubject ? { subject: cleanSubject } : undefined,
+        timeout: AI_REQUEST_TIMEOUT_MS
       })
     )
   },
@@ -874,11 +895,11 @@ export const api = {
       }
     }
     return unwrap(
-      await http.post<ApiResponse<ObsidianLocalSyncResponse>>('/export/obsidian/sync-local', {
-        vaultDirName,
-        subject: cleanSubject,
-        taskId
-      })
+      await http.post<ApiResponse<ObsidianLocalSyncResponse>>(
+        '/export/obsidian/sync-local',
+        { vaultDirName, subject: cleanSubject, taskId },
+        { timeout: AI_REQUEST_TIMEOUT_MS }
+      )
     )
   },
 
@@ -937,7 +958,8 @@ export const api = {
     if (taskId) params.taskId = taskId
     const res = await http.get<Blob>('/export/obsidian/vault', {
       params,
-      responseType: 'blob'
+      responseType: 'blob',
+      timeout: AI_REQUEST_TIMEOUT_MS
     })
     return res.data
   },
@@ -986,7 +1008,8 @@ export const api = {
           createdAt: row.createdAt ? String(row.createdAt) : undefined
         }
       })
-    } catch {
+    } catch (err) {
+      console.warn('[getSocraticHistory] 获取苏格拉底对话历史失败', err)
       return []
     }
   },
@@ -1167,10 +1190,11 @@ export const api = {
       return buildDemoAdaptiveQuiz(cleanSubject, count, demoTasks, demoQuestions, demoVariants)
     }
     return unwrap(
-      await http.post<ApiResponse<AdaptiveQuizResponse>>('/quiz/adaptive/generate', {
-        subject: cleanSubject,
-        count
-      })
+      await http.post<ApiResponse<AdaptiveQuizResponse>>(
+        '/quiz/adaptive/generate',
+        { subject: cleanSubject, count },
+        { timeout: AI_REQUEST_TIMEOUT_MS }
+      )
     )
   },
 
@@ -1268,6 +1292,7 @@ export const api = {
   /** 学科 AI 对话：苏格拉底引导 / 直接讲解 */
   async chat(payload: {
     mode: ChatMode
+    effort?: 'light' | 'socratic' | 'deep'
     subject?: string
     threadId?: number
     messages: Array<{ role: 'user' | 'assistant'; content: string }>

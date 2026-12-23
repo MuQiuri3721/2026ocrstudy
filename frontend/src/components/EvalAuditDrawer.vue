@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { CheckCircle2, FileCheck2, Gauge, ShieldCheck, Sparkles } from 'lucide-vue-next'
+import { useSubjectStore } from '@/stores/subject'
 
 defineProps<{
   modelValue: boolean
@@ -9,6 +11,8 @@ const emit = defineEmits<{
   (e: 'update:modelValue', v: boolean): void
 }>()
 
+const subjectStore = useSubjectStore()
+
 interface MetricCard {
   label: string
   value: string
@@ -16,12 +20,28 @@ interface MetricCard {
   tone?: 'indigo' | 'jade' | 'vermilion' | 'amber'
 }
 
-const kbMetrics: MetricCard[] = [
-  { label: '全学段示范知识点', value: '4,556', detail: '30 个学科分片包（小学/初中/高中/大学 408 与工科基础）', tone: 'indigo' },
-  { label: '四类分片知识卡片', value: '40,448', detail: '30 包合计 · 含原创 Apache-2.0 计算机 408 等 6,531 条先修边', tone: 'indigo' },
-  { label: '分片 FAISS P95', value: '≤ 1.5 ms', detail: '30 包 IndexFlatIP，LRU ≤ 3 懒加载', tone: 'jade' },
-  { label: '当前自动化回归', value: '以验收报告为准', detail: '测试数量与结果随代码变化，请查阅当次项目审计与验收记录', tone: 'indigo' }
-]
+const kbMetrics = computed<MetricCard[]>(() => {
+  const packs = subjectStore.packs
+  const totalKps = packs.reduce((s, p) => s + (p.kpCount || 0), 0)
+  const totalCards = packs.reduce((s, p) => s + (p.chunkCount || 0), 0)
+  const totalEdges = packs.reduce((s, p) => s + (p.edgeCount || 0), 0)
+  return [
+    {
+      label: '全学段示范知识点',
+      value: totalKps.toLocaleString(),
+      detail: `${packs.length} 个学科分片包（小学/初中/高中/大学 408 与工科基础）`,
+      tone: 'indigo'
+    },
+    {
+      label: '四类分片知识卡片',
+      value: totalCards.toLocaleString(),
+      detail: `${packs.length} 包合计 · 含原创 Apache-2.0 计算机 408 等 ${totalEdges.toLocaleString()} 条先修边`,
+      tone: 'indigo'
+    },
+    { label: '分片 FAISS P95', value: '≤ 1.5 ms', detail: `${packs.length} 包 IndexFlatIP，LRU ≤ 3 懒加载`, tone: 'jade' },
+    { label: '当前自动化回归', value: '以验收报告为准', detail: '测试数量与结果随代码变化，请查阅当次项目审计与验收记录', tone: 'indigo' }
+  ]
+})
 
 const evalRows = [
   { metric: '60 题基准 · 知识点 Top-3 / Top-5', target: '≥ 85.0%', actual: '97.73% / 97.73%', status: 'PASS', note: '基准集 60 条 · 有效样本 44 · 端到端 P95 29.16 ms' },

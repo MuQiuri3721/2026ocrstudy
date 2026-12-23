@@ -6,6 +6,7 @@ import java.util.List;
 public record ReviewItemView(
         Long id,
         Long questionId,
+        Long taskId,
         String qid,
         String stem,
         String studentAnswer,

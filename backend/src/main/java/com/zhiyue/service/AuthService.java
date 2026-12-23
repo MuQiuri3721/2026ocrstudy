@@ -114,8 +114,6 @@ public class AuthService {
         if (conflictingPhone != null && conflictingPhone > 0) {
             throw new BizException(409, "用户名或手机号与已有账号标识冲突");
         }
-        verifySmsCode(request.phone(), request.smsCode());
-
         Long exists = userMapper.selectCount(new LambdaQueryWrapper<SysUser>()
                 .eq(SysUser::getUsername, request.username()));
         if (exists != null && exists > 0) {
@@ -128,6 +126,7 @@ public class AuthService {
                 throw new BizException("邮箱已被注册");
             }
         }
+        verifySmsCode(request.phone(), request.smsCode());
 
         SysUser user = new SysUser();
         user.setUsername(request.username());

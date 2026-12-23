@@ -240,16 +240,28 @@ export function adaptLiveAnalysis(raw: AnyRec, taskId: number): TaskAnalysisBund
     })
 
     const rootRaw = parseJsonSafe<AnyRec[]>(item.rootCauseChain, [])
-    const rootCauseChain: PrerequisiteNode[] = rootRaw.map((n, i) => ({
-      code: String(n.code || `KP-${i + 1}`),
-      name: String(n.name || n.code || '先修知识点'),
-      chapter: String(n.chapter || n.module || '对应学科章节'),
-      depth: Number(n.depth ?? i),
-      mastery: Number(n.mastery ?? 0.5),
-      examWeight: Number(n.examWeight ?? 1.0),
-      isTarget: i === 0,
-      isRootCause: i === rootRaw.length - 1 && rootRaw.length > 1
-    }))
+    const hasExplicitOrder = rootRaw.some((n) => n.isTarget === true || Number(n.depth) === 0)
+    const normalizedRoot = hasExplicitOrder
+      ? [...rootRaw].sort((a, b) => Number(a.depth ?? 0) - Number(b.depth ?? 0))
+      : [...rootRaw].sort((a, b) => Number(a.depth ?? 1) - Number(b.depth ?? 1))
+    const maxRootDepth = Math.max(...normalizedRoot.map((n) => Number(n.depth ?? 1)), 1)
+    const rootCauseChain: PrerequisiteNode[] = normalizedRoot.map((n, i) => {
+      const code = String(n.code || `KP-${i + 1}`)
+      const depth = Number(n.depth ?? i)
+      return {
+        code,
+        name: String(n.name || KNOWN_KP_NAMES[code] || code || '先修知识点'),
+        chapter: String(n.chapter || n.module || '对应学科章节'),
+        depth,
+        mastery: Number(n.mastery ?? 0.5),
+        examWeight: Number(n.examWeight ?? 1.0),
+        isTarget: n.isTarget != null ? Boolean(n.isTarget) : (hasExplicitOrder ? depth === 0 : i === 0),
+        isRootCause:
+          n.isRootCause != null
+            ? Boolean(n.isRootCause)
+            : normalizedRoot.length > 1 && depth === maxRootDepth && i === normalizedRoot.length - 1
+      }
+    })
 
     const rootCauseEdges: PrerequisiteEdge[] = []
     for (let i = 0; i < rootCauseChain.length - 1; i++) {
@@ -367,7 +379,7 @@ export function adaptLiveGraph(raw: AnyRec, targetCode: string): PrerequisiteGra
       name: String(n.name || code),
       chapter: String(n.chapter || n.module || '对应学科章节'),
       depth,
-      mastery: Number(n.mastery ?? (code === targetCode ? 0.42 : 0.65)),
+      mastery: n.mastery != null ? Number(n.mastery) : 0,
       examWeight: Number(n.examWeight ?? 1.0),
       isTarget: code === targetCode,
       isRootCause: depth === maxDepth && maxDepth > 0
@@ -399,6 +411,10 @@ export function adaptLiveMasteryOverview(raw: AnyRec): MasteryOverview {
     chapterBucket.set(label, cur)
   }
 
+  const backendChapters = Array.isArray(raw.chapterDistribution)
+    ? (raw.chapterDistribution as AnyRec[])
+    : []
+
   return {
     overallMastery: Number(avgMastery.toFixed(3)),
     analyzedTasks:
@@ -413,13 +429,19 @@ export function adaptLiveMasteryOverview(raw: AnyRec): MasteryOverview {
     reviewedRate: raw.reviewedRate != null ? Number(raw.reviewedRate) : 0,
     // 后端未返回时按 0 处理，不再拿薄弱点数量冒充待复习数（会与复习页条数矛盾）
     dueReviewCount: raw.dueReviewCount != null ? Number(raw.dueReviewCount) : 0,
-    chapterDistribution: Array.from(chapterBucket.entries())
-      .slice(0, 7)
-      .map(([chapter, b]) => ({
-        chapter,
-        mastery: Number((b.sum / Math.max(1, b.cnt)).toFixed(3)),
-        questionCount: b.cnt
-      })),
+    chapterDistribution: backendChapters.length
+      ? backendChapters.slice(0, 7).map((c) => ({
+          chapter: String(c.chapter || '专题').slice(0, 8),
+          mastery: Number(Number(c.avgMastery ?? c.mastery ?? 0).toFixed(3)),
+          questionCount: Number(c.count ?? c.questionCount ?? 1)
+        }))
+      : Array.from(chapterBucket.entries())
+          .slice(0, 7)
+          .map(([chapter, b]) => ({
+            chapter,
+            mastery: Number((b.sum / Math.max(1, b.cnt)).toFixed(3)),
+            questionCount: b.cnt
+          })),
     errorTypeDistribution: errs.map((e) => ({
       type: String(e.error_type ?? e.type ?? e.errorType ?? '待确认'),
       count: Number(e.cnt ?? e.count ?? 0)

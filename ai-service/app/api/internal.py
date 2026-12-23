@@ -327,6 +327,7 @@ async def chat(
         raise HTTPException(status_code=400, detail="messages required")
 
     mode = str(payload.get("mode") or "direct").strip().lower()
+    effort = str(payload.get("effort") or "").strip().lower() or None
     raw_subject = str(payload.get("subject") or "math_high").strip() or "math_high"
     last_user = ""
     for item in reversed(messages):
@@ -353,6 +354,7 @@ async def chat(
     res = generate_chat_reply(
         pipeline.llm,
         mode=mode,
+        effort=effort,
         messages=messages,
         subject=subject,
         retrievals=retrievals,

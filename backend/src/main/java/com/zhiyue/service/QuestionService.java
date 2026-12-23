@@ -241,7 +241,7 @@ public class QuestionService {
         boolean processed = "processed".equalsIgnoreCase(question.getBboxCoord());
         Integer pageWidth = page == null ? null : (processed ? page.getProcessedWidth() : page.getRawWidth());
         Integer pageHeight = page == null ? null : (processed ? page.getProcessedHeight() : page.getRawHeight());
-        return new QuestionView(question.getId(), question.getQid(), question.getBbox(),
+        return new QuestionView(question.getId(), question.getTaskId(), question.getQid(), question.getBbox(),
                 question.getBboxCoord(), page == null ? null : page.getPageNo(), pageWidth, pageHeight,
                 question.getStem(), question.getOriginalStem(),
                 question.getAnswerText(), question.getOriginalAnswer(), question.getMarkType(),

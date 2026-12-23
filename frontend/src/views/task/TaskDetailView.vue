@@ -433,13 +433,21 @@ async function loadAll() {
     variants.value = vs
     void hydrateServerPageImages(t)
     // 默认聚焦首道错题，直奔核心归因体验；带 ?q= 参数时优先落到指定题
+    const wantedV = Number(route.query.v || 0)
+    const matchedVariant = Number.isFinite(wantedV) && wantedV > 0
+      ? vs.find((v) => v.id === wantedV)
+      : undefined
     const wantedQ = String(route.query.q || '')
     const byQuery = wantedQ
       ? qs.find((q) => String(q.id) === wantedQ || q.qid === wantedQ)
-      : undefined
+      : (matchedVariant ? qs.find((q) => q.id === matchedVariant.questionId) : undefined)
     const firstWrong = qs.find((q) => q.markType === 'wrong') ?? qs.find((q) => q.markType === 'half')
     selectedQuestionId.value = byQuery?.id ?? firstWrong?.id ?? qs[0]?.id ?? null
-    if (byQuery) {
+    if (matchedVariant) {
+      activeTab.value = 'variants'
+      revealedVariants.value[matchedVariant.id] = true
+    }
+    if (byQuery || matchedVariant) {
       await nextTick()
       document.querySelector('.viewer-shell')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
     }

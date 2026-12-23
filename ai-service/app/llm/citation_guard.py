@@ -25,7 +25,11 @@ def validate_citations(
     mapping: dict[str, list[str]] = {}
     for item in citations:
         claim_id = str(item.get("claim_id", ""))
-        codes = [str(code) for code in item.get("chunk_codes", [])]
+        raw_codes = item.get("chunk_codes", [])
+        if isinstance(raw_codes, str):
+            codes = [raw_codes] if raw_codes.strip() else []
+        else:
+            codes = [str(code) for code in (raw_codes or [])]
         mapping.setdefault(claim_id, []).extend(codes)
 
     for claim in claims:

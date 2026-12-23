@@ -209,8 +209,9 @@ public class InteractiveStudyController {
             question = "将题干已知量代入该核心关系后，决定下一步分支的关键量是什么？";
         } else {
             stepTitle = "核对溯源拆解";
-            guide = roundPrefix + ack + "完整溯源拆解：核心依据为「" + basis + "」。针对原卷「" + errorType
-                    + "」偏差，规范路径是先核验前提定义域/边界，再代入核心关系推导并回代验证。";
+            String errorLabel = errorType.isEmpty() ? "本题核心思路偏差" : "原卷「" + errorType + "」偏差";
+            guide = roundPrefix + ack + "完整溯源拆解：核心依据为「" + basis + "」。针对" + errorLabel
+                    + "，规范路径是先核验前提定义域/边界，再代入核心关系推导并回代验证。";
             question = "合上解析后，你能总结出下次遇到同类题的「第一避坑检查项」吗？";
         }
 

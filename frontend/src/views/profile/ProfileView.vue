@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, nextTick, onActivated, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, nextTick, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
 import LoadErrorState from '@/components/LoadErrorState.vue'
@@ -69,6 +69,9 @@ async function toggleDay(dayKey: string) {
 function renderRadar() {
   if (!radarEl.value || !profile.value) return
   if (!radarEl.value.clientWidth || !radarEl.value.clientHeight) return
+  if (!stopObserve) {
+    stopObserve = autoResize(radarEl.value, handleResize)
+  }
   radarChart = initChart(radarEl.value, radarChart)
   const dims = profile.value.dimensions
   radarChart.setOption({
@@ -142,7 +145,6 @@ let profileActivatedOnce = false
 onMounted(() => {
   loadAll()
   window.addEventListener('resize', handleResize)
-  stopObserve = autoResize(radarEl.value, handleResize)
 })
 
 onActivated(() => {
@@ -152,6 +154,10 @@ onActivated(() => {
   }
   loadAll()
   window.addEventListener('resize', handleResize)
+})
+
+onDeactivated(() => {
+  window.removeEventListener('resize', handleResize)
 })
 
 onBeforeUnmount(() => {
@@ -482,6 +488,7 @@ onBeforeUnmount(() => {
   position: relative;
   min-width: 0;
   max-width: 100%;
+  overflow-x: clip;
   box-sizing: border-box;
 }
 

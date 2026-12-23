@@ -174,7 +174,7 @@ onBeforeUnmount(() => {
     <div class="hx-atmo" aria-hidden="true" />
     <header class="page-header hx-masthead">
       <div>
-        <div class="page-header__eyebrow hx-eyebrow">试卷档案 · 杂志索引目录</div>
+        <div class="page-header__eyebrow hx-eyebrow">试卷档案 · 全学科解析台账</div>
         <h1 class="page-header__title hx-title">历史试卷台账</h1>
         <p class="page-header__subtitle hx-subtitle">
           完整记录每次试卷解析与归因档案；支持部分完成任务免重识续跑、打印级 PDF 报告与双链笔记一键导出。

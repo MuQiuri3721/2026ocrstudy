@@ -93,7 +93,41 @@ const TAG_MAP: Record<string, string> = {
   metacognition: '认知画像',
   moc: '总览',
   vault: '双链库',
-  mistake: '错题'
+  mistake: '错题',
+  exam: '试卷归档',
+  paper: '试卷归档',
+  note: '笔记',
+  kp: '知识点',
+  college_math: '高等数学',
+  linear_algebra: '线性代数',
+  college_physics: '大学物理',
+  digital_circuit: '数字电子技术',
+  analog_circuit: '模拟电子技术',
+  cs_408: '计算机 408',
+  programming: '程序设计(C)',
+  math_high: '高中数学',
+  physics_high: '高中物理',
+  chemistry_high: '高中化学',
+  biology_high: '高中生物',
+  english_high: '高中英语',
+  chinese_high: '高中语文',
+  geography_high: '高中地理',
+  history_high: '高中历史',
+  politics_high: '高中思政',
+  math_junior: '初中数学',
+  physics_junior: '初中物理',
+  chemistry_junior: '初中化学',
+  biology_junior: '初中生物',
+  english_junior: '初中英语',
+  chinese_junior: '初中语文',
+  geography_junior: '初中地理',
+  history_junior: '初中历史',
+  morality_junior: '初中道法',
+  math_primary: '小学数学',
+  chinese_primary: '小学语文',
+  english_primary: '小学英语',
+  science_primary: '小学科学',
+  morality_primary: '小学道法'
 }
 
 export function formatKnowledgeTag(tag?: string | null): string {
@@ -101,5 +135,6 @@ export function formatKnowledgeTag(tag?: string | null): string {
   if (!raw) return ''
   const lower = raw.toLowerCase()
   if (TAG_MAP[lower]) return TAG_MAP[lower]
-  return raw.replace(/^(?:zhiyue|status|obsidian)\//i, '')
+  const stripped = raw.replace(/^(?:zhiyue|status|obsidian|subject)\//i, '')
+  return TAG_MAP[stripped.toLowerCase()] || stripped
 }

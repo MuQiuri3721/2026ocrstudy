@@ -21,9 +21,10 @@ const router = useRouter()
         当前访问路径不存在或已归档。你可以返回学情诊断看板，或回到双链知识库重新检索目标节点。
       </p>
       <div class="orbit-actions">
-        <el-button type="primary" @click="router.push('/dashboard')">
-          <Compass :size="15" style="margin-right: 6px" />返回学情看板
+        <el-button type="primary" @click="router.push('/')">
+          <Compass :size="15" style="margin-right: 6px" />返回产品首页
         </el-button>
+        <el-button @click="router.push('/dashboard')">进入学情看板</el-button>
         <el-button @click="router.back()">
           <ArrowLeft :size="15" style="margin-right: 6px" />返回上一页
         </el-button>

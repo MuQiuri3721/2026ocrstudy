@@ -25,6 +25,40 @@ const referencedChunks = ref<KnowledgeChunkDetail[]>([])
 
 const wrongQuestions = computed(() => questions.value.filter((q) => q.markType === 'wrong' || q.markType === 'half'))
 
+const effectiveWeakPoints = computed(() => {
+  const fromAnalysis = analysis.value?.weakPoints || []
+  if (fromAnalysis.length) return fromAnalysis
+  const derived = new Map<
+    string,
+    { kpCode: string; kpName: string; chapter: string; mastery: number | null; examWeight: number | null; rootCauseName?: string }
+  >()
+  for (const q of wrongQuestions.value) {
+    const qa = getAnalysis(q.id)
+    const rootName = qa?.rootCauseChain?.length
+      ? [...qa.rootCauseChain].sort((a, b) => b.depth - a.depth)[0]?.name
+      : undefined
+    for (const kp of q.knowledgePoints || []) {
+      if (!derived.has(kp.kpCode)) {
+        derived.set(kp.kpCode, {
+          kpCode: kp.kpCode,
+          kpName: kp.kpName || kp.kpCode,
+          chapter: task.value?.subjectName || '对应学科章节',
+          mastery: null,
+          examWeight: null,
+          rootCauseName: rootName
+        })
+      }
+    }
+  }
+  return Array.from(derived.values())
+})
+
+function hasDistinctAdvice(qa: { diagnosticAdvice?: string; claims?: Array<{ text: string }> } | null): boolean {
+  const adv = (qa?.diagnosticAdvice || '').trim()
+  if (!adv) return false
+  return !(qa?.claims || []).some((c) => c.text.trim() === adv)
+}
+
 function getAnalysis(qId: number) {
   return analysis.value?.questionAnalyses.find((a) => a.questionId === qId) || null
 }
@@ -84,7 +118,7 @@ onMounted(async () => {
       <button type="button" class="tb-btn" @click="router.push(backTarget)">
         <ArrowLeft :size="15" />返回试卷归因台
       </button>
-      <div class="tb-hint">朴素黑白学术版式 · 原生 KaTeX 矢量公式 · 建议打印选项勾选「A4 / 无页眉页脚」</div>
+      <div class="tb-hint">朴素黑白版式 · 原生 KaTeX 公式 · 打印建议选「A4 / 无页眉页脚」</div>
       <button type="button" class="tb-btn tb-btn--primary" @click="handlePrint">
         <Printer :size="15" />打印 / 导出矢量 PDF
       </button>
@@ -123,15 +157,21 @@ onMounted(async () => {
             </tr>
           </thead>
           <tbody>
-            <tr v-for="w in analysis.weakPoints" :key="w.kpCode">
+            <tr v-for="w in effectiveWeakPoints" :key="w.kpCode">
               <td>{{ w.kpName }}（{{ w.kpCode }}）</td>
               <td>{{ w.chapter }}</td>
-              <td>{{ Math.round(w.mastery * 100) }}%</td>
-              <td>{{ w.examWeight.toFixed(2) }}</td>
+              <td>{{ w.mastery != null ? `${Math.round(w.mastery * 100)}%` : '待更新' }}</td>
+              <td>{{ w.examWeight != null ? w.examWeight.toFixed(2) : '—' }}</td>
               <td>{{ w.rootCauseName || '—' }}</td>
             </tr>
-            <tr v-if="!analysis.weakPoints.length">
-              <td colspan="5" class="bw-empty">本卷暂无薄弱知识点：题目尚未批改或全部答对，批改后自动回流。</td>
+            <tr v-if="!effectiveWeakPoints.length">
+              <td colspan="5" class="bw-empty">
+                {{
+                  wrongQuestions.length
+                    ? '本卷错题尚未绑定细粒度考点，可在归因台人工校对后重新归因。'
+                    : '本卷暂无薄弱知识点：题目尚未批改或全部答对，批改后自动回流。'
+                }}
+              </td>
             </tr>
           </tbody>
         </table>
@@ -153,10 +193,16 @@ onMounted(async () => {
             <button type="button" class="back-to-paper" @click="backToPaper(q.id)">回到原卷 ↗</button>
           </h3>
           <div class="q-line"><strong>原题：</strong><MathText :content="q.stem" /></div>
-          <div class="q-line"><strong>原卷作答：</strong><MathText :content="q.answerText" /></div>
+          <div class="q-line">
+            <strong>原卷作答：</strong>
+            <MathText v-if="q.answerText && q.answerText.trim()" :content="q.answerText" />
+            <span v-else class="bw-empty">未检出作答</span>
+          </div>
 
           <template v-if="getAnalysis(q.id)">
-            <div class="q-line"><strong>诊断建议：</strong><MathText :content="getAnalysis(q.id)!.diagnosticAdvice" /></div>
+            <div v-if="hasDistinctAdvice(getAnalysis(q.id))" class="q-line">
+              <strong>诊断建议：</strong><MathText :content="getAnalysis(q.id)!.diagnosticAdvice" />
+            </div>
             <ul class="claim-ul">
               <li v-for="c in getAnalysis(q.id)!.claims" :key="c.claimId">
                 <MathText :content="c.text" />
@@ -200,7 +246,9 @@ onMounted(async () => {
 
 <style scoped>
 .report-backdrop {
+  height: 100%;
   min-height: 100vh;
+  overflow-y: auto;
   background: #ECEAE3;
   padding: 24px 16px 64px;
 }

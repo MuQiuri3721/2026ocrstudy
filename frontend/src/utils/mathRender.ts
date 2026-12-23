@@ -35,11 +35,11 @@ const BARE_LATEX_RE =
   /\\(?:frac|dfrac|tfrac)\{[^{}]*\}\{[^{}]*\}|\\(?:sqrt|vec|bar|overline|hat|tilde|dot|ddot|boxed)(?:\[[^\]]*\])?\{[^{}]*\}|\\(?:alpha|beta|gamma|delta|epsilon|varepsilon|zeta|eta|theta|vartheta|lambda|mu|nu|xi|pi|rho|sigma|tau|phi|varphi|chi|psi|omega|Gamma|Delta|Theta|Lambda|Sigma|Phi|Psi|Omega|infty|pm|mp|times|div|cdot|ast|star|le|leq|ge|geq|ne|neq|approx|equiv|sim|simeq|cong|propto|perp|parallel|angle|triangle|circ|degree|partial|nabla|int|iint|iiint|oint|sum|prod|lim|to|rightarrow|leftarrow|leftrightarrow|Rightarrow|Leftarrow|Leftrightarrow|implies|iff|forall|exists|nexists|in|notin|subset|subseteq|supset|supseteq|cup|cap|emptyset|varnothing|therefore|because|cdots|ldots|vdots|ddots)\b(?:\s*(?:_|\^)\s*(?:\{[^{}]*\}|[A-Za-z0-9+-]+))*/g
 
 /**
- * 兜底匹配未加 $...$ 的常见裸数学上下标（如 H_0、S_x^2、σ^2、0.005^2），
- * 同时避开代码下划线变量名（user_id、task_no 等）与占位符（@@ZHIYUE_MATH_0@@）。
+ * 兜底匹配未加 $...$ 的常见裸数学上下标（如 H_0、S_x^2、2a_n、σ^2、0.005^2），
+ * 允许数字系数紧贴变量（如 2a_n、3x^2），同时避开代码下划线变量名（user_id、task_no 等）与占位符（@@ZHIYUE_MATH_0@@）。
  */
 const BARE_SCRIPT_RE =
-  /(?<![A-Za-z0-9_@])(?:[A-Za-zα-ωΑ-Ω](?:_(?:\{[^{}]+\}|[0-9+-]+|[A-Za-z0-9](?![A-Za-z0-9_]))|\^(?:\{[^{}]+\}|[0-9+-]+|[A-Za-z0-9](?![A-Za-z0-9_]))){1,2}|\d+(?:\.\d+)?\^(?:\{[^{}]+\}|[0-9+-]+|[A-Za-z0-9](?![A-Za-z0-9_])))/g
+  /(?<![A-Za-z_@])(?:[A-Za-zα-ωΑ-Ω](?:_(?:\{[^{}]+\}|[0-9+-]+|[A-Za-z0-9](?![A-Za-z0-9_]))|\^(?:\{[^{}]+\}|[0-9+-]+|[A-Za-z0-9](?![A-Za-z0-9_]))){1,2}|\d+(?:\.\d+)?\^(?:\{[^{}]+\}|[0-9+-]+|[A-Za-z0-9](?![A-Za-z0-9_])))/g
 
 /**
  * 将含 LaTeX（$...$ / $$...$$ / \(...\) / \[...\] 及裸符号/上下标）与 **粗体** 的文本安全渲染为 HTML：

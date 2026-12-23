@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref } from 'vue'
+import { computed, nextTick, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
 import {
@@ -45,9 +45,18 @@ const { isMobile } = useViewport()
 const selectedFile = ref<File | null>(null)
 const dropzoneHover = ref(false)
 const uploadedInfo = ref<{ fileId: number; pageCount: number; fileName: string } | null>(null)
-const pageRange = ref('1-2')
+const pageRange = ref('1-1')
 const parseMode = ref<'fast' | 'precise'>('precise')
-const subject = ref(subjectStore.activeSubject === 'all' ? 'math_high' : subjectStore.activeSubject)
+const subject = ref(subjectStore.activeSubject === 'all' ? 'college_math' : subjectStore.activeSubject)
+
+watch(
+  () => subjectStore.activeSubject,
+  (next) => {
+    if (next && next !== 'all') {
+      subject.value = next
+    }
+  }
+)
 const uploading = ref(false)
 const retrying = ref(false)
 const submitGlowOpen = ref(false)
@@ -182,6 +191,9 @@ async function handleSelectedFile(raw: File) {
   releasePreview()
   if (f.type.startsWith('image/')) {
     previewUrl.value = URL.createObjectURL(f)
+    pageRange.value = '1-1'
+  } else if (f.type === 'application/pdf' || /\.pdf$/i.test(f.name)) {
+    if (pageRange.value === '1-1') pageRange.value = '1-4'
   }
   if (compressed.compressed) {
     toast.info(
@@ -194,7 +206,11 @@ async function onFileChange(e: Event) {
   const input = e.target as HTMLInputElement
   const raw = input.files?.[0]
   if (!raw) return
-  await handleSelectedFile(raw)
+  try {
+    await handleSelectedFile(raw)
+  } finally {
+    input.value = ''
+  }
 }
 
 async function onDrop(e: DragEvent) {

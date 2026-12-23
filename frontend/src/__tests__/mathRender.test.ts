@@ -34,4 +34,12 @@ describe('renderMathHtml', () => {
     expect(html).not.toContain('katex-error')
     expect(html).toContain('user_id 与 task_no')
   })
+
+  it('renders bare subscripts and superscripts immediately preceded by numeric coefficients', () => {
+    const html = renderMathHtml('递推式 a_{n+1}=2a_n+1 与多项式 3x^2-6x+1，且保持 foo_bar 不变')
+    expect(html).toContain('katex-html')
+    expect(html).not.toContain('2a_n')
+    expect(html).not.toContain('3x^2')
+    expect(html).toContain('foo_bar')
+  })
 })

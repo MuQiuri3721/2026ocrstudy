@@ -918,7 +918,8 @@ useSwipe(mobileSwipeEl, {
 
           <div class="student-answer">
             <span class="ans-label">原卷作答：</span>
-            <MathText :content="selectedQuestion.answerText" />
+            <MathText v-if="selectedQuestion.answerText && selectedQuestion.answerText.trim()" :content="selectedQuestion.answerText" />
+            <span v-else class="ans-empty">未检出作答（可点击右上角「人工校对」补录）</span>
           </div>
 
           <div v-if="visibleKnowledgePoints.length" class="kp-row">
@@ -955,7 +956,13 @@ useSwipe(mobileSwipeEl, {
                 </span>
               </div>
               <NotesHighlighter :key="selectedQuestion.id">
-                <div class="advice-box">
+                <div
+                  v-if="
+                    selectedAnalysis.diagnosticAdvice &&
+                    !selectedAnalysis.claims.some((c) => c.text.trim() === selectedAnalysis!.diagnosticAdvice.trim())
+                  "
+                  class="advice-box"
+                >
                   <MathText :content="selectedAnalysis.diagnosticAdvice" block />
                 </div>
                 <div class="claims-list">
@@ -1286,7 +1293,8 @@ useSwipe(mobileSwipeEl, {
 
         <div class="student-answer">
           <span class="ans-label">原卷作答：</span>
-          <MathText :content="selectedQuestion.answerText" />
+          <MathText v-if="selectedQuestion.answerText && selectedQuestion.answerText.trim()" :content="selectedQuestion.answerText" />
+          <span v-else class="ans-empty">未检出作答（点击下方「人工校对」补录）</span>
         </div>
 
         <div class="m-q-ops">
@@ -1319,9 +1327,35 @@ useSwipe(mobileSwipeEl, {
           <template v-if="selectedAnalysis">
             <div class="diag-banner">
               <span class="red-stamp">{{ selectedAnalysis.errorType }}</span>
+              <span class="sim-chip num-tabular">支撑下界 {{ selectedAnalysis.minSupportSim.toFixed(2) }}</span>
             </div>
-            <div class="advice-box">
+            <div
+              v-if="
+                selectedAnalysis.diagnosticAdvice &&
+                !selectedAnalysis.claims.some((c) => c.text.trim() === selectedAnalysis!.diagnosticAdvice.trim())
+              "
+              class="advice-box"
+            >
               <MathText :content="selectedAnalysis.diagnosticAdvice" block />
+            </div>
+            <div v-if="selectedAnalysis.claims.length" class="claims-list">
+              <div v-for="(c, idx) in selectedAnalysis.claims" :key="c.claimId" class="claim-item">
+                <div class="claim-no num-tabular">0{{ idx + 1 }}</div>
+                <div class="claim-content">
+                  <MathText :content="c.text" />
+                  <div class="claim-refs">
+                    <button
+                      v-for="code in c.chunkCodes"
+                      :key="code"
+                      type="button"
+                      class="cite-btn"
+                      @click="openCitation(code, c.supportSim)"
+                    >
+                      <BookOpen :size="12" />[{{ code }}] 核对原文 · sim {{ c.supportSim.toFixed(2) }}
+                    </button>
+                  </div>
+                </div>
+              </div>
             </div>
           </template>
           <div v-else class="correct-placeholder">
@@ -1810,6 +1844,11 @@ useSwipe(mobileSwipeEl, {
 .ans-label {
   font-weight: 600;
   color: var(--brand-indigo);
+}
+
+.ans-empty {
+  color: var(--ink-muted);
+  font-style: italic;
 }
 
 .review-alert-bar {

@@ -1,10 +1,9 @@
-import json
 import time
 
-import redis
 from fastapi import APIRouter
 
 from app.core.config import settings
+from app.core.redis_client import get_redis_client
 
 router = APIRouter(tags=["health"])
 
@@ -25,13 +24,7 @@ def health() -> dict:
     redis_ok = True
     redis_error = None
     try:
-        client = redis.Redis(
-            host=settings.redis_host,
-            port=settings.redis_port,
-            password=settings.redis_password or None,
-            db=settings.redis_db,
-            socket_timeout=2,
-        )
+        client = get_redis_client(socket_timeout=2)
         client.ping()
     except Exception as exc:  # pragma: no cover - 运行期环境差异
         redis_ok = False

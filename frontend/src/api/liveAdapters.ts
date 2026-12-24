@@ -275,7 +275,7 @@ export function adaptLiveAnalysis(raw: AnyRec, taskId: number): TaskAnalysisBund
     return {
       questionId: Number(item.questionId ?? idx + 1),
       qid: String(item.qid || item.questionId || idx + 1),
-      errorType: (String(item.errorType || '待确认') as QuestionAnalysisItem['errorType']),
+      errorType: (String(item.errorType || '') as QuestionAnalysisItem['errorType']),
       claims,
       rootCauseChain,
       rootCauseEdges,
@@ -421,7 +421,7 @@ export function adaptLiveMasteryOverview(raw: AnyRec): MasteryOverview {
     analyzedTasks:
       raw.analyzedTasks != null
         ? Number(raw.analyzedTasks)
-        : dist.reduce((s, d) => s + Number(d.count ?? 0), 0),
+        : 0,
     totalQuestions:
       raw.totalQuestions != null
         ? Number(raw.totalQuestions)

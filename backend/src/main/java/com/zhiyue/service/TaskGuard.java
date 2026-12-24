@@ -53,15 +53,17 @@ public class TaskGuard {
             String taskNo = String.valueOf(row.get("task_no"));
             String status = String.valueOf(row.get("status"));
 
-            jdbcTemplate.update("""
+            int updated = jdbcTemplate.update("""
                     UPDATE parse_task
                     SET status='FAILED', stage=?, progress=progress,
                         error_msg='任务超时，可重新发起', updated_at=NOW(), finished_at=NOW()
-                    WHERE id=? AND deleted=0
-                    """, status, id);
+                    WHERE id=? AND deleted=0 AND status=? AND updated_at < ?
+                    """, status, id, status, cutoff);
 
-            insertDeadLetter(id, row.get("trace_id"), status, "timeout guard: stale task", 0);
-            log.warn("stale task marked FAILED: {} ({})", taskNo, status);
+            if (updated > 0) {
+                insertDeadLetter(id, row.get("trace_id"), status, "timeout guard: stale task", 0);
+                log.warn("stale task marked FAILED: {} ({})", taskNo, status);
+            }
         }
     }
 

@@ -156,7 +156,12 @@ public class StorageService {
         String format = ext;
         if ("jpg".equals(ext) && oriented.getType() != BufferedImage.TYPE_INT_RGB) {
             output = new BufferedImage(oriented.getWidth(), oriented.getHeight(), BufferedImage.TYPE_INT_RGB);
-            output.getGraphics().drawImage(oriented, 0, 0, java.awt.Color.WHITE, null);
+            java.awt.Graphics g = output.getGraphics();
+            try {
+                g.drawImage(oriented, 0, 0, java.awt.Color.WHITE, null);
+            } finally {
+                g.dispose();
+            }
         }
         if (!ImageIO.write(output, format, target.toFile())) {
             throw new BizException("图片编码失败");

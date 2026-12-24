@@ -92,14 +92,23 @@ def generate_socratic_hint(
             resp.raise_for_status()
             raw = resp.json()["choices"][0]["message"]["content"]
         parsed = _parse_llm_json(raw)
-        cites = [c for c in (parsed.get("citations") or []) if c in allowed_codes]
-        if not cites and allowed_codes:
-            cites = [allowed_codes[0]]
+        if not isinstance(parsed, dict):
+            raise ValueError("non-dict socratic json")
+        guide = str(parsed.get("guide") or "").strip()
+        question = str(parsed.get("question") or "").strip()
+        if not guide or not question:
+            raise ValueError("empty guide or question")
+        raw_cites = parsed.get("citations") or []
+        if isinstance(raw_cites, str):
+            raw_cites = [raw_cites]
+        elif not isinstance(raw_cites, list):
+            raw_cites = []
+        cites = [str(c) for c in raw_cites if str(c) in allowed_codes]
         return {
             "step": level,
             "stepTitle": title,
-            "guide": str(parsed.get("guide") or "").strip(),
-            "question": str(parsed.get("question") or "").strip(),
+            "guide": guide,
+            "question": question,
             "focusPoint": str(parsed.get("focusPoint") or kp_name or title).strip(),
             "citations": cites,
             "spoilerFree": level < 3,

@@ -67,14 +67,18 @@ public class AuthService {
     }
 
     public void sendEmailCode(String email) {
-        // 与短信对齐：60 秒冷却，避免被当成免费发信机
+        // 与短信对齐：60 秒冷却 + 每日上限，避免被当成免费发信机
         if (codeStore.get("email:cooldown:" + email) != null) {
             throw new BizException(429, "验证码已发送，请 60 秒后再试");
         }
+        long sent = codeStore.increment("email:daily:" + email, SMS_DAILY_WINDOW);
+        if (sent > 5) {
+            throw new BizException(429, "今日邮箱验证码次数已达上限，请明天再试");
+        }
         String code = String.format("%06d", random.nextInt(1_000_000));
+        emailSender.send(email, code);
         codeStore.put("email:code:" + email, code, EMAIL_CODE_TTL);
         codeStore.put("email:cooldown:" + email, "1", EMAIL_COOLDOWN);
-        emailSender.send(email, code);
     }
 
     /**
@@ -98,9 +102,9 @@ public class AuthService {
         }
 
         String code = String.format("%06d", random.nextInt(1_000_000));
+        smsSender.send(phone, code);
         codeStore.put("sms:code:" + phone, code, SMS_CODE_TTL);
         codeStore.put("sms:cooldown:" + phone, "1", SMS_COOLDOWN);
-        smsSender.send(phone, code);
         log.info("sms code sent via {}, phone={}", smsSender.provider(), mask(phone));
     }
 
@@ -198,14 +202,22 @@ public class AuthService {
 
     private void verifySmsCode(String phone, String code) {
         String key = "sms:code:" + phone;
+        String failKey = "sms:fail:" + phone;
         String expected = codeStore.get(key);
         if (expected == null) {
             throw new BizException("短信验证码已过期，请重新获取");
         }
         if (code == null || !expected.equals(code.trim())) {
+            long fails = codeStore.increment(failKey, SMS_CODE_TTL);
+            if (fails >= 5) {
+                codeStore.delete(key);
+                codeStore.delete(failKey);
+                throw new BizException("短信验证码错误次数过多，请重新获取");
+            }
             throw new BizException("短信验证码错误");
         }
         codeStore.delete(key);
+        codeStore.delete(failKey);
     }
 
     private BizException duplicateAccount(String username, String phone) {

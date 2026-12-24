@@ -1,6 +1,7 @@
 package com.zhiyue.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -394,10 +395,17 @@ public class CallbackPersistenceService {
         BigDecimal afterValue = BigDecimal.valueOf(after).setScale(3, RoundingMode.HALF_UP);
         BigDecimal evidenceValue = BigDecimal.valueOf(evidence).setScale(2, RoundingMode.HALF_UP);
         if (rows.isEmpty()) {
-            jdbcTemplate.update("""
-                    INSERT INTO mastery (user_id, kp_code, score, evidence, evidence_status, updated_at)
-                    VALUES (?, ?, ?, ?, ?, ?)
-                    """, userId, kpCode, afterValue, evidenceValue, status, LocalDateTime.now());
+            try {
+                jdbcTemplate.update("""
+                        INSERT INTO mastery (user_id, kp_code, score, evidence, evidence_status, updated_at)
+                        VALUES (?, ?, ?, ?, ?, ?)
+                        """, userId, kpCode, afterValue, evidenceValue, status, LocalDateTime.now());
+            } catch (DuplicateKeyException ex) {
+                jdbcTemplate.update("""
+                        UPDATE mastery SET score=?, evidence=?, evidence_status=?, updated_at=?
+                        WHERE user_id=? AND kp_code=?
+                        """, afterValue, evidenceValue, status, LocalDateTime.now(), userId, kpCode);
+            }
         } else {
             jdbcTemplate.update("""
                     UPDATE mastery SET score=?, evidence=?, evidence_status=?, updated_at=? WHERE id=?

@@ -65,6 +65,16 @@ function splitInline(raw: string): InlineSeg[] {
       }
     }
 
+    if (rest.startsWith('$$')) {
+      const end = raw.indexOf('$$', i + 2)
+      if (end > i + 2) {
+        flush()
+        segs.push({ type: 'math', value: raw.slice(i + 2, end).trim() })
+        i = end + 2
+        continue
+      }
+    }
+
     if (rest.startsWith('$')) {
       const end = raw.indexOf('$', i + 1)
       if (end > i + 1) {

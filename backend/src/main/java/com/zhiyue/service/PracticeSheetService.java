@@ -232,57 +232,61 @@ public class PracticeSheetService {
              ByteArrayOutputStream output = new ByteArrayOutputStream()) {
             FontChoice font = loadFont(document);
             PdfWriter writer = new PdfWriter(document, font);
-            String subjectName = context.subjectName(context.effectiveSubject());
-            String targetUrl = taskId == null
-                    ? frontendBaseUrl + "/review" : frontendBaseUrl + "/task/" + taskId;
+            try {
+                String subjectName = context.subjectName(context.effectiveSubject());
+                String targetUrl = taskId == null
+                        ? frontendBaseUrl + "/review" : frontendBaseUrl + "/task/" + taskId;
 
-            writer.startPage();
-            writer.qr(targetUrl, 84);
-            writer.title("知阅启思 · " + subjectName + "错题纸质复习卷", 18f);
-            writer.paragraph("学科：" + subjectName
-                    + "    题量：" + items.size()
-                    + "    预计耗时：" + Math.max(10, items.size() * 4) + " 分钟", 10f);
-            writer.paragraph("生成时间：" + LocalDate.now() + "    "
-                    + "扫码回链：进入对应任务或今日复习页", 10f);
-            writer.divider();
-
-            if (items.isEmpty()) {
-                writer.paragraph("暂无错题数据，先完成一份试卷再来生成复习卷吧。", 12f);
-            } else {
-                int index = 1;
-                for (SheetItem item : items) {
-                    writer.ensure(96);
-                    writer.paragraph(index + ". [" + itemLabel(item) + "] " + item.stem(), 11.5f);
-                    String meta = "知识点：" + item.kpName();
-                    if (!"无".equals(item.errorType())) {
-                        meta += "    错因：" + item.errorType();
-                    }
-                    writer.paragraph(meta, 9.5f);
-                    for (int line = 0; line < item.answerSpaceLines(); line++) {
-                        writer.answerLine();
-                    }
-                    writer.divider();
-                    index++;
-                }
-            }
-            writer.closePage();
-
-            if (includeAnswers) {
                 writer.startPage();
-                writer.title("参考答案与错因自查表", 16f);
+                writer.qr(targetUrl, 84);
+                writer.title("知阅启思 · " + subjectName + "错题纸质复习卷", 18f);
+                writer.paragraph("学科：" + subjectName
+                        + "    题量：" + items.size()
+                        + "    预计耗时：" + Math.max(10, items.size() * 4) + " 分钟", 10f);
+                writer.paragraph("生成时间：" + LocalDate.now() + "    "
+                        + "扫码回链：进入对应任务或今日复习页", 10f);
                 writer.divider();
+
                 if (items.isEmpty()) {
-                    writer.paragraph("本次复习卷暂无题目。", 11.5f);
+                    writer.paragraph("暂无错题数据，先完成一份试卷再来生成复习卷吧。", 12f);
                 } else {
                     int index = 1;
                     for (SheetItem item : items) {
-                        writer.ensure(84);
-                        writer.paragraph(index + ". 参考答案：" + item.referenceAnswer(), 10.5f);
-                        writer.paragraph("解析 / 错因：" + item.explanation(), 9.5f);
+                        writer.ensure(96);
+                        writer.paragraph(index + ". [" + itemLabel(item) + "] " + item.stem(), 11.5f);
+                        String meta = "知识点：" + item.kpName();
+                        if (!"无".equals(item.errorType())) {
+                            meta += "    错因：" + item.errorType();
+                        }
+                        writer.paragraph(meta, 9.5f);
+                        for (int line = 0; line < item.answerSpaceLines(); line++) {
+                            writer.answerLine();
+                        }
                         writer.divider();
                         index++;
                     }
                 }
+                writer.closePage();
+
+                if (includeAnswers) {
+                    writer.startPage();
+                    writer.title("参考答案与错因自查表", 16f);
+                    writer.divider();
+                    if (items.isEmpty()) {
+                        writer.paragraph("本次复习卷暂无题目。", 11.5f);
+                    } else {
+                        int index = 1;
+                        for (SheetItem item : items) {
+                            writer.ensure(84);
+                            writer.paragraph(index + ". 参考答案：" + item.referenceAnswer(), 10.5f);
+                            writer.paragraph("解析 / 错因：" + item.explanation(), 9.5f);
+                            writer.divider();
+                            index++;
+                        }
+                    }
+                    writer.closePage();
+                }
+            } finally {
                 writer.closePage();
             }
 

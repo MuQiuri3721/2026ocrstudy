@@ -28,8 +28,10 @@ def validate_citations(
         raw_codes = item.get("chunk_codes", [])
         if isinstance(raw_codes, str):
             codes = [raw_codes] if raw_codes.strip() else []
+        elif isinstance(raw_codes, list):
+            codes = [str(code) for code in raw_codes]
         else:
-            codes = [str(code) for code in (raw_codes or [])]
+            codes = []
         mapping.setdefault(claim_id, []).extend(codes)
 
     for claim in claims:

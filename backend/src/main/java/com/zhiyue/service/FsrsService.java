@@ -67,14 +67,15 @@ public class FsrsService {
                 LEFT JOIN parse_task t ON t.id = q.task_id AND t.user_id = r.user_id
                 LEFT JOIN file_record f ON f.id = t.file_id AND f.user_id = r.user_id
                 LEFT JOIN question_analysis qa ON qa.question_id = r.question_id AND qa.user_id = r.user_id
-                WHERE r.user_id = ? AND r.due_at <= NOW()
+                WHERE r.user_id = ? AND r.due_at <= ?
                 """;
+        java.sql.Timestamp now = java.sql.Timestamp.valueOf(LocalDateTime.now());
         List<Map<String, Object>> rows;
         String orderBy = " ORDER BY CASE WHEN r.state = 'RELEARNING' THEN 1 ELSE 0 END, r.due_at ASC, r.id ASC";
         if (subject == null || subject.isBlank()) {
-            rows = jdbcTemplate.queryForList(sql + orderBy, userId);
+            rows = jdbcTemplate.queryForList(sql + orderBy, userId, now);
         } else {
-            rows = jdbcTemplate.queryForList(sql + " AND t.subject = ?" + orderBy, userId, subject);
+            rows = jdbcTemplate.queryForList(sql + " AND t.subject = ?" + orderBy, userId, now, subject);
         }
 
         return rows.stream().map(row -> new ReviewItemView(
@@ -161,7 +162,7 @@ public class FsrsService {
                 case 3 -> 4.0;
                 default -> 7.0;
             };
-            state = rating >= 3 ? "REVIEW" : "LEARNING";
+            state = rating == 1 ? "RELEARNING" : (rating >= 3 ? "REVIEW" : "LEARNING");
         } else {
             switch (rating) {
                 case 1 -> {

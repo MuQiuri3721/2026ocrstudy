@@ -150,4 +150,6 @@ def analyze_with_guard(
 
     assert last is not None
     last.is_refused = True
+    # 拒答时清空未通过校验的论断/假引用/变式，防止泄露到下游档案
+    last.payload = None
     return last

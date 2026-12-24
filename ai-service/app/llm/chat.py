@@ -242,10 +242,11 @@ def generate_chat_reply(
             resp = client.post(f"{llm.base_url}/chat/completions", json=payload, headers=headers)
             resp.raise_for_status()
             raw = resp.json()["choices"][0]["message"]["content"]
-        reply = str(raw or "").strip()[:MAX_REPLY_CHARS]
-        if not reply:
+        raw_reply = str(raw or "").strip()
+        if not raw_reply:
             raise ValueError("empty reply")
-        citations = _extract_citations(reply, allowed)
+        citations = _extract_citations(raw_reply, allowed)
+        reply = raw_reply[: max(MAX_REPLY_CHARS, 1800)]
         result = {
             "reply": reply,
             "mode": normalized_mode,

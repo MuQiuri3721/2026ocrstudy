@@ -345,8 +345,12 @@ async function resolveFallbackTaskId(): Promise<number | null> {
   }
 }
 
+let loadSeq = 0
+let isUnmounted = false
+
 async function loadAll() {
   if (route.name !== 'task-detail') return
+  const seq = ++loadSeq
   stopTaskPolling()
   loading.value = true
   emptyNoTasks.value = false
@@ -358,6 +362,7 @@ async function loadAll() {
       if (param && param.toLowerCase() !== 'latest') {
         try {
           const allTasks = await api.listTasks()
+          if (seq !== loadSeq || isUnmounted) return
           const matched = allTasks.find((item) => item.taskNo.toLowerCase() === param.toLowerCase())
           if (matched) {
             if (route.name !== 'task-detail') return
@@ -369,6 +374,7 @@ async function loadAll() {
         }
       }
       resolvedId = await resolveFallbackTaskId()
+      if (seq !== loadSeq || isUnmounted) return
       if (!resolvedId) {
         emptyNoTasks.value = true
         task.value = null
@@ -427,6 +433,7 @@ async function loadAll() {
       api.getTaskAnalysis(resolvedId),
       api.getTaskVariants(resolvedId)
     ])
+    if (seq !== loadSeq || isUnmounted) return
     task.value = t
     questions.value = qs
     analysis.value = an
@@ -481,12 +488,16 @@ async function handleReanalyze() {
     const deadline = Date.now() + 30000
     while (Date.now() < deadline) {
       await new Promise((resolve) => window.setTimeout(resolve, 1400))
+      if (isUnmounted || task.value?.id !== id) return
       const latest = await api.getTask(id)
+      if (isUnmounted || task.value?.id !== id) return
       if (latest.status === 'SUCCEEDED' || latest.status === 'PARTIAL' || latest.status === 'FAILED') {
         break
       }
     }
-    await loadAll()
+    if (!isUnmounted && task.value?.id === id) {
+      await loadAll()
+    }
   } catch (err) {
     toast.error(err instanceof Error ? err.message : '重跑失败')
   } finally {
@@ -649,6 +660,7 @@ onDeactivated(() => {
   window.removeEventListener('keydown', handleKeyNav)
 })
 onBeforeUnmount(() => {
+  isUnmounted = true
   stopTaskPolling()
   releaseViewport()
   hydrateOwnerTaskId = null
@@ -957,8 +969,14 @@ useSwipe(mobileSwipeEl, {
           <!-- Tab 1: 归因与引用角标（集成 9 色荧光笔划词标注） -->
           <div v-if="activeTab === 'diagnosis'" key="diagnosis" class="tab-panel">
             <template v-if="selectedAnalysis">
-              <div class="diag-banner">
-                <span class="red-stamp">{{ selectedAnalysis.errorType }}</span>
+              <div v-if="selectedAnalysis.isRefused" class="diag-banner">
+                <span class="red-stamp">证据不足 · 已拒答</span>
+                <span class="sim-chip num-tabular">
+                  最低语义支撑 {{ selectedAnalysis.minSupportSim.toFixed(3) }} · 未通过引用闭合门控，请补充资料或人工校对
+                </span>
+              </div>
+              <div v-else class="diag-banner">
+                <span v-if="selectedAnalysis.errorType" class="red-stamp">{{ selectedAnalysis.errorType }}</span>
                 <span class="sim-chip num-tabular">
                   语义支撑下界 {{ selectedAnalysis.minSupportSim.toFixed(3) }} · 引用 100% 闭合 · 划选文字可荧光标色
                 </span>

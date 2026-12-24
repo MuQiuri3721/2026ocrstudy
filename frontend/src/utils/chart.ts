@@ -89,7 +89,13 @@ export function initChart(
   prev?: EChartsType | null,
   theme: 'paper' | 'night' = 'paper'
 ): EChartsType {
-  if (prev && !prev.isDisposed() && prev.getOption?.() && (prev as unknown as { __theme?: string }).__theme === theme) {
+  if (
+    prev &&
+    !prev.isDisposed() &&
+    prev.getDom?.() === el &&
+    prev.getOption?.() &&
+    (prev as unknown as { __theme?: string }).__theme === theme
+  ) {
     return prev
   }
   if (prev && !prev.isDisposed()) prev.dispose()

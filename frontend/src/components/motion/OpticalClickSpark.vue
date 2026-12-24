@@ -40,16 +40,11 @@ function drawFrame(now: number) {
 
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
-  // 先剔除过期爆点，再只清各自的局部小方块。
-  // 原先每帧 clearRect 整屏（1440×900），点一下等于连续擦 20 多帧全屏，
-  // 固定覆盖层的全屏重绘正是点击发涩的主因。
+  // 先清理过期爆点占用的局部区域再剔除，避免最后一步残留
   for (let i = bursts.length - 1; i >= 0; i -= 1) {
-    if (now - bursts[i].start >= bursts[i].duration) bursts.splice(i, 1)
-  }
-
-  for (let i = 0; i < bursts.length; i += 1) {
     const b = bursts[i]
     ctx.clearRect(b.x - BURST_EXTENT, b.y - BURST_EXTENT, BURST_EXTENT * 2, BURST_EXTENT * 2)
+    if (now - b.start >= b.duration) bursts.splice(i, 1)
   }
 
   for (let i = bursts.length - 1; i >= 0; i -= 1) {

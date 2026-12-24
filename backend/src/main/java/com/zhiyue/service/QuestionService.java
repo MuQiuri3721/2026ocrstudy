@@ -20,6 +20,7 @@ import com.zhiyue.mapper.QuestionKpMapper;
 import com.zhiyue.mapper.QuestionMapper;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -92,6 +93,7 @@ public class QuestionService {
         return pageId == null ? null : docPageMapper.selectById(pageId);
     }
 
+    @Transactional(rollbackFor = Exception.class)
     public QuestionView update(Long id, UpdateQuestionRequest request) {
         Question question = questionMapper.selectById(id);
         if (question == null) {
@@ -164,7 +166,17 @@ public class QuestionService {
         }
         double fullScore = question.getFullScore() == null ? 0 : question.getFullScore().doubleValue();
         double score = question.getScore() == null ? 0 : question.getScore().doubleValue();
-        double ratio = fullScore > 0 ? Math.max(0, Math.min(1, score / fullScore)) : 0;
+        double ratio;
+        if (fullScore > 0) {
+            ratio = Math.max(0, Math.min(1, score / fullScore));
+        } else {
+            ratio = switch (question.getMarkType() == null ? "" : question.getMarkType()) {
+                case "correct" -> 0.9;
+                case "half" -> 0.45;
+                case "wrong" -> 0.2;
+                default -> 0.5;
+            };
+        }
         double difficulty = question.getDifficulty() == null ? 1.0 : question.getDifficulty().doubleValue();
         double deltaEvidence = difficulty <= 0.9 ? 0.8 : (difficulty <= 1.1 ? 1.0 : 1.2);
         Long userId = question.getUserId() != null ? question.getUserId() : UserContext.getUserId();

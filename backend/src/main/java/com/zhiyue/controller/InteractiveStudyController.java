@@ -29,6 +29,7 @@ import com.zhiyue.mapper.SocraticMessageMapper;
 import com.zhiyue.mapper.VariantQuestionMapper;
 import com.zhiyue.service.AiClient;
 import com.zhiyue.service.FsrsService;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -449,7 +450,14 @@ public class InteractiveStudyController {
             }
             termTotal += (double) hit / chars.size();
         }
-        double coverage = termCount == 0 ? 1.0 : termTotal / termCount;
+        double coverage;
+        if (termCount == 0) {
+            String normUser = userAnswer == null ? "" : userAnswer.replaceAll("\\s+", "");
+            String normRef = stringValue(variant.getAnswer()).replaceAll("\\s+", "");
+            coverage = !normUser.isEmpty() && normUser.equals(normRef) ? 1.0 : 0.0;
+        } else {
+            coverage = termTotal / termCount;
+        }
 
         Set<String> refNumbers = numbers(stringValue(variant.getAnswer()));
         Set<String> userNumbers = numbers(userAnswer);
@@ -534,7 +542,20 @@ public class InteractiveStudyController {
             mastery.setEvidence(evVal);
             mastery.setEvidenceStatus(evStatus);
             mastery.setUpdatedAt(now);
-            masteryMapper.insert(mastery);
+            try {
+                masteryMapper.insert(mastery);
+            } catch (DuplicateKeyException ex) {
+                Mastery concurrent = masteryMapper.selectOne(new LambdaQueryWrapper<Mastery>()
+                        .eq(Mastery::getKpCode, kpCode));
+                if (concurrent == null) {
+                    throw ex;
+                }
+                concurrent.setScore(afterVal);
+                concurrent.setEvidence(evVal);
+                concurrent.setEvidenceStatus(evStatus);
+                concurrent.setUpdatedAt(now);
+                masteryMapper.updateById(concurrent);
+            }
         } else {
             existing.setScore(afterVal);
             existing.setEvidence(evVal);

@@ -130,16 +130,26 @@ def _parse_llm_json(content: str) -> dict:
             candidates.append(sub)
 
     last_err: Exception | None = None
+    from app.pipelines.vlm_fallback import _repair_latex_control_chars, _sanitize_json_latex
+
     for cand in candidates:
-        try:
-            return json.loads(cand)
-        except json.JSONDecodeError as exc:
-            last_err = exc
-            # 修复模型在 JSON 字符串中直接写 \frac / \ln / \Delta 等单反斜杠 LaTeX
-            repaired = re.sub(r'\\(?!["\\/bfnrtu])', r"\\\\", cand)
+        for idx, attempt_text in enumerate((cand, _sanitize_json_latex(cand))):
             try:
-                return json.loads(repaired)
-            except json.JSONDecodeError as exc2:
-                last_err = exc2
+                parsed = json.loads(attempt_text)
+                if idx > 0 and isinstance(parsed, dict):
+                    return _repair_dict_strings(parsed, _repair_latex_control_chars)
+                return parsed
+            except json.JSONDecodeError as exc:
+                last_err = exc
     assert last_err is not None
     raise last_err
+
+
+def _repair_dict_strings(obj: object, repair_fn) -> object:
+    if isinstance(obj, str):
+        return repair_fn(obj)
+    if isinstance(obj, list):
+        return [_repair_dict_strings(item, repair_fn) for item in obj]
+    if isinstance(obj, dict):
+        return {k: _repair_dict_strings(v, repair_fn) for k, v in obj.items()}
+    return obj

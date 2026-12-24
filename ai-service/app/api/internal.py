@@ -1,13 +1,14 @@
+import asyncio
 import json
 import logging
 import threading
 
-import redis
 from fastapi import APIRouter, Header, HTTPException, Request
 from fastapi.responses import JSONResponse
 
 from app.core.callback import post_callback
 from app.core.config import settings
+from app.core.redis_client import get_redis_client
 from app.core.task_state import SupersededTask, TERMINAL, write_task_status
 from app.core.logging import set_trace_id
 from app.core.security import verify
@@ -68,12 +69,15 @@ def _run_inline(payload: dict, trace_id: str) -> None:
             final = explicit_status
         else:
             final = "SUCCEEDED" if result.get("refused", 0) == 0 else "PARTIAL"
+        progress = 0 if final == "FAILED" else 100
+        err_msg = result.get("errorMsg") if final == "FAILED" else None
         if not _remember_status(task_no, {"taskNo": task_no, "status": final, "stage": final,
-                                          "progress": 100, "result": result.get("result"), "retryCount": retry}):
+                                          "progress": progress, "errorMsg": err_msg,
+                                          "result": result.get("result"), "retryCount": retry}):
             return
         post_callback(
-            {"taskNo": task_no, "status": final, "stage": final, "progress": 100,
-             "retryCount": payload.get("retryCount", 0), "errorMsg": None,
+            {"taskNo": task_no, "status": final, "stage": final, "progress": progress,
+             "retryCount": payload.get("retryCount", 0), "errorMsg": err_msg,
              "result": result.get("result")},
             trace_id=trace_id,
         )
@@ -92,15 +96,18 @@ def _run_inline(payload: dict, trace_id: str) -> None:
         )
 
 
-def _redis() -> redis.Redis:
-    return redis.Redis(
-        host=settings.redis_host,
-        port=settings.redis_port,
-        password=settings.redis_password or None,
-        db=settings.redis_db,
-        decode_responses=True,
-        socket_timeout=3,
-    )
+def _redis():
+    return get_redis_client(socket_timeout=3)
+
+
+def _parse_json_body(raw: bytes) -> dict:
+    try:
+        payload = json.loads(raw)
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail="invalid json body") from exc
+    if not isinstance(payload, dict):
+        raise HTTPException(status_code=400, detail="json body must be an object")
+    return payload
 
 
 @router.post("/tasks", status_code=202)
@@ -118,7 +125,7 @@ async def submit_task(
         raise HTTPException(status_code=400, detail="X-Trace-Id required")
     set_trace_id(x_trace_id)
 
-    payload = json.loads(raw)
+    payload = _parse_json_body(raw)
     task_no = payload.get("taskNo")
     if not task_no:
         raise HTTPException(status_code=400, detail="taskNo required")
@@ -140,18 +147,21 @@ async def submit_task(
                             content={"taskNo": task_no, "status": "QUEUED", "mode": mode, "inline": True})
 
     # 先原子注册执行轮次，再入队；新轮次清掉旧结果，旧 worker 后续写入会被 CAS 拒绝。
-    r = _redis()
-    if write_task_status(r, task_no, retry, queued, mode="register"):
-        try:
-            if mode == "agent_only":
-                run_agent.apply_async(args=[payload], queue="agent")
-            else:
-                run_vision.apply_async(args=[payload], queue="vision")
-        except Exception as exc:
-            write_task_status(r, task_no, retry,
-                              {"status": "FAILED", "stage": "FAILED", "errorMsg": "queue unavailable"})
-            logger.exception("enqueue failed: %s", task_no)
-            raise HTTPException(status_code=503, detail="queue unavailable") from exc
+    def _enqueue() -> None:
+        r = _redis()
+        if write_task_status(r, task_no, retry, queued, mode="register"):
+            try:
+                if mode == "agent_only":
+                    run_agent.apply_async(args=[payload], queue="agent")
+                else:
+                    run_vision.apply_async(args=[payload], queue="vision")
+            except Exception as exc:
+                write_task_status(r, task_no, retry,
+                                  {"status": "FAILED", "stage": "FAILED", "errorMsg": "queue unavailable"})
+                logger.exception("enqueue failed: %s", task_no)
+                raise HTTPException(status_code=503, detail="queue unavailable") from exc
+
+    await asyncio.to_thread(_enqueue)
 
     logger.info("task accepted: %s mode=%s trace=%s", task_no, mode, x_trace_id)
     return JSONResponse(status_code=202, content={"taskNo": task_no, "status": "QUEUED", "mode": mode})
@@ -192,31 +202,34 @@ async def socratic_guide(
         raise HTTPException(status_code=401, detail="invalid signature")
     set_trace_id(x_trace_id or "socratic")
 
-    payload = json.loads(raw)
+    payload = _parse_json_body(raw)
     stem = str(payload.get("stem") or "").strip()
     if not stem:
         raise HTTPException(status_code=400, detail="stem required")
     subject = str(payload.get("subject") or "math_high").strip() or "math_high"
 
-    pipeline = get_default_pipeline()
-    try:
-        retrievals = pipeline.search(subject, stem, top_k=4)
-    except Exception:
-        retrievals = []
+    def _run_socratic() -> dict:
+        pipeline = get_default_pipeline()
+        try:
+            retrievals = pipeline.search(subject, stem, top_k=4)
+        except Exception:
+            retrievals = []
 
-    return generate_socratic_hint(
-        pipeline.llm,
-        stem=stem,
-        student_answer=str(payload.get("studentAnswer") or ""),
-        error_type=str(payload.get("errorType") or ""),
-        kp_name=str(payload.get("kpName") or ""),
-        subject=subject,
-        step=int(payload.get("step") or 1),
-        user_thought=str(payload.get("userThought") or ""),
-        retrievals=retrievals,
-        prereqs=list(payload.get("prereqs") or []),
-        history=list(payload.get("history") or []),
-    )
+        return generate_socratic_hint(
+            pipeline.llm,
+            stem=stem,
+            student_answer=str(payload.get("studentAnswer") or ""),
+            error_type=str(payload.get("errorType") or ""),
+            kp_name=str(payload.get("kpName") or ""),
+            subject=subject,
+            step=int(payload.get("step") or 1),
+            user_thought=str(payload.get("userThought") or ""),
+            retrievals=retrievals,
+            prereqs=list(payload.get("prereqs") or []),
+            history=list(payload.get("history") or []),
+        )
+
+    return await asyncio.to_thread(_run_socratic)
 
 
 @router.post("/notes/ocr")
@@ -232,7 +245,7 @@ async def notes_ocr(
         raise HTTPException(status_code=401, detail="invalid signature")
     set_trace_id(x_trace_id or "notes")
 
-    payload = json.loads(raw)
+    payload = _parse_json_body(raw)
     file_path = str(payload.get("filePath") or "").strip()
     if not file_path:
         raise HTTPException(status_code=400, detail="filePath required")
@@ -321,7 +334,7 @@ async def chat(
         raise HTTPException(status_code=401, detail="invalid signature")
     set_trace_id(x_trace_id or "chat")
 
-    payload = json.loads(raw)
+    payload = _parse_json_body(raw)
     messages = payload.get("messages")
     if not isinstance(messages, list) or not messages:
         raise HTTPException(status_code=400, detail="messages required")
@@ -335,45 +348,42 @@ async def chat(
             last_user = str(item["content"])[:500]
             break
 
-    subject = _resolve_chat_subject(raw_subject, last_user)
-    pipeline = get_default_pipeline()
-    retrieval_error: str | None = None
-    try:
-        retrievals = pipeline.search(subject, last_user or "学科知识", top_k=4)
-    except Exception as exc:
-        # 检索失败（分片缺失 / 索引未构建 / 向量维度不匹配 / 嵌入模型损坏）属于工程故障，
-        # 与「语义未命中、检索到 0 条」是两种完全不同的情况：
-        #   · 0 条命中是正常的语义未命中，回复仍受知识卡片编号约束；
-        #   · 检索失败会让模型拿不到任何卡片，系统提示退化为「基于学科常识作答」，
-        #     此时回复完全不受引用闭合校验约束，三层防幻觉在这条路径上失效。
-        # 因此必须留痕并把故障透传给调用方，不能与正常降级混为一谈。
-        logger.error("学科对话检索失败 subject=%s: %s", subject, exc, exc_info=True)
-        retrievals = []
-        retrieval_error = f"{type(exc).__name__}: {exc}"
+    def _run_chat() -> dict:
+        subject = _resolve_chat_subject(raw_subject, last_user)
+        pipeline = get_default_pipeline()
+        retrieval_error: str | None = None
+        try:
+            retrievals = pipeline.search(subject, last_user or "学科知识", top_k=4)
+        except Exception as exc:
+            logger.error("学科对话检索失败 subject=%s: %s", subject, exc, exc_info=True)
+            retrievals = []
+            retrieval_error = f"{type(exc).__name__}: {exc}"
 
-    res = generate_chat_reply(
-        pipeline.llm,
-        mode=mode,
-        effort=effort,
-        messages=messages,
-        subject=subject,
-        retrievals=retrievals,
-        retrieval_error=retrieval_error,
-    )
-    if raw_subject.strip().lower() not in {"all", "default", "any", ""}:
-        inferred = _infer_question_subject(last_user)
-        if (
-            inferred
-            and inferred != subject
-            and _discipline_family(inferred) != _discipline_family(subject)
-            and isinstance(res.get("reply"), str)
-        ):
-            res["reply"] = (
-                f"{res['reply']}\n\n"
-                f"> 提示：当前学科视角为「{subject_label(subject)}」，检测到问题偏向「{subject_label(inferred)}」；"
-                "如需对应学科教材卡片，可在左侧切换学科视角。"
-            )
-    return res
+        res = generate_chat_reply(
+            pipeline.llm,
+            mode=mode,
+            effort=effort,
+            messages=messages,
+            subject=subject,
+            retrievals=retrievals,
+            retrieval_error=retrieval_error,
+        )
+        if raw_subject.strip().lower() not in {"all", "default", "any", ""}:
+            inferred = _infer_question_subject(last_user)
+            if (
+                inferred
+                and inferred != subject
+                and _discipline_family(inferred) != _discipline_family(subject)
+                and isinstance(res.get("reply"), str)
+            ):
+                res["reply"] = (
+                    f"{res['reply']}\n\n"
+                    f"> 提示：当前学科视角为「{subject_label(subject)}」，检测到问题偏向「{subject_label(inferred)}」；"
+                    "如需对应学科教材卡片，可在左侧切换学科视角。"
+                )
+        return res
+
+    return await asyncio.to_thread(_run_chat)
 
 
 def _profile_llm() -> LlmClient:
@@ -398,12 +408,13 @@ async def profile_insight(
         raise HTTPException(status_code=401, detail="invalid signature")
     set_trace_id(x_trace_id or "profile-insight")
 
-    payload = json.loads(raw)
+    payload = _parse_json_body(raw)
     dimensions = payload.get("dimensions")
     if not isinstance(dimensions, list) or not dimensions:
         raise HTTPException(status_code=400, detail="dimensions required")
 
-    return generate_profile_insight(
+    return await asyncio.to_thread(
+        generate_profile_insight,
         _profile_llm(),
         dimensions=dimensions,
         archetype=payload.get("archetype"),
@@ -426,7 +437,7 @@ async def grade_variant_answer(
         raise HTTPException(status_code=401, detail="invalid signature")
     set_trace_id(x_trace_id or "grade-variant")
 
-    payload = json.loads(raw)
+    payload = _parse_json_body(raw)
     stem = str(payload.get("stem") or "").strip()
     user_answer = str(payload.get("userAnswer") or "").strip()
     if not stem:
@@ -434,7 +445,8 @@ async def grade_variant_answer(
     if not user_answer:
         raise HTTPException(status_code=400, detail="userAnswer required")
 
-    return grade_variant(
+    return await asyncio.to_thread(
+        grade_variant,
         _profile_llm(),
         stem=stem,
         reference_answer=str(payload.get("referenceAnswer") or ""),
@@ -458,12 +470,13 @@ async def growth_report(
         raise HTTPException(status_code=401, detail="invalid signature")
     set_trace_id(x_trace_id or "growth-report")
 
-    payload = json.loads(raw)
+    payload = _parse_json_body(raw)
     exams = payload.get("exams")
     if not isinstance(exams, list):
         raise HTTPException(status_code=400, detail="exams required")
 
-    return generate_growth_report(
+    return await asyncio.to_thread(
+        generate_growth_report,
         _profile_llm(),
         subject=payload.get("subject"),
         exams=exams,

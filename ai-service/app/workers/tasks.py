@@ -1,11 +1,7 @@
-import json
 import logging
-import time
-
-import redis
 
 from app.core.callback import post_callback
-from app.core.config import settings
+from app.core.redis_client import get_redis_client
 from app.core.task_state import SupersededTask, write_task_status
 from app.pipelines.orchestrator import get_default_pipeline
 from app.workers.celery_app import celery_app
@@ -13,15 +9,8 @@ from app.workers.celery_app import celery_app
 logger = logging.getLogger(__name__)
 
 
-def _redis() -> redis.Redis:
-    return redis.Redis(
-        host=settings.redis_host,
-        port=settings.redis_port,
-        password=settings.redis_password or None,
-        db=settings.redis_db,
-        decode_responses=True,
-        socket_timeout=3,
-    )
+def _redis():
+    return get_redis_client(socket_timeout=3)
 
 
 def _write_status(task_no: str, retry_count: int = 0, **fields) -> bool:
@@ -66,59 +55,55 @@ def _final_status(result: dict) -> str:
     return "SUCCEEDED" if result.get("refused", 0) == 0 else "PARTIAL"
 
 
-@celery_app.task(name="tasks.run_vision", bind=True, max_retries=3)
-def run_vision(self, payload: dict) -> dict:
-    """视觉 + 生成完整流水线（mode=full）。"""
+def _run_pipeline_task(task, payload: dict, label: str) -> dict:
     task_no = payload["taskNo"]
+    retry_count = payload.get("retryCount", 0)
     try:
-        if not _reset_status(task_no, payload.get("retryCount", 0)):
+        if not _reset_status(task_no, retry_count):
             return {"taskNo": task_no, "status": "STALE"}
         result = get_default_pipeline().run(payload, _emit(payload))
         final = _final_status(result)
         progress = {"SUCCEEDED": 100, "PARTIAL": 90, "FAILED": 0}[final]
-        if not _write_status(task_no, payload.get("retryCount", 0), status=final, stage=final,
-                             progress=progress, errorMsg=None, layout=result.get("layout"),
-                             questions=result.get("questions"), result=result.get("result")):
+        err_msg = result.get("errorMsg") if final == "FAILED" else None
+        if not _write_status(
+            task_no,
+            retry_count,
+            status=final,
+            stage=final,
+            progress=progress,
+            errorMsg=err_msg,
+            layout=result.get("layout"),
+            questions=result.get("questions"),
+            result=result.get("result"),
+        ):
             return {"taskNo": task_no, "status": "STALE"}
-        _notify(payload, final, final, progress, result=result.get("result"))
-        logger.info("vision pipeline done: %s status=%s", task_no, final)
+        _notify(payload, final, final, progress, error_msg=err_msg, result=result.get("result"))
+        logger.info("%s pipeline done: %s status=%s", label, task_no, final)
         return {"taskNo": task_no, "status": final, "refused": result.get("refused", 0)}
     except SupersededTask:
         return {"taskNo": task_no, "status": "STALE"}
     except Exception as exc:  # pragma: no cover - 运行期兜底
-        if self.request.retries >= self.max_retries:
-            if _write_status(task_no, payload.get("retryCount", 0), status="FAILED", stage="FAILED", errorMsg=str(exc)):
+        if task.request.retries >= task.max_retries:
+            if _write_status(task_no, retry_count, status="FAILED", stage="FAILED", errorMsg=str(exc)):
                 _notify(payload, "FAILED", "FAILED", 0, str(exc))
             raise
-        logger.warning("vision pipeline failed (attempt %d/%d), retrying: %s",
-                       self.request.retries + 1, self.max_retries, exc)
-        raise self.retry(exc=exc, countdown=2 ** self.request.retries)
+        logger.warning(
+            "%s pipeline failed (attempt %d/%d), retrying: %s",
+            label,
+            task.request.retries + 1,
+            task.max_retries,
+            exc,
+        )
+        raise task.retry(exc=exc, countdown=2 ** task.request.retries)
+
+
+@celery_app.task(name="tasks.run_vision", bind=True, max_retries=3)
+def run_vision(self, payload: dict) -> dict:
+    """视觉 + 生成完整流水线（mode=full）。"""
+    return _run_pipeline_task(self, payload, "vision")
 
 
 @celery_app.task(name="tasks.run_agent", bind=True, max_retries=3)
 def run_agent(self, payload: dict) -> dict:
     """仅重跑检索与生成（mode=agent_only）。"""
-    task_no = payload["taskNo"]
-    try:
-        if not _reset_status(task_no, payload.get("retryCount", 0)):
-            return {"taskNo": task_no, "status": "STALE"}
-        result = get_default_pipeline().run(payload, _emit(payload))
-        final = _final_status(result)
-        progress = {"SUCCEEDED": 100, "PARTIAL": 90, "FAILED": 0}[final]
-        if not _write_status(task_no, payload.get("retryCount", 0), status=final, stage=final,
-                             progress=progress, errorMsg=None, layout=result.get("layout"),
-                             questions=result.get("questions"), result=result.get("result")):
-            return {"taskNo": task_no, "status": "STALE"}
-        _notify(payload, final, final, progress, result=result.get("result"))
-        logger.info("agent pipeline done: %s status=%s", task_no, final)
-        return {"taskNo": task_no, "status": final, "refused": result.get("refused", 0)}
-    except SupersededTask:
-        return {"taskNo": task_no, "status": "STALE"}
-    except Exception as exc:  # pragma: no cover
-        if self.request.retries >= self.max_retries:
-            if _write_status(task_no, payload.get("retryCount", 0), status="FAILED", stage="FAILED", errorMsg=str(exc)):
-                _notify(payload, "FAILED", "FAILED", 0, str(exc))
-            raise
-        logger.warning("agent pipeline failed (attempt %d/%d), retrying: %s",
-                       self.request.retries + 1, self.max_retries, exc)
-        raise self.retry(exc=exc, countdown=2 ** self.request.retries)
+    return _run_pipeline_task(self, payload, "agent")

@@ -365,9 +365,14 @@ export const api = {
       demoSimTimers.set(nextId, timer)
       return structuredClone(newTask)
     }
-    const normalizedRange = /^\d{1,2}$/.test(payload.pageRange.trim())
-      ? `${payload.pageRange.trim()}-${payload.pageRange.trim()}`
-      : payload.pageRange.trim()
+    const cleanedRange = payload.pageRange
+      .trim()
+      .replace(/\s+/g, '')
+      .replace(/[—–－]/g, '-')
+      .replace(/，/g, ',')
+    const normalizedRange = /^\d{1,2}$/.test(cleanedRange)
+      ? `${cleanedRange}-${cleanedRange}`
+      : cleanedRange
     const raw = unwrap(
       await http.post<ApiResponse<Record<string, unknown>>>('/tasks', {
         fileId: payload.fileId,

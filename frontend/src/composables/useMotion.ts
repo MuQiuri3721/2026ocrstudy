@@ -24,6 +24,7 @@ const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3)
  * 停滚之后必须有东西把它们叫醒，否则画布会一直停在最后一帧。
  */
 export function useScrollResume(resume: () => void, idle = 200) {
+  let cleanup: (() => void) | null = null
   onMounted(() => {
     if (typeof window === 'undefined') return
     let timer = 0
@@ -35,10 +36,14 @@ export function useScrollResume(resume: () => void, idle = 200) {
       }, idle)
     }
     window.addEventListener('scroll', onScroll, { capture: true, passive: true })
-    onBeforeUnmount(() => {
+    cleanup = () => {
       window.removeEventListener('scroll', onScroll, { capture: true })
       if (timer) window.clearTimeout(timer)
-    })
+    }
+  })
+  onBeforeUnmount(() => {
+    cleanup?.()
+    cleanup = null
   })
 }
 
@@ -87,6 +92,7 @@ export function useCountUp(source: () => number, duration = 820) {
 }
 
 /** 磁吸：指针靠近时元素向指针偏移，离开弹回 */export function useMagnetic(el: () => HTMLElement | null, strength = 0.22) {
+  let cleanup: (() => void) | null = null
   onMounted(() => {
     const node = el()
     if (!node || reduceMotion()) return
@@ -113,16 +119,21 @@ export function useCountUp(source: () => number, duration = 820) {
     }
     node.addEventListener('pointermove', move)
     node.addEventListener('pointerleave', reset)
-    onBeforeUnmount(() => {
+    cleanup = () => {
       node.removeEventListener('pointermove', move)
       node.removeEventListener('pointerleave', reset)
       if (raf) cancelAnimationFrame(raf)
-    })
+    }
+  })
+  onBeforeUnmount(() => {
+    cleanup?.()
+    cleanup = null
   })
 }
 
 /** 卡片 3D 倾斜：跟随指针做很小的俯仰，离开归位 */
 export function useTilt(el: () => HTMLElement | null, max = 3.2) {
+  let cleanup: (() => void) | null = null
   onMounted(() => {
     const node = el()
     if (!node || reduceMotion()) return
@@ -148,16 +159,21 @@ export function useTilt(el: () => HTMLElement | null, max = 3.2) {
     }
     node.addEventListener('pointermove', move)
     node.addEventListener('pointerleave', reset)
-    onBeforeUnmount(() => {
+    cleanup = () => {
       node.removeEventListener('pointermove', move)
       node.removeEventListener('pointerleave', reset)
       if (raf) cancelAnimationFrame(raf)
-    })
+    }
+  })
+  onBeforeUnmount(() => {
+    cleanup?.()
+    cleanup = null
   })
 }
 
 /** 卡片聚光：全局指针委托，只给声明了 data-spotlight 的元素写 --mx/--my */
 export function useCardSpotlight() {
+  let cleanup: (() => void) | null = null
   onMounted(() => {
     if (reduceMotion()) return
     /* rAF 合并：指针事件可高于帧率，而每次都要读一次 getBoundingClientRect（强制同步布局） */
@@ -180,10 +196,14 @@ export function useCardSpotlight() {
       if (!raf) raf = requestAnimationFrame(apply)
     }
     window.addEventListener('pointermove', onMove, { passive: true })
-    onBeforeUnmount(() => {
+    cleanup = () => {
       window.removeEventListener('pointermove', onMove)
       if (raf) cancelAnimationFrame(raf)
-    })
+    }
+  })
+  onBeforeUnmount(() => {
+    cleanup?.()
+    cleanup = null
   })
 }
 

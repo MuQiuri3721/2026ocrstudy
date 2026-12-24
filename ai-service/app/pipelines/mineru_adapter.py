@@ -177,8 +177,8 @@ class MineruAdapter:
         path = Path(image_path)
         workdir = self._workdir()
         target = workdir / path.name
-        shutil.copyfile(path, target)
         try:
+            shutil.copyfile(path, target)
             return self._run(workdir, [target])[0]
         finally:
             shutil.rmtree(workdir, ignore_errors=True)
@@ -187,11 +187,11 @@ class MineruAdapter:
         """接收内存中的页面图像（预处理后），落盘后交给 MinerU。"""
         workdir = self._workdir()
         target = workdir / f"page_{page_no:03d}.png"
-        ok, encoded = cv2.imencode(".png", image)
-        if not ok:
-            raise RuntimeError("页面图像编码失败")
-        target.write_bytes(encoded.tobytes())
         try:
+            ok, encoded = cv2.imencode(".png", image)
+            if not ok:
+                raise RuntimeError("页面图像编码失败")
+            target.write_bytes(encoded.tobytes())
             return self._run(workdir, [target])[0]
         finally:
             shutil.rmtree(workdir, ignore_errors=True)
@@ -472,8 +472,12 @@ class MineruAdapter:
                     for block in result.blocks
                 ],
             }
-            tmp = path.with_suffix(".tmp")
-            tmp.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
-            tmp.replace(path)
+            import tempfile
+            with tempfile.NamedTemporaryFile(
+                mode="w", encoding="utf-8", dir=path.parent, suffix=".tmp", delete=False
+            ) as tmp_file:
+                tmp_file.write(json.dumps(payload, ensure_ascii=False))
+                tmp_path = Path(tmp_file.name)
+            tmp_path.replace(path)
         except Exception as exc:  # noqa: BLE001 - 缓存写入失败不影响结果返回
             logger.debug("MinerU 缓存写入失败: %s", exc)

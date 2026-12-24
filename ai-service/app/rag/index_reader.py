@@ -104,7 +104,7 @@ class ChunkIndex:
         if not self._chunks:
             return []
         query_vector = self._encode_query(query)
-        k = min(top_k, len(self._chunks))
+        k = min(max(int(top_k), 1), len(self._chunks))
 
         if self._faiss_index is not None:
             scores, indices = self._faiss_index.search(query_vector, k)

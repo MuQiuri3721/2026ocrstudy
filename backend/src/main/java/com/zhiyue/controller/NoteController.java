@@ -1,5 +1,6 @@
 package com.zhiyue.controller;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.zhiyue.common.ApiResponse;
 import com.zhiyue.common.BizException;
 import com.zhiyue.common.UserContext;
@@ -8,6 +9,7 @@ import com.zhiyue.entity.UserStudyNote;
 import com.zhiyue.mapper.UserStudyNoteMapper;
 import com.zhiyue.service.AiClient;
 import com.zhiyue.service.StorageService;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -19,6 +21,7 @@ import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * 手写笔记识别：上传一张笔记照片，返回结构化 Markdown（公式为 LaTeX）。
@@ -60,7 +63,7 @@ public class NoteController {
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("fileId", record.getId());
         result.put("fileName", record.getOriginalName());
-        result.put("markdown", String.valueOf(data.getOrDefault("markdown", "")));
+        result.put("markdown", Objects.toString(data.get("markdown"), ""));
         result.put("stats", data.getOrDefault("stats", Map.of()));
         result.put("warnings", data.getOrDefault("warnings", List.of()));
         return ApiResponse.ok(result);
@@ -73,26 +76,50 @@ public class NoteController {
         if (userId == null) {
             throw new BizException(401, "未登录");
         }
-        String markdown = String.valueOf(payload.getOrDefault("markdown", "")).trim();
+        String markdown = Objects.toString(payload.get("markdown"), "").trim();
         if (markdown.isEmpty()) {
             throw new BizException("识别内容为空，无法保存");
         }
-        String title = String.valueOf(payload.getOrDefault("title", "")).trim();
+        String title = Objects.toString(payload.get("title"), "").trim();
         if (title.isEmpty()) {
             String firstLine = markdown.split("\n")[0].replace("#", "").trim();
             title = firstLine.isEmpty() ? "手写笔记" : firstLine.substring(0, Math.min(24, firstLine.length()));
         }
         Long fileId = payload.get("fileId") instanceof Number number ? number.longValue() : null;
+        String noteKey = "note-" + (fileId != null ? fileId : System.currentTimeMillis());
+        LocalDateTime now = LocalDateTime.now();
 
-        UserStudyNote note = new UserStudyNote();
-        note.setUserId(userId);
-        note.setNoteKey("note-" + (fileId != null ? fileId : System.currentTimeMillis()));
-        note.setTitle(title);
-        note.setContent(markdown);
-        note.setSource("handwritten-note");
-        note.setCreatedAt(LocalDateTime.now());
-        note.setUpdatedAt(LocalDateTime.now());
-        noteMapper.insert(note);
+        UserStudyNote note = noteMapper.selectOne(new LambdaQueryWrapper<UserStudyNote>()
+                .eq(UserStudyNote::getNoteKey, noteKey));
+        if (note != null) {
+            note.setTitle(title);
+            note.setContent(markdown);
+            note.setUpdatedAt(now);
+            noteMapper.updateById(note);
+        } else {
+            note = new UserStudyNote();
+            note.setUserId(userId);
+            note.setNoteKey(noteKey);
+            note.setTitle(title);
+            note.setContent(markdown);
+            note.setSource("handwritten-note");
+            note.setCreatedAt(now);
+            note.setUpdatedAt(now);
+            try {
+                noteMapper.insert(note);
+            } catch (DuplicateKeyException ex) {
+                UserStudyNote existing = noteMapper.selectOne(new LambdaQueryWrapper<UserStudyNote>()
+                        .eq(UserStudyNote::getNoteKey, noteKey));
+                if (existing == null) {
+                    throw ex;
+                }
+                existing.setTitle(title);
+                existing.setContent(markdown);
+                existing.setUpdatedAt(now);
+                noteMapper.updateById(existing);
+                note = existing;
+            }
+        }
 
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("id", note.getId());

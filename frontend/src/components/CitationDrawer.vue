@@ -30,15 +30,21 @@ watch(
   () => [props.modelValue, props.chunkCode],
   async ([visible, code]) => {
     if (!visible || !code || typeof code !== 'string') return
+    const targetCode = code
     loading.value = true
     errorMsg.value = ''
     detail.value = null
     try {
-      detail.value = await api.getChunkDetail(code)
+      const next = await api.getChunkDetail(targetCode)
+      if (!props.modelValue || props.chunkCode !== targetCode) return
+      detail.value = next
     } catch (err) {
+      if (!props.modelValue || props.chunkCode !== targetCode) return
       errorMsg.value = err instanceof Error ? err.message : '知识卡片加载失败，请稍后重试'
     } finally {
-      loading.value = false
+      if (props.chunkCode === targetCode) {
+        loading.value = false
+      }
     }
   },
   { immediate: true }

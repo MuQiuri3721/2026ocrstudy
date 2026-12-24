@@ -69,6 +69,7 @@ public class StudyExportController {
         if (subject == null || subject.isBlank() || "all".equalsIgnoreCase(subject)) {
             return "";
         }
-        return "-" + subject.trim();
+        String sanitized = subject.trim().replaceAll("[^a-zA-Z0-9_-]", "_");
+        return sanitized.isEmpty() ? "" : "-" + sanitized;
     }
 }

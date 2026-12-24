@@ -319,11 +319,16 @@ async function startPipeline() {
   try {
     const up = await api.uploadFile(selectedFile.value)
     uploadedInfo.value = up
+    const cleanRange = pageRange.value
+      .trim()
+      .replace(/\s+/g, '')
+      .replace(/[—–－]/g, '-')
+      .replace(/，/g, ',')
     const task = await api.createTask({
       fileId: up.fileId,
       fileName: up.fileName,
       subject: subject.value,
-      pageRange: pageRange.value.trim() || '1-10',
+      pageRange: cleanRange || '1-10',
       parseMode: parseMode.value
     })
     activeTask.value = task

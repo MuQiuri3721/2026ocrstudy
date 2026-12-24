@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ArrowLeft, Printer } from 'lucide-vue-next'
 import { api } from '@/api/client'
@@ -76,22 +76,30 @@ function handlePrint() {
   window.print()
 }
 
-onMounted(async () => {
+let loadSeq = 0
+
+async function loadReport(id: number | null) {
+  const seq = ++loadSeq
   loading.value = true
   loadError.value = ''
-  if (!taskId.value) {
+  task.value = null
+  questions.value = []
+  analysis.value = null
+  variants.value = []
+  referencedChunks.value = []
+  if (!id) {
     loadError.value = '无效的任务编号，请从历史试卷台账重新进入。'
     loading.value = false
     return
   }
   try {
-    const id = taskId.value
     const [t, qs, an, vs] = await Promise.all([
       api.getTask(id),
       api.getTaskQuestions(id),
       api.getTaskAnalysis(id),
       api.getTaskVariants(id)
     ])
+    if (seq !== loadSeq) return
     task.value = t
     questions.value = qs
     analysis.value = an
@@ -100,15 +108,24 @@ onMounted(async () => {
     const codes = new Set<string>()
     an.questionAnalyses.forEach((qa) => qa.claims.forEach((c) => c.chunkCodes.forEach((code) => codes.add(code))))
     const settled = await Promise.allSettled(Array.from(codes).map((c) => api.getChunkDetail(c)))
+    if (seq !== loadSeq) return
     referencedChunks.value = settled
       .filter((r): r is PromiseFulfilledResult<KnowledgeChunkDetail> => r.status === 'fulfilled')
       .map((r) => r.value)
   } catch (err) {
-    loadError.value = err instanceof Error ? err.message : '报告加载失败'
+    if (seq === loadSeq) {
+      loadError.value = err instanceof Error ? err.message : '报告加载失败'
+    }
   } finally {
-    loading.value = false
+    if (seq === loadSeq) {
+      loading.value = false
+    }
   }
-})
+}
+
+watch(taskId, (id) => {
+  void loadReport(id)
+}, { immediate: true })
 </script>
 
 <template>

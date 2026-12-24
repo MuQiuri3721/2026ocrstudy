@@ -33,16 +33,16 @@ public class CaptchaService {
         return new CaptchaResponse(id, captcha.toBase64());
     }
 
-    /** 校验并消费图形码；失败抛业务异常。 */
+    /** 校验并消费图形码；无论成功失败均立即作废，防止同一图形码被暴力枚举。 */
     public void verify(String captchaId, String input) {
         String key = PREFIX + captchaId;
         String expected = codeStore.get(key);
+        codeStore.delete(key);
         if (expected == null) {
             throw new BizException("图形验证码已过期，请点击刷新");
         }
         if (input == null || !expected.equalsIgnoreCase(input.trim())) {
             throw new BizException("图形验证码错误");
         }
-        codeStore.delete(key);
     }
 }

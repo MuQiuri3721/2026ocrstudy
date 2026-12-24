@@ -34,7 +34,7 @@ public class RedisCodeStore implements VerificationCodeStore {
     @Override
     public long increment(String key, Duration ttl) {
         Long value = redis.opsForValue().increment(key);
-        if (value != null && value == 1L) {
+        if (value != null && (value == 1L || Long.valueOf(-1L).equals(redis.getExpire(key)))) {
             redis.expire(key, ttl);
         }
         return value == null ? 0L : value;

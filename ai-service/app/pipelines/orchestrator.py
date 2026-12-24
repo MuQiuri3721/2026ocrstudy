@@ -283,7 +283,7 @@ class OfflinePipeline:
             outcome = analyze_with_guard(
                 self.llm, self.embedder, question["text"], retrievals, subject=subject
             )
-            result_payload = outcome.payload if isinstance(outcome.payload, dict) else {}
+            result_payload = outcome.payload if (not outcome.is_refused and isinstance(outcome.payload, dict)) else {}
             analysis = {
                 "qid": question["qid"],
                 "kp_code": kp_code,

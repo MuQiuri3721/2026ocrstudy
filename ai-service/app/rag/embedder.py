@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+from collections import OrderedDict
 import hashlib
 import logging
+import threading
 from functools import lru_cache
 from pathlib import Path
 from typing import Protocol
@@ -70,20 +72,31 @@ class OnnxEmbedder:
         self._tokenizer = Tokenizer.from_file(str(tokenizer_path))
         self._tokenizer.enable_truncation(max_length=ONNX_MAX_TOKENS)
         self._input_names = {item.name for item in self._session.get_inputs()}
-        self._cache: dict[str, np.ndarray] = {}
+        self._cache: OrderedDict[str, np.ndarray] = OrderedDict()
+        self._lock = threading.Lock()
 
     def encode(self, texts: list[str]) -> np.ndarray:
         if not texts:
             return np.zeros((0, self.dim), dtype=np.float32)
-        # 双防线校验会对同一批知识卡反复编码，缓存命中直接跳过推理
-        missing = [text for text in dict.fromkeys(texts) if text not in self._cache]
+        unique_texts = list(dict.fromkeys(texts))
+        resolved: dict[str, np.ndarray] = {}
+        missing: list[str] = []
+        with self._lock:
+            for text in unique_texts:
+                cached = self._cache.get(text)
+                if cached is not None:
+                    self._cache.move_to_end(text)
+                    resolved[text] = cached
+                else:
+                    missing.append(text)
         if missing:
-            self._encode_uncached(missing)
-        return np.vstack([self._cache[text] for text in texts])
+            resolved.update(self._encode_uncached(missing))
+        return np.vstack([resolved[text] for text in texts])
 
-    def _encode_uncached(self, texts: list[str]) -> None:
+    def _encode_uncached(self, texts: list[str]) -> dict[str, np.ndarray]:
         # 大分片（数千张卡）一次性编码会撑爆内存，按 32 条小批量推理
         batch_size = 32
+        computed: dict[str, np.ndarray] = {}
         for start in range(0, len(texts), batch_size):
             batch = texts[start:start + batch_size]
             encodings = self._tokenizer.encode_batch(batch)
@@ -102,10 +115,15 @@ class OnnxEmbedder:
             # bge 系列官方使用 CLS pooling，而非 mean pooling
             norms = np.linalg.norm(pooled, axis=1, keepdims=True)
             normalized = (pooled / np.clip(norms, 1e-6, None)).astype(np.float32)
-            for text, vector in zip(batch, normalized):
-                if len(self._cache) >= EMBED_CACHE_SIZE:
-                    self._cache.clear()
-                self._cache[text] = vector
+            with self._lock:
+                for text, vector in zip(batch, normalized):
+                    computed[text] = vector
+                    if text in self._cache:
+                        self._cache.move_to_end(text)
+                    elif len(self._cache) >= EMBED_CACHE_SIZE:
+                        self._cache.popitem(last=False)
+                    self._cache[text] = vector
+        return computed
 
     def encode_query(self, texts: list[str]) -> np.ndarray:
         """bge 检索建议给查询加指令前缀，文档侧仍用原始卡片文本编码。"""

@@ -84,10 +84,14 @@ def _split_page(image: np.ndarray, parts: int) -> list[np.ndarray]:
 
 
 def _encode(image: np.ndarray) -> str:
+    if image is None or not isinstance(image, np.ndarray) or image.size == 0:
+        raise ValueError("空图像无法编码")
     height, width = image.shape[:2]
-    scale = min(1.0, MAX_SIDE / max(height, width))
+    scale = min(1.0, MAX_SIDE / max(1, height, width))
     if scale < 1.0:
-        image = cv2.resize(image, (int(width * scale), int(height * scale)), interpolation=cv2.INTER_AREA)
+        new_w = max(1, int(width * scale))
+        new_h = max(1, int(height * scale))
+        image = cv2.resize(image, (new_w, new_h), interpolation=cv2.INTER_AREA)
     ok, buffer = cv2.imencode(".jpg", image, [int(cv2.IMWRITE_JPEG_QUALITY), 90])
     if not ok:
         raise ValueError("图像编码失败")
@@ -235,7 +239,7 @@ async def _recognize_segment(
                 await _recognize_segment(client, half, depth + 1, stats, timeout)
                 for half in halves
             ]
-            return "\n".join(piece for piece in pieces if piece)
+            return _merge(pieces)
 
     # 收窄到阈值以下仍失败：换模型兜底（纯文本，但不会丢段）
     stats["fallbacks"] += 1
@@ -296,22 +300,27 @@ async def recognize_note(
     markdown = ""
 
     if api_key:
-        try:
-            page_texts: list[str] = []
-            async with httpx.AsyncClient(trust_env=False) as client:
-                for page in pages:
+        page_texts: list[str] = []
+        async with httpx.AsyncClient(trust_env=False) as client:
+            for page in pages:
+                try:
                     pieces: list[str] = []
                     for segment in _split_page(page, segments_per_page)[:max_segments]:
                         stats["segments"] += 1
                         pieces.append(await _recognize_segment(client, segment, 0, stats, timeout))
                     page_texts.append(_merge(pieces))
-            markdown = "\n\n".join(text for text in page_texts if text).strip()
-            warnings = _option_warnings(markdown)
-            if stats["degraded"]:
-                warnings.append("部分片段两次识别均不稳定，已保留原始输出，建议人工校对")
-        except Exception:  # noqa: BLE001 - 远端视觉模型不可用时优雅回退本地 OCR
-            stats["fallbacks"] += 1
-            markdown = ""
+                except Exception:  # noqa: BLE001 - 单页超时/异常回退本地 OCR，保留已成功页
+                    stats["fallbacks"] += 1
+                    try:
+                        local_page = await _recognize_pages_with_local_ocr([page])
+                        if local_page:
+                            page_texts.append(local_page)
+                    except Exception:
+                        pass
+        markdown = "\n\n".join(text for text in page_texts if text).strip()
+        warnings = _option_warnings(markdown)
+        if stats["degraded"]:
+            warnings.append("部分片段两次识别均不稳定，已保留原始输出，建议人工校对")
 
     if not markdown:
         try:

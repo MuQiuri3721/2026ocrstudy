@@ -27,28 +27,37 @@ const exams = computed(() => {
   )
 })
 
-function pct(v: number | undefined | null): string {
+function formatPctPoints(v: number | undefined | null): string {
   if (v === undefined || v === null || Number.isNaN(v)) return '—'
-  // 后端 accuracyRate 为 0–100，掌握度为 0–1，这里统一归一化
-  const ratio = v > 1 ? v / 100 : v
-  return `${Math.round(ratio * 100)}%`
+  return `${Math.round(v)}%`
+}
+
+function formatRatioPct(v: number | undefined | null): string {
+  if (v === undefined || v === null || Number.isNaN(v)) return '—'
+  return `${Math.round(v * 100)}%`
 }
 
 function formatAccuracy(exam: ExamComparisonResponse['exams'][number]): string {
   if (!exam.questionCount || exam.questionCount <= 0) return '—'
   if (exam.gradedCount === 0) return '未批改'
-  return pct(exam.accuracyRate)
+  return formatPctPoints(exam.accuracyRate)
 }
 
-function delta(v: number | undefined | null): string {
+function deltaPctPoints(v: number | undefined | null): string {
   if (v === undefined || v === null || Number.isNaN(v)) return '—'
   const sign = v > 0 ? '+' : ''
-  const pctVal = Math.abs(v) > 1 ? v : v * 100
-  return `${sign}${pctVal.toFixed(1)}%`
+  return `${sign}${v.toFixed(1)}%`
+}
+
+function deltaRatioPct(v: number | undefined | null): string {
+  if (v === undefined || v === null || Number.isNaN(v)) return '—'
+  const sign = v > 0 ? '+' : ''
+  return `${sign}${(v * 100).toFixed(1)}%`
 }
 
 let pollTimer: number | null = null
 let pollAttempts = 0
+let disposed = false
 
 function clearPoll() {
   if (pollTimer !== null) {
@@ -58,8 +67,10 @@ function clearPoll() {
 }
 
 async function refreshCoachOnly() {
+  const reqSubject = subjectStore.activeSubject
   try {
-    const next = await api.getExamComparison(subjectStore.activeSubject)
+    const next = await api.getExamComparison(reqSubject)
+    if (disposed || subjectStore.activeSubject !== reqSubject) return
     data.value = next
     if (next?.coachPending && pollAttempts < 5) {
       pollAttempts += 1
@@ -75,21 +86,31 @@ async function load() {
   pollAttempts = 0
   loading.value = true
   error.value = ''
+  const reqSubject = subjectStore.activeSubject
   try {
-    data.value = await api.getExamComparison(subjectStore.activeSubject)
+    const next = await api.getExamComparison(reqSubject)
+    if (disposed || subjectStore.activeSubject !== reqSubject) return
+    data.value = next
     if (data.value?.coachPending) {
       pollTimer = window.setTimeout(() => { void refreshCoachOnly() }, 2500)
     }
   } catch (e) {
-    error.value = e instanceof Error ? e.message : '成长对比加载失败'
+    if (!disposed && subjectStore.activeSubject === reqSubject) {
+      error.value = e instanceof Error ? e.message : '成长对比加载失败'
+    }
   } finally {
-    loading.value = false
+    if (!disposed && subjectStore.activeSubject === reqSubject) {
+      loading.value = false
+    }
   }
 }
 
 onMounted(load)
 watch(() => subjectStore.activeSubject, load)
-onBeforeUnmount(clearPoll)
+onBeforeUnmount(() => {
+  disposed = true
+  clearPoll()
+})
 </script>
 
 <template>
@@ -110,13 +131,13 @@ onBeforeUnmount(clearPoll)
         <div class="sum-item">
           <span class="sum-label">正确率变化</span>
           <strong class="sum-value" :class="{ up: data!.summary.accuracyDelta >= 0, down: data!.summary.accuracyDelta < 0 }">
-            {{ delta(data!.summary.accuracyDelta) }}
+            {{ deltaPctPoints(data!.summary.accuracyDelta) }}
           </strong>
         </div>
         <div class="sum-item">
           <span class="sum-label">平均掌握度变化</span>
           <strong class="sum-value" :class="{ up: data!.summary.avgMasteryDelta >= 0, down: data!.summary.avgMasteryDelta < 0 }">
-            {{ delta(data!.summary.avgMasteryDelta) }}
+            {{ deltaRatioPct(data!.summary.avgMasteryDelta) }}
           </strong>
         </div>
         <div class="sum-item">
@@ -152,10 +173,10 @@ onBeforeUnmount(clearPoll)
                   <div class="bar-track" style="max-width: 90px">
                     <div class="bar-fill" :style="{ width: `${Math.round(exam.avgMastery * 100)}%` }"></div>
                   </div>
-                  <span>{{ pct(exam.avgMastery) }}</span>
+                  <span>{{ formatRatioPct(exam.avgMastery) }}</span>
                 </div>
               </td>
-              <td :class="exam.masteryDeltaFromPrev >= 0 ? 'up' : 'down'">{{ delta(exam.masteryDeltaFromPrev) }}</td>
+              <td :class="exam.masteryDeltaFromPrev >= 0 ? 'up' : 'down'">{{ deltaRatioPct(exam.masteryDeltaFromPrev) }}</td>
             </tr>
           </tbody>
         </table>

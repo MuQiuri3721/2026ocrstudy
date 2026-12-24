@@ -31,11 +31,19 @@ const growthVelocityLabel = computed(() => {
   return '平台攻坚期'
 })
 
-const heatmapWeeks = computed<StudyHeatmapCell[][]>(() => {
+const heatmapWeeks = computed<Array<Array<StudyHeatmapCell | null>>>(() => {
   const cells = heatmap.value?.cells || []
-  const weeks: StudyHeatmapCell[][] = []
-  for (let i = 0; i < cells.length; i += 7) {
-    weeks.push(cells.slice(i, i + 7))
+  if (!cells.length) return []
+  const first = new Date(`${cells[0].date}T00:00:00`)
+  const offset = (first.getDay() + 6) % 7
+  const padded: Array<StudyHeatmapCell | null> = [
+    ...Array.from({ length: offset }, () => null),
+    ...cells
+  ]
+  while (padded.length % 7 !== 0) padded.push(null)
+  const weeks: Array<Array<StudyHeatmapCell | null>> = []
+  for (let i = 0; i < padded.length; i += 7) {
+    weeks.push(padded.slice(i, i + 7))
   }
   return weeks
 })
@@ -153,12 +161,17 @@ function clearCoachPoll() {
   }
 }
 
+let disposed = false
+
 async function pollCoachUpdate() {
+  const reqSubject = props.subject
   try {
-    const next = await api.getExamComparison(props.subject)
+    const next = await api.getExamComparison(reqSubject)
+    if (disposed || props.subject !== reqSubject) return
     if (next) {
       comparison.value = next
       await nextTick()
+      if (disposed || props.subject !== reqSubject) return
       renderCompareChart()
       if (next.coachPending && coachPollCount < 5) {
         coachPollCount += 1
@@ -174,20 +187,25 @@ async function loadData() {
   clearCoachPoll()
   coachPollCount = 0
   loading.value = true
+  const reqSubject = props.subject
   try {
     const [cmp, hm] = await Promise.all([
-      api.getExamComparison(props.subject).catch(() => null),
+      api.getExamComparison(reqSubject).catch(() => null),
       api.getStudyHeatmap(90).catch(() => null)
     ])
+    if (disposed || props.subject !== reqSubject) return
     comparison.value = cmp
     heatmap.value = hm
     await nextTick()
+    if (disposed || props.subject !== reqSubject) return
     renderCompareChart()
     if (cmp?.coachPending) {
       coachPollTimer = window.setTimeout(() => { void pollCoachUpdate() }, 2500)
     }
   } finally {
-    loading.value = false
+    if (!disposed && props.subject === reqSubject) {
+      loading.value = false
+    }
   }
 }
 
@@ -203,6 +221,7 @@ onMounted(() => {
   window.addEventListener('resize', handleResize)
 })
 onBeforeUnmount(() => {
+  disposed = true
   clearCoachPoll()
   window.removeEventListener('resize', handleResize)
   stopObserve?.()
@@ -253,15 +272,17 @@ onBeforeUnmount(() => {
           <div class="hm-grid-wrap">
             <div class="hm-grid">
               <div v-for="(week, wi) in heatmapWeeks" :key="wi" class="hm-col">
-                <div
-                  v-for="cell in week"
-                  :key="cell.date"
-                  class="hm-cell"
-                  :class="`lv-${cell.level}`"
-                  :title="`${cell.date}：${cell.count} 次学习事件`"
-                  @mouseenter="hoveredCell = cell"
-                  @mouseleave="hoveredCell = null"
-                />
+                <template v-for="(cell, ci) in week" :key="cell ? cell.date : `pad-${wi}-${ci}`">
+                  <div
+                    v-if="cell"
+                    class="hm-cell"
+                    :class="`lv-${cell.level}`"
+                    :title="`${cell.date}：${cell.count} 次学习事件`"
+                    @mouseenter="hoveredCell = cell"
+                    @mouseleave="hoveredCell = null"
+                  />
+                  <div v-else class="hm-cell lv-0" style="opacity: 0.2; pointer-events: none" />
+                </template>
               </div>
             </div>
           </div>

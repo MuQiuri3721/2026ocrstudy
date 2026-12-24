@@ -19,6 +19,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 @Service
 public class ChatHistoryService {
@@ -98,6 +99,7 @@ public class ChatHistoryService {
     }
 
     /** 保存一轮问答；对话不存在时静默跳过，不影响主对话链路。 */
+    @Transactional(rollbackFor = Exception.class)
     public void appendExchange(Long threadId, String userContent, Map<String, Object> reply) {
         ChatThread thread = threadMapper.selectById(threadId);
         if (thread == null || reply == null) {
@@ -120,8 +122,8 @@ public class ChatHistoryService {
         assistant.setUserId(thread.getUserId());
         assistant.setThreadId(threadId);
         assistant.setRole("assistant");
-        assistant.setContent(String.valueOf(reply.getOrDefault("reply", "")));
-        assistant.setMode(normalizeMode(String.valueOf(reply.getOrDefault("mode", thread.getMode()))));
+        assistant.setContent(Objects.toString(reply.get("reply"), ""));
+        assistant.setMode(normalizeMode(Objects.toString(reply.get("mode"), thread.getMode())));
         assistant.setModel(reply.get("model") == null ? null : String.valueOf(reply.get("model")));
         assistant.setCitationsJson(writeJson(reply.get("citations")));
         assistant.setGrounded(Boolean.TRUE.equals(reply.get("grounded")) ? 1 : 0);

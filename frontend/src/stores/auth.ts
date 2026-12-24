@@ -5,6 +5,8 @@ import type { UserProfile } from '@/types/domain'
 const TOKEN_KEY = 'zhiyue_token'
 const DEMO_KEY = 'zhiyue_demo_mode_v2'
 const PROFILE_KEY = 'zhiyue_profile'
+const LIVE_TOKEN_BACKUP_KEY = 'zhiyue_live_token_backup'
+const LIVE_PROFILE_BACKUP_KEY = 'zhiyue_live_profile_backup'
 
 export const useAuthStore = defineStore('auth', () => {
   const token = ref<string>(localStorage.getItem(TOKEN_KEY) || '')
@@ -23,6 +25,10 @@ export const useAuthStore = defineStore('auth', () => {
   const isAuthenticated = computed(() => Boolean(token.value) || demoMode.value)
 
   function setSession(newToken: string, user: UserProfile, isDemo = false) {
+    if (!isDemo) {
+      localStorage.removeItem(LIVE_TOKEN_BACKUP_KEY)
+      localStorage.removeItem(LIVE_PROFILE_BACKUP_KEY)
+    }
     token.value = newToken
     profile.value = user
     demoMode.value = isDemo
@@ -32,6 +38,10 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   function enterDemoMode() {
+    if (token.value && !token.value.startsWith('demo-jwt') && profile.value) {
+      localStorage.setItem(LIVE_TOKEN_BACKUP_KEY, token.value)
+      localStorage.setItem(LIVE_PROFILE_BACKUP_KEY, JSON.stringify(profile.value))
+    }
     setSession(
       'demo-jwt-zhiyue-2026',
       {
@@ -42,6 +52,25 @@ export const useAuthStore = defineStore('auth', () => {
       },
       true
     )
+  }
+
+  function restoreLiveSession(): boolean {
+    if (token.value && !token.value.startsWith('demo-jwt')) {
+      setDemoMode(false)
+      return true
+    }
+    const savedToken = localStorage.getItem(LIVE_TOKEN_BACKUP_KEY) || ''
+    const savedProfileRaw = localStorage.getItem(LIVE_PROFILE_BACKUP_KEY)
+    if (savedToken && !savedToken.startsWith('demo-jwt') && savedProfileRaw) {
+      try {
+        const savedProfile = JSON.parse(savedProfileRaw) as UserProfile
+        setSession(savedToken, savedProfile, false)
+        return true
+      } catch {
+        // ignore corrupt backup
+      }
+    }
+    return false
   }
 
   function setDemoMode(enabled: boolean) {
@@ -58,6 +87,8 @@ export const useAuthStore = defineStore('auth', () => {
     demoMode.value = false
     localStorage.removeItem(TOKEN_KEY)
     localStorage.removeItem(PROFILE_KEY)
+    localStorage.removeItem(LIVE_TOKEN_BACKUP_KEY)
+    localStorage.removeItem(LIVE_PROFILE_BACKUP_KEY)
     localStorage.setItem(DEMO_KEY, 'false')
   }
 
@@ -87,6 +118,7 @@ export const useAuthStore = defineStore('auth', () => {
     isAuthenticated,
     setSession,
     enterDemoMode,
+    restoreLiveSession,
     setDemoMode,
     logout
   }

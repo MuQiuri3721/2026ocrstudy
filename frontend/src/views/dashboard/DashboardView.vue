@@ -155,14 +155,23 @@ async function selectPrediction(item: KpPredictionItem) {
     whatIf.value = null
     return
   }
-  whatIfCode.value = item.kpCode
+  const targetCode = item.kpCode
+  whatIfCode.value = targetCode
+  whatIf.value = null
   whatIfLoading.value = true
   try {
-    whatIf.value = await api.getWhatIf(item.kpCode)
+    const next = await api.getWhatIf(targetCode)
+    if (whatIfCode.value === targetCode) {
+      whatIf.value = next
+    }
   } catch {
-    whatIf.value = null
+    if (whatIfCode.value === targetCode) {
+      whatIf.value = null
+    }
   } finally {
-    whatIfLoading.value = false
+    if (whatIfCode.value === targetCode) {
+      whatIfLoading.value = false
+    }
   }
 }
 
@@ -450,10 +459,13 @@ const graphLoading = ref(false)
 
 async function openKpGraph(kpCode: string, kpName: string) {
   activeKpTitle.value = `${kpName}（${kpCode}）先修根因链`
+  activeGraph.value = null
   graphDialogOpen.value = true
   graphLoading.value = true
   try {
     activeGraph.value = await api.getKpPrerequisites(kpCode)
+  } catch (err) {
+    toast.error(err instanceof Error ? err.message : '先修图谱加载失败')
   } finally {
     graphLoading.value = false
   }

@@ -116,9 +116,10 @@ public class ProfileAndObsidianController {
             @RequestParam(value = "subject", required = false) String subject,
             @RequestParam(value = "taskId", required = false) Long taskId) {
         byte[] zipBytes = obsidianVaultService.buildZip(subject, taskId);
-        String suffix = (subject != null && !subject.isBlank() && !"all".equalsIgnoreCase(subject))
-                ? "-" + subject.trim()
+        String sanitized = (subject != null && !subject.isBlank() && !"all".equalsIgnoreCase(subject))
+                ? subject.trim().replaceAll("[^a-zA-Z0-9_-]", "_")
                 : "";
+        String suffix = sanitized.isEmpty() ? "" : "-" + sanitized;
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.parseMediaType("application/zip"));
         headers.setContentDisposition(ContentDisposition.attachment()

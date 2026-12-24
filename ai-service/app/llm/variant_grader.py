@@ -58,7 +58,11 @@ def grade_variant(
             response.raise_for_status()
             content = response.json()["choices"][0]["message"]["content"]
         parsed = _parse_llm_json(content)
-        score = int(max(0, min(100, float(parsed.get("score") or 0))))
+        import math
+        raw_score = float(parsed.get("score") or 0)
+        if not math.isfinite(raw_score):
+            raise ValueError("non-finite variant score")
+        score = int(max(0, min(100, raw_score)))
         verdict = str(parsed.get("verdict") or "").strip().lower()
         if verdict not in {"correct", "partial", "wrong"}:
             verdict = "correct" if score >= 80 else ("partial" if score >= 45 else "wrong")

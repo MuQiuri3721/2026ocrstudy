@@ -344,13 +344,17 @@ _NUMBER_LEFT_RATIO = 0.18   # 题号行左边界不超过页宽 18%
 _MAX_NUMBER_GAP = 6         # 允许题号跳跃（如 15 -> 16 正常，缺 1~5 个也接受）
 
 
-def _numbered_segments(lines: list[TextLine], page_width: float) -> list[list[TextLine]]:
+def _numbered_segments(
+    lines: list[TextLine],
+    page_width: float,
+    col_x_min: float = 0.0,
+) -> list[list[TextLine]]:
     """按「题号序列」切题：题号递增即为新题，不再依赖行距。
 
     真实试卷里 11 与 12 常常只差 20px，行距判据完全失效；而题号本身是强信号。
     返回按题号切好的段（首段包含页眉 preamble，交给调用方剥离）。
     """
-    left_limit = page_width * _NUMBER_LEFT_RATIO
+    left_limit = col_x_min + page_width * _NUMBER_LEFT_RATIO
     starts: list[int] = []
     last = 0
     for index, line in enumerate(lines):
@@ -394,16 +398,23 @@ def group_into_questions(lines: list[TextLine], page_width: float) -> list[dict]
     last_number = 0  # 跨栏全局共享
     seen_any_question = False  # 是否已见过含题号的 cluster
 
-    for col_idx, (x_min, x_max) in enumerate(detect_columns(lines, page_width)):
+    columns = detect_columns(lines, page_width)
+    for col_idx, (x_min, x_max) in enumerate(columns):
+        is_last_col = col_idx == len(columns) - 1
         column_lines = sorted(
-            [l for l in lines if x_min <= l.center_x < x_max],
+            [
+                l
+                for l in lines
+                if (x_min <= l.center_x <= x_max if is_last_col else x_min <= l.center_x < x_max)
+            ],
             key=lambda l: (l.y1, l.x1),
         )
         if not column_lines:
             continue
 
         coarse_clusters = _cluster_by_gap(column_lines)
-        numbered = _numbered_segments(column_lines, page_width)
+        col_width = max(1.0, float(x_max) - float(x_min))
+        numbered = _numbered_segments(column_lines, col_width, col_x_min=float(x_min))
         if len(numbered) >= 2:
             coarse_clusters = numbered
         for cluster in coarse_clusters:

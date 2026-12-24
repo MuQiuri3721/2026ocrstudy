@@ -216,7 +216,7 @@ class HttpAdapter:
         self._request = request
         self._fallback = fallback
 
-    def parse(self, image_path: str) -> OcrResult:
+    def parse(self, image_path: str | np.ndarray) -> OcrResult:
         try:
             payload = self._request(image_path)
         except Exception as exc:
@@ -225,6 +225,8 @@ class HttpAdapter:
             if self._fallback is None:
                 raise
             logger.warning("%s 识别失败（%s），回退本地 OCR 引擎", self.name, exc)
+            if isinstance(image_path, np.ndarray) and hasattr(self._fallback, "parse_image"):
+                return self._fallback.parse_image(image_path, page_no=1)
             return self._fallback.parse(image_path)
         if self.name == "baidu_paper":
             return parse_baidu_paper(payload)
@@ -234,8 +236,15 @@ class HttpAdapter:
             return parse_umi_ocr(payload)
         raise ValueError(f"unsupported provider: {self.name}")
 
+    def parse_image(self, image: np.ndarray, page_no: int = 1) -> OcrResult:
+        result = self.parse(image)
+        if page_no != 1:
+            result.blocks = [replace(block, page_no=page_no) for block in result.blocks]
+        return result
+
 
 _RAPID_OCR_LOCK = threading.Lock()
+_RAPID_INFER_LOCK = threading.Lock()
 _RAPID_OCR_ENGINE: Any = None
 
 
@@ -346,13 +355,17 @@ class RapidOcrAdapter:
         return self.parse_image(image, page_no=1)
 
     def parse_image(self, image: np.ndarray, page_no: int = 1) -> OcrResult:
+        if image is None or not isinstance(image, np.ndarray) or image.size == 0:
+            return OcrResult(provider=self.name, blocks=[])
         engine = self._engine_factory()
         capped, scale = limit_long_side(image)
-        raw_items, _ = engine(capped)
+        with _RAPID_INFER_LOCK:
+            raw_items, _ = engine(capped)
         return restore_boxes(parse_rapidocr_raw(raw_items, page_no=page_no), scale)
 
 
 _PADDLE_OCR_LOCK = threading.Lock()
+_PADDLE_INFER_LOCK = threading.Lock()
 _PADDLE_OCR_ENGINE: Any = None
 _PADDLE_OCR_KEY: tuple[str, ...] = ("", "", "")
 
@@ -563,16 +576,21 @@ class PaddleOcrAdapter:
         return self.parse_image(image, page_no=1)
 
     def parse_image(self, image: np.ndarray, page_no: int = 1) -> OcrResult:
+        if image is None or not isinstance(image, np.ndarray) or image.size == 0:
+            return OcrResult(provider=self.name, blocks=[])
+        if image.ndim == 2:
+            image = cv2.cvtColor(image, cv2.COLOR_GRAY2BGR)
+        elif image.ndim == 3 and image.shape[2] == 1:
+            image = cv2.cvtColor(image[:, :, 0], cv2.COLOR_GRAY2BGR)
         engine = self._engine_factory()
         capped, scale = limit_long_side(image)
-        # PP-OCRv5 的 predict() 把 ndarray 当 RGB 处理，而 cv2 读进来是 BGR：
-        # 直接喂 BGR 会让检测几乎全丢（同一张卷实测 9 块 → 0 块），这里统一转 RGB；
-        # 若某版本引擎按 BGR 解释，首轮为空时再回退一次原通道顺序。
-        result = parse_paddleocr_result(self._run(engine, cv2.cvtColor(capped, cv2.COLOR_BGR2RGB)), page_no=page_no)
-        if not result.blocks and image is not None and getattr(image, "size", 0):
-            fallback = parse_paddleocr_result(self._run(engine, capped), page_no=page_no)
-            if fallback.blocks:
-                result = fallback
+        rgb = cv2.cvtColor(capped, cv2.COLOR_BGR2RGB)
+        with _PADDLE_INFER_LOCK:
+            result = parse_paddleocr_result(self._run(engine, rgb), page_no=page_no)
+            if not result.blocks:
+                fallback = parse_paddleocr_result(self._run(engine, capped), page_no=page_no)
+                if fallback.blocks:
+                    result = fallback
         return restore_boxes(result, scale)
 
     @staticmethod
@@ -639,14 +657,25 @@ def make_baidu_requester(
         if transport is not None:
             client_kwargs["transport"] = transport
         with httpx.Client(**client_kwargs) as client:
-            token = _get_token(client)
-            resp = client.post(
-                endpoint,
-                params={"access_token": token},
-                data={"image": img_b64, "probability": "true"},
-            )
-            resp.raise_for_status()
-            return resp.json()
+            for attempt in range(2):
+                token = _get_token(client)
+                resp = client.post(
+                    endpoint,
+                    params={"access_token": token},
+                    data={"image": img_b64, "probability": "true"},
+                )
+                resp.raise_for_status()
+                body = resp.json()
+                err_code = body.get("error_code")
+                if not err_code:
+                    return body
+                if err_code in (110, 111) and attempt == 0:
+                    with lock:
+                        token_state["token"] = ""
+                        token_state["expires_at"] = 0.0
+                    continue
+                raise RuntimeError(f"baidu ocr error {err_code}: {body.get('error_msg', '')}")
+        raise RuntimeError("baidu ocr failed")
 
     return _request
 
@@ -667,7 +696,11 @@ def make_umi_ocr_requester(
         with httpx.Client(**client_kwargs) as client:
             resp = client.post(url, json={"base64": img_b64, "options": {"data.format": "dict"}})
             resp.raise_for_status()
-            return resp.json()
+            body = resp.json()
+            code = body.get("code")
+            if code not in (None, 100, 101):
+                raise RuntimeError(f"umi_ocr error {code}: {body.get('data', '')}")
+            return body
 
     return _request
 

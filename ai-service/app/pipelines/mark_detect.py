@@ -121,6 +121,8 @@ def detect_red_marks(
 
     if image.ndim == 2:
         image = cv2.cvtColor(image, cv2.COLOR_GRAY2BGR)
+    elif image.ndim == 3 and image.shape[2] == 1:
+        image = cv2.cvtColor(image[:, :, 0], cv2.COLOR_GRAY2BGR)
 
     if not is_color_image(image):
         return [MarkResult(q.qid, MARK_NONE, 0) for q in boxes]
@@ -173,6 +175,19 @@ def detect_red_marks(
 
     collected: dict[str, tuple[str, int]] = {box.qid: (MARK_NONE, 0) for box in boxes}
 
+    def _containing_box(cx: float, cy: float, pool: list[QuestionBox]) -> QuestionBox | None:
+        hits = [
+            b
+            for b in pool
+            if min(b.x1, b.x2) <= cx <= max(b.x1, b.x2) and min(b.y1, b.y2) <= cy <= max(b.y1, b.y2)
+        ]
+        if not hits:
+            return None
+        return min(
+            hits,
+            key=lambda b: (cx - (b.x1 + b.x2) / 2.0) ** 2 + (cy - (b.y1 + b.y2) / 2.0) ** 2,
+        )
+
     if layout == "double_column":
         # 双栏：先按列切分，再在列内按题带归属，避免左右栏目互相抢标记
         mid_x = image.shape[1] / 2.0
@@ -183,6 +198,10 @@ def detect_red_marks(
             column_boxes = left_boxes if cx < mid_x else right_boxes
             if not column_boxes:
                 continue
+            direct = _containing_box(cx, cy, column_boxes)
+            if direct is not None:
+                assignments.append((direct, label, pixels))
+                continue
             column_bands = _bands(column_boxes)
             hit = [band for band in column_bands if band[1] <= cy < band[2]]
             pool = hit or column_bands
@@ -192,6 +211,10 @@ def detect_red_marks(
         bands = _bands(list(boxes))
         assignments = []
         for cx, cy, label, pixels in components:
+            direct = _containing_box(cx, cy, list(boxes))
+            if direct is not None:
+                assignments.append((direct, label, pixels))
+                continue
             candidates = [band for band in bands if band[1] <= cy < band[2]]
             if not candidates:
                 # 落在题带分界线上时归给最近的一题，避免丢标记

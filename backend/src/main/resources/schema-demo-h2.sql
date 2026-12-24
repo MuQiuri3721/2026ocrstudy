@@ -220,8 +220,7 @@ CREATE TABLE IF NOT EXISTS mastery_snapshot (
   exam_score DECIMAL(4,3),
   mastery_before DECIMAL(4,3),
   mastery_after DECIMAL(4,3),
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  CONSTRAINT uk_snapshot_task_kp UNIQUE (user_id, task_id, kp_code)
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE IF NOT EXISTS review_item (

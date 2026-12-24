@@ -51,7 +51,10 @@ def load_pdf(path: str | Path, dpi: int = DEFAULT_DPI, page_range: str | None = 
 
     document = pdfium.PdfDocument(str(path))
     try:
-        reader = PdfReader(str(path))
+        try:
+            reader = PdfReader(str(path))
+        except Exception:
+            reader = None
         total = len(document)
         pages = parse_page_range(page_range, total)
 
@@ -61,7 +64,7 @@ def load_pdf(path: str | Path, dpi: int = DEFAULT_DPI, page_range: str | None = 
             bitmap = document[page_no - 1].render(scale=scale)
             image = cv2.cvtColor(np.array(bitmap.to_pil().convert("RGB")), cv2.COLOR_RGB2BGR)
             try:
-                text = reader.pages[page_no - 1].extract_text() or ""
+                text = (reader.pages[page_no - 1].extract_text() or "") if reader is not None else ""
             except Exception:
                 text = ""
             result.append(PdfPage(page_no=page_no, image=image, text=text))

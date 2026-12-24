@@ -957,18 +957,22 @@ function initMotion() {
   }, root)
 }
 
+let isUnmounted = false
+
 onMounted(async () => {
   statsVisible.value = true
   window.addEventListener('pointerup', onWindowPointerUp)
   await nextTick()
+  if (isUnmounted) return
   initMotion()
   restartFolioTimer()
   try {
     const list = await api.listSubjects()
+    if (isUnmounted) return
     if (list.length) {
       subjectStore.setPacks(list)
       await nextTick()
-      ScrollTrigger.refresh()
+      if (!isUnmounted) ScrollTrigger.refresh()
     }
   } catch {
     // fallback to DEFAULT_SUBJECT_PACKS
@@ -976,6 +980,7 @@ onMounted(async () => {
 })
 
 onBeforeUnmount(() => {
+  isUnmounted = true
   cancelIntroCurtain()
   ringSweepTween?.kill()
   ringSweepTween = null

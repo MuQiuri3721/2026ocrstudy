@@ -356,8 +356,7 @@ watch(collapsed, () => nextTick(() => syncFluidPill()))
 
 function toggleMode() {
   if (auth.demoMode) {
-    if (auth.token && auth.token !== 'demo-jwt-zhiyue-2026') {
-      auth.setDemoMode(false)
+    if (auth.restoreLiveSession()) {
       toast.info('已切换至实时后端 API (/api)')
       return
     }

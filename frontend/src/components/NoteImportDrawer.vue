@@ -33,6 +33,17 @@ const activeJob = computed(() => jobs.value.find((job) => job.id === activeId.va
 const activeResult = computed(() => activeJob.value?.result || null)
 const doneCount = computed(() => jobs.value.filter((job) => job.status === 'done').length)
 const canSaveActive = computed(() => Boolean(activeJob.value?.draft?.trim()))
+let sessionVersion = 0
+
+watch(
+  () => props.modelValue,
+  (open) => {
+    if (!open) {
+      sessionVersion += 1
+      loading.value = false
+    }
+  }
+)
 
 function pick() {
   inputRef.value?.click()
@@ -85,10 +96,11 @@ function removeJob(id: string) {
   if (activeId.value === id) activeId.value = jobs.value[0]?.id || ''
 }
 
-async function runOne(job: NoteJob): Promise<boolean> {
+async function runOne(job: NoteJob, ver = sessionVersion): Promise<boolean> {
   job.status = 'running'
   try {
     const result = await api.recognizeNote(job.file, segments.value)
+    if (ver !== sessionVersion) return false
     job.result = result
     job.draft = result.markdown
     job.title = makeTitle(result.markdown)
@@ -99,6 +111,7 @@ async function runOne(job: NoteJob): Promise<boolean> {
     }
     return Boolean(result.markdown)
   } catch (err) {
+    if (ver !== sessionVersion) return false
     job.status = 'error'
     job.error = err instanceof Error ? err.message : '识别失败'
     return false
@@ -108,27 +121,31 @@ async function runOne(job: NoteJob): Promise<boolean> {
 /** 串行识别，避免多张同时打外部模型触发限流 */
 async function runAll() {
   if (loading.value || !jobs.value.length) return
+  const ver = sessionVersion
   loading.value = true
   try {
     for (const job of jobs.value) {
+      if (ver !== sessionVersion) break
       if (job.status === 'done') continue
       activeId.value = job.id
-      const ok = await runOne(job)
+      const ok = await runOne(job, ver)
+      if (ver !== sessionVersion) break
       if (!ok) toast.error(`${job.file.name}：${job.error || '识别失败'}`)
     }
   } finally {
-    loading.value = false
+    if (ver === sessionVersion) loading.value = false
   }
 }
 
 async function retryActive() {
   const job = activeJob.value
   if (!job || loading.value) return
+  const ver = sessionVersion
   loading.value = true
   try {
-    await runOne(job)
+    await runOne(job, ver)
   } finally {
-    loading.value = false
+    if (ver === sessionVersion) loading.value = false
   }
 }
 
@@ -174,7 +191,7 @@ async function saveAll() {
     }
   }
   saving.value = false
-  toast.success(`已存入知识库 ${saved} 篇`)
+  if (saved > 0) toast.success(`已存入知识库 ${saved} 篇`)
   if (!jobs.value.length) emit('update:modelValue', false)
 }
 
@@ -317,11 +334,14 @@ watch(
             <el-button size="small" @click="copy">
               <Copy :size="12" style="margin-right: 4px" />复制 Markdown
             </el-button>
-            <el-button size="small" :loading="loading" @click="retryActive">
-              <RefreshCw :size="12" style="margin-right: 4px" />重新识别
-            </el-button>
           </div>
         </template>
+
+        <div v-if="activeJob.status === 'error' || activeResult" class="nd-actions">
+          <el-button size="small" :loading="loading" @click="retryActive">
+            <RefreshCw :size="12" style="margin-right: 4px" />重新识别
+          </el-button>
+        </div>
       </template>
     </div>
   </el-drawer>

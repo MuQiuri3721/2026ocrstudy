@@ -52,9 +52,18 @@ public class GrowthAnalyticsService {
     private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("yyyy-MM-dd");
     private static final long COMPARISON_TTL_MS = 5 * 60 * 1000L;
     private static final long STATIC_TTL_MS = 10 * 60 * 1000L;
-    private final Map<String, Map<String, Object>> comparisonCache = new ConcurrentHashMap<>();
-    private final Map<String, String> comparisonFingerprints = new ConcurrentHashMap<>();
-    private final Map<String, Long> comparisonExpireAt = new ConcurrentHashMap<>();
+    private static final int MAX_COMPARISON_CACHE = 512;
+
+    private record CachedComparison(Map<String, Object> value, String fingerprint, long expiresAt) {
+    }
+
+    private final Map<String, CachedComparison> comparisonCache =
+            java.util.Collections.synchronizedMap(new LinkedHashMap<>(64, 0.75f, true) {
+                @Override
+                protected boolean removeEldestEntry(Map.Entry<String, CachedComparison> eldest) {
+                    return size() > MAX_COMPARISON_CACHE;
+                }
+            });
     private final java.util.Set<String> coachInFlight = java.util.concurrent.ConcurrentHashMap.newKeySet();
     /** 单线程后台刷新 AI 评语：请求线程不再等大模型。 */
     private final java.util.concurrent.ExecutorService coachExecutor =
@@ -145,21 +154,18 @@ public class GrowthAnalyticsService {
         String key = String.valueOf(UserContext.getUserId()) + "|" + (normalized == null ? "*" : normalized);
         String fingerprint = fingerprintOf(normalized);
         long now = System.currentTimeMillis();
-        Map<String, Object> cached = comparisonCache.get(key);
-        if (cached != null && comparisonFingerprints.getOrDefault(key, "").equals(fingerprint)
-                && comparisonExpireAt.getOrDefault(key, 0L) > now) {
-            if (Boolean.TRUE.equals(cached.get("coachPending"))) {
+        CachedComparison cached = comparisonCache.get(key);
+        if (cached != null && cached.fingerprint().equals(fingerprint) && cached.expiresAt() > now) {
+            if (Boolean.TRUE.equals(cached.value().get("coachPending"))) {
                 // 上次后台刷新可能失败或进程刚重启，命中缓存时再补一次
                 scheduleCoachRefresh(key, normalized, fingerprint, UserContext.getUserId());
             }
-            return cached;
+            return cached.value();
         }
         Long userId = UserContext.getUserId();
         Map<String, Object> result = computeExamComparison(normalized, false);
         result.put("coachPending", true);
-        comparisonCache.put(key, result);
-        comparisonFingerprints.put(key, fingerprint);
-        comparisonExpireAt.put(key, now + COMPARISON_TTL_MS);
+        comparisonCache.put(key, new CachedComparison(result, fingerprint, now + COMPARISON_TTL_MS));
         scheduleCoachRefresh(key, normalized, fingerprint, userId);
         return result;
     }
@@ -177,9 +183,8 @@ public class GrowthAnalyticsService {
                 }
                 Map<String, Object> fresh = computeExamComparison(normalized, true);
                 fresh.put("coachPending", false);
-                comparisonCache.put(key, fresh);
-                comparisonFingerprints.put(key, fingerprint);
-                comparisonExpireAt.put(key, System.currentTimeMillis() + COMPARISON_TTL_MS);
+                comparisonCache.put(key, new CachedComparison(
+                        fresh, fingerprint, System.currentTimeMillis() + COMPARISON_TTL_MS));
             } catch (Exception ignored) {
                 // AI 评语失败时保留确定性结果
             } finally {
@@ -402,6 +407,7 @@ public class GrowthAnalyticsService {
             addEvent(counts, snapshot.getCreatedAt(), 2);
         }
         for (StudyPlanCheckin checkin : checkinMapper.selectList(new LambdaQueryWrapper<StudyPlanCheckin>()
+                .eq(StudyPlanCheckin::getChecked, 1)
                 .ge(StudyPlanCheckin::getUpdatedAt, startAt)
                 .lt(StudyPlanCheckin::getUpdatedAt, endAt))) {
             addEvent(counts, checkin.getUpdatedAt(), 3);

@@ -27,7 +27,7 @@ def write_task_status(client, task_no: str, retry_count: int, fields: dict, *, m
                 current_retry = int(current.get("retryCount", 0))
                 if raw and (current_retry > retry_count or (mode == "register" and current_retry == retry_count)):
                     return False
-                if mode == "begin" and current_retry == retry_count and current.get("status") in TERMINAL:
+                if mode in {"begin", "update"} and raw and current_retry == retry_count and current.get("status") in TERMINAL:
                     return False
                 data = {} if mode in {"register", "begin"} or current_retry < retry_count else current
                 data.update(fields)

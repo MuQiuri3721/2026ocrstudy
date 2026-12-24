@@ -44,8 +44,25 @@ public class LearnerProfileService {
 
     private static final long INSIGHT_TTL_MS = 5 * 60 * 1000L;
     private static final long FALLBACK_TTL_MS = 60 * 1000L;
-    private final Map<String, CachedInsight> insightCache = new ConcurrentHashMap<>();
-    private final ConcurrentHashMap<String, Object> insightLocks = new ConcurrentHashMap<>();
+    private static final int MAX_INSIGHT_CACHE = 512;
+    private static final int LOCK_STRIPES = 64;
+
+    private final Map<String, CachedInsight> insightCache =
+            java.util.Collections.synchronizedMap(new LinkedHashMap<>(64, 0.75f, true) {
+                @Override
+                protected boolean removeEldestEntry(Map.Entry<String, CachedInsight> eldest) {
+                    return size() > MAX_INSIGHT_CACHE;
+                }
+            });
+    private final Object[] insightLockStripes = createLockStripes();
+
+    private static Object[] createLockStripes() {
+        Object[] stripes = new Object[LOCK_STRIPES];
+        for (int i = 0; i < LOCK_STRIPES; i++) {
+            stripes[i] = new Object();
+        }
+        return stripes;
+    }
 
     private record CachedInsight(Map<String, Object> value, long expiresAt) {
     }
@@ -497,29 +514,25 @@ public class LearnerProfileService {
         }
 
         // 同一用户/学科并发未命中缓存时只放行一次外部 LLM 调用，其余请求等待后复用结果
-        Object lock = insightLocks.computeIfAbsent(cacheKey, key -> new Object());
+        Object lock = insightLockStripes[Math.floorMod(cacheKey.hashCode(), LOCK_STRIPES)];
         synchronized (lock) {
-            try {
-                CachedInsight fresh = insightCache.get(cacheKey);
-                long lockedNow = System.currentTimeMillis();
-                if (fresh != null && fresh.expiresAt() > lockedNow) {
-                    return fresh.value();
-                }
-                Map<String, Object> remote = aiClient.profileInsight(
-                        payload, "profile-" + (sub == null ? "all" : sub));
-                if (remote != null
-                        && remote.get("insights") instanceof List<?> insights && insights.size() >= 3
-                        && remote.get("motto") != null
-                        && remote.get("reviewRhythm") != null) {
-                    insightCache.put(cacheKey, new CachedInsight(remote, lockedNow + INSIGHT_TTL_MS));
-                    return remote;
-                }
-                Map<String, Object> local = localInsight(sub, dimensions, archetype, errorDna, leverageTargets);
-                insightCache.put(cacheKey, new CachedInsight(local, lockedNow + FALLBACK_TTL_MS));
-                return local;
-            } finally {
-                insightLocks.remove(cacheKey, lock);
+            CachedInsight fresh = insightCache.get(cacheKey);
+            long lockedNow = System.currentTimeMillis();
+            if (fresh != null && fresh.expiresAt() > lockedNow) {
+                return fresh.value();
             }
+            Map<String, Object> remote = aiClient.profileInsight(
+                    payload, "profile-" + (sub == null ? "all" : sub));
+            if (remote != null
+                    && remote.get("insights") instanceof List<?> insights && insights.size() >= 3
+                    && remote.get("motto") != null
+                    && remote.get("reviewRhythm") != null) {
+                insightCache.put(cacheKey, new CachedInsight(remote, lockedNow + INSIGHT_TTL_MS));
+                return remote;
+            }
+            Map<String, Object> local = localInsight(sub, dimensions, archetype, errorDna, leverageTargets);
+            insightCache.put(cacheKey, new CachedInsight(local, lockedNow + FALLBACK_TTL_MS));
+            return local;
         }
     }
 

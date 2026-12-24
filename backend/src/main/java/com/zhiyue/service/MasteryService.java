@@ -14,7 +14,10 @@ import com.zhiyue.mapper.MasterySnapshotMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
+import java.sql.Timestamp;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -142,20 +145,21 @@ public class MasteryService {
                 overallMastery, chapterDistribution);
     }
 
-    /** 到期复习条数与 /review/today 使用同一口径（due_at <= NOW()），保证看板与复习页数字一致。 */
+    /** 到期复习条数与 /review/today 使用同一口径（due_at <= now），保证看板与复习页数字一致。 */
     private int dueReviewCount(Long userId, String subject) {
+        Timestamp now = Timestamp.valueOf(LocalDateTime.now());
         Integer count;
         if (subject == null || subject.isBlank()) {
             count = jdbcTemplate.queryForObject(
-                    "SELECT COUNT(*) FROM review_item WHERE user_id = ? AND due_at <= NOW()",
-                    Integer.class, userId);
+                    "SELECT COUNT(*) FROM review_item WHERE user_id = ? AND due_at <= ?",
+                    Integer.class, userId, now);
         } else {
             count = jdbcTemplate.queryForObject("""
                     SELECT COUNT(*) FROM review_item r
                     JOIN question q ON q.id = r.question_id
                     JOIN parse_task t ON t.id = q.task_id
-                    WHERE r.user_id = ? AND r.due_at <= NOW() AND t.subject = ?
-                    """, Integer.class, userId, subject);
+                    WHERE r.user_id = ? AND r.due_at <= ? AND t.subject = ?
+                    """, Integer.class, userId, now, subject);
         }
         return count == null ? 0 : count;
     }
@@ -165,18 +169,22 @@ public class MasteryService {
     }
 
     public List<TrendPoint> trend(String subject) {
-        List<MasterySnapshot> snapshots = snapshotMapper.selectList(new LambdaQueryWrapper<MasterySnapshot>()
-                .orderByAsc(MasterySnapshot::getCreatedAt)
-                .last("limit 200"));
-        Map<String, KnowledgePoint> points = loadPoints(snapshots.stream().map(MasterySnapshot::getKpCode).toList());
+        List<String> subjectKps = null;
         if (subject != null && !subject.isBlank()) {
-            snapshots = snapshots.stream()
-                    .filter(snapshot -> {
-                        KnowledgePoint point = points.get(snapshot.getKpCode());
-                        return point != null && subject.equals(point.getSubject());
-                    })
-                    .toList();
+            subjectKps = knowledgePointMapper.selectList(new LambdaQueryWrapper<KnowledgePoint>()
+                            .eq(KnowledgePoint::getSubject, subject))
+                    .stream().map(KnowledgePoint::getCode).toList();
+            if (subjectKps.isEmpty()) {
+                return List.of();
+            }
         }
+        List<MasterySnapshot> snapshots = new ArrayList<>(snapshotMapper.selectList(new LambdaQueryWrapper<MasterySnapshot>()
+                .in(subjectKps != null, MasterySnapshot::getKpCode, subjectKps)
+                .orderByDesc(MasterySnapshot::getCreatedAt)
+                .orderByDesc(MasterySnapshot::getId)
+                .last("limit 200")));
+        Collections.reverse(snapshots);
+        Map<String, KnowledgePoint> points = loadPoints(snapshots.stream().map(MasterySnapshot::getKpCode).toList());
 
         List<TrendPoint> result = new ArrayList<>();
         for (MasterySnapshot snapshot : snapshots) {

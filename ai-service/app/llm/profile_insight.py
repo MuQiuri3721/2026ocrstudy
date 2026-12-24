@@ -110,6 +110,13 @@ def _sanitize_insights(raw: Any, fallback: list[dict]) -> list[dict]:
     return insights
 
 
+def _safe_num(value: object, default: float = 0.0) -> float:
+    try:
+        return float(value) if value is not None else default
+    except (TypeError, ValueError):
+        return default
+
+
 def _deterministic_insight(dims: list[dict], arch: dict, errors: list[dict],
                            targets: list[dict], subject: str | None) -> dict[str, Any]:
     weakest = min(dims, key=lambda item: item["score"])
@@ -118,10 +125,10 @@ def _deterministic_insight(dims: list[dict], arch: dict, errors: list[dict],
     top_target = targets[0] if targets else {}
     top_kp = str(top_target.get("kpName") or top_target.get("kpCode") or weakest["name"])
     err_type = str(top_error.get("type") or "概念混淆")
-    err_count = int(top_error.get("count") or 0)
-    err_ratio = float(top_error.get("ratio") or 0)
-    target_mastery = float(top_target.get("mastery") or 0)
-    downstream = int(top_target.get("downstreamCount") or 0)
+    err_count = int(_safe_num(top_error.get("count"), 0.0))
+    err_ratio = _safe_num(top_error.get("ratio"), 0.0)
+    target_mastery = _safe_num(top_target.get("mastery"), 0.0)
+    downstream = int(_safe_num(top_target.get("downstreamCount"), 0.0))
 
     insights = [
         {

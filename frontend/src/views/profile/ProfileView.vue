@@ -69,9 +69,8 @@ async function toggleDay(dayKey: string) {
 function renderRadar() {
   if (!radarEl.value || !profile.value) return
   if (!radarEl.value.clientWidth || !radarEl.value.clientHeight) return
-  if (!stopObserve) {
-    stopObserve = autoResize(radarEl.value, handleResize)
-  }
+  stopObserve?.()
+  stopObserve = autoResize(radarEl.value, handleResize)
   radarChart = initChart(radarEl.value, radarChart)
   const dims = profile.value.dimensions
   radarChart.setOption({
@@ -112,7 +111,6 @@ const profileRequest = createScopedRequest(() => subjectStore.activeSubject)
 function loadAll() {
   return profileRequest.run(async (subject, isCurrent) => {
     loading.value = true
-    profile.value = null
     clearLoadError()
     try {
       const p = await api.getLearnerProfile(subject)
@@ -124,6 +122,7 @@ function loadAll() {
       if (isCurrent()) renderRadar()
     } catch (err) {
       if (!isCurrent()) return
+      profile.value = null
       captureLoadError(err, '加载个人认知画像失败')
       toast.error(err instanceof Error ? err.message : '加载个人认知画像失败')
     } finally {

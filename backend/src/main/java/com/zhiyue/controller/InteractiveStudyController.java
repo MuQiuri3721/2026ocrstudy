@@ -121,6 +121,9 @@ public class InteractiveStudyController {
             Object tObj = body.get("userThought");
             if (tObj != null) {
                 userThought = String.valueOf(tObj).trim();
+                if (userThought.length() > 2000) {
+                    userThought = userThought.substring(0, 2000);
+                }
             }
         }
 
@@ -146,10 +149,12 @@ public class InteractiveStudyController {
             }
         }
 
-        List<SocraticMessage> priorMessages = socraticMessageMapper.selectList(
+        List<SocraticMessage> priorMessages = new ArrayList<>(socraticMessageMapper.selectList(
                 new LambdaQueryWrapper<SocraticMessage>()
                         .eq(SocraticMessage::getQuestionId, id)
-                        .orderByAsc(SocraticMessage::getId));
+                        .orderByDesc(SocraticMessage::getId)
+                        .last("LIMIT 20")));
+        java.util.Collections.reverse(priorMessages);
         List<Map<String, Object>> history = new ArrayList<>();
         for (SocraticMessage message : priorMessages) {
             if (message.getContent() == null || message.getContent().isBlank()) {
@@ -322,6 +327,7 @@ public class InteractiveStudyController {
     }
 
     @PostMapping("/variants/{id}/practice")
+    @org.springframework.transaction.annotation.Transactional(rollbackFor = Exception.class)
     public ApiResponse<Map<String, Object>> practiceVariant(@PathVariable Long id,
                                                             @RequestBody(required = false) Map<String, Object> body) {
         VariantQuestion variant = variantMapper.selectById(id);
@@ -550,6 +556,13 @@ public class InteractiveStudyController {
                 if (concurrent == null) {
                     throw ex;
                 }
+                before = concurrent.getScore();
+                double curBefore = before == null ? 0.5 : before.doubleValue();
+                afterVal = BigDecimal.valueOf(Math.max(0.0, Math.min(1.0, 0.25 * ratio + 0.75 * curBefore)))
+                        .setScale(3, RoundingMode.HALF_UP);
+                double curEv = (concurrent.getEvidence() == null ? 0.0 : concurrent.getEvidence().doubleValue()) + deltaEvidence;
+                evVal = BigDecimal.valueOf(curEv).setScale(2, RoundingMode.HALF_UP);
+                evStatus = curEv >= 2.0 ? "sufficient" : "insufficient";
                 concurrent.setScore(afterVal);
                 concurrent.setEvidence(evVal);
                 concurrent.setEvidenceStatus(evStatus);

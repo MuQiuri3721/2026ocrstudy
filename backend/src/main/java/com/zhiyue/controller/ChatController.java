@@ -93,8 +93,9 @@ public class ChatController {
         Long threadId = parseThreadId(body.get("threadId"));
         if (threadId != null) {
             try {
-                chatHistoryService.appendExchange(threadId, lastUserContent, reply);
-                result.put("threadId", threadId);
+                if (chatHistoryService.appendExchange(threadId, lastUserContent, reply)) {
+                    result.put("threadId", threadId);
+                }
             } catch (Exception ex) {
                 log.warn("对话落库失败 threadId={}: {}", threadId, ex.getMessage());
             }

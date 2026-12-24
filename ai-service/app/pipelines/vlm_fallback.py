@@ -63,7 +63,11 @@ _LATEX_FORMULA_RE = re.compile(
 _LATEX_N_CMD_RE = re.compile(
     r"^(?:abla|eq(?![A-Za-z])|e(?![A-Za-z])|u(?![A-Za-z])|otin(?![A-Za-z])|ot(?![A-Za-z])|eg(?![A-Za-z])|i(?![A-Za-z])|atural|ewline|exists|leq|geq)"
 )
-_CTRL_LATEX_RE = re.compile(r"([\x08\x0c\r])(?=[A-Za-z])")
+_CTRL_LATEX_RE = re.compile(
+    r"([\x08])(?=(?:eta|egin|ar|inom|ig|old|ox|ackslash|mod|ot|f(?![A-Za-z])))"
+    r"|([\x0c])(?=(?:rac|orall|loor|lat))"
+    r"|([\r])(?=(?:ight|ho|angle|floor|ceil|m(?![A-Za-z])))"
+)
 _TAB_LATEX_RE = re.compile(
     r"\t(?=(?:imes|heta|ext|au|an|op|riangle|ilde|o(?![A-Za-z])|frac|extbf|extit|herefore))"
 )
@@ -116,8 +120,10 @@ def _repair_latex_control_chars(text: str) -> str:
     if not text:
         return text
     ctrl_map = {"\x08": "\\b", "\x0c": "\\f", "\r": "\\r"}
-    repaired = _CTRL_LATEX_RE.sub(lambda m: ctrl_map[m.group(1)], text)
-    return _TAB_LATEX_RE.sub("\\t", repaired)
+    repaired = _CTRL_LATEX_RE.sub(
+        lambda m: ctrl_map[m.group(1) or m.group(2) or m.group(3)], text
+    )
+    return _TAB_LATEX_RE.sub(lambda _m: "\\t", repaired)
 
 
 def _question_text(value: object, depth: int = 0) -> str:
@@ -148,7 +154,7 @@ def parse_question_parts(content: str | None) -> dict[str, str]:
     if start >= 0 and end > start:
         snippet = raw[start : end + 1]
         data = None
-        for candidate in (_sanitize_json_latex(snippet), snippet):
+        for candidate in (snippet, _sanitize_json_latex(snippet)):
             try:
                 parsed = json.loads(candidate)
                 if isinstance(parsed, dict):
@@ -546,12 +552,16 @@ async def _transcribe_many(
 
 def _run_coroutine(coro):
     try:
-        return asyncio.run(coro)
+        asyncio.get_running_loop()
+        in_loop = True
     except RuntimeError:
-        from concurrent.futures import ThreadPoolExecutor
+        in_loop = False
+    if not in_loop:
+        return asyncio.run(coro)
+    from concurrent.futures import ThreadPoolExecutor
 
-        with ThreadPoolExecutor(max_workers=1) as pool:
-            return pool.submit(asyncio.run, coro).result()
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        return pool.submit(asyncio.run, coro).result()
 
 
 def precise_read_questions(

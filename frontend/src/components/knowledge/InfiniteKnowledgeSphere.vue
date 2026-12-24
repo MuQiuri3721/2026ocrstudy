@@ -55,6 +55,7 @@ const CATEGORY_META: Record<string, { label: string; short: string; color: strin
   kp: { label: '03-知识点星图', short: '考点', color: '#2DD4BF' },
   knowledge: { label: '03-知识点星图', short: '考点', color: '#2DD4BF' },
   profile: { label: '04-个人画像', short: '画像', color: '#F5B731' },
+  note: { label: '05-手写笔记', short: '笔记', color: '#F472B6' },
   file: { label: '双链笔记', short: '笔记', color: '#7D95B2' }
 }
 

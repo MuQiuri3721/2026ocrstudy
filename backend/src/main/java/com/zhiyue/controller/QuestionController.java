@@ -4,6 +4,7 @@ import com.zhiyue.common.ApiResponse;
 import com.zhiyue.dto.QuestionView;
 import com.zhiyue.dto.UpdateQuestionRequest;
 import com.zhiyue.service.QuestionService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -30,7 +31,7 @@ public class QuestionController {
 
     @PatchMapping("/questions/{id}")
     public ApiResponse<QuestionView> update(@PathVariable Long id,
-                                            @RequestBody UpdateQuestionRequest request) {
+                                            @Valid @RequestBody UpdateQuestionRequest request) {
         return ApiResponse.ok(questionService.update(id, request));
     }
 }

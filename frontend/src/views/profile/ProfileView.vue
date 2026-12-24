@@ -51,18 +51,28 @@ const planProgressPct = computed(() => {
   return Math.max(0, Math.min(100, Math.round((completedCount.value / total) * 100)))
 })
 
+const savingDays = new Set<string>()
+
 async function toggleDay(dayKey: string) {
+  if (savingDays.has(dayKey)) return
+  savingDays.add(dayKey)
+  const reqSubject = subjectStore.activeSubject
   const prevVal = !!checkedDays.value[dayKey]
   const nextVal = !prevVal
   checkedDays.value = { ...checkedDays.value, [dayKey]: nextVal }
   try {
-    const res = await api.checkinStudyPlan(subjectStore.activeSubject, dayKey, nextVal)
+    const res = await api.checkinStudyPlan(reqSubject, dayKey, nextVal)
+    if (subjectStore.activeSubject !== reqSubject) return
     checkedDays.value = res.planCheckins || checkedDays.value
     streakDays.value = res.streakDays ?? completedCount.value
     toast.success(nextVal ? `${dayKey} 攻坚任务已打卡入库` : `已取消 ${dayKey} 打卡`)
   } catch (err) {
-    checkedDays.value = { ...checkedDays.value, [dayKey]: prevVal }
-    toast.error(err instanceof Error ? err.message : '打卡保存失败，已恢复原状态')
+    if (subjectStore.activeSubject === reqSubject) {
+      checkedDays.value = { ...checkedDays.value, [dayKey]: prevVal }
+      toast.error(err instanceof Error ? err.message : '打卡保存失败，已恢复原状态')
+    }
+  } finally {
+    savingDays.delete(dayKey)
   }
 }
 
@@ -137,16 +147,25 @@ function handleResize() {
   radarChart?.resize()
 }
 
-watch(() => subjectStore.activeSubject, loadAll)
+let profileActive = true
+
+watch(
+  () => subjectStore.activeSubject,
+  () => {
+    if (profileActive) void loadAll()
+  }
+)
 
 let profileActivatedOnce = false
 
 onMounted(() => {
+  profileActive = true
   loadAll()
   window.addEventListener('resize', handleResize)
 })
 
 onActivated(() => {
+  profileActive = true
   if (!profileActivatedOnce) {
     profileActivatedOnce = true
     return
@@ -156,10 +175,12 @@ onActivated(() => {
 })
 
 onDeactivated(() => {
+  profileActive = false
   window.removeEventListener('resize', handleResize)
 })
 
 onBeforeUnmount(() => {
+  profileActive = false
   profileRequest.invalidate()
   window.removeEventListener('resize', handleResize)
   stopObserve?.()

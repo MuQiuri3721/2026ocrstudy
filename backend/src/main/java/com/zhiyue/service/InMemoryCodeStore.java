@@ -14,11 +14,24 @@ public class InMemoryCodeStore implements VerificationCodeStore {
     private record Entry(String value, long expireAtMillis) {
     }
 
+    private static final int SWEEP_THRESHOLD = 512;
+    private static final int MAX_ENTRIES = 10_000;
     private final Map<String, Entry> store = new ConcurrentHashMap<>();
 
     @Override
     public void put(String key, String value, Duration ttl) {
-        store.put(key, new Entry(value, System.currentTimeMillis() + ttl.toMillis()));
+        long now = System.currentTimeMillis();
+        if (store.size() >= SWEEP_THRESHOLD) {
+            store.entrySet().removeIf(e -> e.getValue().expireAtMillis() < now);
+            while (store.size() >= MAX_ENTRIES) {
+                var it = store.keySet().iterator();
+                if (!it.hasNext()) {
+                    break;
+                }
+                store.remove(it.next());
+            }
+        }
+        store.put(key, new Entry(value, now + ttl.toMillis()));
     }
 
     @Override

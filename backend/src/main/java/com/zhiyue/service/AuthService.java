@@ -67,18 +67,19 @@ public class AuthService {
     }
 
     public void sendEmailCode(String email) {
+        String normalizedEmail = email == null ? "" : email.trim().toLowerCase(java.util.Locale.ROOT);
         // 与短信对齐：60 秒冷却 + 每日上限，避免被当成免费发信机
-        if (codeStore.get("email:cooldown:" + email) != null) {
+        if (codeStore.get("email:cooldown:" + normalizedEmail) != null) {
             throw new BizException(429, "验证码已发送，请 60 秒后再试");
         }
-        long sent = codeStore.increment("email:daily:" + email, SMS_DAILY_WINDOW);
+        long sent = codeStore.increment("email:daily:" + normalizedEmail, SMS_DAILY_WINDOW);
         if (sent > 5) {
             throw new BizException(429, "今日邮箱验证码次数已达上限，请明天再试");
         }
         String code = String.format("%06d", random.nextInt(1_000_000));
-        emailSender.send(email, code);
-        codeStore.put("email:code:" + email, code, EMAIL_CODE_TTL);
-        codeStore.put("email:cooldown:" + email, "1", EMAIL_COOLDOWN);
+        emailSender.send(normalizedEmail, code);
+        codeStore.put("email:code:" + normalizedEmail, code, EMAIL_CODE_TTL);
+        codeStore.put("email:cooldown:" + normalizedEmail, "1", EMAIL_COOLDOWN);
     }
 
     /**
@@ -151,8 +152,8 @@ public class AuthService {
 
     /** 用户名或手机号 + 密码登录；同一账号 15 分钟内连续失败 5 次即锁定到窗口结束。 */
     public AuthResponse login(LoginRequest request) {
-        String account = request.username();
-        String failKey = "login:fail:" + account;
+        String account = request.username().trim();
+        String failKey = "login:fail:" + account.toLowerCase(java.util.Locale.ROOT);
         if (failCount(failKey) >= LOGIN_MAX_FAILS) {
             throw new BizException(429, "密码错误次数过多，请 15 分钟后再试");
         }

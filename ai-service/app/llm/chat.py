@@ -64,6 +64,8 @@ def _card_code_list(chunks: list[RetrievedChunk]) -> str:
 def _normalize_messages(messages: list[dict] | None) -> list[dict[str, str]]:
     cleaned: list[dict[str, str]] = []
     for item in messages or []:
+        if not isinstance(item, dict):
+            continue
         role = str(item.get("role") or "user")
         content = str(item.get("content") or "").strip()
         if role not in ("user", "assistant") or not content:

@@ -54,7 +54,8 @@ public class PageImageController {
         }
         DocPage page = docPageMapper.selectOne(new LambdaQueryWrapper<DocPage>()
                 .eq(DocPage::getTaskId, taskId)
-                .eq(DocPage::getPageNo, pageNo));
+                .eq(DocPage::getPageNo, pageNo)
+                .last("LIMIT 1"));
         if (page == null) {
             throw new BizException(404, "页面不存在");
         }

@@ -11,6 +11,7 @@ import LoadErrorState from '@/components/LoadErrorState.vue'
 import { useLoadError } from '@/composables/useLoadError'
 import { shareStudySummary, triggerHaptic } from '@/utils/deviceCapabilities'
 import { formatDayLabel } from '@/utils/displayLabels'
+import { escapeHtml } from '@/utils/mathRender'
 import type {
   KpPrediction,
   KpPredictionItem,
@@ -634,7 +635,16 @@ function renderCharts() {
     lineChart.clear()
 
     const pts = trend.value
-    const seriesNames = Object.keys(pts[0].series)
+    const kpFreq = new Map<string, number>()
+    for (const p of pts) {
+      for (const k of Object.keys(p.series || {})) {
+        kpFreq.set(k, (kpFreq.get(k) || 0) + 1)
+      }
+    }
+    const seriesNames = Array.from(kpFreq.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 4)
+      .map(([k]) => k)
     const subColors = [CHART_PALETTE.ochre, CHART_PALETTE.teal, '#818CF8', CHART_PALETTE.coral]
 
     const envelopeLow = pts.map((p) => {
@@ -666,12 +676,12 @@ function renderCharts() {
           }>
           const visible = list.filter((p) => !p.seriesName.startsWith('_'))
           if (!visible.length) return ''
-          const title = (visible[0].axisValueLabel || '').replace('\n', ' · ')
+          const title = escapeHtml((visible[0].axisValueLabel || '').replace('\n', ' · '))
           const rows = visible
             .map((p) => {
               const raw = Array.isArray(p.value) ? p.value[1] : p.value
               return `<div style="display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:3px">
-                <span style="display:inline-flex;align-items:center;gap:6px;color:#9DB4CC"><i style="width:7px;height:7px;border-radius:50%;background:${p.color};display:inline-block"></i>${p.seriesName}</span>
+                <span style="display:inline-flex;align-items:center;gap:6px;color:#9DB4CC"><i style="width:7px;height:7px;border-radius:50%;background:${escapeHtml(String(p.color || ''))};display:inline-block"></i>${escapeHtml(p.seriesName)}</span>
                 <strong style="color:#EAF3FC;font-family:Consolas,monospace">${Math.round(Number(raw) * 100)}%</strong>
               </div>`
             })
@@ -783,10 +793,10 @@ function renderCharts() {
           tooltip: { show: false },
           data: [[pts.length - 1, pts[pts.length - 1].overall]]
         },
-        ...(isEnvelope
+        ...(isEnvelope && seriesNames.length > 0
           ? [
               {
-                name: seriesNames[0] || '薄弱下沿',
+                name: seriesNames[0],
                 type: 'line',
                 smooth: 0.32,
                 showSymbol: false,
@@ -795,7 +805,9 @@ function renderCharts() {
                 data: pts.map((p) => p.series[seriesNames[0]])
               }
             ]
-          : seriesNames.map((name, idx) => ({
+          : isEnvelope
+            ? []
+            : seriesNames.map((name, idx) => ({
               name,
               type: 'line',
               smooth: 0.32,

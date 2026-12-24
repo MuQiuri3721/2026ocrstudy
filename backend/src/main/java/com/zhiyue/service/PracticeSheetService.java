@@ -541,7 +541,7 @@ public class PracticeSheetService {
 
         /** 中文字体未必覆盖 ²/³/≤ 等数学符号，逐字探测并降级为 ASCII 等价写法。 */
         private String sanitizeForFont(String text) {
-            String value = text == null ? "" : text;
+            String value = text == null ? "" : text.replace("\r", "").replace("\t", "  ");
             StringBuilder safe = new StringBuilder(value.length());
             for (int index = 0; index < value.length(); index++) {
                 char ch = value.charAt(index);

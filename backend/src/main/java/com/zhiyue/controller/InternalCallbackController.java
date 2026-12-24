@@ -67,6 +67,9 @@ public class InternalCallbackController {
                 return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
             }
             return ResponseEntity.ok(response);
+        } catch (com.fasterxml.jackson.core.JsonProcessingException ex) {
+            log.warn("malformed callback json: {}", ex.getOriginalMessage());
+            return ResponseEntity.badRequest().body(Map.of("ok", false, "reason", "invalid json"));
         } catch (Exception ex) {
             log.error("callback failed", ex);
             Map<String, Object> err = new LinkedHashMap<>();

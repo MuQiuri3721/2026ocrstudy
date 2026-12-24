@@ -101,6 +101,7 @@ CREATE TABLE IF NOT EXISTS doc_page (
   processed_width      INT,
   processed_height     INT,
   avg_confidence       DECIMAL(4,3),
+  UNIQUE KEY uk_doc_page_task_page (task_id, page_no),
   INDEX idx_user_task (user_id, task_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='页面';
 

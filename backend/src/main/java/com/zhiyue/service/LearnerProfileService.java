@@ -309,6 +309,10 @@ public class LearnerProfileService {
     public Map<String, Object> checkin(String subject, Integer planDay, Boolean checked, String note) {
         String sub = (subject == null || subject.isBlank() || "all".equalsIgnoreCase(subject.trim()))
                 ? null : subject.trim();
+        if (sub != null && sub.length() > 32) {
+            sub = sub.substring(0, 32);
+        }
+        String cleanNote = note == null ? null : (note.length() > 500 ? note.substring(0, 500) : note);
         int day = Math.max(1, Math.min(7, planDay == null ? 1 : planDay));
         boolean flag = Boolean.TRUE.equals(checked);
         LocalDateTime now = LocalDateTime.now();
@@ -317,57 +321,62 @@ public class LearnerProfileService {
                 for (StudyPlanCheckin row : checkinMapper.selectList(new LambdaQueryWrapper<StudyPlanCheckin>()
                         .eq(StudyPlanCheckin::getPlanDay, day))) {
                     row.setChecked(0);
-                    row.setNote(note);
+                    if (cleanNote != null) {
+                        row.setNote(cleanNote);
+                    }
                     row.setUpdatedAt(now);
                     checkinMapper.updateById(row);
                 }
             } else {
-                StudyPlanCheckin existing = checkinMapper.selectOne(new LambdaQueryWrapper<StudyPlanCheckin>()
-                        .eq(StudyPlanCheckin::getSubject, "all")
-                        .eq(StudyPlanCheckin::getPlanDay, day));
-                if (existing == null) {
-                    StudyPlanCheckin row = new StudyPlanCheckin();
-                    row.setUserId(UserContext.getUserId());
-                    row.setSubject("all");
-                    row.setPlanDay(day);
-                    row.setChecked(1);
-                    row.setNote(note);
-                    row.setUpdatedAt(now);
-                    checkinMapper.insert(row);
-                } else {
-                    existing.setChecked(1);
-                    existing.setNote(note);
-                    existing.setUpdatedAt(now);
-                    checkinMapper.updateById(existing);
-                }
+                upsertCheckinRow("all", day, 1, cleanNote, now);
             }
         } else {
-            StudyPlanCheckin existing = checkinMapper.selectOne(new LambdaQueryWrapper<StudyPlanCheckin>()
-                    .eq(StudyPlanCheckin::getSubject, sub)
-                    .eq(StudyPlanCheckin::getPlanDay, day));
-            if (existing == null) {
-                StudyPlanCheckin row = new StudyPlanCheckin();
-                row.setUserId(UserContext.getUserId());
-                row.setSubject(sub);
-                row.setPlanDay(day);
-                row.setChecked(flag ? 1 : 0);
-                row.setNote(note);
-                row.setUpdatedAt(now);
-                checkinMapper.insert(row);
-            } else {
-                existing.setChecked(flag ? 1 : 0);
-                existing.setNote(note);
-                existing.setUpdatedAt(now);
-                checkinMapper.updateById(existing);
-            }
+            upsertCheckinRow(sub, day, flag ? 1 : 0, cleanNote, now);
         }
 
         Map<String, Object> state = buildPlanState(sub);
         state.put("subject", sub == null ? "all" : sub);
         state.put("planDay", day);
         state.put("checked", flag);
-        state.put("note", note);
+        state.put("note", cleanNote);
         return state;
+    }
+
+    private void upsertCheckinRow(String subKey, int day, int checkedVal, String cleanNote, LocalDateTime now) {
+        StudyPlanCheckin existing = checkinMapper.selectOne(new LambdaQueryWrapper<StudyPlanCheckin>()
+                .eq(StudyPlanCheckin::getSubject, subKey)
+                .eq(StudyPlanCheckin::getPlanDay, day));
+        if (existing == null) {
+            StudyPlanCheckin row = new StudyPlanCheckin();
+            row.setUserId(UserContext.getUserId());
+            row.setSubject(subKey);
+            row.setPlanDay(day);
+            row.setChecked(checkedVal);
+            row.setNote(cleanNote);
+            row.setUpdatedAt(now);
+            try {
+                checkinMapper.insert(row);
+            } catch (org.springframework.dao.DuplicateKeyException ex) {
+                StudyPlanCheckin concurrent = checkinMapper.selectOne(new LambdaQueryWrapper<StudyPlanCheckin>()
+                        .eq(StudyPlanCheckin::getSubject, subKey)
+                        .eq(StudyPlanCheckin::getPlanDay, day));
+                if (concurrent != null) {
+                    concurrent.setChecked(checkedVal);
+                    if (cleanNote != null) {
+                        concurrent.setNote(cleanNote);
+                    }
+                    concurrent.setUpdatedAt(now);
+                    checkinMapper.updateById(concurrent);
+                }
+            }
+        } else {
+            existing.setChecked(checkedVal);
+            if (cleanNote != null) {
+                existing.setNote(cleanNote);
+            }
+            existing.setUpdatedAt(now);
+            checkinMapper.updateById(existing);
+        }
     }
 
     private Map<String, Object> buildPlanState(String sub) {
@@ -466,8 +475,8 @@ public class LearnerProfileService {
                     topWeakKp = kp.getName();
                 }
             }
-            double avgMastery = masteryScores.isEmpty() ? 0.5
-                    : masteryScores.stream().mapToDouble(Double::doubleValue).average().orElse(0.5);
+            double avgMastery = masteryScores.isEmpty() ? 0.0
+                    : masteryScores.stream().mapToDouble(Double::doubleValue).average().orElse(0.0);
             int dueReviews = 0;
             for (Long questionId : questionIds) {
                 ReviewItem review = reviewByQuestion.get(questionId);

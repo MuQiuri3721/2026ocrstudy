@@ -115,6 +115,11 @@ export function useCountUp(source: () => number, duration = 820) {
       if (!raf) raf = requestAnimationFrame(apply)
     }
     const reset = () => {
+      if (raf) {
+        cancelAnimationFrame(raf)
+        raf = 0
+      }
+      pending = null
       node.style.transform = ''
     }
     node.addEventListener('pointermove', move)
@@ -155,6 +160,11 @@ export function useTilt(el: () => HTMLElement | null, max = 3.2) {
       if (!raf) raf = requestAnimationFrame(apply)
     }
     const reset = () => {
+      if (raf) {
+        cancelAnimationFrame(raf)
+        raf = 0
+      }
+      pending = null
       node.style.transform = ''
     }
     node.addEventListener('pointermove', move)

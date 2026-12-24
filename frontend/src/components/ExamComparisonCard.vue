@@ -14,6 +14,18 @@ const data = ref<ExamComparisonResponse | null>(null)
 const error = ref('')
 
 const hasData = computed(() => (data.value?.examCount ?? 0) > 0)
+const growthVelocityLabel = computed(() => {
+  const v = data.value?.summary.growthVelocity
+  if (typeof v === 'string') return v
+  if (typeof v === 'number') {
+    const pct = Math.round(v * 1000) / 10
+    if (pct >= 3) return `稳步上升（+${pct}%/卷）`
+    if (pct > 0) return `小幅提升（+${pct}%/卷）`
+    if (pct < 0) return `阶段回落（${pct}%/卷）`
+    return '平台攻坚期'
+  }
+  return '平台攻坚期'
+})
 const exams = computed(() => {
   const list = data.value?.exams ?? []
   const q = (props.keyword || '').trim().toLowerCase()
@@ -120,7 +132,7 @@ onBeforeUnmount(() => {
         <h3 class="panel-title">多卷成长对比</h3>
         <p class="panel-desc">同一学科下每次试卷的掌握度、正确率与错因结构横向对比，并给出考前冲刺建议</p>
       </div>
-      <span v-if="data" class="field-caption num-tabular">共 {{ data.examCount }} 份 · 增长速率 {{ data.summary.growthVelocity }}</span>
+      <span v-if="data" class="field-caption num-tabular">共 {{ data.examCount }} 份 · {{ growthVelocityLabel }}</span>
     </div>
 
     <p v-if="error" class="field-caption">{{ error }}</p>

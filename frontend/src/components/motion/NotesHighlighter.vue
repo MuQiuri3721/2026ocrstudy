@@ -69,17 +69,40 @@ function applyHighlight(sw: HighlightSwatch) {
   if (!excerpt) return
   const markId = `hl-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`
   try {
-    const mark = document.createElement('mark')
-    mark.className = 'notes-hl-mark'
-    mark.dataset.hlId = markId
-    mark.style.background = sw.bg
-    mark.style.borderBottom = `1.5px solid ${sw.border}`
-    mark.style.color = sw.text
-    mark.style.borderRadius = '3px'
-    mark.style.padding = '0 2px'
-    const frag = pendingRange.extractContents()
-    mark.appendChild(frag)
-    pendingRange.insertNode(mark)
+    const walker = document.createTreeWalker(
+      pendingRange.commonAncestorContainer.nodeType === Node.TEXT_NODE
+        ? pendingRange.commonAncestorContainer.parentNode || rootRef.value
+        : pendingRange.commonAncestorContainer,
+      NodeFilter.SHOW_TEXT
+    )
+    const textNodes: Text[] = []
+    let cur = walker.nextNode()
+    while (cur) {
+      if (cur.nodeType === Node.TEXT_NODE && pendingRange.intersectsNode(cur) && (cur.nodeValue || '').trim()) {
+        textNodes.push(cur as Text)
+      }
+      cur = walker.nextNode()
+    }
+    if (!textNodes.length && pendingRange.startContainer.nodeType === Node.TEXT_NODE) {
+      textNodes.push(pendingRange.startContainer as Text)
+    }
+    for (const node of textNodes) {
+      const startOffset = node === pendingRange.startContainer ? pendingRange.startOffset : 0
+      const endOffset = node === pendingRange.endContainer ? pendingRange.endOffset : (node.nodeValue?.length ?? 0)
+      if (endOffset <= startOffset) continue
+      const sub = document.createRange()
+      sub.setStart(node, startOffset)
+      sub.setEnd(node, endOffset)
+      const mark = document.createElement('mark')
+      mark.className = 'notes-hl-mark'
+      mark.dataset.hlId = markId
+      mark.style.background = sw.bg
+      mark.style.borderBottom = `1.5px solid ${sw.border}`
+      mark.style.color = sw.text
+      mark.style.borderRadius = '3px'
+      mark.style.padding = '0 2px'
+      sub.surroundContents(mark)
+    }
   } catch {
     // Fallback if range spans complex MathJax/KaTeX nodes
   }

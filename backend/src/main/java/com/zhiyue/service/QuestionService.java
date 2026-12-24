@@ -11,6 +11,7 @@ import com.zhiyue.entity.MasterySnapshot;
 import com.zhiyue.entity.ParseTask;
 import com.zhiyue.entity.Question;
 import com.zhiyue.entity.QuestionKp;
+import com.zhiyue.entity.ReviewItem;
 import com.zhiyue.entity.DocPage;
 import com.zhiyue.mapper.DocPageMapper;
 import com.zhiyue.mapper.MasteryMapper;
@@ -18,6 +19,7 @@ import com.zhiyue.mapper.MasterySnapshotMapper;
 import com.zhiyue.mapper.ParseTaskMapper;
 import com.zhiyue.mapper.QuestionKpMapper;
 import com.zhiyue.mapper.QuestionMapper;
+import com.zhiyue.mapper.ReviewItemMapper;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -39,19 +41,22 @@ public class QuestionService {
     private final MasteryMapper masteryMapper;
     private final MasterySnapshotMapper masterySnapshotMapper;
     private final DocPageMapper docPageMapper;
+    private final ReviewItemMapper reviewItemMapper;
 
     public QuestionService(ParseTaskMapper taskMapper,
                            QuestionMapper questionMapper,
                            QuestionKpMapper questionKpMapper,
                            MasteryMapper masteryMapper,
                            MasterySnapshotMapper masterySnapshotMapper,
-                           DocPageMapper docPageMapper) {
+                           DocPageMapper docPageMapper,
+                           ReviewItemMapper reviewItemMapper) {
         this.taskMapper = taskMapper;
         this.questionMapper = questionMapper;
         this.questionKpMapper = questionKpMapper;
         this.masteryMapper = masteryMapper;
         this.masterySnapshotMapper = masterySnapshotMapper;
         this.docPageMapper = docPageMapper;
+        this.reviewItemMapper = reviewItemMapper;
     }
 
     public List<QuestionView> listByTask(Long taskId) {
@@ -147,6 +152,11 @@ public class QuestionService {
                     .set(Question::getScore, null));
         }
 
+        if (markChanged && ("correct".equals(question.getMarkType()) || "none".equals(question.getMarkType()))) {
+            reviewItemMapper.delete(new LambdaQueryWrapper<ReviewItem>()
+                    .eq(ReviewItem::getQuestionId, question.getId()));
+        }
+
         if ((markChanged || scoreChanged) && !"none".equals(question.getMarkType())) {
             recalculateMastery(question);
         }
@@ -216,6 +226,14 @@ public class QuestionService {
                     if (current == null) {
                         throw ex;
                     }
+                    before = current.getScore();
+                    double curBefore = before == null ? 0.5 : before.doubleValue();
+                    double curAfter = Math.max(0, Math.min(1, 0.3 * ratio + 0.7 * curBefore));
+                    double curEvBefore = current.getEvidence() == null ? 0 : current.getEvidence().doubleValue();
+                    double curEvAfter = curEvBefore + deltaEvidence;
+                    scoreValue = BigDecimal.valueOf(curAfter).setScale(3, RoundingMode.HALF_UP);
+                    evidenceValue = BigDecimal.valueOf(curEvAfter).setScale(2, RoundingMode.HALF_UP);
+                    evidenceStatus = curEvAfter >= 2.0 ? "sufficient" : "insufficient";
                     current.setScore(scoreValue);
                     current.setEvidence(evidenceValue);
                     current.setEvidenceStatus(evidenceStatus);

@@ -57,7 +57,8 @@ def generate_socratic_hint(
         )
 
     card_lines = "\n".join(f"[{c.chunk_code}] {c.content[:220]}" for c in chunks[:4]) or "（暂无知识卡片）"
-    prereq_text = " → ".join(prereqs[:4]) if prereqs else "无"
+    safe_prereqs = [str(p) for p in prereqs] if isinstance(prereqs, list) else []
+    prereq_text = " → ".join(safe_prereqs[:4]) if safe_prereqs else "无"
     prompt = (
         f"你是「知阅启思」{sub_name}学科的苏格拉底式启发导师。\n"
         f"当前阶段：第 {level} 阶「{title}」。规则：{rule}\n"
@@ -160,7 +161,8 @@ def _deterministic_hint(
     primary = chunks[0] if chunks else None
     cites = [primary.chunk_code] if primary else []
     basis = (primary.content[:110] if primary else f"回顾「{kp_name or '本考点'}」的核心定义与适用前提。")
-    prereq_hint = f"（关联前置概念：{' → '.join(prereqs[:2])}）" if prereqs else ""
+    safe_prereqs = [str(p) for p in prereqs] if isinstance(prereqs, list) else []
+    prereq_hint = f"（关联前置概念：{' → '.join(safe_prereqs[:2])}）" if safe_prereqs else ""
     thought_ack = f"你刚才提到的思路「{user_thought[:36]}」很有价值。" if user_thought else ""
     round_ack = f"我们已连续对话 {round_count} 轮，" if round_count > 1 else ""
 

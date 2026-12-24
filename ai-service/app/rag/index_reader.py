@@ -68,7 +68,12 @@ class ChunkIndex:
 
             # faiss 的 C++ 读取器在 Windows 下不识别含中文的路径，改为读字节后反序列化
             raw = np.frombuffer(Path(index_path).read_bytes(), dtype=np.uint8)
-            self._faiss_index = faiss.deserialize_index(raw)
+            faiss_index = faiss.deserialize_index(raw)
+            expected_dim = self._vectors.shape[1] if self._vectors.ndim == 2 else self._embedder.dim
+            if getattr(faiss_index, "d", -1) != expected_dim or getattr(faiss_index, "ntotal", -1) != len(self._chunks):
+                self._faiss_index = None
+                return False
+            self._faiss_index = faiss_index
             # FAISS 已持有全量向量，释放同名 NumPy 副本，避免双份常驻内存
             dim = self._vectors.shape[1] if self._vectors.ndim == 2 else 0
             self._vectors = np.zeros((0, dim), dtype=np.float32)

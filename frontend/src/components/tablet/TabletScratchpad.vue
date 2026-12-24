@@ -28,6 +28,7 @@ const isEraser = ref(false)
 const penOnly = ref(false)
 const showGrid = ref(true)
 const strokes = ref<Stroke[]>([])
+const isDrawing = ref(false)
 
 let activePointerId: number | null = null
 let activeStroke: Stroke | null = null
@@ -107,6 +108,7 @@ function onPointerDown(e: PointerEvent) {
   if (penOnly.value && e.pointerType === 'touch') return
   if (activePointerId !== null) return
   activePointerId = e.pointerId
+  isDrawing.value = true
   ;(e.currentTarget as HTMLElement | null)?.setPointerCapture?.(e.pointerId)
   activeStroke = {
     color: activeColor.value,
@@ -130,6 +132,7 @@ function endStroke(e: PointerEvent) {
   }
   activeStroke = null
   activePointerId = null
+  isDrawing.value = false
   redraw()
 }
 
@@ -248,7 +251,7 @@ onBeforeUnmount(() => {
     </div>
 
     <div ref="hostRef" class="pad-stage" :class="{ 'has-grid': showGrid }">
-      <div v-if="!strokes.length && !activeStroke" class="pad-placeholder">
+      <div v-if="!strokes.length && !isDrawing" class="pad-placeholder">
         <PenTool :size="18" />
         <span>支持 Apple Pencil / 安卓触控笔压感草稿演算</span>
       </div>

@@ -71,6 +71,10 @@ async function refreshCaptcha() {
 }
 
 function startCountdown() {
+  if (countdownTimer) {
+    clearInterval(countdownTimer)
+    countdownTimer = undefined
+  }
   countdown.value = 60
   countdownTimer = setInterval(() => {
     countdown.value -= 1
@@ -82,8 +86,14 @@ function startCountdown() {
 }
 
 async function handleSendSms() {
-  if (!PHONE_RE.test(regForm.phone)) {
+  const phone = regForm.phone.trim()
+  if (!PHONE_RE.test(phone)) {
     toast.warning('请先填写正确的 11 位手机号')
+    return
+  }
+  if (!captchaId.value) {
+    toast.warning('图形验证码尚未加载，正在刷新，请稍后再试')
+    void refreshCaptcha()
     return
   }
   if (!regForm.captchaCode.trim()) {
@@ -92,7 +102,7 @@ async function handleSendSms() {
   }
   sendingCode.value = true
   try {
-    await api.sendSmsCode(regForm.phone, captchaId.value, regForm.captchaCode)
+    await api.sendSmsCode(phone, captchaId.value, regForm.captchaCode.trim())
     toast.success('短信验证码已发送，请注意查收')
     startCountdown()
   } catch (err) {

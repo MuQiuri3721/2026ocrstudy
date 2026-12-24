@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+
 # (触发词组, 扩展同义词/关联概念词组)
 _CS408_SYNONYMS: tuple[tuple[tuple[str, ...], str], ...] = (
     (("抖动", "颠簸", "thrashing"), "页面置换 缺页率 工作集 内存不足"),
@@ -36,6 +38,12 @@ _STEM_SYNONYMS: tuple[tuple[tuple[str, ...], str], ...] = (
 _SUBJECT_CS408 = {"cs_408", "408", "cs408"}
 
 
+def _matches_trigger(lower: str, trigger: str) -> bool:
+    if trigger.isascii():
+        return bool(re.search(rf"\b{re.escape(trigger)}\b", lower))
+    return trigger in lower
+
+
 def expand_query(query: str, subject: str | None = None) -> str:
     """对查询文本做轻量同义词扩展，仅供 BM25 词袋打分使用，不改变向量查询。"""
     q = (query or "").strip()
@@ -47,10 +55,10 @@ def expand_query(query: str, subject: str | None = None) -> str:
     if subject in _SUBJECT_CS408 or subject is None:
         rules = _CS408_SYNONYMS + _STEM_SYNONYMS
     else:
-        rules = _STEM_SYNONYMS + _CS408_SYNONYMS
+        rules = _STEM_SYNONYMS
 
     for triggers, expansion in rules:
-        if any(t in lower for t in triggers):
+        if any(_matches_trigger(lower, t) for t in triggers):
             extras.append(expansion)
 
     if not extras:

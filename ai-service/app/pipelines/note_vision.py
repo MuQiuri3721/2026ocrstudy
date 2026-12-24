@@ -44,12 +44,12 @@ def _resolve_note_path(file_path: str) -> Path | None:
         return None
     candidate = Path(file_path)
     if candidate.is_absolute():
-        return candidate if candidate.exists() else None
+        return candidate if candidate.is_file() else None
     data_dir = Path(getattr(settings, "data_dir", "./data"))
     roots = [data_dir, data_dir / "uploads", Path(".")]
     for base in roots:
         resolved = (base / file_path).resolve()
-        if resolved.exists():
+        if resolved.is_file():
             return resolved
     return None
 
@@ -255,7 +255,14 @@ async def _recognize_pages_with_local_ocr(pages: list[np.ndarray]) -> str:
     from app.pipelines.ocr_adapter import _local_adapter
 
     def _run() -> str:
-        adapter = _local_adapter()
+        adapter = _local_adapter(
+            lang=getattr(settings, "paddleocr_lang", "ch"),
+            device=getattr(settings, "paddleocr_device", "cpu"),
+            version=getattr(settings, "paddleocr_version", "PP-OCRv5"),
+            det_model=getattr(settings, "paddleocr_det_model", "PP-OCRv5_mobile_det"),
+            rec_model=getattr(settings, "paddleocr_rec_model", "PP-OCRv5_mobile_rec"),
+            enable_mkldnn=bool(getattr(settings, "paddleocr_enable_mkldnn", False)),
+        )
         page_md: list[str] = []
         for idx, page in enumerate(pages, start=1):
             if hasattr(adapter, "parse_image"):
@@ -295,7 +302,7 @@ async def recognize_note(
         "model": settings.note_vlm_model,
     }
 
-    pages = _read_pages(path)
+    pages = await asyncio.to_thread(_read_pages, path)
     warnings: list[str] = []
     markdown = ""
 

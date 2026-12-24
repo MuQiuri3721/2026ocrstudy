@@ -82,6 +82,10 @@ class MultiSubjectRetriever:
                 f"{type(self._embedder).__name__}(dim={self._embedder.dim}) 不一致；"
                 "请使用同一嵌入模型重新运行 build_index.py --multi-subject"
             )
+        if vectors.shape[0] != len(chunks):
+            raise ValueError(
+                f"学科 {subject} 向量条数 {vectors.shape[0]} 与 chunks 条数 {len(chunks)} 不一致"
+            )
         index = ChunkIndex(chunks, vectors, self._embedder)
         if index_path.exists():
             index.attach_faiss(index_path)

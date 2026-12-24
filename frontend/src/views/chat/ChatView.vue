@@ -44,7 +44,8 @@ watch(mode, (value) => {
   else if (effort.value === 'deep') effort.value = 'socratic'
 })
 const draft = ref('')
-const thinking = ref(false)
+const thinkingThreadId = ref<string | null>(null)
+const isActiveThinking = computed(() => Boolean(activeThread.value && thinkingThreadId.value === activeThread.value.id))
 
 const scrollRef = ref<HTMLElement | null>(null)
 const inputRef = ref<HTMLTextAreaElement | null>(null)
@@ -101,7 +102,7 @@ const sharksOptions = computed<AsciiSharksOptions>(() => ({
   theme: 'dark',
   showComposer: false,
   paused: sharksPaused.value,
-  speed: thinking.value ? 1.45 : 0.9,
+  speed: isActiveThinking.value ? 1.45 : 0.9,
   fishCount: 28
 }))
 
@@ -178,10 +179,16 @@ function mapServerMessage(item: ServerChatMessage): ChatTurn {
   }
 }
 
+let msgLoadSeq = 0
+
 async function loadServerMessages(thread: ChatThread) {
   if (!thread.serverId) return
+  const seq = ++msgLoadSeq
+  const targetId = thread.id
   const list = await api.listChatMessages(thread.serverId).catch(() => [])
-  thread.messages = list.map(mapServerMessage)
+  if (seq !== msgLoadSeq && activeId.value !== targetId) return
+  const target = threads.value.find((t) => t.id === targetId)
+  if (target) target.messages = list.map(mapServerMessage)
 }
 
 async function loadThreads() {
@@ -213,7 +220,11 @@ async function refreshServerThreads() {
   if (auth.demoMode) return
   try {
     const list = await api.listChatThreads()
-    if (!list.length) return
+    if (!list.length) {
+      threads.value = []
+      activeId.value = ''
+      return
+    }
     const prevActive = activeId.value
     const mapped = list.map(mapServerThread).slice(0, MAX_THREADS)
     for (const t of mapped) {
@@ -365,13 +376,14 @@ function openCitation(code: string) {
 
 async function send() {
   const text = draft.value.trim()
-  if (!text || thinking.value) return
+  if (!text) return
+  if (activeThread.value && thinkingThreadId.value === activeThread.value.id) return
 
   if (!activeThread.value) {
     await newThread()
   }
   const thread = activeThread.value
-  if (!thread) return
+  if (!thread || thinkingThreadId.value === thread.id) return
 
   if (!auth.demoMode && !thread.serverId) {
     try {
@@ -386,7 +398,7 @@ async function send() {
   }
 
   draft.value = ''
-  thinking.value = true
+  thinkingThreadId.value = thread.id
   thread.mode = mode.value
   thread.messages.push({ role: 'user', content: text, createdAt: Date.now() })
   if (thread.title === '新对话') {
@@ -426,7 +438,9 @@ async function send() {
       if (latest) {
         thread.title = latest.title
         thread.mode = latest.mode
-        mode.value = latest.mode
+        if (activeId.value === thread.id) {
+          mode.value = latest.mode
+        }
         thread.updatedAt = Date.parse(latest.updatedAt) || Date.now()
       }
     }
@@ -440,12 +454,16 @@ async function send() {
       createdAt: Date.now()
     } as typeof thread.messages[number])
   } finally {
-    thinking.value = false
+    if (thinkingThreadId.value === thread.id) {
+      thinkingThreadId.value = null
+    }
     thread.updatedAt = Date.now()
     persist()
-    await nextTick()
-    scrollToBottom()
-    inputRef.value?.focus()
+    if (activeId.value === thread.id) {
+      await nextTick()
+      scrollToBottom()
+      inputRef.value?.focus()
+    }
   }
 }
 
@@ -617,7 +635,7 @@ function formatModelBadge(model?: string): string {
               </div>
             </div>
 
-            <div v-if="thinking" class="msg msg--assistant thinking">
+            <div v-if="isActiveThinking" class="msg msg--assistant thinking">
               <div class="msg-head">
                 <span class="msg-role">AI 导师</span>
                 <span class="msg-mode">正在检索学科卡片</span>
@@ -630,15 +648,15 @@ function formatModelBadge(model?: string): string {
           </template>
         </div>
 
-        <div v-if="thinking" class="thought">
+        <div v-if="isActiveThinking" class="thought">
           <ThinkingStepParticles
-            :working="thinking"
+            :working="isActiveThinking"
             :steps="['检索课标原文', '匹配先修链', '校验引用闭合', '组织苏格拉底引导', '生成完毕']"
           />
         </div>
 
         <div class="composer">
-          <BorderBeam v-if="thinking" :duration="2.8" color-from="#38BDF8" color-to="#2DD4BF" :border-width="1.3" />
+          <BorderBeam v-if="isActiveThinking" :duration="2.8" color-from="#38BDF8" color-to="#2DD4BF" :border-width="1.3" />
           <div class="composer-top">
             <ReasoningEffortSlider :model-value="effort" @update:model-value="onEffortChange" />
             <span v-if="!isMobile" class="composer-subject">{{ activeLabel }}</span>
@@ -656,7 +674,7 @@ function formatModelBadge(model?: string): string {
               <VoiceGlowBar @transcript="onVoiceTranscript" />
               <span class="kbd-hint"><kbd>Enter</kbd> 发送 · <kbd>Shift</kbd>+<kbd>Enter</kbd> 换行</span>
             </div>
-            <el-button type="primary" :loading="thinking" :disabled="!draft.trim()" @click="send">
+            <el-button type="primary" :loading="isActiveThinking" :disabled="!draft.trim()" @click="send">
               发送<ArrowUp :size="14" style="margin-left: 4px" />
             </el-button>
           </div>

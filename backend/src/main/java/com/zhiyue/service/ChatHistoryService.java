@@ -98,12 +98,12 @@ public class ChatHistoryService {
         return messages.stream().map(this::toView).toList();
     }
 
-    /** 保存一轮问答；对话不存在时静默跳过，不影响主对话链路。 */
+    /** 保存一轮问答；对话不存在时返回 false，不影响主对话链路。 */
     @Transactional(rollbackFor = Exception.class)
-    public void appendExchange(Long threadId, String userContent, Map<String, Object> reply) {
+    public boolean appendExchange(Long threadId, String userContent, Map<String, Object> reply) {
         ChatThread thread = threadMapper.selectById(threadId);
         if (thread == null || reply == null) {
-            return;
+            return false;
         }
         LocalDateTime now = LocalDateTime.now();
         String question = userContent == null ? "" : userContent.trim();
@@ -136,6 +136,7 @@ public class ChatHistoryService {
         thread.setMode(assistant.getMode());
         thread.setUpdatedAt(now);
         threadMapper.updateById(thread);
+        return true;
     }
 
     private ChatThread requireThread(Long id) {

@@ -110,6 +110,8 @@ def select_vlm_candidates(
 
 def _bbox_from_item(item: dict) -> tuple[float, float, float, float]:
     location = item.get("location")
+    if not isinstance(location, dict) and isinstance(item.get("words"), dict):
+        location = item["words"].get("words_location")
     if isinstance(location, dict):
         left = float(location.get("left", 0))
         top = float(location.get("top", 0))
@@ -125,6 +127,11 @@ def _bbox_from_item(item: dict) -> tuple[float, float, float, float]:
 
 
 def _text_from_item(item: dict) -> str:
+    words_val = item.get("words")
+    if isinstance(words_val, dict):
+        word = words_val.get("word")
+        if isinstance(word, str) and word:
+            return word
     for key in ("words", "text", "stem", "content"):
         value = item.get(key)
         if isinstance(value, str) and value:
@@ -140,11 +147,18 @@ def _text_from_item(item: dict) -> str:
 
 def _confidence_from_item(item: dict, default: float = 0.9) -> float:
     probability = item.get("probability")
-    if isinstance(probability, dict) and "average" in probability:
-        return float(probability["average"])
+    if isinstance(probability, dict) and probability.get("average") is not None:
+        try:
+            return float(probability["average"])
+        except (TypeError, ValueError):
+            return default
     for key in ("score", "confidence"):
-        if key in item:
-            return float(item[key])
+        val = item.get(key)
+        if val is not None:
+            try:
+                return float(val)
+            except (TypeError, ValueError):
+                return default
     return default
 
 

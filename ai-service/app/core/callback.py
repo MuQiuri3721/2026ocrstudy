@@ -24,9 +24,9 @@ def post_callback(payload: dict, trace_id: str | None = None, max_retries: int =
                   base_delay: float = 0.5, timeout: float = 8.0) -> bool:
     """回调 Java，指数退避重试；失败只记日志，不影响任务主流程。"""
     body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
-    headers = build_headers(body, trace_id)
 
     for attempt in range(max_retries):
+        headers = build_headers(body, trace_id)
         try:
             with httpx.Client(timeout=timeout, trust_env=False) as client:
                 response = client.post(settings.java_callback_url, content=body, headers=headers)
@@ -35,6 +35,12 @@ def post_callback(payload: dict, trace_id: str | None = None, max_retries: int =
                     return True
                 logger.warning("callback rejected: status=%s body=%s", response.status_code, response.text[:200])
                 return False
+            logger.warning(
+                "callback attempt %s server error: status=%s body=%s",
+                attempt + 1,
+                response.status_code,
+                response.text[:200],
+            )
         except Exception as exc:  # 网络异常按退避重试
             logger.warning("callback attempt %s failed: %s", attempt + 1, exc)
         if attempt < max_retries - 1:

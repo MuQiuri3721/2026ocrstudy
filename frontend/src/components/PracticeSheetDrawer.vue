@@ -1,5 +1,5 @@
 ﻿<script setup lang="ts">
-import { ref, watch } from 'vue'
+import { onBeforeUnmount, ref, watch } from 'vue'
 import { toast } from 'vue-sonner'
 import { Download, FileText, Layers, Printer, QrCode } from 'lucide-vue-next'
 import { api } from '@/api/client'
@@ -92,8 +92,13 @@ watch(
   ([open]) => {
     if (open) void loadPreview()
     else previewRequest.invalidate()
-  }
+  },
+  { immediate: true }
 )
+
+onBeforeUnmount(() => {
+  previewRequest.invalidate()
+})
 </script>
 
 <template>

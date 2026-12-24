@@ -295,7 +295,12 @@ def _merge_review_meta(question: dict, stem_lines: list[TextLine], answer_lines:
             )
 
 
-def _split_answer(question: dict, cluster: list[TextLine], allow_first: bool = False) -> str:
+def _split_answer(
+    question: dict,
+    cluster: list[TextLine],
+    allow_first: bool = False,
+    stem_left_override: float | None = None,
+) -> str:
     import os
     if os.environ.get("SPLIT_DEBUG"):
         print("[split]", [(round(l.x1), round(l.y1), round(l.height), l.text[:18]) for l in cluster], flush=True)
@@ -307,7 +312,7 @@ def _split_answer(question: dict, cluster: list[TextLine], allow_first: bool = F
     """
     if not cluster:
         return ""
-    stem_left = min(l.x1 for l in cluster)
+    stem_left = stem_left_override if stem_left_override is not None else min(l.x1 for l in cluster)
     right_margin = max(l.x2 for l in cluster)
     heights = sorted(l.height for l in cluster)
     stem_height = heights[len(heights) // 2]
@@ -455,10 +460,10 @@ def group_into_questions(lines: list[TextLine], page_width: float) -> list[dict]
             sub_clusters = _split_cluster_by_question(cluster)
             for sub in sub_clusters:
                 number = question_number(sub[0].text)
-                if number is None:
+                candidate_qid = f"Q{number}" if number is not None else ""
+                already_seen = any(q.get("qid") == candidate_qid for q in questions) if candidate_qid else False
+                if number is None or already_seen:
                     is_new = False
-                elif jumped_to_question:
-                    is_new = number >= last_number
                 else:
                     is_new = number > last_number
 
@@ -466,7 +471,7 @@ def group_into_questions(lines: list[TextLine], page_width: float) -> list[dict]
                     last_number = number
                     questions.append(
                         {
-                            "qid": f"Q{number}",
+                            "qid": candidate_qid,
                             "column": col_idx,
                             "bbox": _bbox(sub),
                             "text": "\n".join(l.text for l in sub),
@@ -479,8 +484,9 @@ def group_into_questions(lines: list[TextLine], page_width: float) -> list[dict]
                         questions[-1]["text"] = kept
                 elif questions:
                     target = questions[-1]
+                    prev_left = target["bbox"][0]
                     target["bbox"] = _merge_bbox(target["bbox"], _bbox(sub))
-                    kept = _split_answer(target, sub, allow_first=True)
+                    kept = _split_answer(target, sub, allow_first=True, stem_left_override=prev_left)
                     if kept:
                         target["text"] = target["text"] + "\n" + kept
                 else:

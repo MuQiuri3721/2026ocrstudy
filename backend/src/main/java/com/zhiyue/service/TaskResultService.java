@@ -26,7 +26,7 @@ public class TaskResultService {
         Map<String, Object> current;
         try {
             current = jdbcTemplate.queryForMap("""
-                    SELECT id, user_id, status, retry_count, trace_id FROM parse_task
+                    SELECT id, user_id, status, progress, retry_count, trace_id FROM parse_task
                     WHERE task_no=? AND deleted=0 FOR UPDATE
                     """, taskNo);
         } catch (EmptyResultDataAccessException ex) {
@@ -37,7 +37,13 @@ public class TaskResultService {
             return Map.of("ok", true, "applied", false, "reason", "unexpected retry");
         }
         String currentStatus = String.valueOf(current.get("status"));
-        if (TaskStatusMachine.rank(status) <= TaskStatusMachine.rank(currentStatus)) {
+        int currentProgress = current.get("progress") == null ? 0 : ((Number) current.get("progress")).intValue();
+        if (TaskStatusMachine.FAILED.equals(currentStatus) || TaskStatusMachine.SUCCEEDED.equals(currentStatus)) {
+            return Map.of("ok", true, "applied", false, "reason", "terminal status");
+        }
+        int newRank = TaskStatusMachine.rank(status);
+        int curRank = TaskStatusMachine.rank(currentStatus);
+        if (newRank < curRank || (newRank == curRank && progress <= currentProgress)) {
             return Map.of("ok", true, "applied", false, "reason", "duplicate");
         }
 
@@ -48,13 +54,17 @@ public class TaskResultService {
             persisted = persistenceService.persist(((Number) current.get("id")).longValue(),
                     ((Number) current.get("user_id")).longValue(), result);
         }
+        java.sql.Timestamp nowTs = java.sql.Timestamp.valueOf(java.time.LocalDateTime.now());
         String sql = terminal
-                ? "UPDATE parse_task SET status=?, stage=?, progress=?, error_msg=?, updated_at=NOW(), finished_at=NOW() "
+                ? "UPDATE parse_task SET status=?, stage=?, progress=?, error_msg=?, updated_at=?, finished_at=? "
                   + "WHERE task_no=? AND deleted=0 AND status=? AND retry_count=?"
-                : "UPDATE parse_task SET status=?, stage=?, progress=?, error_msg=?, updated_at=NOW() "
+                : "UPDATE parse_task SET status=?, stage=?, progress=?, error_msg=?, updated_at=? "
                   + "WHERE task_no=? AND deleted=0 AND status=? AND retry_count=?";
-        int rows = jdbcTemplate.update(sql, status, stage, Math.max(0, Math.min(100, progress)),
-                success ? null : truncate(error, 480), taskNo, currentStatus, currentRetry);
+        int boundedProgress = Math.max(0, Math.min(100, progress));
+        String errText = success ? null : truncate(error, 480);
+        int rows = terminal
+                ? jdbcTemplate.update(sql, status, stage, boundedProgress, errText, nowTs, nowTs, taskNo, currentStatus, currentRetry)
+                : jdbcTemplate.update(sql, status, stage, boundedProgress, errText, nowTs, taskNo, currentStatus, currentRetry);
         if (TaskStatusMachine.FAILED.equals(status)) {
             jdbcTemplate.update("""
                     INSERT INTO task_dead_letter (task_id, trace_id, stage, error_stack, retry_count)

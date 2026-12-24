@@ -400,7 +400,9 @@ export function buildDemoObsidianGraph(preview: ObsidianVaultPreview): ObsidianG
             ? 'mistake'
             : f.folder === '03-知识点星图'
               ? 'kp'
-              : 'profile'
+              : f.folder === '05-手写笔记'
+                ? 'note'
+                : 'profile'
     const masteryMatch = f.content.match(/mastery:\s*([0-9.]+)/)
     const node: ObsidianGraphNode = {
       id: f.title,

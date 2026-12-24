@@ -29,6 +29,7 @@ import { buildDemoMathPaperFile } from '@/utils/samplePaperFile'
 import { compressImageForUpload } from '@/utils/imageCompress'
 import { formatTaskStatus } from '@/utils/displayLabels'
 import { useSubjectStore } from '@/stores/subject'
+import { useAuthStore } from '@/stores/auth'
 import { releaseViewport, useViewport } from '@/composables/useViewport'
 import { useMagnetic, useScramble } from '@/composables/useMotion'
 import BorderBeam from '@/components/motion/BorderBeam.vue'
@@ -124,7 +125,14 @@ const stageOrder: Record<TaskStatus, number> = {
 
 const currentStageIndex = computed(() => (activeTask.value ? stageOrder[activeTask.value.status] ?? 0 : -1))
 
-const ACTIVE_UPLOAD_TASK_KEY = 'zhiyue_active_upload_task_id'
+const auth = useAuthStore()
+const ACTIVE_UPLOAD_TASK_PREFIX = 'zhiyue_active_upload_task_id'
+
+function activeUploadTaskKey(): string {
+  const mode = auth.demoMode ? 'demo' : 'live'
+  const uid = auth.profile?.userId ?? 'anon'
+  return `${ACTIVE_UPLOAD_TASK_PREFIX}_${mode}_${uid}`
+}
 
 function validatePageRange(raw: string): string | null {
   const normalized = raw
@@ -150,13 +158,14 @@ const pageRangeError = computed(() => validatePageRange(pageRange.value))
 
 function saveActiveUploadTaskId(id: number | null) {
   if (typeof sessionStorage === 'undefined') return
-  if (id == null) sessionStorage.removeItem(ACTIVE_UPLOAD_TASK_KEY)
-  else sessionStorage.setItem(ACTIVE_UPLOAD_TASK_KEY, String(id))
+  const key = activeUploadTaskKey()
+  if (id == null) sessionStorage.removeItem(key)
+  else sessionStorage.setItem(key, String(id))
 }
 
 async function restoreActiveTaskIfAny() {
   if (typeof sessionStorage === 'undefined' || activeTask.value) return
-  const saved = Number(sessionStorage.getItem(ACTIVE_UPLOAD_TASK_KEY) || '')
+  const saved = Number(sessionStorage.getItem(activeUploadTaskKey()) || '')
   if (!Number.isFinite(saved) || saved <= 0) return
   try {
     const t = await api.getTask(saved)
@@ -356,12 +365,10 @@ async function handlePasteScreenshot(e: ClipboardEvent) {
     if (!blob) continue
     e.preventDefault()
     const raw = new File([blob], `clipboard-${Date.now()}.png`, { type: blob.type || 'image/png' })
-    const compressed = await compressImageForUpload(raw)
-    selectedFile.value = compressed.file
-    uploadedInfo.value = null
-    releasePreview()
-    previewUrl.value = URL.createObjectURL(compressed.file)
-    toast.success('已从剪贴板粘贴截图，可直接点击开始解析')
+    await handleSelectedFile(raw)
+    if (selectedFile.value) {
+      toast.success('已从剪贴板粘贴截图，可直接点击开始解析')
+    }
     return
   }
 }

@@ -41,6 +41,12 @@ def _remember_status(task_no: str, payload: dict, *, register: bool = False) -> 
             current_retry = int(current.get("retryCount", 0))
             if current_retry > retry or (register and current_retry == retry):
                 return False
+            if (
+                not register
+                and current_retry == retry
+                and current.get("status") in TERMINAL
+            ):
+                return False
         _INLINE_STATUS[task_no] = {**payload, "retryCount": retry}
         while len(_INLINE_STATUS) > _INLINE_STATUS_LIMIT:
             _INLINE_STATUS.pop(next(iter(_INLINE_STATUS)), None)
@@ -149,15 +155,23 @@ async def submit_task(
     # 先原子注册执行轮次，再入队；新轮次清掉旧结果，旧 worker 后续写入会被 CAS 拒绝。
     def _enqueue() -> None:
         r = _redis()
-        if write_task_status(r, task_no, retry, queued, mode="register"):
+        try:
+            registered = write_task_status(r, task_no, retry, queued, mode="register")
+        except Exception as exc:
+            logger.exception("redis unavailable on register: %s", task_no)
+            raise HTTPException(status_code=503, detail="queue unavailable") from exc
+        if registered:
             try:
                 if mode == "agent_only":
                     run_agent.apply_async(args=[payload], queue="agent")
                 else:
                     run_vision.apply_async(args=[payload], queue="vision")
             except Exception as exc:
-                write_task_status(r, task_no, retry,
-                                  {"status": "FAILED", "stage": "FAILED", "errorMsg": "queue unavailable"})
+                try:
+                    write_task_status(r, task_no, retry,
+                                      {"status": "FAILED", "stage": "FAILED", "errorMsg": "queue unavailable"})
+                except Exception:
+                    logger.warning("failed to record enqueue failure in redis: %s", task_no)
                 logger.exception("enqueue failed: %s", task_no)
                 raise HTTPException(status_code=503, detail="queue unavailable") from exc
 
@@ -179,10 +193,12 @@ def query_task(
     if not x_trace_id:
         raise HTTPException(status_code=400, detail="X-Trace-Id required")
     if settings.inline_exec_mode:
-        status = _INLINE_STATUS.get(task_no)
-        if not status:
+        with _INLINE_STATUS_LOCK:
+            status = _INLINE_STATUS.get(task_no)
+            snapshot = dict(status) if status else None
+        if not snapshot:
             raise HTTPException(status_code=404, detail="task not found")
-        return status
+        return snapshot
     raw = _redis().get(f"task:{task_no}:status")
     if not raw:
         raise HTTPException(status_code=404, detail="task not found")
@@ -208,6 +224,17 @@ async def socratic_guide(
         raise HTTPException(status_code=400, detail="stem required")
     subject = str(payload.get("subject") or "math_high").strip() or "math_high"
 
+    try:
+        step = int(payload.get("step") if payload.get("step") is not None else 1)
+    except (TypeError, ValueError) as exc:
+        raise HTTPException(status_code=400, detail="step must be an integer") from exc
+    raw_prereqs = payload.get("prereqs")
+    if raw_prereqs is not None and not isinstance(raw_prereqs, list):
+        raise HTTPException(status_code=400, detail="prereqs must be a list")
+    raw_history = payload.get("history")
+    if raw_history is not None and not isinstance(raw_history, list):
+        raise HTTPException(status_code=400, detail="history must be a list")
+
     def _run_socratic() -> dict:
         pipeline = get_default_pipeline()
         try:
@@ -222,11 +249,11 @@ async def socratic_guide(
             error_type=str(payload.get("errorType") or ""),
             kp_name=str(payload.get("kpName") or ""),
             subject=subject,
-            step=int(payload.get("step") or 1),
+            step=step,
             user_thought=str(payload.get("userThought") or ""),
             retrievals=retrievals,
-            prereqs=list(payload.get("prereqs") or []),
-            history=list(payload.get("history") or []),
+            prereqs=[str(p) for p in (raw_prereqs or [])],
+            history=list(raw_history or []),
         )
 
     return await asyncio.to_thread(_run_socratic)
@@ -249,7 +276,10 @@ async def notes_ocr(
     file_path = str(payload.get("filePath") or "").strip()
     if not file_path:
         raise HTTPException(status_code=400, detail="filePath required")
-    segments = int(payload.get("segments") or 2)
+    try:
+        segments = int(payload.get("segments") if payload.get("segments") is not None else 2)
+    except (TypeError, ValueError) as exc:
+        raise HTTPException(status_code=400, detail="segments must be an integer") from exc
     try:
         result = await recognize_note(file_path, segments_per_page=segments)
     except Exception as exc:  # 外部模型异常不抛 500 堆栈，交由 Java 侧统一提示

@@ -188,7 +188,9 @@ def _name(item: dict) -> str:
 
 
 def _number(value: Any, fallback: float = 0.0) -> float:
+    import math
     try:
-        return float(value)
+        num = float(value)
+        return num if math.isfinite(num) else fallback
     except (TypeError, ValueError):
         return fallback

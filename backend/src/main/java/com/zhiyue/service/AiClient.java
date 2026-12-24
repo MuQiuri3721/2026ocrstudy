@@ -42,7 +42,10 @@ public class AiClient {
         longFactory.setReadTimeout(120000);
         this.notesClient = RestClient.builder().baseUrl(baseUrl).requestFactory(longFactory).build();
 
-        this.signSecret = signSecret;
+        this.signSecret = signSecret == null ? "" : signSecret.trim();
+        if (this.signSecret.isEmpty()) {
+            throw new IllegalStateException("app.ai.sign-secret 不能为空");
+        }
         this.objectMapper = objectMapper;
     }
 
@@ -63,7 +66,7 @@ public class AiClient {
                     .contentType(MediaType.APPLICATION_JSON)
                     .header("X-Timestamp", timestamp)
                     .header("X-Sign", sign)
-                    .header("X-Trace-Id", String.valueOf(payload.getOrDefault("traceId", "")))
+                    .header("X-Trace-Id", java.util.Objects.toString(payload.get("traceId"), ""))
                     .body(new ByteArrayResource(body))
                     .retrieve()
                     .toBodilessEntity();

@@ -396,7 +396,9 @@ async function loadAll() {
     let t: ParseTaskItem
     try {
       t = await api.getTask(resolvedId)
+      if (seq !== loadSeq || isUnmounted) return
     } catch (firstErr) {
+      if (seq !== loadSeq || isUnmounted) return
       task.value = null
       questions.value = []
       analysis.value = null
@@ -459,10 +461,13 @@ async function loadAll() {
       document.querySelector('.viewer-shell')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
     }
   } catch (err) {
+    if (seq !== loadSeq || isUnmounted) return
     captureLoadError(err, '加载试卷解析结果失败')
     toast.error(err instanceof Error ? err.message : '加载试卷解析结果失败')
   } finally {
-    loading.value = false
+    if (seq === loadSeq && !isUnmounted) {
+      loading.value = false
+    }
   }
 }
 
@@ -571,7 +576,7 @@ async function handleClearSocratic() {
 }
 
 async function handleSocraticRequest(step: 1 | 2 | 3) {
-  if (!selectedQuestion.value) return
+  if (!selectedQuestion.value || socraticLoading.value) return
   socraticStep.value = step
   socraticLoading.value = true
   const qid = selectedQuestion.value.id
@@ -595,7 +600,9 @@ async function handleSocraticRequest(step: 1 | 2 | 3) {
     }
     nextList.push({ ...hint, role: 'assistant' })
     socraticHistory.value = { ...socraticHistory.value, [qid]: nextList }
-    socraticThought.value = ''
+    if (selectedQuestion.value?.id === qid) {
+      socraticThought.value = ''
+    }
   } catch (err) {
     toast.error(err instanceof Error ? err.message : '获取苏格拉底启发引导失败')
   } finally {
@@ -1165,7 +1172,7 @@ useSwipe(mobileSwipeEl, {
                 type="text"
                 class="socratic-input"
                 placeholder="写下你的第一步想法或卡壳点（可选），回车获取针对性启发..."
-                @keydown.enter.prevent="handleSocraticRequest(socraticStep)"
+                @keydown.enter.prevent="!$event.isComposing && handleSocraticRequest(socraticStep)"
               />
               <el-button
                 size="small"
@@ -1351,8 +1358,12 @@ useSwipe(mobileSwipeEl, {
 
         <div v-if="activeTab === 'diagnosis'" class="tab-panel">
           <template v-if="selectedAnalysis">
-            <div class="diag-banner">
-              <span class="red-stamp">{{ selectedAnalysis.errorType }}</span>
+            <div v-if="selectedAnalysis.isRefused" class="diag-banner">
+              <span class="red-stamp">证据不足 · 已拒答</span>
+              <span class="sim-chip num-tabular">支撑下界 {{ selectedAnalysis.minSupportSim.toFixed(2) }} · 请补充资料或人工校对</span>
+            </div>
+            <div v-else class="diag-banner">
+              <span v-if="selectedAnalysis.errorType" class="red-stamp">{{ selectedAnalysis.errorType }}</span>
               <span class="sim-chip num-tabular">支撑下界 {{ selectedAnalysis.minSupportSim.toFixed(2) }}</span>
             </div>
             <div

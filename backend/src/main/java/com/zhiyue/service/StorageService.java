@@ -80,6 +80,10 @@ public class StorageService {
         }
 
         int pages = countPages(target, ext);
+        if (pages <= 0) {
+            deleteQuietly(target);
+            throw new BizException(400, "文件内容为空或页数为 0");
+        }
         if (pages > MAX_PAGES) {
             deleteQuietly(target);
             throw new BizException("PDF 页数超过 50 页");
@@ -129,7 +133,9 @@ public class StorageService {
             throw new BizException(404, "图片不存在");
         }
         Path dataRoot = root.getParent();
-        Path[] bases = dataRoot == null ? new Path[]{root} : new Path[]{root, dataRoot};
+        Path[] bases = dataRoot == null
+                ? new Path[]{root}
+                : new Path[]{root, dataRoot.resolve("processed").normalize()};
         for (Path base : bases) {
             Path candidate = base.resolve(relativePath).normalize();
             if (!candidate.startsWith(base)) {
@@ -147,6 +153,22 @@ public class StorageService {
      * 避免手机竖拍照片重编码后变横。
      */
     private void writeReEncodedImage(byte[] bytes, Path target, String ext) throws IOException {
+        try (var iis = ImageIO.createImageInputStream(new ByteArrayInputStream(bytes))) {
+            var readers = iis == null ? java.util.Collections.emptyIterator() : ImageIO.getImageReaders(iis);
+            if (readers.hasNext()) {
+                var reader = (javax.imageio.ImageReader) readers.next();
+                try {
+                    reader.setInput(iis, true, true);
+                    int w = reader.getWidth(0);
+                    int h = reader.getHeight(0);
+                    if (w <= 0 || h <= 0 || w > 10_000 || h > 10_000 || (long) w * h > 40_000_000L) {
+                        throw new BizException(400, "图片尺寸过大或无效（最大支持 10000×10000）");
+                    }
+                } finally {
+                    reader.dispose();
+                }
+            }
+        }
         BufferedImage image = ImageIO.read(new ByteArrayInputStream(bytes));
         if (image == null) {
             throw new BizException("图片解析失败，文件可能已损坏");
@@ -202,10 +224,17 @@ public class StorageService {
         transform.rotate(radians);
         transform.translate(-width / 2.0, -height / 2.0);
 
-        BufferedImage rotated = new BufferedImage(newWidth, newHeight, image.getType() == 0
-                ? BufferedImage.TYPE_INT_RGB : image.getType());
-        AffineTransformOp op = new AffineTransformOp(transform, AffineTransformOp.TYPE_BILINEAR);
-        return op.filter(image, rotated);
+        int targetType = image.getColorModel().hasAlpha() ? BufferedImage.TYPE_INT_ARGB : BufferedImage.TYPE_INT_RGB;
+        BufferedImage rotated = new BufferedImage(newWidth, newHeight, targetType);
+        java.awt.Graphics2D g = rotated.createGraphics();
+        try {
+            g.setRenderingHint(java.awt.RenderingHints.KEY_INTERPOLATION,
+                    java.awt.RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+            g.drawImage(image, transform, null);
+        } finally {
+            g.dispose();
+        }
+        return rotated;
     }
 
     private int countPages(Path file, String ext) {

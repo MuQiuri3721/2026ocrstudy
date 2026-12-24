@@ -192,6 +192,7 @@ function handleInputKey(e: KeyboardEvent) {
     return
   }
   if (e.key === 'Enter') {
+    if (e.isComposing) return
     e.preventDefault()
     const item = flatItems.value[activeIndex.value]
     if (item) execute(item)

@@ -89,8 +89,17 @@ def _deterministic_grade(stem: str, reference_answer: str, reference_explanation
         if len(term.strip()) >= 2 and term.strip() not in {"题目", "答案", "解析"}
     ]
     answer_text = user_answer.strip()
-    term_scores = [_term_coverage(term.strip(), answer_text) for term in terms]
-    coverage = sum(term_scores) / len(term_scores) if term_scores else (1.0 if answer_text else 0.0)
+    if terms:
+        term_scores = [_term_coverage(term.strip(), answer_text) for term in terms]
+        coverage = sum(term_scores) / len(term_scores)
+    else:
+        term_scores = []
+        norm_ref = re.sub(r"\s+", "", reference_answer or "").lower()
+        norm_ans = re.sub(r"\s+", "", answer_text).lower()
+        if norm_ref:
+            coverage = 1.0 if norm_ans == norm_ref else 0.0
+        else:
+            coverage = 1.0 if norm_ans else 0.0
 
     ref_numbers = set(_NUMBER_RE.findall(reference_answer))
     user_numbers = set(_NUMBER_RE.findall(answer_text))

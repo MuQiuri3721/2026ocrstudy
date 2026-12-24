@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, watch } from 'vue'
 import { VueFlow, MarkerType, Position, useVueFlow, type Edge, type Node } from '@vue-flow/core'
 import { Background } from '@vue-flow/background'
 import { Controls } from '@vue-flow/controls'
@@ -78,16 +78,27 @@ const flowEdges = computed<Edge[]>(() =>
   })
 )
 
+let fitTimer: number | null = null
+
 watch(
   () => [props.nodes, props.edges],
   async () => {
     await nextTick()
-    window.setTimeout(() => {
+    if (fitTimer !== null) window.clearTimeout(fitTimer)
+    fitTimer = window.setTimeout(() => {
+      fitTimer = null
       fitView({ padding: 0.24, duration: 280 })
     }, 60)
   },
   { deep: true, immediate: true }
 )
+
+onBeforeUnmount(() => {
+  if (fitTimer !== null) {
+    window.clearTimeout(fitTimer)
+    fitTimer = null
+  }
+})
 
 function masteryColor(score: number): string {
   if (score < 0.5) return '#FB7185'

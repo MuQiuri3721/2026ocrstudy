@@ -84,6 +84,8 @@ public class NoteController {
         if (title.isEmpty()) {
             String firstLine = markdown.split("\n")[0].replace("#", "").trim();
             title = firstLine.isEmpty() ? "手写笔记" : firstLine.substring(0, Math.min(24, firstLine.length()));
+        } else if (title.length() > 255) {
+            title = title.substring(0, 255);
         }
         Long fileId = payload.get("fileId") instanceof Number number ? number.longValue() : null;
         String noteKey = "note-" + (fileId != null ? fileId : System.currentTimeMillis());

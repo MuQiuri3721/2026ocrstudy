@@ -86,26 +86,50 @@ def run_guard(
     raw_claims = payload.get("analysis") or []
     if not isinstance(raw_claims, list):
         raw_claims = []
-    claims = [
-        Claim(str(item.get("claim_id", f"c{index}")), str(item.get("text", "")))
-        for index, item in enumerate(raw_claims)
-        if isinstance(item, dict) and str(item.get("text", "")).strip()
-    ]
+    cleaned_claims: list[dict] = []
+    claims: list[Claim] = []
+    for index, item in enumerate(raw_claims):
+        if not isinstance(item, dict):
+            continue
+        text = str(item.get("text") or "").strip()
+        if not text:
+            continue
+        raw_cid = item.get("claim_id")
+        cid = str(raw_cid).strip() if raw_cid is not None and str(raw_cid).strip() else f"c{index}"
+        cleaned_claims.append({**item, "claim_id": cid, "text": text})
+        claims.append(Claim(cid, text))
     if not claims:
-        return GuardOutcome(False, False, 0, ["模型未输出有效归因结论"], 0.0, payload, "empty_analysis")
-    raw_citations = payload.get("citations") or []
-    citations = [item for item in raw_citations if isinstance(item, dict)] if isinstance(raw_citations, list) else []
+        return GuardOutcome(False, False, 0, ["模型未输出有效归因结论"], 0.0, None, "empty_analysis")
 
-    errors = validate_citations(claims, citations, allowed)
+    raw_citations = payload.get("citations") or []
+    cleaned_citations: list[dict] = []
+    if isinstance(raw_citations, list):
+        for item in raw_citations:
+            if not isinstance(item, dict):
+                continue
+            raw_cid = item.get("claim_id")
+            cid = str(raw_cid).strip() if raw_cid is not None and str(raw_cid).strip() else ""
+            raw_codes = item.get("chunk_codes")
+            if isinstance(raw_codes, str):
+                codes = [raw_codes.strip()] if raw_codes.strip() else []
+            elif isinstance(raw_codes, list):
+                codes = [str(c).strip() for c in raw_codes if c is not None and str(c).strip()]
+            else:
+                codes = []
+            cleaned_citations.append({**item, "claim_id": cid, "chunk_codes": codes})
+
+    sanitized_payload = {**payload, "analysis": cleaned_claims, "citations": cleaned_citations}
+
+    errors = validate_citations(claims, cleaned_citations, allowed)
     if errors:
-        return GuardOutcome(False, False, 0, errors, 0.0, payload, "citation")
+        return GuardOutcome(False, False, 0, errors, 0.0, sanitized_payload, "citation")
 
     chunk_texts = {item.chunk_code: item.content for item in retrievals}
-    minimum, weak = semantic_support(claims, citations, chunk_texts, embedder, support_threshold)
+    minimum, weak = semantic_support(claims, cleaned_citations, chunk_texts, embedder, support_threshold)
     if weak:
-        return GuardOutcome(False, False, 0, [f"弱支撑 claim: {', '.join(weak)}"], minimum, payload, "support")
+        return GuardOutcome(False, False, 0, [f"弱支撑 claim: {', '.join(weak)}"], minimum, sanitized_payload, "support")
 
-    return GuardOutcome(True, False, 0, [], minimum, payload, None)
+    return GuardOutcome(True, False, 0, [], minimum, sanitized_payload, None)
 
 
 def analyze_with_guard(

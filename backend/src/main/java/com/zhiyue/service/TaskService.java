@@ -136,7 +136,8 @@ public class TaskService {
                     .eq(ParseTask::getStatus, TaskStatusMachine.CREATED)
                     .set(ParseTask::getStatus, TaskStatusMachine.QUEUED)
                     .set(ParseTask::getStage, TaskStatusMachine.QUEUED)
-                    .set(ParseTask::getProgress, 0);
+                    .set(ParseTask::getProgress, 0)
+                    .set(ParseTask::getUpdatedAt, LocalDateTime.now());
             if (taskMapper.update(null, toQueued) > 0) {
                 task.setStatus(TaskStatusMachine.QUEUED);
                 task.setStage(TaskStatusMachine.QUEUED);
@@ -166,7 +167,11 @@ public class TaskService {
                 throw new BizException(400, "页码范围「" + part.trim() + "」无效：需满足 1 ≤ 起始页 ≤ 结束页 ≤ 50");
             }
         }
-        return normalized.replaceAll("\\s+", "");
+        String compact = normalized.replaceAll("\\s+", "");
+        if (compact.length() > 32) {
+            throw new BizException(400, "页码范围表达式过长（最多 32 个字符）");
+        }
+        return compact;
     }
 
     public Page<TaskResponse> list(int page, int size, String status, String subject) {
@@ -347,7 +352,8 @@ public class TaskService {
                     .eq(ParseTask::getStatus, TaskStatusMachine.RETRIEVING)
                     .set(ParseTask::getStatus, status)
                     .set(ParseTask::getStage, status)
-                    .set(ParseTask::getProgress, previousProgress);
+                    .set(ParseTask::getProgress, previousProgress)
+                    .set(ParseTask::getUpdatedAt, LocalDateTime.now());
             taskMapper.update(null, restore);
             task.setStatus(status);
             task.setStage(status);
@@ -478,7 +484,8 @@ public class TaskService {
                 .set(ParseTask::getStatus, to)
                 .set(ParseTask::getStage, stage)
                 .set(ParseTask::getProgress, progress)
-                .set(ParseTask::getRetryCount, retryCount);
+                .set(ParseTask::getRetryCount, retryCount)
+                .set(ParseTask::getUpdatedAt, LocalDateTime.now());
         if (clearError) {
             update.set(ParseTask::getErrorMsg, null).set(ParseTask::getFinishedAt, null);
         }
@@ -504,6 +511,7 @@ public class TaskService {
                 .set(ParseTask::getStatus, TaskStatusMachine.FAILED)
                 .set(ParseTask::getStage, TaskStatusMachine.FAILED)
                 .set(ParseTask::getErrorMsg, msg)
+                .set(ParseTask::getUpdatedAt, LocalDateTime.now())
                 .set(ParseTask::getFinishedAt, LocalDateTime.now());
         taskMapper.update(null, update);
         task.setStatus(TaskStatusMachine.FAILED);

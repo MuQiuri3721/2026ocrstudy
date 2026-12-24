@@ -94,6 +94,7 @@ function startSplitDrag(e: PointerEvent) {
   window.cancelAnimationFrame(bendRaf)
   window.addEventListener('pointermove', onSplitMove)
   window.addEventListener('pointerup', onSplitUp)
+  window.addEventListener('pointercancel', onSplitUp)
 }
 
 function onSplitMove(e: PointerEvent) {
@@ -111,6 +112,7 @@ function onSplitUp() {
   draggingSplit.value = false
   window.removeEventListener('pointermove', onSplitMove)
   window.removeEventListener('pointerup', onSplitUp)
+  window.removeEventListener('pointercancel', onSplitUp)
   // Flick gesture snaps smoothly toward edge
   if (Math.abs(lastVelocity) > 18) {
     splitPercent.value = lastVelocity > 0 ? 92 : 8
@@ -142,6 +144,7 @@ function startResizeBbox(q: QuestionItem, dir: HandleDir, e: PointerEvent) {
   }
   window.addEventListener('pointermove', onResizeMove)
   window.addEventListener('pointerup', onResizeUp)
+  window.addEventListener('pointercancel', onResizeUp)
 }
 
 function onResizeMove(e: PointerEvent) {
@@ -178,6 +181,7 @@ function onResizeUp() {
   resizingState.value = null
   window.removeEventListener('pointermove', onResizeMove)
   window.removeEventListener('pointerup', onResizeUp)
+  window.removeEventListener('pointercancel', onResizeUp)
 }
 
 const selectedBoxCoords = computed(() => {
@@ -234,8 +238,10 @@ onBeforeUnmount(() => {
   window.cancelAnimationFrame(bendRaf)
   window.removeEventListener('pointermove', onSplitMove)
   window.removeEventListener('pointerup', onSplitUp)
+  window.removeEventListener('pointercancel', onSplitUp)
   window.removeEventListener('pointermove', onResizeMove)
   window.removeEventListener('pointerup', onResizeUp)
+  window.removeEventListener('pointercancel', onResizeUp)
 })
 </script>
 
@@ -265,7 +271,7 @@ onBeforeUnmount(() => {
         <button
           type="button"
           class="mode-btn"
-          :class="{ active: viewMode === 'raw' }"
+          :class="{ active: effectiveView === 'raw' }"
           @click="viewMode = 'raw'"
         >
           <Eye :size="13" />

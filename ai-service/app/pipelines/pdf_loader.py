@@ -38,8 +38,12 @@ def parse_page_range(spec: str | None, total_pages: int) -> list[int]:
             continue
         if start > end:
             start, end = end, start
+        start = max(1, start)
+        end = min(total_pages, end)
+        if start > end:
+            continue
         for page in range(start, end + 1):
-            if 1 <= page <= total_pages and page not in pages:
+            if page not in pages:
                 pages.append(page)
     return sorted(pages)
 

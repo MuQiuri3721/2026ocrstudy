@@ -170,7 +170,7 @@ class MineruAdapter:
 
     # -- 能力探测 -------------------------------------------------------
     def available(self) -> bool:
-        return self.exe.exists()
+        return self.exe.is_file()
 
     # -- 对外接口 -------------------------------------------------------
     def parse(self, image_path: str) -> OcrResult:
@@ -473,11 +473,17 @@ class MineruAdapter:
                 ],
             }
             import tempfile
-            with tempfile.NamedTemporaryFile(
-                mode="w", encoding="utf-8", dir=path.parent, suffix=".tmp", delete=False
-            ) as tmp_file:
-                tmp_file.write(json.dumps(payload, ensure_ascii=False))
-                tmp_path = Path(tmp_file.name)
-            tmp_path.replace(path)
+            tmp_path: Path | None = None
+            try:
+                with tempfile.NamedTemporaryFile(
+                    mode="w", encoding="utf-8", dir=path.parent, suffix=".tmp", delete=False
+                ) as tmp_file:
+                    tmp_file.write(json.dumps(payload, ensure_ascii=False))
+                    tmp_path = Path(tmp_file.name)
+                tmp_path.replace(path)
+            except Exception:
+                if tmp_path is not None:
+                    tmp_path.unlink(missing_ok=True)
+                raise
         except Exception as exc:  # noqa: BLE001 - 缓存写入失败不影响结果返回
             logger.debug("MinerU 缓存写入失败: %s", exc)

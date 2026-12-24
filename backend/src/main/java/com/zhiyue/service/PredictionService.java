@@ -85,12 +85,29 @@ public class PredictionService {
         }
         items.sort(Comparator.comparingDouble(KpPrediction.Item::confidence));
 
-        return new KpPrediction(items, calibration(), "贝叶斯区间 + Beta 近似（证据量做伪计数）");
+        return new KpPrediction(items, calibration(subject), "贝叶斯区间 + Beta 近似（证据量做伪计数）");
     }
 
     KpPrediction.Calibration calibration() {
+        return calibration(null);
+    }
+
+    KpPrediction.Calibration calibration(String subject) {
+        List<String> subjectKps = null;
+        if (subject != null && !subject.isBlank() && !"all".equalsIgnoreCase(subject)) {
+            subjectKps = knowledgePointMapper.selectList(new LambdaQueryWrapper<KnowledgePoint>()
+                            .eq(KnowledgePoint::getSubject, subject.trim()))
+                    .stream().map(KnowledgePoint::getCode).toList();
+            if (subjectKps.isEmpty()) {
+                return new KpPrediction.Calibration(0, 0.0, bins(List.of()),
+                        "还没有「预测过、随后真实考到」的样本，先积累几次练习再回测");
+            }
+        }
         List<MasterySnapshot> snapshots = snapshotMapper.selectList(
-                new LambdaQueryWrapper<MasterySnapshot>().orderByDesc(MasterySnapshot::getCreatedAt).last("limit 500"));
+                new LambdaQueryWrapper<MasterySnapshot>()
+                        .in(subjectKps != null, MasterySnapshot::getKpCode, subjectKps)
+                        .orderByDesc(MasterySnapshot::getCreatedAt)
+                        .last("limit 500"));
         List<double[]> pairs = new ArrayList<>();
         for (MasterySnapshot snapshot : snapshots) {
             if (snapshot.getMasteryBefore() == null || snapshot.getExamScore() == null) {
@@ -198,6 +215,7 @@ public class PredictionService {
     /** 沿先修边向上 BFS，最多 3 层，避免把整张图都拉进来。 */
     private List<String> collectPrerequisites(String kpCode, Map<String, List<String>> prereqOf) {
         Set<String> visited = new LinkedHashSet<>();
+        visited.add(kpCode);
         Deque<String> queue = new ArrayDeque<>();
         Deque<Integer> depth = new ArrayDeque<>();
         queue.add(kpCode);
@@ -215,6 +233,7 @@ public class PredictionService {
                 }
             }
         }
+        visited.remove(kpCode);
         return new ArrayList<>(visited);
     }
 

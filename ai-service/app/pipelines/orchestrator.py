@@ -128,6 +128,9 @@ class OfflinePipeline:
             # 自适应透视矫正：先 detect_document_quad，发现明显纸张四边形 (>30% 整图)
             # 就开启 warp；标准印刷体/扫描件不会触发，避免无谓变换引入噪声
             prepared_pages = []
+            import threading
+            remaining_vlm_budget = [max(0, int(getattr(settings, "precise_vlm_max_questions", 30)))]
+            vlm_budget_lock = threading.Lock()
             for idx, (page_no, raw_image) in enumerate(raw_pages):
                 enable_warp = detect_document_quad(raw_image) is not None
                 prepared_pages.append(
@@ -174,12 +177,18 @@ class OfflinePipeline:
                         masked_img.shape[0],
                         header_y2,
                     )
-                    budget = max(0, int(getattr(settings, "precise_vlm_max_questions", 30)))
-                    reads = precise_read_questions(
-                        self.vlm, masked_img, vlm_boxes, max_questions=budget
+                    with vlm_budget_lock:
+                        page_budget = min(len(vlm_boxes), remaining_vlm_budget[0])
+                        remaining_vlm_budget[0] -= page_budget
+                    reads = (
+                        precise_read_questions(
+                            self.vlm, masked_img, vlm_boxes, max_questions=page_budget
+                        )
+                        if page_budget > 0
+                        else []
                     )
                     adopted = 0
-                    attempted = len(vlm_boxes) if budget <= 0 else min(len(vlm_boxes), budget)
+                    attempted = page_budget
                     existing_qids = {q["qid"] for q in normalized}
                     for question, read in zip(normalized, reads):
                         if not read:
@@ -201,7 +210,7 @@ class OfflinePipeline:
                                     existing_qids.discard(question["qid"])
                                     question["qid"] = candidate_qid
                                     existing_qids.add(candidate_qid)
-                        if vlm_answer and len(vlm_answer) >= 2:
+                        if vlm_answer:
                             # 手写作答：OCR 常常只识出零散字符，精读结果优先，原 OCR 作答留档并保留 VLM 候选供校对
                             ocr_answer = (question.get("answer") or "").strip()
                             if ocr_answer and not question.get("original_answer"):
@@ -274,7 +283,7 @@ class OfflinePipeline:
         variants_out = []
         covered_kps: set[str] = set()
         weak_points: list[str] = []
-        mastery_observed: dict[str, float] = {}
+        mastery_samples: dict[str, list[float]] = {}
         root_cause_flags: list[bool] = []
         refused = 0
         def analyze_one(question: dict) -> dict:
@@ -398,12 +407,23 @@ class OfflinePipeline:
                 refused += 1
             if kp_code:
                 covered_kps.add(kp_code)
-                mastery_observed[kp_code] = _mastery_estimate(detections.get(question["qid"]))
-                if (outcome.is_refused or outcome.min_support_sim < 0.45) and kp_code not in weak_points:
+                mark = detections.get(question["qid"])
+                mastery_samples.setdefault(kp_code, []).append(_mastery_estimate(mark))
+                if (
+                    mark in (MARK_WRONG, MARK_HALF)
+                    or outcome.is_refused
+                    or outcome.min_support_sim < 0.45
+                ) and kp_code not in weak_points:
                     weak_points.append(kp_code)
             root_cause_flags.append(
                 detections.get(question["qid"]) in (MARK_WRONG, MARK_HALF) or outcome.is_refused
             )
+
+        mastery_observed = {
+            code: round(sum(vals) / len(vals), 4)
+            for code, vals in mastery_samples.items()
+            if vals
+        }
 
         _fill_root_causes(
             analyses_out,

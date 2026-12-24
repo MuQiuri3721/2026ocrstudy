@@ -29,6 +29,7 @@ import { createScopedRequest } from '@/utils/scopedRequest'
 import { useSubjectStore } from '@/stores/subject'
 import { triggerBlobDownload } from '@/utils/obsidianVault'
 import { formatCategoryLabel, formatKnowledgeTag, formatKnowledgeTitle, formatVaultFolder } from '@/utils/displayLabels'
+import { escapeHtml } from '@/utils/mathRender'
 import SailingToc from '@/components/motion/SailingToc.vue'
 import GlassFolderCard, { type FolderCardItem } from '@/components/motion/GlassFolderCard.vue'
 import CollectionLayoutMorph, { type MorphCardItem } from '@/components/motion/CollectionLayoutMorph.vue'
@@ -684,7 +685,9 @@ function renderGraph() {
         borderWidth: 1,
         textStyle: { color: '#EAF3FC', fontSize: 12 },
         formatter: (p: { dataType: string; name?: string; data?: { path?: string } }) =>
-          p.dataType === 'node' ? `<strong>${p.name}</strong><br/>${p.data?.path || ''}（点击打开）` : ''
+          p.dataType === 'node'
+            ? `<strong>${escapeHtml(p.name || '')}</strong><br/>${escapeHtml(p.data?.path || '')}（点击打开）`
+            : ''
       },
       // 图例移到页头（见 graph-hint），画布内不再占位，避免节点压住图例
       series: [
@@ -889,7 +892,11 @@ async function handleUploadMdFile(ev: Event) {
     const text = await file.text()
     const res = await api.importObsidianNotes([{ path: `02-错题原子卡/${file.name}`, content: text }])
     userNotes.value = res.notes || (await api.listUserNotes())
-    toast.success(`已从 ${file.name} 提取并回流 ${res.imported} 条批注`)
+    if (res.imported > 0) {
+      toast.success(`已从 ${file.name} 提取并回流 ${res.imported} 条批注`)
+    } else {
+      toast.warning(`未在 ${file.name} 中检测到 <!-- zhiyue:user-notes-start --> 批注保留区，已跳过 0 条`)
+    }
     vault.value = await api.getObsidianPreview(subjectStore.activeSubject)
   } catch (err) {
     toast.error(err instanceof Error ? err.message : '读取 Markdown 文件失败')
@@ -937,6 +944,7 @@ watch(
 )
 
 let knowledgeActivatedOnce = false
+let lastLoadedSubject = subjectStore.activeSubject
 
 onMounted(async () => {
   viewActive.value = true
@@ -945,6 +953,7 @@ onMounted(async () => {
     subjectStore.setActiveSubject(qSub)
   }
   if (route.query.import === '1') noteOpen.value = true
+  lastLoadedSubject = subjectStore.activeSubject
   await loadAll()
   applyRouteFile()
 })
@@ -959,6 +968,14 @@ onActivated(() => {
   if (!knowledgeActivatedOnce) {
     knowledgeActivatedOnce = true
     return
+  }
+  if (lastLoadedSubject !== subjectStore.activeSubject) {
+    selectedPath.value = ''
+    vault.value = null
+    vaultGraph.value = null
+    mobileActiveFile.value = null
+    mobileSheetOpen.value = false
+    lastLoadedSubject = subjectStore.activeSubject
   }
   void loadAll().then(() => applyRouteFile())
 })

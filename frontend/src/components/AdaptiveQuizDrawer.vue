@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { toast } from 'vue-sonner'
 import { CheckCircle2, Clock3, Send, Sparkles, Target, Trophy, XCircle } from 'lucide-vue-next'
 import { api } from '@/api/client'
@@ -95,8 +95,13 @@ watch(
   ([open]) => {
     if (open) void generate()
     else quizRequest.invalidate()
-  }
+  },
+  { immediate: true }
 )
+
+onBeforeUnmount(() => {
+  quizRequest.invalidate()
+})
 </script>
 
 <template>

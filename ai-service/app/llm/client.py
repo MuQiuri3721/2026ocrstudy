@@ -133,12 +133,12 @@ def _parse_llm_json(content: str) -> dict:
     from app.pipelines.vlm_fallback import _repair_latex_control_chars, _sanitize_json_latex
 
     for cand in candidates:
-        for idx, attempt_text in enumerate((cand, _sanitize_json_latex(cand))):
+        for attempt_text in (cand, _sanitize_json_latex(cand)):
             try:
                 parsed = json.loads(attempt_text)
-                if idx > 0 and isinstance(parsed, dict):
-                    return _repair_dict_strings(parsed, _repair_latex_control_chars)
-                return parsed
+                if not isinstance(parsed, dict):
+                    raise json.JSONDecodeError("expected JSON object", attempt_text, 0)
+                return _repair_dict_strings(parsed, _repair_latex_control_chars)
             except json.JSONDecodeError as exc:
                 last_err = exc
     assert last_err is not None

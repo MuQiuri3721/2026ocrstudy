@@ -101,7 +101,8 @@ public class MasteryService {
             errorTypes = jdbcTemplate.queryForList("""
                     SELECT qa.error_type AS type, COUNT(*) AS count
                     FROM question_analysis qa
-                    JOIN question q ON q.id = qa.question_id
+                    JOIN question q ON q.id = qa.question_id AND q.user_id = qa.user_id
+                    JOIN parse_task t ON t.id = qa.task_id AND t.user_id = qa.user_id AND t.deleted = 0
                     WHERE qa.user_id = ? AND qa.error_type IS NOT NULL AND qa.error_type <> ''
                       AND q.mark_type IN ('wrong', 'half')
                     GROUP BY qa.error_type
@@ -110,8 +111,8 @@ public class MasteryService {
             errorTypes = jdbcTemplate.queryForList("""
                     SELECT qa.error_type AS type, COUNT(*) AS count
                     FROM question_analysis qa
-                    JOIN question q ON q.id = qa.question_id
-                    JOIN parse_task t ON t.id = qa.task_id
+                    JOIN question q ON q.id = qa.question_id AND q.user_id = qa.user_id
+                    JOIN parse_task t ON t.id = qa.task_id AND t.user_id = qa.user_id AND t.deleted = 0
                     WHERE qa.user_id = ? AND t.subject = ?
                       AND qa.error_type IS NOT NULL AND qa.error_type <> ''
                       AND q.mark_type IN ('wrong', 'half')
@@ -150,14 +151,17 @@ public class MasteryService {
         Timestamp now = Timestamp.valueOf(LocalDateTime.now());
         Integer count;
         if (subject == null || subject.isBlank()) {
-            count = jdbcTemplate.queryForObject(
-                    "SELECT COUNT(*) FROM review_item WHERE user_id = ? AND due_at <= ?",
-                    Integer.class, userId, now);
+            count = jdbcTemplate.queryForObject("""
+                    SELECT COUNT(*) FROM review_item r
+                    JOIN question q ON q.id = r.question_id AND q.user_id = r.user_id
+                    JOIN parse_task t ON t.id = q.task_id AND t.user_id = r.user_id AND t.deleted = 0
+                    WHERE r.user_id = ? AND r.due_at <= ?
+                    """, Integer.class, userId, now);
         } else {
             count = jdbcTemplate.queryForObject("""
                     SELECT COUNT(*) FROM review_item r
-                    JOIN question q ON q.id = r.question_id
-                    JOIN parse_task t ON t.id = q.task_id
+                    JOIN question q ON q.id = r.question_id AND q.user_id = r.user_id
+                    JOIN parse_task t ON t.id = q.task_id AND t.user_id = r.user_id AND t.deleted = 0
                     WHERE r.user_id = ? AND r.due_at <= ? AND t.subject = ?
                     """, Integer.class, userId, now, subject);
         }

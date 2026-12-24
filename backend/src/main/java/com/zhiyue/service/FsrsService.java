@@ -63,8 +63,8 @@ public class FsrsService {
                          WHERE qk.question_id = r.question_id AND qk.user_id = r.user_id
                          ORDER BY qk.confidence DESC, qk.id ASC LIMIT 1) AS kp_name
                 FROM review_item r
-                LEFT JOIN question q ON q.id = r.question_id
-                LEFT JOIN parse_task t ON t.id = q.task_id AND t.user_id = r.user_id
+                JOIN question q ON q.id = r.question_id AND q.user_id = r.user_id
+                JOIN parse_task t ON t.id = q.task_id AND t.user_id = r.user_id AND t.deleted = 0
                 LEFT JOIN file_record f ON f.id = t.file_id AND f.user_id = r.user_id
                 LEFT JOIN question_analysis qa ON qa.question_id = r.question_id AND qa.user_id = r.user_id
                 WHERE r.user_id = ? AND r.due_at <= ?
@@ -215,8 +215,8 @@ public class FsrsService {
 
     private ReviewItemView toView(ReviewItem item) {
         List<Map<String, Object>> questions = jdbcTemplate.queryForList("""
-                SELECT qid, stem, answer_text, task_id FROM question WHERE id = ?
-                """, item.getQuestionId());
+                SELECT qid, stem, answer_text, task_id FROM question WHERE id = ? AND user_id = ?
+                """, item.getQuestionId(), item.getUserId());
         List<Map<String, Object>> analysis = jdbcTemplate.queryForList("""
                 SELECT error_type, claims_json, citations_json FROM question_analysis
                 WHERE question_id = ? AND user_id = ? LIMIT 1
@@ -244,7 +244,7 @@ public class FsrsService {
                     SELECT t.subject, COALESCE(f.original_name, t.task_no) AS task_title
                     FROM parse_task t
                     LEFT JOIN file_record f ON f.id = t.file_id AND f.user_id = t.user_id
-                    WHERE t.id = ? AND t.user_id = ?
+                    WHERE t.id = ? AND t.user_id = ? AND t.deleted = 0
                     """, taskId, item.getUserId());
             if (!tasks.isEmpty()) {
                 subject = tasks.get(0).get("subject") == null ? null : asText(tasks.get(0).get("subject"));

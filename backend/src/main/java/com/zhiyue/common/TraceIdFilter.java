@@ -22,10 +22,11 @@ public class TraceIdFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
             throws ServletException, IOException {
-        String traceId = request.getHeader(HEADER);
-        if (traceId == null || traceId.isBlank()) {
-            traceId = "tr-" + UUID.randomUUID().toString().replace("-", "").substring(0, 16);
-        }
+        String rawTrace = request.getHeader(HEADER);
+        String sanitized = rawTrace == null ? "" : rawTrace.replaceAll("[^A-Za-z0-9_.-]", "").trim();
+        String traceId = sanitized.isEmpty()
+                ? "tr-" + UUID.randomUUID().toString().replace("-", "").substring(0, 16)
+                : (sanitized.length() > 64 ? sanitized.substring(0, 64) : sanitized);
         MDC.put("traceId", traceId);
         response.setHeader(HEADER, traceId);
         try {

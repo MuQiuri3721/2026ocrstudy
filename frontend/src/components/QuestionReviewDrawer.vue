@@ -24,7 +24,10 @@ const emit = defineEmits<{
 const saving = ref(false)
 const showCrop = ref(true)
 const { isMobile } = useViewport()
-onBeforeUnmount(() => releaseViewport())
+onBeforeUnmount(() => {
+  cropSeq += 1
+  releaseViewport()
+})
 const cropReady = ref(false)
 const cropCanvasRef = ref<HTMLCanvasElement | null>(null)
 const stemInputRef = ref<{ textarea?: HTMLTextAreaElement | null } | null>(null)
@@ -85,18 +88,23 @@ const reviewReasonLabel = computed(() => {
   }
 })
 
+let cropSeq = 0
+
 async function renderCropPreview() {
+  const seq = ++cropSeq
   cropReady.value = false
   if (!props.modelValue || !showCrop.value || !props.pageImageUrl || !props.question?.bbox) {
     return
   }
   await nextTick()
+  if (seq !== cropSeq || !props.modelValue) return
   const canvas = cropCanvasRef.value
   const bbox = props.question.bbox
   if (!canvas || bbox.w <= 0 || bbox.h <= 0) return
 
   const img = new Image()
   img.onload = () => {
+    if (seq !== cropSeq || !props.modelValue) return
     const natW = img.naturalWidth || img.width
     const natH = img.naturalHeight || img.height
     if (!natW || !natH) return
@@ -123,6 +131,7 @@ async function renderCropPreview() {
     cropReady.value = true
   }
   img.onerror = () => {
+    if (seq !== cropSeq) return
     cropReady.value = false
   }
   img.src = props.pageImageUrl

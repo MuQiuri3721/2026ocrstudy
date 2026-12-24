@@ -111,8 +111,12 @@ def _sanitize_insights(raw: Any, fallback: list[dict]) -> list[dict]:
 
 
 def _safe_num(value: object, default: float = 0.0) -> float:
+    import math
+    if value is None:
+        return default
     try:
-        return float(value) if value is not None else default
+        num = float(value)
+        return num if math.isfinite(num) else default
     except (TypeError, ValueError):
         return default
 

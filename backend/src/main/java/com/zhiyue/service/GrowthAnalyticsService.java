@@ -92,8 +92,19 @@ public class GrowthAnalyticsService {
                 .select(QuestionAnalysis::getId)
                 .orderByDesc(QuestionAnalysis::getId)
                 .last("LIMIT 1"));
+        MasterySnapshot lastSnapshot = snapshotMapper.selectOne(new LambdaQueryWrapper<MasterySnapshot>()
+                .select(MasterySnapshot::getId)
+                .orderByDesc(MasterySnapshot::getId)
+                .last("LIMIT 1"));
+        Question lastReviewed = questionMapper.selectOne(new LambdaQueryWrapper<Question>()
+                .select(Question::getReviewedAt)
+                .isNotNull(Question::getReviewedAt)
+                .orderByDesc(Question::getReviewedAt)
+                .last("LIMIT 1"));
         return tasks + ":" + (lastTask == null ? 0 : lastTask.getId()) + ":"
-                + (lastAnalysis == null ? 0 : lastAnalysis.getId());
+                + (lastAnalysis == null ? 0 : lastAnalysis.getId()) + ":"
+                + (lastSnapshot == null ? 0 : lastSnapshot.getId()) + ":"
+                + (lastReviewed == null || lastReviewed.getReviewedAt() == null ? 0 : lastReviewed.getReviewedAt());
     }
 
     private static final Map<String, String> DEFAULT_SUBJECT_NAMES = Map.of(

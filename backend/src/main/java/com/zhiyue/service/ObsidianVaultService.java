@@ -297,6 +297,7 @@ public class ObsidianVaultService {
 
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("vaultPath", vaultRoot.toString());
+        result.put("vaultDir", vaultRoot.getFileName().toString());
         result.put("created", created);
         result.put("updated", updated);
         result.put("preservedUserNotes", preserved);
@@ -368,32 +369,44 @@ public class ObsidianVaultService {
     }
 
     private void upsertNote(String noteKey, String content, String kpCode, Long questionId, String title) {
+        String safeKey = noteKey.length() > 255 ? noteKey.substring(0, 255) : noteKey;
+        String safeKp = kpCode != null && kpCode.length() > 32 ? kpCode.substring(0, 32) : kpCode;
+        String rawTitle = title == null || title.isBlank() ? safeKey : title;
+        String safeTitle = rawTitle.length() > 255 ? rawTitle.substring(0, 255) : rawTitle;
         UserStudyNote existing = noteMapper.selectOne(new LambdaQueryWrapper<UserStudyNote>()
-                .eq(UserStudyNote::getNoteKey, noteKey));
+                .eq(UserStudyNote::getNoteKey, safeKey));
         LocalDateTime now = LocalDateTime.now();
         if (existing == null) {
             UserStudyNote note = new UserStudyNote();
             note.setUserId(UserContext.getUserId());
-            note.setNoteKey(noteKey);
-            note.setKpCode(kpCode.isBlank() ? null : kpCode);
+            note.setNoteKey(safeKey);
+            note.setKpCode(safeKp == null || safeKp.isBlank() ? null : safeKp);
             note.setQuestionId(questionId);
-            note.setTitle(title.isBlank() ? noteKey : title);
+            note.setTitle(safeTitle);
             note.setContent(content);
             note.setSource("obsidian");
             note.setCreatedAt(now);
             note.setUpdatedAt(now);
-            noteMapper.insert(note);
-            return;
+            try {
+                noteMapper.insert(note);
+                return;
+            } catch (org.springframework.dao.DuplicateKeyException ex) {
+                existing = noteMapper.selectOne(new LambdaQueryWrapper<UserStudyNote>()
+                        .eq(UserStudyNote::getNoteKey, safeKey));
+                if (existing == null) {
+                    throw ex;
+                }
+            }
         }
         existing.setContent(content);
-        if (!kpCode.isBlank()) {
-            existing.setKpCode(kpCode);
+        if (safeKp != null && !safeKp.isBlank()) {
+            existing.setKpCode(safeKp);
         }
         if (questionId != null) {
             existing.setQuestionId(questionId);
         }
-        if (!title.isBlank()) {
-            existing.setTitle(title);
+        if (!safeTitle.isBlank()) {
+            existing.setTitle(safeTitle);
         }
         existing.setSource("obsidian");
         existing.setUpdatedAt(now);
@@ -970,7 +983,11 @@ public class ObsidianVaultService {
         if (raw == null || raw.isBlank()) {
             return "untitled";
         }
-        return raw.replaceAll("[\\\\/:*?\"<>|\\s]+", "-").replaceAll("-+", "-").replaceAll("^-|-$", "");
+        String cleaned = raw.replaceAll("[\\\\/:*?\"<>|\\s]+", "-").replaceAll("-+", "-").replaceAll("^-|-$", "");
+        if (cleaned.isBlank() || ".".equals(cleaned) || "..".equals(cleaned)) {
+            return "untitled";
+        }
+        return cleaned.length() > 60 ? cleaned.substring(0, 60) : cleaned;
     }
 
     private record VaultFile(

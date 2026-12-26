@@ -12,7 +12,7 @@ import java.util.List;
 public class WebConfig {
 
     /** 私有化部署时前端常从局域网 IP 访问，默认放开本机与内网段，可用 CORS_ALLOWED_ORIGINS 覆盖。 */
-    @org.springframework.beans.factory.annotation.Value("${app.cors.allowed-origins:http://localhost:*,http://127.0.0.1:*,http://192.168.*:*,http://10.*:*} ")
+    @org.springframework.beans.factory.annotation.Value("${app.cors.allowed-origins:http://localhost:*,http://127.0.0.1:*,http://192.168.*:*,http://10.*:*,https://localhost,http://localhost,capacitor://localhost}")
     private String allowedOrigins;
 
     private java.util.List<String> allowedOriginPatterns() {

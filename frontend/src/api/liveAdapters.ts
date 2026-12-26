@@ -17,6 +17,7 @@ import type {
   VariantQuestionItem
 } from '@/types/domain'
 import { DEFAULT_SUBJECT_PACKS } from '@/stores/subject'
+import { resolveApiAssetUrl } from '@/utils/apiBase'
 
 const SUBJECT_NAME_MAP: Record<string, string> = Object.fromEntries(
   DEFAULT_SUBJECT_PACKS.map((p) => [p.code, p.name])
@@ -75,14 +76,10 @@ function normalizeBbox(raw: unknown, pageSize?: { w?: number; h?: number }): Que
 }
 
 function resolvePageImageUrl(raw: unknown): string {
-  const s = typeof raw === 'string' ? raw.trim() : ''
-  if (!s) return ''
-  if (s.startsWith('http://') || s.startsWith('https://') || s.startsWith('data:') || s.startsWith('/api/')) {
-    return s
-  }
   // 服务器上传件（含 demo/ 种子卷）：先留空，等带鉴权的 blob 到位再显示。
   // 这里如果回落成内置演示卷，真实题框就会画在另一张卷子上，看起来就是"框错了"。
-  return ''
+  // 若为 /api/... 且运行在原生 APK 模式下，则自动补全生产 HTTPS 域名。
+  return resolveApiAssetUrl(raw)
 }
 
 const KNOWN_KP_NAMES: Record<string, string> = {

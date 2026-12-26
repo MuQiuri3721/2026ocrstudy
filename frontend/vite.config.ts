@@ -38,53 +38,61 @@ function buildStampPlugin(): Plugin {
 // 真正的问题不是缓存，而是**标签页从未被刷新过**——这由下面的构建指纹
 // 与新版本提示条来解决。
 
-export default defineConfig({
+export default defineConfig(({ mode }) => {
+  // Capacitor Android 原生壳直接从本地 APK assets 加载静态包，关闭 Service Worker 避免双层缓存冲突
+  const isCapacitorBuild = mode === 'android' || process.env.VITE_CAPACITOR === 'true'
+
+  return {
   plugins: [
     vue(),
     tailwindcss(),
     buildStampPlugin(),
-    VitePWA({
-      registerType: 'autoUpdate',
-      includeAssets: ['pwa-icon.svg'],
-      manifest: {
-        name: '知阅启思',
-        short_name: '知阅启思',
-        description: '多模态课程文档智能研学助手',
-        theme_color: '#141E2B',
-        background_color: '#141E2B',
-        display: 'standalone',
-        start_url: '/',
-        icons: [
-          {
-            src: '/pwa-icon.svg',
-            sizes: 'any',
-            type: 'image/svg+xml',
-            purpose: 'any maskable'
-          }
-        ]
-      },
-      workbox: {
-        cleanupOutdatedCaches: true,
-        skipWaiting: true,
-        clientsClaim: true,
-        navigateFallback: '/index.html',
-        maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
-        // 某些同步目录会保留旧哈希产物；只预缓存本次 Rollup 生成的脚本与样式，
-        // 避免每次发布把历次构建都下载到用户设备。公共样卷与字体仍照常缓存。
-        manifestTransforms: [async (entries) => ({
-          manifest: entries.filter((entry) =>
-            !/^assets\/.*\.(?:js|css)$/.test(entry.url) || currentBuildFiles.has(entry.url)
-          ),
-          warnings: []
-        })],
-        runtimeCaching: [
-          {
-            urlPattern: /^\/api\/.*/i,
-            handler: 'NetworkOnly'
-          }
-        ]
-      }
-    })
+    ...(isCapacitorBuild
+      ? []
+      : [
+          VitePWA({
+            registerType: 'autoUpdate',
+            includeAssets: ['pwa-icon.svg'],
+            manifest: {
+              name: '知阅启思',
+              short_name: '知阅启思',
+              description: '多模态课程文档智能研学助手',
+              theme_color: '#141E2B',
+              background_color: '#141E2B',
+              display: 'standalone',
+              start_url: '/',
+              icons: [
+                {
+                  src: '/pwa-icon.svg',
+                  sizes: 'any',
+                  type: 'image/svg+xml',
+                  purpose: 'any maskable'
+                }
+              ]
+            },
+            workbox: {
+              cleanupOutdatedCaches: true,
+              skipWaiting: true,
+              clientsClaim: true,
+              navigateFallback: '/index.html',
+              maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
+              // 某些同步目录会保留旧哈希产物；只预缓存本次 Rollup 生成的脚本与样式，
+              // 避免每次发布把历次构建都下载到用户设备。公共样卷与字体仍照常缓存。
+              manifestTransforms: [async (entries) => ({
+                manifest: entries.filter((entry) =>
+                  !/^assets\/.*\.(?:js|css)$/.test(entry.url) || currentBuildFiles.has(entry.url)
+                ),
+                warnings: []
+              })],
+              runtimeCaching: [
+                {
+                  urlPattern: /^\/api\/.*/i,
+                  handler: 'NetworkOnly'
+                }
+              ]
+            }
+          })
+        ])
   ],
   resolve: {
     alias: {
@@ -136,5 +144,6 @@ export default defineConfig({
         }
       }
     }
+  }
   }
 })

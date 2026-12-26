@@ -65,6 +65,7 @@ import {
   buildDemoStudyHeatmap
 } from '@/utils/wave7Demo'
 import { useAuthStore } from '@/stores/auth'
+import { API_BASE_URL } from '@/utils/apiBase'
 import {
   adaptLiveAnalysis,
   adaptLiveChunk,
@@ -78,7 +79,7 @@ import {
 } from './liveAdapters'
 
 export const http = axios.create({
-  baseURL: '/api',
+  baseURL: API_BASE_URL,
   timeout: 15000
 })
 

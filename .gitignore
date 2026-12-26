@@ -66,3 +66,13 @@ data/external/
 
 # 本地临时文件
 tmp*
+
+# Android / Capacitor 本地构建产物与签名密钥（勿入库）
+frontend/android/local.properties
+frontend/android/.gradle/
+frontend/android/build/
+frontend/android/app/build/
+frontend/android/capacitor-cordova-android-plugins/build/
+*.jks
+*.keystore
+*.apk

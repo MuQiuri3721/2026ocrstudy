@@ -65,10 +65,12 @@ app.use(autoAnimatePlugin)
 // 渲染后端自检：软件渲染时给出根因提示（只加标记与控制台警告，不改任何既有显示）
 import { toast } from 'vue-sonner'
 import { reportRenderBackend } from './utils/renderBackend'
+import { initNativeBridge } from './utils/nativeBridge'
 reportRenderBackend()
 app.mount('#app')
+initNativeBridge(router)
 
-if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+if (!import.meta.env.VITE_CAPACITOR && typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
   const hadController = Boolean(navigator.serviceWorker.controller)
   let prompted = false
   navigator.serviceWorker.addEventListener('controllerchange', () => {

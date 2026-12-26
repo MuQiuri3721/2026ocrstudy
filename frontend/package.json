@@ -6,10 +6,16 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc --noEmit && vite build",
+    "build:android": "vue-tsc --noEmit && vite build --mode android && npx cap sync android",
     "preview": "vite preview",
     "test": "vitest run"
   },
   "dependencies": {
+    "@capacitor/android": "^6.2.4",
+    "@capacitor/app": "^6.0.3",
+    "@capacitor/core": "^6.2.4",
+    "@capacitor/haptics": "^6.0.3",
+    "@capacitor/status-bar": "^6.0.3",
     "@formkit/auto-animate": "^0.11.0",
     "@inspira-ui/plugins": "^0.0.2",
     "@tailwindcss/vite": "^4.3.5",
@@ -33,6 +39,7 @@
     "vue-sonner": "^2.0.9"
   },
   "devDependencies": {
+    "@capacitor/cli": "^6.2.4",
     "@types/katex": "0.16.7",
     "@types/node": "22.0.0",
     "@types/splitpanes": "^2.2.6",

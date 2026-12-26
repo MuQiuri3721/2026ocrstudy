@@ -236,6 +236,13 @@ def convert_words() -> None:
             return r'\includegraphics[width=\textwidth]{' + png.as_posix() + '}'
 
         source = re.sub(r'\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}', diagram, source, flags=re.S)
+        revision = (
+            '\\section*{文档修订历史}\n'
+            '版本 V1.0（2026-12-23）：建立正式提交稿，统一 34 学科统计口径、匿名规范与六份材料结构。\n\n'
+            '版本 V1.1（2026-12-27）：同步 2026-12-27 全栈复测数据（前端 71、后端 172/173、AI 281、覆盖率 86.15%）；'
+            '修正 TTL 清理、Docker Compose 服务范围等事实表述；按官方模板补齐修订历史与章节名称。\n\n'
+        )
+        source = source.replace('\\revisionhistory', revision)
         source = re.sub(r'\\input\{style.tex\}|\\tocpage|\\Needspace\{[^{}]*\}', '', source)
         source = re.sub(
             r'\\submissioncover\{([^}]+)\}\{([^}]+)\}\{([^}]+)\}',

@@ -1,3 +1,5 @@
+> 文档状态（2026-12-27）：本文为历史或专项证据记录，文中测试计数与知识包口径为当时结果；当前有效结论见 [DELIVERY_HANDOFF.md](DELIVERY_HANDOFF.md) 与 [SUBMISSION_REVIEW_20261227.md](SUBMISSION_REVIEW_20261227.md)。
+
 # 多学科语义改写检索评测
 
 > 生成时间：2026-12-10 23:49:05

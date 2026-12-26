@@ -1,3 +1,5 @@
+> 文档状态（2026-12-27）：本文为历史或专项证据记录，文中测试计数与知识包口径为当时结果；当前有效结论见 [DELIVERY_HANDOFF.md](DELIVERY_HANDOFF.md) 与 [SUBMISSION_REVIEW_20261227.md](SUBMISSION_REVIEW_20261227.md)。
+
 # 真实公开试卷批次评测
 
 - 执行时间：2026-12-11T10:07:09

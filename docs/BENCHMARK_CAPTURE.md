@@ -1,3 +1,5 @@
+> 文档状态（2026-12-27）：本文为历史或专项证据记录，文中测试计数与知识包口径为当时结果；当前有效结论见 [DELIVERY_HANDOFF.md](DELIVERY_HANDOFF.md) 与 [SUBMISSION_REVIEW_20261227.md](SUBMISSION_REVIEW_20261227.md)。
+
 # 拍摄退化条件下的视觉基线
 
 同一批合成卷（10 页）经旋转、透视、阴影、模糊四种退化，得到 36 个变体，GT 包围盒随图像同步变换。

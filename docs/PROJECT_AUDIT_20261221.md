@@ -1,3 +1,5 @@
+> 文档状态（2026-12-27）：本文为历史或专项证据记录，文中测试计数与知识包口径为当时结果；当前有效结论见 [DELIVERY_HANDOFF.md](DELIVERY_HANDOFF.md) 与 [SUBMISSION_REVIEW_20261227.md](SUBMISSION_REVIEW_20261227.md)。
+
 # 项目与文档复查记录
 
 检查日期：2026-12-21。代码基线：`3d9514a` 与检查开始时已有的未提交文档修改。

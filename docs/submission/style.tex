@@ -128,3 +128,23 @@
    \tableofcontents}
   \newpage
 }
+
+% ---------------- 文档修订历史（模板要求，匿名评审下修订人统一写“项目组”） ----------------
+\newcommand{\revisionhistory}{%
+  \clearpage
+  \section*{文档修订历史}
+  \addcontentsline{toc}{section}{文档修订历史}
+  \begin{table}[H]
+  \centering\small
+  \begin{tabularx}{\textwidth}{@{}p{1.7cm}p{2.5cm}Yp{2.2cm}@{}}
+  \toprule
+  版本 & 日期 & 修订说明 & 修订人 \\
+  \midrule
+  V1.0 & 2026-12-23 & 建立正式提交稿，统一 34 学科统计口径、匿名规范与六份材料结构 & 项目组 \\
+  V1.1 & 2026-12-27 & 同步 2026-12-27 全栈复测数据（前端 71、后端 172/173、AI 281、覆盖率 86.15\%）；修正 TTL 清理、Docker Compose 服务范围等事实表述；按官方模板补齐修订历史与章节名称 & 项目组 \\
+  \bottomrule
+  \end{tabularx}
+  \caption*{文档修订记录}
+  \end{table}
+  \clearpage
+}

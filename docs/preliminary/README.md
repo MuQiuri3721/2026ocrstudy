@@ -1,6 +1,6 @@
 # 初赛项目计划书（V2.0）
 
-当前区域赛初赛主稿：`知阅启思-初赛项目计划书.pdf`（XeLaTeX 学术黑白印刷排版，共 21 页：无页码封面 + 罗马页码 `I` 目录 + 正文 1–19 页）及同源 Word 伴生稿 `知阅启思-初赛项目计划书.docx`。两者共享唯一 Markdown 事实源 `知阅启思-初赛项目计划书.md` 与 5 张 300 DPI 高清插图（`figures/fig1_arch.png` 至 `fig5_roadmap.png`），根目录外层同步保留同名便捷副本且 SHA-256 哈希一致。
+当前区域赛初赛主稿：`知阅启思-初赛项目计划书.pdf`（XeLaTeX 学术黑白印刷排版，共 22 页：无页码封面 + 罗马页码 `I` 目录 + 正文 1–20 页）及同源 Word 伴生稿 `知阅启思-初赛项目计划书.docx`。两者共享唯一 Markdown 事实源 `知阅启思-初赛项目计划书.md` 与 5 张 300 DPI 高清插图（`figures/fig1_arch.png` 至 `fig5_roadmap.png`），根目录外层同步保留同名便捷副本且 SHA-256 哈希一致。
 
 ## 构建与五道闸复查流水线
 
@@ -9,7 +9,7 @@
 1. 生成 5 张 300 DPI 插图：`python tools/draw_preliminary_figures.py`
 2. 生成 XeLaTeX 排版 PDF（双编译自动目录 + PyMuPDF 清洗元数据）并同步外层副本：`python tools/build_preliminary_tex.py`
 3. 生成同源 Word 伴生稿（经 Word COM 刷新目录）并同步外层副本：`python tools/build_preliminary_docx.py`
-4. 运行五道闸自动审计（事实数字/图表顺序/哈希同步、去 AI 味、PyMuPDF 排版与表列碰撞断言、21 页渲染供 Visual Judge 盲评、100 分评分标准与匿名合规）：`python tools/audit_preliminary_plan.py`
+4. 运行五道闸自动审计（事实数字/图表顺序/哈希同步、去 AI 味、PyMuPDF 排版与表列碰撞断言、22 页渲染供 Visual Judge 盲评、100 分评分标准与匿名合规）：`python tools/audit_preliminary_plan.py`
 
 > 说明：早期 V1.0 的 `tools/build_preliminary_plan.py` 与 `tools/render_preliminary_plan.py` 保留作历史参考，不再作为当前主稿生成入口。
 

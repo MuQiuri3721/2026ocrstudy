@@ -1,88 +1,59 @@
-# 知阅启思项目 · 给下一个 AI 的交接提示词
+# 知阅启思 · 交接提示词（给下一位开发者/AI）
 
-> 历史证据声明（2026-12-21）：保留正文原执行日期、环境、样本与结果；本文不是当前版本的验收结论或提交主稿。当前材料见 [提交指南](SUBMISSION_GUIDE.md)，修复与最新回归见 [本轮复查记录](PROJECT_FIX_VERIFICATION_20261222.md)。
+> 更新日期：2026-12-27。先读本文件，再读 [DELIVERY_HANDOFF.md](DELIVERY_HANDOFF.md) 与 [README.md](../README.md)。
 
+## 1. 项目一句话
 
-> 把下面整段复制给另一个 AI，或直接让它读本文件。
+知阅启思是面向大学生的纸质试卷与手写笔记 AI 研学平台：拍照/PDF 上传 → 脱敏与双档识别 → 结构化切题 → 34 学科知识归因（三层防幻觉引用校验）→ 学情看板与先修根因 → FSRS 复习与变式批改 → PDF/Obsidian/Anki 导出。
 
----
+## 2. 比赛与当前阶段
 
-你在接手一个**已经能跑起来的全栈项目**「知阅启思——多模态课程文档智能研学助手」，参赛 **第二十届全国大学生软件创新大赛**。请先读完本提示，再动手改代码。
+- 赛事：第二十届全国大学生软件创新大赛，赛题一「AI 赋能学习生产力——面向移动终端的场景创新」。
+- 区域赛初赛截止：2027-01-15 18:00；初赛必交项目计划书，展示视频可选；复赛/决赛必须交展示视频。
+- 当前主稿：`docs/preliminary/知阅启思-初赛项目计划书.pdf`（22 页，XeLaTeX 流程生成）。
+- 配套六份材料：`docs/submission/01`–`06`，按官方附件 7 模板组织，含文档修订历史；提交入口见 [SUBMISSION_GUIDE.md](SUBMISSION_GUIDE.md)。
+- 匿名评审：提交材料不得出现学校、姓名、指导教师、个人域名或本地用户路径。
 
-## 1. 比赛关键信息
+## 3. 当前事实口径（2026-12-27）
 
-- **比赛**：第二十届全国大学生软件创新大赛；主办：示范性软件学院联盟（PSE）；承办：西北工业大学；支持单位含 OPPO 等。
-- **赛题**：赛题一「AI 赋能学习生产力——面向移动终端的场景创新」。**移动终端优先**（手机拍照 → 上传 → 分析 → 反馈）。本项目原本更贴示例方向③「学习过程反馈/错题归因」，兼顾②「个人学习资料长期积累」。
-- **官网/报名**：https://www.swcontest.com.cn （报名系统）；也可从联盟官网 https://www.pses.com.cn →「联盟大赛 → 全国大学生软件创新大赛 → 报名入口」进入。
-- **赛程**（2026-10-30 启动）：
-  - 报名 + 区域赛初赛作品提交：2026-10-30 ~ **2027-01-15 18:00**
-  - 区域赛评审：01-15 ~ 04-15；04-16 公布全国复赛名单
-  - 全国复赛提交：04-17 ~ 04-19 18:00；04-20 ~ 04-29 评审；04-30 公布决赛名单
-  - 决赛提交：05-01 ~ 05-18；决赛答辩：05-22 ~ 05-23
-- **初赛只需交：项目计划书**（必须）；Beta 程序 + 源码、展示视频为可选。复赛需交：设计及创新性分析报告、技术研究报告、开发文档（含结构及开发环境）、UI prototype 截图、软硬件说明、HLD、共享数据样例、数据流转说明、测试文档（含运行时数据流量与性能分析）、Beta 程序 + 源码、展示视频；决赛另加答辩 PPT。
-- **评分**：
-  - 初赛：创新性 40（题材15/方案15/体验10）+ 应用价值 20 + 软件技术 25（架构5/复杂度7/深度7/性能6）+ 工程质量 15（过程7/质量8）
-  - 复赛及全国：创新 20 + 应用价值 30 + 软件技术 30（架构10/复杂度7/深度7/性能6）+ 工程质量 20（过程10/质量10）
-- **规则**：匿名评审，**文档/材料不得出现学校、姓名、指导教师**；每队 ≤6 人（队长 1 + 队员 ≤3 + 指导教师 ≤2），每人限一队；无报名费；作品需原创且未参加过其他国家级比赛。
+- 知识库：34 学科（11 门大学核心课 + 23 门 K-12 扩展）、4,649 知识点、41,048 张知识卡片、6,634 条先修边。
+- 测试：前端 18 文件 71 项通过；后端 173 项中 172 通过、1 项外部短信探针跳过、0 失败；AI 281 项通过、覆盖率 86.15%。
+- 公网：<https://zhiyue.dreamlast.cn>（HTTPS）；单台 2 核 4 GB 云服务器，systemd + Nginx。
+- 演示：根目录 `知阅启思-演示视频口播稿-5分钟.md/.docx`，流程见 [DEMO_SCRIPT.md](DEMO_SCRIPT.md)。
+- 关键实测：快档 10 页 44 题 F1 1.000、单页视觉 P50 3.81 s / P95 6.13 s；44 条可控输出引用违规率 0.00%、拒答率 9.09%。
 
-## 2. 甲方（中间人「梦延」）最终商定的要求
+## 4. 代码与运行
 
-按与甲方/中间人的对话记录整理：
+- 后端：`backend/`（Spring Boot 3.2.5，Java 17，MyBatis-Plus）；demo 模式 `mvn -q spring-boot:run "-Dspring-boot.run.profiles=demo"`。
+- AI：`ai-service/`（FastAPI + Celery + OpenCV + FAISS + ONNX）；`.\.venv\Scripts\python.exe -m uvicorn app.main:app --port 8000`。
+- 前端：`frontend/`（Vue 3 + TypeScript + Vite 5 + PWA）；`npm run dev -- --port 5173`。
+- 一键脚本：`.\start_demo.ps1`（H2 演示）、`.\start_prod.ps1`（MySQL + Redis + Celery + 前端构建）。
+- 数据：`data/knowledge/subjects/registry.json`；索引文件不入库，部署时需上传。
+- 密钥：只放 `.env` / `ai-service/.env`，不写进代码与提交材料。
 
-1. 核心价值：学生拍纸质试卷/手写笔记 → 识别文字 → 总结知识点 → 错题归因/学情。原话：「主要就是一个识别文字啥的，然后总结知识点」。
-2. **OCR 用现成的（百度等），不自己准备数据集训练**；采用「图像矫正 + OCR + 大模型」多层识别保证准确性；「太丑的字认不出没关系，正常字能识别就行」。
-3. 知识库**先只做主要学科**（编程、数电、模电、大物等），不可能覆盖所有学科；题目→知识点映射也先在小范围学科内做。资料可从知网/百度/维普等找。
-4. **OCR 文字识别必须保留**。
-5. **图形验证码 + 短信验证码，手机要能真正收到验证码，且需要部署**（不能只是数据库/日志模拟）——用户后加的硬要求。
-6. **项目计划书用 LaTeX 写**，对照赛题与对面要求。
-7. 做完后多轮查 bug 修完，**上传远程仓库**。
-8. 报价背景：最初预算是 **3000 元**；范围后来明显扩大，对外文档不要写价格。
-9. **前端有另一个 AI 在同步改**（Tailwind v4 + Inspira UI、深色看板 6 屏转盘等）。改后端时不要动前端；提交前先看 `git status`，不要 `git add -A` 吞掉别人未提交的工作。
+## 5. 不可破坏的约束
 
-## 3. 仓库与运行环境
+1. 统一响应 `{"code":0,"message":"ok","data":...,"traceId":"..."}`。
+2. 16 张用户业务表必须保留 `user_id` 租户隔离；跨用户返回 404。
+3. Java ↔ Python 内部接口必须校验 `X-Timestamp`、`X-Trace-Id`、`X-Sign`。
+4. 前端改动后必须跑 `npm run test` 与 `npm run build`；保留现有视觉风格与动效。
+5. 提交材料修改后必须重建 PDF/Word、检查匿名与数字一致性。
+6. 公网部署不得影响服务器上其他项目（80 端口项目不动）。
 
-- **仓库**：`https://github.com/MuQiuri3721/2026ocrstudy`（私有，`main`）。当前 HEAD 以 `git log -1 origin/main` 为准，本文件最后更新时是 `73d851a`。
-- **工作目录**：`e:\kaifa\软件创新大赛\zhiyue-qisi`（Windows）。
-- **三端启动**：
-  - 后端：`cd backend`；`mvn -B "-Djacoco.skip=true" "-DskipTests" package`；`java -jar target/zhiyue-backend-0.1.0.jar --spring.profiles.active=demo`（8080）。demo 用 **H2 文件库**（`backend/data/demo/h2`），种子幂等写入，重启不丢数据；删库目录即重置。
-  - AI 微服务：`cd ai-service`；`INLINE_EXEC_MODE=true`、`DATA_DIR=<repo>\backend\data\demo`、`INTERNAL_SIGN_SECRET`（同根 `.env`）后 `python -m uvicorn app.main:app --port 8000`。启动会后台预热 OCR 模型。
-  - 前端：`cd frontend`；`npm run dev -- --port 5173`；**Vite 只绑 `::1`，必须用 http://localhost:5173**。
-- **登录**：`muqiuri / 12345678`（数据最全）；`demo / demo1234`；空态 `qa_high_01 / demo1234`。不要打开「离线演示模式」（会绕过真实后端）。
-- **环境坑**：
-  - 本机 `NO_PROXY` 含 `[::1]`，httpx 会抛 `InvalidURL` —— 代码里已统一 `trust_env=False`；手工脚本运行前先 `Remove-Item Env:NO_PROXY`。
-  - PowerShell 5 的脚本用 ASCII 或 UTF-8 带 BOM；`curl --data-binary` 传 JSON 必须先写临时文件。
-  - MinerU 当前**未启用**（`MINERU_ENABLED=0`），精档走「OCR + 逐题 VLM 精读」。
-- **密钥**：根 `zhiyue-qisi/.env`（JWT / 内部签名 / 短信）与 `ai-service/.env`（OCR/VLM/LLM），均不提交。
+## 6. 已知缺口（不要写成已完成）
 
-## 4. 当前能力与不变量
+- 真实同学访谈、问卷与长期试用反馈。
+- 真实手机短信收码全链路。
+- Android APK 打包与真机验收（仓库有 Capacitor 壳，但无 APK）。
+- 多字迹/斜拍/长解答样本；Anki 客户端实际导入；写队列并发压测。
 
-- **知识包**：30 个学科 / **4556 个知识点** / 4 万余张卡片；较原 24 个新增：数字电子技术、模拟电子技术、大学物理、高等数学、线性代数、程序设计（C）。学科码注意 `programming`（不是 `program_design`）、`digital_circuit`、`analog_circuit`、`college_physics`、`college_math`、`linear_algebra`、`cs_408`、`math_high` 等；注册表 `data/knowledge/subjects/registry.json`。
-- **解析双档**：**默认精档**（`parseMode` 缺省即 precise，显式传 `fast` 才降档）。快档＝OpenCV 预处理 + OCR + 启发式切题，约 3s/页，手写作答弱；精档＝OCR + 逐题 VLM 精读（一次外呼同时返回题干与手写作答，预算 30 题/卷），约 10s/页。MinerU 可选但当前关闭。
-- **切题**：题号序列切分 + 左侧窄条 2× OCR 补小字号题号；红笔标记准确率 **100%**（44/44，含红章/肤色/桌面过滤）；手写作答召回 **0.84**（未开精档时 0.68）；真实手写中文 CASIA 92.9%、公式 CROHME 49.6%（弱项）。
-- **结果/分析**：结论回原卷 bbox 高亮；可校准预测（90% 置信区间 + ECE）；what-if 先修沙盘；90 天热力图；多卷成长对比（AI 评语后台异步，首次 `coachPending=true`，十几秒后缓存替换为 `model=qwen-plus`）；提示词分层 Triage T0–T4。
-- **注册**：图形验证码（easy-captcha）+ 短信验证码（阿里云 dypns 短信认证服务，签名「恒创联众」、模板 `100001`，需带 `${min}` 参数）；本地也支持 `log` 提供方在日志回显验证码。
-- **2026-12-16 改动**：错因只归属错题（接口/导出/统计/笔记/练习卷/Anki 全出口一致）；重新归因按题替换变式；默认档改精档；精档一次外呼同时取题干与手写作答；红笔检测加饱和度/亮度门槛（肤色/红章/暗桌面不再误判）；启动预热 OCR。
-- **测试**：后端 `mvn test` 148 通过（1 skip）；AI `pytest` 226 通过（覆盖率 86.78%）；前端 vitest 32 通过 + `npm run build` 通过；接口冒烟 15 项全通。
-- **文档**：`docs/DELIVERY_HANDOFF.md`（当前状态/启动/指标/交接清单，**先读这个**）；`docs/HANDOFF_AI_WORKLOG.md`（工作记录）；`docs/plan/project-plan.tex` 与 `知阅启思-项目计划书.pdf`（初赛材料）；`docs/BENCHMARK_*.md`；`docs/PROFILE_METHODOLOGY.md`；`docs/SMS_SETUP.md`；`docs/PRECISE_PARSE_MINERU.md`；`docs/FINAL_ACCEPTANCE_REPORT.md`。
+## 7. 文档地图
 
-## 5. 已知问题
-
-1. 长解答（4~5 行手写过程）单题只截一次、单次 JSON 输出，可能返回空——评测里的 Q4 即此例，需按作答区分块或分段输出。
-2. bbox 偏松：IoU fast 0.06–0.23、precise 0.28–0.52，不影响题号匹配但前端高亮框偏大。
-3. 生产队列模式未实跑：验收全部是 `INLINE_EXEC_MODE=true`，Redis + Celery 只有单测覆盖（`workers/tasks.py` 约 33%）。
-4. 短信未真发：`SmsProbeTest` 长期 skip，只验证了签名与请求构造。
-5. 笔记与试卷尚未自动分流，靠上传页提示 + 知识库导入入口。
-6. 多卷对比缓存是 JVM 内 `ConcurrentHashMap`，多实例部署需换 Redis。
-7. `FAILED` 任务在 AI 恢复后 2 分钟内自动重试；超过 3 次进 `task_dead_letter`。
-8. 匿名要求：提交材料中不要出现学校、姓名、指导教师。
-
-## 6. 最近提交（供查）
-
-`73d851a` 上传页默认精档 + 笔记分流提示；`ea38d5c` 红笔误判 + 冷启动预热；`383269c` 默认档改 precise；`d742ea4` 精档抽手写作答；`9a3a286` 归因接口收敛；`50ba54e` 非错题标签收敛 + 状态表限长；`609eaf5` 错因只归错题；`f59b25e` 变式按题替换。
-
-## 7. 给你的第一件事
-
-1. 先读 `docs/DELIVERY_HANDOFF.md`（当前状态与交接清单），再 `git log --oneline -12`。
-2. 跑 `mvn test` / `pytest` / `npm run test` 确认三端基线；视觉改动再跑 `tools/benchmark_vision.py` 两个档位。
-3. 初赛截止 2027-01-15；当前优先保证「能跑、能演示」，再补复赛材料；**不要擅自换技术栈，也不要把 torch 加进主线镜像**（承诺 8GB 单机、主线零 PyTorch）。
-4. 前端已允许本代理直接修改（2026-12-16 起），改完必须跑 `npm run test` 与 `npm run build`，保持现有视觉风格。
+- [README.md](../README.md)：项目总览、启动、测试。
+- [DELIVERY_HANDOFF.md](DELIVERY_HANDOFF.md)：当前交付状态与部署。
+- [SUBMISSION_GUIDE.md](SUBMISSION_GUIDE.md) / [SUBMISSION_REVIEW_20261227.md](SUBMISSION_REVIEW_20261227.md)：提交材料入口与逐份复查。
+- [DEMO_SCRIPT.md](DEMO_SCRIPT.md) / 根目录 5 分钟口播稿：演示与录屏。
+- [TECHNICAL_DEFENSE_QA.md](TECHNICAL_DEFENSE_QA.md)：答辩问答。
+- [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md)：发布检查。
+- [ONE_CLICK_DEMO_GUIDE.md](ONE_CLICK_DEMO_GUIDE.md)：本地一键演示。
+- [DOC_INDEX.md](DOC_INDEX.md)：全部文档状态索引。

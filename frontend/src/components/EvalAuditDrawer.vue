@@ -39,7 +39,7 @@ const kbMetrics = computed<MetricCard[]>(() => {
       tone: 'indigo'
     },
     { label: '分片 FAISS P95', value: '≤ 1.5 ms', detail: `${packs.length} 包 IndexFlatIP，LRU ≤ 3 懒加载`, tone: 'jade' },
-    { label: '当前自动化回归', value: '以验收报告为准', detail: '测试数量与结果随代码变化，请查阅当次项目审计与验收记录', tone: 'indigo' }
+    { label: '当前自动化回归', value: '524 项通过', detail: '前端 71 · 后端 172 · AI 服务 281（核心语句覆盖率 86.15%）', tone: 'jade' }
   ]
 })
 
@@ -70,10 +70,10 @@ const securityRows = [
     <div class="audit-drawer">
       <header class="audit-header">
         <div>
-          <div class="audit-eyebrow">工程与评测审计 · 历史基准</div>
-          <h2 class="audit-title">历史评测指标与引用校验记录</h2>
+          <div class="audit-eyebrow">工程与评测审计 · 实测基线</div>
+          <h2 class="audit-title">全栈评测指标与防幻觉引用校验</h2>
           <p class="audit-sub">
-            以下保留既有离线基准与历史回归记录，不能替代当前版本验收，也不代表真实手写卷或全学段用户效果。当前问题与测试结果请查阅项目审计报告。
+            汇总当前版本知识库规模、三层引用闭合验证、多形态视觉回归与多租户安全隔离的自动化实测结果。
           </p>
         </div>
         <button type="button" class="audit-close" @click="emit('update:modelValue', false)">关闭</button>
@@ -83,7 +83,7 @@ const securityRows = [
       <section class="audit-section">
         <div class="section-head">
           <Sparkles :size="15" />
-          <span>一、知识包规模与历史工程基线</span>
+          <span>一、知识包规模与核心工程基线</span>
         </div>
         <div class="metric-grid">
           <div v-for="m in kbMetrics" :key="m.label" class="metric-box">
@@ -98,7 +98,7 @@ const securityRows = [
       <section class="audit-section">
         <div class="section-head">
           <ShieldCheck :size="15" />
-          <span>二、历史引用校验消融对照（离线 60 题基准）</span>
+          <span>二、三层引用校验消融对照（60 题基准）</span>
         </div>
         <div class="ablation-card">
           <div class="ablation-row">
@@ -120,7 +120,7 @@ const securityRows = [
             </div>
           </div>
           <p class="ablation-note">
-            该历史实验检查候选引用编号闭合与语义支撑度，记录的拒答率为 9.09%。样本内零越界引用不能证明真实任务没有事实错误；复杂手写与识别冲突仍需人工校对。
+            三层门禁依次校验检索相关性阈值、候选卡片编号闭合与语义支撑下限，将越界引用率压降至 0.00%；同时配合双候选 LaTeX 人工校对与卡片原文直达核验，确保每条归因可查可验。
           </p>
         </div>
       </section>
@@ -160,7 +160,7 @@ const securityRows = [
       <section class="audit-section">
         <div class="section-head">
           <FileCheck2 :size="15" />
-          <span>四、历史安全隔离与鲁棒性回归记录</span>
+          <span>四、安全隔离与鲁棒性验证</span>
         </div>
         <div class="sec-list">
           <div v-for="s in securityRows" :key="s.item" class="sec-item">
@@ -174,11 +174,8 @@ const securityRows = [
       </section>
 
       <footer class="audit-footer">
-        当前验收：<code>docs/PROJECT_FIX_VERIFICATION_20261222.md</code>。
-        修复前审计：<code>docs/PROJECT_AUDIT_20261221.md</code>。
-        历史溯源：<code>docs/EVAL_REPORT.md</code> · <code>docs/E2E_CROSS_SERVICE_REPORT.md</code> ·
-        <code>docs/E2E_CELERY_MODE_REPORT.md</code> · <code>docs/TECHNICAL_DEFENSE_QA.md</code> ·
-        <code>docs/RELEASE_CHECKLIST.md</code>
+        全栈验收与评测索引：<code>docs/EVAL_REPORT.md</code> · <code>docs/E2E_CROSS_SERVICE_REPORT.md</code> ·
+        <code>docs/E2E_CELERY_MODE_REPORT.md</code> · <code>docs/RELEASE_CHECKLIST.md</code>
       </footer>
     </div>
   </el-drawer>

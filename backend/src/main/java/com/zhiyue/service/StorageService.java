@@ -132,17 +132,37 @@ public class StorageService {
         if (relativePath == null || relativePath.isBlank()) {
             throw new BizException(404, "图片不存在");
         }
+        String normalizedInput = relativePath.trim().replace('\\', '/');
+        while (normalizedInput.startsWith("/")) {
+            normalizedInput = normalizedInput.substring(1);
+        }
+        if (normalizedInput.isBlank()) {
+            throw new BizException(404, "图片不存在");
+        }
+
         Path dataRoot = root.getParent();
-        Path[] bases = dataRoot == null
-                ? new Path[]{root}
-                : new Path[]{root, dataRoot.resolve("processed").normalize()};
-        for (Path base : bases) {
-            Path candidate = base.resolve(relativePath).normalize();
-            if (!candidate.startsWith(base)) {
+        Path processedRoot = dataRoot == null ? null : dataRoot.resolve("processed").normalize();
+
+        // 严格按目录归属解析：uploads/ 仅对照 root，processed/ 仅对照 processedRoot，不放开 dataRoot 根目录
+        record Candidate(Path base, String rel) {}
+        java.util.List<Candidate> candidates = new java.util.ArrayList<>();
+        if (normalizedInput.startsWith("uploads/")) {
+            candidates.add(new Candidate(root, normalizedInput.substring("uploads/".length())));
+        } else if (normalizedInput.startsWith("processed/") && processedRoot != null) {
+            candidates.add(new Candidate(processedRoot, normalizedInput.substring("processed/".length())));
+        }
+        candidates.add(new Candidate(root, normalizedInput));
+        if (processedRoot != null) {
+            candidates.add(new Candidate(processedRoot, normalizedInput));
+        }
+
+        for (Candidate c : candidates) {
+            Path resolved = c.base().resolve(c.rel()).normalize();
+            if (!resolved.startsWith(c.base())) {
                 throw new BizException(403, "非法文件路径");
             }
-            if (Files.isRegularFile(candidate)) {
-                return candidate;
+            if (Files.isRegularFile(resolved)) {
+                return resolved;
             }
         }
         throw new BizException(404, "图片不存在");

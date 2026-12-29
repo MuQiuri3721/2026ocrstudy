@@ -43,6 +43,7 @@ export async function fetchRemoteBuild(): Promise<BuildInfo | null> {
  * 返回 null 表示：已是最新、dev 模式、或无法获取服务端信息（此时不打扰用户）。
  */
 export async function detectStaleBuild(): Promise<{ local: string; remote: BuildInfo } | null> {
+  if (import.meta.env.VITE_CAPACITOR) return null
   const local = localBuildId()
   if (!local) return null
   const remote = await fetchRemoteBuild()

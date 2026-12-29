@@ -52,11 +52,12 @@ export default defineConfig(({ mode }) => {
       : [
           VitePWA({
             registerType: 'autoUpdate',
-            includeAssets: ['pwa-icon.svg'],
+            includeAssets: ['pwa-icon.svg', 'pwa-192.png', 'pwa-512.png'],
             manifest: {
               name: '知阅启思',
               short_name: '知阅启思',
               description: '多模态课程文档智能研学助手',
+              lang: 'zh-CN',
               theme_color: '#141E2B',
               background_color: '#141E2B',
               display: 'standalone',
@@ -66,6 +67,18 @@ export default defineConfig(({ mode }) => {
                   src: '/pwa-icon.svg',
                   sizes: 'any',
                   type: 'image/svg+xml',
+                  purpose: 'any maskable'
+                },
+                {
+                  src: '/pwa-192.png',
+                  sizes: '192x192',
+                  type: 'image/png',
+                  purpose: 'any'
+                },
+                {
+                  src: '/pwa-512.png',
+                  sizes: '512x512',
+                  type: 'image/png',
                   purpose: 'any maskable'
                 }
               ]

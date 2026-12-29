@@ -59,7 +59,11 @@ public class GlobalExceptionHandler {
                 .findFirst()
                 .map(err -> {
                     String detail = err.getDefaultMessage() == null ? "参数不合法" : err.getDefaultMessage();
-                    return detail.startsWith(err.getField()) ? detail : err.getField() + " " + detail;
+                    boolean hasCjk = detail.codePoints().anyMatch(cp -> cp >= 0x4E00 && cp <= 0x9FFF);
+                    if (hasCjk || detail.startsWith(err.getField())) {
+                        return detail;
+                    }
+                    return err.getField() + " " + detail;
                 })
                 .orElse("参数校验失败");
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)

@@ -246,7 +246,7 @@ def make_fig2_pipeline_guard():
     draw_arrow(ax, 4.52, 1.97, 4.80, 1.97, "", color=INK)
     draw_arrow(ax, 6.96, 1.97, 7.56, 1.97, "通过", color=TEAL, lx=7.26, ly=2.20, label_size=6.0)
 
-    draw_box(ax, 3.10, 0.22, 3.45, 0.72, "受控重试（≤1 次）→ 仍不足则显式拒答", "标记低置信转人工核对，绝不编造无依据结论", fc=CRIMSON_SOFT, ec=CRIMSON, title_color=CRIMSON, title_size=6.6, sub_size=5.8)
+    draw_box(ax, 3.10, 0.22, 3.45, 0.72, "受控重试（≤1 次）→ 仍不足则显式拒答", "标记低置信转人工核对，仅保留有据结论", fc=CRIMSON_SOFT, ec=CRIMSON, title_color=CRIMSON, title_size=6.6, sub_size=5.8)
     draw_arrow(ax, 5.88, 1.50, 5.26, 0.94, "未通过", color=CRIMSON, lx=5.96, ly=1.22, label_size=5.9)
     draw_arrow(ax, 6.55, 0.58, 8.70, 1.50, "转人工校对", color=SLATE, ls="--", rad=0.18, lx=8.42, ly=0.64, label_size=5.9)
 
@@ -489,8 +489,8 @@ def make_fig5_roadmap():
                 bbox=dict(boxstyle="square,pad=0.10", facecolor=WHITE, edgecolor="none", alpha=0.96) if hatch else None,
                 zorder=4)
 
-    ax.axvline(2.72, color=NAVY, linestyle="--", linewidth=1.0, zorder=2)
-    ax.text(2.62, -0.68, "2026.12.23 当前节点", ha="right", va="bottom", fontsize=6.7, color=NAVY, fontweight="bold")
+    ax.axvline(2.86, color=NAVY, linestyle="--", linewidth=1.0, zorder=2)
+    ax.text(2.76, -0.68, "2026.12.27 当前节点", ha="right", va="bottom", fontsize=6.7, color=NAVY, fontweight="bold")
     ax.axvline(3.50, color=CRIMSON, linestyle=":", linewidth=1.15, zorder=2)
     ax.text(3.60, -0.68, "2027.01.15 初赛截止", ha="left", va="bottom", fontsize=6.7, color=CRIMSON, fontweight="bold")
 

@@ -1377,16 +1377,76 @@ onBeforeUnmount(() => {
 
 @media (max-width: 720px) {
   .inf-sphere {
-    min-height: 480px;
+    min-height: 380px;
+    height: 390px;
+    border-radius: 14px;
+  }
+  .inf-top {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    gap: 6px;
+  }
+  .inf-top__left {
+    display: none;
+  }
+  .inf-top__right {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+  .cat-jumps {
+    overflow-x: auto;
+    max-width: calc(100% - 68px);
+    scrollbar-width: none;
+  }
+  .cat-jump-btn {
+    min-height: 28px !important;
+    padding: 4px 7px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .ctrl-btn {
+    width: 30px;
+    height: 30px;
+    min-width: 30px !important;
+    min-height: 30px !important;
+    flex-shrink: 0;
   }
   .inf-hud {
-    flex-direction: column;
-    align-items: stretch;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+  .inf-info {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 11px;
+  }
+  .inf-title {
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .inf-desc {
+    font-size: 11px;
+    -webkit-line-clamp: 1;
+  }
+  .inf-neighbors {
+    display: none;
   }
   .inf-action {
-    align-self: flex-end;
-    width: 52px;
-    height: 52px;
+    width: 48px;
+    height: 48px;
+    min-width: 48px !important;
+    min-height: 48px !important;
+  }
+  .inf-action span {
+    font-size: 9.5px;
   }
 }
 </style>

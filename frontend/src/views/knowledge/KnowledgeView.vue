@@ -1555,27 +1555,43 @@ onBeforeUnmount(() => {
           <p style="margin: 0 0 8px">{{ graphError }}</p>
           <button type="button" class="m-sheet-action" @click="loadGraph()">重试加载</button>
         </div>
-        <div v-else-if="mobileGraphNodes.length" class="m-card-stream">
+        <div v-else-if="vaultGraph?.nodes?.length" class="m-graph-wrap">
           <div class="m-graph-summary num-tabular">
-            <span>节点 {{ vaultGraph?.stats?.nodeCount ?? mobileGraphNodes.length }}</span>
-            <span>双链边 {{ vaultGraph?.stats?.edgeCount ?? 0 }}</span>
+            <span>3D 知识星图 · {{ vaultGraph.stats?.nodeCount ?? vaultGraph.nodes.length }} 节点</span>
+            <span>{{ vaultGraph.stats?.edgeCount ?? vaultGraph.edges.length }} 条双链</span>
           </div>
-          <button
-            v-for="node in mobileGraphNodes"
-            :key="node.id"
-            type="button"
-            class="m-note-card"
-            @click="openMobileGraphNode(node)"
-          >
-            <div class="m-note-card__top">
-              <span class="m-note-folder">{{ formatVaultFolder(node.folder || node.type) }}</span>
-              <span class="m-graph-deg num-tabular">
-                {{ mobileGraphDegree.get(node.id) || 0 }} 关联
-                <template v-if="node.mastery != null"> · {{ Math.round(node.mastery * 100) }}%</template>
-              </span>
-            </div>
-            <strong class="m-note-title">{{ node.label }}</strong>
-          </button>
+          <div class="m-sphere-box">
+            <InfiniteKnowledgeSphere
+              :nodes="mobileGraphNodes.length ? mobileGraphNodes : vaultGraph.nodes"
+              :edges="vaultGraph.edges"
+              :descriptions="graphDescriptions"
+              :count="26"
+              :tile-size="0.7"
+              :zoom="1.48"
+              :autoplay="1.8"
+              :active="viewActive && isMobile && mobileTab === 'graph'"
+              @open="openMobileGraphNode"
+            />
+          </div>
+          <div class="m-graph-hint">单指滑动旋转星球 · 点击节点卡打开双链详情</div>
+          <div v-if="mobileGraphNodes.length" class="m-card-stream">
+            <button
+              v-for="node in mobileGraphNodes.slice(0, 20)"
+              :key="node.id"
+              type="button"
+              class="m-note-card"
+              @click="openMobileGraphNode(node)"
+            >
+              <div class="m-note-card__top">
+                <span class="m-note-folder">{{ formatVaultFolder(node.folder || node.type) }}</span>
+                <span class="m-graph-deg num-tabular">
+                  {{ mobileGraphDegree.get(node.id) || 0 }} 关联
+                  <template v-if="node.mastery != null"> · {{ Math.round(node.mastery * 100) }}%</template>
+                </span>
+              </div>
+              <strong class="m-note-title">{{ displayTitle(node.label) }}</strong>
+            </button>
+          </div>
         </div>
         <div v-else class="m-know-empty">暂无匹配的知识星图节点</div>
       </template>
@@ -3475,5 +3491,25 @@ onBeforeUnmount(() => {
   margin-bottom: 2px;
   padding: 10px 12px;
   font-size: 12px;
+}
+
+.m-graph-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.m-sphere-box {
+  width: 100%;
+  height: 390px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.m-graph-hint {
+  text-align: center;
+  font-size: 11px;
+  color: var(--ink-subtle);
+  margin-top: -2px;
 }
 </style>

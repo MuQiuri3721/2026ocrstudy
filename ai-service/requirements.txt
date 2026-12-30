@@ -9,3 +9,5 @@ packaging==24.2
 httpx==0.28.1
 python-multipart==0.0.20
 rapidocr-onnxruntime==1.4.4
+pypdfium2>=4.30.0
+pypdf>=5.0.0

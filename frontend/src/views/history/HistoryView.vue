@@ -28,17 +28,32 @@ const filtered = computed(() =>
   tasks.value.filter((t) => {
     const matchStatus = statusFilter.value === 'ALL' || t.status === statusFilter.value
     const q = keyword.value.trim().toLowerCase()
-    // 学科名一并纳入搜索：文件名多半是 png/pdf，按「物理」「数学」搜不到会显得搜索失效
+    const qCompact = q.replace(/[\s#-]/g, '')
+    // 学科名、任务号、任务 ID、文件名全部纳入检索
     const subjectName = (t.subjectName || subjectStore.getSubjectName(t.subject) || '').toLowerCase()
+    const fileName = (t.fileName || '').toLowerCase()
+    const taskNo = (t.taskNo || '').toLowerCase()
+    const taskNoCompact = taskNo.replace(/[\s#-]/g, '')
+    const taskIdStr = String(t.id ?? '')
+    const subjectCode = (t.subject || '').toLowerCase()
     const matchKw =
       !q ||
-      t.fileName.toLowerCase().includes(q) ||
-      t.taskNo.toLowerCase().includes(q) ||
+      fileName.includes(q) ||
+      taskNo.includes(q) ||
+      (qCompact.length > 0 && taskNoCompact.includes(qCompact)) ||
+      taskIdStr === qCompact ||
       subjectName.includes(q) ||
-      t.subject.toLowerCase().includes(q)
+      subjectCode.includes(q)
     return matchStatus && matchKw
   })
 )
+
+const isFiltered = computed(() => Boolean(keyword.value.trim()) || statusFilter.value !== 'ALL')
+
+const selectedSubject = computed({
+  get: () => subjectStore.activeSubject,
+  set: (val: string) => subjectStore.setActiveSubject(val || 'all')
+})
 
 const archiveStats = computed(() => {
   const total = tasks.value.length
@@ -181,7 +196,23 @@ onBeforeUnmount(() => {
         </p>
       </div>
       <div class="filters">
+        <el-select
+          v-model="selectedSubject"
+          size="default"
+          style="width: 156px"
+          placeholder="筛选学科"
+          aria-label="按学科筛选历史试卷"
+        >
+          <el-option label="全部学科" value="all" />
+          <el-option
+            v-for="pack in subjectStore.packs"
+            :key="pack.code"
+            :label="pack.name"
+            :value="pack.code"
+          />
+        </el-select>
         <el-input v-model="keyword" placeholder="搜索试卷名、任务号或学科" clearable style="width: 220px" />
+        <span v-if="isFiltered" class="filter-hit-pill num-tabular">命中 {{ filtered.length }} / {{ tasks.length }} 卷</span>
         <div class="status-pills" role="group" aria-label="任务状态筛选">
           <button
             v-for="opt in [
@@ -347,6 +378,16 @@ onBeforeUnmount(() => {
 
 .hx-subtitle {
   max-width: 640px;
+}
+
+.filter-hit-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.1);
+  color: #7dd3fc;
+  font-size: 11.5px;
+  white-space: nowrap;
 }
 
 .hx-summary-strip {

@@ -142,8 +142,50 @@ public class MasteryService {
                 .sorted(Comparator.comparingDouble(MasteryOverview.ChapterMastery::avgMastery))
                 .toList();
 
+        int[] archiveStats = archiveCounts(userId, subject);
+        int analyzedTasks = archiveStats[0];
+        int totalQuestions = archiveStats[1];
+        double reviewedRate = totalQuestions > 0
+                ? Math.round((archiveStats[2] * 1000.0) / totalQuestions) / 1000.0
+                : 0.0;
+
         return new MasteryOverview(distribution, weak, errorTypes, dueReviewCount(userId, subject),
-                overallMastery, chapterDistribution);
+                overallMastery, chapterDistribution, analyzedTasks, totalQuestions, reviewedRate);
+    }
+
+    /** 实时统计有效试卷数、题数与人工校对数，保证看板首帧即可拿到准确归档数字，不再等画像接口或用薄弱点数猜测。 */
+    private int[] archiveCounts(Long userId, String subject) {
+        if (userId == null) {
+            return new int[]{0, 0, 0};
+        }
+        Map<String, Object> row;
+        if (subject == null || subject.isBlank()) {
+            row = jdbcTemplate.queryForMap("""
+                    SELECT
+                      (SELECT COUNT(*) FROM parse_task t WHERE t.user_id = ? AND t.deleted = 0) AS tasks,
+                      (SELECT COUNT(*) FROM question q
+                       JOIN parse_task t ON t.id = q.task_id AND t.user_id = q.user_id AND t.deleted = 0
+                       WHERE q.user_id = ?) AS questions,
+                      (SELECT COUNT(*) FROM question q
+                       JOIN parse_task t ON t.id = q.task_id AND t.user_id = q.user_id AND t.deleted = 0
+                       WHERE q.user_id = ? AND q.is_reviewed = 1) AS reviewed
+                    """, userId, userId, userId);
+        } else {
+            row = jdbcTemplate.queryForMap("""
+                    SELECT
+                      (SELECT COUNT(*) FROM parse_task t WHERE t.user_id = ? AND t.deleted = 0 AND t.subject = ?) AS tasks,
+                      (SELECT COUNT(*) FROM question q
+                       JOIN parse_task t ON t.id = q.task_id AND t.user_id = q.user_id AND t.deleted = 0
+                       WHERE q.user_id = ? AND t.subject = ?) AS questions,
+                      (SELECT COUNT(*) FROM question q
+                       JOIN parse_task t ON t.id = q.task_id AND t.user_id = q.user_id AND t.deleted = 0
+                       WHERE q.user_id = ? AND t.subject = ? AND q.is_reviewed = 1) AS reviewed
+                    """, userId, subject, userId, subject, userId, subject);
+        }
+        int tasks = row.get("tasks") instanceof Number n ? n.intValue() : 0;
+        int questions = row.get("questions") instanceof Number n ? n.intValue() : 0;
+        int reviewed = row.get("reviewed") instanceof Number n ? n.intValue() : 0;
+        return new int[]{tasks, questions, reviewed};
     }
 
     /** 到期复习条数与 /review/today 使用同一口径（due_at <= now），保证看板与复习页数字一致。 */

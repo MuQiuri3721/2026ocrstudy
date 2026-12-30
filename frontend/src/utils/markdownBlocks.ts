@@ -75,12 +75,45 @@ function splitInline(raw: string): InlineSeg[] {
       }
     }
 
+    if (rest.startsWith('\\[')) {
+      const end = raw.indexOf('\\]', i + 2)
+      if (end > i + 2) {
+        flush()
+        segs.push({ type: 'math', value: raw.slice(i + 2, end).trim() })
+        i = end + 2
+        continue
+      }
+    }
+
+    if (rest.startsWith('\\(')) {
+      const end = raw.indexOf('\\)', i + 2)
+      if (end > i + 2) {
+        flush()
+        segs.push({ type: 'math', value: raw.slice(i + 2, end).trim() })
+        i = end + 2
+        continue
+      }
+    }
+
     if (rest.startsWith('$')) {
       const end = raw.indexOf('$', i + 1)
       if (end > i + 1) {
         flush()
         segs.push({ type: 'math', value: raw.slice(i + 1, end) })
         i = end + 1
+        continue
+      }
+    }
+
+    const bareEnvMatch = /^\\begin\{(array|aligned|align\*?|matrix|pmatrix|bmatrix|vmatrix|Bmatrix|Vmatrix|cases|split|gather\*?|equation\*?)\}/.exec(rest)
+    if (bareEnvMatch) {
+      const envName = bareEnvMatch[1]
+      const endTag = `\\end{${envName}}`
+      const endIdx = raw.indexOf(endTag, i + bareEnvMatch[0].length)
+      if (endIdx > i) {
+        flush()
+        segs.push({ type: 'math', value: raw.slice(i, endIdx + endTag.length).trim() })
+        i = endIdx + endTag.length
         continue
       }
     }
@@ -155,22 +188,72 @@ export function parseMarkdown(raw: string): { blocks: MdBlock[]; outline: MdOutl
       continue
     }
 
-    // 行间公式 $$ ... $$
+    // 行间公式 $$ ... $$（支持同行收尾及末尾带句点等标点）
     if (trimmed.startsWith('$$')) {
       const body: string[] = []
-      const inlineClosure = trimmed.slice(2).endsWith('$$')
-      if (inlineClosure) {
-        body.push(trimmed.slice(2, -2))
+      const afterOpen = trimmed.slice(2)
+      const closeIdx = afterOpen.indexOf('$$')
+      if (closeIdx >= 0) {
+        body.push(afterOpen.slice(0, closeIdx))
         i += 1
       } else {
-        if (trimmed.length > 2) body.push(trimmed.slice(2))
+        if (afterOpen.trim()) body.push(afterOpen)
         i += 1
-        while (i < lines.length && !lines[i].trim().endsWith('$$')) {
+        while (i < lines.length && !lines[i].includes('$$')) {
           body.push(lines[i])
           i += 1
         }
         if (i < lines.length) {
-          body.push(lines[i].trim().replace(/\$\$/, ''))
+          const endLine = lines[i]
+          const endIdx = endLine.indexOf('$$')
+          body.push(endIdx >= 0 ? endLine.slice(0, endIdx) : endLine)
+          i += 1
+        }
+      }
+      blocks.push({ type: 'math', text: body.join('\n').trim() })
+      continue
+    }
+
+    // 行间公式 \[ ... \]
+    if (trimmed.startsWith('\\[')) {
+      const body: string[] = []
+      const afterOpen = trimmed.slice(2)
+      const closeIdx = afterOpen.indexOf('\\]')
+      if (closeIdx >= 0) {
+        body.push(afterOpen.slice(0, closeIdx))
+        i += 1
+      } else {
+        if (afterOpen.trim()) body.push(afterOpen)
+        i += 1
+        while (i < lines.length && !lines[i].includes('\\]')) {
+          body.push(lines[i])
+          i += 1
+        }
+        if (i < lines.length) {
+          const endLine = lines[i]
+          const endIdx = endLine.indexOf('\\]')
+          body.push(endIdx >= 0 ? endLine.slice(0, endIdx) : endLine)
+          i += 1
+        }
+      }
+      blocks.push({ type: 'math', text: body.join('\n').trim() })
+      continue
+    }
+
+    // 未包 $$ 的裸块级 LaTeX 环境（如 \begin{array}...\end{array}、A = \left[ \begin{array}...）
+    const envOpen = /\\begin\{(array|aligned|align\*?|matrix|pmatrix|bmatrix|vmatrix|Bmatrix|Vmatrix|cases|split|gather\*?|equation\*?)\}/.exec(trimmed)
+    if (envOpen && !trimmed.includes('$')) {
+      const envName = envOpen[1]
+      const endTag = `\\end{${envName}}`
+      const body: string[] = [trimmed]
+      i += 1
+      if (!trimmed.includes(endTag)) {
+        while (i < lines.length) {
+          body.push(lines[i])
+          if (lines[i].includes(endTag)) {
+            i += 1
+            break
+          }
           i += 1
         }
       }
@@ -259,7 +342,8 @@ export function parseMarkdown(raw: string): { blocks: MdBlock[]; outline: MdOutl
       const next = stripHtmlComments(lines[i])
       const t = next.trim()
       if (!t) break
-      if (/^(#{1,6})\s+/.test(t) || /^[-*]\s+/.test(t) || t.startsWith('>') || t.startsWith('```') || t.startsWith('$$')) break
+      if (/^(#{1,6})\s+/.test(t) || /^[-*]\s+/.test(t) || t.startsWith('>') || t.startsWith('```') || t.startsWith('$$') || t.startsWith('\\[')) break
+      if (/\\begin\{(array|aligned|align\*?|matrix|pmatrix|bmatrix|vmatrix|Bmatrix|Vmatrix|cases|split|gather\*?|equation\*?)\}/.test(t) && !t.includes('$')) break
       if (/^(-{3,}|\*{3,}|_{3,})$/.test(t)) break
       para.push(t)
       i += 1

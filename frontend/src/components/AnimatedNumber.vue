@@ -20,7 +20,8 @@ const props = withDefaults(
   }
 )
 
-const source = ref(0)
+const initial = Number.isFinite(props.value) ? props.value : 0
+const source = ref(initial)
 
 const output = useTransition(source, {
   duration: props.duration,
@@ -30,9 +31,11 @@ const output = useTransition(source, {
 watch(
   () => props.value,
   (val) => {
-    source.value = Number.isFinite(val) ? val : 0
-  },
-  { immediate: true }
+    const next = Number.isFinite(val) ? val : 0
+    if (next !== source.value) {
+      source.value = next
+    }
+  }
 )
 
 const formatted = computed(() => {

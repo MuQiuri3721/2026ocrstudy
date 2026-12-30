@@ -294,6 +294,16 @@ export const api = {
     return unwrap(await http.post<ApiResponse<{ id: number; title: string }>>('/notes', payload))
   },
 
+  /** 删除单条已保存的手写/复盘笔记。 */
+  async deleteNote(id: number): Promise<void> {
+    if (isDemo()) {
+      const notes = readDemoUserNotes().filter((note) => note.id !== id)
+      writeDemoUserNotes(notes)
+      return
+    }
+    unwrap(await http.delete<ApiResponse<unknown>>(`/notes/${id}`))
+  },
+
   async createTask(payload: {
     fileId: number
     fileName?: string
@@ -1277,11 +1287,14 @@ export const api = {
     )
   },
 
-  async getStudyHeatmap(days = 90): Promise<StudyHeatmapResponse> {
+  async getStudyHeatmap(days = 90, subject?: string): Promise<StudyHeatmapResponse> {
+    const cleanSubject = subject && subject !== 'all' ? subject : undefined
     if (isDemo()) {
       return buildDemoStudyHeatmap(days)
     }
-    return unwrap(await http.get<ApiResponse<StudyHeatmapResponse>>('/analytics/study-heatmap', { params: { days } }))
+    const params: Record<string, unknown> = { days }
+    if (cleanSubject) params.subject = cleanSubject
+    return unwrap(await http.get<ApiResponse<StudyHeatmapResponse>>('/analytics/study-heatmap', { params }))
   },
 
   /** 学科 AI 对话：苏格拉底引导 / 直接讲解 */

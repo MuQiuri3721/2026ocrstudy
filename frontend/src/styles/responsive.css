@@ -140,10 +140,14 @@ body {
   }
 }
 
-/* 手机窄屏视口同样隐藏桌面快捷键提示（兼容桌面窄窗与模拟调试） */
+/* 手机窄屏视口同样隐藏桌面快捷键提示（兼容桌面窄窗与模拟调试），并给底部凸起拍卷 FAB 留足底部缓冲 */
 @media (max-width: 640px) {
   .kbd-hint {
     display: none !important;
+  }
+
+  .page-container {
+    padding-bottom: calc(36px + var(--safe-bottom));
   }
 }
 

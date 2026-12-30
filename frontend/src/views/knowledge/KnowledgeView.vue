@@ -20,8 +20,10 @@ import {
   Search,
   Share2,
   Sparkles,
+  Trash2,
   Upload
 } from 'lucide-vue-next'
+import { ElMessageBox } from 'element-plus'
 import type { EChartsType } from '@/utils/echarts'
 import { initChart } from '@/utils/chart'
 import { api } from '@/api/client'
@@ -810,6 +812,35 @@ async function refreshNotes() {
     userNotes.value = await api.listUserNotes()
   } catch {
     /* 拉取失败保留旧列表，不打断阅读 */
+  }
+}
+
+const deletingNoteId = ref<number | null>(null)
+
+async function handleDeleteNote(note: UserStudyNoteItem) {
+  if (deletingNoteId.value === note.id) return
+  try {
+    await ElMessageBox.confirm(`确认删除笔记「${note.title}」吗？删除后不可恢复。`, '删除笔记', {
+      type: 'warning',
+      confirmButtonText: '确认删除',
+      cancelButtonText: '取消'
+    })
+  } catch {
+    return
+  }
+  deletingNoteId.value = note.id
+  try {
+    await api.deleteNote(note.id)
+    userNotes.value = userNotes.value.filter((item) => item.id !== note.id)
+    if (notePreview.value?.id === note.id) {
+      notePreview.value = null
+    }
+    toast.success(`已删除笔记「${note.title}」`)
+    void loadAll()
+  } catch (err) {
+    toast.error(err instanceof Error ? err.message : '删除笔记失败')
+  } finally {
+    deletingNoteId.value = null
   }
 }
 
@@ -1606,6 +1637,16 @@ onBeforeUnmount(() => {
           <h2 class="mn-title">我的笔记</h2>
         </div>
         <div class="mn-head__actions">
+          <el-button
+            v-if="notePreview"
+            size="small"
+            type="danger"
+            plain
+            :loading="deletingNoteId === notePreview.id"
+            @click="handleDeleteNote(notePreview)"
+          >
+            <Trash2 :size="12" style="margin-right: 4px" />删除
+          </el-button>
           <el-button v-if="notePreview" size="small" @click="notePreview = null">返回列表</el-button>
           <el-button size="small" type="primary" @click="noteOpen = true">
             <NotebookPen :size="12" style="margin-right: 4px" />导入
@@ -1628,21 +1669,31 @@ onBeforeUnmount(() => {
       </div>
 
       <div v-else class="mn-list">
-        <button
-          v-for="n in userNotes"
-          :key="n.id"
-          type="button"
-          class="mn-item"
-          @click="notePreview = n"
-        >
-          <FileText :size="14" class="mn-item__icon" />
-          <div class="mn-item__text">
-            <div class="mn-item__title">{{ n.title }}</div>
-            <div class="mn-item__meta num-tabular">{{ n.source }} · {{ noteTime(n.updatedAt) }}</div>
-            <div class="mn-item__snippet">{{ noteSnippet(n.content) }}</div>
-          </div>
-          <ChevronRight :size="14" class="mn-item__arrow" />
-        </button>
+        <div v-for="n in userNotes" :key="n.id" class="mn-item-row">
+          <button
+            type="button"
+            class="mn-item"
+            @click="notePreview = n"
+          >
+            <FileText :size="14" class="mn-item__icon" />
+            <div class="mn-item__text">
+              <div class="mn-item__title">{{ n.title }}</div>
+              <div class="mn-item__meta num-tabular">{{ n.source }} · {{ noteTime(n.updatedAt) }}</div>
+              <div class="mn-item__snippet">{{ noteSnippet(n.content) }}</div>
+            </div>
+            <ChevronRight :size="14" class="mn-item__arrow" />
+          </button>
+          <button
+            type="button"
+            class="mn-item__del"
+            title="删除笔记"
+            aria-label="删除笔记"
+            :disabled="deletingNoteId === n.id"
+            @click.stop="handleDeleteNote(n)"
+          >
+            <Trash2 :size="13" />
+          </button>
+        </div>
       </div>
     </el-drawer>
   </div>
@@ -2803,6 +2854,37 @@ onBeforeUnmount(() => {
 }
 
 /* 我的笔记抽屉 */
+.mn-item-row {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.mn-item-row .mn-item {
+  flex: 1;
+  min-width: 0;
+}
+
+.mn-item__del {
+  flex-shrink: 0;
+  width: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--border-hairline);
+  background: transparent;
+  color: var(--ink-subtle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.mn-item__del:hover {
+  color: var(--vermilion, #f43f5e);
+  border-color: rgba(244, 63, 94, 0.45);
+  background: rgba(244, 63, 94, 0.1);
+}
+
 .mn-head {
   display: flex;
   align-items: flex-start;

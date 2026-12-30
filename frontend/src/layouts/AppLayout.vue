@@ -420,7 +420,7 @@ watch(() => auth.demoMode, syncSubjects)
           <span class="brand-seal">知</span>
           <span v-if="!collapsed" class="brand-copy">
             <strong>知阅启思</strong>
-            <span>{{ subjectStore.activeLabel }}</span>
+            <span :title="subjectStore.activeLabel">{{ subjectStore.activeLabel }}</span>
           </span>
         </button>
 
@@ -1380,7 +1380,7 @@ watch(() => auth.demoMode, syncSubjects)
     overflow-x: hidden;
     scrollbar-gutter: auto;
     scrollbar-width: none;
-    padding-bottom: calc(82px + var(--safe-bottom));
+    padding-bottom: calc(106px + var(--safe-bottom));
   }
   .main-canvas::-webkit-scrollbar {
     display: none;

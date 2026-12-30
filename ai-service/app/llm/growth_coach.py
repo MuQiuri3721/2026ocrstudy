@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 from typing import Any
 
 import httpx
@@ -53,20 +54,55 @@ def generate_growth_report(
             response.raise_for_status()
             content = response.json()["choices"][0]["message"]["content"]
         parsed = _parse_llm_json(content)
-        return _sanitize_report(parsed, fallback, llm.model)
+        return _sanitize_report(parsed, fallback, llm.model, len(normalized_exams))
     except Exception as exc:
         logger.warning("跨卷冲刺教练 LLM 调用降级至确定性策略: %s", exc)
         return fallback
 
 
-def _sanitize_report(parsed: dict, fallback: dict[str, Any], model: str) -> dict[str, Any]:
+_INTERNAL_CODE_RE = re.compile(
+    r"\s*[（(]?\s*(?:cnm_[a-zA-Z0-9_-]+|"
+    r"(?:HS|MS|PS|CS|KP|PHY|CHEM|BIO|ENG|CHI|HIST|GEO|POL|MATH|COLLEGE|LINEAR|"
+    r"DISCRETE|PROBABILITY|DATABASE|SOFTWARE|DIGITAL|ANALOG|PROGRAMMING)"
+    r"[A-Z0-9_]*-[A-Z0-9_-]{2,})\s*[）)]?"
+)
+
+
+def _clean_text(text: str) -> str:
+    cleaned = _INTERNAL_CODE_RE.sub("", text or "")
+    cleaned = re.sub(r"[（(]\s*[,，、;；\s]*[）)]", "", cleaned)
+    cleaned = re.sub(r"[,，、]{2,}", "、", cleaned)
+    cleaned = re.sub(r"\s{2,}", " ", cleaned).strip()
+    return cleaned
+
+
+def _align_exam_count(headline: str, exam_count: int) -> str:
+    if not headline or exam_count <= 0:
+        return headline
+    return re.sub(
+        r"(?<![0-9.])\d+(?=\s*[份套张次]?(?:跨学科|归档|模拟|阶段)?(?:试卷|考卷|卷))",
+        str(exam_count),
+        headline,
+        count=1,
+    )
+
+
+def _sanitize_report(
+    parsed: dict,
+    fallback: dict[str, Any],
+    model: str,
+    exam_count: int = 0,
+) -> dict[str, Any]:
     if not isinstance(parsed, dict):
         return fallback
-    headline = str(parsed.get("headline") or "").strip()
-    highlights = _string_list(parsed.get("conqueredHighlights"))
-    risks = _string_list(parsed.get("persistentRisks"))
-    checklist = _string_list(parsed.get("examDayChecklist"))
-    predicted = str(parsed.get("predictedGainRange") or "").strip()
+    headline = _align_exam_count(_clean_text(str(parsed.get("headline") or "").strip()), exam_count)
+    highlights = [_clean_text(s) for s in _string_list(parsed.get("conqueredHighlights"))]
+    highlights = [s for s in highlights if s]
+    risks = [_clean_text(s) for s in _string_list(parsed.get("persistentRisks"))]
+    risks = [s for s in risks if s]
+    checklist = [_clean_text(s) for s in _string_list(parsed.get("examDayChecklist"))]
+    checklist = [s for s in checklist if s]
+    predicted = _clean_text(str(parsed.get("predictedGainRange") or "").strip())
     if not headline or not highlights or not risks or not checklist or not predicted:
         return fallback
     return {
@@ -162,22 +198,52 @@ def _deterministic_report(exams: list[dict], conquered: list[dict],
 
 def _build_prompt(subject: str | None, exams: list[dict], conquered: list[dict],
                   recurring: list[dict], summary: dict) -> str:
+    clean_exams = [
+        {
+            "title": e.get("title"),
+            "subjectName": e.get("subjectName"),
+            "questionCount": e.get("questionCount"),
+            "wrongCount": e.get("wrongCount"),
+            "accuracyRate": e.get("accuracyRate"),
+            "avgMastery": e.get("avgMastery"),
+        }
+        for e in exams
+    ]
+    clean_conquered = [
+        {
+            "kpName": _name(c),
+            "firstMastery": c.get("firstMastery"),
+            "latestMastery": c.get("latestMastery"),
+            "gain": c.get("gain"),
+        }
+        for c in conquered
+    ]
+    clean_recurring = [
+        {
+            "kpName": _name(r),
+            "appearances": r.get("appearances"),
+            "latestMastery": r.get("latestMastery"),
+        }
+        for r in recurring
+    ]
     evidence = {
         "subject": subject or "all",
-        "exams": exams,
-        "conqueredKps": conquered,
-        "recurringWeakKps": recurring,
+        "examCount": len(exams),
+        "exams": clean_exams,
+        "conqueredKps": clean_conquered,
+        "recurringWeakKps": clean_recurring,
         "summary": summary,
     }
     return (
         "你是「知阅启思」的考前冲刺教练。请基于以下真实跨卷学习数据，输出严格 JSON（不要 Markdown）：\n"
         f"{json.dumps(evidence, ensure_ascii=False)}\n\n"
         "要求：\n"
-        "1. headline 一句话总结跨卷成长，必须引用试卷数、正确率变化或已攻克数量；\n"
-        "2. conqueredHighlights 2-3 条，必须引用 conqueredKps 中的考点名与掌握度变化；\n"
-        "3. persistentRisks 2-3 条，必须引用 recurringWeakKps 中的考点名、错误次数或最新掌握度；\n"
+        f"1. headline 一句话总结跨卷成长，试卷份数必须严格写成 {len(exams)} 份（与 examCount 完全一致），并引用正确率变化或已攻克数量；\n"
+        "2. conqueredHighlights 2-3 条，必须引用 conqueredKps 中的中文考点名与掌握度变化；\n"
+        "3. persistentRisks 2-3 条，必须引用 recurringWeakKps 中的中文考点名、错误次数或最新掌握度；\n"
         "4. examDayChecklist 3-4 条可执行的考前动作；\n"
         "5. predictedGainRange 给出考前可提分区间；\n"
+        "6. 严禁在任何字段中输出内部编码或卡片 ID（如 HS-M-DER-003、cnm_h198、KP-xxx 等），一律使用中文知识点名称；\n"
         '输出格式：{"headline":"","conqueredHighlights":[""],"persistentRisks":[""],'
         '"examDayChecklist":[""],"predictedGainRange":""}'
     )

@@ -30,7 +30,8 @@ public class GrowthAnalyticsController {
 
     @GetMapping("/study-heatmap")
     public ApiResponse<Map<String, Object>> studyHeatmap(
-            @RequestParam(value = "days", defaultValue = "90") int days) {
-        return ApiResponse.ok(analyticsService.studyHeatmap(days));
+            @RequestParam(value = "days", defaultValue = "90") int days,
+            @RequestParam(value = "subject", required = false) String subject) {
+        return ApiResponse.ok(analyticsService.studyHeatmap(days, subject));
     }
 }

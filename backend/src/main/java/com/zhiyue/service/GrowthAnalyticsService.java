@@ -391,7 +391,12 @@ public class GrowthAnalyticsService {
     }
 
     public Map<String, Object> studyHeatmap(int days) {
+        return studyHeatmap(days, null);
+    }
+
+    public Map<String, Object> studyHeatmap(int days, String subject) {
         int window = Math.min(365, Math.max(7, days));
+        String normalized = normalizeSubject(subject);
         LocalDate end = LocalDate.now();
         LocalDate start = end.minusDays(window - 1L);
         LocalDateTime startAt = start.atStartOfDay();
@@ -402,31 +407,68 @@ public class GrowthAnalyticsService {
             counts.put(start.plusDays(index), new int[5]);
         }
 
+        // 若指定了单学科，预加载该学科的题目 ID 集合与知识点映射，确保五类事件均按学科隔离
+        Set<Long> subjectQuestionIds = null;
+        Map<String, KnowledgePoint> kpMap = null;
+        if (normalized != null) {
+            kpMap = kpByCode();
+            List<ParseTask> subjectTasks = taskMapper.selectList(new LambdaQueryWrapper<ParseTask>()
+                    .select(ParseTask::getId)
+                    .eq(ParseTask::getSubject, normalized));
+            subjectQuestionIds = new java.util.HashSet<>();
+            if (!subjectTasks.isEmpty()) {
+                List<Long> subjectTaskIds = subjectTasks.stream().map(ParseTask::getId).toList();
+                for (Question q : questionMapper.selectList(new LambdaQueryWrapper<Question>()
+                        .select(Question::getId)
+                        .in(Question::getTaskId, subjectTaskIds))) {
+                    if (q.getId() != null) {
+                        subjectQuestionIds.add(q.getId());
+                    }
+                }
+            }
+        }
+
         for (ParseTask task : taskMapper.selectList(new LambdaQueryWrapper<ParseTask>()
+                .eq(normalized != null, ParseTask::getSubject, normalized)
                 .ge(ParseTask::getCreatedAt, startAt)
                 .lt(ParseTask::getCreatedAt, endAt))) {
             addEvent(counts, task.getCreatedAt(), 0);
         }
-        for (ReviewItem review : reviewMapper.selectList(new LambdaQueryWrapper<ReviewItem>()
-                .ge(ReviewItem::getLastReview, startAt)
-                .lt(ReviewItem::getLastReview, endAt))) {
-            addEvent(counts, review.getLastReview(), 1);
+        if (subjectQuestionIds == null || !subjectQuestionIds.isEmpty()) {
+            for (ReviewItem review : reviewMapper.selectList(new LambdaQueryWrapper<ReviewItem>()
+                    .ge(ReviewItem::getLastReview, startAt)
+                    .lt(ReviewItem::getLastReview, endAt))) {
+                if (subjectQuestionIds == null || subjectQuestionIds.contains(review.getQuestionId())) {
+                    addEvent(counts, review.getLastReview(), 1);
+                }
+            }
         }
         for (MasterySnapshot snapshot : snapshotMapper.selectList(new LambdaQueryWrapper<MasterySnapshot>()
                 .ge(MasterySnapshot::getCreatedAt, startAt)
                 .lt(MasterySnapshot::getCreatedAt, endAt))) {
+            if (normalized != null) {
+                KnowledgePoint kp = kpMap.get(snapshot.getKpCode());
+                if (kp == null || !normalized.equals(kp.getSubject())) {
+                    continue;
+                }
+            }
             addEvent(counts, snapshot.getCreatedAt(), 2);
         }
         for (StudyPlanCheckin checkin : checkinMapper.selectList(new LambdaQueryWrapper<StudyPlanCheckin>()
                 .eq(StudyPlanCheckin::getChecked, 1)
+                .eq(normalized != null, StudyPlanCheckin::getSubject, normalized)
                 .ge(StudyPlanCheckin::getUpdatedAt, startAt)
                 .lt(StudyPlanCheckin::getUpdatedAt, endAt))) {
             addEvent(counts, checkin.getUpdatedAt(), 3);
         }
-        for (SocraticMessage message : socraticMapper.selectList(new LambdaQueryWrapper<SocraticMessage>()
-                .ge(SocraticMessage::getCreatedAt, startAt)
-                .lt(SocraticMessage::getCreatedAt, endAt))) {
-            addEvent(counts, message.getCreatedAt(), 4);
+        if (subjectQuestionIds == null || !subjectQuestionIds.isEmpty()) {
+            for (SocraticMessage message : socraticMapper.selectList(new LambdaQueryWrapper<SocraticMessage>()
+                    .ge(SocraticMessage::getCreatedAt, startAt)
+                    .lt(SocraticMessage::getCreatedAt, endAt))) {
+                if (subjectQuestionIds == null || subjectQuestionIds.contains(message.getQuestionId())) {
+                    addEvent(counts, message.getCreatedAt(), 4);
+                }
+            }
         }
 
         List<Map<String, Object>> cells = new ArrayList<>();
@@ -512,6 +554,7 @@ public class GrowthAnalyticsService {
         }
         Map<String, Object> payload = new LinkedHashMap<>();
         payload.put("subject", result.get("subject"));
+        payload.put("examCount", exams.size());
         payload.put("exams", result.get("exams"));
         payload.put("conqueredKps", result.get("conqueredKps"));
         payload.put("recurringWeakKps", result.get("recurringWeakKps"));
@@ -522,18 +565,45 @@ public class GrowthAnalyticsService {
         } catch (Exception ignored) {
             // AI 不可用时使用 Java 确定性策略
         }
-        return normalizeCoach(ai, fallback);
+        return normalizeCoach(ai, fallback, exams.size());
     }
 
-    private Map<String, Object> normalizeCoach(Map<String, Object> ai, Map<String, Object> fallback) {
+    private static final java.util.regex.Pattern INTERNAL_CODE_RE = java.util.regex.Pattern.compile(
+            "\\s*[（(]?\\s*(?:cnm_[a-zA-Z0-9_-]+|(?:HS|MS|PS|CS|KP|PHY|CHEM|BIO|ENG|CHI|HIST|GEO|POL|MATH|COLLEGE|LINEAR|DISCRETE|PROBABILITY|DATABASE|SOFTWARE|DIGITAL|ANALOG|PROGRAMMING)[A-Z0-9_]*-[A-Z0-9_-]{2,})\\s*[）)]?");
+
+    private static String sanitizeCoachText(String raw) {
+        if (raw == null || raw.isBlank()) {
+            return "";
+        }
+        String cleaned = INTERNAL_CODE_RE.matcher(raw).replaceAll("");
+        cleaned = cleaned
+                .replaceAll("[（(]\\s*[,，、;；\\s]*[）)]", "")
+                .replaceAll("[,，、]{2,}", "、")
+                .replaceAll("\\s{2,}", " ")
+                .trim();
+        return cleaned;
+    }
+
+    private static String alignHeadlineExamCount(String headline, int examCount) {
+        if (headline == null || headline.isBlank() || examCount <= 0) {
+            return headline == null ? "" : headline;
+        }
+        return headline.replaceFirst("(?<![0-9.])\\d+(?=\\s*[份套张次]?(?:跨学科|归档|模拟|阶段)?(?:试卷|考卷|卷))",
+                String.valueOf(examCount));
+    }
+
+    private Map<String, Object> normalizeCoach(Map<String, Object> ai, Map<String, Object> fallback, int examCount) {
         if (ai == null) {
             return fallback;
         }
-        String headline = asString(ai.get("headline"));
-        List<String> highlights = asStringList(ai.get("conqueredHighlights"));
-        List<String> risks = asStringList(ai.get("persistentRisks"));
-        List<String> checklist = asStringList(ai.get("examDayChecklist"));
-        String predicted = asString(ai.get("predictedGainRange"));
+        String headline = alignHeadlineExamCount(sanitizeCoachText(asString(ai.get("headline"))), examCount);
+        List<String> highlights = asStringList(ai.get("conqueredHighlights")).stream()
+                .map(GrowthAnalyticsService::sanitizeCoachText).filter(s -> !s.isBlank()).toList();
+        List<String> risks = asStringList(ai.get("persistentRisks")).stream()
+                .map(GrowthAnalyticsService::sanitizeCoachText).filter(s -> !s.isBlank()).toList();
+        List<String> checklist = asStringList(ai.get("examDayChecklist")).stream()
+                .map(GrowthAnalyticsService::sanitizeCoachText).filter(s -> !s.isBlank()).toList();
+        String predicted = sanitizeCoachText(asString(ai.get("predictedGainRange")));
         if (headline.isBlank() || highlights.isEmpty() || risks.isEmpty()
                 || checklist.isEmpty() || predicted.isBlank()) {
             return fallback;

@@ -59,22 +59,21 @@ function dismiss() {
 <style scoped>
 .update-notice {
   position: fixed;
-  left: 50%;
-  bottom: 18px;
-  transform: translateX(-50%);
+  top: calc(14px + var(--safe-top, 0px));
+  right: 16px;
   z-index: 1200;
   display: flex;
   align-items: center;
   gap: 10px;
   width: max-content;
-  max-width: min(760px, calc(100vw - 24px));
-  padding: 9px 12px;
+  max-width: min(460px, calc(100vw - 24px));
+  padding: 8px 12px;
   border: 1px solid rgba(47, 148, 234, 0.45);
   border-radius: 10px;
   background: rgba(9, 16, 28, 0.95);
   color: var(--ink-secondary);
   font-size: 12px;
-  line-height: 1.55;
+  line-height: 1.5;
   box-shadow: 0 10px 30px rgba(3, 8, 16, 0.55);
 }
 

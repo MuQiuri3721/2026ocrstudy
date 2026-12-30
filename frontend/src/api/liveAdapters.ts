@@ -422,7 +422,9 @@ export function adaptLiveMasteryOverview(raw: AnyRec): MasteryOverview {
     totalQuestions:
       raw.totalQuestions != null
         ? Number(raw.totalQuestions)
-        : Math.max(weakTop.length, errs.reduce((s, e) => s + Number(e.cnt ?? e.count ?? 0), 0)),
+        : (raw.analyzedTasks != null && Number(raw.analyzedTasks) === 0
+            ? 0
+            : Math.max(weakTop.length, errs.reduce((s, e) => s + Number(e.cnt ?? e.count ?? 0), 0))),
     // 后端未返回时按 0 处理：空账号必须显示空，不能兜底成 85% 冒充已有学情
     reviewedRate: raw.reviewedRate != null ? Number(raw.reviewedRate) : 0,
     // 后端未返回时按 0 处理，不再拿薄弱点数量冒充待复习数（会与复习页条数矛盾）

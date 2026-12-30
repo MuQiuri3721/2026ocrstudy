@@ -106,6 +106,7 @@ const activeSupportSim = ref<number | null>(null)
 const reviewOpen = ref(false)
 const enqueuedIds = ref<Record<number, boolean>>({})
 const activeBlobUrls: string[] = []
+const pageImagesLoading = ref(false)
 /* 同一任务的页图 Blob 只拉一次：重跑归因 / 任务详情刷新时复用缓存，
    页图请求并发执行，避免逐页串行等待造成首屏卷面空白。 */
 const pageImagePromises = new Map<string, Promise<string | null>>()
@@ -153,7 +154,15 @@ async function hydrateServerPageImages(t: ParseTaskItem) {
     if (p.serverRawPath && !p.rawImageUrl) jobs.push(loadPageImage(t.id, p, 'raw'))
     if (p.serverProcessedPath && !p.processedImageUrl) jobs.push(loadPageImage(t.id, p, 'processed'))
   }
-  await Promise.all(jobs)
+  if (!jobs.length) return
+  pageImagesLoading.value = true
+  try {
+    await Promise.all(jobs)
+  } finally {
+    if (hydrateOwnerTaskId === t.id) {
+      pageImagesLoading.value = false
+    }
+  }
 }
 
 async function handleEnqueueReview() {
@@ -854,6 +863,7 @@ useSwipe(mobileSwipeEl, {
           :page="activePage"
           :questions="questions"
           :selected-question-id="selectedQuestionId"
+          :loading="pageImagesLoading"
           @select-question="(id) => (selectedQuestionId = id)"
         />
       </Pane>

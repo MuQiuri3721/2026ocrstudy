@@ -7,6 +7,7 @@ const props = defineProps<{
   page: DocPageItem
   questions: QuestionItem[]
   selectedQuestionId: number | null
+  loading?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -53,6 +54,9 @@ const activeSrc = computed(() =>
 )
 const imageBroken = ref(false)
 const showImage = computed(() => Boolean(activeSrc.value) && !imageBroken.value)
+const isAwaitingImage = computed(() =>
+  Boolean(props.loading) && !activeSrc.value && Boolean(props.page.serverRawPath || props.page.serverProcessedPath)
+)
 watch(activeSrc, () => {
   imageBroken.value = false
 })
@@ -344,6 +348,10 @@ onBeforeUnmount(() => {
           @error="imageBroken = true"
           @load="imageBroken = false"
         />
+        <div v-else-if="isAwaitingImage" class="paper-missing paper-loading">
+          <strong>正在加载原卷扫描图…</strong>
+          <span>正在拉取带鉴权的试卷图像与矫正脱敏层，请稍候</span>
+        </div>
         <div v-else class="paper-missing">
           <strong>该页扫描图暂不可用</strong>
           <span>图像尚未生成或加载失败，题框已隐藏，避免框到别的位置</span>

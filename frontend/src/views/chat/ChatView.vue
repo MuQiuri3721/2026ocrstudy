@@ -549,20 +549,31 @@ function formatModelBadge(model?: string): string {
           </button>
         </div>
         <div class="rail-list">
-          <button
+          <div
             v-for="t in threads"
             :key="t.id"
-            type="button"
-            class="thread-item"
+            class="thread-row"
             :class="{ active: t.id === activeId }"
-            @click="selectThread(t.id)"
           >
-            <span class="thread-title">{{ t.title }}</span>
-            <span class="thread-mode">{{ t.mode === 'socratic' ? '苏格拉底' : '深度拆解' }}</span>
-            <span class="thread-del" title="删除对话" @click.stop="removeThread(t.id)">
+            <button
+              type="button"
+              class="thread-item"
+              :class="{ active: t.id === activeId }"
+              @click="selectThread(t.id)"
+            >
+              <span class="thread-title">{{ t.title }}</span>
+              <span class="thread-mode">{{ t.mode === 'socratic' ? '苏格拉底' : '深度拆解' }}</span>
+            </button>
+            <button
+              type="button"
+              class="thread-del"
+              title="删除对话"
+              aria-label="删除对话"
+              @click.stop="removeThread(t.id)"
+            >
               <Trash2 :size="12" />
-            </span>
-          </button>
+            </button>
+          </div>
           <div v-if="!threads.length" class="rail-empty">还没有对话，直接在右侧问一句就行。</div>
         </div>
         <div class="rail-foot">
@@ -790,32 +801,43 @@ function formatModelBadge(model?: string): string {
   gap: 2px;
 }
 
-.thread-item {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
+.thread-row {
+  display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 2px;
   width: 100%;
-  padding: 8px 10px;
   border: 1px solid transparent;
   border-radius: 7px;
-  background: transparent;
   color: var(--ink-secondary);
-  font-family: var(--font-sans);
-  text-align: left;
-  cursor: pointer;
   transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
 }
 
-.thread-item:hover {
+.thread-row:hover {
   background: rgba(56, 189, 248, 0.1);
   color: var(--ink-primary);
 }
 
-.thread-item.active {
+.thread-row.active {
   background: rgba(47, 148, 234, 0.24);
   border-color: rgba(56, 189, 248, 0.44);
   color: #ffffff;
+}
+
+.thread-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  padding: 8px 6px 8px 10px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
 }
 
 .thread-title {
@@ -835,15 +857,22 @@ function formatModelBadge(model?: string): string {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 18px;
-  height: 18px;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin-right: 4px;
+  border: none;
   border-radius: 5px;
+  background: transparent;
   opacity: 0;
   color: inherit;
+  cursor: pointer;
 }
 
-.thread-item:hover .thread-del {
-  opacity: 0.6;
+.thread-row:hover .thread-del,
+.thread-row:focus-within .thread-del,
+.thread-del:focus-visible {
+  opacity: 0.72;
 }
 
 .thread-del:hover {

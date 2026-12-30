@@ -367,6 +367,18 @@ public class TaskService {
         ParseTask task = requireTask(id);
         long userId = task.getUserId() == null ? 0L : task.getUserId();
         long taskId = task.getId();
+        // 删除前先记录本卷触及的全部知识点，删除后按剩余有效试卷回算或清理孤儿 mastery，避免看板残留幽灵掌握度
+        Set<String> affectedKps = new java.util.LinkedHashSet<>();
+        affectedKps.addAll(jdbcTemplate.queryForList("""
+                SELECT DISTINCT qk.kp_code
+                FROM question_kp qk
+                JOIN question q ON q.id = qk.question_id AND q.user_id = qk.user_id
+                WHERE qk.user_id = ? AND q.task_id = ?
+                """, String.class, userId, taskId));
+        affectedKps.addAll(jdbcTemplate.queryForList(
+                "SELECT DISTINCT kp_code FROM mastery_snapshot WHERE user_id = ? AND task_id = ?",
+                String.class, userId, taskId));
+
         // 级联清理：题目及其子表、页面、分析结果、掌握度快照都指向任务，不删会变成孤儿数据并被统计进去
         jdbcTemplate.update("DELETE FROM socratic_message WHERE user_id=? AND question_id IN "
                 + "(SELECT id FROM question WHERE user_id=? AND task_id=?)", userId, userId, taskId);
@@ -381,6 +393,53 @@ public class TaskService {
         jdbcTemplate.update("DELETE FROM analysis_result WHERE user_id=? AND task_id=?", userId, taskId);
         jdbcTemplate.update("DELETE FROM mastery_snapshot WHERE user_id=? AND task_id=?", userId, taskId);
         taskMapper.deleteById(taskId);
+
+        reconcileMasteryAfterTaskDelete(userId, affectedKps);
+    }
+
+    private void reconcileMasteryAfterTaskDelete(long userId, Set<String> affectedKps) {
+        if (affectedKps == null || affectedKps.isEmpty()) {
+            return;
+        }
+        LocalDateTime now = LocalDateTime.now();
+        for (String kpCode : affectedKps) {
+            if (kpCode == null || kpCode.isBlank()) {
+                continue;
+            }
+            List<Map<String, Object>> remainingSnapshots = jdbcTemplate.queryForList("""
+                    SELECT s.mastery_after
+                    FROM mastery_snapshot s
+                    LEFT JOIN parse_task t ON t.id = s.task_id AND t.user_id = s.user_id
+                    WHERE s.user_id = ? AND s.kp_code = ?
+                      AND (s.task_id IS NULL OR t.deleted = 0)
+                    ORDER BY s.created_at DESC, s.id DESC
+                    """, userId, kpCode);
+            if (!remainingSnapshots.isEmpty()) {
+                Object latestObj = remainingSnapshots.get(0).get("mastery_after");
+                double latestScore = latestObj instanceof Number n ? n.doubleValue() : 0.5;
+                double evidence = Math.round(remainingSnapshots.size() * 0.6 * 100.0) / 100.0;
+                String status = evidence >= 2.0 ? "sufficient" : "insufficient";
+                jdbcTemplate.update("""
+                        UPDATE mastery
+                        SET score = ?, evidence = ?, evidence_status = ?, updated_at = ?
+                        WHERE user_id = ? AND kp_code = ?
+                        """,
+                        java.math.BigDecimal.valueOf(latestScore).setScale(3, java.math.RoundingMode.HALF_UP),
+                        java.math.BigDecimal.valueOf(evidence).setScale(2, java.math.RoundingMode.HALF_UP),
+                        status, now, userId, kpCode);
+                continue;
+            }
+            Integer remainingQuestions = jdbcTemplate.queryForObject("""
+                    SELECT COUNT(*)
+                    FROM question_kp qk
+                    JOIN question q ON q.id = qk.question_id AND q.user_id = qk.user_id
+                    JOIN parse_task t ON t.id = q.task_id AND t.user_id = q.user_id AND t.deleted = 0
+                    WHERE qk.user_id = ? AND qk.kp_code = ?
+                    """, Integer.class, userId, kpCode);
+            if (remainingQuestions == null || remainingQuestions == 0) {
+                jdbcTemplate.update("DELETE FROM mastery WHERE user_id = ? AND kp_code = ?", userId, kpCode);
+            }
+        }
     }
 
     private void dispatch(ParseTask task, FileRecord file, String mode) {

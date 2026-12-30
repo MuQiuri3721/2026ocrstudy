@@ -191,7 +191,7 @@ async function loadData() {
   try {
     const [cmp, hm] = await Promise.all([
       api.getExamComparison(reqSubject).catch(() => null),
-      api.getStudyHeatmap(90).catch(() => null)
+      api.getStudyHeatmap(90, reqSubject).catch(() => null)
     ])
     if (disposed || props.subject !== reqSubject) return
     comparison.value = cmp
@@ -415,9 +415,14 @@ onBeforeUnmount(() => {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 10px;
+  gap: 10px 14px;
   flex-wrap: wrap;
   margin-bottom: 12px;
+}
+
+.card-head > div:first-child {
+  flex: 1 1 220px;
+  min-width: 0;
 }
 
 .card-title {
@@ -436,7 +441,9 @@ onBeforeUnmount(() => {
 .card-sub {
   margin: 3px 0 0;
   font-size: 11.5px;
+  line-height: 1.45;
   color: var(--ink-muted);
+  word-break: break-word;
 }
 
 .hm-kpi-strip {
@@ -580,6 +587,8 @@ onBeforeUnmount(() => {
   display: flex;
   gap: 6px;
   flex-wrap: wrap;
+  flex-shrink: 0;
+  max-width: 100%;
 }
 
 .delta-pill {
@@ -587,6 +596,7 @@ onBeforeUnmount(() => {
   border-radius: 99px;
   font-size: 11.5px;
   font-weight: 600;
+  white-space: nowrap;
   border: 1px solid rgba(217, 107, 118, 0.35);
   background: rgba(217, 107, 118, 0.12);
   color: #f09aa3;

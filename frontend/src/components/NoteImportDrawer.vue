@@ -49,10 +49,21 @@ function pick() {
   inputRef.value?.click()
 }
 
+const WATERMARK_LINE_RE =
+  /(?:https?:\/\/|t\.me\/|telegram\s*[:：]|www\.|@[a-z0-9_]{3,}|扫描全能王|camscanner|微信|公众号|qq群)/i
+
 function makeTitle(markdown: string) {
-  const first = markdown.split('\n').find((line) => line.trim()) || ''
-  const plain = first.replace(/^#+\s*/, '').replace(/\$[^$]*\$/g, '').replace(/\s+/g, ' ').trim()
-  return plain.slice(0, 24) || '手写笔记'
+  for (const rawLine of markdown.split('\n')) {
+    const plain = rawLine
+      .replace(/^#+\s*/, '')
+      .replace(/\$[^$]*\$/g, '')
+      .replace(/[*_`~[\]]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+    if (!plain || plain.length < 2 || WATERMARK_LINE_RE.test(plain)) continue
+    return plain.slice(0, 28)
+  }
+  return '手写笔记'
 }
 
 function accept(list: FileList | null | undefined) {

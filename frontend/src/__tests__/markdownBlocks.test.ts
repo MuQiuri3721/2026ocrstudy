@@ -108,4 +108,24 @@ describe('markdownBlocks', () => {
     if (!mathBlock || mathBlock.type !== 'math') throw new Error('math block missing')
     expect(mathBlock.text).toContain('\\frac{2\\pi m}{qB}')
   })
+
+  it('识别 \\[...\\]、\\(...\\) 与裸 \\begin{array} 矩阵块公式', () => {
+    const raw = [
+      '反对称矩阵满足 \\(a_{ij} = -a_{ji}\\)。',
+      '\\[',
+      'A = \\left[ \\begin{array}{ccc} 0 & a & b \\\\ -a & 0 & c \\\\ -b & -c & 0 \\end{array} \\right]',
+      '\\]',
+      '\\begin{array}{l}',
+      'a_{ii} = 0',
+      '\\end{array}'
+    ].join('\n')
+    const { blocks } = parseMarkdown(raw)
+    const para = blocks.find((b) => b.type === 'para')
+    if (!para || para.type !== 'para') throw new Error('para block missing')
+    expect(para.inlines.some((s) => s.type === 'math' && s.value.includes('a_{ij}'))).toBe(true)
+    const mathBlocks = blocks.filter((b) => b.type === 'math')
+    expect(mathBlocks).toHaveLength(2)
+    expect(mathBlocks[0].type === 'math' && mathBlocks[0].text).toContain('\\begin{array}{ccc}')
+    expect(mathBlocks[1].type === 'math' && mathBlocks[1].text).toContain('a_{ii} = 0')
+  })
 })

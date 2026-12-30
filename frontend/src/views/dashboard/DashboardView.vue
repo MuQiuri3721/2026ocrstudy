@@ -400,25 +400,26 @@ function onOrbitSelect(item: OrbitItem) {
 const activityRings = computed<ActivityRingItem[]>(() => {
   if (!overview.value) return []
   const due = overview.value.dueReviewCount
-  const reviewClear = Math.max(18, Math.min(100, Math.round(100 - due * 9)))
+  const isEmptySubject = archivedTasks.value === 0 && archivedQuestions.value === 0 && due === 0
+  const reviewClear = isEmptySubject ? 0 : Math.max(18, Math.min(100, Math.round(100 - due * 9)))
   return [
     {
       label: '综合掌握度',
       value: overview.value.overallMastery * 100,
       color: '#4BA3E3',
-      sub: '跨章节加权掌握度'
+      sub: isEmptySubject ? '上传首份试卷后生成' : '跨章节加权掌握度'
     },
     {
       label: '校对闭环率',
       value: reviewedRatePct.value,
       color: '#3DA599',
-      sub: '低置信 OCR 人工校对'
+      sub: isEmptySubject ? '暂无待校对题目' : '低置信 OCR 人工校对'
     },
     {
       label: '今日复习达成',
       value: reviewClear,
       color: '#D4A24C',
-      sub: due > 0 ? `剩余 ${due} 题待清空` : '今日 FSRS 已清空'
+      sub: isEmptySubject ? '暂无待复习记录' : due > 0 ? `剩余 ${due} 题待清空` : '今日 FSRS 已清空'
     }
   ]
 })
@@ -867,7 +868,7 @@ function loadDashboard(): Promise<void> {
       const [ov, tr, hm] = await Promise.all([
         api.getMasteryOverview(sub),
         api.getMasteryTrend(sub),
-        api.getStudyHeatmap(7).catch(() => null)
+        api.getStudyHeatmap(7, sub).catch(() => null)
       ])
       if (!isCurrent()) return
       overview.value = ov
@@ -1100,6 +1101,12 @@ onBeforeUnmount(() => {
                   </span>
                   <ArrowRight :size="13" class="bm-root-arrow" />
                 </button>
+                <div v-else-if="archivedTasks === 0 && archivedQuestions === 0" class="bm-root-pill bm-root-pill--calm">
+                  <span class="bm-root-text">
+                    <b>暂无测试记录</b>
+                    <strong>上传首份试卷后开启智能诊断与归因</strong>
+                  </span>
+                </div>
                 <div v-else class="bm-root-pill bm-root-pill--calm">
                   <span class="bm-root-text">
                     <b>状态良好</b>
@@ -1373,9 +1380,11 @@ onBeforeUnmount(() => {
                       <strong>{{ totalErrorCount }}</strong>
                       <span>错题</span>
                     </div>
-                    <p v-if="totalErrorCount === 0" class="chart-empty chart-empty--donut">暂无错因样本</p>
                   </div>
                   <ul class="donut-legend num-tabular">
+                    <li v-if="totalErrorCount === 0" class="legend-item legend-item--empty">
+                      <span class="legend-name">当前暂无错因样本</span>
+                    </li>
                     <li
                       v-for="(err, idx) in overview.errorTypeDistribution"
                       :key="err.type"

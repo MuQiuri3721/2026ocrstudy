@@ -28,7 +28,8 @@ from app.core.config import settings
 
 NOTE_PROMPT = (
     "请完整识别这段手写笔记：保留标题、分点和小标题的层级；"
-    "数学公式与行列式用 LaTeX 表示（行内用 $...$，独立的用 $$...$$）。"
+    "数学公式、矩阵与行列式统一用标准 LaTeX 表示（行内用 $...$，独立块级公式与 \\begin{array}/\\begin{matrix} 一律用 $$...$$ 包裹）。"
+    "忽略页眉页脚中的网站网址、Telegram/微信公众号/扫描全能王等水印文字。"
     "只输出识别结果，不要解释或总结。"
 )
 
@@ -98,11 +99,18 @@ def _encode(image: np.ndarray) -> str:
     return "data:image/jpeg;base64," + base64.b64encode(buffer.tobytes()).decode("ascii")
 
 
+_WATERMARK_ONLY_RE = re.compile(
+    r"^\s*(?:#+\s*)?(?:telegram\s*[:：]\s*\S+|https?://\S+|t\.me/\S+|www\.\S+|(?:扫描全能王|camscanner)[^\n]*)\s*$",
+    re.IGNORECASE,
+)
+
+
 def _clean(text: str) -> str:
     text = (text or "").strip()
     text = re.sub(r"^```[a-zA-Z]*\s*\n?", "", text)
     text = re.sub(r"\n?```\s*$", "", text)
-    return text.strip()
+    lines = [line for line in text.splitlines() if not _WATERMARK_ONLY_RE.match(line)]
+    return "\n".join(lines).strip()
 
 
 def instability_reason(text: str) -> str:

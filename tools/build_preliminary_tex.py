@@ -269,13 +269,14 @@ def render_table(headers: list[str], rows: list[list[str]], caption: str | None,
     col_spec = choose_col_spec(headers, rows)
     lines = []
     if inline:
-        lines.append(r"\par\vspace{6pt}\noindent\begin{minipage}{\linewidth}")
+        lines.append(r"\par\vspace{4pt}\noindent\begin{minipage}{\linewidth}")
+        lines.append(r"\renewcommand{\arraystretch}{1.12}")
     else:
         lines.append(r"\begin{table}[!htb]")
     lines.append(r"\centering")
     if caption:
         lines.append(r"{\songti\zihao{5}\bfseries " + inline_md_to_tex(caption) + r"\par}\vspace{4pt}")
-    font_cmd = r"\zihao{-5}" if len(headers) >= 5 else r"\zihao{5}"
+    font_cmd = r"\zihao{-5}" if (len(headers) >= 5 or inline) else r"\zihao{5}"
     lines.append(font_cmd)
     lines.append(r"\begin{tabularx}{\textwidth}{" + col_spec + "}")
     lines.append(r"\toprule")

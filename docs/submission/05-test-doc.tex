@@ -17,7 +17,7 @@
 
 \subsection{记录范围与证据口径}
 
-本文汇总 2026-12-10 至 2026-12-27 的专项测试与验收记录。单元回归、视觉基准、跨服务流程和公网部署走查分别列示环境与结果，短信通道与多设备验收在对应章节列示。
+本文汇总 2026-12-10 至 2026-12-30 的专项测试与验收记录。单元回归、视觉基准、跨服务流程和公网部署走查分别列示环境与结果，短信通道与多设备验收在对应章节列示。
 
 当前回归摘要：\CurrentRegressionShort{}。历史专项用例按各自样本与计时范围单列。
 
@@ -262,7 +262,7 @@ Obsidian 导出 & 双链与目录结构 & ZIP 包，\texttt{[[Wikilink]]} 正确
 \begin{tikzpicture}[font=\small,>=Latex,
  gate/.style={draw=accent,rounded corners=3pt,fill=soft,align=center,text width=3.2cm,minimum height=1.25cm,inner sep=3pt},
  node distance=8mm]
-\node[gate] (unit) {自动化回归\\前端 71 · 后端 172 · AI 281};
+\node[gate] (unit) {自动化回归\\前端 71 · 后端 173 · AI 281};
 \node[gate,right=of unit] (read) {公网只读巡检\\9 类页面 0 报错};
 \node[gate,right=of read] (write) {公网队列实测\\真实手写卷全链路闭环};
 \draw[->,draw=accent] (unit) -- (read);

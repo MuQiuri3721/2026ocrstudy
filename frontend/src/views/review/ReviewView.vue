@@ -1412,6 +1412,10 @@ useSwipe(reviewCardEl, {
     padding: 14px;
     font-size: 14.5px;
   }
+  .queue-list {
+    max-height: none;
+    overflow: visible;
+  }
   .reveal-zone {
     margin-top: 16px;
     gap: 10px;
@@ -1431,6 +1435,29 @@ useSwipe(reviewCardEl, {
     line-height: 1.45;
     text-align: center;
     color: var(--ink-subtle);
+  }
+}
+
+@media (max-width: 900px) and (max-height: 460px) {
+  .flashcard {
+    padding: 10px 14px 12px;
+  }
+  .card-stem {
+    padding: 10px 12px;
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+  .rating-section {
+    margin-top: 4px;
+    padding-top: 10px;
+  }
+  .rating-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .queue-list {
+    max-height: none;
+    overflow: visible;
   }
 }
 </style>

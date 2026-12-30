@@ -6,9 +6,9 @@ import { Toaster } from 'vue-sonner'
   <Toaster
     theme="dark"
     position="top-right"
-    :duration="3200"
+    :duration="2800"
+    :offset="14"
     rich-colors
-    close-button
     :toast-options="{
       style: {
         fontFamily: 'var(--font-sans)',

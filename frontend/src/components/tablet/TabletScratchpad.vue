@@ -295,8 +295,13 @@ onBeforeUnmount(() => {
 }
 
 .ink-dot {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  padding: 0;
+  flex-shrink: 0;
+  aspect-ratio: 1;
   border-radius: 50%;
   border: 2px solid transparent;
   cursor: pointer;

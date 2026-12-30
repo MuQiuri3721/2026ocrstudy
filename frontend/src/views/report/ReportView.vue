@@ -210,7 +210,7 @@ watch(taskId, (id) => {
           </thead>
           <tbody>
             <tr v-for="w in effectiveWeakPoints" :key="w.kpCode">
-              <td>{{ w.kpName }}（{{ w.kpCode }}）</td>
+              <td>{{ w.kpName }}</td>
               <td>{{ w.chapter }}</td>
               <td>{{ w.mastery != null ? `${Math.round(w.mastery * 100)}%` : '待更新' }}</td>
               <td>{{ w.examWeight != null ? w.examWeight.toFixed(2) : '—' }}</td>
@@ -299,9 +299,7 @@ watch(taskId, (id) => {
 
 <style scoped>
 .report-backdrop {
-  height: 100%;
   min-height: 100vh;
-  overflow-y: auto;
   background: #ECEAE3;
   padding: 24px 16px 64px;
 }

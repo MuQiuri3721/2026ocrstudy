@@ -731,8 +731,13 @@ onBeforeUnmount(() => {
   line-height: 1.5;
 }
 
+@media (max-width: 1366px) {
+  .growth-top-row {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 1100px) {
-  .growth-top-row,
   .growth-bottom-row {
     grid-template-columns: 1fr;
   }

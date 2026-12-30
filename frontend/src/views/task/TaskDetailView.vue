@@ -1479,7 +1479,7 @@ useSwipe(mobileSwipeEl, {
       </div>
     </div>
 
-    <el-dialog v-model="mobileImageLightboxOpen" title="原卷高清对照" fullscreen>
+    <el-dialog v-model="mobileImageLightboxOpen" append-to-body title="原卷高清对照" fullscreen>
       <div v-if="activePage" style="text-align: center">
         <img
           :src="activePage.processedImageUrl || activePage.rawImageUrl"
@@ -1492,10 +1492,11 @@ useSwipe(mobileSwipeEl, {
     <el-drawer
       v-if="!isMobile"
       v-model="scratchpadOpen"
+      append-to-body
       direction="rtl"
-      :size="isTablet ? '52vw' : '480px'"
+      :size="isTablet ? '42vw' : '440px'"
       :modal="false"
-      title="手写草稿演算板（不遮挡左侧原题，支持触控笔压感）"
+      title="手写草稿演算板（支持触控笔）"
     >
       <TabletScratchpad :title="selectedQuestion ? `第${selectedQuestion.qid}题草稿` : '试卷草稿'" />
     </el-drawer>

@@ -1606,7 +1606,7 @@ onBeforeUnmount(() => {
       </template>
     </MobileBottomSheet>
 
-    <el-dialog v-model="kpGraphOpen" :title="kpGraphTitle" width="880px">
+    <el-dialog v-model="kpGraphOpen" append-to-body :title="kpGraphTitle" width="880px">
       <div v-loading="kpGraphLoading">
         <PrerequisiteGraph v-if="kpGraph" :nodes="kpGraph.nodes" :edges="kpGraph.edges" />
         <p class="graph-tip">
@@ -1625,6 +1625,7 @@ onBeforeUnmount(() => {
     <!-- 我的笔记：手写识别结果与复盘批注的统一入口，不依赖是否有解析成功的试卷 -->
     <el-drawer
       v-model="notesOpen"
+      append-to-body
       direction="rtl"
       size="580px"
       :with-header="false"

@@ -31,8 +31,8 @@ const flowNodes = computed<Node[]>(() => {
     columns.set(col, arr)
   }
 
-  const colGap = 224
-  const rowGap = 112
+  const colGap = 232
+  const rowGap = 156
   const result: Node[] = []
 
   const colCount = maxDepth + 1
@@ -113,8 +113,8 @@ function masteryColor(score: number): string {
       <div class="prereq-legend">
         <span class="legend-item"><i class="dot dot--root" />上游薄弱根因</span>
         <span class="legend-item"><i class="dot dot--target" />本题失分点</span>
-        <span class="legend-item"><i class="line-solid" />强先修 (hard)</span>
-        <span class="legend-item"><i class="line-dash" />关联先修 (soft)</span>
+        <span class="legend-item"><i class="line-solid" />强先修</span>
+        <span class="legend-item"><i class="line-dash" />关联先修</span>
       </div>
       <span class="drag-tip">支持拖拽节点与滚轮缩放</span>
     </div>
@@ -247,7 +247,7 @@ function masteryColor(score: number): string {
 }
 
 .flow-canvas {
-  height: 290px;
+  height: 320px;
   width: 100%;
   background: #131d2a;
 }

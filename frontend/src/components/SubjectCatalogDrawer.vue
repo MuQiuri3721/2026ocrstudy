@@ -49,6 +49,7 @@ function selectPack(code: string) {
 <template>
   <el-drawer
     :model-value="modelValue"
+    append-to-body
     size="640px"
     :with-header="false"
     @update:model-value="(v: boolean) => emit('update:modelValue', v)"
@@ -90,7 +91,7 @@ function selectPack(code: string) {
           v-model="searchQuery"
           type="search"
           class="search-input"
-          placeholder="搜索学科（如：概率论、离散数学、数据库、软件工程、408、高数…）"
+          placeholder="搜索学科（如：高数、数据库、408…）"
         />
       </div>
 
@@ -198,7 +199,7 @@ function selectPack(code: string) {
 
 .summary-strip {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
   margin: 16px 0 14px;
 }
@@ -216,6 +217,13 @@ function selectPack(code: string) {
 .sum-label {
   font-size: 11px;
   color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .summary-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .sum-val {

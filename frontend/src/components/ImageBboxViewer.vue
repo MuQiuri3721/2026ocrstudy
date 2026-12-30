@@ -602,6 +602,8 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
   border-radius: 7px;

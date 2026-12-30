@@ -54,6 +54,7 @@ watch(
 <template>
   <el-drawer
     :model-value="modelValue"
+    append-to-body
     size="460px"
     :with-header="false"
     class="citation-drawer"

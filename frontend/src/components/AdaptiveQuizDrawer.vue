@@ -107,8 +107,9 @@ onBeforeUnmount(() => {
 <template>
   <el-drawer
     :model-value="modelValue"
-    size="680px"
+    size="min(680px, 100vw)"
     :with-header="false"
+    append-to-body
     @update:model-value="(v: boolean) => emit('update:modelValue', v)"
   >
     <div class="quiz-drawer" v-loading="loading">

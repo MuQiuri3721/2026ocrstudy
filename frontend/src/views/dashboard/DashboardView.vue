@@ -1912,7 +1912,7 @@ onBeforeUnmount(() => {
 
       <PracticeSheetDrawer v-model="sheetOpen" :subject="subjectStore.activeSubject" />
 
-      <el-dialog v-model="graphDialogOpen" :title="activeKpTitle" width="880px">
+      <el-dialog v-model="graphDialogOpen" append-to-body :title="activeKpTitle" width="880px">
         <div v-loading="graphLoading">
           <PrerequisiteGraph
             v-if="activeGraph"

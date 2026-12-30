@@ -238,6 +238,7 @@ watch(
 <template>
   <el-drawer
     :model-value="modelValue"
+    append-to-body
     direction="rtl"
     size="600px"
     :with-header="false"
@@ -250,7 +251,7 @@ watch(
           <h3 class="nd-title">导入手写笔记</h3>
           <p class="nd-sub">支持一次选多张（最多 {{ MAX_FILES }} 页），串行识别避免触发限流；识别结果可直接存入知识库。</p>
         </div>
-        <button type="button" class="nd-close" @click="close">关</button>
+        <button type="button" class="nd-close" @click="close">关闭</button>
       </header>
 
       <div class="nd-drop" @click="pick" @dragover.prevent @drop.prevent="onDrop">
@@ -396,7 +397,8 @@ watch(
 
 .nd-close {
   flex-shrink: 0;
-  padding: 4px 10px;
+  white-space: nowrap;
+  padding: 4px 12px;
   border-radius: 6px;
   border: 1px solid var(--border-hairline);
   background: transparent;

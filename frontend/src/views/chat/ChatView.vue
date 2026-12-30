@@ -704,9 +704,11 @@ function formatModelBadge(model?: string): string {
   flex-direction: column;
   width: 100%;
   height: 100%;
+  max-height: 100%;
   min-height: 0;
-  padding: 16px 20px 16px;
+  padding: 10px 16px 12px;
   overflow: hidden;
+  box-sizing: border-box;
 }
 
 .chat-head {
@@ -1084,14 +1086,14 @@ function formatModelBadge(model?: string): string {
   font-size: 11.5px;
   padding: 1px 8px;
   border-radius: 999px;
-  border: 1px solid var(--border-hairline);
-  color: var(--ink-subtle);
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  color: var(--ink-secondary);
 }
 
 .msg-model {
   font-family: var(--font-mono);
   font-size: 11.5px;
-  color: var(--ink-subtle);
+  color: rgba(203, 213, 225, 0.85);
 }
 .msg-tier {
   font-size: 11.5px;

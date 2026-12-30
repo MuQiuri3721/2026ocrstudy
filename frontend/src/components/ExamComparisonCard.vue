@@ -245,8 +245,8 @@ onBeforeUnmount(() => {
     -webkit-mask-image: none;
   }
 }
-.compare-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-.compare-table th, .compare-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--el-border-color-lighter); }
+.compare-table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 13px; }
+.compare-table th, .compare-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--el-border-color-lighter); white-space: nowrap; }
 .compare-table th { font-weight: 600; color: var(--el-text-color-secondary); font-size: 12px; }
 .exam-title { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mini-bar-cell { display: flex; align-items: center; gap: 8px; }

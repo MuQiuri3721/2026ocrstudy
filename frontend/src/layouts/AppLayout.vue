@@ -732,7 +732,7 @@ watch(() => auth.demoMode, syncSubjects)
 
 .sidebar.collapsed {
   width: 58px;
-  padding: 14px 8px 12px;
+  padding: 10px 6px 8px;
   align-items: center;
 }
 
@@ -868,7 +868,7 @@ watch(() => auth.demoMode, syncSubjects)
 
 .sidebar.collapsed .nav-scroll {
   align-items: center;
-  gap: 5px;
+  gap: 3px;
 }
 
 .nav-fluid-pill {
@@ -1084,9 +1084,16 @@ watch(() => auth.demoMode, syncSubjects)
 .rail-avatar {
   width: 32px;
   height: 32px;
+  padding: 0;
+  flex-shrink: 0;
   border-radius: 8px;
   border: 1px solid rgba(75, 163, 227, 0.34);
   background: rgba(75, 163, 227, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  font-size: 13px;
   color: #7cd4fd;
   font-size: 12px;
   font-weight: 700;
@@ -1380,7 +1387,17 @@ watch(() => auth.demoMode, syncSubjects)
     overflow-x: hidden;
     scrollbar-gutter: auto;
     scrollbar-width: none;
-    padding-bottom: calc(106px + var(--safe-bottom));
+    padding-bottom: 0;
+  }
+  .main-canvas-inner {
+    height: auto;
+    min-height: 100%;
+    padding-bottom: calc(128px + var(--safe-bottom));
+  }
+  @media (max-height: 460px) {
+    .main-canvas-inner {
+      padding-bottom: calc(82px + var(--safe-bottom));
+    }
   }
   .main-canvas::-webkit-scrollbar {
     display: none;

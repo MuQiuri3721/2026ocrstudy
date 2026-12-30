@@ -42,4 +42,18 @@ describe('renderMathHtml', () => {
     expect(html).not.toContain('3x^2')
     expect(html).toContain('foo_bar')
   })
+
+  it('renders logic gate and boolean symbols like \\oplus without leaking raw LaTeX', () => {
+    const html = renderMathHtml(String.raw`特性方程 Q_{n+1} = T \oplus Q_n，以及 A \land B \lor \neg C`)
+    const visible = html.replace(/<annotation[^>]*>[\s\S]*?<\/annotation>/g, '')
+    expect(html).toContain('katex-html')
+    expect(html).not.toContain('katex-error')
+    expect(visible).toContain('⊕')
+    expect(visible).toContain('∧')
+    expect(visible).toContain('∨')
+    expect(visible).toContain('¬')
+    expect(visible).not.toContain(String.raw`\oplus`)
+    expect(visible).not.toContain(String.raw`\land`)
+    expect(visible).not.toContain(String.raw`\neg`)
+  })
 })

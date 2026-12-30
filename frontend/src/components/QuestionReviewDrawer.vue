@@ -226,6 +226,7 @@ async function handleSave(andReanalyze = false) {
 <template>
   <el-drawer
     :model-value="modelValue"
+    append-to-body
     :direction="isMobile ? 'btt' : 'rtl'"
     :size="isMobile ? '90vh' : 'min(96vw, 660px)'"
     title="人工校对与双候选仲裁"

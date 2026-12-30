@@ -39,7 +39,7 @@ const BARE_LATEX_RE =
  * 允许数字系数紧贴变量（如 2a_n、3x^2），同时避开代码下划线变量名（user_id、task_no 等）与占位符（@@ZHIYUE_MATH_0@@）。
  */
 const BARE_SCRIPT_RE =
-  /(?<![A-Za-z_@])(?:[A-Za-zα-ωΑ-Ω](?:_(?:\{[^{}]+\}|[0-9+-]+|[A-Za-z0-9](?![A-Za-z0-9_]))|\^(?:\{[^{}]+\}|[0-9+-]+|[A-Za-z0-9](?![A-Za-z0-9_]))){1,2}|\d+(?:\.\d+)?\^(?:\{[^{}]+\}|[0-9+-]+|[A-Za-z0-9](?![A-Za-z0-9_])))/g
+  /(?<![A-Za-z_@])(?:[A-Za-zα-ωΑ-Ω](?:_(?:\{[^{}]+\}|[+-]?[0-9]+|[A-Za-z0-9](?![A-Za-z0-9_]))|\^(?:\{[^{}]+\}|[+-]?[0-9]+|[A-Za-z0-9](?![A-Za-z0-9_]))){1,2}|\d+(?:\.\d+)?\^(?:\{[^{}]+\}|[+-]?[0-9]+|[A-Za-z0-9](?![A-Za-z0-9_])))/g
 
 /**
  * 将含 LaTeX（$...$ / $$...$$ / \(...\) / \[...\] 及裸符号/上下标）与 **粗体** 的文本安全渲染为 HTML：
@@ -82,4 +82,27 @@ export function renderMathHtml(content: string): string {
     .replace(/\n/g, '<br />')
 
   return formatted.replace(/@@ZHIYUE_MATH_(\d+)@@/g, (_m, i: string) => mathSlots[Number(i)] || '')
+}
+
+/**
+ * 渲染行内纯文本中未包裹 $...$ 的裸 LaTeX 命令与上下标（如 f(x)=x^3-3x+1、Q_{n+1}、\oplus），
+ * 供 MarkdownInline 渲染知识卡片正文时复用，不改动加粗或换行结构。
+ */
+export function renderBareMathInline(content: string): string {
+  if (!content) return ''
+  const mathSlots: string[] = []
+  const pushSlot = (expr: string): string => {
+    const idx = mathSlots.length
+    mathSlots.push(`<span class="katex-inline">${renderLatex(expr, false)}</span>`)
+    return `@@ZHIYUE_MATH_${idx}@@`
+  }
+
+  let withPlaceholders = content.replace(BARE_LATEX_RE, (bareExpr) => pushSlot(bareExpr))
+  withPlaceholders = withPlaceholders.replace(BARE_SCRIPT_RE, (scriptExpr) => pushSlot(scriptExpr))
+  if (!mathSlots.length) return escapeHtml(content)
+
+  return escapeHtml(withPlaceholders).replace(
+    /@@ZHIYUE_MATH_(\d+)@@/g,
+    (_m, i: string) => mathSlots[Number(i)] || ''
+  )
 }

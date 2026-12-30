@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { renderMathHtml } from '@/utils/mathRender'
+import { renderBareMathInline, renderMathHtml } from '@/utils/mathRender'
+import { sanitizeProfileNarrative } from '@/utils/displayLabels'
 
 describe('renderMathHtml', () => {
   it('renders inline $...$, display $$...$$, \\(...\\), and \\[...\\]', () => {
@@ -55,5 +56,25 @@ describe('renderMathHtml', () => {
     expect(visible).not.toContain(String.raw`\oplus`)
     expect(visible).not.toContain(String.raw`\land`)
     expect(visible).not.toContain(String.raw`\neg`)
+  })
+
+  it('renders bare polynomials inside markdown inline plain text (M-09)', () => {
+    const html = renderBareMathInline('例：求函数 f(x)=x^3-3x+1 的单调区间')
+    const visible = html.replace(/<annotation[^>]*>[\s\S]*?<\/annotation>/g, '')
+    expect(html).toContain('katex-html')
+    expect(html).not.toContain('katex-error')
+    expect(visible).not.toContain('x^3')
+    expect(visible).toContain('-3x+1')
+  })
+
+  it('sanitizes internal field tokens and kpCodes in profile narratives (M-18)', () => {
+    const cleaned = sanitizeProfileNarrative('根据 leverageTargets，cnm_h099 mastery为0.206，方法缺失 ratio为60.9, count为14，score为76')
+    expect(cleaned).not.toContain('leverageTargets')
+    expect(cleaned).not.toContain('cnm_h099')
+    expect(cleaned).not.toContain('mastery')
+    expect(cleaned).toContain('掌握度 21%')
+    expect(cleaned).toContain('占比 60.9%')
+    expect(cleaned).toContain('14 题')
+    expect(cleaned).toContain('评分 76')
   })
 })

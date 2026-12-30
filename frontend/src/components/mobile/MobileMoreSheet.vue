@@ -27,6 +27,11 @@ function go(path: string) {
   emit('update:open', false)
   void router.push(path)
 }
+
+function onLogout() {
+  emit('logout')
+  emit('update:open', false)
+}
 </script>
 
 <template>
@@ -79,7 +84,7 @@ function go(path: string) {
       </button>
     </div>
 
-    <button type="button" class="sheet-logout" @click="emit('update:open', false); emit('logout')">
+    <button type="button" class="sheet-logout" @click="onLogout">
       <LogOut :size="16" />
       <span>退出当前账号</span>
     </button>

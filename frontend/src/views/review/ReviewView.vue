@@ -496,7 +496,7 @@ useSwipe(reviewCardEl, {
     </div>
 
     <!-- 全部复习完成空态 -->
-    <div v-else class="done-state rv-done-stage">
+    <div v-else-if="!loading && !loadError" class="done-state rv-done-stage">
       <CheckCircle2 :size="44" class="done-icon" />
       <h2 class="editorial-title">今日待复习错题已全部巩固完毕</h2>
       <p>所有错题均已按 FSRS 记忆曲线排入下一周期。你可以发起一轮靶向变式微测，或导出 A4 错题卷巩固。</p>

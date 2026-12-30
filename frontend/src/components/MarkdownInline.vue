@@ -1,6 +1,6 @@
 ﻿<script setup lang="ts">
 import type { InlineSeg } from '@/utils/markdownBlocks'
-import { renderLatex } from '@/utils/mathRender'
+import { renderBareMathInline, renderLatex } from '@/utils/mathRender'
 
 defineProps<{ segs: InlineSeg[] }>()
 const emit = defineEmits<{ (e: 'wikilink', value: string): void }>()
@@ -39,7 +39,7 @@ function linkKind(value: string): string {
     <strong v-else-if="seg.type === 'strong'" class="md-strong">{{ seg.value }}</strong>
     <code v-else-if="seg.type === 'code'" class="md-code">{{ seg.value }}</code>
     <span v-else-if="seg.type === 'math'" class="md-math" v-html="renderLatex(seg.value, false)"></span>
-    <template v-else>{{ seg.value }}</template>
+    <span v-else v-html="renderBareMathInline(seg.value)"></span>
   </template>
 </template>
 

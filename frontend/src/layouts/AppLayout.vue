@@ -370,9 +370,11 @@ function toggleMode() {
 }
 
 function handleLogout() {
+  moreSheetOpen.value = false
+  drawerOpen.value = false
   auth.logout()
   toast.info('已退出登录')
-  void router.replace('/')
+  void router.replace('/login')
 }
 
 async function syncSubjects() {

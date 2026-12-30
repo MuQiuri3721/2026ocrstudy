@@ -1317,7 +1317,7 @@ function formatModelBadge(model?: string): string {
     gap: 8px;
   }
   .thread-rail {
-    max-height: 136px;
+    max-height: 240px;
   }
   .chat-scroll {
     padding-right: 0;

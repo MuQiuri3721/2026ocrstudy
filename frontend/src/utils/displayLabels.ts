@@ -138,3 +138,29 @@ export function formatKnowledgeTag(tag?: string | null): string {
   const stripped = raw.replace(/^(?:zhiyue|status|obsidian|subject)\//i, '')
   return TAG_MAP[stripped.toLowerCase()] || stripped
 }
+
+/**
+ * 清理 AI 认知画像批注中偶发透出的内部字段名、知识点编码或原始小数，
+ * 确保前端只向学生展示自然中文表述。
+ */
+export function sanitizeProfileNarrative(raw?: string | null): string {
+  if (!raw) return ''
+  return raw
+    // 移除括号包裹的内部知识点编码，如 (cnm_h099) / （COLLEGE_MATH-DER-006）
+    .replace(/[（(]\s*(?:cnm_[a-z0-9_]+|[A-Z]{2,}(?:_[A-Z0-9]+)*-[A-Z0-9-]+?-\d+)\s*[）)]/gi, '')
+    // 移除散落的内部知识点编码
+    .replace(/\b(?:cnm_[a-z0-9_]+|[A-Z]{2,}(?:_[A-Z0-9]+)*-[A-Z0-9-]+?-\d+)\b/g, '')
+    // 清理内部 JSON 字段名与英文参数写法
+    .replace(/\bleverageTargets?\b/gi, '高杠杆薄弱点')
+    .replace(/\berrorDna\b/gi, '错因分布')
+    .replace(/\breviewRhythm\b/gi, '复习节律')
+    .replace(/\bmastery\s*(?:为|仅|[:：=])?\s*(0?\.\d+)/gi, (_m, num: string) => `掌握度 ${Math.round(Number(num) * 100)}%`)
+    .replace(/\bmastery\b/gi, '掌握度')
+    .replace(/\bratio\s*(?:为|[:：=])?\s*(\d+(?:\.\d+)?)%?/gi, '占比 $1%')
+    .replace(/\bcount\s*(?:为|[:：=])?\s*(\d+)/gi, '$1 题')
+    .replace(/\bscore\s*(?:为|[:：=])?\s*(\d+(?:\.\d+)?)/gi, '评分 $1')
+    .replace(/\s{2,}/g, ' ')
+    .replace(/([（(])\s*([）)])/g, '')
+    .replace(/[,，]\s*([，。；])/g, '$1')
+    .trim()
+}

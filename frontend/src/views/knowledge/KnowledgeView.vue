@@ -1627,7 +1627,7 @@ onBeforeUnmount(() => {
       v-model="notesOpen"
       append-to-body
       direction="rtl"
-      size="580px"
+      size="min(580px, 100vw)"
       :with-header="false"
       class="note-lib"
       @closed="notePreview = null"
@@ -1652,6 +1652,7 @@ onBeforeUnmount(() => {
           <el-button size="small" type="primary" @click="noteOpen = true">
             <NotebookPen :size="12" style="margin-right: 4px" />导入
           </el-button>
+          <el-button size="small" @click="notesOpen = false">关闭</el-button>
         </div>
       </div>
 

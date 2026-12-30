@@ -1,13 +1,16 @@
 <script setup lang="ts">
 import { Toaster } from 'vue-sonner'
+import { useViewport } from '@/composables/useViewport'
+
+const { isMobile } = useViewport()
 </script>
 
 <template>
   <Toaster
     theme="dark"
-    position="top-right"
-    :duration="2800"
-    :offset="14"
+    :position="isMobile ? 'top-center' : 'top-right'"
+    :duration="2600"
+    :offset="isMobile ? 58 : 14"
     rich-colors
     :toast-options="{
       style: {

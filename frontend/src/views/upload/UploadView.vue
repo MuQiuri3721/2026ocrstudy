@@ -342,7 +342,7 @@ async function startPipeline() {
     })
     activeTask.value = task
     saveActiveUploadTaskId(task.id)
-    submitGlowOpen.value = true
+    if (!isMobile.value) submitGlowOpen.value = true
     toast.success(`任务 ${task.taskNo} 已入队，正在追踪解析流程（共 8 步）`)
     startPolling()
     if (isMobile.value) {
@@ -735,6 +735,7 @@ onBeforeUnmount(() => {
             <el-progress
               :percentage="activeTask.progress"
               :stroke-width="6"
+              :show-text="false"
               :status="activeTask.status === 'SUCCEEDED' ? 'success' : activeTask.status === 'FAILED' ? 'exception' : activeTask.status === 'PARTIAL' ? 'warning' : undefined"
             />
             <div v-if="activeTask.status === 'FAILED'" class="m-inline-status__err">
@@ -859,7 +860,7 @@ onBeforeUnmount(() => {
         :visible="submitGlowOpen"
         step-one-text="正在处理并投递解析队列…"
         step-two-text="任务已入队 · 正在解析"
-        detail="右侧可实时查看解析与归因进度"
+        :detail="isMobile ? '下方可实时查看解析与归因进度' : '右侧可实时查看解析与归因进度'"
         @done="submitGlowOpen = false"
       />
     </div>

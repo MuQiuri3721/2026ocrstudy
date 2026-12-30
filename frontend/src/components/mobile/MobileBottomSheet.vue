@@ -113,11 +113,12 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   right: 0;
   bottom: 0;
   z-index: 61;
+  box-sizing: border-box;
   background: #101b2b;
   border-top: 1px solid rgba(56, 189, 248, 0.22);
   border-radius: 18px 18px 0 0;
   padding: 6px 16px calc(18px + env(safe-area-inset-bottom, 0px));
-  max-height: 86dvh;
+  max-height: min(84dvh, calc(100vh - 64px));
   overflow-y: auto;
   display: flex;
   flex-direction: column;

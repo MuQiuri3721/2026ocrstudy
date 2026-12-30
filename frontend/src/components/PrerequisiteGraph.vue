@@ -17,7 +17,7 @@ const emit = defineEmits<{
 const { fitView, onNodesInitialized } = useVueFlow()
 
 onNodesInitialized(() => {
-  fitView({ padding: 0.24, duration: 200 })
+  fitView({ padding: 0.2, minZoom: 0.22, duration: 200 })
 })
 
 const flowNodes = computed<Node[]>(() => {
@@ -87,7 +87,7 @@ watch(
     if (fitTimer !== null) window.clearTimeout(fitTimer)
     fitTimer = window.setTimeout(() => {
       fitTimer = null
-      fitView({ padding: 0.24, duration: 280 })
+      fitView({ padding: 0.2, minZoom: 0.22, duration: 280 })
     }, 60)
   },
   { deep: true, immediate: true }
@@ -123,7 +123,7 @@ function masteryColor(score: number): string {
       <VueFlow
         :nodes="flowNodes"
         :edges="flowEdges"
-        :min-zoom="0.5"
+        :min-zoom="0.22"
         :max-zoom="1.8"
         fit-view-on-init
         class="zhiyue-flow"

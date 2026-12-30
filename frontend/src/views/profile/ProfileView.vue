@@ -18,7 +18,7 @@ import type { EChartsType } from '@/utils/echarts'
 import { CHART_INK, autoResize, initChart } from '@/utils/chart'
 import { api } from '@/api/client'
 import { createScopedRequest } from '@/utils/scopedRequest'
-import { formatDayLabel } from '@/utils/displayLabels'
+import { formatDayLabel, sanitizeProfileNarrative } from '@/utils/displayLabels'
 import StudyHeatmapCard from '@/components/StudyHeatmapCard.vue'
 import GlassTabs from '@/components/motion/GlassTabs.vue'
 import AvatarStatusPicker from '@/components/motion/AvatarStatusPicker.vue'
@@ -462,21 +462,21 @@ onBeforeUnmount(() => {
 
           <p v-if="profile.insight?.reviewRhythm" class="pf-rhythm">
             <b>建议节律</b>
-            <span>{{ profile.insight.reviewRhythm }}</span>
+            <span>{{ sanitizeProfileNarrative(profile.insight.reviewRhythm) }}</span>
           </p>
 
           <div v-if="profile.insight?.insights?.length" class="pf-notes-list">
             <article v-for="(item, idx) in profile.insight.insights" :key="idx" class="pf-note-item">
               <div class="pf-note-head">
-                <strong>{{ item.title }}</strong>
-                <span class="pf-note-ev num-tabular">{{ item.evidence }}</span>
+                <strong>{{ sanitizeProfileNarrative(item.title) }}</strong>
+                <span class="pf-note-ev num-tabular">{{ sanitizeProfileNarrative(item.evidence) }}</span>
               </div>
-              <p>{{ item.detail }}</p>
+              <p>{{ sanitizeProfileNarrative(item.detail) }}</p>
             </article>
           </div>
           <div v-else-if="profile.aiInsights?.length" class="pf-notes-list">
             <article v-for="(tip, idx) in profile.aiInsights" :key="idx" class="pf-note-item">
-              <p>{{ tip }}</p>
+              <p>{{ sanitizeProfileNarrative(tip) }}</p>
             </article>
           </div>
           <p v-else class="empty-note">完成一次试卷归因后，这里会自动生成带证据支撑的个性化诊断批注。</p>
@@ -1224,12 +1224,19 @@ onBeforeUnmount(() => {
 
 .matrix-table-wrap {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .matrix-table {
   width: 100%;
+  min-width: 560px;
   border-collapse: collapse;
   font-size: 12.5px;
+}
+
+.matrix-table th,
+.matrix-table td {
+  white-space: nowrap;
 }
 
 .matrix-table th {

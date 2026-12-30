@@ -1544,7 +1544,7 @@ onBeforeUnmount(() => {
           </div>
         </button>
       </div>
-      <div v-else class="m-know-empty">
+      <div v-else-if="!loading" class="m-know-empty">
         {{ vaultError ? '知识库加载失败，请稍后重试' : '没有匹配的知识点卡片，点上方直接拍手写笔记入库' }}
       </div>
       </template>
@@ -3501,7 +3501,7 @@ onBeforeUnmount(() => {
 
 .m-sphere-box {
   width: 100%;
-  height: 390px;
+  height: clamp(268px, 43dvh, 360px);
   border-radius: 14px;
   overflow: hidden;
 }

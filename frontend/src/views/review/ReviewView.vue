@@ -287,8 +287,8 @@ useSwipe(reviewCardEl, {
 
     <div v-else class="m-review-bar">
       <div class="m-review-bar__left num-tabular">
-        <span>进度 {{ completedCount }}/{{ totalToday }}</span>
-        <el-progress :percentage="progressPct" :show-text="false" style="width: 68px" />
+        <span>{{ loading && !totalToday ? '加载复习队列…' : `进度 ${completedCount}/${totalToday}` }}</span>
+        <el-progress :percentage="loading && !totalToday ? 0 : progressPct" :show-text="false" style="width: 68px" />
         <span v-if="streak >= 2" class="streak-pill">连击 {{ streak }}</span>
       </div>
       <div class="m-review-bar__actions">

@@ -7,6 +7,7 @@ import { api } from '@/api/client'
 import { isNativeApp } from '@/utils/nativeBridge'
 import type { KnowledgeChunkDetail, ParseTaskItem, QuestionItem, TaskAnalysisBundle, VariantQuestionItem } from '@/types/domain'
 import MathText from '@/components/MathText.vue'
+import { sanitizeProfileNarrative } from '@/utils/displayLabels'
 
 const route = useRoute()
 const router = useRouter()
@@ -287,10 +288,12 @@ watch(taskId, (id) => {
 
       <section v-if="referencedChunks.length" class="sheet-section">
         <h2>三、引用课标知识卡片附录</h2>
-        <div v-for="ch in referencedChunks" :key="ch.chunkCode" class="chunk-appendix">
-          <div class="chunk-title">[{{ ch.chunkCode }}] {{ ch.kpName }}（{{ ch.chapter }}）</div>
-          <div class="chunk-body"><MathText :content="ch.content" /></div>
-          <div class="chunk-src">出处：{{ ch.source }} ｜ {{ ch.curriculumRef }}</div>
+        <div v-for="(ch, idx) in referencedChunks" :key="ch.chunkCode" class="chunk-appendix">
+          <div class="chunk-title">
+            {{ idx + 1 }}. {{ sanitizeProfileNarrative(ch.kpName) }}<template v-if="ch.chapter && ch.chapter !== '对应学科章节'">（{{ sanitizeProfileNarrative(ch.chapter) }}）</template>
+          </div>
+          <div class="chunk-body"><MathText :content="sanitizeProfileNarrative(ch.content)" /></div>
+          <div class="chunk-src">出处：{{ sanitizeProfileNarrative(ch.source) }} ｜ {{ sanitizeProfileNarrative(ch.curriculumRef) }}</div>
         </div>
       </section>
     </article>

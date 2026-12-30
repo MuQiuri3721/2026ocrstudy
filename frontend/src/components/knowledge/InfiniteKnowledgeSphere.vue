@@ -1377,8 +1377,8 @@ onBeforeUnmount(() => {
 
 @media (max-width: 720px) {
   .inf-sphere {
-    min-height: 380px;
-    height: 390px;
+    min-height: 268px;
+    height: clamp(268px, 43dvh, 360px);
     border-radius: 14px;
   }
   .inf-top {

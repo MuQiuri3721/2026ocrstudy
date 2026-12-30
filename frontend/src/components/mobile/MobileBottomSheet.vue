@@ -118,14 +118,14 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
   border-top: 1px solid rgba(56, 189, 248, 0.22);
   border-radius: 18px 18px 0 0;
   padding: 6px 16px calc(18px + env(safe-area-inset-bottom, 0px));
-  max-height: min(84dvh, calc(100vh - 64px));
+  max-height: min(82dvh, calc(100dvh - 56px));
   overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 12px;
   color: #e2e8f0;
   box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.45);
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .m-sheet-handle-zone {
@@ -183,7 +183,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 
 .m-sheet-up-enter-active,
 .m-sheet-up-leave-active {
-  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .m-sheet-up-enter-from,

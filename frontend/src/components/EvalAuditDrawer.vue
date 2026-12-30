@@ -188,6 +188,8 @@ const securityRows = [
   color: var(--ink-primary);
   background: var(--bg-surface);
   min-height: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
 }
 
 .audit-header {
@@ -224,6 +226,7 @@ const securityRows = [
 
 .audit-close {
   flex-shrink: 0;
+  white-space: nowrap;
   padding: 5px 12px;
   border-radius: 6px;
   border: 1px solid var(--border-strong);
@@ -473,6 +476,14 @@ const securityRows = [
   }
   .ablation-card {
     padding: 12px;
+  }
+  .scroll-x {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .audit-table {
+    min-width: 460px;
   }
 }
 </style>

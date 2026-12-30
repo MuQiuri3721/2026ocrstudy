@@ -3,7 +3,10 @@ import { computed, nextTick, onBeforeUnmount, watch } from 'vue'
 import { VueFlow, MarkerType, Position, useVueFlow, type Edge, type Node } from '@vue-flow/core'
 import { Background } from '@vue-flow/background'
 import { Controls } from '@vue-flow/controls'
+import { useViewport } from '@/composables/useViewport'
 import type { PrerequisiteEdge, PrerequisiteNode } from '@/types/domain'
+
+const { isMobile } = useViewport()
 
 const props = defineProps<{
   nodes: PrerequisiteNode[]
@@ -116,7 +119,7 @@ function masteryColor(score: number): string {
         <span class="legend-item"><i class="line-solid" />强先修</span>
         <span class="legend-item"><i class="line-dash" />关联先修</span>
       </div>
-      <span class="drag-tip">支持拖拽节点与滚轮缩放</span>
+      <span class="drag-tip">{{ isMobile ? '双指缩放 · 单指拖拽节点' : '支持拖拽节点与滚轮缩放' }}</span>
     </div>
 
     <div class="flow-canvas">
@@ -140,7 +143,6 @@ function masteryColor(score: number): string {
             }"
           >
             <div class="kp-node__top">
-              <span class="kp-node__code num-tabular">{{ data.code }}</span>
               <span
                 class="kp-node__role"
                 :class="{

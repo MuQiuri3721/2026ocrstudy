@@ -294,6 +294,7 @@ async function newThread() {
 
 async function selectThread(id: string) {
   activeId.value = id
+  if (isMobile.value) railOpen.value = false
   const thread = threads.value.find((t) => t.id === id)
   if (thread) {
     mode.value = thread.mode
@@ -1313,11 +1314,23 @@ function formatModelBadge(model?: string): string {
     padding: 8px 12px 18px;
   }
   .chat-shell {
+    position: relative;
     margin-top: 8px;
     gap: 8px;
   }
   .thread-rail {
-    max-height: 240px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 25;
+    max-height: min(320px, 56dvh);
+    overflow-y: auto;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    background: rgba(12, 21, 33, 0.98);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58);
   }
   .chat-scroll {
     padding-right: 0;

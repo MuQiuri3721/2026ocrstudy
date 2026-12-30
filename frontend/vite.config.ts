@@ -88,6 +88,7 @@ export default defineConfig(({ mode }) => {
               skipWaiting: true,
               clientsClaim: true,
               navigateFallback: '/index.html',
+              navigateFallbackDenylist: [/^\/api\//, /\/build-info\.json$/],
               maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
               // 某些同步目录会保留旧哈希产物；只预缓存本次 Rollup 生成的脚本与样式，
               // 避免每次发布把历次构建都下载到用户设备。公共样卷与字体仍照常缓存。

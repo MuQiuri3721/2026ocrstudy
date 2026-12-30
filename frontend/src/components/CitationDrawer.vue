@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { BookOpen, CheckCircle2, FileText, ShieldCheck } from 'lucide-vue-next'
 import { api } from '@/api/client'
 import type { KnowledgeChunkDetail } from '@/types/domain'
+import { sanitizeProfileNarrative } from '@/utils/displayLabels'
 import MathText from './MathText.vue'
 
 const props = defineProps<{
@@ -14,6 +15,17 @@ const props = defineProps<{
 const emit = defineEmits<{
   'update:modelValue': [val: boolean]
 }>()
+
+function closeDrawer() {
+  emit('update:modelValue', false)
+}
+
+function onEscKey(e: KeyboardEvent) {
+  if (props.modelValue && e.key === 'Escape') closeDrawer()
+}
+
+onMounted(() => window.addEventListener('keydown', onEscKey))
+onBeforeUnmount(() => window.removeEventListener('keydown', onEscKey))
 
 const loading = ref(false)
 const errorMsg = ref('')
@@ -55,21 +67,27 @@ watch(
   <el-drawer
     :model-value="modelValue"
     append-to-body
-    size="460px"
+    size="min(460px, 100vw)"
     :with-header="false"
+    close-on-press-escape
     class="citation-drawer"
     @update:model-value="emit('update:modelValue', $event)"
   >
     <div class="drawer-shell" v-loading="loading">
       <div class="drawer-head">
-        <div class="drawer-head__meta">
-          <span class="chunk-code-tag">课标依据</span>
-          <span v-if="detail" class="pill-badge" :class="typeMeta[detail.chunkType]?.cls || 'pill-badge--indigo'">
-            {{ typeMeta[detail.chunkType]?.label || detail.chunkType }}
-          </span>
+        <div class="drawer-head__bar">
+          <div class="drawer-head__meta">
+            <span class="chunk-code-tag">课标依据</span>
+            <span v-if="detail" class="pill-badge" :class="typeMeta[detail.chunkType]?.cls || 'pill-badge--indigo'">
+              {{ typeMeta[detail.chunkType]?.label || detail.chunkType }}
+            </span>
+          </div>
+          <button type="button" class="drawer-close-btn" aria-label="关闭知识卡片" @click="closeDrawer">关闭</button>
         </div>
-        <h3 class="editorial-title drawer-head__title">{{ detail?.kpName || '知识卡片溯源' }}</h3>
-        <p v-if="detail" class="drawer-head__chapter">{{ detail.chapter }}</p>
+        <h3 class="editorial-title drawer-head__title">{{ sanitizeProfileNarrative(detail?.kpName) || '知识卡片溯源' }}</h3>
+        <p v-if="detail && detail.chapter && detail.chapter !== '对应学科章节'" class="drawer-head__chapter">
+          {{ sanitizeProfileNarrative(detail.chapter) }}
+        </p>
       </div>
 
       <div v-if="errorMsg" class="drawer-body">
@@ -111,11 +129,11 @@ watch(
           <div class="source-box">
             <div class="source-row">
               <span class="source-key">教材出处</span>
-              <span class="source-val">{{ detail.source }}</span>
+              <span class="source-val">{{ sanitizeProfileNarrative(detail.source) }}</span>
             </div>
             <div class="source-row">
               <span class="source-key">课标对应</span>
-              <span class="source-val">{{ detail.curriculumRef }}</span>
+              <span class="source-val">{{ sanitizeProfileNarrative(detail.curriculumRef) }}</span>
             </div>
           </div>
         </section>
@@ -141,11 +159,36 @@ watch(
   border-bottom: 1px solid var(--border-hairline);
 }
 
+.drawer-head__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
 .drawer-head__meta {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.drawer-close-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface-muted);
+  color: var(--ink-secondary);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.drawer-close-btn:hover {
+  border-color: var(--ink-primary);
+  color: var(--ink-primary);
 }
 
 .chunk-code-tag {

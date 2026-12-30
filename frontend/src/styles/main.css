@@ -133,6 +133,15 @@ html {
   }
 }
 
+/* 手机端顶部 Toast 避让 52px 固定顶栏，防止贴顶裁切或盖住「知」印章与学科胶囊 */
+@media (max-width: 640px) {
+  [data-sonner-toaster][data-y-position='top'] {
+    top: calc(60px + var(--safe-top, 0px)) !important;
+    --offset-top: calc(60px + var(--safe-top, 0px)) !important;
+    --mobile-offset-top: calc(60px + var(--safe-top, 0px)) !important;
+  }
+}
+
 ::-webkit-scrollbar-track,
 ::-webkit-scrollbar-corner {
   background: transparent;

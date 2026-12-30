@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { renderBareMathInline, renderMathHtml } from '@/utils/mathRender'
-import { sanitizeProfileNarrative } from '@/utils/displayLabels'
+import { formatKnowledgeTitle, sanitizeProfileNarrative } from '@/utils/displayLabels'
 
 describe('renderMathHtml', () => {
   it('renders inline $...$, display $$...$$, \\(...\\), and \\[...\\]', () => {
@@ -76,5 +76,28 @@ describe('renderMathHtml', () => {
     expect(cleaned).toContain('占比 60.9%')
     expect(cleaned).toContain('14 题')
     expect(cleaned).toContain('评分 76')
+  })
+
+  it('renders parenthesized powers and cleans empty parens, English metrics, and archive timestamps', () => {
+    const math = renderMathHtml('二项式展开 (a+b)^5 的第 3 项')
+    const visible = math.replace(/<annotation[^>]*>[\s\S]*?<\/annotation>/g, '')
+    expect(math).toContain('katex-html')
+    expect(visible).not.toContain('(a+b)^5')
+
+    const cleanText = sanitizeProfileNarrative(
+      '薄弱点（如 cnm_h099）leverageScore 107.19，存在 concept confusion 与 method missing，来源 cn-math-taxonomy 题库 (standard)'
+    )
+    expect(cleanText).not.toContain('（如）')
+    expect(cleanText).not.toContain('leverageScore')
+    expect(cleanText).not.toContain('concept confusion')
+    expect(cleanText).not.toContain('cn-math-taxonomy')
+    expect(cleanText).not.toContain('(standard)')
+    expect(cleanText).toContain('提分杠杆值')
+    expect(cleanText).toContain('概念混淆')
+    expect(cleanText).toContain('方法缺失')
+
+    expect(formatKnowledgeTitle('T20261230234441585-试卷归档')).toBe('12-30 试卷归档')
+    expect(formatKnowledgeTitle('T20261230234441585-Q1-大数定律与中心极限定理')).toBe('大数定律与中心极限定理')
+    expect(formatKnowledgeTitle('cnp_h010-牛顿第二定律')).toBe('牛顿第二定律')
   })
 })

@@ -259,7 +259,7 @@ onBeforeUnmount(() => {
         <span class="col-status">状态</span>
         <span class="col-ops">操作</span>
       </div>
-      <div v-auto-animate class="ledger-body">
+      <div class="ledger-body">
         <div v-for="(t, rowIdx) in filtered" :key="t.id" class="ledger-row">
           <div class="col-info">
             <div class="file-title">

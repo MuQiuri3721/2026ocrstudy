@@ -282,6 +282,8 @@ onBeforeUnmount(() => {
 }
 
 .close-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
   border: 1px solid var(--border-hairline);
   background: var(--bg-surface);
   color: var(--ink-secondary);
@@ -438,9 +440,13 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .ref-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
   border: 1px solid var(--border-hairline);
   background: var(--bg-surface);
   color: var(--ink-secondary);

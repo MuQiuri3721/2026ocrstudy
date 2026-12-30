@@ -258,6 +258,8 @@ onBeforeUnmount(() => {
 }
 
 .close-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
   border: 1px solid var(--border-hairline);
   background: var(--bg-surface);
   color: var(--ink-secondary);
@@ -473,5 +475,31 @@ onBeforeUnmount(() => {
   text-align: center;
   color: var(--ink-muted);
   font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  .sheet-drawer {
+    padding: 14px 14px 24px;
+  }
+  .toolbar-btns {
+    width: 100%;
+  }
+  .toolbar-btns :deep(.el-button) {
+    margin-left: 0 !important;
+  }
+  .a4-paper {
+    padding: 16px 14px;
+  }
+  .a4-header {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .a4-qr-box {
+    width: 100%;
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+    gap: 10px;
+  }
 }
 </style>

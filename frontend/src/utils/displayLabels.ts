@@ -71,10 +71,12 @@ export function formatVaultFolder(folder?: string | null): string {
 export function formatKnowledgeTitle(title?: string | null): string {
   const raw = (title || '').trim()
   if (!raw) return ''
-  const stripped = raw
+  let stripped = raw
     .replace(/^T(?:-DEMO)?-?\d+-Q\d+-/i, '')
-    .replace(/^(?:[A-Z]{2,}(?:_[A-Z]+)*-[A-Z0-9-]+?-\d+|cnm_[a-z0-9]+)-/i, '')
+    .replace(/^T(?:-DEMO)?-?(\d{4})(\d{2})(\d{2})\d+-/i, '$2-$3 ')
+    .replace(/^(?:[A-Z]{2,}(?:_[A-Z]+)*-[A-Z0-9-]+?-\d+|(?:cnm|cnp)_[a-z0-9]+)-/i, '')
     .trim()
+  stripped = stripped.replace(/\s*\((?:standard|basic|advanced)\)\s*/gi, ' ').trim()
   return stripped || raw
 }
 
@@ -146,21 +148,30 @@ export function formatKnowledgeTag(tag?: string | null): string {
 export function sanitizeProfileNarrative(raw?: string | null): string {
   if (!raw) return ''
   return raw
-    // 移除括号包裹的内部知识点编码，如 (cnm_h099) / （COLLEGE_MATH-DER-006）
-    .replace(/[（(]\s*(?:cnm_[a-z0-9_]+|[A-Z]{2,}(?:_[A-Z0-9]+)*-[A-Z0-9-]+?-\d+)\s*[）)]/gi, '')
-    // 移除散落的内部知识点编码
-    .replace(/\b(?:cnm_[a-z0-9_]+|[A-Z]{2,}(?:_[A-Z0-9]+)*-[A-Z0-9-]+?-\d+)\b/g, '')
-    // 清理内部 JSON 字段名与英文参数写法
+    // 移除括号包裹的内部知识点编码或难度标签，如 (cnm_h099) / (standard) / （如 cnm_h099）
+    .replace(/[（(]\s*(?:如\s*)?(?:(?:cnm|cnp)_[a-z0-9_]+|[A-Z]{2,}(?:_[A-Z0-9]+)*-[A-Z0-9-]+?-\d+)(?:\s*[、,，]\s*(?:(?:cnm|cnp)_[a-z0-9_]+|[A-Z]{2,}(?:_[A-Z0-9]+)*-[A-Z0-9-]+?-\d+))*\s*[）)]/gi, '')
+    .replace(/[（(]\s*(?:standard|basic|advanced)\s*[）)]/gi, '')
+    // 移除散落的内部知识点编码与数据源代号
+    .replace(/\b(?:(?:cnm|cnp)_[a-z0-9_]+|[A-Z]{2,}(?:_[A-Z0-9]+)*-[A-Z0-9-]+?-\d+)\b/g, '')
+    .replace(/\bcn-math-taxonomy(?:\s*题库)?\b/gi, '高中数学考纲库')
+    // 清理内部 JSON 字段名与英文指标词
     .replace(/\bleverageTargets?\b/gi, '高杠杆薄弱点')
+    .replace(/\bleverageScore\b/gi, '提分杠杆值')
     .replace(/\berrorDna\b/gi, '错因分布')
     .replace(/\breviewRhythm\b/gi, '复习节律')
+    .replace(/\bconcept\s+confusion\b/gi, '概念混淆')
+    .replace(/\bconcept\s+precision\b/gi, '概念准确度')
+    .replace(/\boperation\s+stability\b/gi, '运算稳定性')
+    .replace(/\bmethod\s+missing\b/gi, '方法缺失')
+    .replace(/\bcalculation\s+error\b/gi, '计算失误')
     .replace(/\bmastery\s*(?:为|仅|[:：=])?\s*(0?\.\d+)/gi, (_m, num: string) => `掌握度 ${Math.round(Number(num) * 100)}%`)
     .replace(/\bmastery\b/gi, '掌握度')
     .replace(/\bratio\s*(?:为|[:：=])?\s*(\d+(?:\.\d+)?)%?/gi, '占比 $1%')
     .replace(/\bcount\s*(?:为|[:：=])?\s*(\d+)/gi, '$1 题')
     .replace(/\bscore\s*(?:为|[:：=])?\s*(\d+(?:\.\d+)?)/gi, '评分 $1')
+    // 清除编码移除后遗留的空括号，如「（如）」「（如、）」
+    .replace(/[（(]\s*(?:如|例如|含)?\s*[、,，：:]*\s*[）)]/g, '')
     .replace(/\s{2,}/g, ' ')
-    .replace(/([（(])\s*([）)])/g, '')
     .replace(/[,，]\s*([，。；])/g, '$1')
     .trim()
 }

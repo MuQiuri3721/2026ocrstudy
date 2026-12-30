@@ -139,6 +139,7 @@ const demoQuestions: Record<number, QuestionItem[]> = structuredClone(DEMO_QUEST
 const demoAnalysis: Record<number, TaskAnalysisBundle> = structuredClone(DEMO_ANALYSIS)
 const demoVariants: Record<number, VariantQuestionItem[]> = structuredClone(DEMO_VARIANTS)
 const demoReviews: ReviewItem[] = structuredClone(DEMO_REVIEWS)
+const demoUploadedUrls = new Map<number, string>()
 
 const PIPELINE_STEPS: Array<{ status: TaskStatus; stage: string; progress: number }> = [
   { status: 'CREATED', stage: '任务初始化', progress: 8 },
@@ -230,8 +231,12 @@ export const api = {
   // ---------------- F2 文件上传 & F3 任务 ----------------
   async uploadFile(file: File): Promise<{ fileId: number; pageCount: number; fileName: string }> {
     if (isDemo()) {
+      const fileId = Date.now() % 100000
+      if (/^image\//.test(file.type) && typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+        demoUploadedUrls.set(fileId, URL.createObjectURL(file))
+      }
       return {
-        fileId: Date.now() % 100000,
+        fileId,
         pageCount: file.name.toLowerCase().endsWith('.pdf') ? 4 : 1,
         fileName: file.name
       }
@@ -340,8 +345,8 @@ export const api = {
           {
             id: nextId * 10 + 1,
             pageNo: 1,
-            rawImageUrl: getDemoPaperSvgs(subCode).raw,
-            processedImageUrl: getDemoPaperSvgs(subCode).processed,
+            rawImageUrl: demoUploadedUrls.get(payload.fileId) || getDemoPaperSvgs(subCode).raw,
+            processedImageUrl: demoUploadedUrls.get(payload.fileId) || getDemoPaperSvgs(subCode).processed,
             layoutType: 'double_column',
             width: 960,
             height: 1280,

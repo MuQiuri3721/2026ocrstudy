@@ -414,6 +414,13 @@ onBeforeUnmount(() => {
         </el-button>
       </header>
 
+      <div v-if="auth.demoMode" class="demo-upload-banner" role="status">
+        <span>当前处于<strong>离线演示模式</strong>：仅本地模拟解析流程，不会调用云端 AI 识别您拍摄的真实题目。</span>
+        <button type="button" class="demo-upload-banner__btn" @click="router.push('/login?force=1')">
+          切换真实账号登录
+        </button>
+      </div>
+
       <div class="upload-grid">
         <!-- 左侧上传配置与光学看片台 -->
         <section class="paper-card optical-frame config-card">
@@ -2004,6 +2011,34 @@ onBeforeUnmount(() => {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
+}
+
+.demo-upload-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(245, 183, 49, 0.45);
+  background: rgba(245, 183, 49, 0.12);
+  color: #fde68a;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.demo-upload-banner__btn {
+  flex-shrink: 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 183, 49, 0.65);
+  background: rgba(245, 183, 49, 0.2);
+  color: #fffbeb;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .m-sub-capture-btn {

@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { ArrowLeft, Printer } from 'lucide-vue-next'
+import { ArrowLeft, Download, Printer } from 'lucide-vue-next'
+import { toast } from 'vue-sonner'
 import { api } from '@/api/client'
+import { isNativeApp } from '@/utils/nativeBridge'
 import type { KnowledgeChunkDetail, ParseTaskItem, QuestionItem, TaskAnalysisBundle, VariantQuestionItem } from '@/types/domain'
 import MathText from '@/components/MathText.vue'
 
@@ -72,8 +74,36 @@ function backToPaper(questionId: number) {
   router.push({ name: 'task-detail', params: { id: taskId.value }, query: { q: String(questionId) } })
 }
 
-function handlePrint() {
-  window.print()
+const nativeApp = isNativeApp()
+const exportingPdf = ref(false)
+
+async function handlePrint() {
+  if (!nativeApp) {
+    window.print()
+    return
+  }
+  if (!taskId.value || exportingPdf.value) return
+  exportingPdf.value = true
+  try {
+    const md = await api.exportTaskMarkdown(taskId.value)
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      await navigator.share({
+        title: `${task.value?.fileName || '试卷'}诊断报告`,
+        text: md.slice(0, 3500)
+      })
+      toast.success('已调起系统分享诊断报告')
+    } else if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(md)
+      toast.success('已复制完整 Markdown 诊断报告到剪贴板（电脑端可一键导出打印级 PDF）')
+    } else {
+      toast.info('请在电脑浏览器打开本报告页以导出打印级矢量 PDF')
+    }
+  } catch (err) {
+    if (err instanceof Error && err.name === 'AbortError') return
+    toast.error(err instanceof Error ? err.message : '分享/导出失败')
+  } finally {
+    exportingPdf.value = false
+  }
 }
 
 let loadSeq = 0
@@ -135,9 +165,13 @@ watch(taskId, (id) => {
       <button type="button" class="tb-btn" @click="router.push(backTarget)">
         <ArrowLeft :size="15" />返回试卷归因台
       </button>
-      <div class="tb-hint">朴素黑白版式 · 原生 KaTeX 公式 · 打印建议选「A4 / 无页眉页脚」</div>
-      <button type="button" class="tb-btn tb-btn--primary" @click="handlePrint">
-        <Printer :size="15" />打印 / 导出矢量 PDF
+      <div class="tb-hint">
+        {{ nativeApp ? '移动端适配版 · 支持系统分享或在电脑端打印矢量 PDF' : '朴素黑白版式 · 原生 KaTeX 公式 · 打印建议选「A4 / 无页眉页脚」' }}
+      </div>
+      <button type="button" class="tb-btn tb-btn--primary" :disabled="exportingPdf" @click="handlePrint">
+        <Download v-if="nativeApp" :size="15" />
+        <Printer v-else :size="15" />
+        {{ nativeApp ? (exportingPdf ? '准备中…' : '分享 / 导出报告') : '打印 / 导出矢量 PDF' }}
       </button>
     </div>
 
@@ -163,6 +197,7 @@ watch(taskId, (id) => {
       <section class="sheet-section">
         <h2>一、整卷诊断综述与可验证指标</h2>
         <p class="prose">{{ analysis.summary }}</p>
+        <div class="bw-table-wrap">
         <table class="bw-table num-tabular">
           <thead>
             <tr>
@@ -192,6 +227,7 @@ watch(taskId, (id) => {
             </tr>
           </tbody>
         </table>
+        </div>
         <p class="metrics-footnote num-tabular">
           校验审计：VLM 低置信复核触发率 {{ (analysis.vlmTriggerRate * 100).toFixed(1) }}%，
           引用 ID 违规率 {{ (analysis.citationViolationRate * 100).toFixed(1) }}%，
@@ -371,11 +407,18 @@ watch(taskId, (id) => {
   text-align: justify;
 }
 
+.bw-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 10px;
+}
+
 .bw-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 12.5px;
-  margin-bottom: 10px;
+  margin-bottom: 0;
 }
 
 .bw-table th,
@@ -539,11 +582,15 @@ watch(taskId, (id) => {
 }
 
 @media (max-width: 640px) {
+  .report-backdrop {
+    padding: calc(10px + var(--safe-top, 0px)) 10px calc(40px + var(--safe-bottom, 0px));
+  }
   .print-toolbar {
     flex-direction: column;
     align-items: stretch;
     gap: 8px;
     padding: 10px 12px;
+    margin-bottom: 12px;
   }
   .tb-hint {
     white-space: normal;
@@ -552,6 +599,79 @@ watch(taskId, (id) => {
   }
   .tb-btn {
     justify-content: center;
+  }
+  .a4-sheet {
+    max-width: 100%;
+    padding: 16px 14px 24px;
+    border-radius: 10px;
+    line-height: 1.72;
+    overflow-x: hidden;
+  }
+  .sheet-header {
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+  }
+  .sheet-org {
+    font-size: 11px;
+    letter-spacing: 0.05em;
+  }
+  .sheet-title {
+    font-size: 17px;
+    word-break: break-word;
+  }
+  .sheet-meta {
+    gap: 4px 12px;
+    font-size: 11px;
+  }
+  .sheet-section {
+    margin-bottom: 20px;
+  }
+  .sheet-section h2 {
+    font-size: 14.5px;
+  }
+  .prose {
+    font-size: 13px;
+    text-align: left;
+  }
+  .bw-table {
+    min-width: 480px;
+    font-size: 11.5px;
+  }
+  .bw-table th,
+  .bw-table td {
+    padding: 5px 7px;
+  }
+  .q-report-block h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .back-to-paper {
+    margin-left: 0;
+  }
+  .q-line,
+  .claim-ul,
+  .variant-ol,
+  .chunk-title,
+  .chunk-body,
+  .chunk-src {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .cite-inline {
+    display: inline-block;
+    margin-left: 0;
+    font-size: 10.5px;
+    word-break: break-all;
+  }
+  .a4-sheet :deep(.katex-display) {
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-width: 100%;
+    padding: 2px 0;
   }
 }
 </style>

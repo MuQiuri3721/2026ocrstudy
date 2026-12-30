@@ -58,7 +58,8 @@ const route = useRoute()
 const router = useRouter()
 const subjectStore = useSubjectStore()
 const { isMobile, isTablet } = useViewport()
-const mobilePageExpanded = ref(false)
+// 手机端默认展开原卷缩略图：拍完照/上传解析完成后第一眼即可看到自己拍的卷面
+const mobilePageExpanded = ref(true)
 const mobileImageLightboxOpen = ref(false)
 const mobileSwipeEl = ref<HTMLElement | null>(null)
 const scratchpadOpen = ref(false)
@@ -1280,14 +1281,20 @@ useSwipe(mobileSwipeEl, {
             <component :is="mobilePageExpanded ? ChevronUp : ChevronDown" :size="16" />
           </span>
         </button>
-        <div v-if="mobilePageExpanded" class="m-paper-thumb-wrap" @click="mobileImageLightboxOpen = true">
+        <div v-if="mobilePageExpanded" class="m-paper-thumb-wrap" @click="(activePage.processedImageUrl || activePage.rawImageUrl) && (mobileImageLightboxOpen = true)">
           <img
             v-if="activePage.processedImageUrl || activePage.rawImageUrl"
             :src="activePage.processedImageUrl || activePage.rawImageUrl"
             alt="原卷影像预览"
             class="m-paper-thumb"
           />
-          <span class="m-paper-zoom-tip"><Eye :size="13" />点击全屏查看原卷批注</span>
+          <div v-else-if="pageImagesLoading" class="m-paper-placeholder">
+            正在加载原卷扫描图…
+          </div>
+          <div v-else class="m-paper-placeholder">
+            原卷影像暂不可用，请下拉刷新或返回重试
+          </div>
+          <span v-if="activePage.processedImageUrl || activePage.rawImageUrl" class="m-paper-zoom-tip"><Eye :size="13" />点击全屏查看原卷批注</span>
         </div>
       </section>
 
@@ -2508,10 +2515,20 @@ useSwipe(mobileSwipeEl, {
 
 .m-paper-thumb {
   width: 100%;
-  max-height: 200px;
+  max-height: 220px;
   object-fit: contain;
   border-radius: 8px;
   background: #0d1520;
+}
+
+.m-paper-placeholder {
+  width: 100%;
+  padding: 24px 12px;
+  border-radius: 8px;
+  background: #0d1520;
+  color: var(--ink-muted);
+  font-size: 12px;
+  text-align: center;
 }
 
 .m-paper-zoom-tip {

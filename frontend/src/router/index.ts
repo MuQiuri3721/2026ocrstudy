@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import AppLayout from '@/layouts/AppLayout.vue'
 import { useAuthStore } from '@/stores/auth'
+import { isNativeApp } from '@/utils/nativeBridge'
 
 const APP_TITLE = '知阅启思'
 
@@ -106,6 +107,10 @@ const router = createRouter({
 
 router.beforeEach((to) => {
   const auth = useAuthStore()
+  // Android 原生 App 冷启动不展示网页宣传落地页，直接进入登录页或工作台，避免误点「离线体验」以为在跑真机 AI
+  if (to.path === '/' && isNativeApp()) {
+    return auth.isAuthenticated ? '/dashboard' : '/login'
+  }
   if (!to.meta.public && !auth.isAuthenticated) {
     return {
       path: '/login',

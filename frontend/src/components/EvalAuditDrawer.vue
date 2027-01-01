@@ -39,7 +39,7 @@ const kbMetrics = computed<MetricCard[]>(() => {
       tone: 'indigo'
     },
     { label: '分片 FAISS P95', value: '≤ 1.5 ms', detail: `${packs.length} 包 IndexFlatIP，LRU ≤ 3 懒加载`, tone: 'jade' },
-    { label: '当前自动化回归', value: '524 项通过', detail: '前端 71 · 后端 172 · AI 服务 281（核心语句覆盖率 86.15%）', tone: 'jade' }
+    { label: '当前自动化回归', value: '525 项通过', detail: '前端 71 · 后端 173 · AI 服务 281（核心语句覆盖率 86.15%）', tone: 'jade' }
   ]
 })
 

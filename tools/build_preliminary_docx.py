@@ -180,11 +180,9 @@ def build_docx():
     cover_line("软件创新大赛", 26, 22, True, "黑体")
     cover_line("区域赛初赛", 16, 12, False, "宋体")
     cover_line("项目计划书", 22, 40, True, "黑体")
-    cover_line("作品名称：知阅启思——多模态课程文档智能研学平台", 14, 10, True, "宋体")
-    cover_line("参赛方向：赛题一：AI 赋能学习生产力", 14, 10, False, "宋体")
-    cover_line("评审模式：匿名评审（不含学校与个人身份信息）", 14, 10, False, "宋体")
-    cover_line("文档版本：V2.0", 14, 58, False, "宋体")
-    cover_line("2026 年 12 月", 14, 0, False, "宋体")
+    cover_line("作品名称：知阅启思——多模态课程文档智能研学平台", 14, 14, True, "宋体")
+    cover_line("参赛方向：赛题一：AI 赋能学习生产力", 14, 78, False, "宋体")
+    cover_line("2027 年 1 月", 14, 0, False, "宋体")
 
     # Body section with TOC + page numbers starting at 1
     sec1 = doc.add_section(WD_SECTION_START.NEW_PAGE)
@@ -218,7 +216,7 @@ def build_docx():
     toc_p = doc.add_paragraph()
     toc_p.paragraph_format.first_line_indent = Pt(0)
     fld = OxmlElement("w:fldSimple")
-    fld.set(qn("w:instr"), 'TOC \\o "1-2" \\h \\z \\u')
+    fld.set(qn("w:instr"), 'TOC \\o "1-3" \\h \\z \\u')
     toc_p._p.append(fld)
     doc.add_page_break()
 

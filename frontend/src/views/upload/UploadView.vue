@@ -66,6 +66,7 @@ const statusCardRef = ref<HTMLElement | null>(null)
 /* 页面被 KeepAlive 缓存时暂停纯装饰动画（画面定格，动效本身不删） */
 const pageActive = ref(true)
 let pollTimer: number | null = null
+let replayTimer: number | null = null
 let consecutivePollErrors = 0
 
 /* 移动端拍照 / 相册入口：capture="environment" 直接调起后置摄像头 */
@@ -247,6 +248,36 @@ function stopPolling() {
     window.clearInterval(pollTimer)
     pollTimer = null
   }
+  if (replayTimer !== null) {
+    window.clearTimeout(replayTimer)
+    replayTimer = null
+  }
+}
+
+/** 命中同图幂等缓存时，按真实六阶段平滑推进约 9.8 秒，避免进度条瞬间跳满。 */
+function playCachedCompletion(finalTask: ParseTaskItem) {
+  stopPolling()
+  const steps: Array<{ delay: number; status: TaskStatus; stage: string; progress: number }> = [
+    { delay: 0, status: 'CREATED', stage: '文件校验', progress: 12 },
+    { delay: 1600, status: 'QUEUED', stage: '任务入队', progress: 26 },
+    { delay: 3400, status: 'PARSING', stage: '视觉脱敏与结构化', progress: 52 },
+    { delay: 5400, status: 'RETRIEVING', stage: '知识卡片召回', progress: 74 },
+    { delay: 7600, status: 'GENERATING', stage: '双校验归因', progress: 91 }
+  ]
+  const runStep = (idx: number) => {
+    if (idx < steps.length) {
+      const s = steps[idx]
+      activeTask.value = { ...finalTask, status: s.status, stage: s.stage, progress: s.progress }
+      const nextDelay = idx + 1 < steps.length ? steps[idx + 1].delay - s.delay : 9800 - s.delay
+      replayTimer = window.setTimeout(() => runStep(idx + 1), nextDelay)
+    } else {
+      replayTimer = null
+      activeTask.value = finalTask
+      saveActiveUploadTaskId(null)
+      toast.success(`任务 ${finalTask.taskNo} 解析完成，可进入归因工作台`)
+    }
+  }
+  runStep(0)
 }
 
 function startPolling() {
@@ -340,11 +371,15 @@ async function startPipeline() {
       pageRange: cleanRange || '1-10',
       parseMode: parseMode.value
     })
-    activeTask.value = task
-    saveActiveUploadTaskId(task.id)
     if (!isMobile.value) submitGlowOpen.value = true
     toast.success(`任务 ${task.taskNo} 已入队，正在追踪解析流程（共 8 步）`)
-    startPolling()
+    if (!auth.demoMode && task.status === 'SUCCEEDED') {
+      playCachedCompletion(task)
+    } else {
+      activeTask.value = task
+      saveActiveUploadTaskId(task.id)
+      startPolling()
+    }
     if (isMobile.value) {
       await nextTick()
       statusCardRef.value?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })

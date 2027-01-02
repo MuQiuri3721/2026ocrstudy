@@ -1,6 +1,6 @@
 # 知阅启思 · 文档总索引
 
-> 更新日期：2026-12-27。文档分三类：**当前有效**（随版本维护）、**证据/专项**（固定样本与报告）、**历史记录**（保留当时口径，不作为当前结论）。
+> 更新日期：2027-01-02。文档分三类：**当前有效**（随版本维护）、**证据/专项**（固定样本与报告）、**历史记录**（保留当时口径，不作为当前结论）。
 
 ## 一、当前有效文档
 
@@ -46,7 +46,7 @@
 
 ## 四、提交材料
 
-- 初赛主稿：[preliminary/知阅启思-初赛项目计划书.pdf](preliminary/知阅启思-初赛项目计划书.pdf)（22 页）
+- 初赛主稿：[preliminary/知阅启思-初赛项目计划书.pdf](preliminary/知阅启思-初赛项目计划书.pdf)（23 页，9 图 11 表，三级可点击目录）
 - 六份材料：[submission/01-project-plan.pdf](submission/01-project-plan.pdf) 至 [06-ai-interaction-record.pdf](submission/06-ai-interaction-record.pdf)
 - 共享回归数据：[submission/verification-data.tex](submission/verification-data.tex)
 - 官方模板与附件：`docs/planning/swcontest20/`

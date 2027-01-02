@@ -58,7 +58,7 @@ def run_audit():
         "34 个学科", "4,649", "41,048", "6,634",
         "71/71", "173/174", "281/281", "86.15%",
         "3.81", "6.13", "1.000", "4.55%", "0.00%", "9.09%",
-        "78.89%", "97.73%", "195.33", "59,145", "12,512", "8,025",
+        "78.89%", "97.73%", "195.33", "61,045", "12,985", "8,025", "v1.0.6",
         "2027 年 1 月 15 日", "2 核 4 GB",
     ]
     missing_facts = [f for f in required_facts if f not in md]
@@ -70,17 +70,19 @@ def run_audit():
     hash_pdf_sync = sha256(PDF_PATH) == sha256(ROOT_PDF)
     hash_docx_sync = sha256(DOCX_PATH) == sha256(ROOT_DOCX)
 
+    missing_fig_refs = [f"图 {k}" for k in range(1, 10) if f"图 {k}" not in md and f"图{k}" not in md]
     report["gate1_facts"] = {
         "missing_facts": missing_facts,
         "tables_found": tables_found,
         "tables_seq_ok": tables_seq_ok,
         "figs_found": figs_found,
+        "missing_fig_refs": missing_fig_refs,
         "refs_found": refs_found,
         "refs_seq_ok": refs_seq_ok,
         "hash_pdf_sync": hash_pdf_sync,
         "hash_docx_sync": hash_docx_sync,
     }
-    if missing_facts or not tables_seq_ok or figs_found != 5 or not refs_seq_ok or not hash_pdf_sync or not hash_docx_sync:
+    if missing_facts or not tables_seq_ok or figs_found != 9 or missing_fig_refs or not refs_seq_ok or not hash_pdf_sync or not hash_docx_sync:
         report["blocking_issues"].append("GATE1_FACTS_FAILED")
 
     # ==================== GATE 2: DE-AI ====================
@@ -102,15 +104,31 @@ def run_audit():
     bad_heading_brackets = [h for h in headings if re.search(r"（[^一二三四五六七八九十]+(?:对应|评分|官方|要求|自查)[^）]*）", h)]
 
     # Bold count outside table rows
-    prose_lines = [ln for ln in md.splitlines() if not ln.strip().startswith("|") and not ln.strip().startswith("#")]
+    prose_lines = []
+    for ln in md.splitlines():
+        s = ln.strip()
+        if not s or s.startswith(("#", "|", "![", "$$")):
+            continue
+        if re.match(r"^表\s*\d+\s+", s) or re.match(r"^\[\d+\]\s+", s):
+            continue
+        prose_lines.append(re.sub(r"^(?:-\s+|\d+\.\s+)", "", s))
     prose_text = "\n".join(prose_lines)
     bold_matches = re.findall(r"\*\*[^*\n]+\*\*", prose_text)
 
     # Burstiness: sentence length distribution in prose
     sentences = [s.strip() for s in re.split(r"[。！？!?]", prose_text) if len(s.strip()) >= 4]
     lens = [len(s) for s in sentences]
+    mean_len = statistics.mean(lens) if lens else 0.0
     std_len = round(statistics.stdev(lens), 2) if len(lens) > 1 else 0.0
+    cv_len = round(std_len / mean_len, 3) if mean_len else 0.0
     short_ratio = round(sum(1 for l in lens if l <= 24) / max(1, len(lens)), 3)
+
+    # Defensive self-undermining phrase scan
+    defensive_pats = [
+        r"待独立集复测", r"列入下阶段计划", r"由当前\s*40%",
+        r"复赛评估原生壳", r"未部署时无缝回退", r"同时对照补齐",
+    ]
+    defensive_hits = [m.group(0) for pat in defensive_pats for m in re.finditer(pat, md)]
 
     # Intro vs Conclusion verbatim sentence overlap
     intro_part = md.split("# 一、")[0]
@@ -121,16 +139,19 @@ def run_audit():
 
     report["gate2_deai"] = {
         "fingerprint_hits": fingerprint_hits,
+        "defensive_hits": defensive_hits,
         "bad_heading_brackets": bad_heading_brackets,
         "prose_bold_count": len(bold_matches),
         "prose_bold_per_page": round(len(bold_matches) / max(1, page_count), 2),
         "sentence_count": len(lens),
-        "sentence_len_mean": round(statistics.mean(lens), 1) if lens else 0,
+        "sentence_len_mean": round(mean_len, 1),
         "sentence_len_std": std_len,
+        "sentence_len_cv": cv_len,
         "short_sentence_ratio": short_ratio,
+        "max_sentence_len": max(lens) if lens else 0,
         "dup_intro_concl": dup_intro_concl,
     }
-    if fingerprint_hits or bad_heading_brackets or dup_intro_concl:
+    if fingerprint_hits or defensive_hits or bad_heading_brackets or dup_intro_concl or len(bold_matches) > 32 or (len(bold_matches) / max(1, page_count)) > 2.0:
         report["blocking_issues"].append("GATE2_DEAI_FAILED")
 
     # ==================== GATE 3: LAYOUT (PyMuPDF) ====================
@@ -239,6 +260,18 @@ def run_audit():
         if actual_pdf_idx >= len(page_texts) or probe not in page_texts[actual_pdf_idx]:
             toc_mismatches.append({"title": title.strip(), "toc_page": toc_pno})
 
+    orphan_headings = []
+    for p_idx in range(2, len(page_texts)):
+        body_lns = [ln.strip() for ln in page_texts[p_idx].splitlines() if ln.strip()]
+        # Remove header & page-number lines
+        content_lns = [ln for ln in body_lns if not re.fullmatch(r"\d+", ln) and "第二十届全国大学生软件创新大赛" not in ln]
+        if content_lns and re.match(r"^(?:[一二三四]、|（[一二三四]）|\d+\.\s+[^\d])", content_lns[-1]):
+            orphan_headings.append({"pdf_page": p_idx + 1, "heading": content_lns[-1]})
+
+    toc_bookmarks = doc.get_toc() if fitz is not None else []
+    toc_bookmark_levels = sorted({b[0] for b in toc_bookmarks})
+    toc_links_count = len(doc[1].get_links()) if (fitz is not None and len(doc) > 1) else 0
+
     meta_str = json.dumps(meta, ensure_ascii=False)
     meta_clean = not any(k in meta_str.lower() for k in ("xetex", "xelatex", "texlive", "miktex", "latex"))
 
@@ -250,18 +283,23 @@ def run_audit():
         "cell_collisions": cell_collisions,
         "residual_hits": residual_hits,
         "tofu_hits": tofu_hits,
+        "orphan_headings": orphan_headings,
         "toc_entries_checked": len(toc_entries),
         "toc_mismatches": toc_mismatches,
+        "toc_bookmarks_count": len(toc_bookmarks),
+        "toc_bookmark_levels": toc_bookmark_levels,
+        "toc_links_count": toc_links_count,
         "meta_clean": meta_clean,
         "metadata": meta,
     }
     if (not cover_has_no_num or not toc_has_roman_i or not body_nums_continuous
-            or overflow_spans or cell_collisions or residual_hits or tofu_hits
-            or len(toc_entries) < 7 or toc_mismatches or not meta_clean):
+            or overflow_spans or cell_collisions or residual_hits or tofu_hits or orphan_headings
+            or len(toc_entries) < 7 or toc_mismatches or not meta_clean
+            or (fitz is not None and (len(toc_bookmarks) < 30 or toc_bookmark_levels != [1, 2, 3] or toc_links_count < 30))):
         report["blocking_issues"].append("GATE3_LAYOUT_FAILED")
 
     # ==================== GATE 5: RUBRIC & ANONYMITY ====================
-    anon_pat = re.compile(r"njtech|南京工业|南工大|马其瑞|muqiuri|孙雨瑶|居欣月|dreamlast|高三\(7\)|陈明远", re.I)
+    anon_pat = re.compile(r"njtech|南京工业|南工大|马其瑞|muqiuri|孙雨瑶|居欣月|dreamlast|高三\(7\)|陈明远|林知阅|linzy2024", re.I)
     anon_hits = anon_pat.findall(md + "\n" + full_pdf_text + "\n" + meta_str)
     rubric_keywords = [
         "题材创新", "解决方案创新", "体验设计创新", "商业及社会效益",

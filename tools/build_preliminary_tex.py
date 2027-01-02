@@ -45,7 +45,7 @@ PREAMBLE = r"""\documentclass[UTF8,a4paper,zihao=-4,fontset=windows]{ctexart}
 \makeatletter
 \IfFileExists{placeins.sty}{\usepackage{placeins}}{\newcommand{\FloatBarrier}{\par\ifx\@deferlist\@empty\else\clearpage\fi}}
 \makeatother
-\usepackage[hidelinks,bookmarks=true,bookmarksnumbered=false]{hyperref}
+\usepackage[hidelinks,linktoc=all,bookmarks=true,bookmarksopen=true,bookmarksopenlevel=2,bookmarksdepth=3,bookmarksnumbered=false]{hyperref}
 
 % 克制黑白学术印刷基调 + 极克制主色线
 \definecolor{ink}{HTML}{111827}
@@ -57,13 +57,17 @@ PREAMBLE = r"""\documentclass[UTF8,a4paper,zihao=-4,fontset=windows]{ctexart}
 \setlength{\parindent}{2em}
 \setlength{\parskip}{0.22em}
 \emergencystretch=2.2em
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\brokenpenalty=5000
 
 % 禁止等宽代码字体断词（全局一次）
 \AtBeginDocument{\ttfamily\hyphenchar\font=-1 \normalfont}
 
 % 标题层级格式（遵循官方中文编号体系，不使用自动数字前缀，由源文本一、（一）、1. 显式控制）
 \setcounter{secnumdepth}{0}
-\setcounter{tocdepth}{2}
+\setcounter{tocdepth}{3}
 
 \titleformat{\section}{\heiti\zihao{3}\bfseries\color{ink}}{}{0pt}{}
 \titlespacing*{\section}{0pt}{16pt plus 4pt minus 2pt}{8pt plus 2pt}
@@ -74,9 +78,10 @@ PREAMBLE = r"""\documentclass[UTF8,a4paper,zihao=-4,fontset=windows]{ctexart}
 \titleformat{\subsubsection}{\songti\zihao{-4}\bfseries\color{ink}}{}{0pt}{}
 \titlespacing*{\subsubsection}{0pt}{8pt plus 2pt minus 1pt}{4pt plus 1pt}
 
-% 目录样式
-\titlecontents{section}[0em]{\vspace{3pt}\songti\zihao{-4}\bfseries}{}{}{\titlerule*[6pt]{.}\contentspage}
-\titlecontents{subsection}[2em]{\songti\zihao{-4}}{}{}{\titlerule*[6pt]{.}\contentspage}
+% 目录样式（三级嵌套缩进与字号层次）
+\titlecontents{section}[0em]{\vspace{3.5pt}\songti\zihao{-4}\bfseries}{}{}{\titlerule*[6pt]{.}\contentspage}
+\titlecontents{subsection}[1.8em]{\vspace{1.2pt}\songti\zihao{5}}{}{}{\titlerule*[6pt]{.}\contentspage}
+\titlecontents{subsubsection}[3.6em]{\vspace{0.5pt}\songti\zihao{-5}\color{rulegray}}{}{}{\titlerule*[6pt]{.}\contentspage}
 
 % 页眉页脚：封面有简洁页眉无页码；正文居中页码
 \fancypagestyle{cover}{%
@@ -120,16 +125,14 @@ COVER_AND_TOC = r"""
 {\songti\zihao{3} 区域赛初赛\par}
 \vspace{0.55cm}
 {\heiti\zihao{2}\bfseries 项目计划书\par}
-\vspace{2.2cm}
-\renewcommand{\arraystretch}{1.65}
+\vspace{2.8cm}
+\renewcommand{\arraystretch}{1.85}
 \begin{tabular}{rl}
 {\songti\zihao{4} 作品名称：} & \underline{\makebox[10.2cm][c]{\songti\zihao{4}\bfseries 知阅启思——多模态课程文档智能研学平台}} \\
 {\songti\zihao{4} 参赛方向：} & \underline{\makebox[10.2cm][c]{\songti\zihao{4} 赛题一：AI 赋能学习生产力}} \\
-{\songti\zihao{4} 评审模式：} & \underline{\makebox[10.2cm][c]{\songti\zihao{4} 匿名评审（不含学校与个人身份信息）}} \\
-{\songti\zihao{4} 文档版本：} & \underline{\makebox[10.2cm][c]{\songti\zihao{4} V2.0}} \\
 \end{tabular}
 \vfill
-{\songti\zihao{4} 2026 年 12 月\par}
+{\songti\zihao{4} 2027 年 1 月\par}
 \vspace*{1.0cm}
 \end{center}
 \clearpage
@@ -138,6 +141,7 @@ COVER_AND_TOC = r"""
 \pagenumbering{Roman}
 \setcounter{page}{1}
 \begingroup
+\linespread{1.08}\selectfont
 \renewcommand{\contentsname}{\hfill\heiti\zihao{2}\bfseries 目\quad 录\hfill}
 \titleformat{\section}{\heiti\zihao{2}\bfseries\centering}{}{0pt}{}
 \tableofcontents
@@ -183,10 +187,12 @@ def escape_latex_plain(s: str) -> str:
 
 
 def escape_code_span(code: str) -> str:
-    # Allow clean line breaks after / . _ - and at CamelCase boundaries inside monospace spans
+    # Allow clean line breaks after / _ - and single . (never split ".."), plus CamelCase
     out = []
-    prev = ""
-    for ch in code:
+    n = len(code)
+    for idx, ch in enumerate(code):
+        prev = code[idx - 1] if idx > 0 else ""
+        nxt = code[idx + 1] if idx + 1 < n else ""
         if prev.islower() and ch.isupper():
             out.append(r"\allowbreak{}")
         if ch == "\\":
@@ -199,11 +205,12 @@ def escape_code_span(code: str) -> str:
             out.append(r"\textasciitilde{}")
         elif ch == "^":
             out.append(r"\textasciicircum{}")
-        elif ch in "/.-":
+        elif ch == ".":
+            out.append(ch if (prev == "." or nxt == ".") else ch + r"\allowbreak{}")
+        elif ch in "/-":
             out.append(ch + r"\allowbreak{}")
         else:
             out.append(ch)
-        prev = ch
     return r"\texttt{" + "".join(out) + "}"
 
 
@@ -258,7 +265,7 @@ def choose_col_spec(headers: list[str], rows: list[list[str]]) -> str:
         if "子系统" in headers[0]:
             return r"@{}L{3.2cm}L{3.5cm}L{1.9cm}L{2.0cm}Y@{}"
         if "能力维度" in headers[0]:
-            return r"@{}L{2.3cm}L{2.85cm}L{3.0cm}L{2.95cm}Y@{}"
+            return r"@{}L{2.15cm}L{2.85cm}L{3.05cm}L{2.95cm}Y@{}"
         return r"@{}lYYYY@{}"
     if ncols == 7:
         return r"@{}L{2.85cm}L{2.25cm}L{0.95cm}L{1.05cm}L{1.15cm}L{1.45cm}Y@{}"
@@ -275,7 +282,10 @@ def render_table(headers: list[str], rows: list[list[str]], caption: str | None,
         lines.append(r"\begin{table}[!htb]")
     lines.append(r"\centering")
     if caption:
-        lines.append(r"{\songti\zihao{5}\bfseries " + inline_md_to_tex(caption) + r"\par}\vspace{4pt}")
+        cap_norm = re.sub(r"^(表\s*\d+)\s+", r"\1\\quad ", caption.strip())
+        cap_tex = cap_norm.replace(r"\quad ", "QUADTOKEN")
+        cap_tex = inline_md_to_tex(cap_tex).replace("QUADTOKEN", r"\quad ")
+        lines.append(r"{\songti\zihao{5}\bfseries " + cap_tex + r"\par}\vspace{4pt}")
     font_cmd = r"\zihao{-5}" if (len(headers) >= 5 or inline) else r"\zihao{5}"
     lines.append(font_cmd)
     lines.append(r"\begin{tabularx}{\textwidth}{" + col_spec + "}")
@@ -340,25 +350,28 @@ def parse_md_to_tex(md_text: str) -> str:
                 out.append(r"\FloatBarrier\clearpage")
             elif not title.startswith("作品简介") and not title.startswith("一、"):
                 out.append(r"\FloatBarrier")
-                out.append(r"\Needspace{4\baselineskip}")
+                out.append(r"\Needspace{8\baselineskip}")
             else:
-                out.append(r"\Needspace{4\baselineskip}")
+                out.append(r"\Needspace{8\baselineskip}")
             out.append(r"\section{" + inline_md_to_tex(title) + "}")
             i += 1
             continue
         if stripped.startswith("## "):
             close_lists()
             title = stripped[3:].strip()
+            k = i + 1
+            while k < n and not lines[k].strip():
+                k += 1
+            next_is_sub = k < n and lines[k].strip().startswith("### ")
             out.append(r"\FloatBarrier")
-            out.append(r"\Needspace{4\baselineskip}")
+            out.append(r"\Needspace{12\baselineskip}" if next_is_sub else r"\Needspace{7\baselineskip}")
             out.append(r"\subsection{" + inline_md_to_tex(title) + "}")
             i += 1
             continue
         if stripped.startswith("### "):
             close_lists()
             title = stripped[4:].strip()
-            out.append(r"\FloatBarrier")
-            out.append(r"\Needspace{3\baselineskip}")
+            out.append(r"\Needspace{6\baselineskip}")
             out.append(r"\subsubsection{" + inline_md_to_tex(title) + "}")
             i += 1
             continue
@@ -374,9 +387,10 @@ def parse_md_to_tex(md_text: str) -> str:
             pdf_vec = abs_img.with_suffix(".pdf")
             chosen_img = pdf_vec if pdf_vec.exists() else abs_img
             tex_img = str(chosen_img).replace("\\", "/")
+            w_ratio = "0.92" if "fig4_ui_showcase" in rel_path else "0.96"
             out.append(r"\begin{figure}[!htb]")
             out.append(r"\centering")
-            out.append(r"\includegraphics[width=0.98\textwidth,keepaspectratio]{" + tex_img + "}")
+            out.append(r"\includegraphics[width=" + w_ratio + r"\textwidth,keepaspectratio]{" + tex_img + "}")
             out.append(r"\par\vspace{4pt}{\songti\zihao{5}\bfseries 图 " + str(fig_idx) + r"\quad " + inline_md_to_tex(cap) + r"\par}")
             out.append(r"\end{figure}")
             i += 1

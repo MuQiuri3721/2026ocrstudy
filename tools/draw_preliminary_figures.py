@@ -590,61 +590,48 @@ def make_fig_c2_vision_pipeline():
 
     H, W = img_bgr.shape[:2]
     # Strict anonymization WITHOUT cutting 《高等数学 a-2》 title:
-    # Fill top school header strip (y: 0..0.039*H) with sampled surrounding paper background color
     paper_sample = img_bgr[int(H * 0.040):int(H * 0.045), int(W * 0.05):int(W * 0.15)]
     paper_bg = np.median(paper_sample.reshape(-1, 3), axis=0).astype(np.uint8)
     img_bgr = img_bgr.copy()
     img_bgr[0:int(H * 0.039), :] = paper_bg
     img_rgb = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2RGB)
 
-    # Panel b: Adaptive illumination normalization + clean header/seal privacy masking
+    # Panel b base: Adaptive illumination normalization (masking drawn as crisp vector patches below)
     gray = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2GRAY)
     bg = cv2.medianBlur(gray, 35)
-    norm = np.clip((gray.astype(np.float32) / (bg.astype(np.float32) + 1e-3)) * 245.0, 0, 255).astype(np.uint8)
+    norm = np.clip((gray.astype(np.float32) / (bg.astype(np.float32) + 1e-3)) * 246.0, 0, 255).astype(np.uint8)
     norm_rgb = cv2.cvtColor(norm, cv2.COLOR_GRAY2RGB)
-    mask_rgb = norm_rgb.copy()
-    # Mask header examinee/score strip cleanly + narrow left seal margin (zero text overlap)
-    cv2.rectangle(mask_rgb, (int(W * 0.04), int(H * 0.095)), (int(W * 0.955), int(H * 0.195)), (18, 25, 38), -1)
-    cv2.putText(mask_rgb, "PRIVACY MASKED", (int(W * 0.30), int(H * 0.156)),
-                cv2.FONT_HERSHEY_SIMPLEX, 0.56, (226, 232, 240), 1, cv2.LINE_AA)
-    cv2.rectangle(mask_rgb, (int(W * 0.008), int(H * 0.21)), (int(W * 0.032), int(H * 0.97)), (18, 25, 38), -1)
 
-    # Panel c: Real OpenCV HSV red-ink extraction (handwritten answers & marks)
+    # Panel c: Anti-aliased continuous-redness extraction + connected-component despeckle on 14% ghost paper
+    b_ch, g_ch, r_ch = cv2.split(img_bgr.astype(np.float32))
+    redness = r_ch - np.maximum(g_ch, b_ch)
     hsv = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2HSV)
-    m1 = cv2.inRange(hsv, np.array([0, 65, 55]), np.array([12, 255, 255]))
-    m2 = cv2.inRange(hsv, np.array([162, 65, 55]), np.array([180, 255, 255]))
-    red_mask = cv2.bitwise_or(m1, m2)
-    red_mask = cv2.dilate(red_mask, np.ones((2, 2), np.uint8), iterations=1)
-    ink_rgb = np.full_like(img_rgb, 250)
-    ink_rgb[red_mask > 0] = [182, 38, 42]
+    # Require strong saturation (>=78) & ink darkness (norm<215) so warm paper shadows at bottom edge never leak
+    hue_ok = ((hsv[:, :, 0] <= 12) | (hsv[:, :, 0] >= 162)) & (hsv[:, :, 1] >= 78) & (norm < 215)
+    bin_mask = ((redness >= 24.0) & hue_ok).astype(np.uint8)
+    # Remove tiny isolated paper speckles (< 10 px), keep genuine thin strokes intact
+    num_lbl, labels, stats, _ = cv2.connectedComponentsWithStats(bin_mask, connectivity=8)
+    clean_mask = np.zeros_like(bin_mask)
+    for k in range(1, num_lbl):
+        if stats[k, cv2.CC_STAT_AREA] >= 10:
+            clean_mask[labels == k] = 1
+    # Smooth alpha mask (anti-aliased, zero blocky dilation)
+    alpha = np.clip((redness - 18.0) / 42.0, 0.0, 1.0) * cv2.GaussianBlur(clean_mask.astype(np.float32), (3, 3), 0.55)
+    alpha = np.clip(alpha * 1.35, 0.0, 1.0)[..., None]
+    # 14% faded cool-gray paper context so every red stroke visually anchors to its question
+    ghost_bg = (255.0 - (255.0 - norm_rgb.astype(np.float32)) * 0.14)
+    crimson_ink = np.array([186.0, 38.0, 44.0], dtype=np.float32)
+    ink_rgb = np.clip(ghost_bg * (1.0 - alpha) + crimson_ink * alpha, 0, 255).astype(np.uint8)
 
-    # Panel d: Exact pixel-probed bbox anchoring for Q1-Q7 (zero overlap on section headers)
-    bbox_rgb = norm_rgb.copy()
-    boxes = [
-        ("Q1", 0.042, 0.238, 0.89, 0.312, (15, 77, 146)),
-        ("Q2", 0.042, 0.320, 0.89, 0.364, (15, 77, 146)),
-        ("Q3", 0.042, 0.368, 0.62, 0.416, (217, 119, 6)),   # low-conf amber highlight demo
-        ("Q4", 0.042, 0.422, 0.89, 0.468, (15, 77, 146)),
-        ("Q5", 0.042, 0.472, 0.87, 0.520, (15, 77, 146)),
-        ("Q6", 0.042, 0.524, 0.94, 0.605, (15, 77, 146)),
-        ("Q7", 0.042, 0.698, 0.93, 0.955, (42, 140, 130)),
-    ]
-    for qid, x0f, y0f, x1f, y1f, col in boxes:
-        x0, y0, x1, y1 = int(W * x0f), int(H * y0f), int(W * x1f), int(H * y1f)
-        cv2.rectangle(bbox_rgb, (x0, y0), (x1, y1), col, 2)
-        tag_y0 = max(0, y0 - 15)
-        cv2.rectangle(bbox_rgb, (x0, tag_y0), (x0 + 30, y0), col, -1)
-        cv2.putText(bbox_rgb, qid, (x0 + 3, max(12, y0 - 3)), cv2.FONT_HERSHEY_SIMPLEX, 0.38, (255, 255, 255), 1, cv2.LINE_AA)
-
-    fig, axes = plt.subplots(1, 4, figsize=(W_IN, 2.72))
+    fig, axes = plt.subplots(1, 4, figsize=(W_IN, 2.75))
     panels = [
         (img_rgb, "a", "手机实拍原图", "光照不均 + 敏感页眉区"),
-        (mask_rgb, "b", "光照矫正与脱敏", "均值 195.33 ms/页\n遮蔽考号/密封线"),
-        (ink_rgb, "c", "HSV 红笔作答分离", "自动剥离印刷题干\n提取手写红笔轨迹"),
-        (bbox_rgb, "d", "题框锚定与待校对", "Q1-Q7 坐标回跳\n橙框=低置信标黄"),
+        (norm_rgb, "b", "光照矫正与脱敏", "均值 195.33 ms/页\n遮蔽考号/密封线"),
+        (ink_rgb, "c", "HSV 红笔作答分离", "淡化印刷底稿\n无噪点提取手写轨迹"),
+        (norm_rgb, "d", "题框锚定与待校对", "Q1-Q7 矢量定位\n橙框=低置信标黄"),
     ]
-    for ax, (im_arr, letter, title, sub) in zip(axes, panels):
-        ax.imshow(im_arr)
+    for idx, (ax, (im_arr, letter, title, sub)) in enumerate(zip(axes, panels)):
+        ax.imshow(im_arr, interpolation="lanczos")
         ax.set_xticks([])
         ax.set_yticks([])
         for sp in ("top", "right", "bottom", "left"):
@@ -653,6 +640,30 @@ def make_fig_c2_vision_pipeline():
             ax.spines[sp].set_linewidth(0.8)
         ax.set_title(f"{letter}  {title}", fontsize=7.0, fontweight="bold", color=INK, pad=4)
         ax.set_xlabel(sub, fontsize=5.8, color=SLATE, labelpad=3)
+
+        # Crisp vector overlays for Panel b (privacy mask) and Panel d (Q1-Q7 boxes)
+        if idx == 1:
+            ax.add_patch(Rectangle((W * 0.04, H * 0.095), W * 0.915, H * 0.10,
+                                   fc="#121926", ec="none", zorder=4))
+            ax.text(W * 0.498, H * 0.145, "页眉隐私脱敏区", ha="center", va="center",
+                    fontsize=4.8, fontweight="bold", color="#E2E8F0", zorder=5)
+            ax.add_patch(Rectangle((W * 0.008, H * 0.21), W * 0.024, H * 0.76,
+                                   fc="#121926", ec="none", zorder=4))
+        elif idx == 3:
+            boxes = [
+                ("Q1", 0.042, 0.238, 0.89, 0.312, NAVY),
+                ("Q2", 0.042, 0.320, 0.89, 0.364, NAVY),
+                ("Q3", 0.042, 0.368, 0.62, 0.416, "#D97706"),
+                ("Q4", 0.042, 0.422, 0.89, 0.468, NAVY),
+                ("Q5", 0.042, 0.472, 0.87, 0.520, NAVY),
+                ("Q6", 0.042, 0.524, 0.94, 0.605, NAVY),
+                ("Q7", 0.042, 0.698, 0.93, 0.955, TEAL),
+            ]
+            for qid, x0f, y0f, x1f, y1f, col in boxes:
+                x0, y0, bw, bh = W * x0f, H * y0f, W * (x1f - x0f), H * (y1f - y0f)
+                ax.add_patch(Rectangle((x0, y0), bw, bh, fc="none", ec=col, lw=0.75, zorder=4))
+                ax.text(x0 + 2, y0 - 1, qid, ha="left", va="bottom", fontsize=4.1, fontweight="bold", color=WHITE,
+                        bbox=dict(boxstyle="square,pad=0.14", fc=col, ec="none"), zorder=5)
 
     fig.tight_layout(pad=0.35, w_pad=0.6)
     save_dual(fig, "fig_c2_vision_pipeline")

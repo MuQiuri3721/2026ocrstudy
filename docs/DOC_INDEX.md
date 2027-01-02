@@ -46,7 +46,7 @@
 
 ## 四、提交材料
 
-- 初赛主稿：[preliminary/知阅启思-初赛项目计划书.pdf](preliminary/知阅启思-初赛项目计划书.pdf)（23 页，9 图 11 表，三级可点击目录）
+- 初赛主稿：[preliminary/知阅启思-初赛项目计划书.pdf](preliminary/知阅启思-初赛项目计划书.pdf)（22 页，9 图 11 表，三级可点击目录）
 - 六份材料：[submission/01-project-plan.pdf](submission/01-project-plan.pdf) 至 [06-ai-interaction-record.pdf](submission/06-ai-interaction-record.pdf)
 - 共享回归数据：[submission/verification-data.tex](submission/verification-data.tex)
 - 官方模板与附件：`docs/planning/swcontest20/`

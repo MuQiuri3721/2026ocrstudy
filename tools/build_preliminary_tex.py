@@ -255,7 +255,7 @@ def choose_col_spec(headers: list[str], rows: list[list[str]]) -> str:
         return r"@{}L{3.0cm}L{4.8cm}Y@{}"
     if ncols == 4:
         if "阶段里程碑" in headers[0]:
-            return r"@{}L{3.2cm}L{2.85cm}L{1.55cm}Y@{}"
+            return r"@{}L{3.1cm}L{2.75cm}L{1.45cm}Y@{}"
         if "验证维度" in headers[0]:
             return r"@{}L{2.9cm}L{3.7cm}L{4.3cm}Y@{}"
         if "风险类别" in headers[0]:
@@ -274,19 +274,22 @@ def choose_col_spec(headers: list[str], rows: list[list[str]]) -> str:
 
 def render_table(headers: list[str], rows: list[list[str]], caption: str | None, inline: bool = False) -> str:
     col_spec = choose_col_spec(headers, rows)
+    is_compact = inline or (bool(headers) and "阶段里程碑" in headers[0])
     lines = []
     if inline:
         lines.append(r"\par\vspace{4pt}\noindent\begin{minipage}{\linewidth}")
         lines.append(r"\renewcommand{\arraystretch}{1.12}")
     else:
         lines.append(r"\begin{table}[!htb]")
+        if is_compact:
+            lines.append(r"\renewcommand{\arraystretch}{1.12}")
     lines.append(r"\centering")
     if caption:
         cap_norm = re.sub(r"^(表\s*\d+)\s+", r"\1\\quad ", caption.strip())
         cap_tex = cap_norm.replace(r"\quad ", "QUADTOKEN")
         cap_tex = inline_md_to_tex(cap_tex).replace("QUADTOKEN", r"\quad ")
         lines.append(r"{\songti\zihao{5}\bfseries " + cap_tex + r"\par}\vspace{4pt}")
-    font_cmd = r"\zihao{-5}" if (len(headers) >= 5 or inline) else r"\zihao{5}"
+    font_cmd = r"\zihao{-5}" if (len(headers) >= 5 or is_compact) else r"\zihao{5}"
     lines.append(font_cmd)
     lines.append(r"\begin{tabularx}{\textwidth}{" + col_spec + "}")
     lines.append(r"\toprule")
@@ -387,7 +390,7 @@ def parse_md_to_tex(md_text: str) -> str:
             pdf_vec = abs_img.with_suffix(".pdf")
             chosen_img = pdf_vec if pdf_vec.exists() else abs_img
             tex_img = str(chosen_img).replace("\\", "/")
-            w_ratio = "0.92" if "fig4_ui_showcase" in rel_path else "0.96"
+            w_ratio = "0.92" if "fig4_ui_showcase" in rel_path else ("0.90" if "fig5_roadmap" in rel_path else "0.96")
             out.append(r"\begin{figure}[!htb]")
             out.append(r"\centering")
             out.append(r"\includegraphics[width=" + w_ratio + r"\textwidth,keepaspectratio]{" + tex_img + "}")

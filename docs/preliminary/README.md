@@ -1,6 +1,6 @@
 # 初赛项目计划书（初赛定稿）
 
-当前区域赛初赛主稿：`知阅启思-初赛项目计划书.pdf`（XeLaTeX 学术黑白印刷排版，共 23 页：无页码封面 + 单页三级可点击目录 `I` + 正文 1–21 页）及同源 Word 伴生稿 `知阅启思-初赛项目计划书.docx`。两者共享唯一 Markdown 事实源 `知阅启思-初赛项目计划书.md` 与 9 张矢量/300 DPI 高清插图（含 4 张新增原理/实景/性能图与 5 张既有核心图），根目录外层与 `01-第一阶段-区域赛初赛提交材料/` 同步保留同名副本且 SHA-256 哈希一致。
+当前区域赛初赛主稿：`知阅启思-初赛项目计划书.pdf`（XeLaTeX 学术黑白印刷排版，共 22 页：无页码封面 + 单页三级可点击目录 `I` + 正文 1–20 页）及同源 Word 伴生稿 `知阅启思-初赛项目计划书.docx`。两者共享唯一 Markdown 事实源 `知阅启思-初赛项目计划书.md` 与 9 张矢量/300 DPI 高清插图（含 4 张新增原理/实景/性能图与 5 张既有核心图），根目录外层与 `01-第一阶段-区域赛初赛提交材料/` 同步保留同名副本且 SHA-256 哈希一致。
 
 ## 构建与五道闸复查流水线
 
@@ -9,7 +9,7 @@
 1. 生成全套 9 张矢量 PDF 与 300 DPI PNG 插图：`python tools/draw_preliminary_figures.py`
 2. 生成 XeLaTeX 排版 PDF（双编译三级可点击目录 + 31 个折叠书签 + PyMuPDF 清洗元数据）并同步外层副本：`python tools/build_preliminary_tex.py`
 3. 生成同源 Word 伴生稿（经 Word COM 刷新三级目录）并同步外层副本：`python tools/build_preliminary_docx.py`
-4. 运行升级版五道闸自动审计（事实数字/9 图引用全覆盖/哈希同步、去 AI 节奏与防御性词检测、PyMuPDF 孤标题/溢出/表列碰撞/书签与链接断言、23 页全页渲染视觉核验、100 分评分标准与匿名合规）：`python tools/audit_preliminary_plan.py`
+4. 运行升级版五道闸自动审计（事实数字/9 图引用全覆盖/哈希同步、去 AI 节奏与防御性词检测、PyMuPDF 孤标题/溢出/表列碰撞/书签与链接断言、22 页全页渲染视觉核验、100 分评分标准与匿名合规）：`python tools/audit_preliminary_plan.py`
 
 > 说明：早期 V1.0 的 `tools/build_preliminary_plan.py` 与 `tools/render_preliminary_plan.py` 保留作历史参考，不再作为当前主稿生成入口。
 

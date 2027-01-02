@@ -268,6 +268,25 @@ def run_audit():
         if content_lns and re.match(r"^(?:[一二三四]、|（[一二三四]）|\d+\.\s+[^\d])", content_lns[-1]):
             orphan_headings.append({"pdf_page": p_idx + 1, "heading": content_lns[-1]})
 
+    def find_body_page(pat: str) -> int:
+        rx = re.compile(pat)
+        for idx in range(2, len(page_texts)):
+            if rx.search(page_texts[idx]):
+                return idx + 1
+        return -1
+
+    p_fig5 = find_body_page(r"图\s*5\s+3\s*层先修")
+    p_ui = find_body_page(r"5\.\s*多端自适应")
+    p_tab7 = find_body_page(r"表\s*7\s+分层性能")
+    p_fig8 = find_body_page(r"图\s*8\s+全栈工程")
+    p_pit = find_body_page(r"3\.\s*真实开发踩坑")
+    p_tab8 = find_body_page(r"表\s*8\s+开发与用户")
+    float_order_ok = (
+        p_fig5 != -1 and p_ui != -1 and p_fig5 <= p_ui
+        and p_tab7 != -1 and p_fig8 != -1 and p_pit != -1 and p_tab8 != -1
+        and p_tab7 <= p_fig8 <= p_pit <= p_tab8
+    )
+
     toc_bookmarks = doc.get_toc() if fitz is not None else []
     toc_bookmark_levels = sorted({b[0] for b in toc_bookmarks})
     toc_links_count = len(doc[1].get_links()) if (fitz is not None and len(doc) > 1) else 0
@@ -284,6 +303,8 @@ def run_audit():
         "residual_hits": residual_hits,
         "tofu_hits": tofu_hits,
         "orphan_headings": orphan_headings,
+        "float_order_ok": float_order_ok,
+        "float_pages": {"fig5": p_fig5, "ui": p_ui, "tab7": p_tab7, "fig8": p_fig8, "pit": p_pit, "tab8": p_tab8},
         "toc_entries_checked": len(toc_entries),
         "toc_mismatches": toc_mismatches,
         "toc_bookmarks_count": len(toc_bookmarks),
@@ -293,7 +314,7 @@ def run_audit():
         "metadata": meta,
     }
     if (not cover_has_no_num or not toc_has_roman_i or not body_nums_continuous
-            or overflow_spans or cell_collisions or residual_hits or tofu_hits or orphan_headings
+            or overflow_spans or cell_collisions or residual_hits or tofu_hits or orphan_headings or not float_order_ok
             or len(toc_entries) < 7 or toc_mismatches or not meta_clean
             or (fitz is not None and (len(toc_bookmarks) < 30 or toc_bookmark_levels != [1, 2, 3] or toc_links_count < 30))):
         report["blocking_issues"].append("GATE3_LAYOUT_FAILED")

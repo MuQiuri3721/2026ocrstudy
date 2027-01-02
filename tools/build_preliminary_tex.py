@@ -187,6 +187,21 @@ def escape_latex_plain(s: str) -> str:
 
 
 def escape_code_span(code: str) -> str:
+    # Keep short identifiers without '/' intact so P-01..P-12, M-01..M-20, a_{n+1} never split mid-token
+    if len(code) <= 14 and "/" not in code:
+        out = []
+        for ch in code:
+            if ch == "\\":
+                out.append(r"\textbackslash{}")
+            elif ch in "&%$#_{}":
+                out.append("\\" + ch)
+            elif ch == "~":
+                out.append(r"\textasciitilde{}")
+            elif ch == "^":
+                out.append(r"\textasciicircum{}")
+            else:
+                out.append(ch)
+        return r"\texttt{" + "".join(out) + "}"
     # Allow clean line breaks after / _ - and single . (never split ".."), plus CamelCase
     out = []
     n = len(code)
@@ -243,7 +258,7 @@ def choose_col_spec(headers: list[str], rows: list[list[str]]) -> str:
         return r"@{}L{3.6cm}Y@{}"
     if ncols == 3:
         if "评审维度" in headers[0]:
-            return r"@{}L{2.85cm}L{4.85cm}Y@{}"
+            return r"@{}L{3.22cm}L{4.63cm}Y@{}"
         if "典型场景" in headers[0]:
             return r"@{}L{2.9cm}L{4.5cm}Y@{}"
         if "故障现象" in headers[0]:
@@ -251,13 +266,13 @@ def choose_col_spec(headers: list[str], rows: list[list[str]]) -> str:
         if "数据表" in headers[0]:
             return r"@{}L{3.0cm}L{5.6cm}Y@{}"
         if "功能域" in headers[0]:
-            return r"@{}L{2.55cm}L{4.95cm}Y@{}"
+            return r"@{}L{2.85cm}L{4.65cm}Y@{}"
         return r"@{}L{3.0cm}L{4.8cm}Y@{}"
     if ncols == 4:
         if "阶段里程碑" in headers[0]:
             return r"@{}L{3.1cm}L{2.75cm}L{1.45cm}Y@{}"
         if "验证维度" in headers[0]:
-            return r"@{}L{2.9cm}L{3.7cm}L{4.3cm}Y@{}"
+            return r"@{}L{3.12cm}L{3.58cm}L{4.20cm}Y@{}"
         if "风险类别" in headers[0]:
             return r"@{}L{2.75cm}L{3.55cm}L{4.5cm}Y@{}"
         return r"@{}L{2.8cm}L{3.4cm}L{3.8cm}Y@{}"
@@ -265,7 +280,7 @@ def choose_col_spec(headers: list[str], rows: list[list[str]]) -> str:
         if "子系统" in headers[0]:
             return r"@{}L{3.2cm}L{3.5cm}L{1.9cm}L{2.0cm}Y@{}"
         if "能力维度" in headers[0]:
-            return r"@{}L{2.15cm}L{2.85cm}L{3.05cm}L{2.95cm}Y@{}"
+            return r"@{}L{2.38cm}L{2.78cm}L{2.94cm}L{2.88cm}Y@{}"
         return r"@{}lYYYY@{}"
     if ncols == 7:
         return r"@{}L{2.85cm}L{2.25cm}L{0.95cm}L{1.05cm}L{1.15cm}L{1.45cm}Y@{}"
@@ -274,7 +289,7 @@ def choose_col_spec(headers: list[str], rows: list[list[str]]) -> str:
 
 def render_table(headers: list[str], rows: list[list[str]], caption: str | None, inline: bool = False) -> str:
     col_spec = choose_col_spec(headers, rows)
-    is_compact = inline or (bool(headers) and "阶段里程碑" in headers[0])
+    is_compact = inline or (bool(headers) and ("阶段里程碑" in headers[0] or "故障现象" in headers[0]))
     lines = []
     if inline:
         lines.append(r"\par\vspace{4pt}\noindent\begin{minipage}{\linewidth}")
@@ -282,7 +297,7 @@ def render_table(headers: list[str], rows: list[list[str]], caption: str | None,
     else:
         lines.append(r"\begin{table}[!htb]")
         if is_compact:
-            lines.append(r"\renewcommand{\arraystretch}{1.12}")
+            lines.append(r"\renewcommand{\arraystretch}{1.14}")
     lines.append(r"\centering")
     if caption:
         cap_norm = re.sub(r"^(表\s*\d+)\s+", r"\1\\quad ", caption.strip())
@@ -367,13 +382,15 @@ def parse_md_to_tex(md_text: str) -> str:
                 k += 1
             next_is_sub = k < n and lines[k].strip().startswith("### ")
             out.append(r"\FloatBarrier")
-            out.append(r"\Needspace{12\baselineskip}" if next_is_sub else r"\Needspace{7\baselineskip}")
+            out.append(r"\clearpage" if ("关键技术" in title) else (r"\Needspace{9\baselineskip}" if next_is_sub else r"\Needspace{7\baselineskip}"))
             out.append(r"\subsection{" + inline_md_to_tex(title) + "}")
             i += 1
             continue
         if stripped.startswith("### "):
             close_lists()
             title = stripped[4:].strip()
+            if "多端自适应" in title or "真实开发踩坑" in title:
+                out.append(r"\FloatBarrier")
             out.append(r"\Needspace{6\baselineskip}")
             out.append(r"\subsubsection{" + inline_md_to_tex(title) + "}")
             i += 1
@@ -421,6 +438,8 @@ def parse_md_to_tex(md_text: str) -> str:
                 i = j + 1
             is_appendix_table = bool(headers and "评审维度" in headers[0])
             out.append(render_table(headers, rows, caption, inline=is_appendix_table))
+            if headers and "验证维度" in headers[0]:
+                out.append(r"\FloatBarrier")
             continue
 
         # Bullet list
